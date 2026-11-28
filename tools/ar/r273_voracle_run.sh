@@ -49,6 +49,28 @@ fi
 BUSY=$(ssh "$RIG" "docker ps --format '{{.Names}}' 2>/dev/null | grep -c '^arc-' || true" < /dev/null)
 [ "$BUSY" = "0" ] || { echo "R273_RUN_REFUSED ($BUSY arc container(s) live)"; exit 3; }
 
+# W14 quiesce: the oracle launches Triton + the native wheel on
+# /dev/dri, and the incumbent radiance-test is ALSO a live GPU
+# consumer -- the GPU law covers it too.  Trap restores only if WE
+# stopped it (a refusal before this point leaves W14 untouched).
+STOPPED=0
+w14_after() {
+  if [ "$STOPPED" = "1" ]; then
+    ssh "$RIG" "bash /root/build/r262_w14_restore.sh > $BANK/w14_restore_r273.log 2>&1; rc=\$?; grep -E '^W14_' $BANK/w14_restore_r273.log | tail -3; echo W14_RESTORE_R273 rc=\$rc \$(date -u +%Y-%m-%dT%H:%M:%SZ)" < /dev/null
+  fi
+}
+trap w14_after EXIT
+echo "== W14 quiesce (incumbent shares /dev/dri with the oracle)"
+ssh "$RIG" "docker stop radiance-test >/dev/null 2>&1 || true" < /dev/null
+STOPPED=1
+QH=0
+while [ $QH -lt 45 ]; do
+  PORT=$(ssh "$RIG" "ss -tln 2>/dev/null | grep -c ':8000 ' || true" < /dev/null)
+  [ "$PORT" = "0" ] && break
+  sleep 2; QH=$((QH+1))
+done
+[ "$PORT" = "0" ] || echo "R273_WARN_PORT8000_STILL_HELD"
+
 echo "== shipping the oracle (separate ssh calls, md5 verified)"
 ssh "$RIG" "mkdir -p /root/build/p273 $BANK" < /dev/null
 scp -q "$V" "$RIG:/root/build/p273/p273_voracle.py"
@@ -57,10 +79,14 @@ GOT=$(ssh "$RIG" "md5sum /root/build/p273/p273_voracle.py | cut -d' ' -f1" < /de
 echo "R273_SHIP_MD5_OK $GOT"
 
 echo "== running the oracle inside $IMG (GPU; ~minutes)"
+# set -e would die on a nonzero oracle rc BEFORE printing the FAIL
+# verdict -- the rc is captured, the verdict greps always run
+RUN_RC=0
 ssh "$RIG" "docker run --rm --device /dev/dri \
   -v /root/build/p273:/w -v $BANK:/bank $IMG \
   /opt/venv/bin/python /w/p273_voracle.py --out /bank/voracle_results.json \
-  2>&1 | tee $BANK/voracle_run.log" < /dev/null
+  2>&1 | tee $BANK/voracle_run.log" < /dev/null || RUN_RC=$?
+echo "R273_ORACLE_RC $RUN_RC (0 = all cells clean; nonzero = cells FAILED -- the log names them)"
 
 echo "== rig-side sums (transfer oracle for the close-out pull)"
 ssh "$RIG" "cd $BANK && sha256sum voracle_run.log voracle_results.json > SHA256SUMS.rig && cat SHA256SUMS.rig" < /dev/null
