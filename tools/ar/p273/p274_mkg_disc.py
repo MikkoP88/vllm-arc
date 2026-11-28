@@ -28,9 +28,10 @@ confirming e2e face) -- the r268c pattern applied to the k8v4 lane:
       state-conditional (pool reuse), nailing runtime-state dependence
       on the k8v4 lane specifically.
   T4  2-way burst T0+T1 concurrent -- the concurrency face.
-  T5  the garbage-suite HEALTH prompt (mt=16) twice -- the exact
-      'HEALTH our our our' reproducer at short length, first-hit vs
-      re-hit byte-compare.
+  T5  the garbage-suite state_stability prompt (sanity_sha, byte-
+      exact: 'Reply with exactly: HEALTH CHECK OK', mt=24, the
+      probe's SAMPLING fields + enable_thinking False) twice -- the
+      exact 'HEALTH our our our' reproducer, first-hit vs re-hit.
 
 Every request rides logprobs (the r268c law: shape-only checks are
 vacuous against the nan class).  The r274 overlay (built from the
@@ -61,8 +62,11 @@ PROMPTS = {
     "france": "What is the capital of France? Answer with just the city name.",
     "fib": "Write a Python function that returns the n-th Fibonacci number using iteration.",
     "gases": "Name three chemical elements that are gases at room temperature.",
-    # byte-exact the garbage suite's health probe (the 'our' reproducer)
-    "health": "HEALTH CHECK OK",
+    # byte-exact the garbage suite's sanity_sha prompt (the 'our'
+    # reproducer) -- tools/arc_garbage_probe.py: "Reply with exactly:
+    # HEALTH CHECK OK", mt=24, the SAMPLING fields + enable_thinking
+    # False (the T5 calls carry the full body)
+    "health": "Reply with exactly: HEALTH CHECK OK",
 }
 
 
@@ -164,10 +168,15 @@ def main() -> int:
         cells.append(c)
         print(f"[{k}] {flag} status={c.get('status')} len={c.get('len')} "
               f"lp_n={c.get('lp_n')} lp_nan={c.get('lp_nan')}")
-    # T5: the HEALTH reproducer, first-hit vs re-hit (the exact
-    # state_stability face: 'our' spam then a clean re-hit)
-    h1 = run("T5_health_hit1", lambda: chat("T5a", PROMPTS["health"], mt=16))
-    h2 = run("T5_health_hit2", lambda: chat("T5b", PROMPTS["health"], mt=16))
+    # T5: the state_stability reproducer, first-hit vs re-hit (the
+    # exact garbage-suite sanity_sha face: 'HEALTH our our our' spam
+    # then a clean re-hit) -- byte-exact body: mt=24 + the probe's
+    # SAMPLING fields + enable_thinking False (arc_garbage_probe.py)
+    gk = {"top_p": 0.95, "top_k": 20, "min_p": 0.0,
+          "presence_penalty": 0.0, "repetition_penalty": 1.0,
+          "chat_template_kwargs": {"enable_thinking": False}}
+    h1 = run("T5_health_hit1", lambda: chat("T5a", PROMPTS["health"], mt=24, **gk))
+    h2 = run("T5_health_hit2", lambda: chat("T5b", PROMPTS["health"], mt=24, **gk))
     if h1["ok"] and h2["ok"]:
         print(f"T5_STABILITY identical={h1['text160'] == h2['text160']} "
               f"t1={h1['text160']!r} t2={h2['text160']!r}")
