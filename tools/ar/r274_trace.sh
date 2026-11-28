@@ -18,9 +18,13 @@
 # bytes; THIS leg boots the REAL mkg posture (the battery's own env,
 # cert30 image, g3 skin, ARC_GRAPH configurable -- default 0/eager
 # so the per-decode-step MXKVTRACE lines actually fire; under graph
-# replay python does not re-run) with an overlay built from the
-# image's OWN mx_kv module (_TRACE hardcoded True -- the curated
-# export list drops ARC_MXKV_TRACE, the r268 dead letter) and fires
+# replay python does not re-run) with an overlay BUILT from the
+# image's OWN mx_kv module by p274_overlay_build.py (the _TRACE=True
+# flip -- the curated export list drops ARC_MXKV_TRACE, the r268
+# dead letter -- PLUS the decx decode-metadata emitter the stock
+# module lacks: per-decode pool id, cache shape/page size, route
+# window, fmt, live seq_lens, bt rows; anchored inserts + count
+# asserts, refuse on drift) and fires
 # p274_mkg_disc.py: T0 the battery's clean prompt-1 (reference
 # bt/seq_lens), T1/T2 the battery's own RED prompts, T3 T0-replay on
 # the dirty pool (state-conditional face), T4 2-way burst, T5 the
@@ -41,11 +45,16 @@
 # banked.  W14 quiesce before, clean-recipe trap restore after.
 # Launch (ship + launch in SEPARATE ssh calls, md5-verified ship):
 #   mkdir -p /root/build/p647/r274_trace/logs /root/build/r274
-#   scp p274_mkg_disc.py r274_trace.sh -> /root/build/r274/
+#   scp p274_mkg_disc.py p274_overlay_build.py r274_trace.sh -> /root/build/r274/
 #   nohup setsid bash /root/build/r274/r274_trace.sh \
 #     > /root/build/p647/r274_trace/logs/launch.log 2>&1 &
 # Graph-1 confirm rung (only if eager comes back clean -- the RED is
 # then graph-conditioned): R274_GRAPH=1 bash /root/build/r274/r274_trace.sh
+# NOTE: under graph replay python does not re-run, so decx fires only
+# during capture/early steps -- the graph rung is a REPRODUCTION
+# discriminator (does the RED reproduce with graphs at all), not a
+# trace rung; if it reproduces there, the next instrument is the
+# r224-style payload replay on the graph posture.
 set -uo pipefail
 R=/root/build
 P=$R/p647/r274_trace
@@ -109,19 +118,19 @@ case "$TRMD5" in
   e33aa7b7*) echo "R274_TRITON_MD5_OK $TRMD5 (r269-fixed bytes)" ;;
   *) echo "R274_REFUSED (overlay triton_mx_decode md5 $TRMD5 != e33aa7b7 -- the copy is NOT the bytes the mkg leg ran)"; exit 3 ;;
 esac
-# _TRACE: the curated export list drops ARC_MXKV_TRACE (r268 dead
-# letter) -- hardcode True INSIDE the overlay (byte-pattern flip,
-# then assert the env-read is gone and True is present exactly once)
-NREAD=$(grep -c 'get("ARC_MXKV_TRACE"' $OV/engine.py || true)
-if [ "$NREAD" != "1" ]; then
-  echo "R274_REFUSED (engine.py _TRACE env-read count=$NREAD != 1 -- cert30 module drifted vs the repo pattern)"; exit 3
-fi
-sed -i 's/^_TRACE = os\.environ\.get("ARC_MXKV_TRACE", "") == "1"$/_TRACE = True  # r274 overlay: hardcoded (export list drops the env)/' $OV/engine.py
-NT=$(grep -c '^_TRACE = True' $OV/engine.py || true)
-if [ "$NT" != "1" ]; then
-  echo "R274_REFUSED (flip failed -- _TRACE=True count=$NT)"; exit 3
-fi
-echo "R274_OVERLAY_OK engine_md5=$(md5sum $OV/engine.py | cut -d' ' -f1) triton_md5=$TRMD5"
+# BUILD the overlay: the stock module has NO decx emitter (the
+# per-decode bt/seq_lens/cache trace was an r268c-overlay ADDITION,
+# not stock) -- a bare _TRACE flip would bank store/path/dec lines
+# but stay BLIND on exactly the decode metadata under hunt.  The
+# builder patches the COPY with anchored inserts + count asserts and
+# refuses on drift (also does the _TRACE=True flip; triton md5 gate
+# above already ran).
+BUILDOUT=$(python3 $S/p274_overlay_build.py $OV 2>&1) || {
+  echo "$BUILDOUT"; echo "R274_OVERLAY_BUILD_FAIL (builder exited nonzero)"; exit 3; }
+echo "$BUILDOUT" | grep -q '^R274_OVERLAY_BUILD_OK' || {
+  echo "$BUILDOUT"; echo "R274_OVERLAY_BUILD_FAIL (no OK line)"; exit 3; }
+echo "$BUILDOUT" | grep '^R274_OVERLAY_BUILD_OK'
+echo "R274_OVERLAY_OK triton_md5=$TRMD5"
 
 echo "=== [r274] W14 quiesce $(date +%H:%M:%S) ==="
 docker stop radiance-test >/dev/null 2>&1 || true
