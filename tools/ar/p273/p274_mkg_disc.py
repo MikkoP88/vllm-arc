@@ -82,6 +82,17 @@ def chat(tag: str, content: str, mt: int = 64, **extra) -> dict:
             "logprobs": True, "top_logprobs": 1}
     body.update(extra)
     t0 = time.time()
+    # ts/ts_end (UTC, second-resolution): serve.log's MXKVTRACE lines
+    # carry their own UTC stamps -- the joiner windows trace lines into
+    # request cells by these brackets (the rig clock is UTC).
+    ts = time.strftime("%H:%M:%S", time.gmtime(t0))
+
+    def _ret(d):
+        d["ts"] = ts
+        d["ts_end"] = time.strftime("%H:%M:%S", time.gmtime())
+        d["wall"] = round(time.time() - t0, 2)
+        return d
+
     try:
         r = post("/v1/chat/completions", body)
         c = r.get("choices", [{}])[0]
@@ -90,19 +101,17 @@ def chat(tag: str, content: str, mt: int = 64, **extra) -> dict:
         lp = c.get("logprobs") or {}
         vals = [d.get("logprob") for d in (lp.get("content") or [])]
         nans = sum(1 for v in vals if isinstance(v, float) and math.isnan(v))
-        return {"tag": tag, "ok": True, "status": 200,
-                "len": len(text), "text160": text[:160],
-                "lp_n": len(vals), "lp_nan": nans,
-                "wall": round(time.time() - t0, 2)}
+        return _ret({"tag": tag, "ok": True, "status": 200,
+                     "len": len(text), "text160": text[:160],
+                     "lp_n": len(vals), "lp_nan": nans})
     except urllib.error.HTTPError as e:
         body_txt = ""
         with contextlib.suppress(Exception):
             body_txt = e.read().decode()[:300]
-        return {"tag": tag, "ok": False, "status": e.code, "err": body_txt,
-                "wall": round(time.time() - t0, 2)}
+        return _ret({"tag": tag, "ok": False, "status": e.code, "err": body_txt})
     except Exception as e:  # noqa: BLE001
-        return {"tag": tag, "ok": False, "status": -1, "err": f"{type(e).__name__}: {e}",
-                "wall": round(time.time() - t0, 2)}
+        return _ret({"tag": tag, "ok": False, "status": -1,
+                     "err": f"{type(e).__name__}: {e}"})
 
 
 def main() -> int:
@@ -121,7 +130,7 @@ def main() -> int:
         flag = ("RED" if (not c["ok"] or c.get("lp_nan", 0) > 0
                           or c.get("len", 0) == 0) else "CLEAN")
         cells.append(c)
-        print(f"[{tag}] {flag} status={c.get('status')} len={c.get('len')} "
+        print(f"[{tag}] ts={c.get('ts')} {flag} status={c.get('status')} len={c.get('len')} "
               f"lp_n={c.get('lp_n')} lp_nan={c.get('lp_nan')} "
               f"err={c.get('err', '')[:120]}")
         return c
