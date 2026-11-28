@@ -10,7 +10,22 @@
 # GPU CONTENTION LAW: the oracle launches Triton kernels + the native
 # wheel on /dev/dri -- it REFUSES while any arc leg is live (docker ps
 # arc-*) because contending the GPUs mid-battery perturbs the gate
-# (never launch a second leg while one is live).
+# (never launch a second leg while one is live).  It also quiesces the
+# incumbent radiance-test (a live GPU consumer on the same /dev/dri)
+# and restores it via the clean r262 recipe on the EXIT trap, guarded
+# by a STOPPED flag.
+#
+# THE BOOT LAW (2026-11-28 first-run lesson, fixed this revision): the
+# image ENTRYPOINT sources oneAPI setvars then execs `vllm serve "$@"`
+# -- a bare `docker run ... IMG python args` appends the args to vllm
+# serve (the oracle never ran) and the kit's setvars shadows the
+# venv's pinned ur_loader (libsycl.so.9: undefined urDeviceWaitExp,
+# LIBUR_LOADER_0.12 -- the import dies inside the ENTRYPOINT itself).
+# The serve path never sources setvars: it boots --entrypoint /bin/bash
+# and execs with LD_LIBRARY_PATH=/opt/venv/lib:.../torch/lib FIRST
+# (serve_arc_b70.sh:476).  The runner mirrors exactly that env; the
+# banked voracle_run.log opens with an R273_ORACLE_ENV capture line
+# so any future leg can prove which loader ran.
 #
 # Verdicts:
 #   P273_VORACLE PASS -> the mkg defect is NOT a static k8v4
@@ -79,21 +94,41 @@ GOT=$(ssh "$RIG" "md5sum /root/build/p273/p273_voracle.py | cut -d' ' -f1" < /de
 echo "R273_SHIP_MD5_OK $GOT"
 
 echo "== running the oracle inside $IMG (GPU; ~minutes)"
-# set -e would die on a nonzero oracle rc BEFORE printing the FAIL
-# verdict -- the rc is captured, the verdict greps always run
+# THE BOOT LAW (2026-11-28 first-run lesson): the image ENTRYPOINT
+# sources oneAPI setvars then execs `vllm serve "$@"` -- a bare docker
+# run APPENDS our argv to vllm serve (the oracle never ran; the banked
+# log held a vllm-CLI traceback) AND the kit's setvars shadows the
+# venv's pinned ur_loader (libsycl.so.9 undefined urDeviceWaitExp,
+# LIBUR_LOADER_0.12).  The serve path NEVER sources setvars: it boots
+# --entrypoint /bin/bash and execs with the venv chain first on
+# LD_LIBRARY_PATH (serve_arc_b70.sh:476).  Mirror exactly that, and
+# keep the run's env TELEMETRY in the banked log (the env line is a
+# capture point: a future leg must be able to prove which loader ran).
 RUN_RC=0
-ssh "$RIG" "docker run --rm --device /dev/dri \
-  -v /root/build/p273:/w -v $BANK:/bank $IMG \
-  /opt/venv/bin/python /w/p273_voracle.py --out /bank/voracle_results.json \
+ssh "$RIG" "set -o pipefail; docker run --rm --privileged --ipc host --shm-size 16g \
+  --device /dev/dri -v /root/build/p273:/w -v $BANK:/bank \
+  --entrypoint /bin/bash $IMG -c 'export PYTHONHASHSEED=0; export ZE_AFFINITY_MASK=0,1; export LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib; echo R273_ORACLE_ENV ld=\$LD_LIBRARY_PATH ze=\$ZE_AFFINITY_MASK p=\$PYTHONHASHSEED; exec /opt/venv/bin/python /w/p273_voracle.py --out /bank/voracle_results.json' \
   2>&1 | tee $BANK/voracle_run.log" < /dev/null || RUN_RC=$?
 echo "R273_ORACLE_RC $RUN_RC (0 = all cells clean; nonzero = cells FAILED -- the log names them)"
 
 echo "== rig-side sums (transfer oracle for the close-out pull)"
-ssh "$RIG" "cd $BANK && sha256sum voracle_run.log voracle_results.json > SHA256SUMS.rig && cat SHA256SUMS.rig" < /dev/null
+# a missing voracle_results.json must NOT kill the runner before the
+# verdict -- sha256sum exits nonzero on a missing arg but still sums
+# the present files; the rc is banked as telemetry, the verdict always
+# runs (the 2026-11-28 first run died HERE: set -e + the && chain
+# killed the script mid-close-out, before the FAIL verdict printed)
+SUMS_RC=0
+ssh "$RIG" "cd $BANK && sha256sum voracle_run.log voracle_results.json > SHA256SUMS.rig 2>/dev/null; rc=\$?; echo R273_SUMS rc=\$rc; cat SHA256SUMS.rig 2>/dev/null; exit 0" < /dev/null || SUMS_RC=$?
+echo "R273_SUMS_RC $SUMS_RC (a missing results JSON = the oracle never banked -- FAIL verdict below)"
 
 echo "== verdict"
-if ssh "$RIG" "grep -q 'P273_VORACLE PASS' $BANK/voracle_run.log" < /dev/null; then
+# existence-only green gate law: the PASS marker must count > 0 AND
+# the results JSON must exist (a traceback-only log is a FAIL, never
+# a vacuous OK)
+V_PASS=$(ssh "$RIG" "grep -c '^P273_VORACLE PASS' $BANK/voracle_run.log 2>/dev/null || true" < /dev/null)
+V_JSON=$(ssh "$RIG" "test -f $BANK/voracle_results.json && echo 1 || echo 0" < /dev/null)
+if [ "$V_PASS" != "0" ] && [ "$V_JSON" = "1" ]; then
   echo "R273_VORACLE_OK -- the static k8v4 surfaces are CLEAN; next rung = the engine-routing trace (r274)"
 else
-  echo "R273_VORACLE_FAIL -- the diverging cells name the path; compare the kit .so (c901127c) next"
+  echo "R273_VORACLE_FAIL (pass_lines=$V_PASS json=$V_JSON) -- the diverging cells name the path; compare the kit .so (c901127c) next"
 fi
