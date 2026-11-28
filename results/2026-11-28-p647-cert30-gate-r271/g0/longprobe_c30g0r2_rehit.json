@@ -1,0 +1,67 @@
+{
+ "tag": "c30g0r2",
+ "mode": "rehit",
+ "probe": "v3",
+ "ts": "2026-11-28 17:30:42",
+ "essay": {
+  "post_churn_rehit_identical": true,
+  "hashes": [
+   "ee7ac7aa6d76",
+   "ee7ac7aa6d76"
+  ],
+  "garble": {
+   "r1": [
+    "REP-LOOP"
+   ],
+   "r2": [
+    "REP-LOOP"
+   ]
+  },
+  "prompt_tok": 2100
+ },
+ "code": {
+  "post_churn_rehit_identical": true,
+  "hashes": [
+   "649bca8253f1",
+   "649bca8253f1"
+  ],
+  "garble": {
+   "r1": [
+    "REP-LOOP"
+   ],
+   "r2": [
+    "REP-LOOP"
+   ]
+  },
+  "prompt_tok": 5429
+ },
+ "multi": {
+  "post_churn_rehit_identical": true,
+  "hashes": [
+   "f9ad3d0d4d1d",
+   "f9ad3d0d4d1d"
+  ],
+  "garble": {
+   "r1": [
+    "REP-LOOP"
+   ],
+   "r2": [
+    "REP-LOOP"
+   ]
+  },
+  "prompt_tok": 3442
+ },
+ "simple": {
+  "post_churn_rehit_identical": true,
+  "hashes": [
+   "0c1750eb4ee9",
+   "0c1750eb4ee9"
+  ],
+  "garble": {
+   "r1": [],
+   "r2": []
+  },
+  "prompt_tok": 53
+ },
+ "VERDICT": "CLEAN"
+}

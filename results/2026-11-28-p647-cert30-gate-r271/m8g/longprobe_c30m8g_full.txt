@@ -1,0 +1,170 @@
+===== essay =====
+{
+ "t0_identical": false,
+ "hashes": [
+  "dbd5d60acff8",
+  "49bc23dd302c",
+  "49bc23dd302c"
+ ],
+ "content_hashes": [
+  "ce5d654e1ad4",
+  "0c141b56b14b",
+  "0c141b56b14b"
+ ],
+ "garble": {
+  "cold": [
+   "REP-LOOP"
+  ],
+  "rehit": [
+   "REP-LOOP"
+  ],
+  "rehit2": [
+   "REP-LOOP"
+  ]
+ },
+ "finish": [
+  "length",
+  "length",
+  "length"
+ ],
+ "prompt_tok": 2100,
+ "chars": [
+  7615,
+  7521,
+  7521
+ ],
+ "t1_seed_identical": true,
+ "t1_hashes": [
+  "b172fb124ad1",
+  "b172fb124ad1"
+ ],
+ "t1_garble": [],
+ "dt_cold": 79.6
+}
+
+===== code =====
+{
+ "t0_identical": false,
+ "hashes": [
+  "649bca8253f1",
+  "1b4ffa0de8e7",
+  "1b4ffa0de8e7"
+ ],
+ "content_hashes": [
+  "46e8f0a76da2",
+  "1c6f5354e44f",
+  "1c6f5354e44f"
+ ],
+ "garble": {
+  "cold": [
+   "REP-LOOP"
+  ],
+  "rehit": [
+   "REP-LOOP"
+  ],
+  "rehit2": [
+   "REP-LOOP"
+  ]
+ },
+ "finish": [
+  "length",
+  "length",
+  "length"
+ ],
+ "prompt_tok": 5429,
+ "chars": [
+  3978,
+  3999,
+  3999
+ ],
+ "t1_seed_identical": true,
+ "t1_hashes": [
+  "2b2ba027db18",
+  "2b2ba027db18"
+ ],
+ "t1_garble": [],
+ "dt_cold": 88.5
+}
+
+===== multi =====
+{
+ "t0_identical": true,
+ "hashes": [
+  "48f061e54a59",
+  "48f061e54a59",
+  "48f061e54a59"
+ ],
+ "content_hashes": [
+  "60796d22dc97",
+  "60796d22dc97",
+  "60796d22dc97"
+ ],
+ "garble": {
+  "cold": [
+   "REP-LOOP"
+  ],
+  "rehit": [
+   "REP-LOOP"
+  ],
+  "rehit2": [
+   "REP-LOOP"
+  ]
+ },
+ "finish": [
+  "length",
+  "length",
+  "length"
+ ],
+ "prompt_tok": 3442,
+ "chars": [
+  4156,
+  4156,
+  4156
+ ],
+ "t1_seed_identical": true,
+ "t1_hashes": [
+  "83c3ab24f195",
+  "83c3ab24f195"
+ ],
+ "t1_garble": [],
+ "dt_cold": 83.0
+}
+
+===== simple =====
+{
+ "t0_identical": true,
+ "hashes": [
+  "0c1750eb4ee9",
+  "0c1750eb4ee9",
+  "0c1750eb4ee9"
+ ],
+ "content_hashes": [
+  "afeb82ec7006",
+  "afeb82ec7006",
+  "afeb82ec7006"
+ ],
+ "garble": {
+  "cold": [],
+  "rehit": [],
+  "rehit2": []
+ },
+ "finish": [
+  "length",
+  "length",
+  "length"
+ ],
+ "prompt_tok": 53,
+ "chars": [
+  7024,
+  7024,
+  7024
+ ],
+ "t1_seed_identical": true,
+ "t1_hashes": [
+  "25a9e3f890ba",
+  "25a9e3f890ba"
+ ],
+ "t1_garble": [],
+ "dt_cold": 80.4
+}
+

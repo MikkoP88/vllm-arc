@@ -1,0 +1,175 @@
+{
+ "tag": "c30m4g",
+ "mode": "full",
+ "probe": "v3",
+ "ts": "2026-11-28 14:58:28",
+ "essay": {
+  "t0_identical": false,
+  "hashes": [
+   "6703591d8956",
+   "fa44b5bcd9b0",
+   "fa44b5bcd9b0"
+  ],
+  "content_hashes": [
+   "6a7656607ecb",
+   "b74b8e362390",
+   "b74b8e362390"
+  ],
+  "garble": {
+   "cold": [
+    "REP-LOOP"
+   ],
+   "rehit": [
+    "REP-LOOP"
+   ],
+   "rehit2": [
+    "REP-LOOP"
+   ]
+  },
+  "finish": [
+   "length",
+   "length",
+   "length"
+  ],
+  "prompt_tok": 2100,
+  "chars": [
+   7662,
+   7585,
+   7585
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "2b1a63d58aaa",
+   "2b1a63d58aaa"
+  ],
+  "t1_garble": [],
+  "dt_cold": 72.8
+ },
+ "code": {
+  "t0_identical": false,
+  "hashes": [
+   "591836696e95",
+   "60fc5b6d707f",
+   "60fc5b6d707f"
+  ],
+  "content_hashes": [
+   "161d4ebb3daf",
+   "cf4140e4c548",
+   "cf4140e4c548"
+  ],
+  "garble": {
+   "cold": [
+    "REP-LOOP"
+   ],
+   "rehit": [
+    "REP-LOOP"
+   ],
+   "rehit2": [
+    "REP-LOOP"
+   ]
+  },
+  "finish": [
+   "length",
+   "length",
+   "length"
+  ],
+  "prompt_tok": 5429,
+  "chars": [
+   4573,
+   3979,
+   3979
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "6cc58fc8f5ef",
+   "6cc58fc8f5ef"
+  ],
+  "t1_garble": [],
+  "dt_cold": 80.3
+ },
+ "multi": {
+  "t0_identical": false,
+  "hashes": [
+   "3f1b89ea6203",
+   "b502cc89a619",
+   "b502cc89a619"
+  ],
+  "content_hashes": [
+   "5ec0917c1b88",
+   "5938c848d962",
+   "5938c848d962"
+  ],
+  "garble": {
+   "cold": [
+    "REP-LOOP"
+   ],
+   "rehit": [
+    "REP-LOOP"
+   ],
+   "rehit2": [
+    "REP-LOOP"
+   ]
+  },
+  "finish": [
+   "length",
+   "length",
+   "length"
+  ],
+  "prompt_tok": 3442,
+  "chars": [
+   4111,
+   4124,
+   4124
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "c26a5cb7fb6f",
+   "c26a5cb7fb6f"
+  ],
+  "t1_garble": [],
+  "dt_cold": 75.6
+ },
+ "simple": {
+  "t0_identical": true,
+  "hashes": [
+   "c01e5824b6f7",
+   "c01e5824b6f7",
+   "c01e5824b6f7"
+  ],
+  "content_hashes": [
+   "97c0a75b7976",
+   "97c0a75b7976",
+   "97c0a75b7976"
+  ],
+  "garble": {
+   "cold": [
+    "REP-LOOP"
+   ],
+   "rehit": [
+    "REP-LOOP"
+   ],
+   "rehit2": [
+    "REP-LOOP"
+   ]
+  },
+  "finish": [
+   "length",
+   "length",
+   "length"
+  ],
+  "prompt_tok": 53,
+  "chars": [
+   7399,
+   7399,
+   7399
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "c0578f7729a6",
+   "c0578f7729a6"
+  ],
+  "t1_garble": [],
+  "dt_cold": 70.3
+ },
+ "VERDICT": "CORRUPTION_SIGNAL"
+}
