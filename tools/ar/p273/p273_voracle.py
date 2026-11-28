@@ -73,6 +73,23 @@ import torch
 from vllm_gaudi.xpu.patches.mx_kv.triton_mx_decode import mx_decode
 from vllm_gaudi.xpu.patches.mx_kv.triton_mx_store import mx_store
 from vllm_gaudi.xpu.patches.mx_kv.native_decode import mx_decode_native
+from vllm_gaudi.xpu.patches.mx_kv.mx_layout import slot_bytes as _engine_slot_bytes
+
+
+def slot_bytes(fmt: str, d: int) -> int:
+    """The ENGINE's own slot law (mx_layout.py) — never re-derived here.
+    The 2026-11-28 first rig run banked 16/16 FAIL with every cell
+    poisoned by THIS harness re-deriving the pitch from memory
+    (2*(k+d/2)+2*ng = 784/528/784 vs the engine's 2d+2ng / d+2ng /
+    3d/2+2ng = 528/272/400 @ D=256): mx_decode INFERS the format from
+    the slot width (a bare next() over the true widths -> StopIteration
+    on any unknown pitch; triton/pc/store REFUSED) and a 528-byte
+    mxfp4 cache masqueraded as mxfp8 (garbage reads -> NONFINITE).  The
+    engine's telemetry proves the law: served MXKV native strides
+    4224/2176/3200 at Hk 8 = 528/272/400.  Arg-order shim (engine
+    speaks slot_bytes(d, fmt); this harness's call sites speak
+    (fmt, d))."""
+    return _engine_slot_bytes(d, fmt)
 
 # the banked r268c pool shapes: (D, page, Hk) per pool class
 GEOMETRIES = {
@@ -80,11 +97,6 @@ GEOMETRIES = {
     "glob128": {"d": 512, "bs": 128, "hk": 2},
 }
 POISON = b"\xff"
-
-
-def slot_bytes(fmt: str, d: int) -> int:
-    k = d // 2 if fmt == "mxfp4" else d
-    return 2 * (k + d // 2) + 2 * (d // 32)
 
 
 def _fill_one(cache, blk, t, h, fmt, d, ng, tok, head):
@@ -251,6 +263,11 @@ def main() -> int:
                 cache, bt, sl_t, q = build_cell(fmt, d, bs, hk, sl, seed)
                 scale = 1.0 / math.sqrt(d)
                 res: dict[str, object] = {}
+                # pitch telemetry: the slot width IS the format-inference
+                # key on every engine arm (mx_decode infers fmt from
+                # cache.shape[-1]) — bank it per cell so a drifted harness
+                # pitch is visible in the log, not just a StopIteration
+                res["slot"] = cache.shape[-1]
                 ok = True
 
                 a_ref = ref_attention(cache, bt, sl, q, fmt, d)
