@@ -1,0 +1,177 @@
+{
+ "results": [
+  {
+   "cell": "slide64/mxk8v4/s11",
+   "ok": true,
+   "metrics": {
+    "slot": 400,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "wheelW": "NONFINITE",
+    "wheelTW": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "slide64/mxk8v4/s29",
+   "ok": true,
+   "metrics": {
+    "slot": 400,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "wheelW": "NONFINITE",
+    "wheelTW": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "slide64/mxfp4/s11",
+   "ok": true,
+   "metrics": {
+    "slot": 272,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "wheelW": "NONFINITE",
+    "wheelTW": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "slide64/mxfp4/s29",
+   "ok": true,
+   "metrics": {
+    "slot": 272,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "wheelW": "NONFINITE",
+    "wheelTW": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "slide64/mxfp8/s11",
+   "ok": true,
+   "metrics": {
+    "slot": 528,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "wheelW": "NONFINITE",
+    "wheelTW": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "slide64/mxfp8/s29",
+   "ok": true,
+   "metrics": {
+    "slot": 528,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "wheelW": "NONFINITE",
+    "wheelTW": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "slide64/store-mxk8v4",
+   "ok": true,
+   "metrics": {
+    "store_vs_raw": 0.11158481240272522
+   }
+  },
+  {
+   "cell": "slide64/store-mxfp8",
+   "ok": true,
+   "metrics": {
+    "store_vs_raw": 0.034649889916181564
+   }
+  },
+  {
+   "cell": "glob128/mxk8v4/s11",
+   "ok": true,
+   "metrics": {
+    "slot": 800,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "glob128/mxk8v4/s29",
+   "ok": true,
+   "metrics": {
+    "slot": 800,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "glob128/mxfp4/s11",
+   "ok": true,
+   "metrics": {
+    "slot": 544,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "glob128/mxfp4/s29",
+   "ok": true,
+   "metrics": {
+    "slot": 544,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "glob128/mxfp8/s11",
+   "ok": true,
+   "metrics": {
+    "slot": 1056,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "glob128/mxfp8/s29",
+   "ok": true,
+   "metrics": {
+    "slot": 1056,
+    "triton": 0.0,
+    "wheel": "NONFINITE",
+    "wheelT": 0.0,
+    "pc": "NONFINITE=POISON-READ (control fired)"
+   }
+  },
+  {
+   "cell": "glob128/store-mxk8v4",
+   "ok": true,
+   "metrics": {
+    "store_vs_raw": 0.11175810545682907
+   }
+  },
+  {
+   "cell": "glob128/store-mxfp8",
+   "ok": true,
+   "metrics": {
+    "store_vs_raw": 0.029289742931723595
+   }
+  }
+ ],
+ "fails": 0
+}
