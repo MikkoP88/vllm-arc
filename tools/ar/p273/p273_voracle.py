@@ -7,48 +7,58 @@ The r271 cert30 gate banked the FIRST lawful-posture gemma mxk8v4 leg
 died 400-nan; state_stability first-hit 'HEALTH our our our...' with a
 clean re-hit) while its uniform-lane siblings m8g (all-e4m3) and m4g
 (all-e2m1) ran GREEN on the same posture -- so the untested surface is
-the k8v4 COMBINATION (wide e4m3 K reg-copy + narrow e2m1 V dtile-walk,
-v_off=132) and the shipped native wheel (in-image .so c20ca755, which
-is NOT the rig kit tree's current build c901127c).  This oracle names
-the diverger offline on identical bytes, before any boot or .so-swap
-talk:
+the k8v4 COMBINATION (wide e4m3 K + narrow e2m1 V at v_off 132/400/800)
+in BOTH serving paths, and the shipped native wheel (in-image .so
+c20ca755, NOT the rig kit tree's current build c901127c).  This oracle
+names the diverger offline on identical bytes, before any boot or
+.so-swap talk.
 
-  synthetic mxk8v4 caches at BOTH gemma pool geometries (slide page 64
-  D=128 / glob page 128 D=256; Hk parametrizable from the mkg serve
-  log's MXKV-native-call lines), patterned bytes with every e2m1 nibble
-  class covered (incl. the r225 subnormal band), block tables crossing
-  pages, never-written slots POISONED 0xFF (a wrong-address read
-  surfaces as unmistakable junk/inf, not accidental zeros -- the
-  stale-buffer canary law), and a THREE-way compare on identical inputs:
+Geometries = the banked r268c pool shapes, not stand-ins:
+  slide64: D=256, Hk=8,  page 64  (slide pool (2240,64,8,528) @ fp8)
+  glob128: D=512, Hk=2,  page 128 (glob pool (2240,128,2,1056) @ fp8)
+The engine routes slide layers to the NATIVE wheel (windowed masked
+twin, W=1024) and full-attention layers to the TRITON decoder -- the
+oracle exercises both, per fmt (mxk8v4 + mxfp4/mxfp8 controls):
 
-    A_triton  our in-tree fixed Triton decoder (mx_decode, the r269
-              bytes -- the certified reference)
-    A_wheel   the native wheel (mx_decode_native, fmt=mxk8v4),
-              windowless AND windowed (the masked twin -- gemma's real
-              windowed route)
-    A_ref     a pure-torch dequant of the SAME bytes + fp32 attention
-              (the independent reference; e2m1 per the r225 law:
-              subnormal = m*0.5, no implicit bit)
+  A_triton   our r269-fixed Triton decoder (mx_decode, certified ref)
+  A_wheel    the native wheel windowless; A_wheelW the WINDOWED twin
+             (slide geometry only -- the masked twin's supported class)
+  A_ref      pure-torch dequant of the SAME bytes + fp32 attention
+             (e2m1 per the r225 law: subnormal = m*0.5, no implicit bit)
+  PC         positive control: mx_decode with an EXPLICITLY WRONG page
+             (64 on the 128-paged glob / 128 on the 64-paged slide)
+             MUST diverge -- the r268c signature reproduced on demand.
+             A silent PC proves the cells cannot see address-class bugs
+             and invalidates the harness (probe-mode-canary law).
+  STORE      a store-side bug evades A_ref (it reads the same wrong
+             bytes), so the store cell closes that hole: mx_store
+             patterned fp32 K/V into a poisoned cache, then
+             ref-attention over the STORED bytes vs fp32 attention over
+             the RAW K/V (loose band -- the compare rides e2m1/e4m3
+             quantization error by construction).
 
-  CONTROL cells (the probe-mode-canary law -- the harness must prove
-  itself on engine-proven lanes before its k8v4 verdicts mean
-  anything): the same cells re-built as mxfp4 (engine-green on m4g) and
-  mxfp8 (engine-green on m8g) layouts; a control FAIL invalidates the
-  harness, not the wheel.
+Never-written slots are POISONED 0xFF (wrong-address reads surface as
+unmistakable junk, not accidental zeros -- stale-buffer-canary law);
+block tables are sparse non-identity (used blocks at odd indices, so a
+block-index slip reads poison, not neighbor payload) and cross pages;
+e2m1 payloads walk every nibble class incl. the subnormal band.
 
-Gates per cell: outputs finite; wheel-vs-triton and wheel-vs-ref
-rel-err under the band (deterministic same-bytes inputs -- structural
-divergence is O(1), unmistakable); prints one VORACLE line per cell and
-P273_VORACLE_PASS/FAIL.  Runs INSIDE the certified image (the in-image
-.so is the arm under test):
+Gates: decode cells -- finite outputs, triton/wheel windowless/windowed
+vs ref rel-err under --band (structural divergence is O(1) on
+deterministic same-bytes inputs); PC must FAIL.  A wheel arm that
+REFUSES (raises) marks the cell FAIL -- unproven is not pass (the mkg
+boot served, so the real geometry is accepted; a refusal means my cell
+params drifted and must be fixed before conclusions).
 
+Runs INSIDE the certified image (the in-image .so is the arm under
+test):
   docker run --rm --device /dev/dri -v $PWD:/w <img> \
-      /opt/venv/bin/python /w/p273_voracle.py [--cells ...] [--out f]
-
-Exit 0 = every cell clean (the mkg defect is NOT the wheel's k8v4
-decode -- go trace the engine routing); nonzero = the diverging cells
-are printed with their arms (the wheel is named; compare against the
-kit-built .so next).
+      /opt/venv/bin/python /w/p273_voracle.py [--cells slide64,glob128]
+                                             [--out f]
+Exit 0 = every cell clean: the mkg defect is NOT a static k8v4
+decode/store bug on either path -> trace the engine routing next.
+Nonzero = the diverging cells are printed with their arms: the path is
+named -> compare the kit-built .so (same-kit rebuild+swap law).
 """
 from __future__ import annotations
 
@@ -60,16 +70,16 @@ from pathlib import Path
 
 import torch
 
-# ------------------------------------------------------------------ #
-# in-tree arms (the certified reference bytes)                        #
-# ------------------------------------------------------------------ #
 from vllm_gaudi.xpu.patches.mx_kv.triton_mx_decode import mx_decode
+from vllm_gaudi.xpu.patches.mx_kv.triton_mx_store import mx_store
 from vllm_gaudi.xpu.patches.mx_kv.native_decode import mx_decode_native
 
-FMT_SLOT = {"mxfp8": 264, "mxfp4": 136, "mxk8v4": 200}  # slot_bytes(D=128)
-FMT_SLOT_D256 = {"mxfp8": 528, "mxfp4": 280, "mxk8v4": 400}  # slot_bytes(D=256)
-N_GROUPS = 4  # D=128; 8 at D=256
-E2M1 = [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]  # +sign at nibble bit 3
+# the banked r268c pool shapes: (D, page, Hk) per pool class
+GEOMETRIES = {
+    "slide64": {"d": 256, "bs": 64, "hk": 8},
+    "glob128": {"d": 512, "bs": 128, "hk": 2},
+}
+POISON = b"\xff"
 
 
 def slot_bytes(fmt: str, d: int) -> int:
@@ -77,219 +87,284 @@ def slot_bytes(fmt: str, d: int) -> int:
     return 2 * (k + d // 2) + 2 * (d // 32)
 
 
-def build_cell(fmt: str, d: int, block_size: int, hk: int, sl: int,
-               nb: int, seed: int, poison: bytes = b"\xff"):
-    """One synthetic cell. cache [nb, block_size, hk, slot]; q [1, hk, d].
-    sl tokens of REAL payload across ceil(sl/block_size) blocks; every
-    other block slot is poison. bt row lists the used blocks; causal
-    limit = sl."""
-    torch.manual_seed(seed)
-    slot = slot_bytes(fmt, d)
-    ng = d // 32
-    cache = torch.full((nb, block_size, hk, slot), int.from_bytes(poison, "little"),
-                      dtype=torch.uint8, device="xpu")
-    nblocks_used = (sl + block_size - 1) // block_size
-    assert nblocks_used <= nb, "cell needs more blocks than allocated"
-    bt = torch.zeros((1, nb), dtype=torch.int32, device="xpu")
-    # a sparse, non-identity block assignment: used blocks land at odd
-    # indices so a block-index slip reads POISON, not neighbor payload
-    used = [2 * i + 1 for i in range(nblocks_used)]
-    assert used[-1] < nb
-    bt[0, :nblocks_used] = torch.tensor(used, dtype=torch.int32)
-    for b_i, blk in enumerate(used):
-        for t in range(block_size):
-            tok = b_i * block_size + t
-            if tok >= sl:
-                break
-            for h in range(hk):
-                _fill_one(cache, blk, t, h, fmt, d, ng, tok, h, seed)
-    q = torch.randn(1, hk, d, dtype=torch.bfloat16, device="xpu")
-    return cache, bt, torch.tensor([sl], dtype=torch.int32, device="xpu"), q
-
-
-def _fill_one(cache, blk, t, h, fmt, d, ng, tok, head, seed):
-    off = (blk * cache.stride(0) + t * cache.stride(1)
-           + h * cache.stride(2))
+def _fill_one(cache, blk, t, h, fmt, d, ng, tok, head):
+    off = blk * cache.stride(0) + t * cache.stride(1) + h * cache.stride(2)
     row = cache.view(-1)
     k4 = fmt == "mxfp4"
     v4 = fmt in ("mxfp4", "mxk8v4")
-    # K payload: e2m1 nibbles walk 0..15; e4m3 bytes walk a mild ramp
-    if k4:
+    if k4:  # e2m1 K payload: nibbles walk 0..15; scales e8m0=127 (1.0)
         nib = torch.arange(d, dtype=torch.int64) % 16
-        payload = (nib[0::2] | (nib[1::2] << 4)).to(torch.uint8)
-        row[off:off + d // 2] = payload.to("xpu")
+        row[off:off + d // 2] = (
+            nib[0::2] | (nib[1::2] << 4)).to(torch.uint8).to("xpu")
         row[off + d // 2:off + d // 2 + ng] = torch.full(
-            (ng,), 127, dtype=torch.uint8, device="xpu")  # scale 1.0
-    else:
-        payload = (torch.arange(d, dtype=torch.int64) * 2 % 251).to(torch.uint8)
-        row[off:off + d] = payload.to("xpu")
+            (ng,), 127, dtype=torch.uint8, device="xpu")
+    else:  # e4m3 K payload: a mild byte ramp; scales 1.0
+        row[off:off + d] = (
+            torch.arange(d, dtype=torch.int64) * 2 % 251).to(torch.uint8).to("xpu")
         row[off + d:off + d + ng] = torch.full(
             (ng,), 127, dtype=torch.uint8, device="xpu")
     v_off = (d // 2 if k4 else d) + ng
-    if v4:
-        # every nibble class incl. subnormals (1,3,5,7 have ee==0)
+    if v4:  # e2m1 V: every nibble class incl. subnormals; scales 0.5
         nib = (torch.arange(d, dtype=torch.int64) * 7 + head) % 16
-        payload = (nib[0::2] | (nib[1::2] << 4)).to(torch.uint8)
-        row[off + v_off:off + v_off + d // 2] = payload.to("xpu")
+        row[off + v_off:off + v_off + d // 2] = (
+            nib[0::2] | (nib[1::2] << 4)).to(torch.uint8).to("xpu")
         row[off + v_off + d // 2:off + v_off + d // 2 + ng] = torch.full(
-            (ng,), 126, dtype=torch.uint8, device="xpu")  # scale 0.5
-    else:
-        payload = (torch.arange(d, dtype=torch.int64) * 3 % 251).to(torch.uint8)
-        row[off + v_off:off + v_off + d] = payload.to("xpu")
+            (ng,), 126, dtype=torch.uint8, device="xpu")
+    else:  # e4m3 V payload; scales 0.5
+        row[off + v_off:off + v_off + d] = (
+            torch.arange(d, dtype=torch.int64) * 3 % 251).to(torch.uint8).to("xpu")
         row[off + v_off + d:off + v_off + d + ng] = torch.full(
             (ng,), 126, dtype=torch.uint8, device="xpu")
 
 
-def ref_attention(cache, bt, sl, q, fmt: str, d: int) -> torch.Tensor:
-    """Pure-torch dequant of the same bytes + fp32 attention. e2m1 per
-    the r225 law (subnormal = m*0.5 -- NO implicit bit); e4m3 via the
-    torch float8 view; scales exp2(code-127)."""
+def build_cell(fmt, d, bs, hk, sl, seed):
+    """cache [nb, bs, hk, slot] 0xFF-poisoned; sl tokens of real payload
+    at ODD block indices crossing pages; q [1, hk, d] fp32."""
+    torch.manual_seed(seed)
+    slot = slot_bytes(fmt, d)
+    ng = d // 32
+    nb = 2 * ((sl + bs - 1) // bs) + 3
+    cache = torch.full((nb, bs, hk, slot), int.from_bytes(POISON, "little"),
+                       dtype=torch.uint8, device="xpu")
+    used = [2 * i + 1 for i in range((sl + bs - 1) // bs)]
+    bt = torch.zeros((1, nb), dtype=torch.int32, device="xpu")
+    bt[0, :len(used)] = torch.tensor(used, dtype=torch.int32)
+    for b_i, blk in enumerate(used):
+        for t in range(bs):
+            tok = b_i * bs + t
+            if tok >= sl:
+                break
+            for h in range(hk):
+                _fill_one(cache, blk, t, h, fmt, d, ng, tok, h)
+    q = torch.randn(1, hk, d, dtype=torch.float32, device="xpu")
+    return cache, bt, torch.tensor([sl], dtype=torch.int32, device="xpu"), q
+
+
+def _dequant_e2m1(nib: int) -> float:
+    e = (nib & 0x6) >> 1
+    m = nib & 0x1
+    mag = m * 0.5 if e == 0 else math.ldexp(1.0 + 0.5 * m, e - 1)
+    return -mag if nib & 0x8 else mag
+
+
+def _attn(k_rows, v_rows, q, sl, hk, d) -> torch.Tensor:
+    """k/v rows [sl, hk, d] fp32 cpu; q [1, hk, d] fp32 cpu -> [hk, d]."""
+    k = torch.tensor(k_rows, dtype=torch.float32).view(sl, hk, d)
+    v = torch.tensor(v_rows, dtype=torch.float32).view(sl, hk, d)
+    out = torch.zeros(hk, d)
+    for h in range(hk):
+        logits = (q[0, h] @ k[:, h, :].T) / math.sqrt(d)
+        out[h] = torch.softmax(logits, dim=-1) @ v[:, h, :]
+    return out
+
+
+def ref_attention(cache, bt, sl, q, fmt, d) -> torch.Tensor:
+    """Pure-torch dequant of the cache bytes (the SAME bytes every arm
+    reads) + fp32 attention. e2m1 per the r225 law; e4m3 via the torch
+    float8 view; scales exp2(code-127)."""
     ng = d // 32
     k4 = fmt == "mxfp4"
     v4 = fmt in ("mxfp4", "mxk8v4")
-    nb, block_size, hk, slot = cache.shape
+    nb, bs, hk, slot = cache.shape
+    assert slot == slot_bytes(fmt, d)
     cpu = cache.cpu()
     bt_c = bt[0].cpu().tolist()
-    k_rows, v_rows = [], []
+    q_c = q.cpu().float()
+    k_rows: list[list[float]] = []
+    v_rows: list[list[float]] = []
     for tok in range(sl):
-        blk = bt_c[tok // block_size]
-        t = tok % block_size
+        blk = bt_c[tok // bs]
+        t = tok % bs
         for h in range(hk):
             b = cpu[blk, t, h].tolist()
-            def dequant_e2m1(nib: int) -> float:
-                e = (nib & 0x6) >> 1
-                m = nib & 0x1
-                mag = m * 0.5 if e == 0 else math.ldexp(1.0 + 0.5 * m, e - 1)
-                return -mag if nib & 0x8 else mag
-            def group_scales(base: int, slot_bytes_: list[int] = b) -> list[float]:
-                return [math.ldexp(1.0, slot_bytes_[base + i] - 127)
+
+            def group_scales(base: int, slot_b: list[int] = b) -> list[float]:
+                return [math.ldexp(1.0, slot_b[base + i] - 127)
                         for i in range(ng)]
+
             if k4:
                 ks = group_scales(d // 2)
-                elems = [dequant_e2m1((b[i // 2] >> (4 * (i % 2))) & 0xF)
+                elems = [_dequant_e2m1((b[i // 2] >> (4 * (i % 2))) & 0xF)
                          for i in range(d)]
             else:
                 ks = group_scales(d)
-                raw = bytes(b[:d])
-                elems = list(torch.tensor(list(raw), dtype=torch.uint8)
+                elems = list(torch.tensor(list(bytes(b[:d])), dtype=torch.uint8)
                              .view(torch.float8_e4m3fn).float().tolist())
             k_rows.append([elems[i] * ks[i // 32] for i in range(d)])
             v_off = (d // 2 if k4 else d) + ng
             if v4:
-                vs = [math.ldexp(1.0, b[v_off + d // 2 + i] - 127)
-                      for i in range(ng)]
-                velems = [dequant_e2m1((b[v_off + i // 2] >> (4 * (i % 2))) & 0xF)
-                          for i in range(d)]
+                vs = group_scales(v_off + d // 2)
+                velems = [_dequant_e2m1(
+                    (b[v_off + i // 2] >> (4 * (i % 2))) & 0xF)
+                    for i in range(d)]
             else:
-                vs = [math.ldexp(1.0, b[v_off + d + i] - 127) for i in range(ng)]
-                vraw = bytes(b[v_off:v_off + d])
-                velems = list(torch.tensor(list(vraw), dtype=torch.uint8)
-                              .view(torch.float8_e4m3fn).float().tolist())
+                vs = group_scales(v_off + d)
+                velems = list(torch.tensor(
+                    list(bytes(b[v_off:v_off + d])), dtype=torch.uint8)
+                    .view(torch.float8_e4m3fn).float().tolist())
             v_rows.append([velems[i] * vs[i // 32] for i in range(d)])
-    k = torch.tensor(k_rows, dtype=torch.float32).view(sl, hk, d)
-    v = torch.tensor(v_rows, dtype=torch.float32).view(sl, hk, d)
-    qc = q.cpu().float()  # [1, hk, d]
-    out = torch.zeros(hk, d)
-    for h in range(hk):
-        kh = k[:, h, :]  # [sl, d]
-        vh = v[:, h, :]
-        logits = (qc[0, h] @ kh.T) / math.sqrt(d)
-        p = torch.softmax(logits, dim=-1)
-        out[h] = p @ vh
-    return out
+    return _attn(k_rows, v_rows, q_c, sl, hk, d)
 
 
 def rel_err(a: torch.Tensor, b: torch.Tensor) -> float:
-    num = (a - b).abs().max().item()
-    den = b.abs().max().item() + 1e-9
-    return num / den
+    return ((a - b).abs().max() / (b.abs().max() + 1e-9)).item()
+
+
+def _try_arm(name, fn, results):
+    """Run one arm; a raise marks FAIL-unproven (never a silent skip)."""
+    try:
+        out = fn()
+    except Exception as e:  # noqa: BLE001 -- the refusal IS the evidence
+        results[name] = f"REFUSED:{type(e).__name__}"
+        return False, None
+    if not torch.isfinite(out).all():
+        results[name] = "NONFINITE"
+        return False, out
+    results[name] = None  # filled by the caller vs ref
+    return True, out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--cells", default="slide64,glob128",
-                    help="comma list: slide64 glob128 (per-fmt controls auto-run)")
+    ap.add_argument("--cells", default="slide64,glob128")
     ap.add_argument("--band", type=float, default=0.05,
-                    help="rel-err gate (structural divergence is O(1))")
-    ap.add_argument("--hk", type=int, default=2)
-    ap.add_argument("--window", type=int, default=1024,
-                    help="windowed twin arm W (gemma slide W)")
+                    help="decode-arm rel-err gate vs ref")
+    ap.add_argument("--store-band", type=float, default=0.35,
+                    help="store-cell gate (rides e2m1/e4m3 quant error)")
+    ap.add_argument("--window", type=int, default=1024)
     ap.add_argument("--out", help="optional JSON results path")
     args = ap.parse_args()
 
-    have_xpu = torch.xpu.is_available() if hasattr(torch, "xpu") else False
-    if not have_xpu:
+    if not (hasattr(torch, "xpu") and torch.xpu.is_available()):
         print("P273_NO_XPU (run inside the certified image)")
         return 2
 
-    geometries = {
-        # fmt -> (D, block_size) pairs per pool; slide D=128 page 64,
-        # glob D=256 page 128 (engine two-pool geometry; Hk from the
-        # mkg serve log's MXKV-native-call lines, default 2)
-        "slide64": (128, 64),
-        "glob128": (256, 128),
-    }
-    results = []
+    all_results = []
     n_fail = 0
     for geo in args.cells.split(","):
-        d, bs = geometries[geo]
+        g = GEOMETRIES[geo]
+        d, bs, hk = g["d"], g["bs"], g["hk"]
+        sl = bs + bs // 2 + 17  # crosses pages: >1 page, not a multiple
         for fmt in ("mxk8v4", "mxfp4", "mxfp8"):
-            # sl crosses pages: 1.5 pages on slide, 1.25 on glob
-            sl = bs + bs // 2 + 17
-            nb = 4 * ((sl + bs - 1) // bs) + 2
             for seed in (11, 29):
                 tag = f"{geo}/{fmt}/s{seed}"
-                cache, bt, sl_t, q = build_cell(fmt, d, bs, args.hk, sl, nb, seed)
-                # NaN-poison the arms' own buffers is not possible (the
-                # kernels allocate outputs); finite-check does that job.
-                a_tr = mx_decode(q, cache, bt, sl_t, 1.0 / math.sqrt(d))
-                out_tr = a_tr.float().cpu()
-                cache2 = cache.clone()
-                bt2, sl2 = bt.clone(), sl_t.clone()
-                q2 = q.clone()
-                a_wh = mx_decode_native(q2, cache2, bt2, sl2, 1.0 / math.sqrt(d),
-                                        int(sl_t.max()), fmt)
-                out_wh = a_wh.float().cpu()
-                a_ww = mx_decode_native(q.clone(), cache.clone(), bt.clone(),
-                                        sl_t.clone(), 1.0 / math.sqrt(d),
-                                        int(sl_t.max()), fmt,
-                                        sliding_window=args.window)
-                out_ww = a_ww.float().cpu()
-                a_ref = ref_attention(cache, bt, int(sl), q, fmt, d)
-                cells = {}
+                cache, bt, sl_t, q = build_cell(fmt, d, bs, hk, sl, seed)
+                scale = 1.0 / math.sqrt(d)
+                res: dict[str, object] = {}
                 ok = True
-                for name, out in (("triton", out_tr), ("wheel", out_wh),
-                                  ("wheelW", out_ww)):
-                    if not torch.isfinite(out).all():
-                        cells[name] = "NONFINITE"
-                        ok = False
-                    else:
-                        cells[name] = rel_err(out[0] if out.dim() == 3 else out,
-                                              a_ref)
-                        if cells[name] > args.band:
-                            ok = False
-                cells["triton_vs_wheel"] = rel_err(
-                    out_tr[0] if out_tr.dim() == 3 else out_tr,
-                    out_wh[0] if out_wh.dim() == 3 else out_wh)
-                if cells["triton_vs_wheel"] > args.band:
+
+                a_ref = ref_attention(cache, bt, sl, q, fmt, d)
+
+                good, out = _try_arm(
+                    "triton",
+                    lambda q=q, ca=cache, bt=bt, sl_t=sl_t, sc=scale:
+                        mx_decode(q, ca, bt, sl_t, sc).float().cpu(),
+                    res)
+                if good:
+                    res["triton"] = rel_err(out[0], a_ref)
+                    ok = ok and res["triton"] <= args.band
+                else:
                     ok = False
+
+                good, out = _try_arm(
+                    "wheel",
+                    lambda q=q, ca=cache, bt=bt, sl_t=sl_t, sc=scale, fmt=fmt:
+                        mx_decode_native(q.clone(), ca.clone(), bt.clone(),
+                                         sl_t.clone(), sc, int(sl_t.max()),
+                                         fmt).float().cpu(),
+                    res)
+                if good:
+                    res["wheel"] = rel_err(out[0], a_ref)
+                    ok = ok and res["wheel"] <= args.band
+                else:
+                    ok = False
+
+                if geo == "slide64":  # the masked twin's supported class
+                    good, out = _try_arm(
+                        "wheelW",
+                        lambda q=q, ca=cache, bt=bt, sl_t=sl_t, sc=scale,
+                              fmt=fmt, w=args.window:
+                            mx_decode_native(q.clone(), ca.clone(), bt.clone(),
+                                             sl_t.clone(), sc, int(sl_t.max()),
+                                             fmt, sliding_window=w).float().cpu(),
+                        res)
+                    if good:
+                        res["wheelW"] = rel_err(out[0], a_ref)
+                        ok = ok and res["wheelW"] <= args.band
+                    else:
+                        ok = False
+
+                # positive control: the WRONG page must diverge (r268c
+                # signature on demand). A quiet PC = harness blind.
+                wrong_page = 64 if bs == 128 else 128
+                good, out = _try_arm(
+                    "pc",
+                    lambda q=q, ca=cache, bt=bt, sl_t=sl_t, sc=scale,
+                          wp=wrong_page:
+                        mx_decode(q, ca, bt, sl_t, sc,
+                                  block_size=wp).float().cpu(),
+                    res)
+                if good:
+                    res["pc"] = rel_err(out[0], a_ref)
+                    ok = ok and res["pc"] > args.band
+                else:
+                    ok = False  # an unprovable PC is a blind harness
+
                 verdict = "PASS" if ok else "FAIL"
                 if not ok:
                     n_fail += 1
-                print(f"VORACLE {verdict} {tag} " +
-                      " ".join(f"{k}={v:.4f}" if isinstance(v, float) else
-                               f"{k}={v}" for k, v in cells.items()))
-                results.append({"cell": tag, "ok": ok,
-                                "metrics": {k: (v if isinstance(v, str) else
-                                                round(v, 6))
-                                            for k, v in cells.items()}})
+                print(f"VORACLE {verdict} {tag} " + " ".join(
+                    f"{k}={v:.4f}" if isinstance(v, float) else f"{k}={v}"
+                    for k, v in res.items()))
+                all_results.append({"cell": tag, "ok": ok,
+                                    "metrics": {k: (round(v, 6) if
+                                                    isinstance(v, float) else v)
+                                                for k, v in res.items()}})
+
+        # STORE cell per geometry (k8v4 + one control fmt), one seed:
+        for fmt in ("mxk8v4", "mxfp8"):
+            tag = f"{geo}/store-{fmt}"
+            torch.manual_seed(11)
+            raw_k = torch.randn(sl, hk, d, dtype=torch.float32,
+                                device="xpu") * 0.5
+            raw_v = torch.randn(sl, hk, d, dtype=torch.float32,
+                                device="xpu") * 0.5
+            used = [2 * i + 1 for i in range((sl + bs - 1) // bs)]
+            nb = 2 * len(used) + 3
+            slot = slot_bytes(fmt, d)
+            cache = torch.full((nb, bs, hk, slot),
+                               int.from_bytes(POISON, "little"),
+                               dtype=torch.uint8, device="xpu")
+            tok_block = torch.tensor([used[i // bs] for i in range(sl)],
+                                     dtype=torch.int32, device="xpu")
+            tok_pos = torch.tensor([i % bs for i in range(sl)],
+                                   dtype=torch.int32, device="xpu")
+            q = torch.randn(1, hk, d, dtype=torch.float32, device="xpu")
+            try:
+                got_fmt = mx_store(raw_k, raw_v, cache, tok_block, tok_pos)
+                assert got_fmt == fmt
+                bt = torch.zeros((1, nb), dtype=torch.int32, device="xpu")
+                bt[0, :len(used)] = torch.tensor(used, dtype=torch.int32)
+                out_stored = ref_attention(cache, bt, sl, q, fmt, d)
+                out_raw = _attn(raw_k.cpu().tolist(), raw_v.cpu().tolist(),
+                                q.cpu(), sl, hk, d)
+                err = rel_err(out_stored, out_raw)
+                ok = err <= args.store_band
+            except Exception as e:  # noqa: BLE001 -- refusal = evidence
+                err, ok = f"REFUSED:{type(e).__name__}", False
+            if not ok:
+                n_fail += 1
+            print(f"VORACLE {'PASS' if ok else 'FAIL'} {tag} store_vs_raw={err}")
+            all_results.append({"cell": tag, "ok": bool(ok),
+                                "metrics": {"store_vs_raw": err}})
+
     print(f"P273_VORACLE {'PASS' if n_fail == 0 else 'FAIL'} "
-          f"cells={len(results)} fails={n_fail}")
+          f"cells={len(all_results)} fails={n_fail}")
     if args.out:
         out = Path(args.out)
         out.parent.mkdir(parents=True, exist_ok=True)
         with open(out, "w", newline="\n") as fh:  # p139 newline law
-            json.dump({"results": results, "fails": n_fail}, fh, indent=1)
+            json.dump({"results": all_results, "fails": n_fail}, fh, indent=1)
         print(f"wrote {out}")
     return 0 if n_fail == 0 else 1
 
