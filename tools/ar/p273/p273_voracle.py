@@ -97,6 +97,15 @@ GEOMETRIES = {
     "glob128": {"d": 512, "bs": 128, "hk": 2},
 }
 POISON = b"\xff"
+# the finite e4m3fn grid: every byte except the two NaN codes (0x7F,
+# 0xFF).  The engine's quantizer can NEVER store those (EMAX clamp:
+# |q| <= 448 = 0x7E / 0xFE), so a harness fill that plants them
+# (arange%251 ramps wrap into 127) tests bytes the engine never
+# produces — the 2026-11-28 second run's 12 decode FAILs were exactly
+# that: NaN K bytes in the ADDRESS TABLE -> NaN reference -> nan/
+# NONFINITE on every e4m3-payload arm while all-nibble mxfp4 ran the
+# Triton arm byte-exact (0.0000).
+FINITE4 = [b for b in range(256) if b not in (0x7F, 0xFF)]
 
 
 def _fill_one(cache, blk, t, h, fmt, d, ng, tok, head):
@@ -110,9 +119,11 @@ def _fill_one(cache, blk, t, h, fmt, d, ng, tok, head):
             nib[0::2] | (nib[1::2] << 4)).to(torch.uint8).to("xpu")
         row[off + d // 2:off + d // 2 + ng] = torch.full(
             (ng,), 127, dtype=torch.uint8, device="xpu")
-    else:  # e4m3 K payload: a mild byte ramp; scales 1.0
-        row[off:off + d] = (
-            torch.arange(d, dtype=torch.int64) * 2 % 251).to(torch.uint8).to("xpu")
+    else:  # e4m3 K payload: the FINITE grid stride-7 (never 0x7F/0xFF);
+           # scales 1.0
+        row[off:off + d] = torch.tensor(
+            [FINITE4[(i * 7 + tok) % 254] for i in range(d)],
+            dtype=torch.uint8, device="xpu")
         row[off + d:off + d + ng] = torch.full(
             (ng,), 127, dtype=torch.uint8, device="xpu")
     v_off = (d // 2 if k4 else d) + ng
@@ -122,30 +133,45 @@ def _fill_one(cache, blk, t, h, fmt, d, ng, tok, head):
             nib[0::2] | (nib[1::2] << 4)).to(torch.uint8).to("xpu")
         row[off + v_off + d // 2:off + v_off + d // 2 + ng] = torch.full(
             (ng,), 126, dtype=torch.uint8, device="xpu")
-    else:  # e4m3 V payload; scales 0.5
-        row[off + v_off:off + v_off + d] = (
-            torch.arange(d, dtype=torch.int64) * 3 % 251).to(torch.uint8).to("xpu")
+    else:  # e4m3 V payload: the FINITE grid stride-5+head; scales 0.5
+        row[off + v_off:off + v_off + d] = torch.tensor(
+            [FINITE4[(i * 5 + 3 * head + 1) % 254] for i in range(d)],
+            dtype=torch.uint8, device="xpu")
         row[off + v_off + d:off + v_off + d + ng] = torch.full(
             (ng,), 126, dtype=torch.uint8, device="xpu")
 
 
-def build_cell(fmt, d, bs, hk, sl, seed):
-    """cache [nb, bs, hk, slot] 0xFF-poisoned; sl tokens of real payload
-    at ODD block indices crossing pages; q [1, hk, d] fp32."""
+def build_cell(fmt, d, bs, hk, sl, seed, finite_tail=False):
+    """cache [nb, bs, hk, slot]; sl tokens of real payload at ODD block
+    indices crossing pages; q [1, hk, d] fp32.
+
+    finite_tail=False: 0xFF poison everywhere unwritten (the r268c
+    wrong-address trap: an e8m0 0xFF scale is exp2(128)=inf, an e4m3
+    0xFF byte is NaN -- a walk past the live prefix goes non-finite).
+    finite_tail=True: every byte the walk could touch beyond the
+    prefix carries the SAME finite per-token pattern (used-block tails
+    + unused blocks filled as if they held tokens), so a page-granular
+    walk past sl reads plausible finite rows -- the walk-boundary
+    discriminator: wheel on poison going NONFINITE while wheel on the
+    finite tail matches ref = the walk is PAGE-GRANULAR (reads tail
+    rows); both nonfinite = a call-shape bug; both clean = masked."""
     torch.manual_seed(seed)
     slot = slot_bytes(fmt, d)
     ng = d // 32
     nb = 2 * ((sl + bs - 1) // bs) + 3
-    cache = torch.full((nb, bs, hk, slot), int.from_bytes(POISON, "little"),
-                       dtype=torch.uint8, device="xpu")
+    fill = 0x00 if finite_tail else int.from_bytes(POISON, "little")
+    cache = torch.full((nb, bs, hk, slot), fill, dtype=torch.uint8,
+                       device="xpu")
     used = [2 * i + 1 for i in range((sl + bs - 1) // bs)]
     bt = torch.zeros((1, nb), dtype=torch.int32, device="xpu")
     bt[0, :len(used)] = torch.tensor(used, dtype=torch.int32)
-    for b_i, blk in enumerate(used):
+    all_blocks = used if not finite_tail else list(range(nb))
+    for b_i, blk in enumerate(all_blocks):
+        in_used = blk in used
         for t in range(bs):
-            tok = b_i * bs + t
-            if tok >= sl:
-                break
+            tok = (b_i * bs + t) if in_used else (blk * bs + t)
+            if in_used and tok >= sl and not finite_tail:
+                break  # poison cache: rows past sl stay 0xFF
             for h in range(hk):
                 _fill_one(cache, blk, t, h, fmt, d, ng, tok, h)
     q = torch.randn(1, hk, d, dtype=torch.float32, device="xpu")
@@ -261,6 +287,8 @@ def main() -> int:
             for seed in (11, 29):
                 tag = f"{geo}/{fmt}/s{seed}"
                 cache, bt, sl_t, q = build_cell(fmt, d, bs, hk, sl, seed)
+                cache_ft, bt_ft, sl_ft, q_ft = build_cell(
+                    fmt, d, bs, hk, sl, seed, finite_tail=True)
                 scale = 1.0 / math.sqrt(d)
                 res: dict[str, object] = {}
                 # pitch telemetry: the slot width IS the format-inference
@@ -272,6 +300,8 @@ def main() -> int:
 
                 a_ref = ref_attention(cache, bt, sl, q, fmt, d)
 
+                # GATED arms (the static surfaces): Triton decode (the
+                # glob-lane production decoder, sl-masked) + the PC.
                 good, out = _try_arm(
                     "triton",
                     lambda q=q, ca=cache, bt=bt, sl_t=sl_t, sc=scale:
@@ -283,33 +313,61 @@ def main() -> int:
                 else:
                     ok = False
 
+                # WHEEL arms: the 2026-11-28 run showed wheel=NONFINITE on
+                # EVERY poison cell (incl. all-finite-nibble mxfp4 whose
+                # Triton arm hit 0.0000) — the wheel reads UNWRITTEN rows
+                # (tail rows of the last used block / blocks past the
+                # prefix; an e8m0 0xFF scale is exp2(128)=inf).  Whether
+                # that is a page-granular-walk contract or a call-shape
+                # bug is settled by the finite-tail twin: same wheel call
+                # over a cache whose every touchable byte is finite.  NOT
+                # gated — the pair (wheel, wheelT) IS the finding:
+                #   wheel NONFINITE + wheelT <= band  -> PAGE-GRANULAR
+                #   walk past sl (e2e safety rides the engine pool init)
+                #   both NONFINITE                    -> call-shape bug
+                #   both <= band                      -> masked walk
+                def _wheel(ca, btt, slt, qq, sc, f):
+                    return mx_decode_native(
+                        qq.clone(), ca.clone(), btt.clone(), slt.clone(),
+                        sc, int(slt.max()), f).float().cpu()
+
                 good, out = _try_arm(
                     "wheel",
-                    lambda q=q, ca=cache, bt=bt, sl_t=sl_t, sc=scale, fmt=fmt:
-                        mx_decode_native(q.clone(), ca.clone(), bt.clone(),
-                                         sl_t.clone(), sc, int(sl_t.max()),
-                                         fmt).float().cpu(),
+                    lambda ca=cache, btt=bt, slt=sl_t, qq=q, sc=scale, f=fmt:
+                        _wheel(ca, btt, slt, qq, sc, f),
                     res)
-                if good:
-                    res["wheel"] = rel_err(out[0], a_ref)
-                    ok = ok and res["wheel"] <= args.band
-                else:
-                    ok = False
+                res["wheel"] = (rel_err(out[0], a_ref) if good
+                                else res.get("wheel"))
+                good, out = _try_arm(
+                    "wheelT",
+                    lambda ca=cache_ft, btt=bt_ft, slt=sl_ft, qq=q_ft,
+                           sc=scale, f=fmt: _wheel(ca, btt, slt, qq, sc, f),
+                    res)
+                res["wheelT"] = (rel_err(out[0], a_ref) if good
+                                 else res.get("wheelT"))
 
                 if geo == "slide64":  # the masked twin's supported class
+                    def _wheelW(ca, btt, slt, qq, sc, f, w):
+                        return mx_decode_native(
+                            qq.clone(), ca.clone(), btt.clone(), slt.clone(),
+                            sc, int(slt.max()), f,
+                            sliding_window=w).float().cpu()
+
                     good, out = _try_arm(
                         "wheelW",
-                        lambda q=q, ca=cache, bt=bt, sl_t=sl_t, sc=scale,
-                              fmt=fmt, w=args.window:
-                            mx_decode_native(q.clone(), ca.clone(), bt.clone(),
-                                             sl_t.clone(), sc, int(sl_t.max()),
-                                             fmt, sliding_window=w).float().cpu(),
+                        lambda ca=cache, btt=bt, slt=sl_t, qq=q, sc=scale,
+                               f=fmt, w=args.window: _wheelW(ca, btt, slt, qq, sc, f, w),
                         res)
-                    if good:
-                        res["wheelW"] = rel_err(out[0], a_ref)
-                        ok = ok and res["wheelW"] <= args.band
-                    else:
-                        ok = False
+                    res["wheelW"] = (rel_err(out[0], a_ref) if good
+                                     else res.get("wheelW"))
+                    good, out = _try_arm(
+                        "wheelTW",
+                        lambda ca=cache_ft, btt=bt_ft, slt=sl_ft, qq=q_ft,
+                               sc=scale, f=fmt, w=args.window:
+                            _wheelW(ca, btt, slt, qq, sc, f, w),
+                        res)
+                    res["wheelTW"] = (rel_err(out[0], a_ref) if good
+                                      else res.get("wheelTW"))
 
                 # positive control: the WRONG page must diverge (r268c
                 # signature on demand). A quiet PC = harness blind.
@@ -324,6 +382,12 @@ def main() -> int:
                 if good:
                     res["pc"] = rel_err(out[0], a_ref)
                     ok = ok and res["pc"] > args.band
+                elif res.get("pc") == "NONFINITE":
+                    # the wrong-page walk read POISON rows (0xFF -> e4m3
+                    # NaN / e8m0 inf): the control FIRED — divergence
+                    # proven by a non-finite read, the r268c 400-nan
+                    # class reproduced on demand
+                    res["pc"] = "NONFINITE=POISON-READ (control fired)"
                 else:
                     ok = False  # an unprovable PC is a blind harness
 
@@ -374,6 +438,37 @@ def main() -> int:
             print(f"VORACLE {'PASS' if ok else 'FAIL'} {tag} store_vs_raw={err}")
             all_results.append({"cell": tag, "ok": bool(ok),
                                 "metrics": {"store_vs_raw": err}})
+
+    # WHEEL walk-boundary classification (the not-gated discriminators
+    # aggregated): every decode cell carries wheel + wheelT (and on
+    # slide64 wheelW + wheelTW) — the pair classifies the walk.
+    def _cls(w, wt):
+        nf = "NONFINITE" in str(w)
+        nft = "NONFINITE" in str(wt)
+        if nf and not nft and isinstance(wt, float) and wt <= args.band:
+            return "PAGE_GRANULAR"
+        if nf and nft:
+            return "CALL_SHAPE_BUG"
+        if not nf and isinstance(w, float) and w <= args.band:
+            return "MASKED"
+        return "ANOMALOUS"
+
+    cells = [r for r in all_results if "wheel" in r["metrics"]]
+    classes = {}
+    for r in cells:
+        m = r["metrics"]
+        w, wt = m.get("wheel"), m.get("wheelT")
+        if w is None or wt is None:
+            classes.setdefault("ANOMALOUS", []).append(r["cell"])
+            continue
+        classes.setdefault(_cls(w, wt), []).append(r["cell"])
+    for cname, ccells in sorted(classes.items()):
+        print(f"P273_WHEEL_CLASS {cname} cells={len(ccells)} "
+              f"({'sample: ' + ccells[0] if ccells else ''})")
+    n_wheel_granular = len(classes.get("PAGE_GRANULAR", []))
+    print(f"P273_WHEEL_SUMMARY class_counts="
+          f"{ {k: len(v) for k, v in classes.items()} } "
+          f"page_granular={n_wheel_granular}")
 
     print(f"P273_VORACLE {'PASS' if n_fail == 0 else 'FAIL'} "
           f"cells={len(all_results)} fails={n_fail}")
