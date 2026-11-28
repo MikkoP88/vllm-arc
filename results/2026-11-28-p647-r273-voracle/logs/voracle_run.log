@@ -1,0 +1,21 @@
+R273_ORACLE_ENV ld=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib ze=0,1 p=0
+VORACLE PASS slide64/mxk8v4/s11 slot=400 triton=0.0000 wheel=NONFINITE wheelT=0.0000 wheelW=NONFINITE wheelTW=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS slide64/mxk8v4/s29 slot=400 triton=0.0000 wheel=NONFINITE wheelT=0.0000 wheelW=NONFINITE wheelTW=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS slide64/mxfp4/s11 slot=272 triton=0.0000 wheel=NONFINITE wheelT=0.0000 wheelW=NONFINITE wheelTW=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS slide64/mxfp4/s29 slot=272 triton=0.0000 wheel=NONFINITE wheelT=0.0000 wheelW=NONFINITE wheelTW=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS slide64/mxfp8/s11 slot=528 triton=0.0000 wheel=NONFINITE wheelT=0.0000 wheelW=NONFINITE wheelTW=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS slide64/mxfp8/s29 slot=528 triton=0.0000 wheel=NONFINITE wheelT=0.0000 wheelW=NONFINITE wheelTW=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS slide64/store-mxk8v4 store_vs_raw=0.11158481240272522
+VORACLE PASS slide64/store-mxfp8 store_vs_raw=0.034649889916181564
+VORACLE PASS glob128/mxk8v4/s11 slot=800 triton=0.0000 wheel=NONFINITE wheelT=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS glob128/mxk8v4/s29 slot=800 triton=0.0000 wheel=NONFINITE wheelT=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS glob128/mxfp4/s11 slot=544 triton=0.0000 wheel=NONFINITE wheelT=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS glob128/mxfp4/s29 slot=544 triton=0.0000 wheel=NONFINITE wheelT=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS glob128/mxfp8/s11 slot=1056 triton=0.0000 wheel=NONFINITE wheelT=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS glob128/mxfp8/s29 slot=1056 triton=0.0000 wheel=NONFINITE wheelT=0.0000 pc=NONFINITE=POISON-READ (control fired)
+VORACLE PASS glob128/store-mxk8v4 store_vs_raw=0.11175810545682907
+VORACLE PASS glob128/store-mxfp8 store_vs_raw=0.029289742931723595
+P273_WHEEL_CLASS PAGE_GRANULAR cells=12 (sample: slide64/mxk8v4/s11)
+P273_WHEEL_SUMMARY class_counts={'PAGE_GRANULAR': 12} page_granular=12
+P273_VORACLE PASS cells=16 fails=0
+wrote /bank/voracle_results.json
