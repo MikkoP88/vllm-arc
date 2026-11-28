@@ -1,0 +1,4 @@
+NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp4 — legal + byte-exact since the r249 interop (P-H4 posture-aware gate); r176 store tax on cold faces, r249 re-hit win 6.18->1.89 s on warm
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-cert30 id=773543347b51 model=/models/qwen3.8-27b-fp8 (recreated from none)
+5ae6bc6c2fdc1451c7a1f62bd84c67ec4c77a25cb59b51016e7f4ee509d01b66
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert30 name=arc-c30 model=/models/qwen3.8-27b-fp8 served=qwen3.8-27b-fp8 quant=fp8 qcfg= graph=1 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 fp8=1 xgc=0 tmpl=__qwen_default__ rp=<qwen3> tp=<qwen3_coder> port=8000 18:41:24

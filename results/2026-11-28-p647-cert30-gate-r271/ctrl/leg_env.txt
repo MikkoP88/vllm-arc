@@ -1,0 +1,2 @@
+leg=ctrl image=vllm-arc:v0.30.0-b70-cert30 served=qwen3.8-27b-fp8 fullsuite=0
+env=[ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1]
