@@ -12,6 +12,63 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## r280–r283 — the cert31 battery, the ramble classification, and the amended verdict: ATTRACTOR, NOT CORRUPTION → CERT_CUT_ALLOWED (2026-11-29)
+
+The full eleven-leg battery on the candidate
+`vllm-arc:v0.30.0-b70-cert31` (fork_sha e6d87de9, the r278
+windowed-Triton in-tree landing) closed **10/11 GREEN with every
+corruption-objective face green on all four Law-11 named lanes**
+(m8g/m4g/mkg/lmc) — the disc faces entered the battery as a stage and
+came out **red=0 on 24/24 cells, t0_clean=True** on every gemma MX
+lane: both MX-KV defects are dead at battery scale on the cut image.
+The single RED was the compare face: m4g/simple + mkg/simple flagged
+REP-LOOP where the native g0 control was clean under the classifier's
+short-cycle rule.
+
+**r281** (PR #223) closed the disposition gap: the batteries bank no
+raw generations, so the evidence leg replayed the exact longprobe simple
+ride twice per lane, hash-pinned to the battery bytes (CAPTURE_SHA_OK
+×4, deterministic ×4, g0 == m8g byte-identical), and banked the raw
+rambles + the classifier's own window census. The classification call:
+**ATTRACTOR, NOT CORRUPTION** — all four lanes, the g0 native control
+included, run the same conversational-echo attractor on this ride
+(the model answers the prompt correctly, then hallucinates
+`<start_of_turn>user` re-asking it, 12–13 echo turn-pairs to
+finish=length); the m4g/mkg delta is the cycle period/grid-stability,
+not the disease; the reasoning channel is empty on all four lanes
+(not think-spam); the rambles are hash-deterministic across both
+rides and both images — a state corruption drifts, an attractor
+reproduces exactly.
+
+**r283** lands the consequence: the battery gate's `gemma_compare()`
+gains the **attractor-class amendment** — a NEW REP-LOOP mode on a
+degenerate finish=length ride is dispositioned informational, not a
+failed check, when the lane's corruption-objective faces are green in
+the same bank, the r281 census bank carries the pinned deterministic
+content-channel captures for the lane AND the g0 baseline, and the
+baseline itself flags REP-LOOP on its own classes. Any missing
+condition leaves the flag a failed check (fail-loud by negative
+control: missing census bank → the original RED; doctored think-spam
+shape → per-lane fallback to FAIL). The amended verdict replayed on
+the rig's authoritative banks (pure banked-evidence recomputation —
+the compare python extracted from the amended gate so the rule lives
+in one place; oracle: 12 unchanged compare lines byte-match the
+banked `gemma_compare.txt`) prints
+
+```
+R264_CERT_PRECONDITION gemma_mx+lmcache=[ m8g:GREEN m4g:GREEN
+  mkg:GREEN lmc:GREEN ] rest=[ gref:GREEN g0:GREEN compare:GREEN
+  ctrl:GREEN m8q:GREEN m4q:GREEN mkq:GREEN ] gate_fail=0 -> CERT_CUT_ALLOWED
+```
+
+— the certificate precondition is satisfied on the candidate; the
+cert31 close-out (tag + release + the docs currency sweep) follows.
+The r280 battery bank, the r281 census bank, and the r283 amended
+verdict bank carry the full evidence chain:
+[`results/2026-11-29-p647-cert31-battery-r280/`](results/2026-11-29-p647-cert31-battery-r280/),
+[`results/2026-11-29-p647-r281-ramble/`](results/2026-11-29-p647-r281-ramble/),
+[`results/2026-11-29-p647-r283-amended/`](results/2026-11-29-p647-r283-amended/).
+
 ## r282-docs — gemma-skin reproduce-block correction + the repo-wide attribution-note removal (2026-11-29)
 
 Deep-sweep pass enforcing the gemma skin directive across every tracked
