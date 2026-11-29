@@ -57,3 +57,26 @@ DEFECTS THE ORACLE CAUGHT AND FIXED (recorded for the method):
      -- all UNTRACKED additions, zero tracked bank bytes touched,
      deleted exactly and the bank re-verified clean by git status
      before the correct-argv rerun. Bank immutability holds.
+
+ADDENDUM — the completion-ladder section (same increment, second oracle):
+
+  The full-run MX solo ladders (kvm*/gkv* lanes, gold + warm at every
+  banked rung -- the owner's law names the gkv ladders explicitly)
+  gained a rendered home: r287_solo_ladder() (glob-discovered rungs
+  from the completion bank) + _r287_ladder_section() (flag-on +
+  data-gated "## The r287 completion ladder -- solo gold + warm
+  (cert31)" table in BOTH KV reports).
+
+  ORACLE re-run (flag-off): HEAD regen vs post-change flag-off regen
+  on the identical historical argv -> diff -r EMPTY, 210/210
+  byte-identical (the section is flag-gated: absent flag-off).
+
+  NEGATIVE + POSITIVE CONTROLS: flag-on with the r286 record bank as
+  the stand-in argv[1] -> the section is data-gated ABSENT (the
+  stand-in holds no MX cells -- only the era prose mentions render);
+  the same run with a synthetic kvm4 cell (one real 8K face JSON from
+  the r286 qf3 dir) -> the table renders exactly: lane/context/gold
+  TTFT/gold decode columns populated (4.34 s / 93.3 tok/s), warm
+  columns dashing where no twin exists.
+
+  ast.parse clean; pinned ruff (v0.11.7) All checks passed.

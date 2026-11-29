@@ -2899,6 +2899,59 @@ def per_config_report(banks, out, cfg, date):
 
 # ------------------------------------------------------------- KV report
 
+def r287_solo_ladder(b138, cell):
+    """The completion bank's full solo ladder for a lane (completion
+    law): sorted [(ctx, gold_face|None, warm_face|None)] over every
+    banked rung (glob-discovered, so the rung set is what the battery
+    measured, not what a static list predates). Empty when the
+    completion bank holds the lane at all (flag-off or absent)."""
+    if not (R287 and b138 and b138.ok):
+        return []
+    out = []
+    for p in sorted(glob.glob(os.path.join(
+            b138.path or "", cell,
+            "p138_face_{}_c*_t0.0.json".format(cell)))):
+        m = re.search(r"_c(\d+)_t0\.0\.json$", p)
+        if not m:
+            continue
+        c = int(m.group(1))
+        out.append((c, ctx_face(b138, cell, c), warm_face(b138, cell, c)))
+    return out
+
+
+def _r287_ladder_section(banks, lanes, L):
+    """Render the completion-ladder section (flag-on + data-gated):
+    per MX lane, the full banked rung set as solo gold + warm rows.
+    Appends the section when any lane carries a completion-bank
+    ladder; returns the (possibly extended) line list."""
+    b138 = banks[0] if banks else None
+    rows = []
+    for lab, cell in lanes:
+        for c, f, w in r287_solo_ladder(b138, cell):
+            rows.append([lab, "{}K".format(c // 1024),
+                         ttft_fmt(f["ttft_s"]) if f else "-",
+                         "{:.1f}".format(f["decode_tps"]) if f else "-",
+                         ttft_fmt(w["ttft_s"]) if w else "-",
+                         ("hit" if w["cache_hit"] else "miss")
+                         if w else "-"])
+    if not rows:
+        return L
+    L += ["## The r287 completion ladder — solo gold + warm (cert31)",
+          "",
+          "The completion law re-measured the MX lanes as full SOLO "
+          "ladders on the certified image: every banked rung as a gold "
+          "cold face plus its byte-identical prefix-cached warm twin "
+          "(the /metrics counter deltas banked in each face JSON prove "
+          "the hit). This is the current-era ladder; the concurrency "
+          "grids in the sections above ride the r241/r240b-era banks "
+          "until the r288 conc battery re-measures them on cert31.",
+          "",
+          md_table(["Lane", "Context", "TTFT gold (s)", "Decode gold (tok/s)",
+                    "TTFT warm (s)", "Cache proof"], rows),
+          ""]
+    return L
+
+
 def in_completion_bank(banks, cell):
     """True when the completion bank (argv[1] under P139_R287) holds the
     cell -- i.e. the cell was re-measured by the r287 battery on the
@@ -3304,6 +3357,7 @@ def kv_report(banks, out, date):
     _mx_conc_charts(b139, MX_Q_CELLS,
                     (1024, 8192, 32768, 65536, 131072), ch, "qwen fp8 k3",
                     "mxq_agg", L)
+    L = _r287_ladder_section(banks, MX_Q_CELLS, L)
 
     # ------------------------------------------------------------ fp8-vs charts
     L += ["## FP8 versus the alternatives — the comparison in one place",
@@ -4027,6 +4081,8 @@ def gemma_kv_report(banks, out, date):
     # MX aggregate-vs-conc charts (the {1,2,4,8} ladder as a picture)
     _mx_conc_charts(b139, MX_G_CELLS, (1024, 8192, 32768), ch,
                     "gemma online-fp8", "mxg_agg", L)
+    # the r287 completion ladder (gkv lanes serving on cert31)
+    L = _r287_ladder_section(banks, MX_G_CELLS, L)
     # pool bars
     L += ["### Gemma KV pool by dtype — the capacity axis",
           ""]
