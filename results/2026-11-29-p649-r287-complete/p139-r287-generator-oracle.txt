@@ -1,0 +1,59 @@
+LAW-10 ORACLE — the P139_R287 generator update (p139_report.py, 2026-11-29)
+=============================================================================
+
+REFACTOR (flag-off must be byte-identical to pre-change):
+
+  A (pre-change): git show HEAD:tools/ar/p139/p139_report.py
+     python .r290_base/p139_head.py \
+       results/2026-11-24-p647-r240-reports \
+       results/2026-11-25-p647-r241-mxkv-lmcfree \
+       .r290_a \
+       results/2026-11-24-p647-r240b-conc \
+       results/2026-11-24-p647-r240c-gemma128k 2026-11-25
+
+  B (post-change, flag OFF -- P139_R287 unset):
+     python tools/ar/p139/p139_report.py \
+       results/2026-11-24-p647-r240-reports \
+       results/2026-11-25-p647-r241-mxkv-lmcfree \
+       .r290_b \
+       results/2026-11-24-p647-r240b-conc \
+       results/2026-11-24-p647-r240c-gemma128k 2026-11-25
+
+  diff -r .r290_a .r290_b  ->  EMPTY (rc=0, 0 lines)
+  ORACLE_OK byte-identical 210/210 files (10 report md + README +
+  METHODOLOGY + 198 charts).
+
+  The historical bank set is the shipped one (r240 solo bank at
+  argv[1], r241 override BEFORE r240b in the conc order so cell_owner
+  gives the LMC-free bank the kvm cells, r240c annex last) -- the same
+  inputs the shipped docs/reports tree was generated from.
+
+SMOKE (flag ON, code-path proof, run before the r287 bank landed):
+
+  P139_R287=1 python tools/ar/p139/p139_report.py \
+    results/2026-11-29-p649-r286-qwen-record \
+    results/2026-11-25-p647-r241-mxkv-lmcfree \
+    .r290_c \
+    results/2026-11-24-p647-r240b-conc \
+    results/2026-11-24-p647-r240c-gemma128k 2026-11-29
+
+  207 files, no errors. With the r286 record bank standing in as
+  argv[1]: the KV table gains the TTFT-warm column (all-dash -- the
+  r286 bank carries no warm twins), the qf3 solo columns read the r286
+  cert31 faces (4.34 s / 93.3 tok/s @ 8K), the c8 columns keep their
+  conc owners, the kvm notes carry the r287 completion suffix, the
+  era prose + cert31 Engine rows render, and non-completion cells
+  (gkv_auto16, kvfp8/kvauto131 legacy faces) fall through to their
+  legacy banks.
+
+DEFECTS THE ORACLE CAUGHT AND FIXED (recorded for the method):
+
+  1. The first README edit left {{1,2,3,4,8}} double-braced in a
+     string that no longer receives .format() (HEAD rendered it
+     single via the shared .format(date)) -- caught by the A/B diff,
+     fixed to {1,2,3,4,8}, re-run, clean.
+  2. A mis-slotted oracle invocation (out-dir in a bank slot) wrote
+     13 report files + charts/ INTO results/2026-11-24-p647-r240b-conc/
+     -- all UNTRACKED additions, zero tracked bank bytes touched,
+     deleted exactly and the bank re-verified clean by git status
+     before the correct-argv rerun. Bank immutability holds.

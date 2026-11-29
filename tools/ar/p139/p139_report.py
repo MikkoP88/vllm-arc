@@ -42,8 +42,35 @@ import glob
 import json
 import math
 import os
+import re
 import sys
 import contextlib
+
+# ---------------------------------------------------------------- r287 era
+# The completion-bank era (owner directive 2026-11-29): P139_R287=1
+# declares argv[1] to be the r287 completion bank -- the cert31
+# re-measurement: solo GOLD (cold) + WARM twins at every rung, per-boot
+# env census, and the gkv/x-cell ladders that first serve on cert31
+# (post-r278). Under the flag: the bank's solo faces are current-era
+# (they own the solo/temp tables and the kv rows), the x-cell annexes
+# merge from it, and the MX_KV_QWEN solo block (an r240-era posture law
+# about the r138 bank's LMC-forced faces) does not apply to it. Without
+# the flag the generator keeps its historical behavior exactly (the
+# law-10 oracle stays reproducible).
+R287 = os.environ.get("P139_R287", "") == "1"
+# The certified image the banks ran on (header tables + the copyable
+# invocation). Era law: the DEFAULT tracks the flag -- flag-on means
+# the completion bank (cert31) is argv[1], so the docs speak cert31
+# (the main-currency law: latest certified release); flag-off keeps
+# the historical cert28 literal byte-exact so the law-10 flag-off
+# oracle regen matches the pre-change output. P139_IMAGE overrides
+# either (a bank from a different cert).
+IMAGE = os.environ.get(
+    "P139_IMAGE",
+    "vllm-arc:v0.30.0-b70-cert31" if R287
+    else "vllm-arc:v0.30.0-b70-cert28")
+IMG_SHORT = IMAGE.replace("vllm-arc:", "")
+IMG_TAG = IMAGE.rsplit("-", 1)[-1]   # cert31 flag-on / cert28 flag-off
 
 QCTX = [1024, 8192, 32768, 65536, 131072]
 GCTX = [1024, 8192, 32768]
@@ -211,6 +238,50 @@ KVDTS_G = [("fp8_e4m3", "gf8",
 # MX face -- see the gkv note strings).
 KV139_G_CELLS = {"gf8", "gkv_auto16", "gkv_m4", "gkv_m8", "gkv_mk"}
 
+# r287 era text (flag-gated: without P139_R287 the historical tuples
+# above stay byte-exact, so the flag-off regen matches the pre-change
+# output -- the law-10 oracle). With the flag the completion bank is
+# argv[1]: its solo ladders are the current-era measurement, the kvm
+# notes gain the re-measurement suffix, and the gkv notes replace
+# their hd512-refusal history with the cert31 fix (the r278
+# windowed-Triton reroute, PR #217).
+R287_KVM_SUFFIX = ("; the r287 completion ladder re-measures all five "
+                   "rungs gold + warm on cert31")
+R287_GKV_NOTES = {
+    "gkv_m4":
+        "MX KV on gemma: e2m1 data + E8M0 scales; the r240b-era hd512 "
+        "decode fatal is FIXED on cert31 (the r278 windowed-Triton "
+        "reroute, PR #217) -- the r287 completion ladder re-measures "
+        "the full rung set on the certified image",
+    "gkv_m8":
+        "MX KV on gemma: e4m3 data + E8M0 scales; the r240b-era hd512 "
+        "decode fatal is FIXED on cert31 (the r278 windowed-Triton "
+        "reroute) -- the r287 completion ladder measures it at maxlen "
+        "65536 (1K-64K); 128K is the maxlen refusal class for this pool",
+    "gkv_mk":
+        "mixed MX KV on gemma: e4m3 K + e2m1 V; the r240b-era hd512 "
+        "decode fatal is FIXED on cert31 (the r278 windowed-Triton "
+        "reroute) -- the r287 completion ladder re-measures the full "
+        "rung set on the certified image",
+}
+
+
+def kvdt_entries(entries):
+    """Flag-gated note resolution for the KV tables (see the r287 era
+    comment above). Historical tuples pass through untouched under
+    flag-off; under the flag the kvm MX notes gain the completion-
+    ladder suffix and the gkv MX notes swap to the cert31-fix text."""
+    if not R287:
+        return entries
+    out = []
+    for dt, cell, note in entries:
+        if cell in R287_GKV_NOTES:
+            note = R287_GKV_NOTES[cell]
+        elif cell in ("kvm4", "kvm8", "kvmk"):
+            note += R287_KVM_SUFFIX
+        out.append((dt, cell, note))
+    return out
+
 # banked pool facts where the cell has no parsed posture pool (P6.37 G
 # close-out analysis, results/2026-11-10-p637-reports/kvauto131 etc.)
 POOL_FACTS = {
@@ -279,6 +350,28 @@ def load_face(b138, cell, tag):
 
 def ctx_face(b138, cell, c):
     return load_face(b138, cell, f"{cell}_c{c}_t0.0")
+
+
+def warm_face(b138, cell, c):
+    """The WARM twin of the ctx face (r287 completion law): the
+    byte-identical prompt re-sent on the same boot, so TTFT measures
+    the prefix-cached path instead of a full prefill. None when the
+    bank has no warm twin. The face JSON's own /metrics counter deltas
+    (the `cache` block) prove the hit -- `cache_hit` False means the
+    twin ran but the counters show no served-from-cache tokens (an
+    honest miss, never silently dropped)."""
+    d = load_face(b138, cell, f"{cell}_c{c}_t0.0_warm")
+    if d is None:
+        return None
+    cache = d.get("cache") or {}
+    hits = 0
+    for k in ("prefix_cache_hits", "external_hits"):
+        v = cache.get(k)
+        if isinstance(v, (int, float)):
+            hits += int(v)
+    d["cache_hits"] = hits
+    d["cache_hit"] = hits > 0
+    return d
 
 
 def temp_face(b138, cell, t):
@@ -388,8 +481,11 @@ def solo_face(banks, cell, c):
     tok_per_step, itl_ms_{p50,p90,p99}, src ('r138'|'r139').
     MX_KV_QWEN cells are r138-face-BLOCKED (owner-bank law): their
     r240 solo faces ran the LMC-forced posture (the r241 correction
-    bank supersedes) — only conc-bank faces may source those lanes."""
-    f = None if cell in MX_KV_QWEN else ctx_face(banks[0], cell, c)
+    bank supersedes) — only conc-bank faces may source those lanes.
+    Under P139_R287 the block lifts for banks[0]: the completion bank
+    IS the lawful LMC-free posture (the r287 kvm cells carry no
+    ARC_LMC), so its solo faces are the current-era measurement."""
+    f = None if (cell in MX_KV_QWEN and not R287) else ctx_face(banks[0], cell, c)
     if f:
         f["src"] = "r138"
         return f
@@ -416,8 +512,14 @@ def solo_face(banks, cell, c):
 def pool_of(banks, cell):
     """KV pool tokens from the cell's banked posture echo, else POOL_FACTS.
     Owner-aware: the owning bank's posture labels the value (the r241
-    override bank outranks the confounded r240b/r240 solo banks)."""
-    for b in owner_banks(banks, cell):
+    override bank outranks the confounded r240b/r240 solo banks). Under
+    P139_R287 the completion bank (argv[1]) gets ABSOLUTE precedence:
+    its fresh cert31 boot postures are the current-era pools, and it
+    never wins cell_owner (a solo-face bank loses to any conc bank),
+    so it is checked first, explicitly."""
+    chain = ([banks[0]] if (R287 and banks and banks[0].ok)
+             else []) + owner_banks(banks, cell)
+    for b in chain:
         p = b.file(cell, "posture.txt")
         if not p:
             continue
@@ -428,14 +530,15 @@ def pool_of(banks, cell):
                     if v > 0:
                         # source label from the supplying bank's dir name
                         # (2026-11-24-p647-r240b-conc -> r240b; the
-                        # legacy p637* banks keep their r138/r139 labels)
+                        # legacy p637* banks keep their r138/r139 labels;
+                        # 2026-11-29-p649-r287-complete -> r287)
                         src = os.path.basename(b.path or "")
                         for pat in ("-reports", "-conc", "-gemma128k",
-                                    "-mxkv-lmcfree"):
+                                    "-mxkv-lmcfree", "-complete"):
                             src = src.replace(pat, "")
                         seg = src.split("-")
                         seg = seg[3:] if len(seg) > 3 else seg
-                        if seg and seg[0] == "p647":
+                        if seg and seg[0] in ("p647", "p649"):
                             seg = seg[1:]
                         src = "-".join(seg) or "banked"
                         src = {"p637b": "r139", "p637": "r138"}.get(src, src)
@@ -1203,8 +1306,8 @@ def config_block(cfg, date):
     lines = []
     lines.append("### Validated invocation (skin-law corrected)\n")
     lines.append("```bash")
-    lines.append("# image vllm-arc:v0.30.0-b70-cert28 ; {} ; TP2 on 2x Arc Pro B70".format(date))
-    lines.append("ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 ARC_NAME=arc-b70 \\")
+    lines.append("# image {} ; {} ; TP2 on 2x Arc Pro B70".format(IMAGE, date))
+    lines.append("ARC_IMAGE={} ARC_NAME=arc-b70 \\".format(IMAGE))
     lines.append(("  {}{} \\".format(kv_flag, env)).replace("  \\ ", " \\")
                  if kv_flag else "  {} \\".format(env))
     lines.append("  bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo")
@@ -1222,7 +1325,7 @@ def config_block(cfg, date):
     lines.append("  -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \\")
     lines.append("  -v ./inductor_cache:/root/.inductor_cache \\")
     lines.append("  -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \\")
-    lines.append("  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c 'sleep infinity'")
+    lines.append("  --entrypoint /bin/bash {} -c 'sleep infinity'".format(IMAGE))
     lines.append("")
     lines.append("# 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]")
     if is_gemma:
@@ -1403,6 +1506,9 @@ def per_config_report(banks, out, cfg, date):
     oc = outcome(banks, cell)
     # solo faces: r138 bank first, r139 n1 faces fill gaps (annex cells)
     faces = {c: solo_face(banks, cell, c) for c in cfg["ctxs"]}
+    # warm twins (r287 completion law): same boot, byte-identical
+    # prompt re-send -- the cached-path TTFT with its hit proof
+    wfaces = {c: warm_face(b138, cell, c) for c in cfg["ctxs"]}
     tfaces = {t: temp_face(b138, cell, t) for t in TEMPS} if cfg["temps"] else {}
     cctxs = conc_ctxs(b139, cell)
     # full chart domain: sweep ctxs plus every solo-measured ctx (the
@@ -1420,6 +1526,33 @@ def per_config_report(banks, out, cfg, date):
     ann = cfg.get("annex")
     if ann:
         apoolm, _aps = pool_of(banks, ann["cell"])
+        # r287 solo-annex merge (completion law): the completion bank
+        # re-runs the x-cell boots as SOLO ladders (gold + warm, no
+        # conc grid) -- its cert31 faces own the annex rungs, so this
+        # runs BEFORE the conc-annex loop and that loop's solo-face
+        # fill becomes a no-op where the completion bank measured the
+        # rung; the rung set comes from the BANKED faces (glob), so a
+        # rung the static CONFIGS list predates (gm4x 64K) still
+        # merges. Era note: the annex disclosure paragraph below
+        # states the same-image-same-quant posture for these points.
+        if R287 and b138.ok:
+            for p in glob.glob(os.path.join(
+                    b138.path or "", ann["cell"],
+                    "p138_face_{}_c*_t0.0.json".format(ann["cell"]))):
+                m = re.search(r"_c(\d+)_t0\.0\.json$", p)
+                if not m:
+                    continue
+                c = int(m.group(1))
+                if c in conc or c in faces:
+                    continue
+                af = ctx_face(b138, ann["cell"], c)
+                if af:
+                    af["src"] = "r138"
+                    faces[c] = af
+                    wf = warm_face(b138, ann["cell"], c)
+                    if wf:
+                        wfaces[c] = wf
+                    annex_ctxs.add(c)
         for c in conc_ctxs(b139, ann["cell"]):
             if c in conc:
                 continue
@@ -1430,7 +1563,10 @@ def per_config_report(banks, out, cfg, date):
             conc[c] = fc
             annex_ctxs.add(c)
             af = _annex_solo_face(b139, ann["cell"], c)
-            if af:
+            # r287 precedence: a rung the completion bank measured
+            # keeps its cert31 solo face (the loop above); the conc
+            # annex only fills rungs r287 never measured
+            if af and c not in faces:
                 faces[c] = af
         if annex_ctxs:
             cctxs = sorted(set(cctxs) | annex_ctxs)
@@ -1465,7 +1601,7 @@ def per_config_report(banks, out, cfg, date):
         ["Precision", cfg["quant"]],
         ["Accelerators", "2x Intel Arc Pro B70 (BMG-G31, 32 GB each, 64 GB total), TP2"],
         ["Host RAM", "64 GB (close-out F posture: --shm-size 16g, 16 GB LMCache CPU tier)"],
-        ["Engine", "vLLM v0.30.0 — vllm-arc fork, image v0.30.0-b70-cert28, XPU graphs"],
+        ["Engine", "vLLM v0.30.0 — vllm-arc fork, image {}, XPU graphs".format(IMG_SHORT)],
         ["KV cache dtype", cfg.get("kvdt", "fp8_e4m3")],
         ["Speculative decoding", cfg["mtp"] + ", probabilistic drafting" if "k3" in cfg["mtp"] else "disabled"],
         ["Max model len", (cfg["env"].split("ARC_MAXLEN=")[1].split()[0]
@@ -1499,13 +1635,18 @@ def per_config_report(banks, out, cfg, date):
             axml = 131072
             if ann and "ARC_MAXLEN=" in ann.get("env", ""):
                 axml = int(ann["env"].split("ARC_MAXLEN=")[1].split()[0])
-            L.append("The {} points in the tables and charts below come from "
-                     "the **{}K annex boot** — same image and quantization "
-                     "posture; the annex section quantifies both boots' "
-                     "agreement at the shared contexts.".format(
-                         ", ".join("{}K".format(c // 1024)
-                                   for c in sorted(annex_ctxs)),
-                         axml // 1024))
+            L.append(("The {} points in the tables and charts below come from "
+                      "the **{}K annex boot** — same image and quantization "
+                      "posture; the annex section quantifies both boots' "
+                      "agreement at the shared contexts."
+                      + (" — r287: the annex points are the completion "
+                         "bank's cert31 solo gold + warm faces; the annex "
+                         "section's conc grids ride the r240c bank "
+                         "(cert28-era, pending the r288 conc battery)"
+                         if R287 else "")).format(
+                             ", ".join("{}K".format(c // 1024)
+                                       for c in sorted(annex_ctxs)),
+                             axml // 1024))
             L.append("")
         L.append("Infrastructure decisions require real performance data. This "
                  "report measures user-facing performance — how many "
@@ -1543,6 +1684,18 @@ def per_config_report(banks, out, cfg, date):
             kf.append(["TTFT, single request",
                        "{} ({}K) → {} ({}K)".format(ttft_fmt(good[firstc]["ttft_s"]), firstc // 1024,
                         ttft_fmt(good[lastc]["ttft_s"]), lastc // 1024)])
+            # warm twins (r287 completion law): the cached-path TTFT at
+            # the ladder's rungs, hit-proved -- the first finding row
+            # with the warm evidence inline
+            wgd = {c: w for c, w in wfaces.items() if w and w["cache_hit"]}
+            if wgd:
+                kf.append(["TTFT warm (prefix-cached twin)",
+                           "{} ({}K) → {} ({}K) — re-sent byte-identical "
+                           "prompts, cache-hit-proved".format(
+                               ttft_fmt(wgd[min(wgd)]["ttft_s"]),
+                               min(wgd) // 1024,
+                               ttft_fmt(wgd[max(wgd)]["ttft_s"]),
+                               max(wgd) // 1024)])
             kf.append(["Peak per-user speed (solo)",
                        "**{:.1f} tok/s** @ {}K ctx ({})".format(peakf["decode_tps"], peakf["ctx"] // 1024,
                         speed_class(peakf["decode_tps"]))])
@@ -1809,40 +1962,72 @@ def per_config_report(banks, out, cfg, date):
                  "technical analysis below separates the two.")
         L.append("")
         rows = []
+        has_warm = any(wfaces.values())
         for c in allctx:
             f = faces.get(c)
+            w = wfaces.get(c)
             c8 = conc.get(c, {}).get(8)
-            rows.append([
+            r = [
                 ctxrow(c),
                 ttft_fmt(f["ttft_s"]) if f else "-",
                 ttft_class(f["ttft_s"]) if f else "-",
+            ]
+            if has_warm:
+                r.append(ttft_fmt(w["ttft_s"]) if w else "-")
+                r.append("hit" if (w and w["cache_hit"]) else
+                         ("miss" if w else "-"))
+            r += [
                 ttft_fmt(c8["ttft_mean_s"]) if _conc_face_ok(c8) else "-",
                 ttft_fmt(c8["ttft_max_s"]) if _conc_face_ok(c8) else "-",
                 ttft_class(c8["ttft_max_s"]) if _conc_face_ok(c8) else "-",
-            ])
-        L.append(md_table(["Context", "Solo (s)", "class",
-                           "@ conc 8 mean (s)", "@ conc 8 worst (s)", "class"],
-                          rows))
+            ]
+            rows.append(r)
+        hdr = ["Context", "Solo (s)", "class"]
+        if has_warm:
+            hdr += ["Warm (s)", "proof"]
+        hdr += ["@ conc 8 mean (s)", "@ conc 8 worst (s)", "class"]
+        L.append(md_table(hdr, rows))
         L.append("")
         L.append("### How responsive is this?")
         L.append("")
         L.append(md_table(["TTFT", "User experience"], TTFT_BANDS))
         L.append("")
-        L.append("> **Caching note.** Every face uses a unique seeded-random "
-                 "prompt — a deliberate cold prefill, the worst case. The "
-                 "certified posture runs prefix caching (LMCache): in "
-                 "production, incremental conversations pay TTFT only for "
-                 "new tokens, which is dramatically faster than these "
-                 "numbers.")
+        if has_warm:
+            L.append("> **Caching note — measured.** Every cold face uses a "
+                     "unique seeded-random prompt (a deliberate full "
+                     "prefill, the worst case); the **Warm** column is its "
+                     "byte-identical re-send on the same boot — TTFT with "
+                     "the prompt KV served from the prefix cache, the "
+                     "production incremental-conversation path. The "
+                     "`proof` column is the face's own /metrics counter "
+                     "delta (`hit` = cached tokens served, banked in every "
+                     "face JSON).")
+        else:
+            L.append("> **Caching note.** Every face uses a unique seeded-random "
+                     "prompt — a deliberate cold prefill, the worst case. The "
+                     "certified posture runs prefix caching (LMCache): in "
+                     "production, incremental conversations pay TTFT only for "
+                     "new tokens, which is dramatically faster than these "
+                     "numbers.")
         L.append("")
+        tt_series_solo = [
+            (cfg["mtp"], [(c, faces[c]["ttft_s"]) if faces.get(c) else (c, None)
+                          for c in sorted(set(cfg["ctxs"]) | annex_ctxs)])]
+        if has_warm:
+            tt_series_solo.append(
+                ("warm (prefix-cached)",
+                 [(c, wfaces[c]["ttft_s"]) if wfaces.get(c) else (c, None)
+                  for c in sorted(set(cfg["ctxs"]) | annex_ctxs)]))
         chart(os.path.join(ch, "{}_ttft.svg".format(slug)),
               "Time to first token vs context length (temperature 0.0, solo)",
-              [(cfg["mtp"], [(c, faces[c]["ttft_s"]) if faces.get(c) else (c, None)
-                             for c in sorted(set(cfg["ctxs"]) | annex_ctxs)])],
+              tt_series_solo,
               "Context length (tokens)", "TTFT (s)", yfmt="{:.1f}",
               hlines=TTFT_HL, label_all=True)
         L.append(img("{}_ttft".format(slug),
-                     "TTFT vs context length (solo) — {}, {}".format(qshort, cfg["mtp"])))
+                     "TTFT vs context length (solo) — {}, {}{}".format(
+                         qshort, cfg["mtp"],
+                         " — gold cold; warm = the byte-identical "
+                         "prefix-cached re-send" if has_warm else "")))
         L.append("")
         tt_series = _solo_fill_n1(
             _conc_ctx_series(conc, fctxs, ns_all, "ttft_mean_s"),
@@ -2298,8 +2483,12 @@ def per_config_report(banks, out, cfg, date):
         if good:
             mixed_src = len({f["src"] for f in good.values()}) > 1
             t1col = any(c in t1ok for c in good)
-            hdr = ["Context", "TTFT (s)", "Prefill (tok/s)", "Decode (tok/s)",
-                   "Tok/step", "ITL p50 (ms)", "ITL p90 (ms)", "ITL p99 (ms)"]
+            dtl_warm = any(wfaces.values())
+            hdr = ["Context", "TTFT (s)"]
+            if dtl_warm:
+                hdr.append("TTFT warm (s)")
+            hdr += ["Prefill (tok/s)", "Decode (tok/s)",
+                    "Tok/step", "ITL p50 (ms)", "ITL p90 (ms)", "ITL p99 (ms)"]
             if t1col:
                 hdr.append("Decode @ t1.0 (tok/s)")
             rows = []
@@ -2309,8 +2498,12 @@ def per_config_report(banks, out, cfg, date):
                 return fmt.format(v) if v is not None else "-"
             for c in _ctx_axis(fctxs):
                 f = faces.get(c)
+                w = wfaces.get(c)
                 r = [ctxrow(c),
-                     _ff(f["ttft_s"], "{:.2f}") if f else "-",
+                     _ff(f["ttft_s"], "{:.2f}") if f else "-"]
+                if dtl_warm:
+                    r.append(_ff(w["ttft_s"], "{:.2f}") if w else "-")
+                r += [
                      (_fmt_comma(f["prefill_tps"])
                       if f and f["prefill_tps"] is not None else "-"),
                      _ff(f["decode_tps"], "{:.1f}") if f else "-",
@@ -2409,6 +2602,13 @@ def per_config_report(banks, out, cfg, date):
                  "holds the boot record.".format(axml, ax["blurb"].capitalize()
                                                  if ax["blurb"][0].islower()
                                                  else ax["blurb"], acell, aoc))
+        if R287:
+            L.append("*Era note (r287): the solo gold + warm points merged "
+                     "into the tables above are the completion bank's "
+                     "cert31 faces for this annex cell; the concurrency "
+                     "grids in this section ride the r240c bank "
+                     "(cert28-era) until the r288 conc battery "
+                     "re-measures them on the certified image.*")
         L.append("")
         ctrl = ax.get("control")
         if ctrl:
@@ -2640,9 +2840,17 @@ def per_config_report(banks, out, cfg, date):
                   ", ".join(f"{c // 1024}K" for c in cctxs)))
     if cfg["temps"]:
         L.append("- Temperature sweep (MTP acceptance): {} at 8K context.".format(", ".join(TEMPS)))
-    L.append("- Prompts: seeded random-token contexts, unique per face and "
-             "per request slot (`p138_face.py` / `p139_conc.py`, tag-seeded) "
-             "— every face is a cold prefill (no prompt-cache hits).")
+    if R287:
+        L.append("- Prompts: seeded random-token contexts, unique per face and "
+                 "per request slot (`p138_face.py` / `p139_conc.py`, tag-seeded) "
+                 "— every GOLD face is a cold prefill (no prefix-cache hits); "
+                 "the WARM twins are the byte-identical re-sends that "
+                 "measure the prefix-cached path (hit-proved by the "
+                 "/metrics counter deltas banked in each face JSON).")
+    else:
+        L.append("- Prompts: seeded random-token contexts, unique per face and "
+                 "per request slot (`p138_face.py` / `p139_conc.py`, tag-seeded) "
+                 "— every face is a cold prefill (no prompt-cache hits).")
     L.append("- Client-side timing on the rig loopback; TTFT includes the "
              "full engine prefill window (at c=1 queue wait ~0; at c=N the "
              "TTFT spread IS the queue+prefill stagger).")
@@ -2665,12 +2873,25 @@ def per_config_report(banks, out, cfg, date):
              "tail.")
     L.append("- Metric definitions, UX bands, use-case thresholds and the "
              "honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).")
-    L.append("- Banks: `results/2026-11-24-p647-r240-reports/` (solo + temperature "
-             "faces, r240) and `results/2026-11-24-p647-r240b-conc/` (concurrency "
-             "faces, r240b){}; tools `tools/ar/p138/p138_face.py`, "
-             "`tools/ar/p139/p139_conc.py`.".format(
-                 " and `results/2026-11-24-p647-r240c-gemma128k/` ({} annex)"
-                 .format(annex_k) if has_annex else ""))
+    if R287:
+        L.append("- Banks: `results/2026-11-29-p649-r287-complete/` "
+                 "(r287, the completion bank: solo gold + warm twins, "
+                 "per-boot master env census), "
+                 "`results/2026-11-24-p647-r240-reports/` (r240 solo + "
+                 "temperature faces), `results/2026-11-24-p647-r240b-conc/`, "
+                 "`results/2026-11-25-p647-r241-mxkv-lmcfree/` (concurrency "
+                 "faces, cert28-era pending the r288 conc battery){}; tools "
+                 "`tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`."
+                 .format(" and `results/2026-11-24-p647-r240c-gemma128k/` "
+                         "({} annex conc grids, cert28-era)"
+                         .format(annex_k) if has_annex else ""))
+    else:
+        L.append("- Banks: `results/2026-11-24-p647-r240-reports/` (solo + temperature "
+                 "faces, r240) and `results/2026-11-24-p647-r240b-conc/` (concurrency "
+                 "faces, r240b){}; tools `tools/ar/p138/p138_face.py`, "
+                 "`tools/ar/p139/p139_conc.py`.".format(
+                     " and `results/2026-11-24-p647-r240c-gemma128k/` ({} annex)"
+                     .format(annex_k) if has_annex else ""))
     L = drop_missing_imgs(L, out)
     with open(os.path.join(out, slug + ".md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
@@ -2678,40 +2899,107 @@ def per_config_report(banks, out, cfg, date):
 
 # ------------------------------------------------------------- KV report
 
+def in_completion_bank(banks, cell):
+    """True when the completion bank (argv[1] under P139_R287) holds the
+    cell -- i.e. the cell was re-measured by the r287 battery on the
+    certified image."""
+    return bool(R287 and banks and banks[0].ok
+                and os.path.isdir(os.path.join(banks[0].path or "", cell)))
+
+
+def kv_solo_face(banks, cell, cv):
+    """Solo face for a KV-table/chart cell. banks[0] first (the r287
+    completion bank under the flag); a miss falls through the later
+    banks in argv order so the refusal cells (kvfp8/kvauto131/kve5m2)
+    keep their measured values when the completion bank displaces the
+    legacy solo bank at banks[0]. MX_KV_QWEN cells never fall through:
+    their legacy solo faces are the LMC-forced r240 postures (the
+    owner-bank law) -- under the flag a rung the completion bank missed
+    is an honest gap, not a fallback to confounded bytes. Flag-off is
+    byte-identical to the historical banks[0]-only read."""
+    f = ctx_face(banks[0], cell, cv)
+    if f is not None or not R287 or cell in MX_KV_QWEN:
+        return f
+    for b in banks[1:]:
+        f = ctx_face(b, cell, cv)
+        if f is not None:
+            return f
+    return None
+
+
 def _kv_solo_rows(banks, entries, ctxs, src139):
-    """Shared row builder: solo + (r139 conc where the cell is an r139 cell)."""
+    """Shared row builder for the KV-dtype tables: solo + (r139 conc
+    where the cell is an r139 cell). Returns (rows, warm_col).
+
+    Under P139_R287 the completion bank (banks[0]) owns the SOLO columns
+    of every cell it re-measured: the gold cold face for TTFT/decode/
+    ITL, its warm twin in the table-wide warm column. A re-measured
+    cell with no face at a rung renders an honest dash there (the rung
+    genuinely cannot serve on the era's posture -- gkv_m8 at 128K is
+    the maxlen refusal class), never a fallback to older-era bytes; a
+    src139 cell the completion bank does not hold (gkv_auto16) keeps
+    its historical conc reads. The @ c8 columns keep their historical
+    owner banks under the flag as well: the conc grids stay r241/r240b-
+    era until the r288 conc battery re-measures them (the era prose in
+    the surrounding section labels this)."""
     b138, b139 = banks[0], banks[1:]
+    warm_col = any(in_completion_bank(banks, cell) and src139(cell)
+                   for _dt, cell, _n in entries)
     rows = []
     for dt, cell, note in entries:
         pool, pool_src = pool_of(banks, cell) if src139(cell) else \
             POOL_FACTS.get(cell, (None, ""))
         for cv in ctxs:
+            core = None
+            wv = "-"
             if src139(cell):
                 d1 = load_conc(b139, cell, cv, 1)
                 d8 = load_conc(b139, cell, cv, 8)
-                if d1 is None and d8 is None:
-                    rows.append([dt, f"{cv // 1024}K", "-", "-", "-", "-", "-",
-                                 _fmt_comma(pool) if pool else "-", note])
-                    continue
                 ia = itl_agg(d1) if _conc_face_ok(d1) else {}
-                rows.append([dt, f"{cv // 1024}K",
-                             ttft_fmt(d1["ttft_mean_s"]) if _conc_face_ok(d1) else "-",
-                             "{:.1f}".format(d1["per_user_mean_tps"]) if _conc_face_ok(d1) else "-",
-                             ("{:.0f}".format(d8["agg_tps_wall"])) if _conc_face_ok(d8) else "-",
-                             ("{:.1f}".format(d8["per_user_mean_tps"])) if _conc_face_ok(d8) else "-",
-                             "{:.1f}".format(ia.get("p50", float("nan"))) if ia else "-",
-                             _fmt_comma(pool) if pool else "-", note])
+                if in_completion_bank(banks, cell):
+                    sf = ctx_face(b138, cell, cv)
+                    wf = warm_face(b138, cell, cv)
+                    if sf is None:
+                        core = [dt, f"{cv // 1024}K", "-", "-", "-", "-", "-",
+                                _fmt_comma(pool) if pool else "-", note]
+                        wv = "-"
+                    else:
+                        core = [dt, f"{cv // 1024}K",
+                                ttft_fmt(sf["ttft_s"]),
+                                "{:.1f}".format(sf["decode_tps"]),
+                                ("{:.0f}".format(d8["agg_tps_wall"]))
+                                if _conc_face_ok(d8) else "-",
+                                ("{:.1f}".format(d8["per_user_mean_tps"]))
+                                if _conc_face_ok(d8) else "-",
+                                "{:.1f}".format(sf["itl_ms_p50"]),
+                                _fmt_comma(pool) if pool else "-", note]
+                        wv = ttft_fmt(wf["ttft_s"]) if wf else "-"
+                elif d1 is None and d8 is None:
+                    core = [dt, f"{cv // 1024}K", "-", "-", "-", "-", "-",
+                            _fmt_comma(pool) if pool else "-", note]
+                else:
+                    core = [dt, f"{cv // 1024}K",
+                            ttft_fmt(d1["ttft_mean_s"]) if _conc_face_ok(d1) else "-",
+                            "{:.1f}".format(d1["per_user_mean_tps"]) if _conc_face_ok(d1) else "-",
+                            ("{:.0f}".format(d8["agg_tps_wall"])) if _conc_face_ok(d8) else "-",
+                            ("{:.1f}".format(d8["per_user_mean_tps"])) if _conc_face_ok(d8) else "-",
+                            "{:.1f}".format(ia.get("p50", float("nan"))) if ia else "-",
+                            _fmt_comma(pool) if pool else "-", note]
             else:
-                f = load_face(b138, cell, f"{cell}_c{cv}_t0.0")
+                f = kv_solo_face(banks, cell, cv)
                 if f is None:
-                    rows.append([dt, f"{cv // 1024}K", "-", "-", "-", "-", "-",
-                                 _fmt_comma(pool) if pool else "-", note])
-                    continue
-                rows.append([dt, f"{cv // 1024}K",
-                             ttft_fmt(f["ttft_s"]), "{:.1f}".format(f["decode_tps"]),
-                             "-", "-", "{:.1f}".format(f["itl_ms_p50"]),
-                             _fmt_comma(pool) if pool else "-", note])
-    return rows
+                    core = [dt, f"{cv // 1024}K", "-", "-", "-", "-", "-",
+                            _fmt_comma(pool) if pool else "-", note]
+                else:
+                    core = [dt, f"{cv // 1024}K",
+                            ttft_fmt(f["ttft_s"]), "{:.1f}".format(f["decode_tps"]),
+                            "-", "-", "{:.1f}".format(f["itl_ms_p50"]),
+                            _fmt_comma(pool) if pool else "-", note]
+            if warm_col:
+                rows.append(core[:3] + [wv] + core[3:])
+            else:
+                rows.append(core)
+    return rows, warm_col
 
 
 # The MX KV lanes on each model (standing directive 2026-11-24: MX KV
@@ -2827,7 +3115,7 @@ def kv_report(banks, out, date):
                        "re-measures the MX lanes LMC-free and supersedes "
                        "r240b on those cells); r240: solo faces for "
                        "fp8/auto/fp8/e5m2 + the MX lanes (qwen)"],
-             ["Engine", "vLLM v0.30.0 — vllm-arc v0.30.0-b70-cert28, TP2"],
+             ["Engine", "vLLM v0.30.0 — vllm-arc {}, TP2".format(IMG_SHORT)],
              ["Companion report",
               "Gemma-4-31B: [gemma-4-31b-kv-cache-dtype]"
               "(gemma-4-31b-kv-cache-dtype.md) — the native MX-KV menu "
@@ -2896,12 +3184,22 @@ def kv_report(banks, out, date):
           "`docs/PATCHES-arc.md` (the mx_kv family), the P6.47 record in "
           "`docs/PERFORMANCE-arc.md`.",
           ""]
-    rows = _kv_solo_rows(banks, KVDTS_Q, (8192, 32768),
-                         lambda c: c in KV139_CELLS)
-    L.append(md_table(["--kv-cache-dtype", "Context", "TTFT solo (s)",
-                       "Decode solo (tok/s)", "Agg @ c8 (tok/s)",
-                       "Per-user @ c8 (tok/s)", "ITL p50 (ms)", "KV pool (tok)",
-                       "Note"], rows))
+    if R287:
+        L += ["The solo and warm columns of this table are the **r287 "
+              "completion ladder** — the cert31 re-measurement (gold "
+              "cold + the byte-identical prefix-cached warm twin, per "
+              "the completion law); the `@ c8` columns still ride the "
+              "r241/r240b conc banks (cert28-era) until the r288 conc "
+              "battery re-measures the grids on the certified image.",
+              ""]
+    rows, kv_warm = _kv_solo_rows(banks, kvdt_entries(KVDTS_Q), (8192, 32768),
+                                  lambda c: c in KV139_CELLS)
+    hdr = ["--kv-cache-dtype", "Context", "TTFT solo (s)"]
+    if kv_warm:
+        hdr.append("TTFT warm (s)")
+    hdr += ["Decode solo (tok/s)", "Agg @ c8 (tok/s)",
+            "Per-user @ c8 (tok/s)", "ITL p50 (ms)", "KV pool (tok)", "Note"]
+    L.append(md_table(hdr, rows))
     L.append("")
 
     # ------------------------------------------------------------ turboquant
@@ -2994,7 +3292,15 @@ def kv_report(banks, out, date):
               "(the grid ends where capacity ends — mxfp4 serves 128K "
               "at n1–n4; mxfp8/mxk8v4 at n1–n2), never unmeasured "
               "coverage:",
-              ""] + mx_lines
+              ""]
+        if R287:
+            L += ["> **Era note (r287).** The grids below ride the r241 "
+                  "conc bank (cert28-era). The r287 completion ladder "
+                  "re-measured the SOLO gold + warm ladders on cert31 — "
+                  "the dtype table above carries them; the conc grids on "
+                  "the certified image are the r288 battery's rung.",
+                  ""]
+        L += mx_lines
     _mx_conc_charts(b139, MX_Q_CELLS,
                     (1024, 8192, 32768, 65536, 131072), ch, "qwen fp8 k3",
                     "mxq_agg", L)
@@ -3026,11 +3332,20 @@ def kv_report(banks, out, date):
             for cv in (8192, 32768):
                 v = None
                 if cell in KV139_CELLS:
-                    d = load_conc(b139, cell, cv, 8 if agg else 1)
-                    if _conc_face_ok(d):
-                        v = d[met]
+                    # r287: the solo series reads the completion bank's
+                    # gold faces; the c8 aggregate keeps its conc owner
+                    # (r241/r240b-era until the r288 conc battery)
+                    if in_completion_bank(banks, cell) and not agg:
+                        f = ctx_face(b138, cell, cv)
+                        if f:
+                            v = (f["ttft_s"] if met == "ttft_mean_s"
+                                 else f["decode_tps"])
+                    else:
+                        d = load_conc(b139, cell, cv, 8 if agg else 1)
+                        if _conc_face_ok(d):
+                            v = d[met]
                 else:
-                    f = load_face(b138, cell, f"{cell}_c{cv}_t0.0")
+                    f = kv_solo_face(banks, cell, cv)
                     if f:
                         v = (f["ttft_s"] if met == "ttft_mean_s"
                              else f["decode_tps"] if not agg else None)
@@ -3273,7 +3588,7 @@ def gemma_kv_report(banks, out, date):
                        "`gkv_m8x64` banked the native MX grids but "
                        "zero faces served, and `gm8x`/`gkv_m8x131` "
                        "bank the 8-bit 128K refusals"],
-             ["Engine", "vLLM v0.30.0 — vllm-arc v0.30.0-b70-cert28, TP2"],
+             ["Engine", "vLLM v0.30.0 — vllm-arc {}, TP2".format(IMG_SHORT)],
              ["Date", date]]),
          "",
          "The gemma-side answer to the question the qwen report asks "
@@ -3329,12 +3644,25 @@ def gemma_kv_report(banks, out, date):
               "engine-level, same law as qwen",
               "refuses at boot"]]),
          ""]
-    g_rows = _kv_solo_rows(banks, KVDTS_G, (8192, 32768),
-                           lambda c: c in KV139_G_CELLS)
-    L.append(md_table(["--kv-cache-dtype", "Context", "TTFT solo (s)",
-                       "Decode solo (tok/s)", "Agg @ c8 (tok/s)",
-                       "Per-user @ c8 (tok/s)", "ITL p50 (ms)", "KV pool (tok)",
-                       "Note"], g_rows))
+    if R287:
+        L += ["The solo and warm columns of this table are the **r287 "
+              "completion ladder** — the cert31 re-measurement (gold "
+              "cold + the prefix-cached warm twin). On cert31 the native "
+              "MX lanes SERVE: the r278 windowed-Triton reroute (PR #217) "
+              "fixed the r240b-era hd512 first-decode fatal, so the gkv "
+              "rows below carry measured values where the r240b bank "
+              "carried refusals; the `@ c8` columns ride the r240b conc "
+              "bank (its gemma MX grids banked refusals) until the r288 "
+              "conc battery re-measures them.",
+              ""]
+    g_rows, g_warm = _kv_solo_rows(banks, kvdt_entries(KVDTS_G), (8192, 32768),
+                                   lambda c: c in KV139_G_CELLS)
+    ghdr = ["--kv-cache-dtype", "Context", "TTFT solo (s)"]
+    if g_warm:
+        ghdr.append("TTFT warm (s)")
+    ghdr += ["Decode solo (tok/s)", "Agg @ c8 (tok/s)",
+             "Per-user @ c8 (tok/s)", "ITL p50 (ms)", "KV pool (tok)", "Note"]
+    L.append(md_table(ghdr, g_rows))
     L.append("")
 
     # ------------------------------------------------- MX conc sweep (gemma)
@@ -3350,17 +3678,36 @@ def gemma_kv_report(banks, out, date):
         "outside the compiled D=128/256 instantiations) -- every face "
         "of this lane banks as a connection-refused artifact")
     if mx_lines:
-        L += ["## FP8 versus native MX KV — the hd512 refusal (the attempted r240b sweep)",
-              "",
-              "All three native MX lanes were attempted at maxlen 40960 "
-              "(grid {1,2,4,8} at 1K/8K/32K + t1.0 solos). Zero faces "
-              "served — every banked face is the same first-decode "
-              "engine refusal, so the sweep collapses into the "
-              "refusal-summary table below rather than all-dash "
-              "concurrency tables. The pools these lanes banked at "
-              "boot remain real capacity facts (the capacity table "
-              "below) — the lane is refused at decode, not at boot.",
-              ""] + mx_lines
+        if R287:
+            L += ["## FP8 versus native MX KV — the r240b refusal record and the cert31 fix",
+                  "",
+                  "On the r240b image all three native MX lanes were "
+                  "attempted at maxlen 40960 (grid {1,2,4,8} at "
+                  "1K/8K/32K + t1.0 solos) and zero faces served — every "
+                  "banked face the same first-decode engine refusal "
+                  "(head_size 512 outside the compiled D=128/256 "
+                  "instantiations). **Cert31 fixes it**: the r278 "
+                  "windowed-Triton reroute (PR #217) serves gemma's "
+                  "hd512 full-attention layers, and the r287 completion "
+                  "ladder re-measures the lanes SOLO on the certified "
+                  "image — the measured rows in the dtype table above. "
+                  "The conc grids remain the r288 battery's rung; the "
+                  "refusal-summary table below is the r240b-era record, "
+                  "kept as the historical census (the pools it banked "
+                  "at boot remain real capacity facts).",
+                  ""] + mx_lines
+        else:
+            L += ["## FP8 versus native MX KV — the hd512 refusal (the attempted r240b sweep)",
+                  "",
+                  "All three native MX lanes were attempted at maxlen 40960 "
+                  "(grid {1,2,4,8} at 1K/8K/32K + t1.0 solos). Zero faces "
+                  "served — every banked face is the same first-decode "
+                  "engine refusal, so the sweep collapses into the "
+                  "refusal-summary table below rather than all-dash "
+                  "concurrency tables. The pools these lanes banked at "
+                  "boot remain real capacity facts (the capacity table "
+                  "below) — the lane is refused at decode, not at boot.",
+                  ""] + mx_lines
 
     # ------------------------------------------------------------ auto cliff
     L += ["## The `auto` (fp16 KV) boundary",
@@ -3397,7 +3744,15 @@ def gemma_kv_report(banks, out, date):
           "131072, pool 288,972 tokens — boots and serves the full "
           "128K posture (26/26 faces: 28.3 tok/s single-stream decode "
           "@ c131072, TTFT 175.6 s; 40.1 tok/s @ 1K)**: "
-          "[gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md).",
+          "[gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md)."
+          + (" **Cert31 update (r287)**: the hd512 refusal the r240c "
+             "annex banked is FIXED by the r278 windowed-Triton reroute "
+             "(PR #217) — the r287 completion ladder re-measures "
+             "`gkv_m4` and `gkv_mk` as SOLO ladders at maxlen 131072 "
+             "on the certified image, so the native packed-KV lanes now "
+             "serve the 64K/128K rungs too (the KV-dtype table above); "
+             "the all-dash rows below remain the r240c-era refusal "
+             "record." if R287 else ""),
           ""]
     ax_rows = []
     for lab, cell in [("mxfp4 (gkv_m4x)", "gkv_m4x"),
@@ -3641,11 +3996,20 @@ def gemma_kv_report(banks, out, date):
             for cv in (8192, 32768):
                 v = None
                 if cell in KV139_G_CELLS:
-                    d = load_conc(b139, cell, cv, 8 if agg else 1)
-                    if _conc_face_ok(d):
-                        v = d[met]
+                    # r287: the solo series reads the completion bank's
+                    # gold faces (the cert31 fix serves the gkv lanes);
+                    # the c8 aggregate keeps its r240b conc owner
+                    if in_completion_bank(banks, cell) and not agg:
+                        f = ctx_face(b138, cell, cv)
+                        if f:
+                            v = (f["ttft_s"] if met == "ttft_mean_s"
+                                 else f["decode_tps"])
+                    else:
+                        d = load_conc(b139, cell, cv, 8 if agg else 1)
+                        if _conc_face_ok(d):
+                            v = d[met]
                 else:
-                    f = load_face(b138, cell, f"{cell}_c{cv}_t0.0")
+                    f = kv_solo_face(banks, cell, cv)
                     if f:
                         v = (f["ttft_s"] if met == "ttft_mean_s"
                              else f["decode_tps"] if not agg else None)
@@ -3697,12 +4061,20 @@ def methodology_report(out, date):
          md_table(["Field", "Value"], [
              ["Harnesses", "`tools/ar/p138/p138_face.py` (solo), "
               "`tools/ar/p139/p139_conc.py` (concurrency)"],
-             ["Banks", "`results/2026-11-24-p647-r240-reports/` (r240), "
-              "`results/2026-11-24-p647-r240b-conc/` (r240b), "
-              "`results/2026-11-24-p647-r240c-gemma128k/` (gemma 128K "
-              "annex + 64K closure)"],
+             ["Banks", ("`results/2026-11-29-p649-r287-complete/` (r287, "
+                        "the completion bank), "
+                        "`results/2026-11-24-p647-r240-reports/` (r240), "
+                        "`results/2026-11-25-p647-r241-mxkv-lmcfree/` "
+                        "(r241), "
+                        "`results/2026-11-24-p647-r240b-conc/` (r240b), "
+                        "`results/2026-11-24-p647-r240c-gemma128k/` (gemma "
+                        "128K annex + 64K closure)" if R287 else
+                        "`results/2026-11-24-p647-r240-reports/` (r240), "
+                        "`results/2026-11-24-p647-r240b-conc/` (r240b), "
+                        "`results/2026-11-24-p647-r240c-gemma128k/` (gemma "
+                        "128K annex + 64K closure)")],
              ["Engine", "vLLM v0.30.0 — vllm-arc fork, image "
-              "`vllm-arc:v0.30.0-b70-cert28`, XPU graphs, TP2"],
+              "`{}`, XPU graphs, TP2".format(IMAGE)],
              ["Hardware", "2x Intel Arc Pro B70 (BMG-G31, 32 GB each), "
               "host 64 GB RAM, close-out F defaults"],
              ["Date", date]]),
@@ -3938,26 +4310,43 @@ def index_report(banks, out, date):
                  "{}: aggregate throughput @ concurrency 8 (8K ctx, t0.0)".format(tag.capitalize()),
                  groups, ["aggregate"], av, "Aggregate throughput (tok/s)", yfmt="{:.0f}")
 
-    L = ["# Performance reports — 2x Intel Arc Pro B70 (vllm-arc cert28)",
+    L = ["# Performance reports — 2x Intel Arc Pro B70 (vllm-arc {})".format(IMG_TAG),
          "",
          "World-class close-out reports per model x quantization x MTP "
          "posture: executive summary and key findings, use-case guidance "
          "with capacity verdicts, system throughput, UX-banded speed and "
          "TTFT, capacity analysis, technical analysis (queue decomposition, "
-         "prefill, ITL, scaling efficiency), concurrency sweeps {{1,2,3,4,8}}, "
+         "prefill, ITL, scaling efficiency), concurrency sweeps {1,2,3,4,8}, "
          "temperature analysis, the full copyable configuration, and charts. "
          "Every line chart measures context length on the x-axis "
          "(concurrency is the series), range bands span the measured "
          "envelope, and each section carries its table, its chart, and an "
-         "interpretation together. Generated {} from the r240 bank "
-         "(`results/2026-11-24-p647-r240-reports/`) + r240b bank "
-         "(`results/2026-11-24-p647-r240b-conc/`) + gemma 128K annex / 64K "
-         "closure (`results/2026-11-24-p647-r240c-gemma128k/`) + the r241 "
-         "LMC-free re-measurement of the MX KV lanes "
-         "(`results/2026-11-25-p647-r241-mxkv-lmcfree/`) — the full "
-         "battery re-run on the certified image by the 2026-11-24 currency "
-         "campaign, MX KV lanes corrected by the 2026-11-25 r241 "
-         "posture-confound re-measurement.".format(date),
+         "interpretation together. " + (
+             "Generated {} from the r287 completion bank "
+             "(`results/2026-11-29-p649-r287-complete/`) — the cert31 "
+             "re-measurement of the reports-completion law: solo GOLD "
+             "(cold) + WARM prefix-cached twins at every rung "
+             "(1K/8K/32K/64K/128K), per-boot master env census, and the "
+             "gemma MX-KV lanes serving on cert31 (the r278 "
+             "windowed-Triton reroute) — plus the r240 solo bank "
+             "(`results/2026-11-24-p647-r240-reports/`), the r241 LMC-free "
+             "MX conc grids "
+             "(`results/2026-11-25-p647-r241-mxkv-lmcfree/`), the r240b "
+             "conc bank (`results/2026-11-24-p647-r240b-conc/`) and the "
+             "gemma 128K annex / 64K closure "
+             "(`results/2026-11-24-p647-r240c-gemma128k/`) — the conc "
+             "grids stay cert28-era until the r288 conc battery "
+             "re-measures them on the certified image.".format(date)
+             if R287 else
+             "Generated {} from the r240 bank "
+             "(`results/2026-11-24-p647-r240-reports/`) + r240b bank "
+             "(`results/2026-11-24-p647-r240b-conc/`) + gemma 128K annex / 64K "
+             "closure (`results/2026-11-24-p647-r240c-gemma128k/`) + the r241 "
+             "LMC-free re-measurement of the MX KV lanes "
+             "(`results/2026-11-25-p647-r241-mxkv-lmcfree/`) — the full "
+             "battery re-run on the certified image by the 2026-11-24 currency "
+             "campaign, MX KV lanes corrected by the 2026-11-25 r241 "
+             "posture-confound re-measurement.".format(date)),
          "",
          "Metric definitions, UX bands and thresholds: "
          "[METHODOLOGY.md](METHODOLOGY.md).",
