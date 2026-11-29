@@ -1,0 +1,5 @@
+[smoke] mx_quant_md5=2d040adb2bbc6d227fcd878ada485ff7 device=xpu
+[smoke] slide: slot_w=400 k_err=0.0455 v_err=0.1790 band=ok
+[smoke] glob: slot_w=800 k_err=0.0455 v_err=0.1852 band=ok
+[smoke] ref_attn windowed hand-loop checked (W=1024)
+P278_SMOKE_OK n_fail=0
