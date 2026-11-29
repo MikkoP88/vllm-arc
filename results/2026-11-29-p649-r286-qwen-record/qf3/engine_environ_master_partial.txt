@@ -1,0 +1,35 @@
+# engine_environ_master_partial.txt -- r286 qf3 master-pid census supplement.
+# Provenance: read live from the qf3 boot's MASTER vllm pid (the API-server
+# process the wrapper exec'd, /proc/13/environ) at 2026-11-29 ~16:02Z, during
+# the 131072 rung, before the cell's container teardown. The full grep counted
+# 27 vars; the display window showed the first 25 (sorted). The remaining 2
+# sort after the shown window (VLLM_* range); the identical wrapper export
+# chain is captured IN FULL on the q43 boot (engine_environ_master.txt, same
+# serve script, same image). This supplement supersedes the cell's own
+# engine_environ.txt artifact (EngineCore pid 782, spawn-scrubbed /proc
+# environ: 2 vars) -- disposition in the r286 VERDICT.
+ARC_TRACE_FLIP=1
+CCL_ENABLE_SYCL_KERNELS=1
+CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD=1048576
+CCL_SYCL_ALLGATHERV_SMALL_THRESHOLD=131072
+CCL_SYCL_ALLGATHERV_TMP_BUF=0
+CCL_SYCL_ALLREDUCE_FP8=1
+CCL_SYCL_ALLREDUCE_TMP_BUF=0
+CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK=0
+CCL_TOPO_P2P_ACCESS=1
+CCL_ZE_IPC_EXCHANGE=pidfd
+LMCACHE_CHUNK_SIZE=1024
+LMCACHE_DISABLE_PINNED_MEMORY=1
+LMCACHE_EVICT_POLICY=lr_u
+LMCACHE_LOCAL_CPU=True
+LMCACHE_LOG_LEVEL=INFO
+LMCACHE_MAX_LOCAL_CPU_SIZE=16
+LMCACHE_MIN_RETRIEVE_TOKENS=1024
+LMCACHE_SAVE_DECODE_CACHE=True
+LMCACHE_TRACK_USAGE=false
+LMCACHE_USE_EXPERIMENTAL_API=True
+PYTHONHASHSEED=0
+VLLM_ALLOW_LONG_MAX_MODEL_LEN=1
+VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=300
+VLLM_QUANTIZE_Q40_LIB=/opt/venv/lib/python3.12/site-packages/vllm_int4_for_multi_arc.so
+VLLM_WORKER_MULTIPROC_METHOD=spawn

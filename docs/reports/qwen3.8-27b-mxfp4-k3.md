@@ -15,6 +15,34 @@
 | Date | 2026-11-25 |
 | Cell outcome | FACES_OK |
 
+## Record faces on cert31 (2026-11-29, the r286 refresh)
+
+The record lanes re-measured on the **certified release
+`v0.30.0-b70-cert31`** (bank `results/2026-11-29-p649-r286-qwen-record/`,
+cell q43: online mxfp4 W4A16, cold faces, unique seeded prompts,
+temperature 0.0, MTP k3, LMCache on, per-face zero-hit prefix-cache
+proofs `0/N`). The tables below are the cert31 record values; the
+concurrency/UX sections of this report remain the 2026-11-25 (cert28)
+measurements until the r287 completion battery regenerates the full
+tree with gold + warm twins at every rung.
+
+| Context | Solo decode (tok/s) | ITL p50 (ms) | TTFT cold (s) |
+|---|---|---|---|
+| 1K | 77.0 | 36.49 | 15.92 * |
+| 8K | 103.3 | 37.23 | 3.95 |
+| 32K | 98.6 | 39.47 | 18.10 |
+| 64K | 89.5 | 42.45 | 41.62 |
+| 128K | 80.0 | 48.28 | 110.97 |
+
+\* first face after boot on the cold ladder — carries the engine's
+residual JIT warmup; the 8K face on the same boot shows the warmed
+TTFT baseline (3.95 s). **The cert31 finding: the W4A16 online lane
+decodes faster than checkpoint fp8 at every rung** (ITL p50
+36.49-48.28 ms vs the fp8-k3 lane's 39.68-51.43 ms on identical
+rungs, ~8-9% at 32K) and sustains 80.0 tok/s at 128K vs fp8's 74.4 —
+the mxfp4 weight-quant lane is the faster server at every context
+step on cert31.
+
 ## Executive summary
 
 Infrastructure decisions require real performance data. This report measures user-facing performance — how many concurrent requests the configuration supports at a given context length before streaming speed or first-token wait degrade below the user-experience bands.
