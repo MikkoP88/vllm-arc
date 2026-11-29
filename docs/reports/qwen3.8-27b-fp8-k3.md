@@ -15,6 +15,33 @@
 | Date | 2026-11-25 |
 | Cell outcome | FACES_OK |
 
+## Record faces on cert31 (2026-11-29, the r286 refresh)
+
+The record lanes re-measured on the **certified release
+`v0.30.0-b70-cert31`** (bank `results/2026-11-29-p649-r286-qwen-record/`,
+cell qf3: cold faces, unique seeded prompts, temperature 0.0, MTP k3,
+LMCache on, per-face zero-hit prefix-cache proofs `0/N`). The tables
+below are the cert31 record values; the concurrency/UX sections of this
+report remain the 2026-11-25 (cert28) measurements until the r287
+completion battery regenerates the full tree with gold + warm twins at
+every rung.
+
+| Context | Solo decode (tok/s) | ITL p50 (ms) | TTFT cold (s) |
+|---|---|---|---|
+| 1K | 93.6 | 39.68 | 8.02 * |
+| 8K | 93.3 | 40.45 | 4.34 |
+| 32K | 91.4 | 42.72 | 16.22 |
+| 64K | 84.3 | 45.68 | 38.98 |
+| 128K | 74.4 | 51.43 | 105.87 |
+
+\* first face after boot on the cold ladder — carries the engine's
+residual JIT warmup; the 8K face on the same boot shows the warmed
+TTFT baseline (4.34 s). cert31 reproduces the cert28 record values
+within noise (128K TTFT 105.87 vs 105.8 s; 128K solo 74.4 tok/s
+identical) — the cert31 image ladder (gemma MX-KV fixes) does not touch
+this lane, and the record measurements are stable across the two
+certified images.
+
 ## Executive summary
 
 Infrastructure decisions require real performance data. This report measures user-facing performance — how many concurrent requests the configuration supports at a given context length before streaming speed or first-token wait degrade below the user-experience bands.

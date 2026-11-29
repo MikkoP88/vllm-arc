@@ -74,7 +74,20 @@ def build_prompt(n, tag):
     rng = random.Random(20261110 ^ zlib.crc32(tag.encode()))
     tok = AutoTokenizer.from_pretrained(TOKDIR, trust_remote_code=True)
     ids = [rng.randrange(1000, 50000) for _ in range(n - 8)]
-    return tok.decode(ids)
+    text = tok.decode(ids)
+    if os.environ.get("P138_BUDGET", "") == "1":
+        # x-cell budget law (api-length rule, the r140c/r240c trim-to-fit
+        # precedent): gemma's sentencepiece inflates decode->encode
+        # ~1.026x, so a rung face at max_model_len must trim the id
+        # prefix -- same rng stream -- until the re-encoded length fits
+        # the budget the caller derived (ctx - max_tokens - 64). Default
+        # OFF: the default path is byte-identical to the banked faces.
+        m = len(tok(text).input_ids)
+        while m > n and len(ids) > 16:
+            ids = ids[: max(16, len(ids) - (m - n) - 8)]
+            text = tok.decode(ids)
+            m = len(tok(text).input_ids)
+    return text
 
 
 def sample_metrics():
@@ -132,7 +145,13 @@ def main():
         print("FACE_PASS_INVALID {!r} (cold|warm)".format(PASS))
         return 2
     ctx, mt, tag = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
-    prompt = build_prompt(ctx, tag)
+    n_gen = ctx
+    if os.environ.get("P138_BUDGET", "") == "1":
+        # the trim-to-fit target: the server-side prompt budget
+        # (ctx - max_tokens - 64, the api-length rule; the JSON still
+        # records ctx = the semantic rung).
+        n_gen = ctx - mt - 64
+    prompt = build_prompt(n_gen, tag)
     body = json.dumps({
         "model": MODEL,
         "prompt": prompt,

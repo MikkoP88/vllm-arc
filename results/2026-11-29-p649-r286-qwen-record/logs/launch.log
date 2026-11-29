@@ -1,0 +1,28 @@
+R286_BEGIN 2026-11-29T15:48:38Z image=vllm-arc:v0.30.0-b70-cert31 bank=/root/build/p647/r286_qwen_record
+=== [qf3] boot 15:48:55 ===
+[qf3] census pid=782 vars=2
+[qf3] face ctx=1024 (poll max 1500s)
+[qf3] face ok ctx=1024
+[qf3] face ctx=8192 (poll max 900s)
+[qf3] face ok ctx=8192
+[qf3] face ctx=32768 (poll max 900s)
+[qf3] face ok ctx=32768
+[qf3] face ctx=65536 (poll max 900s)
+[qf3] face ok ctx=65536
+[qf3] face ctx=131072 (poll max 900s)
+[qf3] face ok ctx=131072
+R286_CELL_DONE qf3 faces_ok=5/5
+=== [q43] boot 16:04:14 ===
+[q43] census pid=789 vars=2
+[q43] face ctx=1024 (poll max 1500s)
+[q43] face ok ctx=1024
+[q43] face ctx=8192 (poll max 900s)
+[q43] face ok ctx=8192
+[q43] face ctx=32768 (poll max 900s)
+[q43] face ok ctx=32768
+[q43] face ctx=65536 (poll max 900s)
+[q43] face ok ctx=65536
+[q43] face ctx=131072 (poll max 900s)
+[q43] face ok ctx=131072
+R286_CELL_DONE q43 faces_ok=5/5
+R286_DONE cells=2 faces_ok=10/10 census=2/2 2026-11-29T16:19:42Z
