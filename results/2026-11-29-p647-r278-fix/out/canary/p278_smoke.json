@@ -1,0 +1,27 @@
+{
+ "mx_quant_md5": "2d040adb2bbc6d227fcd878ada485ff7",
+ "n_fail": 0,
+ "device": "xpu",
+ "faces": {
+  "slide": {
+   "slot_w": 400,
+   "k_err": 0.045548439025878906,
+   "v_err": 0.1790296882390976,
+   "band_ok": true,
+   "scatter_ok": true,
+   "slices_ok": true
+  },
+  "glob": {
+   "slot_w": 800,
+   "k_err": 0.045492805540561676,
+   "v_err": 0.18517492711544037,
+   "band_ok": true,
+   "scatter_ok": true,
+   "slices_ok": true
+  },
+  "ref_attn": {
+   "checked": true,
+   "ok": true
+  }
+ }
+}

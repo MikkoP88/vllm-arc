@@ -1,0 +1,24 @@
+[p278] overlay triton_md5=d02d703edff96f79a4671b0e639bb5c5 device=xpu
+[p278] slide.base: ok d=7.683e-09 cos=0.99999988 finite=True
+[p278] slide.wide: ok d=1.118e-08 cos=1.00000012 finite=True
+[p278] slide.ident: ok d=0.000e+00 (identity)
+[p278] slide.v3lane: ok d=1.118e-08 cos=1.00000012 finite=True
+[p278] slide.v1lane: ok d=1.118e-08 cos=1.00000036 finite=True
+[p278] slide.base: ok d=1.863e-08 cos=0.99999988 finite=True
+[p278] slide.mixed: ok d=1.863e-08 cos=1.00000000 finite=True
+[p278] slide.base: ok d=1.490e-08 cos=1.00000012 finite=True
+[p278] slide.edge: ok d=1.863e-08 cos=1.00000000 finite=True
+[p278] slide.mixedv3: ok d=1.211e-08 cos=0.99999988 finite=True
+[p278] slide.expand: ok d=0.000e+00 (identity)
+[p278] glob.base: ok d=9.313e-09 cos=1.00000000 finite=True
+[p278] glob.wide: ok d=1.490e-08 cos=1.00000000 finite=True
+[p278] glob.ident: ok d=0.000e+00 (identity)
+[p278] glob.v3lane: ok d=1.490e-08 cos=1.00000000 finite=True
+[p278] glob.v1lane: ok d=9.313e-09 cos=1.00000012 finite=True
+[p278] glob.base: ok d=2.235e-08 cos=1.00000000 finite=True
+[p278] glob.mixed: ok d=2.235e-08 cos=1.00000012 finite=True
+[p278] glob.base: ok d=1.490e-08 cos=1.00000012 finite=True
+[p278] glob.edge: ok d=1.537e-08 cos=1.00000000 finite=True
+[p278] glob.mixedv3: ok d=1.490e-08 cos=1.00000000 finite=True
+[p278] glob.expand: ok d=0.000e+00 (identity)
+P278_CANARY_OK n_faces=22

@@ -1,0 +1,61 @@
+R278_BEGIN 2026-11-29T05:13:22Z image=vllm-arc:v0.30.0-b70-cert30 graph=0 serve_md5=892f298c6d4c52d136b72fe361b2b75d builder_md5=cd7fbfaf580765946d0832f5f0c7efe8 canary_md5=3f71dabede0149be793c902bea97cb54 disc_md5=272d497887770215cf32e429c0651593
+=== [r278] build the fix overlay from the image's OWN mx_kv module ===
+R278_TRITON_MD5_OK e33aa7b749e34ea350441da2e339ff30 (r269-fixed bytes, pre-edit)
+P278_FIX_BUILD_OK engine_md5=59ceed4965d156f36bca5ab65d28cc90 triton_md5=d02d703edff96f79a4671b0e639bb5c5 pre_engine_md5=d1fa3c17cde044211cbf62e28ddcc1b1 pre_triton_md5=e33aa7b749e34ea350441da2e339ff30
+R278_OVERLAY_OK pre_triton=e33aa7b7 post_triton=d02d703edff96f79a4671b0e639bb5c5
+=== [r278] in-image harness smoke: the canary byte chain, pre-canary 05:13:23 ===
+[smoke] mx_quant_md5=2d040adb2bbc6d227fcd878ada485ff7 device=xpu
+[smoke] slide: slot_w=400 k_err=0.0455 v_err=0.1790 band=ok
+[smoke] glob: slot_w=800 k_err=0.0455 v_err=0.1852 band=ok
+[smoke] ref_attn windowed hand-loop checked (W=1024)
+P278_SMOKE_OK n_fail=0
+=== [r278] the offline floor-oracle canary (W14 untouched) 05:13:31 ===
+[p278] overlay triton_md5=d02d703edff96f79a4671b0e639bb5c5 device=xpu
+[p278] slide.base: ok d=7.683e-09 cos=0.99999988 finite=True
+[p278] slide.wide: ok d=1.118e-08 cos=1.00000012 finite=True
+[p278] slide.ident: ok d=0.000e+00 (identity)
+[p278] slide.v3lane: ok d=1.118e-08 cos=1.00000012 finite=True
+[p278] slide.v1lane: ok d=1.118e-08 cos=1.00000036 finite=True
+[p278] slide.base: ok d=1.863e-08 cos=0.99999988 finite=True
+[p278] slide.mixed: ok d=1.863e-08 cos=1.00000000 finite=True
+[p278] slide.base: ok d=1.490e-08 cos=1.00000012 finite=True
+[p278] slide.edge: ok d=1.863e-08 cos=1.00000000 finite=True
+[p278] slide.mixedv3: ok d=1.211e-08 cos=0.99999988 finite=True
+[p278] slide.expand: ok d=0.000e+00 (identity)
+[p278] glob.base: ok d=9.313e-09 cos=1.00000000 finite=True
+[p278] glob.wide: ok d=1.490e-08 cos=1.00000000 finite=True
+[p278] glob.ident: ok d=0.000e+00 (identity)
+[p278] glob.v3lane: ok d=1.490e-08 cos=1.00000000 finite=True
+[p278] glob.v1lane: ok d=9.313e-09 cos=1.00000012 finite=True
+[p278] glob.base: ok d=2.235e-08 cos=1.00000000 finite=True
+[p278] glob.mixed: ok d=2.235e-08 cos=1.00000012 finite=True
+[p278] glob.base: ok d=1.490e-08 cos=1.00000012 finite=True
+[p278] glob.edge: ok d=1.537e-08 cos=1.00000000 finite=True
+[p278] glob.mixedv3: ok d=1.490e-08 cos=1.00000000 finite=True
+[p278] glob.expand: ok d=0.000e+00 (identity)
+P278_CANARY_OK n_faces=22
+=== [r278] W14 quiesce 05:15:39 ===
+=== [r278] boot mkg posture (k8v4, g3 skin, graph=0) + fix overlay 05:15:55 ===
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert30 name=arc-r278 model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=0 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= 
+ARC_SERVE_SKIN family=gemma tmpl=/root/build/chat_template_gemma4.jinja rp=<none> tp=<none> 05:15:58
+=== [r278] health poll (identity-verified) ===
+HEALTH_OK_r278 05:21:44Z (identity-verified)
+=== [r278] the fix-gate disc (the r274 disc, byte-exact) ===
+[T0_france_control] ts=05:21:44 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T1_fib_red_face] ts=05:21:54 CLEAN status=200 len=166 lp_n=64 lp_nan=0 err=
+[T2_gases_red_face] ts=05:22:01 CLEAN status=200 len=196 lp_n=64 lp_nan=0 err=
+[T3_france_replay] ts=05:22:07 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T4a_fib] CLEAN status=200 len=166 lp_n=64 lp_nan=0
+[T4a_france] CLEAN status=200 len=170 lp_n=64 lp_nan=0
+[T5_health_hit1] ts=05:22:19 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+[T5_health_hit2] ts=05:22:22 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+T5_STABILITY identical=True t1='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:' t2='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:'
+P274_MKG_DISC cells=8 red=0 t0_clean=True
+wrote /root/build/p647/r278_fix/out/disc.json
+=== [r278] bank: serve.log + verdict ===
+R278_VERDICT red=0 smoke_ok=1 canary_ok=1 pre_triton=e33aa7b7 post_triton=d02d703edff96f79a4671b0e639bb5c5 join_rc=NA -- red=0 = the fix holds on the mkg disc face; bank + the Law-11 next rungs (in-tree landing -> m8g/m4g/mkg + lmc battery -> CERT_CUT_ALLOWED)
+R278_DONE rc=0 2026-11-29T05:22:25Z
+W14_HEALTH_OK 2026-11-29T05:26:52Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261129_052226
+W14_RESTORE rc=0 2026-11-29T05:26:59Z log=/root/build/p647/r278_fix/logs/w14_restore_r278.log
