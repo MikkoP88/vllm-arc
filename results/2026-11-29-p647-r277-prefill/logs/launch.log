@@ -1,0 +1,101 @@
+R277_BEGIN 2026-11-29T01:42:24Z image=vllm-arc:v0.30.0-b70-cert30 graph=0 serve_md5=892f298c6d4c52d136b72fe361b2b75d builder_md5=0a2d71705c24b5f110e1ca81eb253cfb r276_builder_md5=6e05c8ee58e077d7ed58834bca613c78 disc_md5=272d497887770215cf32e429c0651593
+=== [r277] build the overlay from the image's OWN mx_kv module ===
+R277_TRITON_MD5_OK e33aa7b749e34ea350441da2e339ff30 (r269-fixed bytes)
+R277_OVERLAY_BUILD_OK engine_md5=30ce0647b11905f66860c9b1d51fe486 decx=1 decxchk=2 storec=1 preq=1 pfbl=1 btf=1 fc_calls=2 triton_md5=e33aa7b749e34ea350441da2e339ff30
+R277_OVERLAY_OK triton_md5=e33aa7b749e34ea350441da2e339ff30
+=== [r277] W14 quiesce 01:42:25 ===
+=== [r277] boot mkg posture (k8v4, g3 skin, graph=0) + oracle overlay 01:42:42 ===
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert30 name=arc-r277 model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=0 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= 
+ARC_SERVE_SKIN family=gemma tmpl=/root/build/chat_template_gemma4.jinja rp=<none> tp=<none> 01:42:45
+=== [r277] health poll (identity-verified) ===
+HEALTH_OK_r277 01:48:43Z (identity-verified)
+=== [r277] the prefill-oracle discriminator run (the r274 disc, byte-exact) ===
+[T0_france_control] ts=01:48:43 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T1_fib_red_face] ts=01:49:32 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T2_gases_red_face] ts=01:49:57 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T3_france_replay] ts=01:50:21 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T4a_fib] CLEAN status=200 len=166 lp_n=64 lp_nan=0
+[T4a_france] RED status=400 len=None lp_n=None lp_nan=None
+[T5_health_hit1] ts=01:51:18 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T5_health_hit2] ts=01:51:27 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+P274_MKG_DISC cells=8 red=5 t0_clean=True
+wrote /root/build/p647/r277_prefill/out/disc.json
+=== [r277] bank: serve.log + trace extraction + the join ===
+R277_TRACE n=296160 decxchk=44040 storec=45360 preq=1560 preout=16560 pfbl=120 btf=51480
+P277_INPUT decxchk=44040 storec=45360 (sdiff_nan=31918) preq=1560 preout=16560 pfbl=120 btf=51480 err={} zsig_qfin0=24826 zsig_qfin1=408 zsig_skip=120
+P277_CELLS (preq=entry canary, preout=first-chunk oracle ofin/qfin, zq1=finite-query nan-walk victims, blocks=live block-set size):
+  [T0 ok=True] preq=480 pq0=0 - | preout=360 tags={'fast': 360} pof0=0 - omax=0.010010 omax_nan=0 | chk=7542 dmax=0.217970 qfin0=0 ofin0=0 zq0=0 zq1=0 | sto=7904 sdiff=3.968750 sdiff_nan=0 kfin0=0 | blocks=710
+  [T1 ok=False] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.009958 omax_nan=0 | chk=7758 dmax=0.173010 qfin0=7180 ofin0=7298 zq0=7180 zq1=118 | sto=7876 sdiff=3.984375 sdiff_nan=7180 kfin0=7180 | blocks=11
+  [T2 ok=False] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.010122 omax_nan=0 | chk=7460 dmax=0.036938 qfin0=7238 ofin0=7362 zq0=7238 zq1=124 | sto=7582 sdiff=3.953125 sdiff_nan=7240 kfin0=7240 | blocks=11
+  [T3 ok=False] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.010010 omax_nan=0 | chk=7476 dmax=0.047426 qfin0=7244 ofin0=7368 zq0=7244 zq1=124 | sto=7594 sdiff=3.953125 sdiff_nan=7242 kfin0=7242 | blocks=11
+  [T4a_fib ok=True] preq=240 pq0=0 - | preout=240 tags={'fast': 240} pof0=0 - omax=0.010010 omax_nan=0 | chk=7940 dmax=0.177990 qfin0=7564 ofin0=7694 zq0=472 zq1=8 | sto=8060 sdiff=3.953125 sdiff_nan=7564 kfin0=7564 | blocks=22
+  [T4a_france ok=False] NO_DATA (bracket inside T4a_fib; burst-window overlap)
+  [T5a ok=False] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.010324 omax_nan=0 | chk=2748 dmax=0.106235 qfin0=2576 ofin0=2610 zq0=2576 zq1=34 | sto=2870 sdiff=3.953125 sdiff_nan=2578 kfin0=2578 | blocks=11
+  [T5b ok=True] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.010324 omax_nan=0 | chk=2876 dmax=0.158156 qfin0=116 ofin0=116 zq0=116 zq1=0 | sto=2994 sdiff=4.000000 sdiff_nan=114 kfin0=114 | blocks=6
+P277_FLOORS clean_ref_dmax=0.217970 clean_ref_sdiff=4.000000 clean_ref_omax=0.010324
+P277_REGISTRY:
+  double_alloc_census n=11 (same id+second, one block under >1 request slot)
+    block=619 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=621 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=613 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=623 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=612 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=705 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=611 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=707 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=610 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=709 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=609 ts=01:51:17 n_ids=20 slots=[0, 1]
+  block_set_intersections (block seen in >1 cell; sources=['T1', 'T2', 'T3', 'T5a']):
+    cache=(2956, 128, 2, 800) block=611 cells=['T5a', 'T5b']
+    cache=(2956, 128, 2, 800) block=619 cells=['T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 128, 2, 800) block=620 cells=['T3', 'T4a_fib']
+    cache=(2956, 128, 2, 800) block=622 cells=['T1', 'T2']
+    cache=(2956, 128, 2, 800) block=705 cells=['T0', 'T1']
+    cache=(2956, 128, 2, 800) block=709 cells=['T2', 'T3']
+    cache=(2956, 128, 2, 800) block=710 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=1 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=2 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=3 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=4 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=5 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=7 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=8 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=9 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=10 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=11 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=609 cells=['T0', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=610 cells=['T0', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=611 cells=['T0', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=612 cells=['T0', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=613 cells=['T0', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=614 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=615 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=616 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=617 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=618 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=619 cells=['T0', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=620 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=621 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=622 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=623 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=624 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=705 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=706 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=707 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=708 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=709 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=710 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+P277_DECISION:
+  [T1] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.009958 pof0=0 pq0=0 zq1=118 kfin0=7180
+  [T2] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.010122 pof0=0 pq0=0 zq1=124 kfin0=7240
+  [T3] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.010010 pof0=0 pq0=0 zq1=124 kfin0=7242
+  [T4a_france] NO_DATA (see registry note above)
+  [T5a] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.010324 pof0=0 pq0=0 zq1=34 kfin0=2578
+P277_JOIN_OK
+R277_VERDICT red=5 preq=1560 preout=16560 pfbl=120 btf=51480 join_rc=0 arms=[T1] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.009958 pof0=0 pq0=0 zq1=118 kfin0=7180;[T2] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.010122 pof0=0 pq0=0 zq1=124 kfin0=7240;[T3] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.010010 pof0=0 pq0=0 zq1=124 kfin0=7242;[T4a_france] NO_DATA (see registry note above);[T5a] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.010324 pof0=0 pq0=0 zq1=34 kfin0=2578; -- bank + read the decision tree per RED cell vs the clean refs
+R277_DONE rc=0 2026-11-29T01:51:40Z
+W14_HEALTH_OK 2026-11-29T01:56:07Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261129_015140
+W14_RESTORE rc=0 2026-11-29T01:56:13Z log=/root/build/p647/r277_prefill/logs/w14_restore_r277.log

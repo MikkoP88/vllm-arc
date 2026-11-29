@@ -1,0 +1,71 @@
+P277_INPUT decxchk=44040 storec=45360 (sdiff_nan=31918) preq=1560 preout=16560 pfbl=120 btf=51480 err={} zsig_qfin0=24826 zsig_qfin1=408 zsig_skip=120
+P277_CELLS (preq=entry canary, preout=first-chunk oracle ofin/qfin, zq1=finite-query nan-walk victims, blocks=live block-set size):
+  [T0 ok=True] preq=480 pq0=0 - | preout=360 tags={'fast': 360} pof0=0 - omax=0.010010 omax_nan=0 | chk=7542 dmax=0.217970 qfin0=0 ofin0=0 zq0=0 zq1=0 | sto=7904 sdiff=3.968750 sdiff_nan=0 kfin0=0 | blocks=710
+  [T1 ok=False] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.009958 omax_nan=0 | chk=7758 dmax=0.173010 qfin0=7180 ofin0=7298 zq0=7180 zq1=118 | sto=7876 sdiff=3.984375 sdiff_nan=7180 kfin0=7180 | blocks=11
+  [T2 ok=False] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.010122 omax_nan=0 | chk=7460 dmax=0.036938 qfin0=7238 ofin0=7362 zq0=7238 zq1=124 | sto=7582 sdiff=3.953125 sdiff_nan=7240 kfin0=7240 | blocks=11
+  [T3 ok=False] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.010010 omax_nan=0 | chk=7476 dmax=0.047426 qfin0=7244 ofin0=7368 zq0=7244 zq1=124 | sto=7594 sdiff=3.953125 sdiff_nan=7242 kfin0=7242 | blocks=11
+  [T4a_fib ok=True] preq=240 pq0=0 - | preout=240 tags={'fast': 240} pof0=0 - omax=0.010010 omax_nan=0 | chk=7940 dmax=0.177990 qfin0=7564 ofin0=7694 zq0=472 zq1=8 | sto=8060 sdiff=3.953125 sdiff_nan=7564 kfin0=7564 | blocks=22
+  [T4a_france ok=False] NO_DATA (bracket inside T4a_fib; burst-window overlap)
+  [T5a ok=False] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.010324 omax_nan=0 | chk=2748 dmax=0.106235 qfin0=2576 ofin0=2610 zq0=2576 zq1=34 | sto=2870 sdiff=3.953125 sdiff_nan=2578 kfin0=2578 | blocks=11
+  [T5b ok=True] preq=120 pq0=0 - | preout=120 tags={'fast': 120} pof0=0 - omax=0.010324 omax_nan=0 | chk=2876 dmax=0.158156 qfin0=116 ofin0=116 zq0=116 zq1=0 | sto=2994 sdiff=4.000000 sdiff_nan=114 kfin0=114 | blocks=6
+P277_FLOORS clean_ref_dmax=0.217970 clean_ref_sdiff=4.000000 clean_ref_omax=0.010324
+P277_REGISTRY:
+  double_alloc_census n=11 (same id+second, one block under >1 request slot)
+    block=619 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=621 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=613 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=623 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=612 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=705 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=611 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=707 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=610 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=709 ts=01:51:17 n_ids=20 slots=[0, 1]
+    block=609 ts=01:51:17 n_ids=20 slots=[0, 1]
+  block_set_intersections (block seen in >1 cell; sources=['T1', 'T2', 'T3', 'T5a']):
+    cache=(2956, 128, 2, 800) block=611 cells=['T5a', 'T5b']
+    cache=(2956, 128, 2, 800) block=619 cells=['T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 128, 2, 800) block=620 cells=['T3', 'T4a_fib']
+    cache=(2956, 128, 2, 800) block=622 cells=['T1', 'T2']
+    cache=(2956, 128, 2, 800) block=705 cells=['T0', 'T1']
+    cache=(2956, 128, 2, 800) block=709 cells=['T2', 'T3']
+    cache=(2956, 128, 2, 800) block=710 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=1 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=2 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=3 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=4 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=5 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=7 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=8 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=9 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=10 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=11 cells=['T0', 'outside']
+    cache=(2956, 64, 8, 400) block=609 cells=['T0', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=610 cells=['T0', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=611 cells=['T0', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=612 cells=['T0', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=613 cells=['T0', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=614 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=615 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=616 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=617 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=618 cells=['T0', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=619 cells=['T0', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=620 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=621 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=622 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=623 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=624 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=705 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a']
+    cache=(2956, 64, 8, 400) block=706 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=707 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=708 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+    cache=(2956, 64, 8, 400) block=709 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib', 'T5a', 'T5b']
+    cache=(2956, 64, 8, 400) block=710 cells=['T0', 'T1', 'T2', 'T3', 'T4a_fib']
+P277_DECISION:
+  [T1] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.009958 pof0=0 pq0=0 zq1=118 kfin0=7180
+  [T2] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.010122 pof0=0 pq0=0 zq1=124 kfin0=7240
+  [T3] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.010010 pof0=0 pq0=0 zq1=124 kfin0=7242
+  [T4a_france] NO_DATA (see registry note above)
+  [T5a] VICTIM_ONLY (finite-query nan-walks; poisoned pool reads, not a source) omax=0.010324 pof0=0 pq0=0 zq1=34 kfin0=2578
+P277_JOIN_OK
