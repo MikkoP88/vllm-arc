@@ -16,7 +16,6 @@ Derived metrics (client-side, solo streaming, concurrency 1):
 
 Usage: p138_report.py <bank_dir> <docs_out_dir> [date]
 """
-import glob
 import json
 import os
 import sys
@@ -86,10 +85,11 @@ KVDTS = [("fp8_e4m3", "qf3", "the certified incumbent"),
 # ---------------------------------------------------------------- faces
 
 def load_face(bank, cell, tag):
-    p = os.path.join(bank, cell, "p138_face_%s.json" % tag)
+    p = os.path.join(bank, cell, "p138_face_{}.json".format(tag))
     if not os.path.isfile(p):
         return None
-    d = json.load(open(p, encoding="utf-8"))
+    with open(p, encoding="utf-8") as fh:
+        d = json.load(fh)
     if d.get("ttft_s", -1) <= 0 or d.get("total_s", -1) <= 0:
         return None
     dw = d["total_s"] - d["ttft_s"]
@@ -102,11 +102,11 @@ def load_face(bank, cell, tag):
 
 
 def ctx_face(bank, cell, c):
-    return load_face(bank, cell, "%s_c%d_t0.0" % (cell, c))
+    return load_face(bank, cell, f"{cell}_c{c}_t0.0")
 
 
 def temp_face(bank, cell, t):
-    return load_face(bank, cell, "%s_s8192_t%s" % (cell, t))
+    return load_face(bank, cell, "{}_s8192_t{}".format(cell, t))
 
 
 def outcome(bank, cell):
@@ -128,9 +128,9 @@ def esc(s):
 
 def _fmt_tick(v):
     if v >= 1048576 and v % 1048576 == 0:
-        return "%dM" % (v // 1048576)
+        return f"{v // 1048576}M"
     if v >= 1024 and v % 1024 == 0:
-        return "%dK" % (v // 1024)
+        return f"{v // 1024}K"
     return str(int(v))
 
 
@@ -185,67 +185,75 @@ def chart(path, title, series, xlabel, ylabel, xcat=None, yfmt="{:.1f}",
     def Y(v):
         return MT + PH - (v - ylo) / (yhi - ylo) * PH
 
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" '
-           'viewBox="0 0 %d %d" font-family="Segoe UI, Helvetica, Arial, '
-           'sans-serif">' % (W, H, W, H)]
-    out.append('<rect width="%d" height="%d" fill="#ffffff"/>' % (W, H))
-    out.append('<text x="%d" y="24" font-size="16" font-weight="600" '
-               'fill="#101828">%s</text>' % (ML, esc(title)))
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+           f'viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, '
+           'sans-serif">']
+    out.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
+    out.append(f'<text x="{ML}" y="24" font-size="16" font-weight="600" '
+               f'fill="#101828">{esc(title)}</text>')
     # y grid + ticks
     for t in _niceTicks(ylo, yhi, 5):
         yy = Y(t)
         if yy < MT - 2 or yy > MT + PH + 2:
             continue
-        out.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#f0f0f0" '
-                   'stroke-width="1"/>' % (ML, yy, ML + PW, yy))
-        out.append('<text x="%d" y="%.1f" font-size="11" fill="#667085" '
-                   'text-anchor="end">%s</text>' % (ML - 8, yy + 4, yfmt.format(t)))
+        out.append(f'<line x1="{ML}" y1="{yy:.1f}" x2="{ML + PW}" y2="{yy:.1f}" '
+                   f'stroke="#f0f0f0" stroke-width="1"/>')
+        out.append(f'<text x="{ML - 8}" y="{yy + 4:.1f}" font-size="11" '
+                   f'fill="#667085" text-anchor="end">{yfmt.format(t)}</text>')
     # x ticks
     if xcat is not None:
         for i, lab in enumerate(xcat):
             xx = X(i)
-            out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#e5e5e5" '
-                       'stroke-width="1"/>' % (xx, MT, xx, MT + PH))
-            out.append('<text x="%.1f" y="%d" font-size="11" fill="#667085" '
-                       'text-anchor="middle">%s</text>' % (xx, MT + PH + 18, esc(lab)))
+            out.append(f'<line x1="{xx:.1f}" y1="{MT}" x2="{xx:.1f}" '
+                       f'y2="{MT + PH}" stroke="#e5e5e5" '
+                       'stroke-width="1"/>')
+            out.append(f'<text x="{xx:.1f}" y="{MT + PH + 18}" font-size="11" '
+                       f'fill="#667085" '
+                       f'text-anchor="middle">{esc(lab)}</text>')
     else:
         for xv in xs:
             xx = X(xv)
-            out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#e5e5e5" '
-                       'stroke-width="1"/>' % (xx, MT, xx, MT + PH))
-            out.append('<text x="%.1f" y="%d" font-size="11" fill="#667085" '
-                       'text-anchor="middle">%s</text>' % (xx, MT + PH + 18,
-                                                               _fmt_tick(xv)))
-    out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#d0d5dd" '
-               'stroke-width="1"/>' % (ML, MT + PH, ML + PW, MT + PH))
-    out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#d0d5dd" '
-               'stroke-width="1"/>' % (ML, MT, ML, MT + PH))
+            out.append(f'<line x1="{xx:.1f}" y1="{MT}" x2="{xx:.1f}" '
+                       f'y2="{MT + PH}" stroke="#e5e5e5" '
+                       'stroke-width="1"/>')
+            out.append(f'<text x="{xx:.1f}" y="{MT + PH + 18}" font-size="11" '
+                       f'fill="#667085" '
+                       f'text-anchor="middle">{_fmt_tick(xv)}</text>')
+    out.append(f'<line x1="{ML}" y1="{MT + PH}" x2="{ML + PW}" y2="{MT + PH}" '
+               f'stroke="#d0d5dd" stroke-width="1"/>')
+    out.append(f'<line x1="{ML}" y1="{MT}" x2="{ML}" y2="{MT + PH}" '
+               f'stroke="#d0d5dd" stroke-width="1"/>')
     # series
     for si, (lab, ps) in enumerate(series):
         col = PALETTE[si % len(PALETTE)]
         mk = MARKERS[si % len(MARKERS)]
         good = [(xv, yv) for xv, yv in ps if yv is not None]
         if len(good) >= 2:
-            pl = " ".join("%.1f,%.1f" % (X(xv), Y(yv)) for xv, yv in good)
-            out.append('<polyline points="%s" fill="none" stroke="%s" '
-                       'stroke-width="2.2"/>' % (pl, col))
+            pl = " ".join("{:.1f},{:.1f}".format(X(xv), Y(yv)) for xv, yv in good)
+            out.append('<polyline points="{}" fill="none" stroke="{}" '
+                       'stroke-width="2.2"/>'.format(pl, col))
         for xv, yv in good:
             xx, yy = X(xv), Y(yv)
             if mk == "circle":
-                out.append('<circle cx="%.1f" cy="%.1f" r="4" fill="%s"/>' % (xx, yy, col))
+                out.append('<circle cx="{:.1f}" cy="{:.1f}" r="4" fill="{}"/>'.format(xx, yy, col))
             elif mk == "square":
-                out.append('<rect x="%.1f" y="%.1f" width="8" height="8" fill="%s"/>' % (xx - 4, yy - 4, col))
+                out.append('<rect x="{:.1f}" y="{:.1f}" width="8" height="8" fill="{}"/>'.format(xx - 4, yy - 4, col))
             elif mk == "triangle":
-                out.append('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s"/>'
-                           % (xx, yy - 5, xx - 5, yy + 4, xx + 5, yy + 4, col))
+                out.append('<polygon points="{:.1f},{:.1f} {:.1f},{:.1f} '
+                           '{:.1f},{:.1f}" '
+                           'fill="{}"/>'.format(xx, yy - 5, xx - 5, yy + 4,
+                                                xx + 5, yy + 4, col))
             else:
-                out.append('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s"/>'
-                           % (xx, yy - 5, xx + 5, yy, xx, yy + 5, xx - 5, yy, col))
+                out.append('<polygon points="{:.1f},{:.1f} {:.1f},{:.1f} '
+                           '{:.1f},{:.1f} {:.1f},{:.1f}" '
+                           'fill="{}"/>'.format(xx, yy - 5, xx + 5, yy, xx,
+                                                yy + 5, xx - 5, yy, col))
         if good:  # last-point value label
             lx, ly = good[-1]
-            out.append('<text x="%.1f" y="%.1f" font-size="10.5" fill="%s" '
-                       'text-anchor="end" font-weight="600">%s</text>'
-                       % (min(X(lx) + 44, ML + PW), Y(ly) - 8, col, yfmt.format(ly)))
+            out.append('<text x="{:.1f}" y="{:.1f}" font-size="10.5" fill="{}" '
+                       'text-anchor="end" font-weight="600">{}</text>'.format(
+                           min(X(lx) + 44, ML + PW), Y(ly) - 8, col,
+                           yfmt.format(ly)))
     # legend (top, horizontal)
     lx = ML
     for si, (lab, _ps) in enumerate(series):
@@ -253,16 +261,17 @@ def chart(path, title, series, xlabel, ylabel, xcat=None, yfmt="{:.1f}",
         w = 16 + 8 * min(len(lab), 26) + 18
         if lx + w > ML + PW:
             break
-        out.append('<line x1="%d" y1="34" x2="%d" y2="34" stroke="%s" '
-                   'stroke-width="3"/>' % (lx, lx + 16, col))
-        out.append('<text x="%d" y="38" font-size="11.5" fill="#1d2939">%s</text>'
-                   % (lx + 20, esc(lab[:26])))
+        out.append(f'<line x1="{lx}" y1="34" x2="{lx + 16}" y2="34" '
+                   f'stroke="{col}" stroke-width="3"/>')
+        out.append(f'<text x="{lx + 20}" y="38" font-size="11.5" '
+                   f'fill="#1d2939">{esc(lab[:26])}</text>')
         lx += w
-    out.append('<text x="%d" y="%d" font-size="12.5" fill="#475467" '
-               'text-anchor="middle">%s</text>' % (ML + PW // 2, H - 10, esc(xlabel)))
-    out.append('<text x="14" y="%d" font-size="12.5" fill="#475467" '
-               'text-anchor="middle" transform="rotate(-90 14 %d)">%s</text>'
-               % (MT + PH // 2, MT + PH // 2, esc(ylabel)))
+    out.append(f'<text x="{ML + PW // 2}" y="{H - 10}" font-size="12.5" '
+               f'fill="#475467" text-anchor="middle">{esc(xlabel)}</text>')
+    out.append(f'<text x="14" y="{MT + PH // 2}" font-size="12.5" '
+               f'fill="#475467" text-anchor="middle" '
+               f'transform="rotate(-90 14 {MT + PH // 2})">'
+               f'{esc(ylabel)}</text>')
     out.append("</svg>")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
@@ -270,7 +279,7 @@ def chart(path, title, series, xlabel, ylabel, xcat=None, yfmt="{:.1f}",
 # ------------------------------------------------------------ md helpers
 
 def ctxrow(c):
-    return "%d (%sK)" % (c, c // 1024)
+    return f"{c} ({c // 1024}K)"
 
 
 def md_table(header, rows):
@@ -282,7 +291,7 @@ def md_table(header, rows):
 
 
 def img(slug, name, caption):
-    return ('![%s](charts/%s.svg)\n\n<i>%s</i>' % (caption, name, caption))
+    return ('![{}](charts/{}.svg)\n\n<i>{}</i>'.format(caption, name, caption))
 
 # ------------------------------------------------------- config rendering
 
@@ -297,28 +306,28 @@ def config_block(cfg, date):
     kvdt = "fp8_e4m3"
     lmc = words.get("ARC_LMC", "1") == "1"
     spec_flag = ("--speculative-config "
-                 "'{\"method\":\"mtp\",\"num_speculative_tokens\":%s,"
-                 "\"draft_sample_method\":\"probabilistic\"}'" % spec
+                 "'{{\"method\":\"mtp\",\"num_speculative_tokens\":{},"
+                 "\"draft_sample_method\":\"probabilistic\"}}'".format(spec)
                  if spec != "0" else "")
-    quant_flag = ("--quantization %s" % quant) if quant else ""
-    qcfg_flag = ("--quantization-config '%s'" % QCFG) if "ARC_QUANTCFG" in words else ""
+    quant_flag = ("--quantization {}".format(quant)) if quant else ""
+    qcfg_flag = ("--quantization-config '{}'".format(QCFG)) if "ARC_QUANTCFG" in words else ""
     mode_flag = ("ARC_MXFP4_MODE=w4a16 " if "ARC_MXFP4_MODE" in words else "")
     lines = []
     lines.append("#### Validated invocation (what the r138 gate ran, byte-exact)\n")
     lines.append("```bash")
-    lines.append("# image vllm-arc:v0.30.0-b70-cert23 ; %s ; TP2 on 2x Arc Pro B70" % date)
+    lines.append("# image vllm-arc:v0.30.0-b70-cert23 ; {} ; TP2 on 2x Arc Pro B70".format(date))
     lines.append("ARC_IMAGE=vllm-arc:v0.30.0-b70-cert23 ARC_NAME=arc-b70 \\")
-    lines.append(("  %s%s \\" % (mode_flag, env)).replace("  \\ ", " \\"))
+    lines.append(("  {}{} \\".format(mode_flag, env)).replace("  \\ ", " \\"))
     lines.append("  bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo")
     lines.append("```")
     lines.append("\nThe wrapper is the audited source of truth (banked posture echo: "
-                 "`%s/posture.txt`). What it expands to:\n" % cfg["cell"])
+                 "`{}/posture.txt`). What it expands to:\n".format(cfg["cell"]))
     lines.append("```bash")
     lines.append("# 1) container boot layer  [serve_arc_b70.sh:199-210]")
     lines.append("docker run -d --name arc-b70 \\")
     lines.append("  --privileged --network host --ipc host \\")
     lines.append("  --shm-size 16g \\              # close-out F: 64 GB-RAM hosts")
-    lines.append("  -v %s:/models/target:ro \\" % words.get("ARC_MODEL", "/models/<model>"))
+    lines.append("  -v {}:/models/target:ro \\".format(words.get("ARC_MODEL", "/models/<model>")))
     if is_gemma:
         lines.append("  -v <repo>/assets/chat_template_gemma4.jinja:/root/chat_template_gemma4.jinja:ro \\")
     lines.append("  -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \\")
@@ -332,11 +341,15 @@ def config_block(cfg, date):
         lines.append("# template + empty parsers -- never a qwen template or parser (the")
         lines.append("# r264-era run rode the qwen skin; superseded -- content verdicts from")
         lines.append("# that posture are void, re-validated under this skin on cert31, r280).")
-    lines.append("export PYTHONHASHSEED=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=%s ZE_AFFINITY_MASK=0,1"
-                 % words.get("ARC_RPC_TIMEOUT", "300"))
+    lines.append("export PYTHONHASHSEED=0 "
+                 "VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS={} "
+                 "ZE_AFFINITY_MASK=0,1".format(
+                     words.get("ARC_RPC_TIMEOUT", "300")))
     lines.append("export CCL_ENABLE_SYCL_KERNELS=1 CCL_ZE_IPC_EXCHANGE=pidfd CCL_TOPO_P2P_ACCESS=1")
     lines.append("export CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK=0 CCL_SYCL_ALLGATHERV_SMALL_THRESHOLD=131072")
-    lines.append("export CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD=1048576 CCL_SYCL_ALLGATHERV_TMP_BUF=0 CCL_SYCL_ALLREDUCE_TMP_BUF=0")
+    lines.append("export CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD=1048576 "
+                 "CCL_SYCL_ALLGATHERV_TMP_BUF=0 "
+                 "CCL_SYCL_ALLREDUCE_TMP_BUF=0")
     lines.append("export ARC_TRACE_FLIP=1 VLLM_XPU_ENABLE_XPU_GRAPH=1   # decode-only XPU graphs")
     if "ARC_FP8" in words and words["ARC_FP8"] == "1":
         lines.append("export CCL_SYCL_ALLREDUCE_FP8=1                    # cert10 AR overlay")
@@ -348,11 +361,11 @@ def config_block(cfg, date):
         lines.append("export LMCACHE_MIN_RETRIEVE_TOKENS=1024 LMCACHE_LOG_LEVEL=INFO LMCACHE_DISABLE_PINNED_MEMORY=1")
         lines.append("export LMCACHE_TRACK_USAGE=false                   # close-out F: 16 GB CPU tier")
     lines.append("exec vllm serve --model /models/target \\")
-    lines.append("  --served-model-name %s --tensor-parallel-size 2 \\" % words.get("ARC_SERVED", "<model>"))
-    lines.append("  --gpu-memory-utilization %s --max-model-len %s \\" % (gmu, maxlen))
+    lines.append("  --served-model-name {} --tensor-parallel-size 2 \\".format(words.get("ARC_SERVED", "<model>")))
+    lines.append("  --gpu-memory-utilization {} --max-model-len {} \\".format(gmu, maxlen))
     lines.append("  --max-num-batched-tokens 8192 --max-num-seqs 64 --block-size 64 \\")
-    lines.append("  --dtype float16 %s %s \\" % (quant_flag, qcfg_flag))
-    lines.append("  --kv-cache-dtype %s \\" % kvdt)
+    lines.append("  --dtype float16 {} {} \\".format(quant_flag, qcfg_flag))
+    lines.append("  --kv-cache-dtype {} \\".format(kvdt))
     lines.append("  --mamba-ssm-cache-dtype float16 --mamba-cache-mode=align \\")
     lines.append("  --enable-prefix-caching --trust-remote-code \\")
     if is_gemma:
@@ -368,7 +381,7 @@ def config_block(cfg, date):
     lines.append("  --compilation-config '{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\","
                  "\"cudagraph_capture_sizes\":[1..320]}' \\   # 64-size discipline, see wrapper")
     if spec_flag:
-        lines.append("  %s \\" % spec_flag)
+        lines.append("  {} \\".format(spec_flag))
     lines.append("  --port 8000")
     lines.append("```")
     return "\n".join(lines)
@@ -383,8 +396,7 @@ def per_config_report(bank, out, cfg, date):
     faces = {c: ctx_face(bank, cell, c) for c in cfg["ctxs"]}
     tfaces = {t: temp_face(bank, cell, t) for t in TEMPS} if cfg["temps"] else {}
     L = []
-    L.append("# %s on 2x Intel Arc Pro B70 — %s, %s" %
-             (cfg["model"], cfg["quant"].split(" (")[0], cfg["mtp"]))
+    L.append("# {} on 2x Intel Arc Pro B70 — {}, {}".format(cfg["model"], cfg["quant"].split(" (")[0], cfg["mtp"]))
     L.append("")
     L.append(md_table(["Field", "Value"], [
         ["Organization", cfg["org"]],
@@ -401,27 +413,26 @@ def per_config_report(bank, out, cfg, date):
     ]))
     L.append("")
     if oc != "FACES_OK":
-        L.append("> **Cell did not complete** (`%s`). See `%s/serve.log` in the bank — "
-                 "a refusal/boot failure is a valid matrix outcome." % (oc, cell))
+        L.append("> **Cell did not complete** (`{}`). See `{}/serve.log` in the bank — "
+                 "a refusal/boot failure is a valid matrix outcome.".format(oc, cell))
     good = {c: f for c, f in faces.items() if f}
     if good:
         c1k = good.get(1024)
         peak = max(good.values(), key=lambda f: f["decode_tps"])
         L.append("## Executive summary")
         L.append("")
-        L.append("%s — %s — measured on the shipping cert23 image, solo streaming, "
-                 "seeded-random unique prompts (no cache hits), `ignore_eos`." %
-                 (cfg["model"], cfg["blurb"]))
+        L.append("{} — {} — measured on the shipping cert23 image, solo streaming, "
+                 "seeded-random unique prompts (no cache hits), `ignore_eos`.".format(cfg["model"], cfg["blurb"]))
         L.append("")
         rows = []
         if c1k:
-            rows.append(["TTFT @ 1K ctx", "%.2f s" % c1k["ttft_s"]])
+            rows.append(["TTFT @ 1K ctx", "{:.2f} s".format(c1k["ttft_s"])])
         lastc = max(good)
         if good[lastc]:
-            rows.append(["TTFT @ %dK ctx" % (lastc // 1024), "%.1f s" % good[lastc]["ttft_s"]])
-        rows.append(["Peak decode speed", "%.1f tok/s @ %sK ctx" %
-                     (peak["decode_tps"], peak["ctx"] // 1024)])
-        rows.append(["Decode @ largest ctx", "%.1f tok/s" % good[lastc]["decode_tps"]])
+            rows.append([f"TTFT @ {lastc // 1024}K ctx",
+                         "{:.1f} s".format(good[lastc]["ttft_s"])])
+        rows.append(["Peak decode speed", "{:.1f} tok/s @ {}K ctx".format(peak["decode_tps"], peak["ctx"] // 1024)])
+        rows.append(["Decode @ largest ctx", "{:.1f} tok/s".format(good[lastc]["decode_tps"])])
         pf = [f["prefill_tps"] for f in good.values()]
         rows.append(["Prefill rate (client, ctx/TTFT)",
                      "{:,.0f} (min) … {:,.0f} tok/s (max)".format(min(pf), max(pf))])
@@ -430,24 +441,25 @@ def per_config_report(bank, out, cfg, date):
             t1 = tfaces.get("1.0")
             if t0 and t1:
                 rows.append(["Temperature effect on decode (8K ctx)",
-                             "%.1f tok/s @ t0.0 → %.1f tok/s @ t1.0 (%+.0f%%)" %
-                             (t0["decode_tps"], t1["decode_tps"],
-                              100 * (t1["decode_tps"] / t0["decode_tps"] - 1))])
+                             "{:.1f} tok/s @ t0.0 → {:.1f} tok/s @ t1.0 "
+                             "({:+.0f}%)".format(
+                                 t0["decode_tps"], t1["decode_tps"],
+                                 100 * (t1["decode_tps"] /
+                                        t0["decode_tps"] - 1))])
         nok = sum(1 for f in faces.values() if f) + sum(
             1 for f in tfaces.values() if f)
         ntot = len(faces) + len(tfaces)
-        rows.append(["Success rate", "%d/%d faces (ctx sweep + temp sweep)"
-                     % (nok, ntot)])
+        rows.append(["Success rate",
+                     f"{nok}/{ntot} faces (ctx sweep + temp sweep)"])
         L.append(md_table(["Metric", "Result"], rows))
         L.append("")
         L.append("## Test parameters")
         L.append("")
-        L.append("- Context lengths: %s tokens (prompt + template). Concurrency 1, "
-                 "600 output tokens per request, `ignore_eos`." %
-                 ", ".join("%dK" % (c // 1024) for c in cfg["ctxs"]))
+        L.append("- Context lengths: {} tokens (prompt + template). Concurrency 1, "
+                 "600 output tokens per request, `ignore_eos`.".format(
+                     ", ".join(f"{c // 1024}K" for c in cfg["ctxs"])))
         if cfg["temps"]:
-            L.append("- Temperature sweep (MTP acceptance): %s at 8K context." %
-                     ", ".join(TEMPS))
+            L.append("- Temperature sweep (MTP acceptance): {} at 8K context.".format(", ".join(TEMPS)))
         L.append("- Prompts: seeded random-token contexts, unique per face "
                  "(`p138_face.py`, tag-seeded) — every face is a cold prefill "
                  "(no prompt-cache hits).")
@@ -464,27 +476,27 @@ def per_config_report(bank, out, cfg, date):
             ["Context", "TTFT (s)", "Prefill (tok/s)", "Decode (tok/s)",
              "Tok/step", "ITL p50 (ms)", "ITL p90 (ms)", "ITL p99 (ms)"],
             [[ctxrow(c),
-              "%.2f" % f["ttft_s"] if f else "—",
+              "{:.2f}".format(f["ttft_s"]) if f else "—",
               "{:,.0f}".format(f["prefill_tps"]) if f else "—",
-              "%.1f" % f["decode_tps"] if f else "—",
-              "%.2f" % f["tok_per_step"] if f else "—",
-              "%.1f" % f["itl_ms_p50"] if f else "—",
-              "%.1f" % f["itl_ms_p90"] if f else "—",
-              "%.1f" % f["itl_ms_p99"] if f else "—"]
+              "{:.1f}".format(f["decode_tps"]) if f else "—",
+              "{:.2f}".format(f["tok_per_step"]) if f else "—",
+              "{:.1f}".format(f["itl_ms_p50"]) if f else "—",
+              "{:.1f}".format(f["itl_ms_p90"]) if f else "—",
+              "{:.1f}".format(f["itl_ms_p99"]) if f else "—"]
              for c, f in ((c, faces.get(c)) for c in cfg["ctxs"])]))
         L.append("")
         if cfg["temps"] and tfaces:
-            L.append("## Results — temperature sweep (8K context, %s)" % cfg["mtp"])
+            L.append("## Results — temperature sweep (8K context, {})".format(cfg["mtp"]))
             L.append("")
             L.append(md_table(
                 ["Temp", "TTFT (s)", "Decode (tok/s)", "Tok/step",
                  "ITL p50 (ms)", "ITL p90 (ms)"],
                 [[t,
-                  "%.2f" % f["ttft_s"] if f else "—",
-                  "%.1f" % f["decode_tps"] if f else "—",
-                  "%.2f" % f["tok_per_step"] if f else "—",
-                  "%.1f" % f["itl_ms_p50"] if f else "—",
-                  "%.1f" % f["itl_ms_p90"] if f else "—"]
+                  "{:.2f}".format(f["ttft_s"]) if f else "—",
+                  "{:.1f}".format(f["decode_tps"]) if f else "—",
+                  "{:.2f}".format(f["tok_per_step"]) if f else "—",
+                  "{:.1f}".format(f["itl_ms_p50"]) if f else "—",
+                  "{:.1f}".format(f["itl_ms_p90"]) if f else "—"]
                  for t, f in ((t, tfaces.get(t)) for t in TEMPS)]))
             L.append("")
             L.append("Higher temperature lowers draft acceptance (tok/step falls), "
@@ -496,22 +508,22 @@ def per_config_report(bank, out, cfg, date):
         L.append("## Charts")
         L.append("")
         xs = cfg["ctxs"]
-        chart(os.path.join(ch, "%s_ttft.svg" % slug),
+        chart(os.path.join(ch, "{}_ttft.svg".format(slug)),
               "Time to first token vs context length (temperature 0.0)",
               [(cfg["mtp"], [(c, faces[c]["ttft_s"]) if faces.get(c) else (c, None)
                              for c in xs])],
               "Context length (tokens)", "TTFT (s)", yfmt="{:.1f}")
-        chart(os.path.join(ch, "%s_decode.svg" % slug),
+        chart(os.path.join(ch, "{}_decode.svg".format(slug)),
               "Decode speed vs context length (temperature 0.0)",
               [(cfg["mtp"], [(c, faces[c]["decode_tps"]) if faces.get(c) else (c, None)
                              for c in xs])],
               "Context length (tokens)", "Decode speed (tok/s)", yfmt="{:.0f}")
-        chart(os.path.join(ch, "%s_prefill.svg" % slug),
+        chart(os.path.join(ch, "{}_prefill.svg".format(slug)),
               "Client-observed prefill rate vs context length (temperature 0.0)",
               [(cfg["mtp"], [(c, faces[c]["prefill_tps"]) if faces.get(c) else (c, None)
                              for c in xs])],
               "Context length (tokens)", "Prefill rate (tok/s)", yfmt="{:,.0f}")
-        chart(os.path.join(ch, "%s_itl.svg" % slug),
+        chart(os.path.join(ch, "{}_itl.svg".format(slug)),
               "Inter-token latency vs context length (temperature 0.0)",
               [("ITL p50", [(c, faces[c]["itl_ms_p50"]) if faces.get(c) else (c, None)
                             for c in xs]),
@@ -522,25 +534,27 @@ def per_config_report(bank, out, cfg, date):
                         ("decode", "Decode speed vs context length"),
                         ("prefill", "Prefill rate vs context length"),
                         ("itl", "Inter-token latency vs context length")]:
-            L.append(img(slug, "%s_%s" % (slug, nm), "%s — %s, %s" %
-                         (cap, cfg["quant"].split(" (")[0], cfg["mtp"])))
+            L.append(img(slug, "{}_{}".format(slug, nm),
+                         "{} — {}, {}".format(
+                             cap, cfg["quant"].split(" (")[0],
+                             cfg["mtp"])))
             L.append("")
         if cfg["temps"] and tfaces:
-            chart(os.path.join(ch, "%s_temp_decode.svg" % slug),
+            chart(os.path.join(ch, "{}_temp_decode.svg".format(slug)),
                   "Decode speed vs sampling temperature (8K context)",
                   [("decode", [(float(t), tfaces[t]["decode_tps"]) if tfaces.get(t)
                                else (float(t), None) for t in TEMPS])],
                   "Sampling temperature", "Decode speed (tok/s)", yfmt="{:.0f}")
-            chart(os.path.join(ch, "%s_temp_ttft.svg" % slug),
+            chart(os.path.join(ch, "{}_temp_ttft.svg".format(slug)),
                   "TTFT vs sampling temperature (8K context)",
                   [("TTFT", [(float(t), tfaces[t]["ttft_s"]) if tfaces.get(t)
                              else (float(t), None) for t in TEMPS])],
                   "Sampling temperature", "TTFT (s)", yfmt="{:.1f}")
-            L.append(img(slug, "%s_temp_decode" % slug,
-                         "Decode speed vs sampling temperature — %s" % cfg["mtp"]))
+            L.append(img(slug, "{}_temp_decode".format(slug),
+                         "Decode speed vs sampling temperature — {}".format(cfg["mtp"])))
             L.append("")
-            L.append(img(slug, "%s_temp_ttft" % slug,
-                         "TTFT vs sampling temperature — %s" % cfg["mtp"]))
+            L.append(img(slug, "{}_temp_ttft".format(slug),
+                         "TTFT vs sampling temperature — {}".format(cfg["mtp"])))
             L.append("")
         L.append("## Notes")
         L.append("")
@@ -550,8 +564,8 @@ def per_config_report(bank, out, cfg, date):
         L.append("- Prefill rate is the client-observed ctx/TTFT; the engine-side "
                  "device rate (P6.36 decomposition) is ~2.1–2.9k tok/s at fp8 — "
                  "the client view includes chunk drain and the decode-transition tail.")
-        L.append("- Bank: `results/%s/` (faces, postures, serve logs); face tool: "
-                 "`tools/ar/p138/p138_face.py`." % os.path.basename(bank))
+        L.append("- Bank: `results/{}/` (faces, postures, serve logs); face tool: "
+                 "`tools/ar/p138/p138_face.py`.".format(os.path.basename(bank)))
     with open(os.path.join(out, slug + ".md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
     return faces
@@ -560,18 +574,16 @@ def per_config_report(bank, out, cfg, date):
 def kv_report(bank, out, date):
     ch = os.path.join(out, "charts")
     rows = []
-    ser_d = []
-    ser_t = []
     for dt, cell, note in KVDTS:
         f8 = ctx_face(bank, cell, 8192) if cell == "qf3" else load_face(
-            bank, cell, "%s_c8192_t0.0" % cell)
+            bank, cell, "{}_c8192_t0.0".format(cell))
         f32 = ctx_face(bank, cell, 32768) if cell == "qf3" else load_face(
-            bank, cell, "%s_c32768_t0.0" % cell)
+            bank, cell, "{}_c32768_t0.0".format(cell))
         for ctxv, f in [(8192, f8), (32768, f32)]:
-            rows.append([dt, "%dK" % (ctxv // 1024),
-                         "%.2f" % f["ttft_s"] if f else "BOOT_FAIL/—",
-                         "%.1f" % f["decode_tps"] if f else "—",
-                         "%.1f" % f["itl_ms_p50"] if f else "—",
+            rows.append([dt, f"{ctxv // 1024}K",
+                         "{:.2f}".format(f["ttft_s"]) if f else "BOOT_FAIL/—",
+                         "{:.1f}".format(f["decode_tps"]) if f else "—",
+                         "{:.1f}".format(f["itl_ms_p50"]) if f else "—",
                          note])
     L = ["# Qwen3.8-27B FP8 + MTP k3 — KV-cache dtype comparison (close-out G)",
          "",
@@ -630,16 +642,15 @@ def kv_report(bank, out, date):
             pts = []
             for i, (dt, cell, _n) in enumerate(KVDTS):
                 f = ctx_face(bank, cell, ctxv) if cell == "qf3" else load_face(
-                    bank, cell, "%s_c%d_t0.0" % (cell, ctxv))
+                    bank, cell, f"{cell}_c{ctxv}_t0.0")
                 pts.append((i, f[met] if f else None))
-            series.append(("%dK ctx" % (ctxv // 1024), pts))
+            series.append((f"{ctxv // 1024}K ctx", pts))
         chart(os.path.join(ch, fname + ".svg"), cap + " (qwen fp8, MTP k3)",
               series, "--kv-cache-dtype", ylab, xcat=cats, yfmt=yfmt)
         L.append(img("kvdt", fname, cap + " — qwen fp8 k3"))
         L.append("")
-    L.append("Bank: `results/%s/` (cells qf3, kvauto=refusal, kvauto131, "
-             "kvfp8, kve5m2); knob: `ARC_KVDTYPE` in `tools/serve_arc_b70.sh`."
-             % os.path.basename(bank))
+    L.append("Bank: `results/{}/` (cells qf3, kvauto=refusal, kvauto131, "
+             "kvfp8, kve5m2); knob: `ARC_KVDTYPE` in `tools/serve_arc_b70.sh`.".format(os.path.basename(bank)))
     # banked TurboQuant matrix (cert8/cert9 gate campaigns; unchanged on
     # cert23 — cited, not re-run; law-6 economy)
     L += ["",
@@ -668,39 +679,38 @@ def kv_report(bank, out, date):
 
 def index_report(bank, out, date):
     ch = os.path.join(out, "charts")
-    byslug = {c["slug"]: c for c in CONFIGS}
     qcfgs = [c for c in CONFIGS if c["plan"].startswith("qwen")]
     gcfgs = [c for c in CONFIGS if c["plan"] == "gemma"]
     for fam, cfgs, tag in [(qcfgs, qcfgs, "qwen"), (gcfgs, gcfgs, "gemma")]:
         for met, ylab, yfmt, fname, cap, zeroy in [
                 ("decode_tps", "Decode speed (tok/s)", "{:.0f}", tag + "_all_decode",
-                 "%s: decode speed vs context (all configs, t0.0)" % tag.capitalize(), True),
+                 "{}: decode speed vs context (all configs, t0.0)".format(tag.capitalize()), True),
                 ("ttft_s", "TTFT (s)", "{:.1f}", tag + "_all_ttft",
-                 "%s: TTFT vs context (all configs, t0.0)" % tag.capitalize(), False)]:
+                 "{}: TTFT vs context (all configs, t0.0)".format(tag.capitalize()), False)]:
             series = []
             for c in cfgs:
                 pts = []
                 for ctxv in c["ctxs"]:
                     f = ctx_face(bank, c["cell"], ctxv)
                     pts.append((ctxv, f[met] if f else None))
-                series.append(("%s %s" % (c["quant"].split(" (")[0], c["mtp"]), pts))
+                series.append(("{} {}".format(c["quant"].split(" (")[0], c["mtp"]), pts))
             chart(os.path.join(ch, fname + ".svg"), cap, series,
                   "Context length (tokens)", ylab, yfmt=yfmt, y_from_zero=zeroy)
     L = ["# Performance reports — 2x Intel Arc Pro B70 (vllm-arc cert23)",
          "",
          "Individual close-out reports per model x quantization x MTP posture, "
          "each with the full copyable configuration, all decode/TTFT/prefill/ITL "
-         "data, and line charts. Generated %s from the r138 bank "
-         "(`results/%s/`)." % (date, os.path.basename(bank)),
+         "data, and line charts. Generated {} from the r138 bank "
+         "(`results/{}/`).".format(date, os.path.basename(bank)),
          "",
          "## Qwen3.8-27B (dense hybrid-GDN, MTP k3 and no-MTP)",
          ""]
     L.append(md_table(["Report", "Precision", "MTP", "Peak decode", "Outcome"], [
-        ["[%s](%s.md)" % (c["slug"], c["slug"]), c["quant"], c["mtp"],
+        ["[{}]({}.md)".format(c["slug"], c["slug"]), c["quant"], c["mtp"],
          _peak(bank, c), outcome(bank, c["cell"])] for c in qcfgs]))
     L += ["", "## Gemma-4-31B (dense hybrid, no MTP head)", ""]
     L.append(md_table(["Report", "Precision", "MTP", "Peak decode", "Outcome"], [
-        ["[%s](%s.md)" % (c["slug"], c["slug"]), c["quant"], c["mtp"],
+        ["[{}]({}.md)".format(c["slug"], c["slug"]), c["quant"], c["mtp"],
          _peak(bank, c), outcome(bank, c["cell"])] for c in gcfgs]))
     L += ["", "## Cross-cutting", "",
           "- [Qwen FP8 + MTP k3 — KV-cache dtype comparison](qwen3.8-27b-fp8-kv-cache-dtype.md)",
@@ -727,7 +737,7 @@ def _peak(bank, cfg):
         g = ctx_face(bank, cfg["cell"], ctxv)
         if g and (f is None or g["decode_tps"] > f["decode_tps"]):
             f = g
-    return "%.1f tok/s @ %dK" % (f["decode_tps"], f["ctx"] // 1024) if f else "—"
+    return f"{f['decode_tps']:.1f} tok/s @ {f['ctx'] // 1024}K" if f else "—"
 
 
 def main():
@@ -737,7 +747,7 @@ def main():
     os.makedirs(os.path.join(out, "charts"), exist_ok=True)
     for cfg in CONFIGS:
         per_config_report(bank, out, cfg, date)
-        print("report: %s.md" % cfg["slug"])
+        print("report: {}.md".format(cfg["slug"]))
     kv_report(bank, out, date)
     print("report: qwen3.8-27b-fp8-kv-cache-dtype.md")
     index_report(bank, out, date)

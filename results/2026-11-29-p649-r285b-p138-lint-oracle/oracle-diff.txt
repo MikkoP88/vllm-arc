@@ -1,0 +1,7 @@
+== Oracle procedure (law-10: refactors of shipped generators proven
+   behavior-preserving by oracle diff before landing) ==
+pre-change  regen: python tools/ar/p138/p138_report.py results/2026-11-10-p637-reports <fresh_A> 2026-11-10
+post-change regen: python tools/ar/p138/p138_report.py results/2026-11-10-p637-reports <fresh_B> 2026-11-10
+
+diff_rc=0 (0 = no output = byte-identical)
+file counts: A=60 B=60
