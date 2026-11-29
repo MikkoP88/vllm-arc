@@ -1,0 +1,13 @@
+[g0] baseline flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': []} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (native LONGRETURN fails these same classes)
+[m8g] flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': []} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (g0 topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0})
+[m4g] flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': ['REP-LOOP']} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (g0 topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0})
+[mkg] flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': ['REP-LOOP']} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (g0 topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0})
+[churn] m8g/essay: KNOWN-CLASS churn ['1a43076bfca3', '389e8c932292']
+[churn] m8g/multi: KNOWN-CLASS churn ['8de4b67e40e1', 'bb2631902978']
+[churn] m4g/essay: KNOWN-CLASS churn ['71ba2dca8f6e', '7526c2e22bbe']
+[churn] m4g/code: KNOWN-CLASS churn ['481fef819567', 'e9e2c124412f']
+[churn] m4g/multi: KNOWN-CLASS churn ['1535466afc12', '852e872cb7d1']
+[churn] mkg/essay: KNOWN-CLASS churn ['1e83217009b6', 'ae9774e7d18e']
+[churn] mkg/code: KNOWN-CLASS churn ['649bca8253f1', 'ae4df047d142']
+[churn] mkg/multi: KNOWN-CLASS churn ['2579b362c605', '58cf9a494b83']
+GEMMA_COMPARE: FAIL m4g/simple: NEW flag modes ['REP-LOOP'] (g0 []); mkg/simple: NEW flag modes ['REP-LOOP'] (g0 [])

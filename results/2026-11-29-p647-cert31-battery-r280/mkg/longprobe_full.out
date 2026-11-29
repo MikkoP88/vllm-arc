@@ -1,0 +1,5 @@
+[essay] t0_identical=False hashes=['ae9774e7d18e', '1e83217009b6', '1e83217009b6'] garble={'cold': ['REP-LOOP'], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=2100 chars=[7768, 8365, 8365]
+[code] t0_identical=False hashes=['649bca8253f1', 'ae4df047d142', 'ae4df047d142'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=5429 chars=[3978, 4430, 4430]
+[multi] t0_identical=False hashes=['58cf9a494b83', '2579b362c605', '2579b362c605'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=3442 chars=[4103, 4177, 4177]
+[simple] t0_identical=True hashes=['cf75d9ad1812', 'cf75d9ad1812', 'cf75d9ad1812'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=53 chars=[7192, 7192, 7192]
+LONGPROBE c31mkg full: CORRUPTION_SIGNAL

@@ -1,0 +1,645 @@
+R280_GATE_BEGIN 2026-11-29T05:58:14Z image=vllm-arc:v0.30.0-b70-cert31 fork_sha=e6d87de957b6d6c0eb8d942123b7ac6da619a308 bank=/root/build/p647/cert31_r280 legs=[full battery]
+IMG_ENGINE_MD5 59ceed4965d156f36bca5ab65d28cc90 IMG_NATIVE_MD5 81e427590e7ad3482e46bdc25f4a62b2 IMG_TRITON_MD5 d02d703edff96f79a4671b0e639bb5c5
+R255_IMAGE_CONTENT_OK vllm-arc:v0.30.0-b70-cert31
+R280_FORK_SHA_OK cert31_fork_sha=e6d87de957b6d6c0eb8d942123b7ac6da619a308
+R280_BASE_MANIFEST_OK (cert30 @ 906e8326 lineage, r279 build)
+p647_longprobe.py derived OK
+=== [gref] expect-boot-death 05:58:54 (gemma + mxfp8 KV, NO native) ===
+SKIN_G3[gref]: template_lines=1 (the refusal face rode the lawful skin)
+GREF_PC2_REFUSAL_OK refusal_lines=2 (boot-loud: windowed impls still refuse off-native at INIT)
+KERNEL_HEALTH[gref]: OK fault_lines=0 (dmesg since uptime 896482s)
+=== [gref] done 06:00:56 ===
+LEG_VERDICT[gref]: GREEN 2026-11-29T06:00:56Z
+=== [m8g] boot 06:00:56 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1] ===
+HEALTH_OK_m8g 06:05:10
+mx_backend_lines=1
+native_lines=0
+native_windowed_lines=0
+materialized_lines=0
+device_lost_lines=0
+pc2_windowed_impl=100
+lmcache_lines=0
+interop_live=0
+tracebacks=0
+skin_template_lines=1
+(EngineCore pid=465) INFO 11-29 06:03:34 [kv_cache_utils.py:2395] XPU KV cache size: 54,426 tokens, Maximum concurrency for 40,960 tokens per request: 1.33x
+[T0_france_control] ts=06:05:16 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T1_fib_red_face] ts=06:05:23 CLEAN status=200 len=166 lp_n=64 lp_nan=0 err=
+[T2_gases_red_face] ts=06:05:25 CLEAN status=200 len=197 lp_n=64 lp_nan=0 err=
+[T3_france_replay] ts=06:05:28 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T4a_fib] CLEAN status=200 len=166 lp_n=64 lp_nan=0
+[T4a_france] CLEAN status=200 len=170 lp_n=64 lp_nan=0
+[T5_health_hit1] ts=06:05:33 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+[T5_health_hit2] ts=06:05:34 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+T5_STABILITY identical=True t1='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:' t2='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:'
+P274_MKG_DISC cells=8 red=0 t0_clean=True
+wrote /root/build/p647/cert31_r280/m8g/disc.json
+DISC[m8g]: P274_MKG_DISC cells=8 red=0 t0_clean=True
+PROMPT_OK 170 'Paris<end_of_turn>\n<start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\nParis<end_of_turn>\n<star' LP_N 64 LP_NAN 0
+PROMPT_OK 166 'def fibonacci(n): if n <= 0: return "Input should be a positive integer." elif n == 1: return 0 elif n == 2: return 1 else: a, b = 0, 1 for _ in range(2, n): a,' LP_N 64 LP_NAN 0
+PROMPT_OK 197 'Three chemical elements that are gases at room temperature are:\n1. Hydrogen (H)\n2. Nitrogen (N)\n3. Oxygen (O)<end_of_turn>\n<start_of_turn>user\nWhat is the chemi' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=10.1s ctok=256 tps=25.4
+solo conc1 rep3 wall=10.1s ctok=256 tps=25.4
+agg8 conc8 rep1 wall=14.7s ctok=2048 tps=139.7
+agg8 conc8 rep2 wall=14.7s ctok=2048 tps=139.7
+agg8 conc8 rep3 wall=14.7s ctok=2048 tps=139.7
+DECODE_BATTERY_DONE
+[temperature_string] status=400 ok=True
+[raw_truncated_json] status=400 ok=True
+[raw_wrong_content_type] status=400 ok=True
+[state_stability] 200:716e107f3fb97308:'HEALTH CHECK OK<end_of_turn>\n<start_of_t' == 200:716e107f3fb97308:'HEALTH CHECK OK<end_of_turn>\n<start_of_t' -> True
+=== GARBAGE_SUITE_PASS (probes=15 fails=0) ===
+[essay] t0_identical=False hashes=['389e8c932292', '1a43076bfca3', '1a43076bfca3'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=2100 chars=[7608, 7644, 7644]
+[code] t0_identical=True hashes=['649bca8253f1', '649bca8253f1', '649bca8253f1'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=5429 chars=[3978, 3978, 3978]
+[multi] t0_identical=False hashes=['8de4b67e40e1', 'bb2631902978', 'bb2631902978'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=3442 chars=[4088, 4082, 4082]
+[simple] t0_identical=True hashes=['0c1750eb4ee9', '0c1750eb4ee9', '0c1750eb4ee9'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=53 chars=[7024, 7024, 7024]
+LONGPROBE c31m8g full: CORRUPTION_SIGNAL
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_full.out
+CHURN 4x256 done: ['10.9s/256tok', '11.0s/256tok', '11.0s/256tok', '11.0s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['1a43076bfca3', '1a43076bfca3'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[code] post_churn_rehit_identical=True hashes=['649bca8253f1', '649bca8253f1'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['bb2631902978', 'bb2631902978'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['0c1750eb4ee9', '0c1750eb4ee9'] garble={'r1': [], 'r2': []}
+LONGPROBE c31m8gr1 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_rehit1.out
+CHURN 4x256 done: ['10.8s/256tok', '10.9s/256tok', '10.9s/256tok', '10.9s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['1a43076bfca3', '1a43076bfca3'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[code] post_churn_rehit_identical=True hashes=['649bca8253f1', '649bca8253f1'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['bb2631902978', 'bb2631902978'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['0c1750eb4ee9', '0c1750eb4ee9'] garble={'r1': [], 'r2': []}
+LONGPROBE c31m8gr2 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_rehit2.out
+CHURN 4x256 done: ['10.9s/256tok', '10.9s/256tok', '11.0s/256tok', '11.0s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['1a43076bfca3', '1a43076bfca3'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[code] post_churn_rehit_identical=True hashes=['649bca8253f1', '649bca8253f1'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['bb2631902978', 'bb2631902978'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['0c1750eb4ee9', '0c1750eb4ee9'] garble={'r1': [], 'r2': []}
+LONGPROBE c31m8gr3 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_rehit3.out
+[essay] hashes=['1a43076bfca3', '389e8c932292'] finish=['length', 'length', 'length'] chars=[7608, 7644, 7644] t1_seed_identical=True garble_empty=False
+[code] hashes=['649bca8253f1'] finish=['length', 'length', 'length'] chars=[3978, 3978, 3978] t1_seed_identical=True garble_empty=False
+[multi] hashes=['8de4b67e40e1', 'bb2631902978'] finish=['length', 'length', 'length'] chars=[4088, 4082, 4082] t1_seed_identical=True garble_empty=False
+[simple] hashes=['0c1750eb4ee9'] finish=['length', 'length', 'length'] chars=[7024, 7024, 7024] t1_seed_identical=True garble_empty=True
+LONGRETURN: FAIL essay: cross-cycle hash drift ['1a43076bfca3', '389e8c932292']; essay: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; essay: truncation finish=['length', 'length', 'length']; code: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; code: truncation finish=['length', 'length', 'length']; multi: cross-cycle hash drift ['8de4b67e40e1', 'bb2631902978']; multi: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; multi: truncation finish=['length', 'length', 'length']; simple: truncation finish=['length', 'length', 'length']
+T1_SEED: PASS
+tracebacks_post=0
+native_lines_post=4
+native_windowed_lines_post=2
+skin_template_lines_post=1
+serve_log_bytes=184960
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[m8g]: OK fault_lines=0 (dmesg since uptime 896604s)
+=== [m8g] done 06:56:13 ===
+SKIN_G3[m8g]: skin_template_lines_post=1 tmpl=/root/build/chat_template_gemma4.jinja
+WINDOWED_NATIVE[m8g]: native_windowed_lines_post=2 call-key lines (init-dummy baseline 2; split-path reach banked -- the disc + content gates own the verdict)
+LEG_VERDICT[m8g]: GREEN 2026-11-29T06:56:13Z
+GEMMA_ABS_CLASSES[m8g]: LONGRETURN: FAIL | T1_SEED: PASS (bank-only; the gemma verdict is gemma_compare)
+DISC_FACE[m8g]: P274_MKG_DISC cells=8 red=0 t0_clean=True
+=== [m4g] boot 06:56:13 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_KVDTYPE=mxfp4 ARC_MXKV_NATIVE=1] ===
+HEALTH_OK_m4g 07:00:27
+mx_backend_lines=1
+native_lines=0
+native_windowed_lines=0
+materialized_lines=0
+device_lost_lines=0
+pc2_windowed_impl=100
+lmcache_lines=0
+interop_live=0
+tracebacks=0
+skin_template_lines=1
+(EngineCore pid=465) INFO 11-29 06:58:51 [kv_cache_utils.py:2395] XPU KV cache size: 105,669 tokens, Maximum concurrency for 40,960 tokens per request: 2.58x
+[T0_france_control] ts=07:00:33 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T1_fib_red_face] ts=07:00:40 CLEAN status=200 len=176 lp_n=64 lp_nan=0 err=
+[T2_gases_red_face] ts=07:00:42 CLEAN status=200 len=197 lp_n=64 lp_nan=0 err=
+[T3_france_replay] ts=07:00:44 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T4a_fib] CLEAN status=200 len=176 lp_n=64 lp_nan=0
+[T4a_france] CLEAN status=200 len=170 lp_n=64 lp_nan=0
+[T5_health_hit1] ts=07:00:49 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+[T5_health_hit2] ts=07:00:50 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+T5_STABILITY identical=True t1='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nWhat is the capital' t2='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nWhat is the capital'
+P274_MKG_DISC cells=8 red=0 t0_clean=True
+wrote /root/build/p647/cert31_r280/m4g/disc.json
+DISC[m4g]: P274_MKG_DISC cells=8 red=0 t0_clean=True
+PROMPT_OK 170 'Paris<end_of_turn>\n<start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\nParis<end_of_turn>\n<star' LP_N 64 LP_NAN 0
+PROMPT_OK 176 'def fibonacci(n): if n <= 0: return "Invalid input. Please provide a positive integer." elif n == 1: return 0 elif n == 2: return 1 else: a, b = 0, 1 for _ in r' LP_N 64 LP_NAN 0
+PROMPT_OK 197 'Three chemical elements that are gases at room temperature are: 1. Hydrogen (H) 2. Nitrogen (N) 3. Oxygen (O)<end_of_turn>\n<start_of_turn>user\nWhat is the chemi' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=9.6s ctok=256 tps=26.7
+solo conc1 rep3 wall=9.6s ctok=256 tps=26.7
+agg8 conc8 rep1 wall=15.3s ctok=2048 tps=134.0
+agg8 conc8 rep2 wall=15.3s ctok=2048 tps=134.2
+agg8 conc8 rep3 wall=15.3s ctok=2048 tps=134.1
+DECODE_BATTERY_DONE
+[temperature_string] status=400 ok=True
+[raw_truncated_json] status=400 ok=True
+[raw_wrong_content_type] status=400 ok=True
+[state_stability] 200:ee9cc5656f55dc97:'HEALTH CHECK OK<end_of_turn>\n<start_of_t' == 200:ee9cc5656f55dc97:'HEALTH CHECK OK<end_of_turn>\n<start_of_t' -> True
+=== GARBAGE_SUITE_PASS (probes=15 fails=0) ===
+[essay] t0_identical=False hashes=['71ba2dca8f6e', '7526c2e22bbe', '7526c2e22bbe'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=2100 chars=[7563, 7485, 7485]
+[code] t0_identical=False hashes=['e9e2c124412f', '481fef819567', '481fef819567'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=5429 chars=[5148, 4429, 4429]
+[multi] t0_identical=False hashes=['1535466afc12', '852e872cb7d1', '852e872cb7d1'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=3442 chars=[4331, 8510, 8510]
+[simple] t0_identical=True hashes=['c01e5824b6f7', 'c01e5824b6f7', 'c01e5824b6f7'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=53 chars=[7399, 7399, 7399]
+LONGPROBE c31m4g full: CORRUPTION_SIGNAL
+GARBLE: class_lines=4 empty_garble=0 probe_errors=0 (gated=0) in longprobe_full.out
+CHURN 4x256 done: ['10.9s/256tok', '11.0s/256tok', '11.0s/256tok', '11.0s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['7526c2e22bbe', '7526c2e22bbe'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[code] post_churn_rehit_identical=True hashes=['481fef819567', '481fef819567'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['852e872cb7d1', '852e872cb7d1'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['c01e5824b6f7', 'c01e5824b6f7'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+LONGPROBE c31m4gr1 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=0 probe_errors=0 (gated=0) in longprobe_rehit1.out
+CHURN 4x256 done: ['11.0s/256tok', '11.1s/256tok', '11.1s/256tok', '11.1s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['7526c2e22bbe', '7526c2e22bbe'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[code] post_churn_rehit_identical=True hashes=['481fef819567', '481fef819567'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['852e872cb7d1', '852e872cb7d1'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['c01e5824b6f7', 'c01e5824b6f7'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+LONGPROBE c31m4gr2 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=0 probe_errors=0 (gated=0) in longprobe_rehit2.out
+CHURN 4x256 done: ['10.9s/256tok', '11.0s/256tok', '11.0s/256tok', '11.0s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['7526c2e22bbe', '7526c2e22bbe'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[code] post_churn_rehit_identical=True hashes=['481fef819567', '481fef819567'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['852e872cb7d1', '852e872cb7d1'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['c01e5824b6f7', 'c01e5824b6f7'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+LONGPROBE c31m4gr3 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=0 probe_errors=0 (gated=0) in longprobe_rehit3.out
+[essay] hashes=['71ba2dca8f6e', '7526c2e22bbe'] finish=['length', 'length', 'length'] chars=[7563, 7485, 7485] t1_seed_identical=True garble_empty=False
+[code] hashes=['481fef819567', 'e9e2c124412f'] finish=['length', 'length', 'length'] chars=[5148, 4429, 4429] t1_seed_identical=True garble_empty=False
+[multi] hashes=['1535466afc12', '852e872cb7d1'] finish=['length', 'length', 'length'] chars=[4331, 8510, 8510] t1_seed_identical=True garble_empty=False
+[simple] hashes=['c01e5824b6f7'] finish=['length', 'length', 'length'] chars=[7399, 7399, 7399] t1_seed_identical=True garble_empty=False
+LONGRETURN: FAIL essay: cross-cycle hash drift ['71ba2dca8f6e', '7526c2e22bbe']; essay: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; essay: truncation finish=['length', 'length', 'length']; code: cross-cycle hash drift ['481fef819567', 'e9e2c124412f']; code: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; code: truncation finish=['length', 'length', 'length']; multi: cross-cycle hash drift ['1535466afc12', '852e872cb7d1']; multi: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; multi: truncation finish=['length', 'length', 'length']; simple: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; simple: truncation finish=['length', 'length', 'length']
+T1_SEED: PASS
+tracebacks_post=0
+native_lines_post=4
+native_windowed_lines_post=2
+skin_template_lines_post=1
+serve_log_bytes=180932
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[m4g]: OK fault_lines=0 (dmesg since uptime 899921s)
+=== [m4g] done 07:48:39 ===
+SKIN_G3[m4g]: skin_template_lines_post=1 tmpl=/root/build/chat_template_gemma4.jinja
+WINDOWED_NATIVE[m4g]: native_windowed_lines_post=2 call-key lines (init-dummy baseline 2; split-path reach banked -- the disc + content gates own the verdict)
+LEG_VERDICT[m4g]: GREEN 2026-11-29T07:48:39Z
+GEMMA_ABS_CLASSES[m4g]: LONGRETURN: FAIL | T1_SEED: PASS (bank-only; the gemma verdict is gemma_compare)
+DISC_FACE[m4g]: P274_MKG_DISC cells=8 red=0 t0_clean=True
+=== [mkg] boot 07:48:39 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_KVDTYPE=mxk8v4 ARC_MXKV_NATIVE=1] ===
+HEALTH_OK_mkg 07:52:53
+mx_backend_lines=1
+native_lines=0
+native_windowed_lines=0
+materialized_lines=0
+device_lost_lines=0
+pc2_windowed_impl=100
+lmcache_lines=0
+interop_live=0
+tracebacks=0
+skin_template_lines=1
+(EngineCore pid=465) INFO 11-29 07:51:18 [kv_cache_utils.py:2395] XPU KV cache size: 71,856 tokens, Maximum concurrency for 40,960 tokens per request: 1.75x
+[T0_france_control] ts=07:52:59 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T1_fib_red_face] ts=07:53:05 CLEAN status=200 len=166 lp_n=64 lp_nan=0 err=
+[T2_gases_red_face] ts=07:53:08 CLEAN status=200 len=197 lp_n=64 lp_nan=0 err=
+[T3_france_replay] ts=07:53:10 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T4a_fib] CLEAN status=200 len=166 lp_n=64 lp_nan=0
+[T4a_france] CLEAN status=200 len=170 lp_n=64 lp_nan=0
+[T5_health_hit1] ts=07:53:15 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+[T5_health_hit2] ts=07:53:16 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+T5_STABILITY identical=True t1='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:' t2='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:'
+P274_MKG_DISC cells=8 red=0 t0_clean=True
+wrote /root/build/p647/cert31_r280/mkg/disc.json
+DISC[mkg]: P274_MKG_DISC cells=8 red=0 t0_clean=True
+PROMPT_OK 170 'Paris<end_of_turn>\n<start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\nParis<end_of_turn>\n<star' LP_N 64 LP_NAN 0
+PROMPT_OK 166 'def fibonacci(n): if n <= 0: return "Input should be a positive integer." elif n == 1: return 0 elif n == 2: return 1 else: a, b = 0, 1 for _ in range(2, n): a,' LP_N 64 LP_NAN 0
+PROMPT_OK 197 'Three chemical elements that are gases at room temperature are:\n1. Hydrogen (H)\n2. Nitrogen (N)\n3. Oxygen (O)<end_of_turn>\n<start_of_turn>user\nWhat is the chemi' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=9.7s ctok=256 tps=26.3
+solo conc1 rep3 wall=9.7s ctok=256 tps=26.3
+agg8 conc8 rep1 wall=15.5s ctok=2048 tps=132.2
+agg8 conc8 rep2 wall=15.5s ctok=2048 tps=132.2
+agg8 conc8 rep3 wall=15.5s ctok=2048 tps=132.1
+DECODE_BATTERY_DONE
+[temperature_string] status=400 ok=True
+[raw_truncated_json] status=400 ok=True
+[raw_wrong_content_type] status=400 ok=True
+[state_stability] 200:716e107f3fb97308:'HEALTH CHECK OK<end_of_turn>\n<start_of_t' == 200:716e107f3fb97308:'HEALTH CHECK OK<end_of_turn>\n<start_of_t' -> True
+=== GARBAGE_SUITE_PASS (probes=15 fails=0) ===
+[essay] t0_identical=False hashes=['ae9774e7d18e', '1e83217009b6', '1e83217009b6'] garble={'cold': ['REP-LOOP'], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=2100 chars=[7768, 8365, 8365]
+[code] t0_identical=False hashes=['649bca8253f1', 'ae4df047d142', 'ae4df047d142'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=5429 chars=[3978, 4430, 4430]
+[multi] t0_identical=False hashes=['58cf9a494b83', '2579b362c605', '2579b362c605'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=3442 chars=[4103, 4177, 4177]
+[simple] t0_identical=True hashes=['cf75d9ad1812', 'cf75d9ad1812', 'cf75d9ad1812'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=53 chars=[7192, 7192, 7192]
+LONGPROBE c31mkg full: CORRUPTION_SIGNAL
+GARBLE: class_lines=4 empty_garble=0 probe_errors=0 (gated=0) in longprobe_full.out
+CHURN 4x256 done: ['11.0s/256tok', '11.1s/256tok', '11.1s/256tok', '11.1s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['1e83217009b6', '1e83217009b6'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['ae4df047d142', 'ae4df047d142'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['2579b362c605', '2579b362c605'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['cf75d9ad1812', 'cf75d9ad1812'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+LONGPROBE c31mkgr1 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_rehit1.out
+CHURN 4x256 done: ['11.1s/256tok', '11.1s/256tok', '11.1s/256tok', '11.1s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['1e83217009b6', '1e83217009b6'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['ae4df047d142', 'ae4df047d142'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['2579b362c605', '2579b362c605'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['cf75d9ad1812', 'cf75d9ad1812'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+LONGPROBE c31mkgr2 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_rehit2.out
+CHURN 4x256 done: ['11.1s/256tok', '11.1s/256tok', '11.1s/256tok', '11.2s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['1e83217009b6', '1e83217009b6'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['ae4df047d142', 'ae4df047d142'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['2579b362c605', '2579b362c605'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['cf75d9ad1812', 'cf75d9ad1812'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+LONGPROBE c31mkgr3 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_rehit3.out
+[essay] hashes=['1e83217009b6', 'ae9774e7d18e'] finish=['length', 'length', 'length'] chars=[7768, 8365, 8365] t1_seed_identical=True garble_empty=False
+[code] hashes=['649bca8253f1', 'ae4df047d142'] finish=['length', 'length', 'length'] chars=[3978, 4430, 4430] t1_seed_identical=True garble_empty=False
+[multi] hashes=['2579b362c605', '58cf9a494b83'] finish=['length', 'length', 'length'] chars=[4103, 4177, 4177] t1_seed_identical=True garble_empty=False
+[simple] hashes=['cf75d9ad1812'] finish=['length', 'length', 'length'] chars=[7192, 7192, 7192] t1_seed_identical=True garble_empty=False
+LONGRETURN: FAIL essay: cross-cycle hash drift ['1e83217009b6', 'ae9774e7d18e']; essay: garble flags [['REP-LOOP'], ['REP-LOOP']]; essay: truncation finish=['length', 'length', 'length']; code: cross-cycle hash drift ['649bca8253f1', 'ae4df047d142']; code: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; code: truncation finish=['length', 'length', 'length']; multi: cross-cycle hash drift ['2579b362c605', '58cf9a494b83']; multi: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; multi: truncation finish=['length', 'length', 'length']; simple: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; simple: truncation finish=['length', 'length', 'length']
+T1_SEED: PASS
+tracebacks_post=0
+native_lines_post=4
+native_windowed_lines_post=2
+skin_template_lines_post=1
+serve_log_bytes=187153
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[mkg]: OK fault_lines=0 (dmesg since uptime 903067s)
+=== [mkg] done 08:44:53 ===
+SKIN_G3[mkg]: skin_template_lines_post=1 tmpl=/root/build/chat_template_gemma4.jinja
+WINDOWED_NATIVE[mkg]: native_windowed_lines_post=2 call-key lines (init-dummy baseline 2; split-path reach banked -- the disc + content gates own the verdict)
+LEG_VERDICT[mkg]: GREEN 2026-11-29T08:44:53Z
+GEMMA_ABS_CLASSES[mkg]: LONGRETURN: FAIL | T1_SEED: PASS (bank-only; the gemma verdict is gemma_compare)
+DISC_FACE[mkg]: P274_MKG_DISC cells=8 red=0 t0_clean=True
+=== [g0] boot 08:44:53 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER=] ===
+HEALTH_OK_g0 08:57:34
+mx_backend_lines=0
+native_lines=0
+native_windowed_lines=0
+materialized_lines=0
+device_lost_lines=0
+pc2_windowed_impl=0
+lmcache_lines=0
+interop_live=0
+tracebacks=0
+skin_template_lines=1
+(EngineCore pid=465) INFO 11-29 08:47:31 [kv_cache_utils.py:2395] XPU KV cache size: 56,128 tokens, Maximum concurrency for 40,960 tokens per request: 1.37x
+PROMPT_OK 170 'Paris<end_of_turn>\n<start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\nParis<end_of_turn>\n<star' LP_N 64 LP_NAN 0
+PROMPT_OK 166 'def fibonacci(n): if n <= 0: return "Input should be a positive integer." elif n == 1: return 0 elif n == 2: return 1 else: a, b = 0, 1 for _ in range(2, n): a,' LP_N 64 LP_NAN 0
+PROMPT_OK 197 'Three chemical elements that are gases at room temperature are:\n1. Hydrogen (H)\n2. Nitrogen (N)\n3. Oxygen (O)<end_of_turn>\n<start_of_turn>user\nWhat is the chemi' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=9.0s ctok=256 tps=28.4
+solo conc1 rep3 wall=9.0s ctok=256 tps=28.4
+agg8 conc8 rep1 wall=10.5s ctok=2048 tps=195.3
+agg8 conc8 rep2 wall=10.6s ctok=2048 tps=194.0
+agg8 conc8 rep3 wall=10.5s ctok=2048 tps=195.6
+DECODE_BATTERY_DONE
+[temperature_string] status=400 ok=True
+[raw_truncated_json] status=400 ok=True
+[raw_wrong_content_type] status=400 ok=True
+[state_stability] 200:716e107f3fb97308:'HEALTH CHECK OK<end_of_turn>\n<start_of_t' == 200:716e107f3fb97308:'HEALTH CHECK OK<end_of_turn>\n<start_of_t' -> True
+=== GARBAGE_SUITE_PASS (probes=15 fails=0) ===
+[essay] t0_identical=False hashes=['5cb3fb0b0128', 'ee7ac7aa6d76', 'ee7ac7aa6d76'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=2100 chars=[7535, 7526, 7526]
+[code] t0_identical=True hashes=['649bca8253f1', '649bca8253f1', '649bca8253f1'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=5429 chars=[3978, 3978, 3978]
+[multi] t0_identical=False hashes=['6352cc92918b', 'f9ad3d0d4d1d', 'f9ad3d0d4d1d'] garble={'cold': ['REP-LOOP'], 'rehit': ['REP-LOOP'], 'rehit2': ['REP-LOOP']} t1_seed_identical=True prompt_tok=3442 chars=[4097, 4207, 4207]
+[simple] t0_identical=True hashes=['0c1750eb4ee9', '0c1750eb4ee9', '0c1750eb4ee9'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=53 chars=[7024, 7024, 7024]
+LONGPROBE c31g0 full: CORRUPTION_SIGNAL
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_full.out
+CHURN 4x256 done: ['9.3s/256tok', '9.4s/256tok', '9.4s/256tok', '9.4s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['ee7ac7aa6d76', 'ee7ac7aa6d76'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[code] post_churn_rehit_identical=True hashes=['649bca8253f1', '649bca8253f1'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['f9ad3d0d4d1d', 'f9ad3d0d4d1d'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['0c1750eb4ee9', '0c1750eb4ee9'] garble={'r1': [], 'r2': []}
+LONGPROBE c31g0r1 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_rehit1.out
+CHURN 4x256 done: ['9.3s/256tok', '9.4s/256tok', '9.4s/256tok', '9.4s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['ee7ac7aa6d76', 'ee7ac7aa6d76'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[code] post_churn_rehit_identical=True hashes=['649bca8253f1', '649bca8253f1'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['f9ad3d0d4d1d', 'f9ad3d0d4d1d'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['0c1750eb4ee9', '0c1750eb4ee9'] garble={'r1': [], 'r2': []}
+LONGPROBE c31g0r2 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_rehit2.out
+CHURN 4x256 done: ['9.3s/256tok', '9.4s/256tok', '9.4s/256tok', '9.4s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['ee7ac7aa6d76', 'ee7ac7aa6d76'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[code] post_churn_rehit_identical=True hashes=['649bca8253f1', '649bca8253f1'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[multi] post_churn_rehit_identical=True hashes=['f9ad3d0d4d1d', 'f9ad3d0d4d1d'] garble={'r1': ['REP-LOOP'], 'r2': ['REP-LOOP']}
+[simple] post_churn_rehit_identical=True hashes=['0c1750eb4ee9', '0c1750eb4ee9'] garble={'r1': [], 'r2': []}
+LONGPROBE c31g0r3 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=1 probe_errors=0 (gated=0) in longprobe_rehit3.out
+[essay] hashes=['5cb3fb0b0128', 'ee7ac7aa6d76'] finish=['length', 'length', 'length'] chars=[7535, 7526, 7526] t1_seed_identical=True garble_empty=False
+[code] hashes=['649bca8253f1'] finish=['length', 'length', 'length'] chars=[3978, 3978, 3978] t1_seed_identical=True garble_empty=False
+[multi] hashes=['6352cc92918b', 'f9ad3d0d4d1d'] finish=['length', 'length', 'length'] chars=[4097, 4207, 4207] t1_seed_identical=True garble_empty=False
+[simple] hashes=['0c1750eb4ee9'] finish=['length', 'length', 'length'] chars=[7024, 7024, 7024] t1_seed_identical=True garble_empty=True
+LONGRETURN: FAIL essay: cross-cycle hash drift ['5cb3fb0b0128', 'ee7ac7aa6d76']; essay: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; essay: truncation finish=['length', 'length', 'length']; code: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; code: truncation finish=['length', 'length', 'length']; multi: cross-cycle hash drift ['6352cc92918b', 'f9ad3d0d4d1d']; multi: garble flags [['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP'], ['REP-LOOP']]; multi: truncation finish=['length', 'length', 'length']; simple: truncation finish=['length', 'length', 'length']
+T1_SEED: PASS
+tracebacks_post=0
+native_lines_post=0
+native_windowed_lines_post=0
+skin_template_lines_post=1
+serve_log_bytes=133301
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[g0]: OK fault_lines=0 (dmesg since uptime 906441s)
+=== [g0] done 09:37:40 ===
+SKIN_G3[g0]: skin_template_lines_post=1 tmpl=/root/build/chat_template_gemma4.jinja
+G0_FULL_SUITE_BANKED (ungated native baseline + churn classification)
+LEG_VERDICT[g0]: GREEN 2026-11-29T09:37:40Z
+GEMMA_ABS_CLASSES[g0]: LONGRETURN: FAIL | T1_SEED: PASS (bank-only; the gemma verdict is gemma_compare)
+[g0] baseline flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': []} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (native LONGRETURN fails these same classes)
+[m8g] flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': []} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (g0 topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0})
+[m4g] flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': ['REP-LOOP']} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (g0 topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0})
+[mkg] flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': ['REP-LOOP']} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (g0 topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0})
+[churn] m8g/essay: KNOWN-CLASS churn ['1a43076bfca3', '389e8c932292']
+[churn] m8g/multi: KNOWN-CLASS churn ['8de4b67e40e1', 'bb2631902978']
+[churn] m4g/essay: KNOWN-CLASS churn ['71ba2dca8f6e', '7526c2e22bbe']
+[churn] m4g/code: KNOWN-CLASS churn ['481fef819567', 'e9e2c124412f']
+[churn] m4g/multi: KNOWN-CLASS churn ['1535466afc12', '852e872cb7d1']
+[churn] mkg/essay: KNOWN-CLASS churn ['1e83217009b6', 'ae9774e7d18e']
+[churn] mkg/code: KNOWN-CLASS churn ['649bca8253f1', 'ae4df047d142']
+[churn] mkg/multi: KNOWN-CLASS churn ['2579b362c605', '58cf9a494b83']
+GEMMA_COMPARE: FAIL m4g/simple: NEW flag modes ['REP-LOOP'] (g0 []); mkg/simple: NEW flag modes ['REP-LOOP'] (g0 [])
+GEMMA_COMPARE: FAIL (MX lane worse than native baseline)
+LEG_VERDICT[compare]: RED failed_checks=1 2026-11-29T09:37:40Z
+=== [ctrl] boot 09:37:40 env=[ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1] ===
+HEALTH_OK_ctrl 09:48:10
+mx_backend_lines=0
+native_lines=0
+native_windowed_lines=0
+materialized_lines=0
+device_lost_lines=0
+pc2_windowed_impl=0
+lmcache_lines=7
+interop_live=0
+tracebacks=0
+skin_template_lines=0
+(EngineCore pid=783) INFO 11-29 09:40:24 [kv_cache_utils.py:2395] XPU KV cache size: 398,363 tokens, Maximum concurrency for 262,144 tokens per request: 1.52x
+PROMPT_OK 7 '\n\nParis' LP_N 3 LP_NAN 0
+PROMPT_OK 209 '\n\n<think>\nThe user wants a Python function that computes the n-th Fibonacci number using an iterative approach (not recursion).\n\nLet me think about the Fibonacc' LP_N 64 LP_NAN 0
+PROMPT_OK 236 '\n\n1. **Identify the criterion** – an element must be in the gaseous state at typical room temperature (about 20 °C / 68 °F). \n2. **Recall the periodic table** –' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=4.3s ctok=256 tps=60.2
+solo conc1 rep3 wall=4.4s ctok=256 tps=58.8
+agg8 conc8 rep1 wall=6.7s ctok=2048 tps=306.8
+agg8 conc8 rep2 wall=6.6s ctok=2048 tps=308.4
+agg8 conc8 rep3 wall=6.8s ctok=2048 tps=301.3
+DECODE_BATTERY_DONE
+tracebacks_post=0
+native_lines_post=0
+native_windowed_lines_post=0
+skin_template_lines_post=0
+serve_log_bytes=145456
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[ctrl]: OK fault_lines=0 (dmesg since uptime 909608s)
+=== [ctrl] done 09:49:34 ===
+LEG_VERDICT[ctrl]: GREEN 2026-11-29T09:49:34Z
+=== [m8q] boot 09:49:34 env=[ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1 ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1] ===
+HEALTH_OK_m8q 09:54:49
+mx_backend_lines=1
+native_lines=108
+native_windowed_lines=0
+materialized_lines=0
+device_lost_lines=0
+pc2_windowed_impl=0
+lmcache_lines=0
+interop_live=0
+tracebacks=0
+skin_template_lines=0
+(EngineCore pid=782) INFO 11-29 09:52:18 [kv_cache_utils.py:2395] XPU KV cache size: 386,484 tokens, Maximum concurrency for 262,144 tokens per request: 1.47x
+PROMPT_OK 7 '\n\nParis' LP_N 3 LP_NAN 0
+PROMPT_OK 209 '\n\n<think>\nThe user wants a Python function that computes the n-th Fibonacci number using an iterative approach (not recursion).\n\nLet me think about the Fibonacc' LP_N 64 LP_NAN 0
+PROMPT_OK 236 '\n\n1. **Identify the criterion** – an element must be in the gaseous state at typical room temperature (about 20 °C / 68 °F). \n2. **Recall the periodic table** –' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=5.1s ctok=256 tps=50.5
+solo conc1 rep3 wall=5.3s ctok=256 tps=48.0
+agg8 conc8 rep1 wall=8.6s ctok=2048 tps=236.9
+agg8 conc8 rep2 wall=8.0s ctok=2048 tps=257.4
+agg8 conc8 rep3 wall=8.0s ctok=2048 tps=257.3
+DECODE_BATTERY_DONE
+[temperature_string] status=400 ok=True
+[raw_truncated_json] status=400 ok=True
+[raw_wrong_content_type] status=400 ok=True
+[state_stability] 200:a817337ce107bcad:'HEALTH CHECK OK' == 200:a817337ce107bcad:'HEALTH CHECK OK' -> True
+=== GARBAGE_SUITE_PASS (probes=15 fails=0) ===
+[essay] t0_identical=True hashes=['e65e3c1ef12b', 'e65e3c1ef12b', 'e65e3c1ef12b'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=2145 chars=[5554, 5554, 5554]
+[code] t0_identical=True hashes=['fdcc63fc41b7', 'fdcc63fc41b7', 'fdcc63fc41b7'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=5051 chars=[3537, 3537, 3537]
+[multi] t0_identical=True hashes=['41338d3d088a', '41338d3d088a', '41338d3d088a'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=3400 chars=[529, 529, 529]
+[simple] t0_identical=True hashes=['84efc84cc142', '84efc84cc142', '84efc84cc142'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=38 chars=[1510, 1510, 1510]
+LONGPROBE c31m8q full: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_full.out
+CHURN 4x256 done: ['5.7s/256tok', '6.0s/256tok', '6.2s/256tok', '6.5s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['e65e3c1ef12b', 'e65e3c1ef12b'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['fdcc63fc41b7', 'fdcc63fc41b7'] garble={'r1': [], 'r2': []}
+[multi] post_churn_rehit_identical=True hashes=['41338d3d088a', '41338d3d088a'] garble={'r1': [], 'r2': []}
+[simple] post_churn_rehit_identical=True hashes=['84efc84cc142', '84efc84cc142'] garble={'r1': [], 'r2': []}
+LONGPROBE c31m8qr1 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_rehit1.out
+CHURN 4x256 done: ['5.7s/256tok', '5.9s/256tok', '6.4s/256tok', '6.4s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['e65e3c1ef12b', 'e65e3c1ef12b'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['fdcc63fc41b7', 'fdcc63fc41b7'] garble={'r1': [], 'r2': []}
+[multi] post_churn_rehit_identical=True hashes=['41338d3d088a', '41338d3d088a'] garble={'r1': [], 'r2': []}
+[simple] post_churn_rehit_identical=True hashes=['84efc84cc142', '84efc84cc142'] garble={'r1': [], 'r2': []}
+LONGPROBE c31m8qr2 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_rehit2.out
+CHURN 4x256 done: ['5.7s/256tok', '6.0s/256tok', '6.3s/256tok', '6.5s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['e65e3c1ef12b', 'e65e3c1ef12b'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['fdcc63fc41b7', 'fdcc63fc41b7'] garble={'r1': [], 'r2': []}
+[multi] post_churn_rehit_identical=True hashes=['41338d3d088a', '41338d3d088a'] garble={'r1': [], 'r2': []}
+[simple] post_churn_rehit_identical=True hashes=['84efc84cc142', '84efc84cc142'] garble={'r1': [], 'r2': []}
+LONGPROBE c31m8qr3 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_rehit3.out
+[essay] hashes=['e65e3c1ef12b'] finish=['stop', 'stop', 'stop'] chars=[5554, 5554, 5554] t1_seed_identical=True garble_empty=True
+[code] hashes=['fdcc63fc41b7'] finish=['stop', 'stop', 'stop'] chars=[3537, 3537, 3537] t1_seed_identical=True garble_empty=True
+[multi] hashes=['41338d3d088a'] finish=['stop', 'stop', 'stop'] chars=[529, 529, 529] t1_seed_identical=True garble_empty=True
+[simple] hashes=['84efc84cc142'] finish=['stop', 'stop', 'stop'] chars=[1510, 1510, 1510] t1_seed_identical=True garble_empty=True
+LONGRETURN: PASS
+T1_SEED: PASS
+tracebacks_post=0
+native_lines_post=108
+native_windowed_lines_post=0
+skin_template_lines_post=0
+serve_log_bytes=206777
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[m8q]: OK fault_lines=0 (dmesg since uptime 910322s)
+=== [m8q] done 10:05:02 ===
+LEG_VERDICT[m8q]: GREEN 2026-11-29T10:05:02Z
+=== [m4q] boot 10:05:02 env=[ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1 ARC_KVDTYPE=mxfp4 ARC_MXKV_NATIVE=1] ===
+HEALTH_OK_m4q 10:10:17
+mx_backend_lines=1
+native_lines=108
+native_windowed_lines=0
+materialized_lines=0
+device_lost_lines=0
+pc2_windowed_impl=0
+lmcache_lines=0
+interop_live=0
+tracebacks=0
+skin_template_lines=0
+(EngineCore pid=783) INFO 11-29 10:07:45 [kv_cache_utils.py:2395] XPU KV cache size: 721,994 tokens, Maximum concurrency for 262,144 tokens per request: 2.75x
+PROMPT_OK 7 '\n\nParis' LP_N 3 LP_NAN 0
+PROMPT_OK 203 '\n\n<think>\nThe user wants a Python function that computes the n-th Fibonacci number using an iterative approach (not recursion).\n\nLet me think about this:\n- Fibo' LP_N 64 LP_NAN 0
+PROMPT_OK 236 '\n\n1. **Identify the criterion** – an element must be in the gaseous state at typical room temperature (about 20 °C / 68 °F). \n2. **Recall the periodic table** –' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=5.0s ctok=256 tps=50.9
+solo conc1 rep3 wall=5.1s ctok=256 tps=50.5
+agg8 conc8 rep1 wall=8.4s ctok=2048 tps=244.1
+agg8 conc8 rep2 wall=8.2s ctok=2048 tps=250.3
+agg8 conc8 rep3 wall=7.6s ctok=2048 tps=269.1
+DECODE_BATTERY_DONE
+[temperature_string] status=400 ok=True
+[raw_truncated_json] status=400 ok=True
+[raw_wrong_content_type] status=400 ok=True
+[state_stability] 200:a817337ce107bcad:'HEALTH CHECK OK' == 200:a817337ce107bcad:'HEALTH CHECK OK' -> True
+=== GARBAGE_SUITE_PASS (probes=15 fails=0) ===
+[essay] t0_identical=True hashes=['242d5cc82023', '242d5cc82023', '242d5cc82023'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=2145 chars=[3886, 3886, 3886]
+[code] t0_identical=True hashes=['0200f6957841', '0200f6957841', '0200f6957841'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=5051 chars=[3715, 3715, 3715]
+[multi] t0_identical=True hashes=['17d67b534410', '17d67b534410', '17d67b534410'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=3400 chars=[548, 548, 548]
+[simple] t0_identical=True hashes=['c4d55b2a3532', 'c4d55b2a3532', 'c4d55b2a3532'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=38 chars=[1511, 1511, 1511]
+LONGPROBE c31m4q full: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_full.out
+CHURN 4x256 done: ['5.9s/256tok', '5.9s/256tok', '6.1s/256tok', '6.2s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['242d5cc82023', '242d5cc82023'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['0200f6957841', '0200f6957841'] garble={'r1': [], 'r2': []}
+[multi] post_churn_rehit_identical=True hashes=['17d67b534410', '17d67b534410'] garble={'r1': [], 'r2': []}
+[simple] post_churn_rehit_identical=True hashes=['c4d55b2a3532', 'c4d55b2a3532'] garble={'r1': [], 'r2': []}
+LONGPROBE c31m4qr1 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_rehit1.out
+CHURN 4x256 done: ['5.9s/256tok', '6.0s/256tok', '6.1s/256tok', '6.2s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['242d5cc82023', '242d5cc82023'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['0200f6957841', '0200f6957841'] garble={'r1': [], 'r2': []}
+[multi] post_churn_rehit_identical=True hashes=['17d67b534410', '17d67b534410'] garble={'r1': [], 'r2': []}
+[simple] post_churn_rehit_identical=True hashes=['c4d55b2a3532', 'c4d55b2a3532'] garble={'r1': [], 'r2': []}
+LONGPROBE c31m4qr2 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_rehit2.out
+CHURN 4x256 done: ['6.0s/256tok', '6.0s/256tok', '6.2s/256tok', '6.5s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['242d5cc82023', '242d5cc82023'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['0200f6957841', '0200f6957841'] garble={'r1': [], 'r2': []}
+[multi] post_churn_rehit_identical=True hashes=['17d67b534410', '17d67b534410'] garble={'r1': [], 'r2': []}
+[simple] post_churn_rehit_identical=True hashes=['c4d55b2a3532', 'c4d55b2a3532'] garble={'r1': [], 'r2': []}
+LONGPROBE c31m4qr3 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_rehit3.out
+[essay] hashes=['242d5cc82023'] finish=['stop', 'stop', 'stop'] chars=[3886, 3886, 3886] t1_seed_identical=True garble_empty=True
+[code] hashes=['0200f6957841'] finish=['stop', 'stop', 'stop'] chars=[3715, 3715, 3715] t1_seed_identical=True garble_empty=True
+[multi] hashes=['17d67b534410'] finish=['stop', 'stop', 'stop'] chars=[548, 548, 548] t1_seed_identical=True garble_empty=True
+[simple] hashes=['c4d55b2a3532'] finish=['stop', 'stop', 'stop'] chars=[1511, 1511, 1511] t1_seed_identical=True garble_empty=True
+LONGRETURN: PASS
+T1_SEED: PASS
+tracebacks_post=0
+native_lines_post=108
+native_windowed_lines_post=0
+skin_template_lines_post=0
+serve_log_bytes=203879
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[m4q]: OK fault_lines=0 (dmesg since uptime 911250s)
+=== [m4q] done 10:19:25 ===
+LEG_VERDICT[m4q]: GREEN 2026-11-29T10:19:25Z
+=== [mkq] boot 10:19:25 env=[ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1 ARC_KVDTYPE=mxk8v4 ARC_MXKV_NATIVE=1] ===
+HEALTH_OK_mkq 10:24:40
+mx_backend_lines=1
+native_lines=108
+native_windowed_lines=0
+materialized_lines=0
+device_lost_lines=0
+pc2_windowed_impl=0
+lmcache_lines=0
+interop_live=0
+tracebacks=0
+skin_template_lines=0
+(EngineCore pid=783) INFO 11-29 10:22:09 [kv_cache_utils.py:2395] XPU KV cache size: 504,832 tokens, Maximum concurrency for 262,144 tokens per request: 1.93x
+PROMPT_OK 7 '\n\nParis' LP_N 3 LP_NAN 0
+PROMPT_OK 203 '\n\n<think>\nThe user wants a Python function that computes the n-th Fibonacci number using an iterative approach (not recursion).\n\nLet me think about this:\n- Fibo' LP_N 64 LP_NAN 0
+PROMPT_OK 251 '\n\n1. **Identify the criterion** – an element must be in the gaseous state under standard room‑temperature conditions (approximately 20 °C / 68 °F) and 1 atm pre' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=5.7s ctok=256 tps=45.1
+solo conc1 rep3 wall=5.2s ctok=256 tps=49.3
+agg8 conc8 rep1 wall=8.6s ctok=2048 tps=237.6
+agg8 conc8 rep2 wall=7.9s ctok=2048 tps=257.9
+agg8 conc8 rep3 wall=8.1s ctok=2048 tps=252.1
+DECODE_BATTERY_DONE
+[temperature_string] status=400 ok=True
+[raw_truncated_json] status=400 ok=True
+[raw_wrong_content_type] status=400 ok=True
+[state_stability] 200:a817337ce107bcad:'HEALTH CHECK OK' == 200:a817337ce107bcad:'HEALTH CHECK OK' -> True
+=== GARBAGE_SUITE_PASS (probes=15 fails=0) ===
+[essay] t0_identical=True hashes=['0537d0148853', '0537d0148853', '0537d0148853'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=2145 chars=[4145, 4145, 4145]
+[code] t0_identical=True hashes=['c1b5665b490a', 'c1b5665b490a', 'c1b5665b490a'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=5051 chars=[2601, 2601, 2601]
+[multi] t0_identical=True hashes=['41338d3d088a', '41338d3d088a', '41338d3d088a'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=3400 chars=[529, 529, 529]
+[simple] t0_identical=True hashes=['84efc84cc142', '84efc84cc142', '84efc84cc142'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=38 chars=[1510, 1510, 1510]
+LONGPROBE c31mkq full: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_full.out
+CHURN 4x256 done: ['5.8s/256tok', '6.3s/256tok', '6.3s/256tok', '6.6s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['0537d0148853', '0537d0148853'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['c1b5665b490a', 'c1b5665b490a'] garble={'r1': [], 'r2': []}
+[multi] post_churn_rehit_identical=True hashes=['41338d3d088a', '41338d3d088a'] garble={'r1': [], 'r2': []}
+[simple] post_churn_rehit_identical=True hashes=['84efc84cc142', '84efc84cc142'] garble={'r1': [], 'r2': []}
+LONGPROBE c31mkqr1 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_rehit1.out
+CHURN 4x256 done: ['5.9s/256tok', '6.4s/256tok', '6.4s/256tok', '6.5s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['0537d0148853', '0537d0148853'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['c1b5665b490a', 'c1b5665b490a'] garble={'r1': [], 'r2': []}
+[multi] post_churn_rehit_identical=True hashes=['41338d3d088a', '41338d3d088a'] garble={'r1': [], 'r2': []}
+[simple] post_churn_rehit_identical=True hashes=['84efc84cc142', '84efc84cc142'] garble={'r1': [], 'r2': []}
+LONGPROBE c31mkqr2 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_rehit2.out
+CHURN 4x256 done: ['5.7s/256tok', '6.2s/256tok', '6.3s/256tok', '6.4s/256tok']
+[essay] post_churn_rehit_identical=True hashes=['0537d0148853', '0537d0148853'] garble={'r1': [], 'r2': []}
+[code] post_churn_rehit_identical=True hashes=['c1b5665b490a', 'c1b5665b490a'] garble={'r1': [], 'r2': []}
+[multi] post_churn_rehit_identical=True hashes=['41338d3d088a', '41338d3d088a'] garble={'r1': [], 'r2': []}
+[simple] post_churn_rehit_identical=True hashes=['84efc84cc142', '84efc84cc142'] garble={'r1': [], 'r2': []}
+LONGPROBE c31mkqr3 rehit: CLEAN
+GARBLE: class_lines=4 empty_garble=4 probe_errors=0 (gated=1) in longprobe_rehit3.out
+[essay] hashes=['0537d0148853'] finish=['stop', 'stop', 'stop'] chars=[4145, 4145, 4145] t1_seed_identical=True garble_empty=True
+[code] hashes=['c1b5665b490a'] finish=['stop', 'stop', 'stop'] chars=[2601, 2601, 2601] t1_seed_identical=True garble_empty=True
+[multi] hashes=['41338d3d088a'] finish=['stop', 'stop', 'stop'] chars=[529, 529, 529] t1_seed_identical=True garble_empty=True
+[simple] hashes=['84efc84cc142'] finish=['stop', 'stop', 'stop'] chars=[1510, 1510, 1510] t1_seed_identical=True garble_empty=True
+LONGRETURN: PASS
+T1_SEED: PASS
+tracebacks_post=0
+native_lines_post=108
+native_windowed_lines_post=0
+skin_template_lines_post=0
+serve_log_bytes=198732
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[mkq]: OK fault_lines=0 (dmesg since uptime 912113s)
+=== [mkq] done 10:33:13 ===
+LEG_VERDICT[mkq]: GREEN 2026-11-29T10:33:13Z
+=== [lmc] boot 10:33:13 (ARC_LMC=1 + mxfp4 + native, gate default-on) ===
+HEALTH_OK_lmc 10:38:29
+lmcache_lines=7
+interop_live=3
+mx_backend_lines=1
+native_lines=108
+tracebacks=0
+(EngineCore pid=782) INFO 11-29 10:35:57 [kv_cache_utils.py:2395] XPU KV cache size: 721,994 tokens, Maximum concurrency for 262,144 tokens per request: 2.75x
+G1_PACKED_METADATA_OK
+(Worker_TP1 pid=1138) [32;20m[2026-11-29 10:35:58,495] LMCache INFO:[0m use mla: False, kv shape: (17, 2, 1600, 1, 272), num_mtp_layers: 1 [3m(vllm_v1_adapter.py:792:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+PROMPT_OK 7 '\n\nParis' LP_N 3 LP_NAN 0
+PROMPT_OK 203 '\n\n<think>\nThe user wants a Python function that computes the n-th Fibonacci number using an iterative approach (not recursion).\n\nLet me think about this:\n- Fibo' LP_N 64 LP_NAN 0
+PROMPT_OK 236 '\n\n1. **Identify the criterion** – an element must be in the gaseous state at typical room temperature (about 20 °C / 68 °F). \n2. **Recall the periodic table** –' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=5.3s ctok=256 tps=48.4
+solo conc1 rep3 wall=5.3s ctok=256 tps=48.1
+agg8 conc8 rep1 wall=8.2s ctok=2048 tps=248.9
+agg8 conc8 rep2 wall=8.0s ctok=2048 tps=256.7
+agg8 conc8 rep3 wall=7.8s ctok=2048 tps=261.4
+DECODE_BATTERY_DONE
+G2_CLEAN_FACE_OK n_ok=1 store_lines=12
+t1=6.162315 t2=1.881789 retrieve_before=4 retrieve_after=4
+G3_REHIT_AA_OK_QUIETLOG (texts equal + wall 1.881789s < 50% of 6.162315s = functional hit)
+G4 cell c31lmc_n1 run1 n_ok=1 OK
+G4 cell c31lmc_n1 run2 n_ok=1 OK
+G4 cell c31lmc_n2 run3 n_ok=2 OK
+G4 cell c31lmc_n4 run4 n_ok=4 OK
+G4_DEATH_SEQUENCE_CLEAN (no wedge, no device-lost, no watchdog)
+G5_CLEAN_TRANSFERS_OK (zero tracebacks, zero LMCache ERROR lines)
+store_lines=168
+retrieve_lines=4
+lmc_error_lines=0
+KERNEL_HEALTH[lmc]: OK fault_lines=0 (dmesg since uptime 912942s)
+=== [lmc] done 10:44:04 failed=[] ===
+LEG_VERDICT[lmc]: GREEN 2026-11-29T10:44:04Z
+KERNEL_HEALTH[battery]: OK fault_lines=0 (dmesg since uptime 896443s)
+R264_CERT_PRECONDITION gemma_mx+lmcache=[ m8g:GREEN m4g:GREEN mkg:GREEN lmc:GREEN ] rest=[ gref:GREEN g0:GREEN compare:RED ctrl:GREEN m8q:GREEN m4q:GREEN mkq:GREEN ] gate_fail=1 -> CERT_CUT_BLOCKED
+LEG_ARTIFACTS /root/build/p647/cert31_r280
+R280_GATE_END 2026-11-29T10:44:26Z image=vllm-arc:v0.30.0-b70-cert31 fork_sha=e6d87de957b6d6c0eb8d942123b7ac6da619a308 bank=/root/build/p647/cert31_r280 gate_fail=1 cert_cut=BLOCKED
+P647_CERT31_GATE_COMPLETE -- GATE_FAIL=1 (fix before cert)
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-11-29T10:44:33Z log=/root/build/logs/w14_restore_20261129_104427/w14_serve_only.out
+W14_HEALTH_OK 2026-11-29T10:48:53Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261129_104427
+W14_RESTORE rc=0 2026-11-29T10:49:00Z log=/root/build/logs/w14_restore_r280.log
