@@ -3,44 +3,44 @@
 <text x="84" y="26" font-size="17" font-weight="600" fill="#101828">Solo decode speed by KV-cache dtype (8K/32K) — qwen fp8 k3</text>
 <line x1="84" y1="394.0" x2="816" y2="394.0" stroke="#f0f0f0" stroke-width="1"/>
 <text x="76" y="398.0" font-size="11" fill="#667085" text-anchor="end">0</text>
-<line x1="84" y1="318.2" x2="816" y2="318.2" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="322.2" font-size="11" fill="#667085" text-anchor="end">25</text>
-<line x1="84" y1="242.4" x2="816" y2="242.4" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="246.4" font-size="11" fill="#667085" text-anchor="end">50</text>
-<line x1="84" y1="166.6" x2="816" y2="166.6" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="170.6" font-size="11" fill="#667085" text-anchor="end">75</text>
-<line x1="84" y1="90.8" x2="816" y2="90.8" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="94.8" font-size="11" fill="#667085" text-anchor="end">100</text>
-<rect x="104.3" y="99.2" width="30.0" height="294.8" fill="#2563eb" rx="2"/>
-<text x="119.3" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">97</text>
-<rect x="138.3" y="114.8" width="30.0" height="279.2" fill="#dc2626" rx="2"/>
-<text x="153.3" y="108.8" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">92</text>
+<line x1="84" y1="316.9" x2="816" y2="316.9" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="320.9" font-size="11" fill="#667085" text-anchor="end">25</text>
+<line x1="84" y1="239.8" x2="816" y2="239.8" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="243.8" font-size="11" fill="#667085" text-anchor="end">50</text>
+<line x1="84" y1="162.7" x2="816" y2="162.7" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="166.7" font-size="11" fill="#667085" text-anchor="end">75</text>
+<line x1="84" y1="85.6" x2="816" y2="85.6" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="89.6" font-size="11" fill="#667085" text-anchor="end">100</text>
+<rect x="104.3" y="107.2" width="30.0" height="286.8" fill="#2563eb" rx="2"/>
+<text x="119.3" y="101.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">93</text>
+<rect x="138.3" y="112.1" width="30.0" height="281.9" fill="#dc2626" rx="2"/>
+<text x="153.3" y="106.1" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">91</text>
 <text x="136.3" y="412" font-size="11.5" fill="#475467" text-anchor="middle">fp8_e4m3</text>
-<rect x="208.9" y="104.1" width="30.0" height="289.9" fill="#2563eb" rx="2"/>
-<text x="223.9" y="98.1" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">96</text>
-<rect x="242.9" y="114.2" width="30.0" height="279.8" fill="#dc2626" rx="2"/>
-<text x="257.9" y="108.2" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">92</text>
+<rect x="208.9" y="99.2" width="30.0" height="294.8" fill="#2563eb" rx="2"/>
+<text x="223.9" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">96</text>
+<rect x="242.9" y="109.4" width="30.0" height="284.6" fill="#dc2626" rx="2"/>
+<text x="257.9" y="103.4" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">92</text>
 <text x="240.9" y="412" font-size="11.5" fill="#475467" text-anchor="middle">auto</text>
-<rect x="313.4" y="107.7" width="30.0" height="286.3" fill="#2563eb" rx="2"/>
-<text x="328.4" y="101.7" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">94</text>
-<rect x="347.4" y="117.8" width="30.0" height="276.2" fill="#dc2626" rx="2"/>
-<text x="362.4" y="111.8" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">91</text>
+<rect x="313.4" y="102.7" width="30.0" height="291.3" fill="#2563eb" rx="2"/>
+<text x="328.4" y="96.7" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">94</text>
+<rect x="347.4" y="113.1" width="30.0" height="280.9" fill="#dc2626" rx="2"/>
+<text x="362.4" y="107.1" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">91</text>
 <text x="345.4" y="412" font-size="11.5" fill="#475467" text-anchor="middle">fp8</text>
 <text x="450.0" y="412" font-size="11.5" fill="#475467" text-anchor="middle">fp8_e5m2</text>
-<rect x="522.6" y="152.2" width="30.0" height="241.8" fill="#2563eb" rx="2"/>
-<text x="537.6" y="146.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">80</text>
-<rect x="556.6" y="200.9" width="30.0" height="193.1" fill="#dc2626" rx="2"/>
-<text x="571.6" y="194.9" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">64</text>
+<rect x="522.6" y="146.2" width="30.0" height="247.8" fill="#2563eb" rx="2"/>
+<text x="537.6" y="140.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">80</text>
+<rect x="556.6" y="207.4" width="30.0" height="186.6" fill="#dc2626" rx="2"/>
+<text x="571.6" y="201.4" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">60</text>
 <text x="554.6" y="412" font-size="11.5" fill="#475467" text-anchor="middle">mxfp4</text>
-<rect x="627.1" y="158.2" width="30.0" height="235.8" fill="#2563eb" rx="2"/>
-<text x="642.1" y="152.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">78</text>
-<rect x="661.1" y="212.9" width="30.0" height="181.1" fill="#dc2626" rx="2"/>
-<text x="676.1" y="206.9" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">60</text>
+<rect x="627.1" y="156.7" width="30.0" height="237.3" fill="#2563eb" rx="2"/>
+<text x="642.1" y="150.7" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">77</text>
+<rect x="661.1" y="209.7" width="30.0" height="184.3" fill="#dc2626" rx="2"/>
+<text x="676.1" y="203.7" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">60</text>
 <text x="659.1" y="412" font-size="11.5" fill="#475467" text-anchor="middle">mxfp8</text>
-<rect x="731.7" y="154.9" width="30.0" height="239.1" fill="#2563eb" rx="2"/>
-<text x="746.7" y="148.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">79</text>
-<rect x="765.7" y="201.5" width="30.0" height="192.5" fill="#dc2626" rx="2"/>
-<text x="780.7" y="195.5" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">63</text>
+<rect x="731.7" y="153.2" width="30.0" height="240.8" fill="#2563eb" rx="2"/>
+<text x="746.7" y="147.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">78</text>
+<rect x="765.7" y="222.0" width="30.0" height="172.0" fill="#dc2626" rx="2"/>
+<text x="780.7" y="216.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">56</text>
 <text x="763.7" y="412" font-size="11.5" fill="#475467" text-anchor="middle">mxk8v4</text>
 <rect x="84" y="420" width="12" height="12" fill="#2563eb" rx="2"/>
 <text x="101" y="430" font-size="11.5" fill="#1d2939">8K ctx</text>

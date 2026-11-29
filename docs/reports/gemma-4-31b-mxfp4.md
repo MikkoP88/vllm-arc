@@ -7,17 +7,17 @@
 | Precision | MXFP4 W4A16 (online, bf16 base checkpoint) |
 | Accelerators | 2x Intel Arc Pro B70 (BMG-G31, 32 GB each, 64 GB total), TP2 |
 | Host RAM | 64 GB (close-out F posture: --shm-size 16g, 16 GB LMCache CPU tier) |
-| Engine | vLLM v0.30.0 — vllm-arc fork, image v0.30.0-b70-cert28, XPU graphs |
+| Engine | vLLM v0.30.0 — vllm-arc fork, image v0.30.0-b70-cert31, XPU graphs |
 | KV cache dtype | fp8_e4m3 |
 | Speculative decoding | disabled |
 | Max model len | 40960 |
-| KV pool (this boot) | 128,033 tokens (r240b posture) |
-| Date | 2026-11-25 |
+| KV pool (this boot) | 128,033 tokens (r287 serve.log) |
+| Date | 2026-11-29 |
 | Cell outcome | FACES_OK |
 
 ## Executive summary
 
-The 64K, 128K points in the tables and charts below come from the **128K annex boot** — same image and quantization posture; the annex section quantifies both boots' agreement at the shared contexts.
+The 64K, 128K points in the tables and charts below come from the **128K annex boot** — same image and quantization posture; the annex section quantifies both boots' agreement at the shared contexts. — r287: the annex points are the completion bank's cert31 solo gold + warm faces; the annex section's conc grids ride the r240c bank (cert28-era, pending the r288 conc battery)
 
 Infrastructure decisions require real performance data. This report measures user-facing performance — how many concurrent requests the configuration supports at a given context length before streaming speed or first-token wait degrade below the user-experience bands.
 
@@ -27,8 +27,9 @@ Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output
 
 | Metric | Result |
 |---|---|
-| Generation speed, single request | 38.0 tok/s (1K) → 28.3 tok/s (128K) |
-| TTFT, single request | 0.69 (1K) → 175.6 (128K) |
+| Generation speed, single request | 38.0 tok/s (1K) → 28.4 tok/s (128K) |
+| TTFT, single request | 5.00 (1K) → 175.5 (128K) |
+| TTFT warm (prefix-cached twin) | 0.17 (1K) → 1.52 (128K) — re-sent byte-identical prompts, cache-hit-proved |
 | Peak per-user speed (solo) | **38.0 tok/s** @ 1K ctx (fast) |
 | Peak system throughput | **228 tok/s** @ 8 concurrent, 1K ctx — ≈ 820.86 K tokens/hour |
 | Throughput scaling (1 → 8, 1K ctx) | 6.1x (76% of ideal linear) |
@@ -79,7 +80,7 @@ The streaming rate each user experiences. As concurrency rises, per-user speed f
 | 8192 (8K) | 37.2 | fast | 37.3 | 18.2 | acceptable |
 | 32768 (32K) | 34.9 | fast | 35.0 | - | - |
 | 65536 (64K) | 32.3 | fast | 32.3 | - | - |
-| 131072 (128K) | 28.3 | fast | 28.3 | - | - |
+| 131072 (128K) | 28.4 | fast | 28.3 | - | - |
 
 ### How fast is this?
 
@@ -90,7 +91,7 @@ The streaming rate each user experiences. As concurrency rises, per-user speed f
 | 25-50 tok/s | Fast - exceeds reading speed |
 | >= 50 tok/s | Very fast - text appears nearly instantly |
 
-Solo speed spans **28.3–38.0 tok/s** (128K to 1K context); at concurrency 8 the floor is 18.2 tok/s (8K ctx).
+Solo speed spans **28.4–38.0 tok/s** (128K to 1K context); at concurrency 8 the floor is 18.2 tok/s (8K ctx).
 
 ![Per-user decode speed vs context length (solo) — MXFP4 W4A16, no MTP](charts/gemma-4-31b-mxfp4_decode.svg)
 
@@ -110,13 +111,13 @@ Solo speed spans **28.3–38.0 tok/s** (128K to 1K context); at concurrency 8 th
 
 Time from request submission to the first streamed token — the primary responsiveness metric. Client-side on the rig loopback, it decomposes into queue wait (rising with concurrency) and prefill (rising with context); the technical analysis below separates the two.
 
-| Context | Solo (s) | class | @ conc 8 mean (s) | @ conc 8 worst (s) | class |
-|---|---|---|---|---|---|
-| 1024 (1K) | 0.69 | responsive | 1.63 | 1.81 | responsive |
-| 8192 (8K) | 4.14 | noticeable | 17.3 | 29.0 | frustrating |
-| 32768 (32K) | 22.2 | frustrating | - | - | - |
-| 65536 (64K) | 57.2 | frustrating | - | - | - |
-| 131072 (128K) | 175.6 | frustrating | - | - | - |
+| Context | Solo (s) | class | Warm (s) | proof | @ conc 8 mean (s) | @ conc 8 worst (s) | class |
+|---|---|---|---|---|---|---|---|
+| 1024 (1K) | 5.00 | noticeable | 0.17 | hit | 1.63 | 1.81 | responsive |
+| 8192 (8K) | 4.10 | noticeable | 0.23 | hit | 17.3 | 29.0 | frustrating |
+| 32768 (32K) | 22.2 | frustrating | 0.47 | hit | - | - | - |
+| 65536 (64K) | 64.5 | frustrating | 0.78 | hit | - | - | - |
+| 131072 (128K) | 175.5 | frustrating | 1.52 | hit | - | - | - |
 
 ### How responsive is this?
 
@@ -128,11 +129,11 @@ Time from request submission to the first streamed token — the primary respons
 | 5-10 s | Feels slow; acceptable at higher context |
 | > 10 s | Can be frustrating; users may retry or abandon |
 
-> **Caching note.** Every face uses a unique seeded-random prompt — a deliberate cold prefill, the worst case. The certified posture runs prefix caching (LMCache): in production, incremental conversations pay TTFT only for new tokens, which is dramatically faster than these numbers.
+> **Caching note — measured.** Every cold face uses a unique seeded-random prompt (a deliberate full prefill, the worst case); the **Warm** column is its byte-identical re-send on the same boot — TTFT with the prompt KV served from the prefix cache, the production incremental-conversation path. The `proof` column is the face's own /metrics counter delta (`hit` = cached tokens served, banked in every face JSON).
 
-![TTFT vs context length (solo) — MXFP4 W4A16, no MTP](charts/gemma-4-31b-mxfp4_ttft.svg)
+![TTFT vs context length (solo) — MXFP4 W4A16, no MTP — gold cold; warm = the byte-identical prefix-cached re-send](charts/gemma-4-31b-mxfp4_ttft.svg)
 
-<i>TTFT vs context length (solo) — MXFP4 W4A16, no MTP</i>
+<i>TTFT vs context length (solo) — MXFP4 W4A16, no MTP — gold cold; warm = the byte-identical prefix-cached re-send</i>
 
 ![TTFT vs context length, one line per concurrency — MXFP4 W4A16, no MTP](charts/gemma-4-31b-mxfp4_ttft_ctx.svg)
 
@@ -201,7 +202,7 @@ Offline summarization / extraction at the largest measured context. Turnaround m
 
 ### KV pool (the whole-pool bound)
 
-This boot exposed a KV pool of **128,033 tokens** (r240b posture). A session occupies ctx + 664 (output + scheduler slack), so the pool holds:
+This boot exposed a KV pool of **128,033 tokens** (r287 serve.log). A session occupies ctx + 664 (output + scheduler slack), so the pool holds:
 
 | Context | Pool capacity (sessions) | Measured green @ conc | c8 fully resident? |
 |---|---|---|---|
@@ -281,15 +282,13 @@ Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the
 
 ### Context sweep (solo, temperature 0.0)
 
-| Context | TTFT (s) | Prefill (tok/s) | Decode (tok/s) | Tok/step | ITL p50 (ms) | ITL p90 (ms) | ITL p99 (ms) | Decode @ t1.0 (tok/s) |
-|---|---|---|---|---|---|---|---|---|
-| 1024 (1K) | 0.69 | 1,486 | 38.0 | 1.00 | 26.4 | 26.6 | 26.7 | 38.9 |
-| 8192 (8K) | 4.14 | 1,980 | 37.2 | 1.00 | 26.9 | 27.0 | 27.3 | 36.3 |
-| 32768 (32K) | 22.19 | 1,477 | 34.9 | 1.00 | 28.8 | 28.9 | 29.1 | 34.3 |
-| 65536 (64K) | 57.20 | 1,146 | 32.3 | - | 31.2 | 31.2 | 31.6 | 30.9 |
-| 131072 (128K) | 175.57 | 747 | 28.3 | - | 35.8 | 35.8 | 36.2 | 26.3 |
-
-*Rows sourced from the r240b/r240c concurrency-1 faces where no r240 solo face exists (same cold-prefill measurement).*
+| Context | TTFT (s) | TTFT warm (s) | Prefill (tok/s) | Decode (tok/s) | Tok/step | ITL p50 (ms) | ITL p90 (ms) | ITL p99 (ms) | Decode @ t1.0 (tok/s) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1024 (1K) | 5.00 | 0.17 | 205 | 38.0 | 1.00 | 26.4 | 26.5 | 26.7 | 38.9 |
+| 8192 (8K) | 4.10 | 0.23 | 1,999 | 37.2 | 1.00 | 26.9 | 27.0 | 27.2 | 36.3 |
+| 32768 (32K) | 22.17 | 0.47 | 1,478 | 34.9 | 1.00 | 28.8 | 28.9 | 29.3 | 34.3 |
+| 65536 (64K) | 64.50 | 0.78 | 1,016 | 32.3 | 1.00 | 31.2 | 31.3 | 31.8 | 30.9 |
+| 131072 (128K) | 175.47 | 1.52 | 747 | 28.4 | 1.01 | 35.6 | 35.6 | 36.0 | 26.3 |
 
 ### Concurrency sweep — 1024 (1K) context (temperature 0.0)
 
@@ -339,16 +338,17 @@ Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the
 
 ## 128K annex — max_model_len 131072
 
-Raising the certified gemma maxlen (40960) to 131072 is a KV-headroom question. MXFP4 weight savings buy the KV headroom for max_model_len 131072 — the boot below is its own cell (`gm4x`, outcome `CONC_OK`). Its measurements are merged into the tables and charts above (the executive summary notes the provenance); the same-contexts table below quantifies both boots' agreement, and the pools differ — this section holds the boot record.
+Raising the certified gemma maxlen (40960) to 131072 is a KV-headroom question. MXFP4 weight savings buy the KV headroom for max_model_len 131072 — the boot below is its own cell (`gm4x`, outcome `FACES_OK`). Its measurements are merged into the tables and charts above (the executive summary notes the provenance); the same-contexts table below quantifies both boots' agreement, and the pools differ — this section holds the boot record.
+*Era note (r287): the solo gold + warm points merged into the tables above are the completion bank's cert31 faces for this annex cell; the concurrency grids in this section ride the r240c bank (cert28-era) until the r288 conc battery re-measures them on the certified image.*
 
 The 8-bit control (`gm8x`) ran the 128K posture at 8-bit weights and refused (outcome `BOOT_FAIL`, pool not parseable) — the refusal is banked with its serve log and is the capacity boundary itself; only the 4-bit weight budget buys the 128K pool.
 
 | Field | Value |
 |---|---|
 | Posture | this lane + `ARC_MAXLEN=131072` |
-| KV pool (annex boot) | 288,972 tokens (r240c posture) |
+| KV pool (annex boot) | 288,972 tokens (r287 serve.log) |
 | Contexts measured | 1K, 8K, 32K, 64K, 128K |
-| Cell outcome | CONC_OK |
+| Cell outcome | FACES_OK |
 
 ![Annex per-user speed vs context length, one line per concurrency — MXFP4 W4A16](charts/gemma-4-31b-mxfp4_annex_speed.svg)
 
@@ -397,9 +397,9 @@ Two boots, one lane: the shared contexts agree within 0% on solo speed (worst re
 ### Validated invocation (skin-law corrected)
 
 ```bash
-# image vllm-arc:v0.30.0-b70-cert28 ; 2026-11-25 ; TP2 on 2x Arc Pro B70
-ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 ARC_NAME=arc-b70 \
-  ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=131072 ARC_FP8=0 ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= \
+# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-29 ; TP2 on 2x Arc Pro B70
+ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
+  ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=131072 ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
 ```
 
@@ -415,7 +415,7 @@ docker run -d --name arc-b70 \
   -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \
   -v ./inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c 'sleep infinity'
+  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
 
 # 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]
 # gemma skin law (2026-11-28): the gemma boot carries ONLY the g3
@@ -447,9 +447,9 @@ exec vllm serve --model /models/target \
 ### Validated invocation (skin-law corrected)
 
 ```bash
-# image vllm-arc:v0.30.0-b70-cert28 ; 2026-11-25 ; TP2 on 2x Arc Pro B70
-ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 ARC_NAME=arc-b70 \
-  ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= \
+# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-29 ; TP2 on 2x Arc Pro B70
+ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
+  ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
 ```
 
@@ -465,7 +465,7 @@ docker run -d --name arc-b70 \
   -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \
   -v ./inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c 'sleep infinity'
+  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
 
 # 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]
 # gemma skin law (2026-11-28): the gemma boot carries ONLY the g3
@@ -496,7 +496,7 @@ exec vllm serve --model /models/target \
 
 - Context lengths: 1K, 8K, 32K, 64K, 128K tokens (prompt + template) — the full ladder this report covers, annex rungs included. Solo faces: concurrency 1, 600 output tokens, `ignore_eos`.
 - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
-- Prompts: seeded random-token contexts, unique per face and per request slot (`p138_face.py` / `p139_conc.py`, tag-seeded) — every face is a cold prefill (no prompt-cache hits).
+- Prompts: seeded random-token contexts, unique per face and per request slot (`p138_face.py` / `p139_conc.py`, tag-seeded) — every GOLD face is a cold prefill (no prefix-cache hits); the WARM twins are the byte-identical re-sends that measure the prefix-cached path (hit-proved by the /metrics counter deltas banked in each face JSON).
 - Client-side timing on the rig loopback; TTFT includes the full engine prefill window (at c=1 queue wait ~0; at c=N the TTFT spread IS the queue+prefill stagger).
 
 ## Notes
@@ -505,4 +505,4 @@ exec vllm serve --model /models/target \
 - The r240b 1K t0.0 face runs first after the boot warmup at a cold spec-verify batch shape — its acceptance (2.8 tok/step) sits below the family norm (3.8 at 8K); the 8K/32K faces are the steady reference. Temperature comparisons are within-harness (r240 sweep vs r240b faces, both reported).
 - Prefill rate is the client-observed ctx/TTFT; the engine-side device rate (P6.36 decomposition) is ~2.1–2.9k tok/s at fp8 — the client view includes chunk drain and the decode-transition tail.
 - Metric definitions, UX bands, use-case thresholds and the honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).
-- Banks: `results/2026-11-24-p647-r240-reports/` (solo + temperature faces, r240) and `results/2026-11-24-p647-r240b-conc/` (concurrency faces, r240b) and `results/2026-11-24-p647-r240c-gemma128k/` (128K annex); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.
+- Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins, per-boot master env census), `results/2026-11-24-p647-r240-reports/` (r240 solo + temperature faces), `results/2026-11-24-p647-r240b-conc/`, `results/2026-11-25-p647-r241-mxkv-lmcfree/` (concurrency faces, cert28-era pending the r288 conc battery) and `results/2026-11-24-p647-r240c-gemma128k/` (128K annex conc grids, cert28-era); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.

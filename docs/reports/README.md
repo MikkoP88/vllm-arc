@@ -1,6 +1,6 @@
-# Performance reports — 2x Intel Arc Pro B70 (vllm-arc)
+# Performance reports — 2x Intel Arc Pro B70 (vllm-arc cert31)
 
-World-class close-out reports per model x quantization x MTP posture: executive summary and key findings, use-case guidance with capacity verdicts, system throughput, UX-banded speed and TTFT, capacity analysis, technical analysis (queue decomposition, prefill, ITL, scaling efficiency), concurrency sweeps {1,2,3,4,8}, temperature analysis, the full copyable configuration, and charts. Every line chart measures context length on the x-axis (concurrency is the series), range bands span the measured envelope, and each section carries its table, its chart, and an interpretation together. Generated 2026-11-25 from the r240 bank (`results/2026-11-24-p647-r240-reports/`) + r240b bank (`results/2026-11-24-p647-r240b-conc/`) + gemma 128K annex / 64K closure (`results/2026-11-24-p647-r240c-gemma128k/`) + the r241 LMC-free re-measurement of the MX KV lanes (`results/2026-11-25-p647-r241-mxkv-lmcfree/`) — the full battery re-run on the certified image by the 2026-11-24 currency campaign, MX KV lanes corrected by the 2026-11-25 r241 posture-confound re-measurement.
+World-class close-out reports per model x quantization x MTP posture: executive summary and key findings, use-case guidance with capacity verdicts, system throughput, UX-banded speed and TTFT, capacity analysis, technical analysis (queue decomposition, prefill, ITL, scaling efficiency), concurrency sweeps {1,2,3,4,8}, temperature analysis, the full copyable configuration, and charts. Every line chart measures context length on the x-axis (concurrency is the series), range bands span the measured envelope, and each section carries its table, its chart, and an interpretation together. Generated 2026-11-29 from the r287 completion bank (`results/2026-11-29-p649-r287-complete/`) — the cert31 re-measurement of the reports-completion law: solo GOLD (cold) + WARM prefix-cached twins at every rung (1K/8K/32K/64K/128K), per-boot master env census, and the gemma MX-KV lanes serving on cert31 (the r278 windowed-Triton reroute) — plus the r240 solo bank (`results/2026-11-24-p647-r240-reports/`), the r241 LMC-free MX conc grids (`results/2026-11-25-p647-r241-mxkv-lmcfree/`), the r240b conc bank (`results/2026-11-24-p647-r240b-conc/`) and the gemma 128K annex / 64K closure (`results/2026-11-24-p647-r240c-gemma128k/`) — the conc grids stay cert28-era until the r288 conc battery re-measures them on the certified image.
 
 Metric definitions, UX bands and thresholds: [METHODOLOGY.md](METHODOLOGY.md).
 
@@ -9,24 +9,24 @@ Metric definitions, UX bands and thresholds: [METHODOLOGY.md](METHODOLOGY.md).
 | Report | Precision | MTP | Peak decode (solo) | Per-user @ c8, 8K | Agg @ c8, 8K | Tokens/hr @ c8 | TTFT max @ c8 (s) | Chat capacity (8K) | Outcome |
 |---|---|---|---|---|---|---|---|---|---|
 | [qwen3.8-27b-fp8-k3](qwen3.8-27b-fp8-k3.md) | FP8 (fp8 checkpoint, compressed-tensors) | MTP k3 | 93.8 tok/s @ 1K | 36.5 | 127 | 458K | 25.9 | ~3 concurrent requests | FACES_OK |
-| [qwen3.8-27b-fp8-k0](qwen3.8-27b-fp8-k0.md) | FP8 (fp8 checkpoint, compressed-tensors) | no MTP | 34.0 tok/s @ 1K | 21.5 | 107 | 385K | 23.7 | ~3 concurrent requests | FACES_OK |
-| [qwen3.8-27b-mxfp8-k3](qwen3.8-27b-mxfp8-k3.md) | MXFP8 (online, bf16 base checkpoint) | MTP k3 | 81.4 tok/s @ 8K | 32.7 | 116 | 416K | 28.3 | ~2 concurrent requests | FACES_OK |
+| [qwen3.8-27b-fp8-k0](qwen3.8-27b-fp8-k0.md) | FP8 (fp8 checkpoint, compressed-tensors) | no MTP | 33.9 tok/s @ 1K | 21.5 | 107 | 385K | 23.7 | ~3 concurrent requests | FACES_OK |
+| [qwen3.8-27b-mxfp8-k3](qwen3.8-27b-mxfp8-k3.md) | MXFP8 (online, bf16 base checkpoint) | MTP k3 | 81.1 tok/s @ 32K | 32.7 | 116 | 416K | 28.3 | ~2 concurrent requests | FACES_OK |
 | [qwen3.8-27b-mxfp8-k0](qwen3.8-27b-mxfp8-k0.md) | MXFP8 (online, bf16 base checkpoint) | no MTP | 28.7 tok/s @ 1K | 19.0 | 95 | 343K | 26.1 | ~2 concurrent requests | FACES_OK |
-| [qwen3.8-27b-mxfp4-k3](qwen3.8-27b-mxfp4-k3.md) | MXFP4 W4A16 (online, bf16 base checkpoint) | MTP k3 | 103.2 tok/s @ 8K | 37.8 | 127 | 457K | 28.6 | ~2 concurrent requests | FACES_OK |
+| [qwen3.8-27b-mxfp4-k3](qwen3.8-27b-mxfp4-k3.md) | MXFP4 W4A16 (online, bf16 base checkpoint) | MTP k3 | 103.4 tok/s @ 8K | 37.8 | 127 | 457K | 28.6 | ~2 concurrent requests | FACES_OK |
 | [qwen3.8-27b-mxfp4-k0](qwen3.8-27b-mxfp4-k0.md) | MXFP4 W4A16 (online, bf16 base checkpoint) | no MTP | 36.9 tok/s @ 1K | 22.4 | 105 | 376K | 26.3 | ~2 concurrent requests | FACES_OK |
 
 ## Gemma-4-31B (dense hybrid, no MTP head; 128K annex on MXFP4)
 
 | Report | Precision | MTP | Peak decode (solo) | Per-user @ c8, 8K | Agg @ c8, 8K | Tokens/hr @ c8 | TTFT max @ c8 (s) | Chat capacity (8K) | Outcome | 128K annex |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [gemma-4-31b-fp8](gemma-4-31b-fp8.md) | FP8 (online, bf16 base checkpoint) | no MTP | 27.0 tok/s @ 1K | - | - | - | - | ~2 concurrent requests | FACES_OK | CONC_OK |
-| [gemma-4-31b-mxfp8](gemma-4-31b-mxfp8.md) | MXFP8 (online, bf16 base checkpoint) | no MTP | 26.5 tok/s @ 1K | - | - | - | - | ~2 concurrent requests | FACES_OK | CONC_OK |
+| [gemma-4-31b-fp8](gemma-4-31b-fp8.md) | FP8 (online, bf16 base checkpoint) | no MTP | 27.0 tok/s @ 1K | - | - | - | - | ~2 concurrent requests | FACES_OK | FACES_OK |
+| [gemma-4-31b-mxfp8](gemma-4-31b-mxfp8.md) | MXFP8 (online, bf16 base checkpoint) | no MTP | 26.5 tok/s @ 1K | - | - | - | - | ~2 concurrent requests | FACES_OK | FACES_OK |
 | [gemma-4-31b-mxfp4](gemma-4-31b-mxfp4.md) | MXFP4 W4A16 (online, bf16 base checkpoint) | no MTP | 38.0 tok/s @ 1K | 18.2 | 92 | 329K | 29.0 | ~2 concurrent requests | FACES_OK | 28.3 tok/s solo · cap 2 |
 
 ## Cross-cutting
 
 - [KV-cache dtype comparison — both models + TurboQuant + capacity cliffs](qwen3.8-27b-fp8-kv-cache-dtype.md)
-- [KV-cache dtype comparison — gemma-4-31B: the attempted MX KV lanes (refused at decode: hd512 — CLOSED on the current image, all three lanes certified since cert31) + the auto/e5m2 refusals](gemma-4-31b-kv-cache-dtype.md)
+- [KV-cache dtype comparison — gemma-4-31B: the attempted MX KV lanes (refused at decode: hd512) + the auto/e5m2 refusals](gemma-4-31b-kv-cache-dtype.md)
 - [Benchmark methodology](METHODOLOGY.md)
 
 ![Qwen: solo decode speed vs context (all configs)](charts/qwen3.8-27b_all_decode.svg)

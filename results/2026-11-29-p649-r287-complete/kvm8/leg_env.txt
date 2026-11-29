@@ -1,0 +1,2 @@
+cell=kvm8 image=vllm-arc:v0.30.0-b70-cert31 skin=q
+env=[ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1 ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1]

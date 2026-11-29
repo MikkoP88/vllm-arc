@@ -3,12 +3,12 @@
 <text x="84" y="26" font-size="17" font-weight="600" fill="#101828">Inter-token latency vs context length (temperature 0.0, solo)</text>
 <line x1="84" y1="436.0" x2="816" y2="436.0" stroke="#f0f0f0" stroke-width="1"/>
 <text x="76" y="440.0" font-size="11" fill="#667085" text-anchor="end">0</text>
-<line x1="84" y1="332.2" x2="816" y2="332.2" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="336.2" font-size="11" fill="#667085" text-anchor="end">20</text>
-<line x1="84" y1="228.4" x2="816" y2="228.4" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="232.4" font-size="11" fill="#667085" text-anchor="end">40</text>
-<line x1="84" y1="124.6" x2="816" y2="124.6" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="128.6" font-size="11" fill="#667085" text-anchor="end">60</text>
+<line x1="84" y1="333.0" x2="816" y2="333.0" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="337.0" font-size="11" fill="#667085" text-anchor="end">20</text>
+<line x1="84" y1="230.0" x2="816" y2="230.0" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="234.0" font-size="11" fill="#667085" text-anchor="end">40</text>
+<line x1="84" y1="127.0" x2="816" y2="127.0" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="131.0" font-size="11" fill="#667085" text-anchor="end">60</text>
 <line x1="84.0" y1="52" x2="84.0" y2="436" stroke="#f0f0f0" stroke-width="1"/>
 <text x="84.0" y="454" font-size="11" fill="#667085" text-anchor="middle">1K</text>
 <line x1="267.0" y1="52" x2="267.0" y2="436" stroke="#f0f0f0" stroke-width="1"/>
@@ -21,39 +21,39 @@
 <text x="816.0" y="454" font-size="11" fill="#667085" text-anchor="middle">128K</text>
 <line x1="84" y1="436" x2="816" y2="436" stroke="#d0d5dd" stroke-width="1"/>
 <line x1="84" y1="52" x2="84" y2="436" stroke="#d0d5dd" stroke-width="1"/>
-<polyline points="84.0,229.9 267.0,225.9 450.0,214.3 633.0,198.9 816.0,169.0" fill="none" stroke="#2563eb" stroke-width="2.4"/>
-<circle cx="84.0" cy="229.9" r="4.4" fill="#2563eb"/>
-<circle cx="267.0" cy="225.9" r="4.4" fill="#2563eb"/>
-<circle cx="450.0" cy="214.3" r="4.4" fill="#2563eb"/>
-<circle cx="633.0" cy="198.9" r="4.4" fill="#2563eb"/>
-<circle cx="816.0" cy="169.0" r="4.4" fill="#2563eb"/>
-<polyline points="84.0,228.9 267.0,225.3 450.0,213.9 633.0,198.6 816.0,167.6" fill="none" stroke="#dc2626" stroke-width="2.4"/>
-<rect x="79.5" y="224.4" width="9" height="9" fill="#dc2626"/>
-<rect x="262.5" y="220.8" width="9" height="9" fill="#dc2626"/>
-<rect x="445.5" y="209.4" width="9" height="9" fill="#dc2626"/>
-<rect x="628.5" y="194.1" width="9" height="9" fill="#dc2626"/>
-<rect x="811.5" y="163.1" width="9" height="9" fill="#dc2626"/>
-<polyline points="84.0,102.2 267.0,218.3 450.0,161.7 633.0,187.6 816.0,99.2" fill="none" stroke="#059669" stroke-width="2.4"/>
-<polygon points="84.0,96.7 78.5,106.7 89.5,106.7" fill="#059669"/>
-<polygon points="267.0,212.8 261.5,222.8 272.5,222.8" fill="#059669"/>
-<polygon points="450.0,156.2 444.5,166.2 455.5,166.2" fill="#059669"/>
-<polygon points="633.0,182.1 627.5,192.1 638.5,192.1" fill="#059669"/>
+<polyline points="84.0,231.6 267.0,227.6 450.0,216.1 633.0,200.8 816.0,171.2" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="84.0" cy="231.6" r="4.4" fill="#2563eb"/>
+<circle cx="267.0" cy="227.6" r="4.4" fill="#2563eb"/>
+<circle cx="450.0" cy="216.1" r="4.4" fill="#2563eb"/>
+<circle cx="633.0" cy="200.8" r="4.4" fill="#2563eb"/>
+<circle cx="816.0" cy="171.2" r="4.4" fill="#2563eb"/>
+<polyline points="84.0,230.3 267.0,227.3 450.0,215.7 633.0,200.4 816.0,170.2" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="79.5" y="225.8" width="9" height="9" fill="#dc2626"/>
+<rect x="262.5" y="222.8" width="9" height="9" fill="#dc2626"/>
+<rect x="445.5" y="211.2" width="9" height="9" fill="#dc2626"/>
+<rect x="628.5" y="195.9" width="9" height="9" fill="#dc2626"/>
+<rect x="811.5" y="165.7" width="9" height="9" fill="#dc2626"/>
+<polyline points="84.0,104.2 267.0,131.1 450.0,164.5 633.0,181.4 816.0,99.2" fill="none" stroke="#059669" stroke-width="2.4"/>
+<polygon points="84.0,98.7 78.5,108.7 89.5,108.7" fill="#059669"/>
+<polygon points="267.0,125.6 261.5,135.6 272.5,135.6" fill="#059669"/>
+<polygon points="450.0,159.0 444.5,169.0 455.5,169.0" fill="#059669"/>
+<polygon points="633.0,175.9 627.5,185.9 638.5,185.9" fill="#059669"/>
 <polygon points="816.0,93.7 810.5,103.7 821.5,103.7" fill="#059669"/>
-<text x="93.1" y="93.2" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">64</text>
-<text x="93.1" y="219.9" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">40</text>
-<text x="93.1" y="245.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">40</text>
-<text x="267.0" y="209.3" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">42</text>
-<text x="267.0" y="241.3" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">41</text>
-<text x="267.0" y="192.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">40</text>
-<text x="450.0" y="152.7" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">53</text>
-<text x="450.0" y="204.9" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">43</text>
-<text x="450.0" y="230.3" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">43</text>
-<text x="633.0" y="178.6" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">48</text>
-<text x="633.0" y="214.6" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">46</text>
-<text x="633.0" y="236.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">46</text>
+<text x="93.1" y="95.2" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">64</text>
+<text x="93.1" y="221.3" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">40</text>
+<text x="93.1" y="247.6" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">40</text>
+<text x="267.0" y="122.1" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">59</text>
+<text x="267.0" y="218.3" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">41</text>
+<text x="267.0" y="243.6" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">40</text>
+<text x="450.0" y="155.5" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">53</text>
+<text x="450.0" y="206.7" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">43</text>
+<text x="450.0" y="232.1" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">43</text>
+<text x="633.0" y="172.4" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">49</text>
+<text x="633.0" y="191.4" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">46</text>
+<text x="633.0" y="216.8" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">46</text>
 <text x="806.9" y="90.2" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">65</text>
-<text x="806.9" y="158.6" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">52</text>
-<text x="806.9" y="185.0" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">51</text>
+<text x="806.9" y="161.2" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">52</text>
+<text x="806.9" y="187.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">51</text>
 <line x1="84" y1="494" x2="100" y2="494" stroke="#2563eb" stroke-width="3"/>
 <text x="104" y="498" font-size="11.5" fill="#1d2939">ITL p50</text>
 <line x1="170" y1="494" x2="186" y2="494" stroke="#dc2626" stroke-width="3"/>
