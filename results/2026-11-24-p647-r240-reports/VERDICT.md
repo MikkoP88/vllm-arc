@@ -69,7 +69,7 @@ weights, gf8-class). Gemma reproduces its era records exactly; the
 
 r240b (22 cells: 9 report + 4 TQ + 2 gemma auto + 3 qwen MX + 4 gemma
 MX/refusal; the kvm/gkv grids carry the full 5-rung ladder with conc
-{1,2,4,8} + t1.0 solos per the three mid-campaign owner directives) —
+{1,2,4,8} + t1.0 solos per the three mid-campaign standing directives) —
 launched directly after this bank; then r240c (gemma 128K annex + the
 gkv_m4x/gkv_mkx MX-KV annex cells), then the docs/reports regeneration
 with the extended `p139_report.py` (oracle-proven: 16-file intended

@@ -18,7 +18,7 @@ finish=length at MAXTOK=96, never degeneration), card 52/54, REPLOOP
 0 everywhere, raw g3 65/72 ok, lp1 -0.68 (t0) / -1.67 (card),
 PROMPT_ORACLE match=True, ptok 216/216 (engine tokenizes every
 format exactly as the probe renders). The gemma test skin is
-g3-legacy-text + NO parsers (owner directive posture).
+g3-legacy-text + NO parsers (standing directive posture).
 
 ### 2. gemma4-31b is a BASE/pretrained checkpoint
 

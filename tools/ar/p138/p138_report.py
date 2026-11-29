@@ -30,7 +30,9 @@ QF8 = "ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 
 QMX = ("ARC_MODEL=/models/qwen3.8-27b ARC_SERVED=qwen3.8-27b "
        "ARC_QUANTCFG=" + QCFG + " ARC_GMU=0.85 ARC_GRAPH=1 ARC_LMC=1 ARC_FP8=0")
 GM = ("ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 "
-      "ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0")
+      "ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 "
+      "ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja "
+      "ARC_RPARSER= ARC_TPARSER=")
 
 # cell -> report identity. env = the exact words the gate passed (parity
 # with tools/ar/r138_reports.sh; the banked posture.txt echo is the
@@ -318,15 +320,20 @@ def config_block(cfg, date):
     lines.append("  --shm-size 16g \\              # close-out F: 64 GB-RAM hosts")
     lines.append("  -v %s:/models/target:ro \\" % words.get("ARC_MODEL", "/models/<model>"))
     if is_gemma:
-        lines.append("  -v <chat-template.json>:/root/chat_template.json:ro \\")
+        lines.append("  -v <repo>/assets/chat_template_gemma4.jinja:/root/chat_template_gemma4.jinja:ro \\")
     lines.append("  -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \\")
     lines.append("  -v ./inductor_cache:/root/.inductor_cache \\")
     lines.append("  -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \\")
     lines.append("  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert23 -c 'sleep infinity'")
     lines.append("")
     lines.append("# 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]")
+    if is_gemma:
+        lines.append("# gemma skin law (2026-11-28): the gemma boot carries ONLY the g3")
+        lines.append("# template + empty parsers -- never a qwen template or parser (the")
+        lines.append("# r264-era run rode the qwen skin; superseded -- content verdicts from")
+        lines.append("# that posture are void, re-validated under this skin on cert31, r280).")
     lines.append("export PYTHONHASHSEED=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=%s ZE_AFFINITY_MASK=0,1"
-                 % words.get("ARC_RPC", "300"))
+                 % words.get("ARC_RPC_TIMEOUT", "300"))
     lines.append("export CCL_ENABLE_SYCL_KERNELS=1 CCL_ZE_IPC_EXCHANGE=pidfd CCL_TOPO_P2P_ACCESS=1")
     lines.append("export CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK=0 CCL_SYCL_ALLGATHERV_SMALL_THRESHOLD=131072")
     lines.append("export CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD=1048576 CCL_SYCL_ALLGATHERV_TMP_BUF=0 CCL_SYCL_ALLREDUCE_TMP_BUF=0")
@@ -349,7 +356,7 @@ def config_block(cfg, date):
     lines.append("  --mamba-ssm-cache-dtype float16 --mamba-cache-mode=align \\")
     lines.append("  --enable-prefix-caching --trust-remote-code \\")
     if is_gemma:
-        lines.append("  --chat-template /root/chat_template.json \\   # gemma: no qwen parsers")
+        lines.append("  --chat-template /root/chat_template_gemma4.jinja \\")
     else:
         lines.append("  --reasoning-parser qwen3 --tool-call-parser qwen3_coder --enable-auto-tool-choice \\")
     lines.append("  --no-disable-hybrid-kv-cache-manager \\")

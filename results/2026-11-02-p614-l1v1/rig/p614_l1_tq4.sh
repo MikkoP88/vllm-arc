@@ -21,7 +21,7 @@
 #   G7 run7n t0 in family: agg#2 within +-5% of 297.19, solo within
 #      +-5% of 84.48 (TQ4 A/B was 299.36/85.97 — above family, PASS band)
 #   G8 t1.0 xhigh + U32k/U64k bystander gaps re-measured (banked for the
-#      verdict; quality disposition = owner call per the A/B reading)
+#      verdict; quality disposition = the call per the A/B reading)
 # Trap restores W14 (recreate law: w14_boot.sh fullres ONLY).
 set -uo pipefail
 R=/root/build

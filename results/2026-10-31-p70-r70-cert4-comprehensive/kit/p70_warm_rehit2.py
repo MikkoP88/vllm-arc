@@ -4,7 +4,7 @@
 # its "t1_cold" requests hit the prefix cache — ~1.0 s instead of the
 # ~3.8 s true cold face; invalid), (b) stream_options.include_usage so
 # usage.prompt_tokens_details.cached_tokens is returned — the tier-1 APC
-# attribution evidence for the owner's "LMCache or something else?"
+# attribution evidence for the "LMCache or something else?"
 # question. Tier-2 (LMCache connector) evidence is the engine-log window
 # the driver banks around this probe.
 # Faces: U8k/U16k/U32k, t1 cold (cached ~ 0) then t2 identical warm

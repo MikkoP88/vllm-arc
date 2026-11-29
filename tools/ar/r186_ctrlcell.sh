@@ -1,5 +1,5 @@
 #!/bin/bash
-# r186_ctrlcell.sh -- decode-parity directive (owner 2026-11-14): the
+# r186_ctrlcell.sh -- decode-parity directive (directive 2026-11-14): the
 # fp8-KV CONTROL cell on the identical r185 ladder. r185 gives the MX
 # lanes' acceptance/ITL curves; this leg gives the q8 denominator
 # (ARC_KVDTYPE unset = native fp8 e4m3 KV, byte-exact r184 ctrl chain)

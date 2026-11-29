@@ -36,7 +36,7 @@
 #   on exactly those lanes:
 #   - GATE_FAIL is a COUNT; every leg runs inside its LEG_VERDICT line
 #     (GREEN = zero failed checks in that leg) and the battery ends with
-#     R264_CERT_PRECONDITION: owner directive 2026-11-27 -- the gemma MX
+#     R264_CERT_PRECONDITION: standing directive 2026-11-27 -- the gemma MX
 #     lanes (m8g/m4g/mkg) and the LMCache lane (lmc) MUST be all green
 #     before a certificate is cut -> CERT_CUT_ALLOWED only when every leg
 #     of the battery is GREEN in this bank and no check failed.
@@ -1009,7 +1009,7 @@ leg_g0() {  # gemma NATIVE-KV control (same fp8-weights posture as the MX
 }
 
 # ---- r264b: per-leg verdicts + the certificate precondition ----
-# Owner directive (2026-11-27): the gemma MX lanes and the LMCache lane
+# Standing directive (2026-11-27): the gemma MX lanes and the LMCache lane
 # MUST be all green before a certificate is cut from this image. GATE_FAIL
 # is a COUNT of failed checks; every leg runs between an entry snapshot
 # and a LEG_VERDICT line, and the battery ends with the precondition line:
@@ -1070,7 +1070,7 @@ fi
 sleep 22
 khealth "$P/_battery" "$GATE_K0" battery
 
-# the certificate precondition (owner directive 2026-11-27): the gemma MX
+# the certificate precondition (standing directive 2026-11-27): the gemma MX
 # lanes + LMCache all green, and with them the rest of the battery
 PRE_OK=1
 REQ=""; REST=""

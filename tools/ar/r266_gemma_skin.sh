@@ -42,7 +42,7 @@
 #                   eager store/walk itself)
 #
 # Laws this runner encodes:
-#   - OWNER DIRECTIVE (2026-11-28, raised twice): NO qwen env, env value,
+#   - STANDING DIRECTIVE (2026-11-28, raised twice): NO qwen env, env value,
 #     template or parser touches ANY gemma test -- not even as a probe input
 #     or a shipped file. Mixing the qwen skin into gemma testing is forbidden
 #     outright; where a gemma template/parser cannot be found, the env is
@@ -50,7 +50,7 @@
 #     templates only (P6.28 + official google/gemma-4-31B-it), and the probe
 #     refuses (P266_REFUSE_SERVED_TEMPLATE_ABSENT) rather than substitute.
 #   - parsers are a measured variable, not a default: every b2-derived leg
-#     boots with NO parser flags at all (the cert12-cert19 posture; the owner
+#     boots with NO parser flags at all (the cert12-cert19 posture; the standing
 #     hypothesis is that most gemma tests need none). Only the optional b3
 #     adds the gemma4 parser pair -- never a qwen parser.
 #   - W14 (radiance-test) owns host port 8000; it is STOPPED for the leg
@@ -79,7 +79,7 @@ T_G4=$R/chat_template_gemma4_official.jinja
 # the r264 gate's GEMMA_NAT posture, byte for byte (ARC_RPC= kept as the gate
 # passes it; the serve script reads ARC_RPC_TIMEOUT, so it is a no-op there)
 NAT="ARC_MODEL=/models/gemma4-31b ARC_SERVED=$SERVED ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0"
-# skins: gemma-only. No SKIN_QWEN exists in this script (owner directive
+# skins: gemma-only. No SKIN_QWEN exists in this script (standing directive
 # 2026-11-28) -- a qwen-skinned gemma boot cannot be constructed from here.
 SKIN_G3="ARC_TEMPLATE=$T_G3 ARC_RPARSER= ARC_TPARSER="
 SKIN_G4="ARC_TEMPLATE=$T_G4 ARC_RPARSER=gemma4 ARC_TPARSER=gemma4"
@@ -247,7 +247,7 @@ leg() {  # $1=name $2=image $3=served-format $4=chat-cells (''=all) $5=g1(0|1) $
   # /root/$(basename) by the serve script -- a docker cp into that exact path
   # is a cp into a mount (the v2 TEMPLATE_CP_FAIL). The probe only READS these
   # copies (local rendering for the prompt oracle); bytes are preflight-cmp'd.
-  # GEMMA TEMPLATES ONLY (owner directive 2026-11-28): nothing qwen ships.
+  # GEMMA TEMPLATES ONLY (standing directive 2026-11-28): nothing qwen ships.
   cp_in "$T_G3" /root/tpl_g3.jinja
   cp_in "$T_G4" /root/tpl_g4.jinja
   cp_in $R/p266_matrix_probe.py /root/p266_matrix_probe.py

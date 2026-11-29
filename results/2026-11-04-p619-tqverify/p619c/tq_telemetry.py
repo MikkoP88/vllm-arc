@@ -2,7 +2,7 @@
 """tq_telemetry.py — P6.19c end-to-end telemetry for the TQ×MTP corruption
 (diagnostic-only injector patch; no behavior change).
 
-Owner directive 2026-11-04: comprehensive telemetry capture points
+Standing directive 2026-11-04: comprehensive telemetry capture points
 end-to-end to locate the root issue. All lines tagged P619T.
 
 Capture points:

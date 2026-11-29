@@ -5,7 +5,7 @@ wheel pip-installed (image bytes untouched). New ops under test:
   fp8_gemm_w8a16_mxfp8  -- MXFP8 W8A16 (bf16 acts, group-32 e8m0 {32,1}
                            WEIGHTS attr [K/32,N]) -- the P6.31 main lane
   fp4_gemm_w4a8         -- MXFP4 W4A8 probe (e4m3 acts + per-token f32,
-                           packed f4 weights) -- the owner-addendum gate
+                           packed f4 weights) -- the addendum gate
                            question; a create-time throw here is the
                            clean closed-negative answer
 

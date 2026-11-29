@@ -14,7 +14,7 @@
 # A sha match = the census reads the EXACT bytes the battery flagged.
 # NO verdict is issued here about think-spam vs defect -- this leg
 # only banks evidence (the classification call is the next rung, on
-# the owner's comparative law). Teardown: EXIT-trap W14 restore
+# the comparative law). Teardown: EXIT-trap W14 restore
 # (r262_w14_restore.sh, the stale-baton clean recipe).
 # Ship first (separate ssh calls, md5-verified): tools/ar/r281_ship.sh
 #   ARC_RIG=root@<rig> tools/ar/r281_ship.sh

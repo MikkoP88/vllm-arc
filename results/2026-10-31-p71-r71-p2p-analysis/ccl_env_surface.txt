@@ -55,7 +55,7 @@ CCL_ZE_BIDIR_ALGO (dup in cap-filter)      CCL_ZE_DEVICE_CACHE_*
    CCL_OFI_LIBRARY_PATH / CCL_SELECTION_MAX_COLL_SIZE ...
 
 ## Interpretation
-The three P2P-path knobs the owner's directive names all exist in THIS
+The three P2P-path knobs the directive names all exist in THIS
 build and are all already set by the frozen champion chain (values
 boot-log-confirmed applied). No unset P2P-path knob was found at the
 env level; the remaining lane-1 unknown is runtime selection — decided

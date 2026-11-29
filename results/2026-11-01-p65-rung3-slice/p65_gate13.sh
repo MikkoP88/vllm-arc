@@ -1,6 +1,6 @@
 #!/bin/bash
 # p65_gate13.sh — P6.13 rung-3 sliced-store A/B gate (PREPARED, NOT RUN;
-# owner-attended-window item). Rig-local script, gate12 lineage: the
+# attended-window item). Rig-local script, gate12 lineage: the
 # driver session scp's the repo adapter to $CT/adapter_p73.py first, then
 # executes this on the rig (rig manual §9; address lives in the untracked
 # layer).

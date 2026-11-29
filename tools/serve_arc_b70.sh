@@ -240,7 +240,7 @@ HAVE_SKIN=$(docker inspect "$ARC_NAME" --format '{{index .Config.Labels "arc_ski
 # no chat template. A PATH in ARC_TEMPLATE mounts that file for
 # --chat-template (gemma-4 route: assets/chat_template_gemma4.jinja,
 # canonical start_of_turn format).
-# r272 GEMMA SKIN LAW (owner directive 2026-11-28): a gemma boot NEVER
+# r272 GEMMA SKIN LAW (standing directive 2026-11-28): a gemma boot NEVER
 # inherits the qwen defaults. Mixing the qwen chat template or the qwen
 # parsers into gemma testing is forbidden ("violence"): explicit qwen
 # template/parser values on a gemma boot die boot-loud, and where no
@@ -266,7 +266,7 @@ case "$ARC_TEMPLATE" in
   __qwen_default__)
     if [ "$ARC_FAMILY" = gemma ]; then
       echo "FATAL: ARC_TEMPLATE=__qwen_default__ on a gemma boot -- the qwen chat"
-      echo "template is forbidden on gemma (skin law, owner directive 2026-11-28);"
+      echo "template is forbidden on gemma (skin law, standing directive 2026-11-28);"
       echo "set ARC_TEMPLATE=<gemma template> or leave it unset for the fully-removed skin"
       exit 1
     fi
@@ -283,7 +283,7 @@ case "$ARC_TEMPLATE" in
         case "$(basename "$ARC_TEMPLATE")" in
           *qwen*)
             echo "FATAL: qwen chat template '$ARC_TEMPLATE' on a gemma boot --"
-            echo "forbidden (skin law, owner directive 2026-11-28); use a gemma"
+            echo "forbidden (skin law, standing directive 2026-11-28); use a gemma"
             echo "template (assets/chat_template_gemma4.jinja) or unset for native"
             exit 1 ;;
         esac
@@ -386,13 +386,13 @@ fi
 if [ "$ARC_FAMILY" = gemma ]; then
   case "${ARC_RPARSER-}" in *qwen*)
     echo "FATAL: ARC_RPARSER='$ARC_RPARSER' (qwen reasoning parser) on a gemma"
-    echo "boot -- forbidden (skin law, owner directive 2026-11-28); set a gemma"
+    echo "boot -- forbidden (skin law, standing directive 2026-11-28); set a gemma"
     echo "parser or leave it unset for the fully-removed skin"
     exit 1 ;;
   esac
   case "${ARC_TPARSER-}" in *qwen*)
     echo "FATAL: ARC_TPARSER='$ARC_TPARSER' (qwen tool parser) on a gemma boot --"
-    echo "forbidden (skin law, owner directive 2026-11-28); set a gemma parser or"
+    echo "forbidden (skin law, standing directive 2026-11-28); set a gemma parser or"
     echo "leave it unset for the fully-removed skin"
     exit 1 ;;
   esac

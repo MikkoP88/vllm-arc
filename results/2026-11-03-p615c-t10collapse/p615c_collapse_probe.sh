@@ -1,6 +1,6 @@
 #!/bin/bash
 # p615c_collapse_probe.sh — WHEN does the t1.0-xhigh solo collapse mode
-# hit, and what does spec acceptance do in it (owner ask 2026-11-03)?
+# hit, and what does spec acceptance do in it (the ask 2026-11-03)?
 # One k8v4 default-posture leg on cert6; greedy flip; one throwaway
 # t1.0 request to absorb first-sampled-request JIT; then
 # collapse_trace.py = 10 streaming solo t1.0-xhigh requests with

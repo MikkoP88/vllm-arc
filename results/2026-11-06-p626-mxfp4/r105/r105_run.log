@@ -58,7 +58,7 @@ SPEC_GATE PASS: pos1=0.9258 >= 0.5 hard, acceptance=0.8370 vs 0.85 target (TARGE
 solo1: tps=61.08 tok=512 dt=8.4s finish=length
 solo2: tps=61.24 tok=512 dt=8.4s finish=length
 agg8: tps=326.43 tok=4096 wall=12.5s per_stream=['40.8', '41.3', '41.5', '41.5', '41.5', '41.0', '40.8', '40.8']
---- LONG-RETURN full + 3 churn cycles (owner hard gate) 09:58:44 ---
+--- LONG-RETURN full + 3 churn cycles (hard gate) 09:58:44 ---
 [essay] t0_identical=True hashes=['648d66ae32c9', '648d66ae32c9', '648d66ae32c9'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=2145 chars=[3885, 3885, 3885]
 [code] t0_identical=True hashes=['f9192d849270', 'f9192d849270', 'f9192d849270'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=5051 chars=[2004, 2004, 2004]
 [multi] t0_identical=True hashes=['1d4819646c8c', '1d4819646c8c', '1d4819646c8c'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=3400 chars=[1064, 1064, 1064]

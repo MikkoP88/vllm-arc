@@ -13,7 +13,7 @@ text, finish reason and token counts -- nothing here judges the model:
   raw   /v1/completions on pre-rendered prompts, so several prompt formats
         (the P6.28 hand-written template and the official
         google/gemma-4-31B-it template) compare on the same weights, dtype
-        and kernels. GEMMA-ONLY (owner directive 2026-11-28): no qwen
+        and kernels. GEMMA-ONLY (standing directive 2026-11-28): no qwen
         template is accepted, rendered or shipped -- if a gemma template
         file is missing the probe refuses rather than substituting.
   nll   teacher-forced logprob of every prompt token plus a template-free
@@ -503,7 +503,7 @@ def main(argv=None):
     if a.g4:
         specs["g4"] = (a.g4, {"enable_thinking": False})
         specs["g4think"] = (a.g4, {"enable_thinking": True})
-    # OWNER DIRECTIVE 2026-11-28: no gemma test mixes any qwen template or
+    # STANDING DIRECTIVE 2026-11-28: no gemma test mixes any qwen template or
     # parser, and nothing is substituted when a gemma asset is missing --
     # a probe without the served gemma template refuses outright.
     if a.served not in specs:

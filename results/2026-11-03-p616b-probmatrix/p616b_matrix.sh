@@ -1,5 +1,5 @@
 #!/bin/bash
-# p616b_matrix.sh — P6.16b MATRIX (owner directive 2026-11-03: all
+# p616b_matrix.sh — P6.16b MATRIX (standing directive 2026-11-03: all
 # performance numbers retested; merge only on real impact; certified
 # configs must not regress). Full 5-dtype matrix on the PROBABILISTIC
 # draft posture (draft_sample_method=probabilistic, serve-line sed only)

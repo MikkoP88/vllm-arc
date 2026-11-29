@@ -288,7 +288,9 @@ Optional postures (all documented in full in
 - **Best TTFT / prefill — the recommended perf opt-in** — one env line in the serve block: `export CCL_SYCL_ALLREDUCE_FP8=1` (e4m3-wire allreduce on the dominant prefill ARs — every long-context TTFT face improves: U8k −13 %, U64k −8.2 %, U32k −3.8 %, C32k −4.6 % vs the no-overlay baseline; decode/spec neutral, task-level quality parity; silent no-op on images without the overlay; CONFIGURATION "Best-performance postures")
 - **OpenAI `reasoning_effort` compatibility** — mount + pass
   `assets/chat_template_qwen38_high.jinja` (high/max→xhigh aliasing,
-  none→thinking-off; default path identical either way).
+  none→thinking-off; default path identical either way). Qwen boots
+  only — a gemma boot never takes it (gemma skin law,
+  [`docs/CONFIGURATION-arc.md`](docs/CONFIGURATION-arc.md)).
 - **Bystander-stall tuning — first choice** — `ARC_MNBT=4096`
   on fp8: bystander p95 2030/2587 ms (vs 3986/5295 default) at TTFT
   +8–13 %, KV +6.8 %, decode-neutral;

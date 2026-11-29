@@ -1,6 +1,6 @@
 #!/bin/bash
 # r248_lmc_mx_triage.sh -- P6.47 P-H1 (fix phase): the LMC x MX
-# interop triage leg. Owner directive: comprehensive telemetry capture
+# interop triage leg. Standing directive: comprehensive telemetry capture
 # points to LOCATE the root issue before fixing. The P-D gate is
 # BYPASSED (VLLM_ARC_LMC_MX_GATE=0, the A/B-evidence knob) over the
 # exact r240b death posture (ARC_LMC=1 + mxfp4) on cert28 + the P-D

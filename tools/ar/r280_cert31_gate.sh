@@ -75,7 +75,7 @@
 #     image). Explicit legs still run in the order given (one bank dir).
 #   r264b (pre-launch audit): GATE_FAIL is a COUNT; every leg runs
 #   inside its LEG_VERDICT line (GREEN = zero failed checks in that
-#   leg) and the battery ends with R264_CERT_PRECONDITION: owner
+#   leg) and the battery ends with R264_CERT_PRECONDITION: the standing
 #   directive 2026-11-27 -- the gemma MX lanes (m8g/m4g/mkg) and the
 #   LMCache lane (lmc) MUST be all green before a certificate is cut ->
 #   CERT_CUT_ALLOWED only when every leg of the battery is GREEN in
@@ -776,7 +776,7 @@ sleep 5
 # - gemma legs: native=1 (the P-C2 init gate requires it for windowed
 #   impls -- the refusal SURVIVES r278) + the r245-validated native
 #   lane for the split/verify decoder; ARC_LMC=0 explicit. PLUS the
-#   LAWFUL g3 SKIN (owner directive 2026-11-28): ARC_TEMPLATE=<the g3
+#   LAWFUL g3 SKIN (standing directive 2026-11-28): ARC_TEMPLATE=<the g3
 #   template> + EMPTY parsers -- gemma is NEVER tested under the qwen
 #   skin (r264's gemma legs ran templateless = invalid-by-posture
 #   verdicts, superseded since r271). The skin engages per leg via
@@ -1110,8 +1110,8 @@ leg_gref() {  # the P-C2 boot-loud refusal face: gemma + mxfp8 MX KV with
   echo "=== [gref] done $(date +%H:%M:%S) ==="
 }
 
-skin_check() {  # $1 = leg dir -- the gemma-skin directive (owner
-  # 2026-11-28): every gemma boot rides the LAWFUL g3 skin --
+skin_check() {  # $1 = leg dir -- the gemma-skin directive
+  # (2026-11-28, standing law): every gemma boot rides the LAWFUL g3 skin --
   # ARC_TEMPLATE + EMPTY parsers (the full posture banks in
   # leg_env.txt). The SKIN assertion is the serve-log line: the api
   # server's non-default-args carries the mounted template path,
@@ -1166,7 +1166,7 @@ leg_g0() {  # gemma NATIVE-KV control (same fp8-weights posture as the MX
 }
 
 # ---- r264b: per-leg verdicts + the certificate precondition ----
-# Owner directive (2026-11-27): the gemma MX lanes and the LMCache lane
+# Standing directive (2026-11-27): the gemma MX lanes and the LMCache lane
 # MUST be all green before a certificate is cut from this image. GATE_FAIL
 # is a COUNT of failed checks; every leg runs between an entry snapshot
 # and a LEG_VERDICT line, and the battery ends with the precondition line:
@@ -1234,7 +1234,7 @@ fi
 sleep 22
 khealth "$P/_battery" "$GATE_K0" battery
 
-# the certificate precondition (owner directive 2026-11-27): the gemma MX
+# the certificate precondition (standing directive 2026-11-27): the gemma MX
 # lanes + LMCache all green, and with them the rest of the battery.
 # The marker NAME R264_CERT_PRECONDITION is law-pinned (CLAUDE.local.md
 # Law 11 greps exactly this form) -- do not rename it per-run.

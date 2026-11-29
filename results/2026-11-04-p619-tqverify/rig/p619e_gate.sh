@@ -5,11 +5,11 @@
 #       verify (p48 battery + p73 slice-hunk, throwaway container)
 #   [1] default fp8_e4m3 posture: boot/posture/flip-first, integrity+det,
 #       run7n t0 + t1.0-xhigh (in-family vs cert7), spec gate, WARN class-set
-#   [2] fp8 LONG-RETURN GATE (owner hard gate): longprobe full + 3x
+#   [2] fp8 LONG-RETURN GATE (hard gate): longprobe full + 3x
 #       churn->rehit; corruption bar = garble-empty + finish stop +
 #       t0 cross-cycle single-hash; t1-seed sporadic miss -> annex
 #       re-characterization on the same engine (cert7 precedent)
-#   [3] TQ ALL-DTYPE GATE (the P6.19 owner bar): k8v4 full depth
+#   [3] TQ ALL-DTYPE GATE (the P6.19 bar): k8v4 full depth
 #       (longprobe + 3 churn cycles + split tps), k3v4/q4nc/q3nc
 #       boot+posture+flip+longprobe; gate = v6 install line (mode=split)
 #       + ZERO garble + erraudit 0; identity faces recorded (fp8-control
@@ -236,7 +236,7 @@ grep -h 'aggregate=\|solo200' fp8_t1.0_run7n.out
 python3 $R/arc_spec_gate.py > spec_gate.out 2>&1
 tail -5 spec_gate.out
 
-echo "=== [2] fp8 LONG-RETURN GATE (owner hard gate) $(date +%H:%M:%S) ==="
+echo "=== [2] fp8 LONG-RETURN GATE (hard gate) $(date +%H:%M:%S) ==="
 python3 $R/p618/p618_longprobe.py cert8fp8 full > fp8_longprobe_full.out 2>&1
 grep -E "^\[|LONGPROBE" fp8_longprobe_full.out
 garble_check fp8_longprobe_full.out
@@ -300,7 +300,7 @@ mkdir -p $CTROOT/fp8 && cp fp8_*.out fp8_*.txt integrity.out spec_gate.out warn_
 docker exec arc-test cat /root/serve_full.log > $CTROOT/fp8/serve_full_default.log 2>/dev/null || true
 erraudit $CTROOT/fp8
 
-echo "=== [3] TQ ALL-DTYPE GATE (P6.19 owner bar) $(date +%H:%M:%S) ==="
+echo "=== [3] TQ ALL-DTYPE GATE (P6.19 bar) $(date +%H:%M:%S) ==="
 boot_dtype turboquant_k8v4 k8v4 no
 grep -q "v6 installed (active=True mode=split mq_kernel=True)" $CTROOT/k8v4/posture.txt \
   || { echo "K8V4 POSTURE: FAIL (v6 split install line absent)"; GATE_FAIL=1; }

@@ -1,7 +1,7 @@
 #!/bin/bash
 # r70_campaign.sh — P6.10: comprehensive cert4 measurement campaign.
 #
-# Owner directives (2026-10-31): "cert4 has to be measured comprehensively
+# Standing directives (2026-10-31): "cert4 has to be measured comprehensively
 # and all information has to be exist based on last certificated image not
 # from other image" + "all feature, performance and etc... informations
 # has to be more detailed, comprehensive and World-class professional

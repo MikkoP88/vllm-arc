@@ -394,12 +394,12 @@ Two boots, one lane: the shared contexts agree within 0% on solo speed (worst re
 
 ### Annex invocation (byte-exact)
 
-### Validated invocation (what the gate ran, byte-exact)
+### Validated invocation (skin-law corrected)
 
 ```bash
 # image vllm-arc:v0.30.0-b70-cert28 ; 2026-11-25 ; TP2 on 2x Arc Pro B70
 ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 ARC_NAME=arc-b70 \
-  ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=131072 ARC_FP8=0 ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 \
+  ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=131072 ARC_FP8=0 ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
 ```
 
@@ -411,13 +411,17 @@ docker run -d --name arc-b70 \
   --privileged --network host --ipc host \
   --shm-size 16g \              # close-out F: 64 GB-RAM hosts
   -v /models/gemma4-31b:/models/target:ro \
-  -v /root/v127_stage/chat_template_qwen38_high.jinja:/root/chat_template_qwen38_high.jinja:ro \
+  -v <repo>/assets/chat_template_gemma4.jinja:/root/chat_template_gemma4.jinja:ro \
   -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \
   -v ./inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
   --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c 'sleep infinity'
 
 # 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]
+# gemma skin law (2026-11-28): the gemma boot carries ONLY the g3
+# template + empty parsers -- never a qwen template or parser (the
+# r264-era run rode the qwen skin; superseded -- content verdicts from
+# that posture are void, re-validated under this skin on cert31, r280).
 export PYTHONHASHSEED=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1200 ZE_AFFINITY_MASK=0,1
 export CCL_ENABLE_SYCL_KERNELS=1 CCL_ZE_IPC_EXCHANGE=pidfd CCL_TOPO_P2P_ACCESS=1
 export CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK=0 CCL_SYCL_ALLGATHERV_SMALL_THRESHOLD=131072
@@ -432,19 +436,20 @@ exec vllm serve --model /models/target \
   --kv-cache-dtype fp8_e4m3 \
   --mamba-ssm-cache-dtype float16 --mamba-cache-mode=align \
   --enable-prefix-caching --trust-remote-code \
-  --chat-template /root/chat_template_qwen38_high.jinja # banked posture: the qwen skin (tmpl=__qwen_default__ rp=<qwen3>); the gemma-skin lane is r266+, NOT this run\n  --no-disable-hybrid-kv-cache-manager \
+  --chat-template /root/chat_template_gemma4.jinja \
+  --no-disable-hybrid-kv-cache-manager \
   --compilation-config '{"mode":"none","cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1..320]}' \   # 64-size discipline, see wrapper
   --port 8000
 ```
 
 ## Configuration (copy & run on your own hardware)
 
-### Validated invocation (what the gate ran, byte-exact)
+### Validated invocation (skin-law corrected)
 
 ```bash
 # image vllm-arc:v0.30.0-b70-cert28 ; 2026-11-25 ; TP2 on 2x Arc Pro B70
 ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 ARC_NAME=arc-b70 \
-  ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 \
+  ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
 ```
 
@@ -456,13 +461,17 @@ docker run -d --name arc-b70 \
   --privileged --network host --ipc host \
   --shm-size 16g \              # close-out F: 64 GB-RAM hosts
   -v /models/gemma4-31b:/models/target:ro \
-  -v /root/v127_stage/chat_template_qwen38_high.jinja:/root/chat_template_qwen38_high.jinja:ro \
+  -v <repo>/assets/chat_template_gemma4.jinja:/root/chat_template_gemma4.jinja:ro \
   -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \
   -v ./inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
   --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c 'sleep infinity'
 
 # 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]
+# gemma skin law (2026-11-28): the gemma boot carries ONLY the g3
+# template + empty parsers -- never a qwen template or parser (the
+# r264-era run rode the qwen skin; superseded -- content verdicts from
+# that posture are void, re-validated under this skin on cert31, r280).
 export PYTHONHASHSEED=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1200 ZE_AFFINITY_MASK=0,1
 export CCL_ENABLE_SYCL_KERNELS=1 CCL_ZE_IPC_EXCHANGE=pidfd CCL_TOPO_P2P_ACCESS=1
 export CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK=0 CCL_SYCL_ALLGATHERV_SMALL_THRESHOLD=131072
@@ -477,7 +486,8 @@ exec vllm serve --model /models/target \
   --kv-cache-dtype fp8_e4m3 \
   --mamba-ssm-cache-dtype float16 --mamba-cache-mode=align \
   --enable-prefix-caching --trust-remote-code \
-  --chat-template /root/chat_template_qwen38_high.jinja # banked posture: the qwen skin (tmpl=__qwen_default__ rp=<qwen3>); the gemma-skin lane is r266+, NOT this run\n  --no-disable-hybrid-kv-cache-manager \
+  --chat-template /root/chat_template_gemma4.jinja \
+  --no-disable-hybrid-kv-cache-manager \
   --compilation-config '{"mode":"none","cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1..320]}' \   # 64-size discipline, see wrapper
   --port 8000
 ```
