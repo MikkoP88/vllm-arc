@@ -5,12 +5,13 @@ Every code delta this fork layers over upstream `vllm-project/vllm-gaudi`
 provenance, knobs, evidence, cert of adoption, and status. Nothing ships
 unevidenced (law 6): every row cites its banked validating leg under
 `results/`. The engine image in currency is
-**`vllm-arc:v0.30.0-b70-cert28`** (tag `rel/v0.30.0-b70-cert28`):
-manifest `cert28_fork_sha=43f84cf977f9444900ff21387715ca5865db4c1a`,
-baked wheel `vllm_xpu_kernels-0.1.14.1+arc7mx` with in-image-asserted
-`.so` pins — `libattn_kernels_xe_2`
-`61d2f5a365f05084b3dd72c4ae1da3e0`, `_vllm_fa2_C.abi3.so`
-`6e6c48508d40cb4c5007f27f79df97cf`, `libmqa_logits`
+**`vllm-arc:v0.30.0-b70-cert31`** (tag `rel/v0.30.0-b70-cert31`):
+manifest
+`cert31_fork_sha=e6d87de957b6d6c0eb8d942123b7ac6da619a308`,
+baked wheel `vllm_xpu_kernels-0.1.14.1+arc7mx` (build34) with
+in-image-asserted `.so` pins — `libattn_kernels_xe_2`
+`c20ca75550f29513a0f73b70ebb1243a`, `_vllm_fa2_C.abi3.so`
+`046e915ebce0eb33a37832377f8c2aed`, `libmqa_logits`
 `190e261edc79b3b497d8d8e801e65757`.
 
 Companion docs: [`CONFIGURATION-arc.md`](CONFIGURATION-arc.md) (every knob
@@ -198,7 +199,8 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
 - **Evidence**: `results/2026-11-11-p647-r148-mxkv-admission/` (first
   end-to-end admission), `results/2026-11-12-p647-cert24-gate/`.
 - **Cert**: **cert24**. **Status: ACTIVE — the certified MX KV lane,
-  current form cert28 (r231d clamp wheel baked).**
+  current form cert31 (build34 page-128 wheel + the r278
+  windowed-Triton delta; certified on both models).**
 
 ### `mx_kv/mx_layout.py` — slot layout + pool arithmetic
 - **Purpose**: single source of truth for the byte geometry every
@@ -247,9 +249,15 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   latency-bound diagnosis + v2), the S1/B1 ladder
   `results/2026-11-14-p647-s1-acceptknee/` +
   `results/2026-11-18-p647-b1-v5flip/` (the certified v5 lane —
-  `ARC_MXKV_V5_*` dev knobs).
-- **Status: ACTIVE — the certified gemma MX lane; the qwen MX
-  postures route native since cert27.**
+  `ARC_MXKV_V5_*` dev knobs), the window-law fix
+  `results/2026-11-29-p647-r277-prefill/` +
+  `results/2026-11-29-p647-r278-fix/` +
+  `results/2026-11-29-p647-cert31-battery-r280/`.
+- **Status: ACTIVE — carries the flash window law `WINDOW` since
+  cert31 (the r278 fix: the native windowed kernel birthed nan from
+  all-finite inputs, so BOTH windowed engine sites reroute here with
+  `sliding_window=`); the qwen MX postures route native since cert27
+  (the native bridge keeps the non-windowed verify-batch rows).**
 
 ### `mx_kv/mx_dequant.py` — whole-cache dequant (continuation prefill)
 - **Purpose**: bulk-dequant the cached prefix into dense fp16 K/V then
@@ -275,8 +283,14 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   (offline correctness), the r212 e2e chain from
   `results/2026-11-21-p647-arc7-r212a-dispatch-e2e/` onward,
   `results/2026-11-23-p647-cert27-battery/`,
-  `results/2026-11-24-p647-cert28-battery/` (the r231d split clamp).
-- **Cert**: **cert27** (qwen postures). **Status: ACTIVE.**
+  `results/2026-11-24-p647-cert28-battery/` (the r231d split clamp),
+  `results/2026-11-26-p647-r245-page128/e2e/` (page-128 admission at
+  the gemma hd512 geometry),
+  `results/2026-11-29-p647-cert31-battery-r280/` (both models GREEN;
+  the windowed rows reroute to the Triton base since the r278 fix,
+  this bridge keeps the non-windowed rows).
+- **Cert**: **cert27** (qwen postures; page-128 gemma geometry since
+  cert29). **Status: ACTIVE.**
 
 ### Admission modules + platform routing (P6.47 leg B)
 - **`patches/mx_dtype_map.py`** (exec-hook on `vllm.utils.torch_utils`):
@@ -298,9 +312,15 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   **Status: ACTIVE.**
 
 ### Posture notes (serve-script level)
-- MX lane postures auto-off LMCache: e2m1-V double-quant garble (r168)
-  + decode-parity LMC-free (r176) — the serve script prints the law
-  and WARNs on a forced override.
+- MX lane postures run LMCache-free (the certified posture). The r168
+  e2m1-V × LMCache garble was root-caused and fixed at cert29 (the
+  P-H2 packed-row interop fix — byte-true for the target model), and
+  the P-H4 boot gate is posture-aware: LMC × MX is allowed only with
+  the interop marker live (`ARC_LMC_MX_INTEROP` → `gate=interop-live`
+  with telemetry), otherwise refused at connector construction
+  (`ARC_LMC_MX_REFUSED`; `VLLM_ARC_LMC_MX_GATE=0` bypasses for A/B
+  evidence only). The serve script auto-offs LMCache on MX lanes
+  regardless.
 - Dev knobs, never in a certified posture: `ARC_MXKV_OVERLAY` /
   `ARC_MXKV_WHEEL` (live swap for A/B legs), `ARC_MXKV_V5_*`,
   `ARC_MXKV_VERIFY_DECODER`, `ARC_MXKV_K2` / `ARC_MXKV_K3`.
@@ -308,9 +328,14 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
 ### The lane's evidence spine (cert ladder)
 cert24 gate → cert25zb certification → S1/B1 decode-perf ladder →
 cert25zc / cert26 batteries → arc7mx offline + the r212 e2e chain →
-cert27 battery (qwen native) → **cert28** (r231d clamp wheel baked +
+cert27 battery (qwen native) → cert28 (r231d clamp wheel baked +
 the record legs r234–r238: n1 ITL, agg8, n8 steady-state long-ctx,
-acceptance mining). Current record carriers:
+acceptance mining) → cert29 (build34 page-128 wheel: the gemma hd512
+geometry admitted; LMC × MX interop fixed + gated) → cert30 (the
+r269 both-pool page-64 walk fix) → **cert31** (the r278
+windowed-Triton fix: both gemma MX-KV decode defects closed; the
+eleven-leg r280 battery + the r283 amended verdict
+`CERT_CUT_ALLOWED`). Current record carriers:
 [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md).
 
 ## Layer 2 — exec-wrap finder patches
@@ -362,11 +387,20 @@ acceptance mining). Current record carriers:
 - `lmc_kvfmt_detector.py` — KV-format detection (BS floor 16, cert17
   hardening: small-block engines take the byte-true TWO_HS store path).
 - `lmc_twohs_transfer.py` — two-head-size KV transfer primitives.
-- `vllm_v1_adapter.py` — v1 adapter (circular-import-safe lazy import).
+- `vllm_v1_adapter.py` — v1 adapter (circular-import-safe lazy import);
+  carries the P-H2 packed-row MX interop fix since cert29 (`_mx_fmt`
+  classes MX packed-row pools — `kv_shape=(L,2,chunk,1,H_kv*slot/2)`,
+  hidden_dim packed — the 32 B/token cumulative misaddress behind the
+  r168 garble and the r240b wedge) + the P-H4 posture marker
+  (`ARC_LMC_MX_INTEROP`).
 - `utils.py` — shared helpers.
 - **Provenance**: donor components (line D; `external_patches/lmcache/`).
 - **Evidence**: `results/2026-10-30-p3-*`, `results/2026-11-06-p628-gemma4/`
-  (KVGATE hardening).
+  (KVGATE hardening),
+  `results/2026-11-26-p647-ph2-r249-lmc-mx-interop/` (the five-gate
+  interop leg: re-hit A/A byte-equal, zero transfer errors) +
+  `results/2026-11-26-p647-ph4-r253-gate-flip/` (15/15 both
+  postures).
 - **Status: ACTIVE on `ARC_LMC=1` postures.**
 
 ## Layer 3 — image overlay patches (`external_patches/vllm/`)
@@ -409,18 +443,23 @@ acceptance mining). Current record carriers:
 - **`vllm-xpu-kernels` arc4/arc5/arc6/arc7mx wheels**
   (`external_patches/vllm-xpu-kernels/` build kits): the W4A16 op (arc4,
   cert20), the W8A16-mxfp8 op (arc5, cert21), the skinny-M family (arc6,
-  cert22 OFF), and the **arc7mx build28 wheel**
+  cert22 OFF), and the **arc7mx wheel lineage, current build34**
   (`vllm_xpu_kernels-0.1.14.1+arc7mx`, md5
-  `e6d8d337e43b907504537061414128f8`, baked in cert28): the MX-native
+  `95451e404b463d9d6efa4bd4a4939b26`, baked since cert29): the MX-native
   paged-decode kernel (`csrc/xpu/attn/xe_2/mx/` — the vendor-class
-  CUTLASS/Xe2 walk with MX dequant fused at the load path) plus the
+  CUTLASS/Xe2 walk with MX dequant fused at the load path) carrying the
   r231d seqused-tightened split clamp
   (`seq_num_kv_splits = min(num_kv_splits, max(1, windowed_k_blocks/4))`,
-  mirrored in `mx_paged_decode_kernel.hpp` + `mx_reduce_split.hpp`).
+  mirrored in `mx_paged_decode_kernel.hpp` + `mx_reduce_split.hpp`)
+  plus the r245a page-128 admission at the gemma full-attention
+  geometry (TORCH_CHECK admission + the head_size==512/
+  block_size==128 dispatch branch on the _512/_16 sub-tile frame).
   Installed under the real package name; pinned in the image manifest +
   `external_patches/wheels.pins.md5`; `.so` md5s asserted in-image.
   Kit `arc7_mx_attn/`: rig-side patcher on the certified arc6 base —
-  exact anchors, refuses on miss/double-apply/drift.
+  exact anchors, refuses on miss/double-apply/drift. Prior wheels
+  (build25 cert27, build28 cert28) pinned in the same file for
+  tag-rebuild provenance.
 - **`arc7_jm_gemm` kit (P6.34, research-only)**: the joint-matrix DPAS
   skinny-GEMM redesign (dpas.hf.hf.8.8 fragment geometry, packed pair
   decoders, group-scale accumulator flush). The offline wins (the

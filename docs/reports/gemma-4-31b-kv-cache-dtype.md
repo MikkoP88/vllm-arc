@@ -10,14 +10,25 @@
 | Engine | vLLM v0.30.0 — vllm-arc v0.30.0-b70-cert28, TP2 |
 | Date | 2026-11-25 |
 
-The gemma-side answer to the question the qwen report asks ([qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache-dtype.md)): what the KV-cache dtype menu buys on the second model. Gemma's geometry sets the terms — no MTP head (every row is spec-free k0 decode), maxlen 40960, and pools roughly an order below qwen's, so high-ctx concurrency points can bank as KV_CAP rows rather than measurements. **The r240b/r240c outcome sets the headline: the native MX-KV menu does not serve gemma on this image.** Every `gkv_m*` lane boots and banks its pool, but the FIRST decode request fatals — gemma's 10 hd512 full-attention layers sit outside the arc7 compiled instantiations (`mx_paged_decode` covers head_size 128/256 only), so all 85 banked `gkv_m*` faces across r240b + r240c are connection-refused artifacts with zero served requests. On gemma, `fp8_e4m3` is the only servable KV dtype; the packed-capacity story rides the weights lane instead (`gm4x`: W4A16 + fp8 KV serves the full 128K posture). A `-` cell is a banked boot refusal, capacity cliff, or this banked decode refusal — never unmeasured coverage.
+The gemma-side answer to the question the qwen report asks ([qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache-dtype.md)): what the KV-cache dtype menu buys on the second model. Gemma's geometry sets the terms — no MTP head (every row is spec-free k0 decode), maxlen 40960, and pools roughly an order below qwen's, so high-ctx concurrency points can bank as KV_CAP rows rather than measurements. **The r240b/r240c outcome sets this report's headline: the native MX-KV menu did not serve gemma on the cert28 measurement image.** Every `gkv_m*` lane boots and banks its pool, but the FIRST decode request fatals — gemma's 10 hd512 full-attention layers sit outside the arc7 compiled instantiations (`mx_paged_decode` covers head_size 128/256 only), so all 85 banked `gkv_m*` faces across r240b + r240c are connection-refused artifacts with zero served requests. On gemma, `fp8_e4m3` was the only servable KV dtype; the packed-capacity story rides the weights lane instead (`gm4x`: W4A16 + fp8 KV serves the full 128K posture). A `-` cell is a banked boot refusal, capacity cliff, or this banked decode refusal — never unmeasured coverage.
+
+> **Closed on the current certified image (cert29 → cert31)**: the
+> hd512 instantiation gap was closed by the build34 wheel's page-128
+> admission, and the two later gemma MX-KV decode defects (the
+> two-pool page-64 walk, the native-windowed nan birth) by the
+> cert30/cert31 fixes. All three gemma MX lanes are now certified
+> (r280 battery: disc red=0 on 24/24 cells, all lanes GREEN under the
+> g3 skin — `results/2026-11-29-p647-cert31-battery-r280/`). The
+> refusal tables below stand as the banked r240b/r240c evidence; the
+> pools they banked are the same capacity facts the live lanes now
+> serve.
 
 ## The KV menu by category (gemma)
 
-| Category | dtypes | What it is | Serves on gemma (this image) |
+| Category | dtypes | What it is | Served on gemma (the cert28 measurement image) |
 |---|---|---|---|
 | Byte-exact FP8 family | fp8_e4m3 (incumbent), auto (fp16 KV) | 1- or 2-byte/elem KV; `auto` pays the fp16 2-byte law on the 31B geometry — the pool cannot cover one 40K session | fp8_e4m3 only; `auto` refuses at maxlen 40960, serves at 16384 |
-| MX microscaling KV | mxfp4, mxfp8, mxk8v4 | OCP-MX KV (e2m1/e4m3 + E8M0 scales) via the native `mx_paged_decode` path; the pools prove the capacity thesis (mxfp4@131072 banks 238,497 tokens) | **no — the hd512 decode refusal**: gemma's 10 full-attention layers are head_size 512, outside the compiled D=128/256 instantiations; every face is a banked first-decode refusal |
+| MX microscaling KV | mxfp4, mxfp8, mxk8v4 | OCP-MX KV (e2m1/e4m3 + E8M0 scales) via the native `mx_paged_decode` path; the pools prove the capacity thesis (mxfp4@131072 banks 238,497 tokens) | **no — the hd512 decode refusal**: gemma's 10 full-attention layers are head_size 512, outside the compiled D=128/256 instantiations; every face is a banked first-decode refusal (CLOSED on the current image — see the banner above) |
 | Weights-quant capacity lane | mxfp4 W4A16 + fp8_e4m3 KV (`gm4x`) | 4-bit weights free the memory the KV pool needs — 5.15x the certified fp8 pool and the maxlen raise to 131072 in one posture | **yes — the only lane that serves 128K** (26/26 faces, 28.3 tok/s n1 @128K) |
 | Hard refusal | fp8_e5m2 | No e5m2 KV dequant path in esimd FA2 on Xe2 — engine-level, same law as qwen | refuses at boot |
 

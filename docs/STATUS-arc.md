@@ -8,125 +8,98 @@ phase ledger), the changelog [`../CHANGELOG.md`](../CHANGELOG.md)
 [`release_notes.md`](release_notes.md). Every claim traces
 to banked `results/` legs.
 
-**Currency: `rel/v0.30.0-b70-cert28`** (`vllm-arc:v0.30.0-b70-cert28`).
+**Currency: `rel/v0.30.0-b70-cert31`** (`vllm-arc:v0.30.0-b70-cert31`).
 At every certification close-out the anchors repoint (checklist in
 `tools/check_currency.sh`) and this page is rewritten in the same
 change.
 
-## Certified release — `rel/v0.30.0-b70-cert28`
+## Certified release — `rel/v0.30.0-b70-cert31`
 
 Every gate GREEN with banked evidence. The image carries the certified
-engine plus the **MX KV decode lane** (P6.47): `--kv-cache-dtype {mxfp4, mxfp8, mxk8v4}` through the
-`vllm_gaudi/xpu/patches/mx_kv/` family + the baked arc7mx build28
-wheel (`vllm_xpu_kernels-0.1.14.1+arc7mx`, `.so` md5s asserted
-in-image; the arc7mx build28 seqused-tightened split clamp). The
-graph-exec double-buffer (cert23) and every earlier certified patch
-ride along — full inventory:
+engine plus the **MX KV decode lane for both models** (P6.47): the
+`vllm_gaudi/xpu/patches/mx_kv/` family at the r278 windowed-Triton
+fix (`triton_mx_decode.py` d02d703e, `engine.py` 59ceed49 — fork_sha
+e6d87de9), the build34 arc7mx wheel with in-image `.so` md5 asserts,
+the page-64/pool-page resolution (cert30), the P-D LMCache×MX boot
+gate, and the P-H2 packed-row interop fix (cert29). Full inventory:
 [`PATCHES-arc.md`](PATCHES-arc.md).
 
 What the certified stack delivers:
 
-- **MX KV decode line (the P6.47 record, cert28-measured)** — all
-  three MX dtypes native-certified (qwen postures `ARC_MXKV_NATIVE=1`):
-  the n1 ITL five-face record (mxfp4 43.4→58.1 ms at 2→32K vs the fp8
-  ctrl's flat 40.1–42.5 — +8.2 % shallow, 1.37× at 32K), battery agg8
-  ctrl 307.8 / m4q 0.84× / m8q 0.82× / mkq 0.81×, n8 steady-state
-  long-ctx 32K ss MX 1.10–1.18× ctrl (r237), and the acceptance
-  K-precision law (e2m1 K −10 % acc/step, e2m1 V free; r238). Net:
-  MX KV decode at 0.81–0.84× fp8 with 1.28–1.88× KV-token capacity;
-  the MX hunt idles on closed channels (engine-shape, workload-shape,
-  counters — the r236–r238 dispositions). Packed-KV stability —
-  r240b deaths re-classified (2026-11-25): the 32K × n≥4 deaths of
-  mxfp4/mxk8v4 (mxfp8-KV clean across the full grid) ran under a
-  harness posture defect — the gate script forced `ARC_LMC=1` over
-  the MX cells against the certified LMC-free posture; LMCache stored
-  in both death windows (the r168 e2m1-V × LMCache class; every clean
-  MX reference ran LMC-free). Not a proven intrinsic boundary; r241
-  re-ran the exact grids LMC-free and every face served clean (68/68,
-  zero LMCache lines, zero tracebacks) — the ≥16K packed-KV
-  restriction is RETRACTED; the lanes are capacity-limited only.
-  LMC-off-on-MX stays the certified posture either way — and since
-  r246 the refusal is STRUCTURAL: the engine itself raises
-  `ARC_LMC_MX_REFUSED` at connector construction (LMCache-named
-  connector over an MX dtype; `VLLM_ARC_LMC_MX_GATE=0` bypasses for
-  A/B evidence only). Validated probe 11/11 + e2e both cells
-  (2026-11-26): `results/2026-11-26-p647-pd-lmc-mx-boot-gate/` +
-  `results/2026-11-25-p647-r241-mxkv-lmcfree/` +
-  `results/2026-11-24-p647-cert28-battery/` + the r234–r238 legs.
+- **Both gemma MX-KV decode defects are FIXED and certified** —
+  the two-pool page-64 walk (root cause r268c: gemma's slide/glob pools
+  page differently — 64 vs 128 — and the default-64 walk read past the
+  glob table's valid prefix; fix r269, cert30) and the native windowed
+  decode nan birth (r277 seed: the native windowed kernel births nan
+  from ALL-FINITE inputs; fix r278: the Triton base carries the flash
+  window law and both windowed engine sites reroute to it — cert31).
+  The battery ran the byte-exact r274 disc face on every gemma MX leg:
+  **red=0 on 24/24 cells, t0_clean=True on all three lanes**;
+  logprobs finite (LP_NAN=0) everywhere. Gemma now serves all three
+  MX dtypes natively (m8g/m4g/mkg GREEN at the r280 battery) under its
+  lawful skin (g3 template + empty parsers, `ARC_LMC=0`,
+  `ARC_RPC_TIMEOUT=1200`).
+- **The REP-LOOP comparative verdict is dispositioned** — the
+  simple-class flags on m4g/mkg are ATTRACTOR-CLASS, not corruption:
+  the census leg (r281) pinned the raw rambles to the battery bytes
+  and showed all four lanes — the native g0 control included — run
+  the same conversational-echo attractor on the same ride (the flagged
+  lanes in a tighter, grid-stable cycle form; content-channel, not
+  think-spam; hash-deterministic across rides and images). The
+  gate-side rule (r283): a NEW REP-LOOP mode on a degenerate
+  finish=length ride is informational when the lane's
+  corruption-objective faces are green, the census bank carries the
+  pinned deterministic captures, and the baseline itself flags
+  REP-LOOP on its own classes — any missing condition leaves it a
+  failed check.
+- **MX KV decode line (the P6.47 record)** — all three MX dtypes
+  native-certified on qwen (postures `ARC_MXKV_NATIVE=1`): the n1 ITL
+  five-face record (mxfp4 43.4→58.1 ms at 2→32K vs the fp8 ctrl's
+  flat 40.1–42.5), battery agg8 ctrl 307.8 / m4q 0.84× / m8q 0.82× /
+  mkq 0.81×, n8 steady-state long-ctx 32K ss MX 1.10–1.18× ctrl
+  (r237), and the acceptance K-precision law (e2m1 K −10 % acc/step,
+  e2m1 V free; r238). Net: MX KV decode at 0.81–0.84× fp8 with
+  1.28–1.88× KV-token capacity.
+- **LMCache lane** — certified GREEN on the battery's lmc leg under
+  the P-H2 interop posture; on MX-KV lanes the combination is
+  structurally refused (`ARC_LMC_MX_REFUSED` at connector construction
+  — the engine-level law; `VLLM_ARC_LMC_MX_GATE=0` bypasses for A/B
+  evidence only).
 - **Decode postures** — **MTP k3 is the certified, overall-best depth**
   (acceptance 83.7 % strict-gate at t0; deeper drafts measured and
   dropped — decision record in the CHANGELOG). Certified lanes: qwen
   fp8 + k3 = 93.8 tok/s @ 1K (the default posture, `ARC_SPEC=3
   ARC_FP8=1`); **qwen mxfp4-W4A16 + k3 = 103.3 tok/s @ 8K, the best
-  online-quant lane** (`ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16
-  ARC_QUANTCFG='{"ignore":["*visual*","*linear_attn*","mtp.fc"]}'
-  ARC_GMU=0.85 ARC_SPEC=3 ARC_FP8=0`, BASE checkpoint); W4A16's edge
-  widens monotonically with context. mxfp8-W8A16 is a decode dud
-  (≈ baseline — no weight savings, bf16-activation tax). Evidence:
-  `results/2026-11-10-p635-telemetry/` (+ `vmatrix/`) + the
-  per-config report banks under `results/` (docs/reports).
-- **Full validation matrix** — 11 cells, both models, online quants ×
-  MTP k3/no-spec, uniform protocol, 0 tracebacks: qwen mx4-W4A16 wins
-  both spec columns; gemma mx4-W4A16 37.1 tok/s (+43 % vs mxfp8);
-  gemma online fp8 boots + serves; mxfp8 deprecated for decode.
-  Evidence: `results/2026-11-10-p635-telemetry/vmatrix/`.
+  online-quant lane** (BASE checkpoint); W4A16's edge widens
+  monotonically with context. Gemma boots spec-off (`ARC_SPEC=0`).
 - **Per-config performance reports** —
   [`docs/reports/`](reports/README.md): model × quant × MTP,
   decode/TTFT/prefill/ITL at 1K–128K context, the MTP-k3 temperature
   sweep, the kv-cache-dtype comparison, line charts, and the copyable
-  configuration for every cell — **re-generated on cert28 by the
-  2026-11-24 deep-sweep campaign** (all three banks pulled:
-  `results/2026-11-24-p647-r240-reports/` +
-  `-r240b-conc/` + `-r240c-gemma128k/`, VERDICTed with the gate
-  re-audit).
+  configuration for every cell.
 - **Host compatibility** — 64 GB-RAM hosts run the recommended configs
   (`--shm-size 16g`, 16 GB LMCache CPU tier).
 - **KV-cache dtype knob** — `ARC_KVDTYPE`: `fp8` ≈ the incumbent;
-  the three MX lanes above; `auto` (fp16 KV) refuses at
-  `max_model_len=262144` (8.73 > 6.78 GiB) but serves at 131072;
-  `fp8_e5m2` hard-refused (no e5m2 KV path in esimd FA2 on Xe2); the
-  four `turboquant_*` presets servable (comparison:
+  the three MX lanes above (both models); `auto` (fp16 KV) refuses at
+  `max_model_len=262144` but serves at 131072; `fp8_e5m2` hard-refused
+  (no e5m2 KV path in esimd FA2 on Xe2); the four `turboquant_*`
+  presets servable on qwen (comparison:
   [`reports/qwen3.8-27b-fp8-kv-cache-dtype.md`](reports/qwen3.8-27b-fp8-kv-cache-dtype.md)).
-  Qwen-scoped: on cert28 gemma `fp8_e4m3` is the only servable KV
-  dtype — the hd512/page-128 instantiation gap fataled the native
-  lanes at the first decode request. CLOSED at the P-C phase
-  (2026-11-26, build6 lineage): the D=512 native lanes (page 64 and
-  the gemma full-attention pool's page 128) plus the sliding-window
-  masked twin are offline-oracled (r242/r243/r245a: 88 faces green)
-  and served e2e — 37/37 real faces across all three MX dtypes, zero
-  tracebacks, the death-signature page-128 call clean in every cell
-  (`results/2026-11-26-p647-r242-hd512/` …
-  `-r245-page128/e2e/`). Rides the cert29 image.
 - **Patch inventory** — [`PATCHES-arc.md`](PATCHES-arc.md): every
   module with purpose, mechanism, knob, and evidence.
 
 ## Project status
 
 P6.47 (the MX KV decode goal) is delivered and certified through
-cert28: the §10 correctness battery (r233) plus the record legs
-(r234–r238) are banked. The 2026-11-24 deep-sweep campaign: landed —
-the record-lane legs (r239/r239b: checkpoint-lane TTFTs and the gemma
-L1 record faces at their cert28 values;
-bank `results/2026-11-24-p647-r239-record-lanes/`), the docs
-hard-currency sweep (this rewrite, the [`PATCHES-arc.md`](PATCHES-arc.md)
-MX KV family, and the `tools/check_currency.sh` anchors that close
-the drift class), and the full per-config report battery re-run
-(r240a/r240b/r240c: every report under [`docs/reports/`](reports/README.md)
-regenerated on cert28 with the gate re-audit). Two engine boundaries
-the re-run surfaced — both since closed with banked evidence:
-**the gemma native MX-KV lanes could not decode on cert28** (the
-hd512/page-128 instantiation gap: gemma's 10 hd512 full-attention
-layers sat outside the arc7 compiled `mx_paged_decode`
-instantiations; on cert28 gemma `fp8_e4m3` stayed the only servable
-KV dtype and the 128K capacity story rode the W4A16 weights lane —
-`gm4x`: 28.3 tok/s n1 @ c131072, TTFT 175.6 s, 26/26 faces) —
-CLOSED at the P-C phase on the build6 lineage (D=512 native lanes
-at page 64/128 + the sliding-window masked twin; e2e 37/37 faces,
-r245); and **the qwen packed-KV 32K × n≥4 deaths** — re-classified
-at r241 as a harness posture confound (ARC_LMC forced over MX; the
-LMC-free re-run served every face clean, 68/68) and CLOSED as a
-claim; LMC-off-on-MX stays the certified posture, and the P-D boot
-gate will refuse the combination structurally. The per-phase ledger:
+cert31 on both models: the full eleven-leg battery (r280: gref m8g
+m4g mkg g0 compare ctrl m8q m4q mkq lmc) passed with every
+corruption-objective face green — the certificate precondition
+`R264_CERT_PRECONDITION gemma_mx+lmcache=[ m8g:GREEN m4g:GREEN
+mkg:GREEN lmc:GREEN ] ... gate_fail=0 -> CERT_CUT_ALLOWED` under the
+r283 amended comparative rule (evidence
+`results/2026-11-29-p647-cert31-battery-r280/` +
+`results/2026-11-29-p647-r281-ramble/` +
+`results/2026-11-29-p647-r283-amended/`). The per-phase ledger:
 [`history/STATUS_HISTORY.md`](history/STATUS_HISTORY.md); per-phase
 changelog entries: [`../CHANGELOG.md`](../CHANGELOG.md).
 

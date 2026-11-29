@@ -34,7 +34,7 @@ and never mix into current-record tables (comparator law).
 | Layer | Identity |
 |---|---|
 | Hardware | dual Intel Arc Pro B70 (BMG-G31, 32 GB each — 31.89 GiB visible), TP2, both cards on one CPU socket (`ZE_AFFINITY_MASK=0,1` exposes both device indices) |
-| Engine image | **current**: `vllm-arc:v0.30.0-b70-cert28` — tag `rel/v0.30.0-b70-cert28` (arc7mx build28 — the seqused-tightened split clamp wheel:, `vllm_xpu_kernels-0.1.14.1+arc7mx`, the installed `.so` md5s asserted in-image — full pin inventory in the CHANGELOG cert28 entry; content detail: the "Current certified image" section below). The decode-posture best on this image: **qwen mxfp4-W4A16 + MTP k3 = 103.3 tok/s @ 8K** (per-config reports: `docs/reports/`). **Record provenance**: the record numbers below are measured natively on this image under the certified probabilistic posture (per-cert gate proofs: [`../CHANGELOG.md`](../CHANGELOG.md)) |
+| Engine image | **current**: `vllm-arc:v0.30.0-b70-cert31` — tag `rel/v0.30.0-b70-cert31` (arc7mx build34 — the r245a page-128 wheel, `vllm_xpu_kernels-0.1.14.1+arc7mx`, the installed `.so` md5s asserted in-image — full pin inventory in `external_patches/wheels.pins.md5` + the per-cert CHANGELOG entries; content detail: the "Current certified image" section below). The decode-posture best on this image: **qwen mxfp4-W4A16 + MTP k3 = 103.3 tok/s @ 8K** (per-config reports: `docs/reports/`). **Record provenance**: the record numbers below are measured natively on the certified image lineage under the certified probabilistic posture (per-cert gate proofs: [`../CHANGELOG.md`](../CHANGELOG.md)) |
 | Wheels | md5-pinned at build (`tools/wheel_guard.sh`, 4 pins: vllm/triton/vxk/lmcache 0.5.6+arc1) |
 | Serve line | the certified 25-var env chain + CLI ([`CONFIGURATION-arc.md`](CONFIGURATION-arc.md)): MTP k3 **+ probabilistic drafting (the certified default)**, `mode:none`, FULL_DECODE_ONLY graphs (85 capture sizes, 1–320), MNBT 8192, LMCacheConnectorV1 `kv_both` |
 | Record campaigns | prob-lane record: 5 fresh boots (comprehensive + family + no-spec A/B + default-path + greedy opt-out validation) — `results/2026-11-03-p617a-probcert/`; greedy-lane family baseline — `results/2026-10-31-p70-r70-cert4-comprehensive/` |
@@ -96,23 +96,30 @@ accepted/drafts + 1** (the +1 bonus token). Windows are counter deltas
 snapshotted before/after each battery, so each face's acceptance covers
 that face's traffic only.
 
-## Current certified image — cert28 (`rel/v0.30.0-b70-cert28`): the current record
+## Current certified image — cert31 (`rel/v0.30.0-b70-cert31`): the current record
 
-**Current release = rel/v0.30.0-b70-cert28** (arc7mx build28 wheel
-with the seqused-tightened split clamp — a decode-scheduling delta:
-`seq_num_kv_splits = min(num_kv_splits, max(1, windowed_k_blocks/4))`,
-deep splits at short contexts no longer serialize tiles the attention
-window cannot fill). The record numbers below are **measured on the
-cert28 image itself** (r234 long+shallow faces): the fp8 control rows
-sit flat at 40.1–42.5 ms; the clamp's shallow-ctx win is the certified
-record and mxfp8/mxk8v4 have their shallow rows. Correctness
-gates on the clamp wheel: the r233 §10 battery (8 legs, LONGRETURN/
-T1_SEED absolute PASS at native_lines=108, GEMMA_COMPARE PASS);
-per-gate proofs: [`../CHANGELOG.md`](../CHANGELOG.md). Current
+**Current release = rel/v0.30.0-b70-cert31** (arc7mx build34 wheel +
+the cert31 `vllm_gaudi` delta — the r278 windowed-Triton MX-KV
+reroute: the Triton decode kernels carry the flash window law and
+both windowed engine sites route to them, closing gemma's
+native-windowed nan birth; layered over cert30's both-pool page-64
+walk fix, both gemma MX-KV decode defects are closed and all three
+MX lanes are certified on both models). The record numbers below are
+the **certified record measured on the image lineage** (the qwen
+record faces measured at the cert28 wheel — r234/r235 long+shallow;
+build34 = the same qwen-path kernel lineage + the gemma page-128
+admission, not taken at qwen geometry; every lane re-validated GREEN
+on the current image by the cert29/cert30/cert31 batteries): the fp8
+control rows sit flat at 40.1–42.5 ms; the clamp's shallow-ctx win is
+the certified record and mxfp8/mxk8v4 have their shallow rows.
+Correctness gates on the wheel lineage: the §10 batteries cert28 →
+cert31 (LONGRETURN/T1_SEED absolute PASS; GEMMA_COMPARE PASS under
+the r283 evidence-backed rule); per-gate proofs:
+[`../CHANGELOG.md`](../CHANGELOG.md). Current
 certified posture = probabilistic drafting (the serve-script default).
 
-**KV-cache MX-dtype decode line (Phase-8; all three lanes native at
-cert28, numbers cert28-measured)**: with
+**KV-cache MX-dtype decode line (Phase-8; all three lanes native,
+certified-record numbers)**: with
 `ARC_KVDTYPE=mxfp4|mxfp8|mxk8v4` + `ARC_MXKV_NATIVE=1`, decode runs
 the native Xe2 kernel — mxfp4 ITL 43.4/45.2/48.5/52.2/58.1 ms at
 2/4/8/16/32K (n1 MT=192; the full five-face record on one image;
@@ -164,40 +171,40 @@ tokens for kvm4/kvm8/kvmk). The unchanged certified law: LMCache
 OFF on every MX-KV lane. Evidence:
 `results/2026-11-25-p647-r241-mxkv-lmcfree/` (VERDICT) +
 `results/2026-11-24-p647-r240b-conc/` (correction addendum).
-**Model scope (r240b/r240c, closed at P-C 2026-11-26)**: the native
-MX-KV lanes were qwen-only through cert28 — on gemma every `gkv_m*`
-lane booted and banked its pool but fataled at the FIRST decode
-request: gemma's 10 hd512 full-attention layers sat outside the arc7
-compiled `mx_paged_decode` instantiations, and the full-attention
-pool banks page 128 (not compiled on the cert28 wheel). CLOSED on
-the build6 lineage (r242/r243/r245a + the r245 e2e: D=512 native
-lanes at page 64/128, the sliding-window masked twin; 37/37 real
-faces across all three MX dtypes, zero tracebacks; mxfp4-KV leads
-gemma tps at every depth — 21.2 tps/user at 1K n1 — with the
-largest pool, 105,669 tokens). On cert28 gemma `fp8_e4m3` remains
-the only servable KV dtype; gemma capacity rides the W4A16 weights
-lane (above). The fix rides the cert29 image. Evidence:
+**Model scope (closed: all three MX lanes certified on both models)**:
+the gemma gap was a compiled-instantiation boundary (the 10 hd512
+full-attention layers sat outside the arc7 `mx_paged_decode`
+instantiations; the full-attention pool banks page 128) — closed by
+the build34 wheel's page-128 admission (r242/r243/r245a + the r245
+e2e: D=512 native lanes at page 64/128, the sliding-window masked
+twin; 37/37 real faces across all three MX dtypes, zero tracebacks;
+mxfp4-KV leads gemma tps at every depth — 21.2 tps/user at 1K n1 —
+with the largest pool, 105,669 tokens). Two later gemma MX-KV decode
+defects — the two-pool page-64 walk (root cause r268c, fix r269) and
+the native-windowed nan birth (r277 seed, fix r278 reroute) — are
+closed on the current image; the r280 battery shows disc red=0 on
+24/24 cells, all three gemma lanes GREEN under the g3 skin. Evidence:
 `results/2026-11-26-p647-r242-hd512/` …
 `results/2026-11-26-p647-r245-page128/e2e/` +
 `results/2026-11-24-p647-r240c-gemma128k/` (85 zero-served faces,
-re-audited).
+re-audited) + `results/2026-11-29-p647-cert31-battery-r280/`.
 
-**MXFP4 checkpoint-lane faces (full certified posture)**: cert28
-(r239/r239b): rhmxfp4 (mixed CT — fp8-block attn +
+**MXFP4 checkpoint-lane faces (full certified posture)**
+(r239/r239b, the certified record): rhmxfp4 (mixed CT — fp8-block attn +
 native mxfp4 MLP) TTFT U32k 17.51 / C32k 1.09 / U8k 4.04 / U64k
 39.01 s, bystander decode p50 47.6 ms, acceptance 1.0; qurk
 (all-layer W4A4) 17.06 / 1.10 / 4.05 / 38.31 s, p50 45.6 ms,
 acceptance 1.0; erraudit 0/0, G1 3/3 on both. The
-p50s sit at the fp8 ctrl's cert28 ITL rows 40.1–42.5 ms
+p50s sit at the fp8 ctrl's certified ITL rows 40.1–42.5 ms
 (r234/r235) — under the 2× collapse trigger on every face. Disposition:
 mxfp4 = certified weight-constrained lane (weights 9.03 GiB/rank on
 qurk vs ~13.6 fp8); **fp8 stays the performance default** —
 `results/2026-11-06-p626-mxfp4/` +
-`results/2026-11-24-p647-r239-record-lanes/` (cert28).
+`results/2026-11-24-p647-r239-record-lanes/`.
 
 **MXFP8 AutoRound checkpoint-lane faces (zero engine change)**: intel-ai AutoRound checkpoint (W8A8-dynamic,
 group-32 E8M0, quantized MTP drafter) on the native
-`XPUMxFp8LinearKernel` — cert28 (r239): TTFT U32k
+`XPUMxFp8LinearKernel` — (r239, the certified record): TTFT U32k
 16.95 / C32k 1.19 / U8k 3.73 / U64k 38.49 s — beating both mxfp4
 lanes on the U-face TTFTs but
 trailing on C32k (1.19 vs 1.09/1.10); bystander decode p50
@@ -205,7 +212,7 @@ trailing on C32k (1.19 vs 1.09/1.10); bystander decode p50
 the W4 bytes; prefill amortizes the quant pass); acceptance 0.9804 on
 the QUANTIZED drafter; 0/0 erraudit. Under the 2×
 trigger everywhere → REPORT lane — `results/2026-11-06-p627-mxfp8/`
-+ `results/2026-11-24-p647-r239-record-lanes/` (cert28).
++ `results/2026-11-24-p647-r239-record-lanes/`.
 
 Nothing validated beats the certified default (the two
 faster-on-paper postures are rejected: deeper-than-k3 drafting for the
@@ -218,13 +225,13 @@ servable (their tables are below). How to run: the 25-var chain in
 ### Close-out report matrix — the full copyable per-config record
 
 The per-config reports (full data + copyable configs + line charts:
-[`docs/reports/`](reports/README.md)) re-generate on cert28 at the
-2026-11-24 deep-sweep campaign's close-out; the matrix below is the
+[`docs/reports/`](reports/README.md)) re-generate at each deep-sweep
+campaign's close-out; the matrix below is the
 certified per-config record (solo streaming, per-tag seeded unique
 prompts — every face a cold prefill — 600 out tokens, `ignore_eos`).
 Banks: `results/2026-11-10-p637-reports/` (61 faces, 0 tracebacks,
 0 timeouts) +
-`results/2026-11-24-p647-r240-reports/` (the cert28 solo-face
+`results/2026-11-24-p647-r240-reports/` (the solo-face
 battery).
 
 | config (qwen3.8-27b) | MTP | peak decode | 8K decode | 128K TTFT / decode |
@@ -260,13 +267,13 @@ Second-model lane: gemma-4-31B (60-layer two-head-size hybrid — 50
 sliding-window hd256 layers + 10 full-attention hd512 layers per rank
 16Q/8KV hd256 win1024 and 16Q/2KV hd512) on the certified posture
 `graph=1 spec=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200`, TP2, chat template
-gemma4. Client walls, temperature 0, solo, finish=length. cert28
-(r239b, `ARC_MAXLEN=118784` — the 131072 boot refuses:
+gemma4. Client walls, temperature 0, solo, finish=length.
+(r239b, the certified record, `ARC_MAXLEN=118784` — the 131072 boot refuses:
 5.83 GiB KV needed > 5.64 GiB available, engine
 estimate 120704; the face class is preserved exactly, face120k needs
 110044 ≤ 118784):
 
-| face | L1 fp8 (slide route), cert28 |
+| face | L1 fp8 (slide route) |
 |---|---|
 | probe98 (98-token gen probe) | **3.5 s** OK coherent |
 | G1 factual / code / reason | 3/3 |
@@ -294,7 +301,7 @@ solo 29.0. Same-lane 8×256-protocol battery (all streams complete):
 VERDICT correction).
 
 Lane parity analysis vs the qwen3.8-27b fp8 incumbent records
-(cert28 face values): face32k is AT
+(same-lineage face values): face32k is AT
 parity (16.8 vs the 16.93 U32k record);
 face8k is 1.12× of the U8k record (4.2 vs 3.76 s —
 the remaining delta is the 10 full-attention hd512 layers'
@@ -302,7 +309,7 @@ k-dependence + GEMM floor); face120k runs 0.985 ms/prompt-token
 (108.4 s / 110,028 ptok) vs qwen U64k's 0.594 (110,028 vs
 65,536 ptok faces — the hd512 quadratic share grows with k);
 face32k_2 re-hit 0.9 s beats the qwen C32k 1.09 s record. Decode:
-the cert28 gemma agg8 196–211 tok/s aggregate (full 8-way) is
+the gemma agg8 196–211 tok/s aggregate (full 8-way) is
 1.55–1.70× qwen's own
 NO-SPEC agg (124.5–127.1 aggregate);
 vs qwen's MTP-k3 spec lane the solo gap holds at 2.9× (29.0 vs

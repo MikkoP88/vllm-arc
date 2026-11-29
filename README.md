@@ -2,15 +2,15 @@
 
 **Certified vLLM stack for `qwen3.8-27b-fp8` (dense hybrid-GDN + MTP) on dual Intel® Arc™ Pro B70 — TP2.**
 
-[![Release](https://img.shields.io/badge/release-rel%2Fv0.30.0--b70--cert28-blue)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-rel%2Fv0.30.0--b70--cert31-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12-blue)](#dependencies)
 [![vLLM core](https://img.shields.io/badge/vLLM-0.30.0%2Bxpu-blue)](#dependencies)
 
 A fork of [vllm-project/vllm-gaudi](https://github.com/vllm-project/vllm-gaudi) at **v0.30.0** (package name `vllm_gaudi` preserved; the Arc/XPU work lives in `vllm_gaudi/xpu/`).
 
-- Certified release: **`rel/v0.30.0-b70-cert28`** — every gate GREEN with banked evidence: the full release battery passed on all three MX-native KV lanes (mxfp8 / mxfp4 / mxk8v4) plus the fp8 control, gemma comparative PASS, and every record face measured on the shipping image itself. Release content, tag lineage, and validation legs: [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md); current state: [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
-- **Project status: P6.47 certified — the MX KV-cache decode line is closed.** All three MX-native KV lanes serve at their record from shallow through long context, with 1.28–1.88× the fp8 KV-token capacity at 0.81–0.84× the fp8 decode speed. The measured close-out and the open-channel disposition live in [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
+- Certified release: **`rel/v0.30.0-b70-cert31`** — every gate GREEN with banked evidence: the full eleven-leg battery passed on all three MX-native KV lanes for BOTH models — qwen (m8q/m4q/mkq) and gemma (m8g/m4g/mkg, both MX-KV defects fixed) — plus the fp8 controls, the LMCache lane, and the corruption-objective disc faces red=0 on all 24/24 cells. Release content, tag lineage, and validation legs: [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md); current state: [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
+- **Project status: P6.47 certified — the MX KV-cache decode line is closed on both models.** All three MX-native KV lanes serve at their record from shallow through long context, with 1.28–1.88× the fp8 KV-token capacity at 0.81–0.84× the fp8 decode speed; on gemma the two MX-KV decode defects (the two-pool page-64 walk and the native windowed nan birth) are fixed and all three gemma MX lanes serve natively (cert31, battery r280). The measured close-out and the open-channel disposition live in [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
 - **Per-config performance reports** — [`docs/reports/`](docs/reports/README.md): every model × quantization × MTP posture (qwen3.8-27b fp8/MXFP8/MXFP4-W4A16 with k3 + no-MTP, gemma-4-31b fp8/MXFP8/MXFP4), decode speed / TTFT / prefill rate / ITL at 1K–128K context, the MTP-k3 sampling-temperature sweep, the `--kv-cache-dtype` comparison (stock set + TurboQuant presets), line charts, and the complete copyable configuration for each cell. Every patch module documented with provenance + evidence: [`docs/PATCHES-arc.md`](docs/PATCHES-arc.md).
 - **Improvement-lane status: closed** — every prefill device slice is dispositioned by measurement and the stack sits at the practical in-scope floor. Per-slice table + closed-route disposition: [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
 - **MX design-space map (P-E)** — every model-weights-side and KV-side MX lever: pinned-stack existence proof (the r247 census), Xe2 hardware mapping, disposition, and verified evidence pointer; ranked open candidates for the improvement loop: [`docs/MX-RESEARCH-arc.md`](docs/MX-RESEARCH-arc.md).
@@ -73,11 +73,11 @@ kernel `.so`s are asserted in-image (`IMAGE_MANIFEST`).
 Full pin inventory — every wheel md5, the in-image asserts, and the
 rebuild recipe: [`docs/MIGRATION-arc.md`](docs/MIGRATION-arc.md),
 [`docs/CONFIGURATION-arc.md`](docs/CONFIGURATION-arc.md), and the
-CHANGELOG cert28 entry.
+CHANGELOG cert31 entry.
 
 ## Certified performance (dual Arc Pro B70, TP2)
 
-**Current record — measured on the shipping cert28 image** (the full
+**Current record — measured on the shipping certified image** (the full
 validation matrix + the per-config reports, concurrency 1 unless noted;
 full reports with charts and copyable configs:
 [`docs/reports/`](docs/reports/README.md)):
@@ -86,7 +86,7 @@ full reports with charts and copyable configs:
 |---|---|---|
 | qwen fp8 · MTP k3 | 93.8 tok/s @ 1K | the certified default lane |
 | qwen mxfp4-W4A16 · MTP k3 | 103.3 tok/s @ 8K | best online-quant lane |
-| qwen `--kv-cache-dtype mxfp4` · native · k3 | 65.2 tok/s @ 32K (n1) · 258.4 agg8 | cert28 native MX-decode record, full five-face ITL 43.4→58.1 ms (2K→32K), same-ctx gap +8.2% vs the fp8 ctrl @2K (ctrl rows 40.1/40.0/40.4, r235); agg8 0.84× ctrl (r233/r236) |
+| qwen `--kv-cache-dtype mxfp4` · native · k3 | 65.2 tok/s @ 32K (n1) · 258.4 agg8 | the native MX-decode record, full five-face ITL 43.4→58.1 ms (2K→32K), same-ctx gap +8.2% vs the fp8 ctrl @2K (ctrl rows 40.1/40.0/40.4, r235); agg8 0.84× ctrl (r233/r236) |
 | gemma mxfp4-W4A16 | 38.0 tok/s @ 1K | +43 % vs gemma mxfp8 |
 | TTFT (qwen fp8 · MTP k3) | 3.76 s @ 8K | fresh-context, no caching; best-TTFT opt-in `CCL_SYCL_ALLREDUCE_FP8=1`: 3.27 s |
 
@@ -168,22 +168,24 @@ RIG=<build-host>                                # <- set: your rig/build host
                                                  #    hygiene law, and run
                                                  #    tools/leak_sweep.sh
                                                  #    before pushing)
-SHA=$(git rev-parse rel/v0.30.0-b70-cert28)      # the certified commit
-git archive --format=tar -o /tmp/fork.tar rel/v0.30.0-b70-cert28
+SHA=$(git rev-parse rel/v0.30.0-b70-cert31)      # the certified commit
+git archive --format=tar -o /tmp/fork.tar rel/v0.30.0-b70-cert31
 scp /tmp/fork.tar root@$RIG:/root/build/
 ssh root@$RIG 'tar -xOf /root/build/fork.tar tools/build_image.sh > /root/build/build_image.sh'
-ssh root@$RIG bash /root/build/build_image.sh /root/build/fork.tar $SHA vllm-arc:v0.30.0-b70-cert28
+ssh root@$RIG bash /root/build/build_image.sh /root/build/fork.tar $SHA vllm-arc:v0.30.0-b70-cert31
 #    -> wheel_guard PASSes, IMAGE_MANIFEST records fork_sha == $SHA
 #       (verify: docker run --rm --entrypoint cat
-#        vllm-arc:v0.30.0-b70-cert28 /etc/vllm-arc/IMAGE_MANIFEST)
+#        vllm-arc:v0.30.0-b70-cert31 /etc/vllm-arc/IMAGE_MANIFEST)
 #       ~15 min cold; ~1 min when only the source changed (stack layers
 #       cached — layer-order law in the Dockerfile).
 #
-#    cert28 = the arc7mx build28 seqused-tightened split clamp
-#    wheel (deep splits at short contexts no longer
-#    serialize tiles the attention window cannot fill). The certified bytes were cut by the
-#    staged bake tools/ar/r232_build_cert28.sh (byte-pinned arc7mx
-#    build28 wheel on the cert27 base); the from-source path above
+#    cert31 = the r278 windowed-Triton MX-KV fix + the engine
+#    reroute of both windowed native decode sites — the native
+#    windowed kernel that birthed nan from all-finite inputs is no
+#    longer reachable; the Triton decode kernels carry the flash
+#    window law. The certified bytes were cut by the staged bake
+#    tools/ar/r279_build_cert31.sh (the two-file vllm_gaudi delta
+#    layered on the cert30 image); the from-source path above
 #    reproduces the same engine from the tagged tree. The full tag
 #    lineage — every cert's content, validation legs, and the oneCCL
 #    overlay reproduction recipe — lives in CHANGELOG.md.
@@ -202,7 +204,7 @@ docker run -d --name arc-test --privileged --network host --ipc host \
   -v ~/.cache/arc/inductor:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 \
   -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  --entrypoint bash vllm-arc:v0.30.0-b70-cert28 -c "sleep infinity"
+  --entrypoint bash vllm-arc:v0.30.0-b70-cert31 -c "sleep infinity"
 
 # 3. Serve — the certified line (probabilistic drafting = the serve
 #    script's default posture), byte-identical to
@@ -335,7 +337,7 @@ r272 law").
 ## Repository model
 
 - **`main` is linear and protected**: changes land as squash commits from per-item lanes (`feat/arc-pNN-*`); direct pushes, force pushes, and deletions are blocked; PRs are required.
-- **Certified releases are annotated tags** pointing at the certified `main` commit — current: `rel/v0.30.0-b70-cert28` (the arc7mx build28 seqused-tightened split clamp wheel — BAKED with in-image md5 asserts; native posture `ARC_KVDTYPE=mxfp8|mxfp4|mxk8v4` + `ARC_MXKV_NATIVE=1`, all three MX lanes native at their record — mxfp4 five-face ITL 43.4→58.1 ms; evidence `results/2026-11-24-p647-cert28-battery/` + `results/2026-11-24-p647-r234-cert28-itl/`). The full tag lineage — every cert's content, wheel deltas, validation legs, and supersession notes — lives in [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md). The Docker image embeds the fork SHA in `/etc/vllm-arc/IMAGE_MANIFEST` for A/B verification.
+- **Certified releases are annotated tags** pointing at the certified `main` commit — current: `rel/v0.30.0-b70-cert31` (fork_sha e6d87de9: the r278 windowed-Triton MX-KV fix + the engine reroute of both windowed native decode sites — the second and last of the gemma MX-KV decode defects fixed; native posture `ARC_KVDTYPE=mxfp8|mxfp4|mxk8v4` + `ARC_MXKV_NATIVE=1` certified on BOTH models; evidence `results/2026-11-29-p647-cert31-battery-r280/` + `results/2026-11-29-p647-r281-ramble/` + `results/2026-11-29-p647-r283-amended/`). The full tag lineage — every cert's content, wheel deltas, validation legs, and supersession notes — lives in [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md). The Docker image embeds the fork SHA in `/etc/vllm-arc/IMAGE_MANIFEST` for A/B verification.
 - **Evidence is in-tree**: every validation leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT + raw outputs) — **233 evidence dirs, 203 VERDICTs of record**, P0 through P6.47.
 - **No secrets or real host addresses in-tree (publishing-hygiene law)**: tracked == pushable, so credentials, rig/host addresses, and private identities never enter tracked files; banked logs carry redacted host addresses (each banking-time scrub documented in its `results/REDACTION-*.md` note). `tools/leak_sweep.sh` must exit 0 before every push.
 - The `feat/arc-*` branches are kept deliberately: squash-merging leaves the per-item development history nowhere else.
