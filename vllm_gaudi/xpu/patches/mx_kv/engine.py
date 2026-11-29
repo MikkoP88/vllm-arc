@@ -796,27 +796,22 @@ class MxAttentionImpl(TurboQuantAttentionImpl):
         # dtype face) and two fewer cast kernels per layer. out follows
         # q's dtype via empty_like, so the .to() below is a no-op guard.
         if self.sliding_window:
-            # P-C2 (2026-11-25): windowed solo decode rides the native
-            # lane — the Triton decode kernel carries no window surface
-            # and would attend the full context at ctx > W. Same row
-            # contract as the verify path: one row per request, its
-            # causal limit is the live seq_len (device tensor; the
-            # bridge casts/cu-fills device-side — capture-safe).
-            if not _NATIVE:
-                raise NotImplementedError(
-                    "MXKV sliding_window="
-                    f"{self.sliding_window} decode requires "
-                    "ARC_MXKV_NATIVE=1 (the init gate normally refuses "
-                    "this posture at boot)"
-                )
-            out = mx_decode_native(
+            # P-C2/r278 (2026-11-29): windowed decode rides the TRITON
+            # lane with the r278 window floor (keys [seq_len-W, seq_len)
+            # attend — flash's window_size=(W-1,0) law, the preout
+            # oracle's mask). The native windowed kernel births nan
+            # from ALL-FINITE inputs (content-dependent; 530/530
+            # births lane=nat, 0 on the Triton base; the twin control
+            # pins QUERY x KERNEL content — the bank:
+            # results/2026-11-29-p647-r277-prefill), so the r269-fixed
+            # Triton math gets the window surface and the defective
+            # kernel loses the lane.
+            out = mx_decode(
                 query,
                 kv_cache,
                 attn_metadata.block_table,
                 attn_metadata.seq_lens,
                 self.scale,
-                attn_metadata.max_seq_len,
-                self.mx_config.fmt,
                 sliding_window=self.sliding_window,
             )
             return out.to(query.dtype)
@@ -1219,20 +1214,23 @@ class MxAttentionImpl(TurboQuantAttentionImpl):
                 # hand this view to a lane that indexes rows by pitch.
                 synth_bt = bt_row.expand(q_len, -1)
                 if self.sliding_window:
-                    # P-C2: windowed synthetic decode rides native
-                    # (eager-only path; the Triton kernel is
-                    # window-blind). Rows share one block table; the
-                    # per-row synth limits carry each row's true
-                    # position — the window band rides them in the
-                    # kernel.
-                    out = mx_decode_native(
+                    # P-C2/r278: windowed synthetic decode rides the
+                    # Triton lane with the window floor (the native
+                    # windowed kernel births nan from all-finite
+                    # inputs — the bank:
+                    # results/2026-11-29-p647-r277-prefill; see
+                    # _decode_attention). Rows share one block table
+                    # (stride-0 expand — the Triton lane honors the
+                    # stride, the native wheel cannot, the r262 law);
+                    # the per-row synth limits carry each row's true
+                    # position and the kernel derives each row's floor
+                    # [pos-W, pos) from them.
+                    out = mx_decode(
                         q_seq,
                         kv_cache,
                         synth_bt,
-                        synth_seq_lens,
+                        synth_seq_lens.to(attn_metadata.seq_lens.dtype),
                         self.scale,
-                        attn_metadata.max_seq_len,
-                        self.mx_config.fmt,
                         sliding_window=self.sliding_window,
                     )
                 else:
