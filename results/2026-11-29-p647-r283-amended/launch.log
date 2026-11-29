@@ -1,0 +1,19 @@
+R283_AMENDED_BEGIN 2026-11-29T11:52:05Z image=vllm-arc:v0.30.0-b70-cert31 bank=/root/build/p647/cert31_r280 r281=/root/build/p647/r281_ramble out=/root/build/p647/r283_amended
+[g0] baseline flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': []} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (native LONGRETURN fails these same classes)
+[m8g] flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': []} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (g0 topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0})
+[m4g] flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': ['REP-LOOP']} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (g0 topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0})
+[mkg] flags={'essay': ['REP-LOOP'], 'code': ['REP-LOOP'], 'multi': ['REP-LOOP'], 'simple': ['REP-LOOP']} topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0} (g0 topwin={'essay': 0, 'code': 0, 'multi': 0, 'simple': 0})
+[churn] m8g/essay: KNOWN-CLASS churn ['1a43076bfca3', '389e8c932292']
+[churn] m8g/multi: KNOWN-CLASS churn ['8de4b67e40e1', 'bb2631902978']
+[churn] m4g/essay: KNOWN-CLASS churn ['71ba2dca8f6e', '7526c2e22bbe']
+[churn] m4g/code: KNOWN-CLASS churn ['481fef819567', 'e9e2c124412f']
+[churn] m4g/multi: KNOWN-CLASS churn ['1535466afc12', '852e872cb7d1']
+[churn] mkg/essay: KNOWN-CLASS churn ['1e83217009b6', 'ae9774e7d18e']
+[churn] mkg/code: KNOWN-CLASS churn ['649bca8253f1', 'ae4df047d142']
+[churn] mkg/multi: KNOWN-CLASS churn ['2579b362c605', '58cf9a494b83']
+[attractor] m4g/simple: NEW flag modes ['REP-LOOP'] -> ATTRACTOR-CLASS (r281 census evidence, objective faces green; informational)
+[attractor] mkg/simple: NEW flag modes ['REP-LOOP'] -> ATTRACTOR-CLASS (r281 census evidence, objective faces green; informational)
+GEMMA_COMPARE: PASS (no new modes / no amplification; known-class churn banked for review; attractor-class dispositions informational)
+R283_ORACLE_OK unchanged_lines=12 attractor_lines=2
+R264_CERT_PRECONDITION gemma_mx+lmcache=[ m8g:GREEN m4g:GREEN mkg:GREEN lmc:GREEN ] rest=[ gref:GREEN g0:GREEN compare:GREEN ctrl:GREEN m8q:GREEN m4q:GREEN mkq:GREEN ] gate_fail=0 (amended: compare ATTRACTOR-CLASS dispositions informational, evidence results/2026-11-29-p647-r281-ramble PR #223) -> CERT_CUT_ALLOWED
+R283_AMENDED_END rc=0 2026-11-29T11:52:06Z bank=/root/build/p647/r283_amended cert_cut=ALLOWED
