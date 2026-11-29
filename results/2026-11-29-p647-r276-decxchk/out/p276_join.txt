@@ -1,0 +1,18 @@
+P276_INPUT decxchk=44040 storec=13442 err_decxchk=0 err_storec=0
+P276_CELLS (chk=dmax count, dmax=shipping-vs-oracle, sdiff=pool-vs-raw):
+  [T0 ok=True] chk=7612 dmax=0.205794 hmed=0.037020 nat=6344 tri=1268 qfin0=0 ofin0=0 - - | sto=7974 sdiff=3.984375 kfin0=0
+  [T1 ok=False] chk=7570 dmax=0.160412 hmed=0.029171 nat=6308 tri=1262 qfin0=7066 ofin0=7182 first_q=00:55:26 id=18496 cache=2956, 64, 8, 400 first_o=00:55:26 id=90880 cache=2956, 64, 8, 400 | sto=622 sdiff=3.984375 kfin0=0
+  [T2 ok=False] chk=7674 dmax=0.036938 hmed=0.011671 nat=6396 tri=1278 qfin0=7444 ofin0=7572 first_q=00:55:50 id=12736 cache=2956, 64, 8, 400 first_o=00:55:50 id=12736 cache=2956, 64, 8, 400 | sto=350 sdiff=3.953125 kfin0=0
+  [T3 ok=False] chk=7356 dmax=0.047426 hmed=0.011863 nat=6130 tri=1226 qfin0=7128 ofin0=7250 first_q=00:56:14 id=44912 cache=2956, 64, 8, 400 first_o=00:56:14 id=44912 cache=2956, 64, 8, 400 | sto=348 sdiff=3.953125 kfin0=0
+  [T4a_fib ok=True] chk=8008 dmax=0.181988 hmed=0.037574 nat=6672 tri=1336 qfin0=7588 ofin0=7718 first_q=00:56:37 id=48720 cache=2956, 64, 8, 400 first_o=00:56:37 id=48720 cache=2956, 64, 8, 400 | sto=542 sdiff=3.953125 kfin0=0
+  [T4a_france ok=False] NO ORACLE LINES
+  [T5a ok=False] chk=2522 dmax=0.116067 hmed=0.031443 nat=2102 tri=420 qfin0=2402 ofin0=2432 first_q=00:57:09 id=26528 cache=2956, 64, 8, 400 first_o=00:57:09 id=93296 cache=2956, 64, 8, 400 | sto=238 sdiff=3.953125 kfin0=0
+  [T5b ok=True] chk=3058 dmax=0.172516 hmed=0.042041 nat=2548 tri=510 qfin0=290 ofin0=294 first_q=00:57:17 id=12736 cache=2956, 64, 8, 400 first_o=00:57:17 id=12736 cache=2956, 64, 8, 400 | sto=2888 sdiff=3.953125 kfin0=0
+P276_FLOORS clean_ref_dmax=0.205794 clean_ref_sdiff=3.984375
+P276_DECISION:
+  [T1] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.160412 sdiff=3.984375
+  [T2] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.036938 sdiff=3.953125
+  [T3] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.047426 sdiff=3.953125
+  [T4a_france] NO_DATA
+  [T5a] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.116067 sdiff=3.953125
+P276_JOIN_OK
