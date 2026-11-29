@@ -3,7 +3,7 @@
 """p266_skin_audit.py — P6.47 (r266/r267 close-outs): the gemma SKIN
 assertion over a banked leg tree.
 
-Owner directive (2026-11-28, the r264 close-out bank): gemma is NEVER
+Standing directive (2026-11-28, the r264 close-out bank): gemma is NEVER
 validly tested under the qwen skin -- every gemma boot must carry a
 gemma template, empty-or-gemma parsers, and the close-out must ASSERT
 it on the banked evidence (never trust the runner's env: r264's gate
@@ -21,7 +21,7 @@ leg_env.txt and enforces the lawful posture per leg class:
                      contains _g4 (the official-structure leg
                      b3_g4_29), which must carry rp=gemma4 tp=gemma4
                      and the official template.
-  resolved-removed  the r272 directive (owner 2026-11-28): where no
+  resolved-removed  the r272 directive (2026-11-28): where no
    (r272 class)      matching gemma skin can be found it is FULLY
                      REMOVED, never substituted with the qwen default.
                      The r272 serve script (tools/serve_arc_b70.sh

@@ -12,9 +12,60 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## r282-docs — gemma-skin reproduce-block correction + the repo-wide attribution-note removal (2026-11-29)
+
+Deep-sweep pass enforcing the gemma skin directive across every tracked
+surface ("mixing qwen chat template and parser to gemma model is
+violence; if a matching gemma parser or chat template cannot be found
+these env and params have to be fully removed from gemma testing") plus
+the attribution-note removal (all "Owner" notes gone from tracked
+files):
+
+- **Gemma report reproduce-blocks corrected** — the six "Validated
+  invocation" blocks in
+  [`docs/reports/gemma-4-31b-mxfp4.md`](docs/reports/gemma-4-31b-mxfp4.md),
+  [`-mxfp8`](docs/reports/gemma-4-31b-mxfp8.md), and
+  [`-fp8`](docs/reports/gemma-4-31b-fp8.md): the qwen-skin-era
+  expansion (`chat_template_qwen38_high.jinja` mount +
+  `--chat-template` flag, MX blocks also carrying the broken
+  literal-`\n` continuation) is replaced by the lawful g3 skin — the
+  gemma4 template mount + `--chat-template
+  /root/chat_template_gemma4.jinja` + EMPTY parsers — and the wrapper
+  line pins it explicitly
+  (`ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja
+  ARC_RPARSER= ARC_TPARSER=`) with `ARC_RPC_TIMEOUT=1200` (the name
+  the wrapper reads; the old ARC_RPC spelling never armed the
+  watchdog). Every block carries the skin-law note: the r264-era run
+  rode the qwen skin — superseded, its content verdicts are void,
+  re-validated under the g3 skin on cert31 (r280).
+- **Report generators emit the lawful skin** —
+  `tools/ar/p138/p138_report.py` and `tools/ar/p139/p139_report.py`:
+  the gemma emission branches and the GM/GM64/GM128 posture constants
+  updated to the same g3-skin form, so any future regeneration is
+  lawful by construction.
+- **p72 esimd serve variant guarded**
+  (`tools/esimd/serve_arc_b70_p72.sh`): family resolution added — a
+  gemma boot now resolves the skin fully removed (no template mount,
+  no `--chat-template`, no parser flags) instead of the hardcoded qwen
+  template + qwen3/qwen3_coder parsers; qwen boots stay byte-identical.
+- **Attribution notes removed repo-wide** — the standing residue law
+  extended from current-facing docs to the whole tree, results/ banks
+  included: 123 files swept, every "Owner directive" / "(owner ...)" /
+  "the owner's ..." private-process attribution reworded to neutral
+  project language (dates preserved); technical senses untouched
+  (cell/block ownership, the ownership registry, port-owner checks,
+  LICENSE/copyright, upstream files). The gemma skin law's enforcement
+  core (`tools/serve_arc_b70.sh` FATAL messages) keeps every assertion
+  phrase — `tools/ar/r272_skin_selftest.sh` passes 8/8 on the swept
+  bytes. Bank integrity: the two edited-and-listed banks' SHA256SUMS
+  entries regenerated and verified; the pass is documented in
+  [`results/REDACTION-2026-11-29-owner-notes.md`](results/REDACTION-2026-11-29-owner-notes.md).
+- **README scope clarifier** — the optional `reasoning_effort` template
+  bullet is marked qwen-boot-only (a gemma boot never takes it).
+
 ## r272 — the gemma skin law enforced at the serve script: family resolution, boot-loud FATALs, and the fully-removed default (2026-11-28)
 
-The owner's skin directive (2026-11-28) — "mixing qwen chat template and
+The skin directive (2026-11-28) — "mixing qwen chat template and
 parser to gemma is violence; if a matching gemma skin cannot be found it is
 fully removed, never substituted" — closed as an enforcement defect, not a
 convention gap: the deep sweep proved every pre-r266 gemma gate (r125 through
@@ -142,7 +193,7 @@ absolute check: cross-cycle hash drift with REP-LOOP flags on all four
 classes, T1_SEED PASS within a seed, no kernel event, and the comparative
 verdict vs the fp8 control PASS — an absolute-content failure, not a new
 mode. `R264_CERT_PRECONDITION ... mkg:RED ... -> CERT_CUT_BLOCKED`: per the
-owner's cert-cut precondition (2026-11-27) the certificate stays held until
+cert-cut precondition (2026-11-27) the certificate stays held until
 the gemma MX lanes and lmc are all green on a candidate.
 
 The gate also banked the posture defect that governs the next rung: every
@@ -150,7 +201,7 @@ gemma leg ran under the qwen chat skin (`tmpl=__qwen_default__ rp=<qwen3>
 tp=<qwen3_coder>` — the serve script's model-agnostic defaults; the P6.28
 gemma template never landed in main), and the gemma legs' `ARC_RPC=1200` is
 a name no-op (the serve script reads `ARC_RPC_TIMEOUT`, so the watchdog
-stayed at 300 s). Per the owner directive (2026-11-28) gemma must never be
+stayed at 300 s). Per the standing directive (2026-11-28) gemma must never be
 tested under qwen env values — only gemma's own chat template and parsers
 are a valid posture — so every gemma content verdict in this gate (the mkg
 RED and the m8g/m4g greens alike) is invalid-by-posture, and the Law-11
@@ -652,7 +703,7 @@ slot arithmetic).
 
 ## r248-r249 — P-H1/P-H2: the LMC x MX interop — triaged, fixed, validated (2026-11-26)
 
-The fix phase (owner directive: all LMCache-MX issues solved). **P-H1
+The fix phase (standing directive: all LMCache-MX issues solved). **P-H1
 (r248)** located the root issue with instrumented telemetry on the real
 serve path: the MX attn pool registers as a packed uint8 LBNHC tensor
 (12325, 2, 64, 272), the pool-view side hands lmcache the byte-true
@@ -946,7 +997,7 @@ Evidence: `results/2026-11-26-p647-r242-hd512/`, `-r243-window/`,
 - Gates at file-write time: validate_docs 0 errors / 0 advisories
   (27 fork docs), leak_sweep clean, check_currency clean at cert28.
 
-## r240-docs5 — deep-sweep pass 5: current-value presentation + owner-note removal (2026-11-25)
+## r240-docs5 — deep-sweep pass 5: current-value presentation + attribution-note removal (2026-11-25)
 
 - **Improvement-vs-history framing removed from every current-facing
   doc** — documents present the current certified image's measured
@@ -982,11 +1033,11 @@ Evidence: `results/2026-11-26-p647-r242-hd512/`, `-r243-window/`,
     absence caveat; the drafting table cell drops "beats its greedy
     bank" (the vs-the-greedy-lane framing stays — the greedy lane is a
     same-image env opt-out, a contemporaneous A/B).
-- **Owner-note language removed from tracked files** (the standing
-  residue law): the two doc mentions ("the owner-directed decode
-  goal/lane") and six CHANGELOG mentions ("(owner directive)", "owner
-  question resolved") are gone — the docs read as project records.
-  Grep-verified zero `owner` matches across current-facing docs.
+- **Attribution-note language removed from tracked files** (the standing
+  residue law): the two doc mentions of the person-directed decode
+  goal/lane and six CHANGELOG mentions of the person-directive and
+  question-resolved phrasings are gone — the docs read as project records.
+  Grep-verified zero person-attribution matches across current-facing docs.
 - **Legitimate survivors (audit-verified)**: contemporaneous
   same-image lane comparisons (TurboQuant vs fp8, W4A16 vs mxfp8,
   interleave ON vs OFF, greedy vs probabilistic posture, GEMM-variant

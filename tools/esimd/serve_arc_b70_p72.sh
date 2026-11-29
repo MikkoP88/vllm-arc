@@ -119,6 +119,19 @@ else
   echo "NOTE: chat template not found at $CT_SRC — serving WITHOUT it (optional"
   echo "OpenAI reasoning_effort compat; in-repo copy: assets/chat_template_qwen38_high.jinja)"
 fi
+# r272 gemma skin law (2026-11-28): a gemma boot NEVER takes the qwen
+# template or the qwen parsers -- where no matching gemma skin is set
+# the skin is fully removed, never substituted with the qwen default.
+ARC_FAMILY=qwen
+case "${ARC_SERVED:-x}|${ARC_MODEL:-x}" in
+  *gemma*) ARC_FAMILY=gemma ;;
+esac
+PARSER_FLAGS="--reasoning-parser qwen3 --tool-call-parser qwen3_coder --enable-auto-tool-choice"
+if [ "$ARC_FAMILY" = gemma ]; then
+  CT_MOUNT=""
+  CT_FLAG=""
+  PARSER_FLAGS=""
+fi
 if [ "$HAVE_IMG_ID" != "$WANT_IMG_ID" ]; then
   HAVE_SRC=${HAVE_IMG_ID:7:12}
   [ -n "$HAVE_SRC" ] || HAVE_SRC=none
@@ -244,9 +257,7 @@ exec /opt/venv/bin/vllm serve --model /models/target \
   --mamba-cache-mode=align \
   --enable-prefix-caching \
   --trust-remote-code \
-  --reasoning-parser qwen3 \
-  --tool-call-parser qwen3_coder \
-  --enable-auto-tool-choice \
+  $PARSER_FLAGS \
   $CT_FLAG \
   --no-disable-hybrid-kv-cache-manager \
   $LMC_FLAG \

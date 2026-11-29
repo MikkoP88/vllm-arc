@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """collapse_trace.py — per-chunk SSE trace + spec-acceptance deltas for
-the t1.0-xhigh solo collapse mode (P6.15c, owner ask 2026-11-03:
+the t1.0-xhigh solo collapse mode (P6.15c, the ask 2026-11-03:
 "when does the collapse happen, why, is a fix possible").
 
 Reproduces the banked t1.0 xhigh request EXACTLY (bench_run7n_t.py

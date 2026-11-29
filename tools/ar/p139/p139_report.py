@@ -60,11 +60,17 @@ QF8 = "ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 
 QMX = ("ARC_MODEL=/models/qwen3.8-27b ARC_SERVED=qwen3.8-27b "
        "ARC_QUANTCFG=" + QCFG + " ARC_GMU=0.85 ARC_GRAPH=1 ARC_LMC=1 ARC_FP8=0")
 GM = ("ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 "
-      "ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0")
+      "ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 "
+      "ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja "
+      "ARC_RPARSER= ARC_TPARSER=")
 GM128 = ("ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 "
-         "ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=131072 ARC_FP8=0")
+         "ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=131072 "
+         "ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja "
+         "ARC_RPARSER= ARC_TPARSER=")
 GM64 = ("ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 "
-        "ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=65536 ARC_FP8=0")
+        "ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=65536 "
+        "ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja "
+        "ARC_RPARSER= ARC_TPARSER=")
 
 # cell -> report identity. env = the exact words the gate passed (parity
 # with tools/ar/r240_reports_cert28.sh / r240b_conc_cert28.sh /
@@ -171,7 +177,7 @@ KVDTS_Q = [("fp8_e4m3", "qf3", "the certified incumbent"),
 # cells whose kv rows + chart bars read the r139-style conc bank (n1/n8
 # faces + posture pool) instead of the r138 solo-face bank.
 KV139_CELLS = {"qf3", "kvm4", "kvm8", "kvmk"}
-# r139/r240b gemma KV-dtype cells. OWNER DIRECTIVE 2026-11-24: the MX KV
+# r139/r240b gemma KV-dtype cells. STANDING DIRECTIVE 2026-11-24: the MX KV
 # lanes cover BOTH models -- the gemma rows ride the r240b gkv_m* cells
 # (online-fp8 weights, matching the gkv_auto family, so the gemma KV
 # table is weights-constant; ctrl = gf8, the online-fp8 + fp8_e4m3 cell
@@ -1195,7 +1201,7 @@ def config_block(cfg, date):
     if kvdt != "fp8_e4m3":
         maxlen = words.get("ARC_MAXLEN", maxlen)
     lines = []
-    lines.append("### Validated invocation (what the gate ran, byte-exact)\n")
+    lines.append("### Validated invocation (skin-law corrected)\n")
     lines.append("```bash")
     lines.append("# image vllm-arc:v0.30.0-b70-cert28 ; {} ; TP2 on 2x Arc Pro B70".format(date))
     lines.append("ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 ARC_NAME=arc-b70 \\")
@@ -1212,16 +1218,21 @@ def config_block(cfg, date):
     lines.append("  --shm-size 16g \\              # close-out F: 64 GB-RAM hosts")
     lines.append("  -v {}:/models/target:ro \\".format(words.get("ARC_MODEL", "/models/<model>")))
     if is_gemma:
-        lines.append("  -v <chat-template.json>:/root/chat_template.json:ro \\")
+        lines.append("  -v <repo>/assets/chat_template_gemma4.jinja:/root/chat_template_gemma4.jinja:ro \\")
     lines.append("  -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \\")
     lines.append("  -v ./inductor_cache:/root/.inductor_cache \\")
     lines.append("  -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \\")
     lines.append("  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c 'sleep infinity'")
     lines.append("")
     lines.append("# 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]")
+    if is_gemma:
+        lines.append("# gemma skin law (2026-11-28): the gemma boot carries ONLY the g3")
+        lines.append("# template + empty parsers -- never a qwen template or parser (the")
+        lines.append("# r264-era run rode the qwen skin; superseded -- content verdicts from")
+        lines.append("# that posture are void, re-validated under this skin on cert31, r280).")
     lines.append("export PYTHONHASHSEED=0 "
                  "VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS={} "
-                 "ZE_AFFINITY_MASK=0,1".format(words.get("ARC_RPC", "300")))
+                 "ZE_AFFINITY_MASK=0,1".format(words.get("ARC_RPC_TIMEOUT", "300")))
     lines.append("export CCL_ENABLE_SYCL_KERNELS=1 CCL_ZE_IPC_EXCHANGE=pidfd CCL_TOPO_P2P_ACCESS=1")
     lines.append("export CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK=0 CCL_SYCL_ALLGATHERV_SMALL_THRESHOLD=131072")
     lines.append("export CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD=1048576 "
@@ -1246,7 +1257,7 @@ def config_block(cfg, date):
     lines.append("  --mamba-ssm-cache-dtype float16 --mamba-cache-mode=align \\")
     lines.append("  --enable-prefix-caching --trust-remote-code \\")
     if is_gemma:
-        lines.append("  --chat-template /root/chat_template.json \\   # gemma: no qwen parsers")
+        lines.append("  --chat-template /root/chat_template_gemma4.jinja \\")
     else:
         lines.append("  --reasoning-parser qwen3 --tool-call-parser qwen3_coder --enable-auto-tool-choice \\")
     lines.append("  --no-disable-hybrid-kv-cache-manager \\")
@@ -2703,7 +2714,7 @@ def _kv_solo_rows(banks, entries, ctxs, src139):
     return rows
 
 
-# The MX KV lanes on each model (owner directive 2026-11-24: MX KV
+# The MX KV lanes on each model (standing directive 2026-11-24: MX KV
 # coverage on BOTH models, concurrency {1,2,4,8}).
 MX_Q_CELLS = [("mxfp4", "kvm4"), ("mxfp8", "kvm8"), ("mxk8v4", "kvmk")]
 MX_G_CELLS = [("mxfp4", "gkv_m4"), ("mxfp8", "gkv_m8"), ("mxk8v4", "gkv_mk")]
@@ -2951,7 +2962,7 @@ def kv_report(banks, out, date):
             L.append("")
 
     # ------------------------------------------------- MX KV conc sweep (qwen)
-    # owner directive 2026-11-24: the MX lanes carry concurrency
+    # standing directive 2026-11-24: the MX lanes carry concurrency
     # {1,2,4,8} at EVERY context step (1K/8K/32K/64K/128K) — per-lane
     # tables, not just the c8 summary columns. KV_CAP points bank as
     # rows (a "-" is a capacity cliff or a banked engine-death face,
@@ -3234,7 +3245,7 @@ def kv_report(banks, out, date):
 # --------------------------------------------------------- gemma kv dtype
 
 def gemma_kv_report(banks, out, date):
-    """The dedicated gemma-4-31B KV-cache dtype report (owner directive
+    """The dedicated gemma-4-31B KV-cache dtype report (standing directive
     2026-11-24: the MX KV lanes cover BOTH models, conc {1,2,4,8})."""
     b138, b139 = banks[0], banks[1:]
     ch = os.path.join(out, "charts")
@@ -3473,7 +3484,7 @@ def gemma_kv_report(banks, out, date):
                  "the fp8 line simply ends where the pool ends.")
         L.append("")
 
-    # 8-bit 64K closure (owner directive #4: every ctx step on every
+    # 8-bit 64K closure (standing directive #4: every ctx step on every
     # analyzed lane). One 64K session (ctx + 600 + 64 = 65,700 tokens)
     # fits the fp8-class pool; two do not -- the n2/4/8 points of the
     # closure grids bank as KV_CAP rows, so the closure is the n1/t1.0

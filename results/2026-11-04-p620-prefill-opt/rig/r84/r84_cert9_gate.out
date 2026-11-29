@@ -49,7 +49,7 @@ SPEC_GATE log_window: (APIServer pid=14) INFO 11-04 20:43:40 [metrics.py:120] Sp
 SPEC_GATE PASS: pos1=0.9258 >= 0.5 hard, acceptance=0.8370 vs 0.85 target (TARGET MISS — recorded, --strict-target for certification)
 ERROR=0
 TRACEBACK=0
-=== [2] fp8 LONG-RETURN GATE (owner hard gate) 20:43:46 ===
+=== [2] fp8 LONG-RETURN GATE (hard gate) 20:43:46 ===
 [essay] t0_identical=True hashes=['648d66ae32c9', '648d66ae32c9', '648d66ae32c9'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=2145 chars=[3885, 3885, 3885]
 [code] t0_identical=True hashes=['61df690304d9', '61df690304d9', '61df690304d9'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=5051 chars=[3222, 3222, 3222]
 [multi] t0_identical=True hashes=['0627e973e7b1', '0627e973e7b1', '0627e973e7b1'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=3400 chars=[1096, 1096, 1096]
@@ -99,7 +99,7 @@ WARN class-set diff vs cert8: +0 -0 (expect 0 0)
 solo1: tps=61.12 tok=512 dt=8.4s finish=length
 solo2: tps=61.18 tok=512 dt=8.4s finish=length
 agg8: tps=310.93 tok=4096 wall=13.2s per_stream=['41.3', '39.7', '41.3', '41.4', '39.5', '38.9', '40.9', '39.5']
-=== [4] TQ ALL-DTYPE GATE (P6.19 owner bar carried) 20:52:29 ===
+=== [4] TQ ALL-DTYPE GATE (P6.19 bar carried) 20:52:29 ===
 =================== [boot] k8v4 (turboquant_k8v4 modeenv=no) 20:52:29 ===================
 ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert9 name=arc-test graph=1 spec=3 gmu=0.8 mnbt=8192 seqs=64 xgc=0 port=8000 20:52:57
 HEALTH=OK after ~350s

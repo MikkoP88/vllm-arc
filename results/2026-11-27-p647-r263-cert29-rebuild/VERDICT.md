@@ -5,7 +5,7 @@ stride fix (content commit `4dd3a1b9710f1c638f7f0b5ac1885525cf57c3bc`), with
 every in-image assert and byte pin green. This is a CANDIDATE, not a
 certificate: the section-10 battery on this image is the r264 gate, and the
 cert29 cut is held until the gemma MX lanes and the LMCache lane are all
-green there (owner directive, 2026-11-27).**
+green there (standing directive, 2026-11-27).**
 
 ## Why a rebuild
 

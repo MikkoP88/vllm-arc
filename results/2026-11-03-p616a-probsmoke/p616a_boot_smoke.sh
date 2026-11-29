@@ -1,5 +1,5 @@
 #!/bin/bash
-# p616a_boot_smoke.sh — P6.16a BOOT+SMOKE (owner directive 2026-11-03:
+# p616a_boot_smoke.sh — P6.16a BOOT+SMOKE (standing directive 2026-11-03:
 # implement the upstream-direction fix inline; start-to-end).
 # Fix A = upstream-config-native spec-decode sampling posture:
 # draft_sample_method="probabilistic" on the pinned vllm 0.30.0 wheel,

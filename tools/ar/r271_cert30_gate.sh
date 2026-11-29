@@ -17,7 +17,7 @@
 #     'block_size = cache.shape[1]' resolutions) and the INSTALLED
 #     triton_mx_decode.py md5 == the content commit's blob
 #     (e33aa7b749e34ea350441da2e339ff30).
-#   - GEMMA LAWFUL SKIN (owner directive 2026-11-28): every gemma leg
+#   - GEMMA LAWFUL SKIN (standing directive 2026-11-28): every gemma leg
 #     boots with ARC_TEMPLATE=chat_template_gemma4.jinja + EMPTY
 #     parsers (SKIN_G3 form; no qwen skin can be constructed), and a
 #     serve-log SKIN assertion gates each gemma leg (the template line
@@ -47,7 +47,7 @@
 #   on exactly those lanes:
 #   - GATE_FAIL is a COUNT; every leg runs inside its LEG_VERDICT line
 #     (GREEN = zero failed checks in that leg) and the battery ends with
-#     R264_CERT_PRECONDITION: owner directive 2026-11-27 -- the gemma MX
+#     R264_CERT_PRECONDITION: standing directive 2026-11-27 -- the gemma MX
 #     lanes (m8g/m4g/mkg) and the LMCache lane (lmc) MUST be all green
 #     before a certificate is cut -> CERT_CUT_ALLOWED only when every leg
 #     of the battery is GREEN in this bank and no check failed.
@@ -724,7 +724,7 @@ sleep 5
 #   admits it with gate=interop-live); no bypass knob anywhere.
 # - gemma legs: the r245-validated native lane (ARC_QUANT=fp8 weights +
 #   ARC_KVDTYPE + ARC_MXKV_NATIVE=1 + the P-C2 window riding the native
-#   masked kernel); ARC_LMC=0 explicit. PLUS the LAWFUL g3 SKIN (owner
+#   masked kernel); ARC_LMC=0 explicit. PLUS the LAWFUL g3 SKIN (the standing
 #   directive 2026-11-28): ARC_TEMPLATE=<the g3 template> + EMPTY
 #   parsers -- gemma is NEVER tested under the qwen skin (no qwen
 #   template/parser may touch a gemma boot; r264's gemma legs ran
@@ -1043,8 +1043,8 @@ stride_fix_check() {  # $1 = leg dir -- the gemma MX legs MUST show the r262
   echo "STRIDE_FIX_ENGAGED[$(basename "$CD")]: $(grep -h 'materialized_lines_post=' "$CD/markers.txt" 2>/dev/null || echo 'materialized_lines_post=?')"
 }
 
-skin_check() {  # $1 = leg dir -- the gemma-skin directive (owner
-  # 2026-11-28): every gemma boot rides the LAWFUL g3 skin --
+skin_check() {  # $1 = leg dir -- the gemma-skin directive
+  # (2026-11-28, standing law): every gemma boot rides the LAWFUL g3 skin --
   # ARC_TEMPLATE + EMPTY parsers (the full posture banks in
   # leg_env.txt). The SKIN assertion is the serve-log line: the api
   # server's non-default-args carries the mounted template path,
@@ -1096,7 +1096,7 @@ leg_g0() {  # gemma NATIVE-KV control (same fp8-weights posture as the MX
 }
 
 # ---- r264b: per-leg verdicts + the certificate precondition ----
-# Owner directive (2026-11-27): the gemma MX lanes and the LMCache lane
+# Standing directive (2026-11-27): the gemma MX lanes and the LMCache lane
 # MUST be all green before a certificate is cut from this image. GATE_FAIL
 # is a COUNT of failed checks; every leg runs between an entry snapshot
 # and a LEG_VERDICT line, and the battery ends with the precondition line:
@@ -1157,7 +1157,7 @@ fi
 sleep 22
 khealth "$P/_battery" "$GATE_K0" battery
 
-# the certificate precondition (owner directive 2026-11-27): the gemma MX
+# the certificate precondition (standing directive 2026-11-27): the gemma MX
 # lanes + LMCache all green, and with them the rest of the battery.
 # The marker NAME R264_CERT_PRECONDITION is law-pinned (CLAUDE.local.md
 # Law 11 greps exactly this form) -- do not rename it per-run.

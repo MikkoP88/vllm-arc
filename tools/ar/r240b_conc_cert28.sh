@@ -10,11 +10,11 @@
 #     solo) -- the KV report's conc dimension gains the cert28 MX
 #     lanes; the 9 config cells + 4 turboquant cells + 2 gemma kv
 #     cells keep the full r139 rung ladder byte-exact.
-#   - OWNER DIRECTIVE (2026-11-24, mid-campaign): MX KV lanes must
+#   - STANDING DIRECTIVE (2026-11-24, mid-campaign): MX KV lanes must
 #     cover BOTH models + concurrency {1,2,4,8} -> the kvm grids gain
 #     the n2 faces, and 4 gemma KV cells join (gkv_m4/gkv_m8/gkv_mk
 #     at the full grid + gkv_e5m2 refusal probe).
-#   - OWNER DIRECTIVE 2 (2026-11-24, mid-campaign): every performance
+#   - STANDING DIRECTIVE 2 (2026-11-24, mid-campaign): every performance
 #     test captured at every ctx step 1K/8K/32K/64K/128K -> the kvm
 #     grids extend to the full 5-rung ladder (conc {1,2,4,8} + t1.0
 #     solos per rung; KV_CAP points bank as rows), the gemma MX grids
@@ -284,7 +284,7 @@ run_cell kvm4 qwen3.8-27b-fp8 "kvface:1024:1:0.0 1024:2:0.0 1024:4:0.0 1024:8:0.
 run_cell kvm8 qwen3.8-27b-fp8 "kvface:1024:1:0.0 1024:2:0.0 1024:4:0.0 1024:8:0.0 8192:1:0.0 8192:2:0.0 8192:4:0.0 8192:8:0.0 32768:1:0.0 32768:2:0.0 32768:4:0.0 32768:8:0.0 65536:1:0.0 65536:2:0.0 65536:4:0.0 65536:8:0.0 131072:1:0.0 131072:2:0.0 131072:4:0.0 131072:8:0.0 1024:1:1.0 8192:1:1.0 32768:1:1.0 65536:1:1.0 131072:1:1.0" $QF8 ARC_SPEC=3 ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1
 run_cell kvmk qwen3.8-27b-fp8 "kvface:1024:1:0.0 1024:2:0.0 1024:4:0.0 1024:8:0.0 8192:1:0.0 8192:2:0.0 8192:4:0.0 8192:8:0.0 32768:1:0.0 32768:2:0.0 32768:4:0.0 32768:8:0.0 65536:1:0.0 65536:2:0.0 65536:4:0.0 65536:8:0.0 131072:1:0.0 131072:2:0.0 131072:4:0.0 131072:8:0.0 1024:1:1.0 8192:1:1.0 32768:1:1.0 65536:1:1.0 131072:1:1.0" $QF8 ARC_SPEC=3 ARC_KVDTYPE=mxk8v4 ARC_MXKV_NATIVE=1
 
-# -- NEW (owner directive 2026-11-24): gemma MX KV lanes — the same
+# -- NEW (standing directive 2026-11-24): gemma MX KV lanes — the same
 #    kv-comparison grid as the qwen MX cells (n {1,2,4,8} at 8K/32K +
 #    the t1.0 solo pair), gemma certified posture (online-fp8 weights
 #    to match the gkv_auto family; ARC_LMC=0 + RPC 1200 + maxlen

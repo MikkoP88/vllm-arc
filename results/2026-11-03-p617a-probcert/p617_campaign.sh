@@ -1,7 +1,7 @@
 #!/bin/bash
 # p617_campaign.sh — P6.17: prob-lane certification campaign.
 #
-# Owner directives (2026-11-03): "new valid certificated line has to be
+# Standing directives (2026-11-03): "new valid certificated line has to be
 # ARC_SPEC_METHOD=probabilistic and all performance values has to come from
 # ARC_SPEC_METHOD=probabilistic lane, if some missing run certificate
 # performance testings" + "clean old not needed informations without

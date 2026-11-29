@@ -226,7 +226,7 @@ and to the serve line:
 
 **Gemma skin — the r272 law (mandatory on every gemma boot)**
 Gemma is never served under the qwen skin: `tools/serve_arc_b70.sh`
-resolves the skin per model family (owner directive 2026-11-28 — mixing
+resolves the skin per model family (standing directive 2026-11-28 — mixing
 the qwen chat template or parser into gemma is violence; where no matching
 gemma skin can be found it is **fully removed**, never substituted).
 On a gemma boot (`ARC_MODEL`/`ARC_SERVED` matching gemma):

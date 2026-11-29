@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # p70_warm_rehit.py — P6.10 r70: cert4-native warm re-hit faces, with
-# CACHE-TIER ATTRIBUTION (owner question 2026-10-31: "is 'Warm prefix
+# CACHE-TIER ATTRIBUTION (the question 2026-10-31: "is 'Warm prefix
 # re-hit (8k) 740 ms' LMCache hits or some else hits?").
 #
 # Two prefix-reuse tiers exist on the certified line and this probe

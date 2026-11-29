@@ -87,7 +87,7 @@ dequant-machinery bound: mxfp4 1.36× ctrl @32K, mxk8v4 1.45×, mxfp8
 lane). Further walk-side micro-optimization has priced, bounded,
 high-risk headroom; the superiority record stands on cert27.
 
-NEXT RUNG (owner's call per plan §12 gates): either (a) the V-stage
+NEXT RUNG (the call per plan §12 gates): either (a) the V-stage
 pipelining build26-class attempt (one knob, offline gates, r231b
 discipline), or (b) declare the MX walk line converged at the
 structural bound and move to the next plan phase.

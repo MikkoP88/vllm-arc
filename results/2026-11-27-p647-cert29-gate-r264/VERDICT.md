@@ -4,7 +4,7 @@
 everywhere (zero DEVICE_LOST, kernel health OK on all 13 legs, the bridge
 guard engaged on every MX lane), ten of eleven legs green, but the mkg lane
 (gemma + mxk8v4 KV) is RED on the LONGRETURN absolute check: cross-cycle
-hash drift with REP-LOOP flags on all four classes. Per the owner's
+hash drift with REP-LOOP flags on all four classes. Per the
 cert-cut precondition (2026-11-27), no certificate image is cut until the
 gemma MX lanes m8g/m4g/mkg AND the lmc lane are all green on a candidate.**
 
@@ -61,7 +61,7 @@ trap (`W14_RESTORE rc=0 2026-11-27T18:58:01Z`).
 Every gemma leg ran under the qwen chat skin — banked in each leg's
 `boot.txt`: `tmpl=__qwen_default__ rp=<qwen3> tp=<qwen3_coder>` (the serve
 script's model-agnostic defaults; the P6.28 gemma template never landed in
-main). Per the owner directive (2026-11-28): **gemma must never be tested
+main). Per the standing directive (2026-11-28): **gemma must never be tested
 under qwen env values — only gemma's own chat template and parsers are a
 valid test posture.** By that rule every gemma content verdict in this gate
 — the mkg RED included, and the m8g/m4g greens too — is invalid-by-posture:
@@ -79,4 +79,4 @@ script never reads (it reads `ARC_RPC_TIMEOUT`) — the watchdog was the
 
 cert29 remains a candidate image. The cut is held until the gemma MX lanes
 and the lmc lane are green on a candidate — the mkg lane must be resolved
-on content, not waived (owner directive 2026-11-27, Law 11).
+on content, not waived (standing directive 2026-11-27, Law 11).

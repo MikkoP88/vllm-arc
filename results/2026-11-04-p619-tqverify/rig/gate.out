@@ -38,7 +38,7 @@ solo200 n=200 dt=2.94s tps=68.14
 SPEC_GATE {"wall_s": 3.03, "streams_ok": "4/4", "drafts": 229, "draft_tokens": 687, "accepted": 575, "pos": {"0": 0.9258, "1": 0.8384, "2": 0.7467, "3": 0.0}, "pos1": 0.9258, "acceptance": 0.837, "mean_acceptance_length": 3.51, "hard": 0.5, "target": 0.85}
 SPEC_GATE log_window: (APIServer pid=13) INFO 11-04 14:14:45 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.85, Accepted throughput: 93.09 tokens/s, Drafted throughput: 151.18 tokens/s, Accepted: 931 tokens, Drafted: 1512 tokens, Per-position acceptance rate: 0.800, 0.599, 0.448, Avg Draft acceptance rate: 61.6%
 SPEC_GATE PASS: pos1=0.9258 >= 0.5 hard, acceptance=0.8370 vs 0.85 target (TARGET MISS — recorded, --strict-target for certification)
-=== [2] fp8 LONG-RETURN GATE (owner hard gate) 14:14:49 ===
+=== [2] fp8 LONG-RETURN GATE (hard gate) 14:14:49 ===
 [essay] t0_identical=True hashes=['648d66ae32c9', '648d66ae32c9', '648d66ae32c9'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=2145 chars=[3885, 3885, 3885]
 [code] t0_identical=True hashes=['507d389dc258', '507d389dc258', '507d389dc258'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=5051 chars=[2746, 2746, 2746]
 [multi] t0_identical=True hashes=['0627e973e7b1', '0627e973e7b1', '0627e973e7b1'] garble={'cold': [], 'rehit': [], 'rehit2': []} t1_seed_identical=True prompt_tok=3400 chars=[1096, 1096, 1096]
@@ -81,7 +81,7 @@ FP8 LONG-RETURN: FAIL
 WARN class-set diff vs cert7: +1 -0 (expect 0 0)
 ERROR=0
 TRACEBACK=0
-=== [3] TQ ALL-DTYPE GATE (P6.19 owner bar) 14:20:40 ===
+=== [3] TQ ALL-DTYPE GATE (P6.19 bar) 14:20:40 ===
 =================== [boot] k8v4 (turboquant_k8v4 modeenv=no) 14:20:40 ===================
 ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert8 name=arc-test graph=1 spec=3 gmu=0.8 mnbt=8192 seqs=64 xgc=0 port=8000 14:21:11
 HEALTH=OK after ~375s

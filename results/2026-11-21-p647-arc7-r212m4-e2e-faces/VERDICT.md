@@ -43,7 +43,7 @@ missing ~13 points at c16384 are the non-decode parts of the step
 
 ### Disposition
 
-- The lane is NOT yet at fp8 parity (owner directive) — the remaining
+- The lane is NOT yet at fp8 parity (standing directive) — the remaining
   pool is the walk excess measured offline: mxfp4 32K full 749.3 µs vs
   ~298 µs BW-floor estimate, with K chain 178.2 + V gather 196.9 as the
   residual per-element lanes and the ~147 µs softmax/P+staging

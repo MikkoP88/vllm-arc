@@ -113,7 +113,7 @@ pull `tools/ar/r239_pull.sh`.
 ## CORRECTION (2026-11-25) — the agg8 face revalidated: the "361–474
 ## tok/s aggregate" is retracted as a harness-numerator artifact
 
-Owner revalidation request ("sounds too high") — confirmed. The r239b
+Revalidation request ("sounds too high") — confirmed. The r239b
 gemma battery harness (inline in `r239b_gemma_rhmxfp4_fix.sh`) scored
 each stream as `out[i] = mt / w_i` — the REQUESTED 2048-token budget
 over the stream's own wall — with no `ignore_eos` and no finish-reason

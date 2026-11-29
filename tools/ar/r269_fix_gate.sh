@@ -167,7 +167,7 @@ cp_in() {  # $1 host -> $2 container (retry 5)
 }
 # distinct in-container names: the served template is bind-mounted at
 # /root/$(basename) -- a docker cp into that exact path is a cp into a
-# mount (the v2 TEMPLATE_CP_FAIL). GEMMA TEMPLATES ONLY (owner law).
+# mount (the v2 TEMPLATE_CP_FAIL). GEMMA TEMPLATES ONLY (the skin law).
 cp_in "$T_G3" /root/tpl_g3.jinja
 cp_in "$T_G4" /root/tpl_g4.jinja
 cp_in "$PROBE" /root/p266_matrix_probe.py
