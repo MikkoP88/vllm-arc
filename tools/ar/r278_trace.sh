@@ -33,13 +33,19 @@
 # THE LADDER (fail-loud, cheapest first):
 #   1. overlay build from the image's OWN mx_kv copy (triton pinned
 #      to the r269 md5 e33aa7b7 PRE-edit; the builder refuses on drift)
-#   2. the OFFLINE floor-oracle canary (p278_canary.py, inside the
+#   2. the in-image HARNESS smoke (p278_smoke.py): the canary's own
+#      byte chain -- slot layout, scatter, decode_kv boundaries,
+#      ref_attn math -- on the real device, NO kernel launches. A
+#      smoke FAIL = the harness is wrong; a canary FAIL = the kernel
+#      math is wrong (the first rig run proved the class: the canary
+#      crashed at a CPU-cache/xpu-index scatter before any kernel).
+#   3. the OFFLINE floor-oracle canary (p278_canary.py, inside the
 #      image, XPU): the floor == fp64 window-masked reference on all
 #      three kernels; WINDOW=0 == the certified semantics; the
 #      stride-0 expand bt (the synth path's r262 law) holds. A canary
 #      FAIL aborts BEFORE the W14 quiesce -- the rig stays untouched
 #      on the healthy incumbent.
-#   3. the byte-exact r274 mkg disc on the FIXED posture -- the leg's
+#   4. the byte-exact r274 mkg disc on the FIXED posture -- the leg's
 #      gate is red=0 (the r276/r277 banks ran red=5; prediction: the
 #      births are gone, the 400-nan class dies with them).
 #   Law-11 posture: this leg validates the FIX on mkg; the in-tree
@@ -69,6 +75,7 @@ GRAPH=${R278_GRAPH:-0}
 
 [ -f "$S/p278_fix_build.py" ] || { echo "R278_NO_BUILDER"; exit 1; }
 [ -f "$S/p278_canary.py" ] || { echo "R278_NO_CANARY"; exit 1; }
+[ -f "$S/p278_smoke.py" ] || { echo "R278_NO_SMOKE"; exit 1; }
 [ -f "$S/p274_mkg_disc.py" ] || { echo "R278_NO_DISC (ship p274_mkg_disc.py too)"; exit 1; }
 docker image inspect "$IMG" >/dev/null 2>&1 || { echo "R278_NO_IMAGE $IMG"; exit 1; }
 
@@ -135,6 +142,27 @@ case "$NEWTRI" in
   e33aa7b7*) echo "R278_FIX_BUILD_FAIL (triton md5 unchanged -- edits did not land)"; exit 3 ;;
   *) echo "R278_OVERLAY_OK pre_triton=e33aa7b7 post_triton=$NEWTRI" ;;
 esac
+
+echo "=== [r278] in-image harness smoke: the canary byte chain, pre-canary $(date +%H:%M:%S) ==="
+# The smoke runs the canary's OWN build_pool/ref_attn on the real device
+# WITHOUT launching any Triton kernel: a smoke FAIL = the HARNESS is
+# wrong (device flow, slot layout, decode boundaries), a canary FAIL =
+# the KERNEL math is wrong. The first rig run proved the class -- the
+# canary crashed at a CPU-cache/xpu-index scatter before any kernel
+# was reached; the ladder now separates the two failure families.
+docker rm -f r278-smoke >/dev/null 2>&1 || true
+docker run --rm --name r278-smoke \
+  --device /dev/dri --group-add video \
+  -e ZES_ENABLE_SYSMAN=1 -e DISABLE_VECLIB=1 \
+  -e LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib \
+  -v "$OV":/ov:ro -v "$S":/ship:ro -v "$P/out/canary":/out \
+  --entrypoint /bin/bash \
+  $IMG -c "/opt/venv/bin/python /ship/p278_smoke.py /ov /out" \
+  > $P/logs/smoke.out 2>&1
+SRC=$?
+grep -E "^\[smoke\]|^P278_SMOKE|^FAIL" $P/logs/smoke.out || true
+[ $SRC -eq 0 ] || { echo "R278_SMOKE_FAIL rc=$SRC (rig untouched; bank at $P/out/canary)"; exit 5; }
+grep -q '^P278_SMOKE_OK' $P/logs/smoke.out || { echo "R278_SMOKE_FAIL (no OK line)"; exit 5; }
 
 echo "=== [r278] the offline floor-oracle canary (W14 untouched) $(date +%H:%M:%S) ==="
 docker rm -f r278-canary >/dev/null 2>&1 || true
@@ -206,6 +234,7 @@ docker cp $CNAME:/root/serve_full.log $P/out/serve.log >/dev/null 2>&1 || echo "
 docker rm -f $CNAME >/dev/null 2>&1
 NRED=$(grep -E "^P274_MKG_DISC" $P/out/disc.out | sed 's/.* red=//' | cut -d' ' -f1)
 CAN=$(grep -c '^P278_CANARY_OK' $P/logs/canary.out 2>/dev/null || true)
-echo "R278_VERDICT red=${NRED:-NA} canary_ok=$CAN pre_triton=e33aa7b7 post_triton=$NEWTRI join_rc=NA -- red=0 = the fix holds on the mkg disc face; bank + the Law-11 next rungs (in-tree landing -> m8g/m4g/mkg + lmc battery -> CERT_CUT_ALLOWED)"
+SMK=$(grep -c '^P278_SMOKE_OK' $P/logs/smoke.out 2>/dev/null || true)
+echo "R278_VERDICT red=${NRED:-NA} smoke_ok=$SMK canary_ok=$CAN pre_triton=e33aa7b7 post_triton=$NEWTRI join_rc=NA -- red=0 = the fix holds on the mkg disc face; bank + the Law-11 next rungs (in-tree landing -> m8g/m4g/mkg + lmc battery -> CERT_CUT_ALLOWED)"
 echo "R278_DONE rc=$DRC $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 exit 0

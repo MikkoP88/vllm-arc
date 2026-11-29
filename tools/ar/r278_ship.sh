@@ -4,12 +4,15 @@
 # launch before R277_DONE once that log exists; shipping early is
 # inert).
 #
-# Ships the four leg files -- p278_fix_build.py (the fix builder:
+# Ships the five leg files -- p278_fix_build.py (the fix builder:
 # anchored, count-asserted, compile-checked), p278_canary.py (the
 # offline floor-oracle: the fp64 window-masked reference on all three
 # kernels + the WINDOW=0 regression guard + the stride-0 expand law),
-# p274_mkg_disc.py (byte-exact reuse of the r274 cells -- the fix
-# gate), r278_trace.sh -- to /root/build/r278/ with every remote md5
+# p278_smoke.py (the in-image harness smoke: the canary's own byte
+# chain on the real device, pre-canary, no kernel launches -- a smoke
+# FAIL = harness bug, a canary FAIL = kernel bug), p274_mkg_disc.py
+# (byte-exact reuse of the r274 cells -- the fix gate), r278_trace.sh
+# -- to /root/build/r278/ with every remote md5
 # verified in a SEPARATE ssh call (the ssh-ship-race law).  Refuses
 # dirty local bytes (ships exactly the committed files).  Refuses
 # until the r277 launch log carries R277_DONE AND the leg's
@@ -29,7 +32,7 @@ REPO=$(cd "$(dirname "$0")/../.." && pwd)
 DST=/root/build/r278
 LOG=/root/build/p647/r277_prefill/logs/launch.log
 LDIR=/root/build/p647/r278_fix/logs
-FILES=(tools/ar/p278/p278_fix_build.py tools/ar/p278/p278_canary.py tools/ar/p273/p274_mkg_disc.py tools/ar/r278_trace.sh)
+FILES=(tools/ar/p278/p278_fix_build.py tools/ar/p278/p278_canary.py tools/ar/p278/p278_smoke.py tools/ar/p273/p274_mkg_disc.py tools/ar/r278_trace.sh)
 
 echo "== r278 ship"
 for f in "${FILES[@]}"; do

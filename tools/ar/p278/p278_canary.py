@@ -102,13 +102,19 @@ def build_pool(mq, cell, sls, dev, seed=1234):
         bt[r] = torch.arange(r * nb, (r + 1) * nb, dtype=torch.int32)
     bt_dev = bt.to(dev)
     for r in range(b):
+        # CPU-uniform scatter (r267's .long() indexing law): mixing a
+        # CPU cache with xpu index tensors raised at the first rig run
+        # -- the pool bytes move to the device ONCE, at the return.
         t_idx = torch.arange(t_max)
-        blk = bt[r][t_idx // page].to(dev)
-        pos = (t_idx % page).to(dev)
-        cache[blk, pos] = slot[r].to(dev)
-    # dequantized reference over the FULL pool rows (before windowing)
-    kb = slot[..., : d + n_groups].float()
-    vb = slot[..., d + n_groups:].float()
+        blk = bt[r][t_idx // page].long()
+        pos = (t_idx % page).long()
+        cache[blk, pos] = slot[r]
+    # dequantized reference over the FULL pool rows (before windowing);
+    # RAW BYTES + contiguous, the r267 ground-truth law -- decode_kv
+    # does the fp8/e2m1 views itself, a .float() here hands it float32
+    # payload and the internal view crashes.
+    kb = slot[..., : d + n_groups].contiguous()
+    vb = slot[..., d + n_groups:].contiguous()
     kref, vref = mq.decode_kv(kb, vb, cell["fmt"], d)
     return cache.to(dev), bt_dev, kref.to(dev), vref.to(dev)
 
