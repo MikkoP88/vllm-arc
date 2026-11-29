@@ -1,0 +1,44 @@
+R276_BEGIN 2026-11-29T00:48:29Z image=vllm-arc:v0.30.0-b70-cert30 graph=0 serve_md5=892f298c6d4c52d136b72fe361b2b75d builder_md5=6e05c8ee58e077d7ed58834bca613c78 disc_md5=272d497887770215cf32e429c0651593
+=== [r276] build the overlay from the image's OWN mx_kv module ===
+R276_TRITON_MD5_OK e33aa7b749e34ea350441da2e339ff30 (r269-fixed bytes)
+R276_OVERLAY_BUILD_OK engine_md5=046bb713feff212333aa78bbd9a5ab91 decx=1 decxchk=2 storec=1 triton_md5=e33aa7b749e34ea350441da2e339ff30
+R276_OVERLAY_OK triton_md5=e33aa7b749e34ea350441da2e339ff30
+=== [r276] W14 quiesce 00:48:30 ===
+=== [r276] boot mkg posture (k8v4, g3 skin, graph=0) + oracle overlay 00:48:46 ===
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert30 name=arc-r276 model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=0 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= 
+ARC_SERVE_SKIN family=gemma tmpl=/root/build/chat_template_gemma4.jinja rp=<none> tp=<none> 00:48:49
+=== [r276] health poll (identity-verified) ===
+HEALTH_OK_r276 00:54:35Z (identity-verified)
+=== [r276] the oracle discriminator run (the r274 disc, byte-exact) ===
+[T0_france_control] ts=00:54:35 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T1_fib_red_face] ts=00:55:26 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T2_gases_red_face] ts=00:55:50 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T3_france_replay] ts=00:56:14 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T4a_fib] CLEAN status=200 len=166 lp_n=64 lp_nan=0
+[T4a_france] RED status=400 len=None lp_n=None lp_nan=None
+[T5_health_hit1] ts=00:57:09 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T5_health_hit2] ts=00:57:17 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+P274_MKG_DISC cells=8 red=5 t0_clean=True
+wrote /root/build/p647/r276_decxchk/out/disc.json
+=== [r276] bank: serve.log + trace extraction + the join ===
+R276_TRACE n=226440 decxchk=44040 storec=45360
+P276_INPUT decxchk=44040 storec=13442 err_decxchk=0 err_storec=0
+P276_CELLS (chk=dmax count, dmax=shipping-vs-oracle, sdiff=pool-vs-raw):
+  [T0 ok=True] chk=7612 dmax=0.205794 hmed=0.037020 nat=6344 tri=1268 qfin0=0 ofin0=0 - - | sto=7974 sdiff=3.984375 kfin0=0
+  [T1 ok=False] chk=7570 dmax=0.160412 hmed=0.029171 nat=6308 tri=1262 qfin0=7066 ofin0=7182 first_q=00:55:26 id=18496 cache=2956, 64, 8, 400 first_o=00:55:26 id=90880 cache=2956, 64, 8, 400 | sto=622 sdiff=3.984375 kfin0=0
+  [T2 ok=False] chk=7674 dmax=0.036938 hmed=0.011671 nat=6396 tri=1278 qfin0=7444 ofin0=7572 first_q=00:55:50 id=12736 cache=2956, 64, 8, 400 first_o=00:55:50 id=12736 cache=2956, 64, 8, 400 | sto=350 sdiff=3.953125 kfin0=0
+  [T3 ok=False] chk=7356 dmax=0.047426 hmed=0.011863 nat=6130 tri=1226 qfin0=7128 ofin0=7250 first_q=00:56:14 id=44912 cache=2956, 64, 8, 400 first_o=00:56:14 id=44912 cache=2956, 64, 8, 400 | sto=348 sdiff=3.953125 kfin0=0
+  [T4a_fib ok=True] chk=8008 dmax=0.181988 hmed=0.037574 nat=6672 tri=1336 qfin0=7588 ofin0=7718 first_q=00:56:37 id=48720 cache=2956, 64, 8, 400 first_o=00:56:37 id=48720 cache=2956, 64, 8, 400 | sto=542 sdiff=3.953125 kfin0=0
+  [T4a_france ok=False] NO ORACLE LINES
+  [T5a ok=False] chk=2522 dmax=0.116067 hmed=0.031443 nat=2102 tri=420 qfin0=2402 ofin0=2432 first_q=00:57:09 id=26528 cache=2956, 64, 8, 400 first_o=00:57:09 id=93296 cache=2956, 64, 8, 400 | sto=238 sdiff=3.953125 kfin0=0
+  [T5b ok=True] chk=3058 dmax=0.172516 hmed=0.042041 nat=2548 tri=510 qfin0=290 ofin0=294 first_q=00:57:17 id=12736 cache=2956, 64, 8, 400 first_o=00:57:17 id=12736 cache=2956, 64, 8, 400 | sto=2888 sdiff=3.953125 kfin0=0
+P276_FLOORS clean_ref_dmax=0.205794 clean_ref_sdiff=3.984375
+P276_DECISION:
+  [T1] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.160412 sdiff=3.984375
+  [T2] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.036938 sdiff=3.953125
+  [T3] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.047426 sdiff=3.953125
+  [T4a_france] NO_DATA
+  [T5a] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.116067 sdiff=3.953125
+P276_JOIN_OK
+R276_VERDICT red=5 decxchk=44040 storec=45360 join_rc=0 arms=[T1] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.160412 sdiff=3.984375;[T2] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.036938 sdiff=3.953125;[T3] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.047426 sdiff=3.953125;[T4a_france] NO_DATA;[T5a] NONFINITE_LOCUS (monitor fired; first offender named above) dmax=0.116067 sdiff=3.953125; -- bank + read the decision tree per RED cell vs the clean refs
+R276_DONE rc=0 2026-11-29T00:57:29Z

@@ -1,0 +1,10 @@
+[T0_france_control] ts=00:54:35 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T1_fib_red_face] ts=00:55:26 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T2_gases_red_face] ts=00:55:50 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T3_france_replay] ts=00:56:14 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T4a_fib] CLEAN status=200 len=166 lp_n=64 lp_nan=0
+[T4a_france] RED status=400 len=None lp_n=None lp_nan=None
+[T5_health_hit1] ts=00:57:09 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T5_health_hit2] ts=00:57:17 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+P274_MKG_DISC cells=8 red=5 t0_clean=True
+wrote /root/build/p647/r276_decxchk/out/disc.json
