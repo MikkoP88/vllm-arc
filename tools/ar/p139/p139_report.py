@@ -520,31 +520,45 @@ def pool_of(banks, cell):
     chain = ([banks[0]] if (R287 and banks and banks[0].ok)
              else []) + owner_banks(banks, cell)
     for b in chain:
+        # source label from the supplying bank's dir name
+        # (2026-11-24-p647-r240b-conc -> r240b; the
+        # legacy p637* banks keep their r138/r139 labels;
+        # 2026-11-29-p649-r287-complete -> r287)
+        src = os.path.basename(b.path or "")
+        for pat in ("-reports", "-conc", "-gemma128k",
+                    "-mxkv-lmcfree", "-complete"):
+            src = src.replace(pat, "")
+        seg = src.split("-")
+        seg = seg[3:] if len(seg) > 3 else seg
+        if seg and seg[0] in ("p647", "p649"):
+            seg = seg[1:]
+        src = "-".join(seg) or "banked"
+        src = {"p637b": "r139", "p637": "r138"}.get(src, src)
         p = b.file(cell, "posture.txt")
-        if not p:
-            continue
-        with open(p, encoding="utf-8") as fh:
-            for line in fh:
-                if line.startswith("kv_pool_tokens="):
-                    v = int(line.split("=", 1)[1].strip())
-                    if v > 0:
-                        # source label from the supplying bank's dir name
-                        # (2026-11-24-p647-r240b-conc -> r240b; the
-                        # legacy p637* banks keep their r138/r139 labels;
-                        # 2026-11-29-p649-r287-complete -> r287)
-                        src = os.path.basename(b.path or "")
-                        for pat in ("-reports", "-conc", "-gemma128k",
-                                    "-mxkv-lmcfree", "-complete"):
-                            src = src.replace(pat, "")
-                        seg = src.split("-")
-                        seg = seg[3:] if len(seg) > 3 else seg
-                        if seg and seg[0] in ("p647", "p649"):
-                            seg = seg[1:]
-                        src = "-".join(seg) or "banked"
-                        src = {"p637b": "r139", "p637": "r138"}.get(src, src)
-                        return v, "{} posture".format(src)
-                if "POOL_PARSE_FAIL" in line or "BOOT_FAIL" in line:
-                    break
+        if p:
+            with open(p, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith("kv_pool_tokens="):
+                        v = int(line.split("=", 1)[1].strip())
+                        if v > 0:
+                            return v, "{} posture".format(src)
+                    if "POOL_PARSE_FAIL" in line or "BOOT_FAIL" in line:
+                        break
+        # r287 supplement (completion bank): the battery's posture.txt
+        # carries no parsed kv_pool_tokens line -- its serve.log holds
+        # the engine's own echo instead ("XPU KV cache size: N tokens",
+        # exactly one line per boot); parse it from the banked log so
+        # the pool column reads the era's own boot, never a stale one.
+        # Flag-gated; flag-off falls through to the historical chain.
+        if R287:
+            lp = b.file(cell, "serve.log")
+            if lp:
+                with open(lp, encoding="utf-8") as fh:
+                    m = re.search(r"XPU KV cache size: ([\d,]+) tokens",
+                                  fh.read())
+                if m:
+                    return int(m.group(1).replace(",", "")), \
+                        "{} serve.log".format(src)
     if cell in POOL_FACTS:
         return POOL_FACTS[cell]
     return None, ""

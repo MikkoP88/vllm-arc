@@ -7,12 +7,12 @@
 | Precision | MXFP4 W4A16 (online, bf16 base checkpoint) |
 | Accelerators | 2x Intel Arc Pro B70 (BMG-G31, 32 GB each, 64 GB total), TP2 |
 | Host RAM | 64 GB (close-out F posture: --shm-size 16g, 16 GB LMCache CPU tier) |
-| Engine | vLLM v0.30.0 — vllm-arc fork, image v0.30.0-b70-cert28, XPU graphs |
+| Engine | vLLM v0.30.0 — vllm-arc fork, image v0.30.0-b70-cert31, XPU graphs |
 | KV cache dtype | fp8_e4m3 |
 | Speculative decoding | disabled |
 | Max model len | 262144 |
-| KV pool (this boot) | 708,277 tokens (r240b posture) |
-| Date | 2026-11-25 |
+| KV pool (this boot) | 708,277 tokens (r287 serve.log) |
+| Date | 2026-11-29 |
 | Cell outcome | FACES_OK |
 
 ## Executive summary
@@ -26,7 +26,8 @@ Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output
 | Metric | Result |
 |---|---|
 | Generation speed, single request | 36.9 tok/s (1K) → 26.6 tok/s (128K) |
-| TTFT, single request | 1.54 (1K) → 106.6 (128K) |
+| TTFT, single request | 6.74 (1K) → 106.6 (128K) |
+| TTFT warm (prefix-cached twin) | 0.41 (1K) → 1.90 (128K) — re-sent byte-identical prompts, cache-hit-proved |
 | Peak per-user speed (solo) | **36.9 tok/s** @ 1K ctx (fast) |
 | Peak system throughput | **225 tok/s** @ 8 concurrent, 1K ctx — ≈ 808.22 K tokens/hour |
 | Throughput scaling (1 → 8, 1K ctx) | 6.1x (76% of ideal linear) |
@@ -78,7 +79,7 @@ The streaming rate each user experiences. As concurrency rises, per-user speed f
 |---|---|---|---|---|---|
 | 1024 (1K) | 36.9 | fast | 37.7 | 30.4 | fast |
 | 8192 (8K) | 36.8 | fast | 36.8 | 22.4 | acceptable |
-| 32768 (32K) | 34.3 | fast | 34.0 | 10.5 | slow |
+| 32768 (32K) | 34.2 | fast | 34.0 | 10.5 | slow |
 | 65536 (64K) | 31.4 | fast | 31.2 | 6.4 | slow |
 | 131072 (128K) | 26.6 | fast | 27.0 | - | - |
 
@@ -111,13 +112,13 @@ Solo speed spans **26.6–36.9 tok/s** (128K to 1K context); at concurrency 8 th
 
 Time from request submission to the first streamed token — the primary responsiveness metric. Client-side on the rig loopback, it decomposes into queue wait (rising with concurrency) and prefill (rising with context); the technical analysis below separates the two.
 
-| Context | Solo (s) | class | @ conc 8 mean (s) | @ conc 8 worst (s) | class |
-|---|---|---|---|---|---|
-| 1024 (1K) | 1.54 | responsive | 1.64 | 1.80 | responsive |
-| 8192 (8K) | 4.34 | noticeable | 17.2 | 26.3 | frustrating |
-| 32768 (32K) | 17.6 | frustrating | 75.8 | 127.1 | frustrating |
-| 65536 (64K) | 40.8 | frustrating | 173.4 | 301.6 | frustrating |
-| 131072 (128K) | 106.6 | frustrating | - | - | - |
+| Context | Solo (s) | class | Warm (s) | proof | @ conc 8 mean (s) | @ conc 8 worst (s) | class |
+|---|---|---|---|---|---|---|---|
+| 1024 (1K) | 6.74 | slow | 0.41 | hit | 1.64 | 1.80 | responsive |
+| 8192 (8K) | 4.31 | noticeable | 0.47 | hit | 17.2 | 26.3 | frustrating |
+| 32768 (32K) | 17.6 | frustrating | 0.71 | hit | 75.8 | 127.1 | frustrating |
+| 65536 (64K) | 40.7 | frustrating | 1.10 | hit | 173.4 | 301.6 | frustrating |
+| 131072 (128K) | 106.6 | frustrating | 1.90 | hit | - | - | - |
 
 ### How responsive is this?
 
@@ -129,11 +130,11 @@ Time from request submission to the first streamed token — the primary respons
 | 5-10 s | Feels slow; acceptable at higher context |
 | > 10 s | Can be frustrating; users may retry or abandon |
 
-> **Caching note.** Every face uses a unique seeded-random prompt — a deliberate cold prefill, the worst case. The certified posture runs prefix caching (LMCache): in production, incremental conversations pay TTFT only for new tokens, which is dramatically faster than these numbers.
+> **Caching note — measured.** Every cold face uses a unique seeded-random prompt (a deliberate full prefill, the worst case); the **Warm** column is its byte-identical re-send on the same boot — TTFT with the prompt KV served from the prefix cache, the production incremental-conversation path. The `proof` column is the face's own /metrics counter delta (`hit` = cached tokens served, banked in every face JSON).
 
-![TTFT vs context length (solo) — MXFP4 W4A16, no MTP](charts/qwen3.8-27b-mxfp4-k0_ttft.svg)
+![TTFT vs context length (solo) — MXFP4 W4A16, no MTP — gold cold; warm = the byte-identical prefix-cached re-send](charts/qwen3.8-27b-mxfp4-k0_ttft.svg)
 
-<i>TTFT vs context length (solo) — MXFP4 W4A16, no MTP</i>
+<i>TTFT vs context length (solo) — MXFP4 W4A16, no MTP — gold cold; warm = the byte-identical prefix-cached re-send</i>
 
 ![TTFT vs context length, one line per concurrency — MXFP4 W4A16, no MTP](charts/qwen3.8-27b-mxfp4-k0_ttft_ctx.svg)
 
@@ -202,7 +203,7 @@ Offline summarization / extraction at the largest measured context. Turnaround m
 
 ### KV pool (the whole-pool bound)
 
-This boot exposed a KV pool of **708,277 tokens** (r240b posture). A session occupies ctx + 664 (output + scheduler slack), so the pool holds:
+This boot exposed a KV pool of **708,277 tokens** (r287 serve.log). A session occupies ctx + 664 (output + scheduler slack), so the pool holds:
 
 | Context | Pool capacity (sessions) | Measured green @ conc | c8 fully resident? |
 |---|---|---|---|
@@ -280,13 +281,13 @@ Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the
 
 ### Context sweep (solo, temperature 0.0)
 
-| Context | TTFT (s) | Prefill (tok/s) | Decode (tok/s) | Tok/step | ITL p50 (ms) | ITL p90 (ms) | ITL p99 (ms) | Decode @ t1.0 (tok/s) |
-|---|---|---|---|---|---|---|---|---|
-| 1024 (1K) | 1.54 | 664 | 36.9 | 1.00 | 26.7 | 26.9 | 30.5 | 36.8 |
-| 8192 (8K) | 4.34 | 1,886 | 36.8 | 1.00 | 27.2 | 27.2 | 27.8 | 36.0 |
-| 32768 (32K) | 17.62 | 1,859 | 34.3 | 1.00 | 29.2 | 29.2 | 29.6 | 33.3 |
-| 65536 (64K) | 40.79 | 1,607 | 31.4 | 1.00 | 31.9 | 32.0 | 32.4 | 30.7 |
-| 131072 (128K) | 106.64 | 1,229 | 26.6 | 1.00 | 37.3 | 37.4 | 37.9 | 26.6 |
+| Context | TTFT (s) | TTFT warm (s) | Prefill (tok/s) | Decode (tok/s) | Tok/step | ITL p50 (ms) | ITL p90 (ms) | ITL p99 (ms) | Decode @ t1.0 (tok/s) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1024 (1K) | 6.74 | 0.41 | 152 | 36.9 | 1.00 | 26.7 | 26.9 | 30.5 | 36.8 |
+| 8192 (8K) | 4.31 | 0.47 | 1,902 | 36.8 | 1.00 | 27.2 | 27.3 | 27.6 | 36.0 |
+| 32768 (32K) | 17.58 | 0.71 | 1,864 | 34.2 | 1.00 | 29.2 | 29.3 | 29.6 | 33.3 |
+| 65536 (64K) | 40.75 | 1.10 | 1,608 | 31.4 | 1.00 | 31.9 | 32.0 | 32.2 | 30.7 |
+| 131072 (128K) | 106.58 | 1.90 | 1,230 | 26.6 | 1.00 | 37.3 | 37.4 | 38.0 | 26.6 |
 
 ### Concurrency sweep — 1024 (1K) context (temperature 0.0)
 
@@ -342,11 +343,11 @@ Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the
 
 ## Configuration (copy & run on your own hardware)
 
-### Validated invocation (what the gate ran, byte-exact)
+### Validated invocation (skin-law corrected)
 
 ```bash
-# image vllm-arc:v0.30.0-b70-cert28 ; 2026-11-25 ; TP2 on 2x Arc Pro B70
-ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 ARC_NAME=arc-b70 \
+# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-29 ; TP2 on 2x Arc Pro B70
+ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
   ARC_MODEL=/models/qwen3.8-27b ARC_SERVED=qwen3.8-27b ARC_QUANTCFG={"ignore":["*visual*","*linear_attn*","mtp.fc"]} ARC_GMU=0.85 ARC_GRAPH=1 ARC_LMC=1 ARC_FP8=0 ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_SPEC=0 \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
 ```
@@ -362,7 +363,7 @@ docker run -d --name arc-b70 \
   -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \
   -v ./inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c 'sleep infinity'
+  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
 
 # 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]
 export PYTHONHASHSEED=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=300 ZE_AFFINITY_MASK=0,1
@@ -394,7 +395,7 @@ exec vllm serve --model /models/target \
 
 - Context lengths: 1K, 8K, 32K, 64K, 128K tokens (prompt + template) — the full ladder this report covers, annex rungs included. Solo faces: concurrency 1, 600 output tokens, `ignore_eos`.
 - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
-- Prompts: seeded random-token contexts, unique per face and per request slot (`p138_face.py` / `p139_conc.py`, tag-seeded) — every face is a cold prefill (no prompt-cache hits).
+- Prompts: seeded random-token contexts, unique per face and per request slot (`p138_face.py` / `p139_conc.py`, tag-seeded) — every GOLD face is a cold prefill (no prefix-cache hits); the WARM twins are the byte-identical re-sends that measure the prefix-cached path (hit-proved by the /metrics counter deltas banked in each face JSON).
 - Client-side timing on the rig loopback; TTFT includes the full engine prefill window (at c=1 queue wait ~0; at c=N the TTFT spread IS the queue+prefill stagger).
 
 ## Notes
@@ -403,4 +404,4 @@ exec vllm serve --model /models/target \
 - The r240b 1K t0.0 face runs first after the boot warmup at a cold spec-verify batch shape — its acceptance (2.8 tok/step) sits below the family norm (3.8 at 8K); the 8K/32K faces are the steady reference. Temperature comparisons are within-harness (r240 sweep vs r240b faces, both reported).
 - Prefill rate is the client-observed ctx/TTFT; the engine-side device rate (P6.36 decomposition) is ~2.1–2.9k tok/s at fp8 — the client view includes chunk drain and the decode-transition tail.
 - Metric definitions, UX bands, use-case thresholds and the honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).
-- Banks: `results/2026-11-24-p647-r240-reports/` (solo + temperature faces, r240) and `results/2026-11-24-p647-r240b-conc/` (concurrency faces, r240b); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.
+- Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins, per-boot master env census), `results/2026-11-24-p647-r240-reports/` (r240 solo + temperature faces), `results/2026-11-24-p647-r240b-conc/`, `results/2026-11-25-p647-r241-mxkv-lmcfree/` (concurrency faces, cert28-era pending the r288 conc battery); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.

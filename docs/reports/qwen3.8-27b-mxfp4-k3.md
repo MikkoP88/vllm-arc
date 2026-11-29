@@ -7,41 +7,13 @@
 | Precision | MXFP4 W4A16 (online, bf16 base checkpoint) |
 | Accelerators | 2x Intel Arc Pro B70 (BMG-G31, 32 GB each, 64 GB total), TP2 |
 | Host RAM | 64 GB (close-out F posture: --shm-size 16g, 16 GB LMCache CPU tier) |
-| Engine | vLLM v0.30.0 — vllm-arc fork, image v0.30.0-b70-cert28, XPU graphs |
+| Engine | vLLM v0.30.0 — vllm-arc fork, image v0.30.0-b70-cert31, XPU graphs |
 | KV cache dtype | fp8_e4m3 |
 | Speculative decoding | MTP k3, probabilistic drafting |
 | Max model len | 262144 |
-| KV pool (this boot) | 599,525 tokens (r240b posture) |
-| Date | 2026-11-25 |
+| KV pool (this boot) | 599,525 tokens (r287 serve.log) |
+| Date | 2026-11-29 |
 | Cell outcome | FACES_OK |
-
-## Record faces on cert31 (2026-11-29, the r286 refresh)
-
-The record lanes re-measured on the **certified release
-`v0.30.0-b70-cert31`** (bank `results/2026-11-29-p649-r286-qwen-record/`,
-cell q43: online mxfp4 W4A16, cold faces, unique seeded prompts,
-temperature 0.0, MTP k3, LMCache on, per-face zero-hit prefix-cache
-proofs `0/N`). The tables below are the cert31 record values; the
-concurrency/UX sections of this report remain the 2026-11-25 (cert28)
-measurements until the r287 completion battery regenerates the full
-tree with gold + warm twins at every rung.
-
-| Context | Solo decode (tok/s) | ITL p50 (ms) | TTFT cold (s) |
-|---|---|---|---|
-| 1K | 77.0 | 36.49 | 15.92 * |
-| 8K | 103.3 | 37.23 | 3.95 |
-| 32K | 98.6 | 39.47 | 18.10 |
-| 64K | 89.5 | 42.45 | 41.62 |
-| 128K | 80.0 | 48.28 | 110.97 |
-
-\* first face after boot on the cold ladder — carries the engine's
-residual JIT warmup; the 8K face on the same boot shows the warmed
-TTFT baseline (3.95 s). **The cert31 finding: the W4A16 online lane
-decodes faster than checkpoint fp8 at every rung** (ITL p50
-36.49-48.28 ms vs the fp8-k3 lane's 39.68-51.43 ms on identical
-rungs, ~8-9% at 32K) and sustains 80.0 tok/s at 128K vs fp8's 74.4 —
-the mxfp4 weight-quant lane is the faster server at every context
-step on cert31.
 
 ## Executive summary
 
@@ -53,9 +25,10 @@ Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output
 
 | Metric | Result |
 |---|---|
-| Generation speed, single request | 77.8 tok/s (1K) → 79.9 tok/s (128K) |
-| TTFT, single request | 0.87 (1K) → 110.7 (128K) |
-| Peak per-user speed (solo) | **103.2 tok/s** @ 8K ctx (**very fast**) |
+| Generation speed, single request | 77.0 tok/s (1K) → 79.8 tok/s (128K) |
+| TTFT, single request | 16.1 (1K) → 110.9 (128K) |
+| TTFT warm (prefix-cached twin) | 0.65 (1K) → 2.74 (128K) — re-sent byte-identical prompts, cache-hit-proved |
+| Peak per-user speed (solo) | **103.4 tok/s** @ 8K ctx (**very fast**) |
 | Peak system throughput | **379 tok/s** @ 8 concurrent, 1K ctx — ≈ 1.37 M tokens/hour |
 | Throughput scaling (1 → 8, 1K ctx) | 4.1x (52% of ideal linear) |
 | Interactive chat capacity (8K) | ~2 concurrent requests (estimated between the measured 2 and 3 points) |
@@ -104,11 +77,11 @@ The streaming rate each user experiences. As concurrency rises, per-user speed f
 
 | Context | Solo (tok/s) | class | Best @ conc (tok/s) | @ conc 8 (tok/s) | class |
 |---|---|---|---|---|---|
-| 1024 (1K) | 77.8 | **very fast** | 98.6 | 63.7 | **very fast** |
-| 8192 (8K) | 103.2 | **very fast** | 102.7 | 37.8 | fast |
-| 32768 (32K) | 98.4 | **very fast** | 97.6 | 15.4 | acceptable |
-| 65536 (64K) | 89.4 | **very fast** | 87.1 | 9.2 | slow |
-| 131072 (128K) | 79.9 | **very fast** | 82.8 | - | - |
+| 1024 (1K) | 77.0 | **very fast** | 98.6 | 63.7 | **very fast** |
+| 8192 (8K) | 103.4 | **very fast** | 102.7 | 37.8 | fast |
+| 32768 (32K) | 98.6 | **very fast** | 97.6 | 15.4 | acceptable |
+| 65536 (64K) | 89.6 | **very fast** | 87.1 | 9.2 | slow |
+| 131072 (128K) | 79.8 | **very fast** | 82.8 | - | - |
 
 ### How fast is this?
 
@@ -119,7 +92,7 @@ The streaming rate each user experiences. As concurrency rises, per-user speed f
 | 25-50 tok/s | Fast - exceeds reading speed |
 | >= 50 tok/s | Very fast - text appears nearly instantly |
 
-Solo speed spans **77.8–103.2 tok/s** (1K to 8K context); at concurrency 8 the floor is 9.2 tok/s (64K ctx).
+Solo speed spans **77.0–103.4 tok/s** (1K to 8K context); at concurrency 8 the floor is 9.2 tok/s (64K ctx).
 
 ![Per-user decode speed vs context length (solo) — MXFP4 W4A16, MTP k3](charts/qwen3.8-27b-mxfp4-k3_decode.svg)
 
@@ -139,13 +112,13 @@ Solo speed spans **77.8–103.2 tok/s** (1K to 8K context); at concurrency 8 the
 
 Time from request submission to the first streamed token — the primary responsiveness metric. Client-side on the rig loopback, it decomposes into queue wait (rising with concurrency) and prefill (rising with context); the technical analysis below separates the two.
 
-| Context | Solo (s) | class | @ conc 8 mean (s) | @ conc 8 worst (s) | class |
-|---|---|---|---|---|---|
-| 1024 (1K) | 0.87 | responsive | 1.70 | 1.87 | responsive |
-| 8192 (8K) | 3.99 | noticeable | 18.4 | 28.6 | frustrating |
-| 32768 (32K) | 18.1 | frustrating | 79.1 | 135.0 | frustrating |
-| 65536 (64K) | 41.6 | frustrating | 185.5 | 330.1 | frustrating |
-| 131072 (128K) | 110.7 | frustrating | - | - | - |
+| Context | Solo (s) | class | Warm (s) | proof | @ conc 8 mean (s) | @ conc 8 worst (s) | class |
+|---|---|---|---|---|---|---|---|
+| 1024 (1K) | 16.1 | frustrating | 0.65 | hit | 1.70 | 1.87 | responsive |
+| 8192 (8K) | 3.95 | noticeable | 0.85 | hit | 18.4 | 28.6 | frustrating |
+| 32768 (32K) | 18.1 | frustrating | 1.16 | hit | 79.1 | 135.0 | frustrating |
+| 65536 (64K) | 41.6 | frustrating | 1.64 | hit | 185.5 | 330.1 | frustrating |
+| 131072 (128K) | 110.9 | frustrating | 2.74 | hit | - | - | - |
 
 ### How responsive is this?
 
@@ -157,11 +130,11 @@ Time from request submission to the first streamed token — the primary respons
 | 5-10 s | Feels slow; acceptable at higher context |
 | > 10 s | Can be frustrating; users may retry or abandon |
 
-> **Caching note.** Every face uses a unique seeded-random prompt — a deliberate cold prefill, the worst case. The certified posture runs prefix caching (LMCache): in production, incremental conversations pay TTFT only for new tokens, which is dramatically faster than these numbers.
+> **Caching note — measured.** Every cold face uses a unique seeded-random prompt (a deliberate full prefill, the worst case); the **Warm** column is its byte-identical re-send on the same boot — TTFT with the prompt KV served from the prefix cache, the production incremental-conversation path. The `proof` column is the face's own /metrics counter delta (`hit` = cached tokens served, banked in every face JSON).
 
-![TTFT vs context length (solo) — MXFP4 W4A16, MTP k3](charts/qwen3.8-27b-mxfp4-k3_ttft.svg)
+![TTFT vs context length (solo) — MXFP4 W4A16, MTP k3 — gold cold; warm = the byte-identical prefix-cached re-send](charts/qwen3.8-27b-mxfp4-k3_ttft.svg)
 
-<i>TTFT vs context length (solo) — MXFP4 W4A16, MTP k3</i>
+<i>TTFT vs context length (solo) — MXFP4 W4A16, MTP k3 — gold cold; warm = the byte-identical prefix-cached re-send</i>
 
 ![TTFT vs context length, one line per concurrency — MXFP4 W4A16, MTP k3](charts/qwen3.8-27b-mxfp4-k3_ttft_ctx.svg)
 
@@ -230,7 +203,7 @@ Offline summarization / extraction at the largest measured context. Turnaround m
 
 ### KV pool (the whole-pool bound)
 
-This boot exposed a KV pool of **599,525 tokens** (r240b posture). A session occupies ctx + 664 (output + scheduler slack), so the pool holds:
+This boot exposed a KV pool of **599,525 tokens** (r287 serve.log). A session occupies ctx + 664 (output + scheduler slack), so the pool holds:
 
 | Context | Pool capacity (sessions) | Measured green @ conc | c8 fully resident? |
 |---|---|---|---|
@@ -304,18 +277,18 @@ Higher sampling temperature lowers draft acceptance (tok/step falls), so decode 
 
 | Temp | TTFT (s) | Decode (tok/s) | Tok/step | ITL p50 (ms) | ITL p90 (ms) |
 |---|---|---|---|---|---|
-| 0.0 | 3.89 | 103.6 | 3.90 | 37.3 | 37.3 |
-| 0.2 | 3.91 | 100.2 | 3.85 | 37.9 | 38.1 |
-| 0.4 | 3.89 | 100.6 | 3.85 | 37.9 | 38.0 |
-| 0.6 | 3.88 | 98.9 | 3.95 | 37.9 | 38.0 |
-| 0.8 | 3.87 | 73.4 | 2.80 | 37.9 | 38.0 |
-| 1.0 | 3.88 | 92.2 | 3.53 | 37.9 | 38.0 |
+| 0.0 | 3.87 | 103.8 | 3.90 | 37.2 | 37.3 |
+| 0.2 | 3.87 | 100.3 | 3.85 | 37.9 | 38.0 |
+| 0.4 | 3.86 | 102.7 | 3.92 | 37.9 | 38.0 |
+| 0.6 | 3.86 | 103.3 | 3.95 | 37.9 | 38.0 |
+| 0.8 | 3.84 | 73.8 | 2.82 | 37.9 | 38.0 |
+| 1.0 | 3.86 | 79.4 | 3.03 | 37.9 | 38.0 |
 
 ![Decode speed by sampling temperature — MTP k3](charts/qwen3.8-27b-mxfp4-k3_temp_decode.svg)
 
 <i>Decode speed by sampling temperature — MTP k3</i>
 
-*Interpretation:* decode falls 11% from t0.0 (103.6 tok/s, 3.90 tok/step) to t1.0 (92.2 tok/s, 3.53 tok/step) — hotter sampling lowers draft acceptance, so fewer speculative tokens ride each step; the target distribution stays exact at every temperature.
+*Interpretation:* decode falls 24% from t0.0 (103.8 tok/s, 3.90 tok/step) to t1.0 (79.4 tok/s, 3.03 tok/step) — hotter sampling lowers draft acceptance, so fewer speculative tokens ride each step; the target distribution stays exact at every temperature.
 
 ### Temperature 0.0 vs 1.0 (per context)
 
@@ -327,13 +300,13 @@ Higher sampling temperature lowers draft acceptance (tok/step falls), so decode 
 
 ### Context sweep (solo, temperature 0.0)
 
-| Context | TTFT (s) | Prefill (tok/s) | Decode (tok/s) | Tok/step | ITL p50 (ms) | ITL p90 (ms) | ITL p99 (ms) | Decode @ t1.0 (tok/s) |
-|---|---|---|---|---|---|---|---|---|
-| 1024 (1K) | 0.87 | 1,172 | 77.8 | 2.83 | 36.5 | 36.7 | 37.0 | 99.1 |
-| 8192 (8K) | 3.99 | 2,051 | 103.2 | 3.90 | 37.2 | 37.3 | 58.1 | 88.3 |
-| 32768 (32K) | 18.14 | 1,806 | 98.4 | 3.87 | 39.5 | 39.5 | 42.5 | 70.0 |
-| 65536 (64K) | 41.57 | 1,577 | 89.4 | 3.80 | 42.5 | 42.5 | 45.8 | 62.6 |
-| 131072 (128K) | 110.74 | 1,184 | 79.9 | 3.82 | 48.3 | 48.5 | 61.4 | 72.7 |
+| Context | TTFT (s) | TTFT warm (s) | Prefill (tok/s) | Decode (tok/s) | Tok/step | ITL p50 (ms) | ITL p90 (ms) | ITL p99 (ms) | Decode @ t1.0 (tok/s) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1024 (1K) | 16.14 | 0.65 | 63 | 77.0 | 2.80 | 36.5 | 36.7 | 37.4 | 99.1 |
+| 8192 (8K) | 3.95 | 0.85 | 2,076 | 103.4 | 3.90 | 37.2 | 37.3 | 56.9 | 88.3 |
+| 32768 (32K) | 18.08 | 1.16 | 1,812 | 98.6 | 3.87 | 39.5 | 39.5 | 42.7 | 70.0 |
+| 65536 (64K) | 41.60 | 1.64 | 1,575 | 89.6 | 3.80 | 42.5 | 42.5 | 47.5 | 62.6 |
+| 131072 (128K) | 110.91 | 2.74 | 1,182 | 79.8 | 3.82 | 48.3 | 48.5 | 61.5 | 72.7 |
 
 ### Concurrency sweep — 1024 (1K) context (temperature 0.0)
 
@@ -388,11 +361,11 @@ Higher sampling temperature lowers draft acceptance (tok/step falls), so decode 
 
 ## Configuration (copy & run on your own hardware)
 
-### Validated invocation (what the gate ran, byte-exact)
+### Validated invocation (skin-law corrected)
 
 ```bash
-# image vllm-arc:v0.30.0-b70-cert28 ; 2026-11-25 ; TP2 on 2x Arc Pro B70
-ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 ARC_NAME=arc-b70 \
+# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-29 ; TP2 on 2x Arc Pro B70
+ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
   ARC_MODEL=/models/qwen3.8-27b ARC_SERVED=qwen3.8-27b ARC_QUANTCFG={"ignore":["*visual*","*linear_attn*","mtp.fc"]} ARC_GMU=0.85 ARC_GRAPH=1 ARC_LMC=1 ARC_FP8=0 ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_SPEC=3 \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
 ```
@@ -408,7 +381,7 @@ docker run -d --name arc-b70 \
   -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \
   -v ./inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c 'sleep infinity'
+  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
 
 # 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]
 export PYTHONHASHSEED=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=300 ZE_AFFINITY_MASK=0,1
@@ -442,7 +415,7 @@ exec vllm serve --model /models/target \
 - Context lengths: 1K, 8K, 32K, 64K, 128K tokens (prompt + template) — the full ladder this report covers, annex rungs included. Solo faces: concurrency 1, 600 output tokens, `ignore_eos`.
 - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
 - Temperature sweep (MTP acceptance): 0.0, 0.2, 0.4, 0.6, 0.8, 1.0 at 8K context.
-- Prompts: seeded random-token contexts, unique per face and per request slot (`p138_face.py` / `p139_conc.py`, tag-seeded) — every face is a cold prefill (no prompt-cache hits).
+- Prompts: seeded random-token contexts, unique per face and per request slot (`p138_face.py` / `p139_conc.py`, tag-seeded) — every GOLD face is a cold prefill (no prefix-cache hits); the WARM twins are the byte-identical re-sends that measure the prefix-cached path (hit-proved by the /metrics counter deltas banked in each face JSON).
 - Client-side timing on the rig loopback; TTFT includes the full engine prefill window (at c=1 queue wait ~0; at c=N the TTFT spread IS the queue+prefill stagger).
 
 ## Notes
@@ -451,4 +424,4 @@ exec vllm serve --model /models/target \
 - The r240b 1K t0.0 face runs first after the boot warmup at a cold spec-verify batch shape — its acceptance (2.8 tok/step) sits below the family norm (3.8 at 8K); the 8K/32K faces are the steady reference. Temperature comparisons are within-harness (r240 sweep vs r240b faces, both reported).
 - Prefill rate is the client-observed ctx/TTFT; the engine-side device rate (P6.36 decomposition) is ~2.1–2.9k tok/s at fp8 — the client view includes chunk drain and the decode-transition tail.
 - Metric definitions, UX bands, use-case thresholds and the honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).
-- Banks: `results/2026-11-24-p647-r240-reports/` (solo + temperature faces, r240) and `results/2026-11-24-p647-r240b-conc/` (concurrency faces, r240b); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.
+- Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins, per-boot master env census), `results/2026-11-24-p647-r240-reports/` (r240 solo + temperature faces), `results/2026-11-24-p647-r240b-conc/`, `results/2026-11-25-p647-r241-mxkv-lmcfree/` (concurrency faces, cert28-era pending the r288 conc battery); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.

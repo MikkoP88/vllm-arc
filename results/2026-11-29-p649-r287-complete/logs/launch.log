@@ -1,0 +1,224 @@
+R287_BEGIN 2026-11-29T16:31:31Z image=vllm-arc:v0.30.0-b70-cert31 bank=/root/build/p647/r287_complete
+=== [qf3] boot 16:31:48 ===
+[qf3] census pid=13 src=master-proctitle vars=26
+[qf3] c1024 cold=ok
+[qf3] c1024 warm=ok
+[qf3] c8192 cold=ok
+[qf3] c8192 warm=ok
+[qf3] c32768 cold=ok
+[qf3] c32768 warm=ok
+[qf3] c65536 cold=ok
+[qf3] c65536 warm=ok
+[qf3] c131072 cold=ok
+[qf3] c131072 warm=ok
+[qf3] t0.0 ok
+[qf3] t0.2 ok
+[qf3] t0.4 ok
+[qf3] t0.6 ok
+[qf3] t0.8 ok
+[qf3] t1.0 ok
+R287_CELL_DONE qf3 faces_ok=16/16
+=== [qf0] boot 16:50:50 ===
+[qf0] census pid=13 src=master-proctitle vars=26
+[qf0] c1024 cold=ok
+[qf0] c1024 warm=ok
+[qf0] c8192 cold=ok
+[qf0] c8192 warm=ok
+[qf0] c32768 cold=ok
+[qf0] c32768 warm=ok
+[qf0] c65536 cold=ok
+[qf0] c65536 warm=ok
+[qf0] c131072 cold=ok
+[qf0] c131072 warm=ok
+R287_CELL_DONE qf0 faces_ok=10/10
+=== [q43] boot 17:08:41 ===
+[q43] census pid=13 src=master-proctitle vars=26
+[q43] c1024 cold=ok
+[q43] c1024 warm=ok
+[q43] c8192 cold=ok
+[q43] c8192 warm=ok
+[q43] c32768 cold=ok
+[q43] c32768 warm=ok
+[q43] c65536 cold=ok
+[q43] c65536 warm=ok
+[q43] c131072 cold=ok
+[q43] c131072 warm=ok
+[q43] t0.0 ok
+[q43] t0.2 ok
+[q43] t0.4 ok
+[q43] t0.6 ok
+[q43] t0.8 ok
+[q43] t1.0 ok
+R287_CELL_DONE q43 faces_ok=16/16
+=== [q40] boot 17:27:45 ===
+[q40] census pid=13 src=master-proctitle vars=26
+[q40] c1024 cold=ok
+[q40] c1024 warm=ok
+[q40] c8192 cold=ok
+[q40] c8192 warm=ok
+[q40] c32768 cold=ok
+[q40] c32768 warm=ok
+[q40] c65536 cold=ok
+[q40] c65536 warm=ok
+[q40] c131072 cold=ok
+[q40] c131072 warm=ok
+R287_CELL_DONE q40 faces_ok=10/10
+=== [q83] boot 17:45:46 ===
+[q83] census pid=13 src=master-proctitle vars=25
+[q83] c1024 cold=ok
+[q83] c1024 warm=ok
+[q83] c8192 cold=ok
+[q83] c8192 warm=ok
+[q83] c32768 cold=ok
+[q83] c32768 warm=ok
+[q83] c65536 cold=ok
+[q83] c65536 warm=ok
+[q83] c131072 cold=ok
+[q83] c131072 warm=ok
+[q83] t0.0 ok
+[q83] t0.2 ok
+[q83] t0.4 ok
+[q83] t0.6 ok
+[q83] t0.8 ok
+[q83] t1.0 ok
+R287_CELL_DONE q83 faces_ok=16/16
+=== [q80] boot 18:04:50 ===
+[q80] census pid=13 src=master-proctitle vars=25
+[q80] c1024 cold=ok
+[q80] c1024 warm=ok
+[q80] c8192 cold=ok
+[q80] c8192 warm=ok
+[q80] c32768 cold=ok
+[q80] c32768 warm=ok
+[q80] c65536 cold=ok
+[q80] c65536 warm=ok
+[q80] c131072 cold=ok
+[q80] c131072 warm=ok
+R287_CELL_DONE q80 faces_ok=10/10
+=== [kvm4] boot 18:23:31 ===
+[kvm4] census pid=13 src=master-proctitle vars=17
+[kvm4] c1024 cold=ok
+[kvm4] c1024 warm=ok
+[kvm4] c8192 cold=ok
+[kvm4] c8192 warm=ok
+[kvm4] c32768 cold=ok
+[kvm4] c32768 warm=ok
+[kvm4] c65536 cold=ok
+[kvm4] c65536 warm=ok
+[kvm4] c131072 cold=ok
+[kvm4] c131072 warm=ok
+R287_CELL_DONE kvm4 faces_ok=10/10
+=== [kvm8] boot 18:35:15 ===
+[kvm8] census pid=13 src=master-proctitle vars=17
+[kvm8] c1024 cold=ok
+[kvm8] c1024 warm=ok
+[kvm8] c8192 cold=ok
+[kvm8] c8192 warm=ok
+[kvm8] c32768 cold=ok
+[kvm8] c32768 warm=ok
+[kvm8] c65536 cold=ok
+[kvm8] c65536 warm=ok
+[kvm8] c131072 cold=ok
+[kvm8] c131072 warm=ok
+R287_CELL_DONE kvm8 faces_ok=10/10
+=== [kvmk] boot 18:47:09 ===
+[kvmk] census pid=13 src=master-proctitle vars=17
+[kvmk] c1024 cold=ok
+[kvmk] c1024 warm=ok
+[kvmk] c8192 cold=ok
+[kvmk] c8192 warm=ok
+[kvmk] c32768 cold=ok
+[kvmk] c32768 warm=ok
+[kvmk] c65536 cold=ok
+[kvmk] c65536 warm=ok
+[kvmk] c131072 cold=ok
+[kvmk] c131072 warm=ok
+R287_CELL_DONE kvmk faces_ok=10/10
+=== [gf8] boot 18:59:03 ===
+[gf8] census pid=13 src=master-proctitle vars=15
+[gf8] c1024 cold=ok
+[gf8] c1024 warm=ok
+[gf8] c8192 cold=ok
+[gf8] c8192 warm=ok
+[gf8] c32768 cold=ok
+[gf8] c32768 warm=ok
+R287_CELL_DONE gf8 faces_ok=6/6
+=== [gm8] boot 19:16:10 ===
+[gm8] census pid=13 src=master-proctitle vars=15
+[gm8] c1024 cold=ok
+[gm8] c1024 warm=ok
+[gm8] c8192 cold=ok
+[gm8] c8192 warm=ok
+[gm8] c32768 cold=ok
+[gm8] c32768 warm=ok
+R287_CELL_DONE gm8 faces_ok=6/6
+=== [gm4] boot 19:33:27 ===
+[gm4] census pid=13 src=master-proctitle vars=16
+[gm4] c1024 cold=ok
+[gm4] c1024 warm=ok
+[gm4] c8192 cold=ok
+[gm4] c8192 warm=ok
+[gm4] c32768 cold=ok
+[gm4] c32768 warm=ok
+R287_CELL_DONE gm4 faces_ok=6/6
+=== [gf8x64] boot 19:50:04 ===
+[gf8x64] census pid=13 src=master-proctitle vars=15
+[gf8x64] c65536 cold=ok
+[gf8x64] c65536 warm=ok
+R287_CELL_DONE gf8x64 faces_ok=2/2
+=== [gm8x64] boot 20:05:08 ===
+[gm8x64] census pid=13 src=master-proctitle vars=15
+[gm8x64] c65536 cold=ok
+[gm8x64] c65536 warm=ok
+R287_CELL_DONE gm8x64 faces_ok=2/2
+=== [gm4x] boot 20:20:23 ===
+[gm4x] census pid=13 src=master-proctitle vars=16
+[gm4x] c65536 cold=ok
+[gm4x] c65536 warm=ok
+[gm4x] c131072 cold=ok
+[gm4x] c131072 warm=ok
+R287_CELL_DONE gm4x faces_ok=4/4
+=== [gkv_m4] boot 20:39:31 ===
+[gkv_m4] census pid=13 src=master-proctitle vars=16
+[gkv_m4] c1024 cold=ok
+[gkv_m4] c1024 warm=ok
+[gkv_m4] c8192 cold=ok
+[gkv_m4] c8192 warm=ok
+[gkv_m4] c32768 cold=ok
+[gkv_m4] c32768 warm=ok
+[gkv_m4] c65536 cold=ok
+[gkv_m4] c65536 warm=ok
+[gkv_m4] c131072 cold=ok
+[gkv_m4] c131072 warm=ok
+R287_CELL_DONE gkv_m4 faces_ok=10/10
+=== [gkv_mk] boot 21:01:09 ===
+[gkv_mk] census pid=13 src=master-proctitle vars=16
+[gkv_mk] c1024 cold=ok
+[gkv_mk] c1024 warm=ok
+[gkv_mk] c8192 cold=ok
+[gkv_mk] c8192 warm=ok
+[gkv_mk] c32768 cold=ok
+[gkv_mk] c32768 warm=ok
+[gkv_mk] c65536 cold=ok
+[gkv_mk] c65536 warm=ok
+[gkv_mk] c131072 cold=ok
+[gkv_mk] c131072 warm=ok
+R287_CELL_DONE gkv_mk faces_ok=10/10
+=== [gkv_m8] boot 21:26:10 ===
+[gkv_m8] census pid=13 src=master-proctitle vars=16
+[gkv_m8] c1024 cold=ok
+[gkv_m8] c1024 warm=ok
+[gkv_m8] c8192 cold=ok
+[gkv_m8] c8192 warm=ok
+[gkv_m8] c32768 cold=ok
+[gkv_m8] c32768 warm=ok
+[gkv_m8] c65536 cold=ok
+[gkv_m8] c65536 warm=ok
+R287_CELL_DONE gkv_m8 faces_ok=8/8
+R287_DONE cells=18 faces_ok=162/162 census=18/18 2026-11-29T21:42:25Z
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-11-29T21:42:31Z log=/root/build/logs/w14_restore_20261129_214225/w14_serve_only.out
+W14_HEALTH_OK 2026-11-29T21:46:52Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261129_214225
+W14_RESTORE rc=0 2026-11-29T21:46:58Z log=/root/build/logs/w14_restore_r287.log

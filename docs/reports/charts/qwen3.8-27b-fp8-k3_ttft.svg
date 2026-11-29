@@ -5,12 +5,12 @@
 <text x="76" y="440.0" font-size="11" fill="#667085" text-anchor="end">0.0</text>
 <line x1="84" y1="356.4" x2="816" y2="356.4" stroke="#f0f0f0" stroke-width="1"/>
 <text x="76" y="360.4" font-size="11" fill="#667085" text-anchor="end">25.0</text>
-<line x1="84" y1="276.8" x2="816" y2="276.8" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="280.8" font-size="11" fill="#667085" text-anchor="end">50.0</text>
-<line x1="84" y1="197.3" x2="816" y2="197.3" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="201.3" font-size="11" fill="#667085" text-anchor="end">75.0</text>
-<line x1="84" y1="117.7" x2="816" y2="117.7" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="121.7" font-size="11" fill="#667085" text-anchor="end">100.0</text>
+<line x1="84" y1="276.7" x2="816" y2="276.7" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="280.7" font-size="11" fill="#667085" text-anchor="end">50.0</text>
+<line x1="84" y1="197.1" x2="816" y2="197.1" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="201.1" font-size="11" fill="#667085" text-anchor="end">75.0</text>
+<line x1="84" y1="117.4" x2="816" y2="117.4" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="121.4" font-size="11" fill="#667085" text-anchor="end">100.0</text>
 <line x1="84.0" y1="52" x2="84.0" y2="436" stroke="#f0f0f0" stroke-width="1"/>
 <text x="84.0" y="454" font-size="11" fill="#667085" text-anchor="middle">1K</text>
 <line x1="267.0" y1="52" x2="267.0" y2="436" stroke="#f0f0f0" stroke-width="1"/>
@@ -23,7 +23,7 @@
 <text x="816.0" y="454" font-size="11" fill="#667085" text-anchor="middle">128K</text>
 <line x1="84" y1="436" x2="816" y2="436" stroke="#d0d5dd" stroke-width="1"/>
 <line x1="84" y1="52" x2="84" y2="436" stroke="#d0d5dd" stroke-width="1"/>
-<line x1="84" y1="404.2" x2="816" y2="404.2" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="84" y1="404.1" x2="816" y2="404.1" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="820" y="399.5" font-size="9.5" fill="#667085" font-style="italic">slow</text>
 <line x1="84" y1="420.1" x2="816" y2="420.1" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="820" y="411.0" font-size="9.5" fill="#667085" font-style="italic">noticeable</text>
@@ -31,19 +31,32 @@
 <text x="820" y="422.5" font-size="9.5" fill="#667085" font-style="italic">responsive</text>
 <line x1="84" y1="434.4" x2="816" y2="434.4" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="820" y="434.0" font-size="9.5" fill="#667085" font-style="italic">instant</text>
-<polyline points="84.0,433.3 267.0,422.0 450.0,384.2 633.0,311.7 816.0,99.2" fill="none" stroke="#2563eb" stroke-width="2.4"/>
-<circle cx="84.0" cy="433.3" r="4.4" fill="#2563eb"/>
-<circle cx="267.0" cy="422.0" r="4.4" fill="#2563eb"/>
-<circle cx="450.0" cy="384.2" r="4.4" fill="#2563eb"/>
-<circle cx="633.0" cy="311.7" r="4.4" fill="#2563eb"/>
+<polyline points="84.0,410.3 267.0,422.2 450.0,384.1 633.0,311.8 816.0,99.2" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="84.0" cy="410.3" r="4.4" fill="#2563eb"/>
+<circle cx="267.0" cy="422.2" r="4.4" fill="#2563eb"/>
+<circle cx="450.0" cy="384.1" r="4.4" fill="#2563eb"/>
+<circle cx="633.0" cy="311.8" r="4.4" fill="#2563eb"/>
 <circle cx="816.0" cy="99.2" r="4.4" fill="#2563eb"/>
-<text x="96.2" y="424.3" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">0.8</text>
-<text x="267.0" y="413.0" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">4.4</text>
-<text x="450.0" y="375.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">16.3</text>
-<text x="633.0" y="302.7" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">39.0</text>
-<text x="797.8" y="90.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">105.8</text>
+<polyline points="84.0,433.9 267.0,433.6 450.0,431.4 633.0,430.8 816.0,427.6" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="79.5" y="429.4" width="9" height="9" fill="#dc2626"/>
+<rect x="262.5" y="429.1" width="9" height="9" fill="#dc2626"/>
+<rect x="445.5" y="426.9" width="9" height="9" fill="#dc2626"/>
+<rect x="628.5" y="426.3" width="9" height="9" fill="#dc2626"/>
+<rect x="811.5" y="423.1" width="9" height="9" fill="#dc2626"/>
+<text x="96.2" y="401.3" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">8.1</text>
+<text x="96.2" y="424.9" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">0.7</text>
+<text x="267.0" y="413.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">4.3</text>
+<text x="267.0" y="388.6" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">0.8</text>
+<text x="450.0" y="375.1" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">16.3</text>
+<text x="450.0" y="422.4" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">1.4</text>
+<text x="633.0" y="302.8" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">39.0</text>
+<text x="633.0" y="421.8" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">1.6</text>
+<text x="797.8" y="90.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">105.7</text>
+<text x="803.9" y="418.6" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">2.6</text>
 <line x1="84" y1="494" x2="100" y2="494" stroke="#2563eb" stroke-width="3"/>
 <text x="104" y="498" font-size="11.5" fill="#1d2939">MTP k3</text>
+<line x1="163" y1="494" x2="179" y2="494" stroke="#dc2626" stroke-width="3"/>
+<text x="183" y="498" font-size="11.5" fill="#1d2939">warm (prefix-cached)</text>
 <text x="450" y="470" font-size="12.5" fill="#475467" text-anchor="middle">Context length (tokens)</text>
 <text x="16" y="244" font-size="12.5" fill="#475467" text-anchor="middle" transform="rotate(-90 16 244)">TTFT (s)</text>
 </svg>

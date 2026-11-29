@@ -6,16 +6,16 @@
 | Knob | `ARC_KVDTYPE` in `tools/serve_arc_b70.sh` (default `fp8_e4m3`) → `--kv-cache-dtype` |
 | Menu | fp8_e4m3 · fp8 · auto (fp16 KV) · mxfp4 · mxfp8 · mxk8v4 (MX KV, native) · turboquant_k8v4 · turboquant_4bit_nc · turboquant_k3v4_nc · turboquant_3bit_nc |
 | Faces | r240b: conc {1,2,3,4,8} at 1K/8K/32K per dtype (MX lanes: the {1,2,4,8} grid at every rung 1K/8K/32K/64K/128K + t1.0 solos; the r241 leg re-measures the MX lanes LMC-free and supersedes r240b on those cells); r240: solo faces for fp8/auto/fp8/e5m2 + the MX lanes (qwen) |
-| Engine | vLLM v0.30.0 — vllm-arc v0.30.0-b70-cert28, TP2 |
-| Companion report | Gemma-4-31B: [gemma-4-31b-kv-cache-dtype](gemma-4-31b-kv-cache-dtype.md) — the hd512 decode gap banked on the cert28 measurement image (CLOSED on the current image: all three gemma MX lanes certified since cert31); gemma capacity also rides the W4A16 weights lane |
-| Date | 2026-11-25 |
+| Engine | vLLM v0.30.0 — vllm-arc v0.30.0-b70-cert31, TP2 |
+| Companion report | Gemma-4-31B: [gemma-4-31b-kv-cache-dtype](gemma-4-31b-kv-cache-dtype.md) — the native MX-KV menu does not serve gemma on this image (the hd512 decode gap); gemma capacity rides the W4A16 weights lane |
+| Date | 2026-11-29 |
 
 ## The dtype menu by category
 
 | Category | dtypes | What it is | Serves on qwen (this image) |
 |---|---|---|---|
 | Byte-exact FP8 family | fp8_e4m3 (incumbent), fp8, auto (fp16 KV) | 1- or 2-byte/elem KV with no lossy step; `auto` is fp16 KV and pays the 2-byte law — exactly half the pool | fp8_e4m3, fp8; `auto` refuses at maxlen 262144 (8.73 > 6.78 GiB), serves at 131072 |
-| MX microscaling KV | mxfp4, mxfp8, mxk8v4 | OCP-MX format KV — e2m1/e4m3 data + E8M0 group scales, decoded by the native `mx_paged_decode` path (`ARC_MXKV_NATIVE=1`); trades a slice of decode speed for KV-token capacity per byte | all three, native-certified since cert27 on qwen (both models since cert31; LMC-off posture) |
+| MX microscaling KV | mxfp4, mxfp8, mxk8v4 | OCP-MX format KV — e2m1/e4m3 data + E8M0 group scales, decoded by the native `mx_paged_decode` path (`ARC_MXKV_NATIVE=1`); trades a slice of decode speed for KV-token capacity per byte | all three, native-certified since cert27 (LMC-off posture) |
 | TurboQuant presets | turboquant_k8v4, turboquant_4bit_nc, turboquant_k3v4_nc, turboquant_3bit_nc | Wheel-side lossy KV presets on the same knob (`VLLM_ARC_TQ_SPEC_FIX=1` posture) | all four |
 | Hard refusal | fp8_e5m2 | No e5m2 KV dequant path in esimd FA2 on Xe2 — an engine-level kernel boundary, not a capacity one | refuses at boot |
 
@@ -27,22 +27,24 @@ A dtype that refuses to boot is a valid outcome and is banked as such — two of
 
 The three `mxfp4`/`mxfp8`/`mxk8v4` rows are the P6.47 MX KV lane, native-certified on this image (`ARC_MXKV_NATIVE=1`; the MX postures auto-off LMC by the e2m1-V law): microscaling KV with E8M0 group scales, decoded by the native `mx_paged_decode` path. They trade a slice of decode speed for KV-token capacity per byte — the capacity table below carries the measured pools. Full lane documentation: `docs/PATCHES-arc.md` (the mx_kv family), the P6.47 record in `docs/PERFORMANCE-arc.md`.
 
-| --kv-cache-dtype | Context | TTFT solo (s) | Decode solo (tok/s) | Agg @ c8 (tok/s) | Per-user @ c8 (tok/s) | ITL p50 (ms) | KV pool (tok) | Note |
-|---|---|---|---|---|---|---|---|---|
-| fp8_e4m3 | 8K | 3.06 | 97.2 | 127 | 36.5 | 40.4 | 398,363 | the certified incumbent |
-| fp8_e4m3 | 32K | 15.3 | 92.1 | 34 | 14.7 | 42.5 | 398,363 | the certified incumbent |
-| auto | 8K | 3.75 | 95.6 | - | - | 39.7 | 198,735 | fp16 KV (2 bytes/elem); refuses at max_model_len 262144 (8.73 > 6.78 GiB), measured at 131072 |
-| auto | 32K | 14.7 | 92.3 | - | - | 42.1 | 198,735 | fp16 KV (2 bytes/elem); refuses at max_model_len 262144 (8.73 > 6.78 GiB), measured at 131072 |
-| fp8 | 8K | 4.29 | 94.4 | - | - | 40.5 | 397,470 |  |
-| fp8 | 32K | 16.5 | 91.1 | - | - | 42.7 | 397,470 |  |
-| fp8_e5m2 | 8K | - | - | - | - | - | - | refuses to boot - FA2 has no e5m2 KV path on Xe2 |
-| fp8_e5m2 | 32K | - | - | - | - | - | - | refuses to boot - FA2 has no e5m2 KV path on Xe2 |
-| mxfp4 | 8K | 2.93 | 79.7 | 125 | 29.6 | 48.3 | 721,994 | MX KV: e2m1 data + E8M0 group scales; native decode, LMC off; r240b death at c32768_n4 was posture-confounded (the gate script forced ARC_LMC=1 over the lane -- LMCache storing in the death window, the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241 |
-| mxfp4 | 32K | 13.2 | 63.7 | 36 | 11.5 | 57.9 | 721,994 | MX KV: e2m1 data + E8M0 group scales; native decode, LMC off; r240b death at c32768_n4 was posture-confounded (the gate script forced ARC_LMC=1 over the lane -- LMCache storing in the death window, the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241 |
-| mxfp8 | 8K | 2.93 | 77.8 | 119 | 27.8 | 49.9 | 386,484 | MX KV: e4m3 data + E8M0 group scales; native decode, LMC off; the only packed lane to survive the r240b grid (e4m3-V: the r176 store-tax class, immune to the e2m1-V x LMC kill class) |
-| mxfp8 | 32K | 13.8 | 59.7 | 35 | 10.0 | 64.1 | 386,484 | MX KV: e4m3 data + E8M0 group scales; native decode, LMC off; the only packed lane to survive the r240b grid (e4m3-V: the r176 store-tax class, immune to the e2m1-V x LMC kill class) |
-| mxk8v4 | 8K | 3.02 | 78.8 | 120 | 27.5 | 49.2 | 504,832 | mixed MX KV: e4m3 K + e2m1 V; native decode, LMC off; r240b death at c32768_n4 (DEVICE_LOST) was posture-confounded (ARC_LMC=1 forced -- the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241 |
-| mxk8v4 | 32K | 13.2 | 63.5 | 36 | 10.5 | 61.9 | 504,832 | mixed MX KV: e4m3 K + e2m1 V; native decode, LMC off; r240b death at c32768_n4 (DEVICE_LOST) was posture-confounded (ARC_LMC=1 forced -- the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241 |
+The solo and warm columns of this table are the **r287 completion ladder** — the cert31 re-measurement (gold cold + the byte-identical prefix-cached warm twin, per the completion law); the `@ c8` columns still ride the r241/r240b conc banks (cert28-era) until the r288 conc battery re-measures the grids on the certified image.
+
+| --kv-cache-dtype | Context | TTFT solo (s) | TTFT warm (s) | Decode solo (tok/s) | Agg @ c8 (tok/s) | Per-user @ c8 (tok/s) | ITL p50 (ms) | KV pool (tok) | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| fp8_e4m3 | 8K | 4.33 | 0.77 | 93.0 | 127 | 36.5 | 40.5 | 398,363 | the certified incumbent |
+| fp8_e4m3 | 32K | 16.3 | 1.43 | 91.4 | 34 | 14.7 | 42.7 | 398,363 | the certified incumbent |
+| auto | 8K | 3.75 | - | 95.6 | - | - | 39.7 | 198,735 | fp16 KV (2 bytes/elem); refuses at max_model_len 262144 (8.73 > 6.78 GiB), measured at 131072 |
+| auto | 32K | 14.7 | - | 92.3 | - | - | 42.1 | 198,735 | fp16 KV (2 bytes/elem); refuses at max_model_len 262144 (8.73 > 6.78 GiB), measured at 131072 |
+| fp8 | 8K | 4.29 | - | 94.4 | - | - | 40.5 | 397,470 |  |
+| fp8 | 32K | 16.5 | - | 91.1 | - | - | 42.7 | 397,470 |  |
+| fp8_e5m2 | 8K | - | - | - | - | - | - | - | refuses to boot - FA2 has no e5m2 KV path on Xe2 |
+| fp8_e5m2 | 32K | - | - | - | - | - | - | - | refuses to boot - FA2 has no e5m2 KV path on Xe2 |
+| mxfp4 | 8K | 3.30 | 1.13 | 80.3 | 125 | 29.6 | 49.1 | 721,994 | MX KV: e2m1 data + E8M0 group scales; native decode, LMC off; r240b death at c32768_n4 was posture-confounded (the gate script forced ARC_LMC=1 over the lane -- LMCache storing in the death window, the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241; the r287 completion ladder re-measures all five rungs gold + warm on cert31 |
+| mxfp4 | 32K | 14.1 | 1.46 | 60.5 | 36 | 11.5 | 58.8 | 721,994 | MX KV: e2m1 data + E8M0 group scales; native decode, LMC off; r240b death at c32768_n4 was posture-confounded (the gate script forced ARC_LMC=1 over the lane -- LMCache storing in the death window, the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241; the r287 completion ladder re-measures all five rungs gold + warm on cert31 |
+| mxfp8 | 8K | 4.01 | 0.72 | 76.9 | 119 | 27.8 | 50.7 | 386,484 | MX KV: e4m3 data + E8M0 group scales; native decode, LMC off; the only packed lane to survive the r240b grid (e4m3-V: the r176 store-tax class, immune to the e2m1-V x LMC kill class); the r287 completion ladder re-measures all five rungs gold + warm on cert31 |
+| mxfp8 | 32K | 14.5 | 0.97 | 59.7 | 35 | 10.0 | 65.4 | 386,484 | MX KV: e4m3 data + E8M0 group scales; native decode, LMC off; the only packed lane to survive the r240b grid (e4m3-V: the r176 store-tax class, immune to the e2m1-V x LMC kill class); the r287 completion ladder re-measures all five rungs gold + warm on cert31 |
+| mxk8v4 | 8K | 3.78 | 1.04 | 78.1 | 120 | 27.5 | 49.9 | 504,832 | mixed MX KV: e4m3 K + e2m1 V; native decode, LMC off; r240b death at c32768_n4 (DEVICE_LOST) was posture-confounded (ARC_LMC=1 forced -- the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241; the r287 completion ladder re-measures all five rungs gold + warm on cert31 |
+| mxk8v4 | 32K | 14.4 | 1.19 | 55.8 | 36 | 10.5 | 62.7 | 504,832 | mixed MX KV: e4m3 K + e2m1 V; native decode, LMC off; r240b death at c32768_n4 (DEVICE_LOST) was posture-confounded (ARC_LMC=1 forced -- the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241; the r287 completion ladder re-measures all five rungs gold + warm on cert31 |
 
 ## FP8 versus TurboQuant — the wheel's capacity presets (r240b sweeps)
 
@@ -142,6 +144,8 @@ The wheel's four TurboQuant KV dtypes serve via the same knob; the r240b gate ra
 ## FP8 versus MX KV lanes — the concurrency sweep (r240b, re-measured LMC-free in r241)
 
 Every MX lane swept at concurrency {1,2,4,8} at every context step of the canonical ladder — 1K/8K/32K/64K/128K (fresh boot per lane; one boot serves its whole grid). Outcome (r241, LMC-free): all three lanes serve their full grids — the r240b deaths of mxfp4 and mxk8v4 at the sustained 32K × n4 face were posture-confounded (r240b forced ARC_LMC=1 over the MX cells against the certified posture; LMCache stored in both death windows — the r168 e2m1-V class), re-classified 2026-11-25 and re-measured clean in r241: 68/68 faces, zero LMCache lines, zero tracebacks, every death face alive with full n_ok. A `-` rung below is the pool's KV_CAP point (the grid ends where capacity ends — mxfp4 serves 128K at n1–n4; mxfp8/mxk8v4 at n1–n2), never unmeasured coverage:
+
+> **Era note (r287).** The grids below ride the r241 conc bank (cert28-era). The r287 completion ladder re-measured the SOLO gold + warm ladders on cert31 — the dtype table above carries them; the conc grids on the certified image are the r288 battery's rung.
 
 ### `mxfp4` — qwen fp8 k3 — 1K context
 
@@ -291,6 +295,28 @@ Every MX lane swept at concurrency {1,2,4,8} at every context step of the canoni
 
 <i>MX KV aggregate vs concurrency — qwen fp8 k3 — 128K ctx (a missing bar is a banked refusal, KV_CAP point, or banked engine-death face — never unmeasured coverage)</i>
 
+## The r287 completion ladder — solo gold + warm (cert31)
+
+The completion law re-measured the MX lanes as full SOLO ladders on the certified image: every banked rung as a gold cold face plus its byte-identical prefix-cached warm twin (the /metrics counter deltas banked in each face JSON prove the hit). This is the current-era ladder; the concurrency grids in the sections above ride the r241/r240b-era banks until the r288 conc battery re-measures them on cert31.
+
+| Lane | Context | TTFT gold (s) | Decode gold (tok/s) | TTFT warm (s) | Cache proof |
+|---|---|---|---|---|---|
+| mxfp4 | 1K | 16.7 | 89.5 | 0.40 | miss |
+| mxfp4 | 128K | 77.2 | 40.6 | 2.99 | hit |
+| mxfp4 | 32K | 14.1 | 60.5 | 1.46 | hit |
+| mxfp4 | 64K | 31.9 | 54.9 | 2.25 | hit |
+| mxfp4 | 8K | 3.30 | 80.3 | 1.13 | hit |
+| mxfp8 | 1K | 16.2 | 86.3 | 0.74 | miss |
+| mxfp8 | 128K | 79.1 | 31.7 | 2.18 | hit |
+| mxfp8 | 32K | 14.5 | 59.7 | 0.97 | hit |
+| mxfp8 | 64K | 32.1 | 45.7 | 1.39 | hit |
+| mxfp8 | 8K | 4.01 | 76.9 | 0.72 | hit |
+| mxk8v4 | 1K | 15.8 | 82.6 | 0.41 | miss |
+| mxk8v4 | 128K | 77.3 | 35.0 | 2.63 | hit |
+| mxk8v4 | 32K | 14.4 | 55.8 | 1.19 | hit |
+| mxk8v4 | 64K | 31.7 | 48.3 | 1.77 | hit |
+| mxk8v4 | 8K | 3.78 | 78.1 | 1.04 | hit |
+
 ## FP8 versus the alternatives — the comparison in one place
 
 Every chart in this section holds the weights lane constant (checkpoint-fp8 + MTP k3) and varies only the KV dtype; the fp8_e4m3 incumbent (`qf3`) is the control series in each. A missing point or a line that stops is a banked refusal, KV_CAP point, or engine-death face — never unmeasured coverage.
@@ -358,16 +384,16 @@ Session footprint = ctx + 600 + 64 tokens; pool = per-boot parsed (`posture.txt`
 
 | dtype (cell) | Pool (tok) | @1K | @8K | @32K | pool source |
 |---|---|---|---|---|---|
-| fp8_e4m3 | 398,363 | 235 | 44 | 11 | r240b posture |
+| fp8_e4m3 | 398,363 | 235 | 44 | 11 | r287 serve.log |
 | turboquant_k8v4 | 517,815 | 306 | 58 | 15 | r240b posture |
 | turboquant_4bit_nc | 745,519 | 441 | 84 | 22 | r240b posture |
 | turboquant_k3v4_nc | 838,192 | 496 | 94 | 25 | r240b posture |
 | turboquant_3bit_nc | 959,909 | 568 | 108 | 28 | r240b posture |
-| fp8 | 397,470 | 235 | 44 | 11 | P6.37 G: ~= fp8_e4m3 (boot-day free-memory variance) |
-| auto@131072 | 198,735 | 117 | 22 | 5 | P6.37 G: exactly half the fp8 pool (fp16 law) |
-| mxfp4 (MX KV) | 721,994 | 427 | 81 | 21 | r241 posture |
-| mxfp8 (MX KV) | 386,484 | 228 | 43 | 11 | r241 posture |
-| mxk8v4 (MX KV) | 504,832 | 299 | 57 | 15 | r241 posture |
+| fp8 | 398,363 | 235 | 44 | 11 | r240 serve.log |
+| auto@131072 | 198,735 | 117 | 22 | 5 | r240 serve.log |
+| mxfp4 (MX KV) | 721,994 | 427 | 81 | 21 | r287 serve.log |
+| mxfp8 (MX KV) | 386,484 | 228 | 43 | 11 | r287 serve.log |
+| mxk8v4 (MX KV) | 504,832 | 299 | 57 | 15 | r287 serve.log |
 
 Refusal boundaries: `auto` at max_model_len 262144 (qwen, fp16 capacity); `fp8_e5m2` at boot (kernel, not memory). Every refusal is banked with its serve log. The gemma capacity ladders live in the companion report: [gemma-4-31b-kv-cache-dtype](gemma-4-31b-kv-cache-dtype.md).
 
