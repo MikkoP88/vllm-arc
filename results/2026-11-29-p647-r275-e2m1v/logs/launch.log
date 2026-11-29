@@ -1,0 +1,33 @@
+R275_BEGIN 2026-11-29T00:23:21Z image=vllm-arc:v0.30.0-b70-cert30 legs=[m4g mkg] graph=1 serve_md5=892f298c6d4c52d136b72fe361b2b75d disc_md5=c66e5013b30fc89bbb1dadf46d4c5674
+=== [r275] W14 quiesce 00:23:21 ===
+=== [r275] boot m4g posture (kvd=mxfp4, g3 skin, graph=1) 00:23:38 ===
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert30 name=arc-r275-m4g model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja 
+ARC_SERVE_SKIN family=gemma tmpl=/root/build/chat_template_gemma4.jinja rp=<none> tp=<none> 00:23:41
+=== [r275] m4g health poll (identity-verified) ===
+HEALTH_OK_r275_m4g 00:27:44Z (identity-verified)
+=== [r275] m4g capture: 3x the byte-exact simple face ===
+[m4g r1] sha=c01e5824b6f7 chars=7399 finish=length nothink=True rep_loop=True topwin_n=13 span=4.4% first_off=15 last_off=7215 err=
+[m4g r2] sha=c01e5824b6f7 chars=7399 finish=length nothink=True rep_loop=True topwin_n=13 span=4.4% first_off=15 last_off=7215 err=
+[m4g r3] sha=c01e5824b6f7 chars=7399 finish=length nothink=True rep_loop=True topwin_n=13 span=4.4% first_off=15 last_off=7215 err=
+P275_CAPTURE leg=m4g runs=3 identical=True shas=['c01e5824b6f7', 'c01e5824b6f7', 'c01e5824b6f7'] rep_loop_runs=3
+wrote /root/build/p647/r275_e2m1v/out/capture_m4g.json + 3 raw files
+R275_LEG [m4g] leg=m4g runs=3 identical=True shas=['c01e5824b6f7', 'c01e5824b6f7', 'c01e5824b6f7'] rep_loop_runs=3
+R275_LEG_DONE m4g capture_rc=0 topwin_n=13 00:31:19Z
+=== [r275] boot mkg posture (kvd=mxk8v4, g3 skin, graph=1) 00:31:20 ===
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert30 name=arc-r275-mkg model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja 
+ARC_SERVE_SKIN family=gemma tmpl=/root/build/chat_template_gemma4.jinja rp=<none> tp=<none> 00:31:23
+=== [r275] mkg health poll (identity-verified) ===
+HEALTH_OK_r275_mkg 00:35:26Z (identity-verified)
+=== [r275] mkg capture: 3x the byte-exact simple face ===
+[mkg r1] sha=cf75d9ad1812 chars=7192 finish=length nothink=True rep_loop=True topwin_n=6 span=2.1% first_off=335 last_off=6740 err=
+[mkg r2] sha=cf75d9ad1812 chars=7192 finish=length nothink=True rep_loop=True topwin_n=6 span=2.1% first_off=335 last_off=6740 err=
+[mkg r3] sha=cf75d9ad1812 chars=7192 finish=length nothink=True rep_loop=True topwin_n=6 span=2.1% first_off=335 last_off=6740 err=
+P275_CAPTURE leg=mkg runs=3 identical=True shas=['cf75d9ad1812', 'cf75d9ad1812', 'cf75d9ad1812'] rep_loop_runs=3
+wrote /root/build/p647/r275_e2m1v/out/capture_mkg.json + 3 raw files
+R275_LEG [mkg] leg=mkg runs=3 identical=True shas=['cf75d9ad1812', 'cf75d9ad1812', 'cf75d9ad1812'] rep_loop_runs=3
+R275_LEG_DONE mkg capture_rc=0 topwin_n=6 00:39:27Z
+R275_DONE rc=0 2026-11-29T00:39:29Z legs=[m4g mkg]
+W14_HEALTH_OK 2026-11-29T00:43:56Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261129_003929
+W14_RESTORE rc=0 2026-11-29T00:44:02Z log=/root/build/p647/r275_e2m1v/logs/w14_restore_r275.log
