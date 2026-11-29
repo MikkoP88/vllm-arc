@@ -1,0 +1,5 @@
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-cert31 id=ee29ca76c521 model=/models/gemma4-31b (recreated from none)
+c049aab5de2ae70ea95a2428a913e76ca30479448db2060560dec9aed68e466c
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert31 name=arc-c31r model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= port=8000 11:20:56
+ARC_SERVE_KNOBS dtype=float16 kvdtype=fp8_e4m3 attn_fa2=1 11:20:56
+ARC_SERVE_SKIN family=gemma tmpl=/root/build/chat_template_gemma4.jinja rp=<none> tp=<none> 11:20:56

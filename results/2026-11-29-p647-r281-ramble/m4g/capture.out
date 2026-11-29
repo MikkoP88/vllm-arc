@@ -1,0 +1,11 @@
+P281_RIDE tag=m4g sha=c01e5824b6f7 deterministic=True finish=length chars=7399 reason_chars=0 content_chars=7386 reploop=YES comb_max_count=13 comb_hot=120 reason_max_count=0 content_max_count=13
+  WIN x13: 'vals as input and merges '
+  CTX: '\x00<<<SPLIT>>>\x00The `merge_intervals` function takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. '
+  WIN x13: 'ts the intervals based on'
+  CTX: 'akes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. Then, it iterates through the sorted intervals and merges ov'
+  WIN x13: 't sorts the intervals bas'
+  CTX: 'ion takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. Then, it iterates through the sorted intervals and merg'
+  WIN x13: 't of intervals as input a'
+  CTX: '\x00<<<SPLIT>>>\x00The `merge_intervals` function takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their sta'
+  WIN x13: 's. It first sorts the int'
+  CTX: 'als` function takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. Then, it iterates through the sorted interval'
