@@ -1,0 +1,76 @@
+R281_BEGIN 2026-11-29T11:00:51Z image=vllm-arc:v0.30.0-b70-cert31 bank=/root/build/p647/r281_ramble legs=[m4g mkg m8g g0]
+=== [m4g] boot 11:01:08 expected_sha=c01e5824b6f7 ===
+HEALTH_OK_m4g 11:05:22
+mx_backend_lines=1
+skin_template_lines=1
+tracebacks=0
+P281_RIDE tag=m4g sha=c01e5824b6f7 deterministic=True finish=length chars=7399 reason_chars=0 content_chars=7386 reploop=YES comb_max_count=13 comb_hot=120 reason_max_count=0 content_max_count=13
+  WIN x13: 'vals as input and merges '
+  CTX: '\x00<<<SPLIT>>>\x00The `merge_intervals` function takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. '
+  WIN x13: 'ts the intervals based on'
+  CTX: 'akes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. Then, it iterates through the sorted intervals and merges ov'
+  WIN x13: 't sorts the intervals bas'
+  CTX: 'ion takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. Then, it iterates through the sorted intervals and merg'
+  WIN x13: 't of intervals as input a'
+  CTX: '\x00<<<SPLIT>>>\x00The `merge_intervals` function takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their sta'
+  WIN x13: 's. It first sorts the int'
+  CTX: 'als` function takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. Then, it iterates through the sorted interval'
+CAPTURE_SHA_OK[m4g]: got=c01e5824b6f7 want=c01e5824b6f7 (the census reads the EXACT banked bytes)
+=== [m4g] done 11:07:40 ===
+=== [mkg] boot 11:07:40 expected_sha=cf75d9ad1812 ===
+HEALTH_OK_mkg 11:11:54
+mx_backend_lines=1
+skin_template_lines=1
+tracebacks=0
+P281_RIDE tag=mkg sha=cf75d9ad1812 deterministic=True finish=length chars=7192 reason_chars=0 content_chars=7179 reploop=YES comb_max_count=6 comb_hot=2 reason_max_count=0 content_max_count=5
+  WIN x6: ' list of merged intervals'
+  CTX: '\x00The `merge_intervals` function takes a list of intervals as input and returns a list of merged intervals. It first sorts the intervals based on their start values. Then, it iterates th'
+  WIN x5: 'list of merged intervals.'
+  CTX: 'The `merge_intervals` function takes a list of intervals as input and returns a list of merged intervals. It first sorts the intervals based on their start values. Then, it iterates thr'
+CAPTURE_SHA_OK[mkg]: got=cf75d9ad1812 want=cf75d9ad1812 (the census reads the EXACT banked bytes)
+=== [mkg] done 11:14:16 ===
+=== [m8g] boot 11:14:16 expected_sha=0c1750eb4ee9 ===
+HEALTH_OK_m8g 11:18:30
+mx_backend_lines=1
+skin_template_lines=1
+tracebacks=0
+P281_RIDE tag=m8g sha=0c1750eb4ee9 deterministic=True finish=length chars=7024 reason_chars=0 content_chars=7011 reploop=no comb_max_count=0 comb_hot=0 reason_max_count=0 content_max_count=0
+CAPTURE_SHA_OK[m8g]: got=0c1750eb4ee9 want=0c1750eb4ee9 (the census reads the EXACT banked bytes)
+=== [m8g] done 11:20:53 ===
+=== [g0] boot 11:20:53 expected_sha=0c1750eb4ee9 ===
+HEALTH_OK_g0 11:33:44
+mx_backend_lines=0
+skin_template_lines=1
+tracebacks=0
+P281_RIDE tag=g0 sha=0c1750eb4ee9 deterministic=True finish=length chars=7024 reason_chars=0 content_chars=7011 reploop=no comb_max_count=0 comb_hot=0 reason_max_count=0 content_max_count=0
+CAPTURE_SHA_OK[g0]: got=0c1750eb4ee9 want=0c1750eb4ee9 (the census reads the EXACT banked bytes)
+=== [g0] done 11:35:55 ===
+--- census[m4g]:
+P281_RIDE tag=m4g sha=c01e5824b6f7 deterministic=True finish=length chars=7399 reason_chars=0 content_chars=7386 reploop=YES comb_max_count=13 comb_hot=120 reason_max_count=0 content_max_count=13
+  WIN x13: 'vals as input and merges '
+  CTX: '\x00<<<SPLIT>>>\x00The `merge_intervals` function takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. '
+  WIN x13: 'ts the intervals based on'
+  CTX: 'akes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. Then, it iterates through the sorted intervals and merges ov'
+  WIN x13: 't sorts the intervals bas'
+  CTX: 'ion takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. Then, it iterates through the sorted intervals and merg'
+  WIN x13: 't of intervals as input a'
+  CTX: '\x00<<<SPLIT>>>\x00The `merge_intervals` function takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their sta'
+  WIN x13: 's. It first sorts the int'
+  CTX: 'als` function takes a list of intervals as input and merges overlapping intervals. It first sorts the intervals based on their start times. Then, it iterates through the sorted interval'
+--- census[mkg]:
+P281_RIDE tag=mkg sha=cf75d9ad1812 deterministic=True finish=length chars=7192 reason_chars=0 content_chars=7179 reploop=YES comb_max_count=6 comb_hot=2 reason_max_count=0 content_max_count=5
+  WIN x6: ' list of merged intervals'
+  CTX: '\x00The `merge_intervals` function takes a list of intervals as input and returns a list of merged intervals. It first sorts the intervals based on their start values. Then, it iterates th'
+  WIN x5: 'list of merged intervals.'
+  CTX: 'The `merge_intervals` function takes a list of intervals as input and returns a list of merged intervals. It first sorts the intervals based on their start values. Then, it iterates thr'
+--- census[m8g]:
+P281_RIDE tag=m8g sha=0c1750eb4ee9 deterministic=True finish=length chars=7024 reason_chars=0 content_chars=7011 reploop=no comb_max_count=0 comb_hot=0 reason_max_count=0 content_max_count=0
+--- census[g0]:
+P281_RIDE tag=g0 sha=0c1750eb4ee9 deterministic=True finish=length chars=7024 reason_chars=0 content_chars=7011 reploop=no comb_max_count=0 comb_hot=0 reason_max_count=0 content_max_count=0
+R281_DONE rc=0 2026-11-29T11:35:55Z bank=/root/build/p647/r281_ramble (evidence banked; classification = the next rung)
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-11-29T11:36:02Z log=/root/build/logs/w14_restore_20261129_113555/w14_serve_only.out
+W14_HEALTH_OK 2026-11-29T11:40:22Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261129_113555
+W14_RESTORE rc=0 2026-11-29T11:40:28Z log=/root/build/logs/w14_restore_r281.log
