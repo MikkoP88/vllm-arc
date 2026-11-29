@@ -1,0 +1,11 @@
+[T0_france_control] ts=06:05:16 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T1_fib_red_face] ts=06:05:23 CLEAN status=200 len=166 lp_n=64 lp_nan=0 err=
+[T2_gases_red_face] ts=06:05:25 CLEAN status=200 len=197 lp_n=64 lp_nan=0 err=
+[T3_france_replay] ts=06:05:28 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T4a_fib] CLEAN status=200 len=166 lp_n=64 lp_nan=0
+[T4a_france] CLEAN status=200 len=170 lp_n=64 lp_nan=0
+[T5_health_hit1] ts=06:05:33 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+[T5_health_hit2] ts=06:05:34 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+T5_STABILITY identical=True t1='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:' t2='HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:'
+P274_MKG_DISC cells=8 red=0 t0_clean=True
+wrote /root/build/p647/cert31_r280/m8g/disc.json

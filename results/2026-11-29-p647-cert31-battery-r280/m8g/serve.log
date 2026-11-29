@@ -1,0 +1,1065 @@
+INFO 11-29 06:01:01 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 06:01:01 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-29 06:01:01 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-29 06:01:01 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 06:01:02 [platform.py:421] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 11-29 06:01:02 [platform.py:441] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 11-29 06:01:02 [platform.py:225] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 11-29 06:01:02 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 06:01:02 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-29 06:01:02 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-29 06:01:02 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 06:01:02 [__init__.py:272] Platform plugin arc is activated
+INFO 11-29 06:01:02 [__init__.py:272] Platform plugin arc is activated
+INFO 11-29 06:01:13 [platform.py:375] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 11-29 06:01:14 [platform.py:375] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+WARNING 11-29 06:01:14 [argparse_utils.py:276] With `vllm serve`, you should provide the model as a positional argument or in a config file instead of via the `--model` option. The `--model` option will be removed in a future version.
+(APIServer pid=13) INFO 11-29 06:01:14 [api_utils.py:347] 
+(APIServer pid=13) INFO 11-29 06:01:14 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=13) INFO 11-29 06:01:14 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=13) INFO 11-29 06:01:14 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/target
+(APIServer pid=13) INFO 11-29 06:01:14 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=13) INFO 11-29 06:01:14 [api_utils.py:347] 
+(APIServer pid=13) INFO 11-29 06:01:14 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'chat_template': '/root/chat_template_gemma4.jinja', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 40960, 'quantization': 'fp8', 'served_model_name': ['gemma4-31b'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 'kv_cache_dtype': 'mxfp8', 'enable_prefix_caching': True, 'mamba_ssm_cache_dtype': 'float16', 'mamba_cache_mode': 'align', 'max_num_batched_tokens': 8192, 'max_num_seqs': 64, 'disable_hybrid_kv_cache_manager': False, 'compilation_config': {'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}}
+(APIServer pid=13) WARNING 11-29 06:01:14 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_QUANTIZE_Q40_LIB
+(APIServer pid=13) INFO 11-29 06:01:30 [model.py:692] Resolved architecture: Gemma4ForConditionalGeneration
+(APIServer pid=13) WARNING 11-29 06:01:30 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=13) INFO 11-29 06:01:30 [model.py:2030] Using max model len 40960
+(APIServer pid=13) [transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+(APIServer pid=13) INFO 11-29 06:01:34 [scheduler.py:288] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=13) INFO 11-29 06:01:34 [config.py:252] Gemma4 model has heterogeneous head dimensions {'sliding_attention': 256, 'full_attention': 512}. FA4 not available, forcing TRITON_ATTN backend.
+(APIServer pid=13) WARNING 11-29 06:01:34 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(APIServer pid=13) WARNING 11-29 06:01:34 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=13) INFO 11-29 06:01:34 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(APIServer pid=13) WARNING 11-29 06:01:34 [xpu.py:308] XPU Graph support is experimental and currently only supports single-GPU execution.
+(APIServer pid=13) INFO 11-29 06:01:34 [xpu.py:382] XPU platform: set server shutdown_timeout=5.
+(APIServer pid=13) INFO 11-29 06:01:34 [graph_safe_output.py:665] ArcXpuPlatform: XPU graph boundary hygiene installed (pid 13, XPUGraph capture_begin/capture_end/replay + graph context __exit__ wrapped).
+(APIServer pid=13) INFO 11-29 06:01:34 [graph_safe_output.py:791] ArcXpuPlatform: zombie stream-reroute guards installed (pid 13, set_stream substitution + wait_stream skip + Event.record reroute + synchronize tripwire).
+(APIServer pid=13) INFO 11-29 06:01:34 [graph_safe_output.py:925] ArcXpuPlatform: runner-entry hygiene installed (pid 13, GPUModelRunner.execute_model + sample_tokens wrapped).
+(APIServer pid=13) INFO 11-29 06:01:34 [graph_safe_output.py:971] ArcXpuPlatform: capture-stream fix installed (pid 13, captures ride torch.xpu.graph.default_capture_stream, EAGERLY INITED before capture #1 — the serving default never enters capture; champion 0.26.1 discipline, r9).
+(APIServer pid=13) INFO 11-29 06:01:34 [graph_safe_output.py:520] ArcXpuPlatform: r12b kernel-launch tracer installed (triton:CachingAutotuner.run).
+(APIServer pid=13) INFO 11-29 06:01:34 [graph_safe_output.py:1112] ArcXpuPlatform: graph-safe output patch installed (pid 13, AsyncOutput/AsyncPoolingOutput __init__ + get_output wrapped).
+(APIServer pid=13) INFO 11-29 06:01:34 [speculator_full_capture.py:117] ArcXpuPlatform: speculator FULL-capture patch installed (pid 13, SpeculatorCudaGraphManager.__init__ wrapped).
+(APIServer pid=13) INFO 11-29 06:01:34 [first_request_warmup.py:123] ArcXpuPlatform: first-request warmup interlock installed (defect-b lane W, r16 evidence)
+(APIServer pid=13) INFO 11-29 06:01:34 [gdn_metadata_fastpath.py:286] [arc-p10] gdn metadata fastpath installed (steady spec-decode builds; stock build kept for prefill/mixed)
+(APIServer pid=13) INFO 11-29 06:01:34 [fp8_block_w8a16.py:97] ArcXpuPlatform: fp8 block linear reroute ACTIVE — XPUFp8BlockScaledMMKernel.apply_input_quant=False, apply_block_scaled_mm -> _xpu_C.fp8_gemm_w8a16 (stock fallback kept; r40: 3-8x/GEMM decode Ms, relerr 4-5e-4)
+(APIServer pid=13) WARNING 11-29 06:01:34 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_and_update_config: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(APIServer pid=13) INFO 11-29 06:01:34 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+(APIServer pid=13) INFO 11-29 06:01:34 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+(APIServer pid=13) INFO 11-29 06:01:34 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(APIServer pid=13) INFO 11-29 06:01:34 [graph_exec_doublebuffer.py:127] ArcXpuPlatform: graph-exec double-buffer patch installed (pid 13, CudaGraphManager capture/run_fullgraph wrapped).
+(APIServer pid=13) INFO 11-29 06:01:34 [platform.py:607] ArcXpuPlatform: Intel Arc Xe2 posture active (Intel(R) Graphics [0xe223]).
+(APIServer pid=13) INFO 11-29 06:01:34 [platform.py:616] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+(APIServer pid=13) INFO 11-29 06:01:34 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+INFO 11-29 06:01:45 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 06:01:45 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-29 06:01:45 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-29 06:01:45 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 06:01:46 [platform.py:421] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 11-29 06:01:46 [platform.py:441] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 11-29 06:01:46 [platform.py:225] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 11-29 06:01:46 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 06:01:46 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-29 06:01:46 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-29 06:01:46 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 06:01:46 [__init__.py:272] Platform plugin arc is activated
+INFO 11-29 06:01:46 [__init__.py:272] Platform plugin arc is activated
+INFO 11-29 06:01:54 [platform.py:375] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 11-29 06:01:55 [platform.py:375] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+(EngineCore pid=465) INFO 11-29 06:01:56 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='/models/target', speculative_config=None, tokenizer='/models/target', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=40960, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=fp8, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=mxfp8, device_config=xpu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=gemma4-31b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 320, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=465) INFO 11-29 06:01:56 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.20.3.REDACTED (local), world_size=2, local_world_size=2
+INFO 11-29 06:01:58 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 06:01:58 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-29 06:01:58 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-29 06:01:58 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 06:01:58 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 06:01:58 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-29 06:01:58 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-29 06:01:58 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 06:01:59 [platform.py:421] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 11-29 06:01:59 [platform.py:441] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 11-29 06:01:59 [platform.py:225] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 11-29 06:01:59 [platform.py:421] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 11-29 06:01:59 [platform.py:441] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 11-29 06:01:59 [platform.py:225] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 11-29 06:01:59 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 06:01:59 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-29 06:01:59 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-29 06:01:59 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 06:01:59 [__init__.py:272] Platform plugin arc is activated
+INFO 11-29 06:01:59 [__init__.py:272] Platform plugin arc is activated
+INFO 11-29 06:01:59 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 06:01:59 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-29 06:01:59 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-29 06:01:59 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 06:01:59 [__init__.py:272] Platform plugin arc is activated
+INFO 11-29 06:01:59 [__init__.py:272] Platform plugin arc is activated
+INFO 11-29 06:02:08 [platform.py:375] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 11-29 06:02:08 [platform.py:375] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 11-29 06:02:09 [platform.py:375] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 11-29 06:02:09 [platform.py:375] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+WARNING 11-29 06:02:10 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+WARNING 11-29 06:02:10 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+INFO 11-29 06:02:10 [platform.py:375] ArcXpuPlatform: wheel hook mamba_utils <- patches.mamba_lmcache_glue OK
+INFO 11-29 06:02:10 [platform.py:375] ArcXpuPlatform: wheel hook mamba_utils <- patches.mamba_lmcache_glue OK
+[transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+[transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+(Worker pid=710) INFO 11-29 06:02:13 [graph_safe_output.py:665] ArcXpuPlatform: XPU graph boundary hygiene installed (pid 710, XPUGraph capture_begin/capture_end/replay + graph context __exit__ wrapped).
+(Worker pid=710) INFO 11-29 06:02:13 [graph_safe_output.py:791] ArcXpuPlatform: zombie stream-reroute guards installed (pid 710, set_stream substitution + wait_stream skip + Event.record reroute + synchronize tripwire).
+(Worker pid=710) INFO 11-29 06:02:13 [graph_safe_output.py:925] ArcXpuPlatform: runner-entry hygiene installed (pid 710, GPUModelRunner.execute_model + sample_tokens wrapped).
+(Worker pid=710) INFO 11-29 06:02:13 [graph_safe_output.py:971] ArcXpuPlatform: capture-stream fix installed (pid 710, captures ride torch.xpu.graph.default_capture_stream, EAGERLY INITED before capture #1 — the serving default never enters capture; champion 0.26.1 discipline, r9).
+(Worker pid=710) INFO 11-29 06:02:13 [graph_safe_output.py:520] ArcXpuPlatform: r12b kernel-launch tracer installed (triton:CachingAutotuner.run).
+(Worker pid=710) INFO 11-29 06:02:13 [graph_safe_output.py:1112] ArcXpuPlatform: graph-safe output patch installed (pid 710, AsyncOutput/AsyncPoolingOutput __init__ + get_output wrapped).
+(Worker pid=710) INFO 11-29 06:02:13 [speculator_full_capture.py:117] ArcXpuPlatform: speculator FULL-capture patch installed (pid 710, SpeculatorCudaGraphManager.__init__ wrapped).
+(Worker pid=709) INFO 11-29 06:02:13 [graph_safe_output.py:665] ArcXpuPlatform: XPU graph boundary hygiene installed (pid 709, XPUGraph capture_begin/capture_end/replay + graph context __exit__ wrapped).
+(Worker pid=709) INFO 11-29 06:02:13 [graph_safe_output.py:791] ArcXpuPlatform: zombie stream-reroute guards installed (pid 709, set_stream substitution + wait_stream skip + Event.record reroute + synchronize tripwire).
+(Worker pid=709) INFO 11-29 06:02:13 [graph_safe_output.py:925] ArcXpuPlatform: runner-entry hygiene installed (pid 709, GPUModelRunner.execute_model + sample_tokens wrapped).
+(Worker pid=709) INFO 11-29 06:02:13 [graph_safe_output.py:971] ArcXpuPlatform: capture-stream fix installed (pid 709, captures ride torch.xpu.graph.default_capture_stream, EAGERLY INITED before capture #1 — the serving default never enters capture; champion 0.26.1 discipline, r9).
+(Worker pid=709) INFO 11-29 06:02:13 [graph_safe_output.py:520] ArcXpuPlatform: r12b kernel-launch tracer installed (triton:CachingAutotuner.run).
+(Worker pid=709) INFO 11-29 06:02:13 [graph_safe_output.py:1112] ArcXpuPlatform: graph-safe output patch installed (pid 709, AsyncOutput/AsyncPoolingOutput __init__ + get_output wrapped).
+(Worker pid=709) INFO 11-29 06:02:13 [speculator_full_capture.py:117] ArcXpuPlatform: speculator FULL-capture patch installed (pid 709, SpeculatorCudaGraphManager.__init__ wrapped).
+(Worker pid=710) INFO 11-29 06:02:13 [first_request_warmup.py:123] ArcXpuPlatform: first-request warmup interlock installed (defect-b lane W, r16 evidence)
+(Worker pid=710) INFO 11-29 06:02:13 [gdn_metadata_fastpath.py:286] [arc-p10] gdn metadata fastpath installed (steady spec-decode builds; stock build kept for prefill/mixed)
+(Worker pid=710) INFO 11-29 06:02:13 [fp8_block_w8a16.py:97] ArcXpuPlatform: fp8 block linear reroute ACTIVE — XPUFp8BlockScaledMMKernel.apply_input_quant=False, apply_block_scaled_mm -> _xpu_C.fp8_gemm_w8a16 (stock fallback kept; r40: 3-8x/GEMM decode Ms, relerr 4-5e-4)
+(Worker pid=710) WARNING 11-29 06:02:13 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_if_supports_dtype: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(Worker pid=710) INFO 11-29 06:02:13 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+(Worker pid=710) INFO 11-29 06:02:13 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+(Worker pid=710) INFO 11-29 06:02:13 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(Worker pid=710) INFO 11-29 06:02:13 [graph_exec_doublebuffer.py:127] ArcXpuPlatform: graph-exec double-buffer patch installed (pid 710, CudaGraphManager capture/run_fullgraph wrapped).
+(Worker pid=709) INFO 11-29 06:02:13 [first_request_warmup.py:123] ArcXpuPlatform: first-request warmup interlock installed (defect-b lane W, r16 evidence)
+(Worker pid=709) INFO 11-29 06:02:13 [gdn_metadata_fastpath.py:286] [arc-p10] gdn metadata fastpath installed (steady spec-decode builds; stock build kept for prefill/mixed)
+(Worker pid=709) INFO 11-29 06:02:13 [fp8_block_w8a16.py:97] ArcXpuPlatform: fp8 block linear reroute ACTIVE — XPUFp8BlockScaledMMKernel.apply_input_quant=False, apply_block_scaled_mm -> _xpu_C.fp8_gemm_w8a16 (stock fallback kept; r40: 3-8x/GEMM decode Ms, relerr 4-5e-4)
+(Worker pid=709) WARNING 11-29 06:02:13 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_if_supports_dtype: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(Worker pid=709) INFO 11-29 06:02:13 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+(Worker pid=709) INFO 11-29 06:02:13 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+(Worker pid=709) INFO 11-29 06:02:13 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(Worker pid=709) INFO 11-29 06:02:13 [graph_exec_doublebuffer.py:127] ArcXpuPlatform: graph-exec double-buffer patch installed (pid 709, CudaGraphManager capture/run_fullgraph wrapped).
+(Worker pid=710) INFO 11-29 06:02:14 [parallel_state.py:1827] world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_b50743bd0b3f421eb8ad4a001f0f6113 backend=xccl
+(Worker pid=709) INFO 11-29 06:02:14 [parallel_state.py:1827] world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_b50743bd0b3f421eb8ad4a001f0f6113 backend=xccl
+(Worker pid=709) INFO 11-29 06:02:14 [parallel_state.py:2267] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+2026:11:29-06:02:14:  709 |CCL_WARN| value of CCL_ATL_TRANSPORT changed to be ofi (default:mpi)
+2026:11:29-06:02:14:  709 |CCL_WARN| value of CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD changed to be 1048576 (default:1073741824)
+2026:11:29-06:02:14:  709 |CCL_WARN| value of CCL_TOPO_P2P_ACCESS changed to be 1 (default:-1)
+2026:11:29-06:02:14:  709 |CCL_WARN| value of CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK changed to be 0 (default:1)
+2026:11:29-06:02:14:  710 |CCL_WARN| value of CCL_ATL_TRANSPORT changed to be ofi (default:mpi)
+2026:11:29-06:02:14:  709 |CCL_WARN| could not get local_idx/count from environment variables, trying to get them from ATL
+2026:11:29-06:02:14:  710 |CCL_WARN| value of CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD changed to be 1048576 (default:1073741824)
+2026:11:29-06:02:14:  710 |CCL_WARN| value of CCL_TOPO_P2P_ACCESS changed to be 1 (default:-1)
+2026:11:29-06:02:14:  710 |CCL_WARN| value of CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK changed to be 0 (default:1)
+2026:11:29-06:02:14:  710 |CCL_WARN| could not get local_idx/count from environment variables, trying to get them from ATL
+(Worker pid=709) INFO 11-29 06:02:15 [xpu_worker.py:169] Using V2 Model Runner
+(Worker_TP0 pid=709) INFO 11-29 06:02:16 [model_runner.py:396] Loading model from scratch...
+(Worker_TP0 pid=709) WARNING 11-29 06:02:17 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(Worker_TP0 pid=709) WARNING 11-29 06:02:17 [xpu.py:308] XPU Graph support is experimental and currently only supports single-GPU execution.
+(Worker_TP0 pid=709) WARNING 11-29 06:02:17 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_and_update_config: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [platform.py:607] ArcXpuPlatform: Intel Arc Xe2 posture active (Intel(R) Graphics [0xe223]).
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [platform.py:616] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(Worker_TP1 pid=710) WARNING 11-29 06:02:17 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_and_update_config: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [platform.py:607] ArcXpuPlatform: Intel Arc Xe2 posture active (Intel(R) Graphics [0xe223]).
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [platform.py:616] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [__init__.py:758] Selected XPUW8A16FP8LinearKernel for Fp8PerTensorOnlineLinearMethod
+(Worker_TP0 pid=709) P619 tq_spec_fix v6 installed (active=True mode=split mq_kernel=True): v19b verify-capture forcing + split-row continuation dispatch
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [platform.py:375] ArcXpuPlatform: wheel hook turboquant_attn <- patches.tq_spec_fix OK
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [platform.py:650] Using MX KV attention backend (mxfp8).
+(Worker_TP0 pid=709) WARNING 11-29 06:02:17 [rocm.py:42] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(Worker_TP0 pid=709) WARNING 11-29 06:02:17 [rocm.py:47] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(Worker_TP0 pid=709) WARNING 11-29 06:02:17 [rocm.py:53] Failed to import from vllm._C_stable_libtorch with ModuleNotFoundError("No module named 'vllm._C_stable_libtorch'")
+(Worker_TP0 pid=709) WARNING 11-29 06:02:17 [rocm.py:58] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+(Worker_TP1 pid=710) P619 tq_spec_fix v6 installed (active=True mode=split mq_kernel=True): v19b verify-capture forcing + split-row continuation dispatch
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [platform.py:375] ArcXpuPlatform: wheel hook turboquant_attn <- patches.tq_spec_fix OK
+(Worker_TP0 pid=709) WARNING 11-29 06:02:17 [flydsl_turboquant_decode.py:95] FlyDSL TQ decode launcher: unavailable (Torch not compiled with CUDA enabled). Falling back to SoA Triton decode.
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=0
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=1
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) WARNING 11-29 06:02:17 [rocm.py:42] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(Worker_TP1 pid=710) WARNING 11-29 06:02:17 [rocm.py:47] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(Worker_TP1 pid=710) WARNING 11-29 06:02:17 [rocm.py:53] Failed to import from vllm._C_stable_libtorch with ModuleNotFoundError("No module named 'vllm._C_stable_libtorch'")
+(Worker_TP1 pid=710) WARNING 11-29 06:02:17 [rocm.py:58] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=0
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=2
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=1
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=3
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=2
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=4
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=3
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=4
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=5
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=5
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=6
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=6
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=7
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=8
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=7
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=9
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=8
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=10
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=9
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=11
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=10
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=12
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=13
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=11
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=14
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=12
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=15
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=13
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=16
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=14
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=17
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=15
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=18
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=16
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=19
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=17
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=18
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=20
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=19
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=21
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=20
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=22
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=21
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=23
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=22
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=24
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=23
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=25
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=24
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=26
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=25
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=27
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=26
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=28
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=27
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=29
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=28
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=30
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=29
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=31
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=30
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=32
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=31
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=33
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=32
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=34
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=33
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=35
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=34
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=36
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=35
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=37
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=36
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=38
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=37
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=39
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=38
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=40
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=39
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=41
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=40
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=42
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=41
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=43
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=42
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=44
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=43
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=45
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=44
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=46
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=45
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=47
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=46
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=48
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=47
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=49
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=48
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=50
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=49
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=51
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=50
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=52
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=51
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=53
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=52
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=54
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=53
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=55
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=54
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=56
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=55
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=57
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=56
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=58
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=57
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=59
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=256 slot=528 B (capacity 1.94x fp16 KV) dump=False ord=58
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:646] MXKV P-C2 windowed impl: fmt=mxfp8 head=256 W=1024 (native masked decode; prefill rides the flash window pair (W-1, 0))
+(Worker_TP1 pid=710) INFO 11-29 06:02:17 [engine.py:603] MXKV impl: fmt=mxfp8 head=512 slot=1056 B (capacity 1.94x fp16 KV) dump=False ord=59
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [weight_utils.py:895] Filesystem type for checkpoints: EXT4. Checkpoint size: 58.25 GiB. Available RAM: 362.10 GiB.
+(Worker_TP0 pid=709) INFO 11-29 06:02:17 [weight_utils.py:918] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(Worker_TP0 pid=709) Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(Worker_TP0 pid=709) Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:12<00:12, 12.87s/it]
+(Worker_TP0 pid=709) Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:16<00:00,  7.68s/it]
+(Worker_TP0 pid=709) Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:16<00:00,  8.46s/it]
+(Worker_TP0 pid=709) 
+(Worker_TP0 pid=709) INFO 11-29 06:02:35 [default_loader.py:430] Loading weights took 17.10 seconds
+(Worker_TP1 pid=710) INFO 11-29 06:02:36 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.323674 seconds
+(Worker_TP0 pid=709) INFO 11-29 06:02:36 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.362769 seconds
+(EngineCore pid=465) INFO 11-29 06:02:36 [torch_utils.py:287] Reducing Torch threads from 32 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=465) INFO 11-29 06:02:36 [utils.py:320] Using LBNHC KV cache layout.
+(Worker_TP0 pid=709) INFO 11-29 06:03:11 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 8192 tokens, and profiled with 3 video items of the maximum feature size.
+(APIServer pid=13) INFO 11-29 06:03:18 [base.py:261] Multi-modal warmup completed in 94.850s
+(APIServer pid=13) INFO 11-29 06:03:18 [base.py:261] Readonly multi-modal warmup completed in 0.137s
+(Worker_TP0 pid=709) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP0 pid=709)   return func(*args, **kwargs)
+(Worker_TP1 pid=710) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP1 pid=710)   return func(*args, **kwargs)
+(Worker_TP0 pid=709) INFO 11-29 06:03:34 [gpu_worker.py:839] Available KV cache memory: 5.64 GiB
+(EngineCore pid=465) INFO 11-29 06:03:34 [kv_cache_utils.py:2395] XPU KV cache size: 54,426 tokens, Maximum concurrency for 40,960 tokens per request: 1.33x
+(Worker_TP0 pid=709) WARNING 11-29 06:03:34 [gpu_worker.py:137] ARC XPU tune warmup: no engine KV cache for head=256 nkvh=8 — skipping geometry
+(Worker_TP0 pid=709) WARNING 11-29 06:03:34 [gpu_worker.py:137] ARC XPU tune warmup: no engine KV cache for head=512 nkvh=2 — skipping geometry
+(Worker_TP0 pid=709) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+(Worker_TP0 pid=709)   return func(*args, **kwargs)
+(Worker_TP1 pid=710) WARNING 11-29 06:03:34 [gpu_worker.py:137] ARC XPU tune warmup: no engine KV cache for head=256 nkvh=8 — skipping geometry
+(Worker_TP1 pid=710) WARNING 11-29 06:03:34 [gpu_worker.py:137] ARC XPU tune warmup: no engine KV cache for head=512 nkvh=2 — skipping geometry
+(Worker_TP0 pid=709) INFO 11-29 06:03:34 [gpu_worker.py:257] ARC XPU tune warmup complete on rank 0/2 in 0.0s (2 geometries)
+(Worker_TP1 pid=710) INFO 11-29 06:03:34 [gpu_worker.py:257] ARC XPU tune warmup complete on rank 1/2 in 0.0s (2 geometries)
+(Worker_TP1 pid=710) INFO 11-29 06:03:35 [kernel_warmup.py:172] JIT kernel warmup starting.
+(Worker_TP0 pid=709) INFO 11-29 06:03:35 [kernel_warmup.py:172] JIT kernel warmup starting.
+(Worker_TP0 pid=709) INFO 11-29 06:03:35 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(Worker_TP1 pid=710) INFO 11-29 06:03:35 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(Worker_TP0 pid=709) P619I forward: is_prefill=True n_tok=128 qlens=(2, 4, 6, 8, 10, 12, 14, 16) seqs=[2, 2, 2, 2, 2, 2, 2, 2] ndec=0 mql=2 msl=2
+(Worker_TP1 pid=710) P619I forward: is_prefill=True n_tok=128 qlens=(2, 4, 6, 8, 10, 12, 14, 16) seqs=[2, 2, 2, 2, 2, 2, 2, 2] ndec=0 mql=2 msl=2
+(Worker_TP0 pid=709) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP0 pid=709)   return func(*args, **kwargs)
+(Worker_TP1 pid=710) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP1 pid=710)   return func(*args, **kwargs)
+(Worker_TP0 pid=709) INFO 11-29 06:04:16 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP1 pid=710) INFO 11-29 06:04:16 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP0 pid=709) P619I forward: is_prefill=False n_tok=64 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[3, 3, 3, 3, 3, 3, 3, 3] ndec=64 mql=1 msl=3
+(Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=64 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[3, 3, 3, 3, 3, 3, 3, 3] ndec=64 mql=1 msl=3
+(Worker_TP0 pid=709) INFO 11-29 06:04:27 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP1 pid=710) INFO 11-29 06:04:27 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP0 pid=709) P619I forward: is_prefill=False n_tok=2 qlens=(1, 2) seqs=[4, 4] ndec=2 mql=1 msl=4
+(Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=2 qlens=(1, 2) seqs=[4, 4] ndec=2 mql=1 msl=4
+(Worker_TP1 pid=710) INFO 11-29 06:04:30 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP0 pid=709) INFO 11-29 06:04:30 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP0 pid=709) P619I forward: is_prefill=False n_tok=1 qlens=(1,) seqs=[5] ndec=1 mql=1 msl=5
+(Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=1 qlens=(1,) seqs=[5] ndec=1 mql=1 msl=5
+(Worker_TP0 pid=709) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP0 pid=709)   return func(*args, **kwargs)
+(Worker_TP1 pid=710) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP1 pid=710)   return func(*args, **kwargs)
+(EngineCore pid=465) INFO 11-29 06:04:36 [shm_broadcast.py:801] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(Worker_TP0 pid=709) Capturing CUDA graphs (FULL):   0%|          | 0/27 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   4%|▎         | 1/27 [00:00<00:25,  1.01it/s]P619I forward: is_prefill=False n_tok=60 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=60 mql=1 msl=40960
+(Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=60 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=60 mql=1 msl=40960
+(Worker_TP0 pid=709) Capturing CUDA graphs (FULL):   7%|▋         | 2/27 [00:01<00:13,  1.83it/s]P619I forward: is_prefill=False n_tok=55 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=55 mql=1 msl=40960
+(Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=55 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=55 mql=1 msl=40960
+(Worker_TP0 pid=709) Capturing CUDA graphs (FULL):  11%|█         | 3/27 [00:01<00:09,  2.49it/s](Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=50 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=50 mql=1 msl=40960
+P619I forward: is_prefill=False n_tok=50 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=50 mql=1 msl=40960
+(Worker_TP0 pid=709) Capturing CUDA graphs (FULL):  15%|█▍        | 4/27 [00:01<00:07,  3.02it/s](Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=48 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=48 mql=1 msl=40960
+P619I forward: is_prefill=False n_tok=48 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=48 mql=1 msl=40960
+(Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=45 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=45 mql=1 msl=40960
+(Worker_TP0 pid=709) Capturing CUDA graphs (FULL):  19%|█▊        | 5/27 [00:01<00:06,  3.34it/s]P619I forward: is_prefill=False n_tok=45 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=45 mql=1 msl=40960
+(Worker_TP0 pid=709) Capturing CUDA graphs (FULL):  22%|██▏       | 6/27 [00:02<00:05,  3.68it/s](Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=40 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=40 mql=1 msl=40960
+P619I forward: is_prefill=False n_tok=40 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=40 mql=1 msl=40960
+(Worker_TP0 pid=709) Capturing CUDA graphs (FULL):  26%|██▌       | 7/27 [00:02<00:05,  3.94it/s](Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=35 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=35 mql=1 msl=40960
+P619I forward: is_prefill=False n_tok=35 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=35 mql=1 msl=40960
+(Worker_TP0 pid=709) Capturing CUDA graphs (FULL):  30%|██▉       | 8/27 [00:02<00:04,  4.14it/s](Worker_TP1 pid=710) P619I forward: is_prefill=False n_tok=30 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=30 mql=1 msl=40960
+P619I forward: is_prefill=False n_tok=30 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[1, 1, 1, 1, 1, 1, 1, 1] ndec=30 mql=1 msl=40960
+(Worker_TP0 pid=709) Capturing CUDA graphs (FULL):  33%|███▎      | 9/27 [00:02<00:04,  4.22it/s]Capturing CUDA graphs (FULL):  37%|███▋      | 10/27 [00:03<00:03,  4.26it/s]Capturing CUDA graphs (FULL):  41%|████      | 11/27 [00:03<00:03,  4.30it/s]Capturing CUDA graphs (FULL):  44%|████▍     | 12/27 [00:03<00:03,  4.35it/s]Capturing CUDA graphs (FULL):  48%|████▊     | 13/27 [00:03<00:03,  4.44it/s]Capturing CUDA graphs (FULL):  52%|█████▏    | 14/27 [00:03<00:02,  4.50it/s]Capturing CUDA graphs (FULL):  56%|█████▌    | 15/27 [00:04<00:02,  4.55it/s]Capturing CUDA graphs (FULL):  59%|█████▉    | 16/27 [00:04<00:02,  4.52it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 17/27 [00:04<00:02,  4.51it/s]Capturing CUDA graphs (FULL):  67%|██████▋   | 18/27 [00:04<00:01,  4.50it/s]Capturing CUDA graphs (FULL):  70%|███████   | 19/27 [00:05<00:01,  4.50it/s]Capturing CUDA graphs (FULL):  74%|███████▍  | 20/27 [00:05<00:01,  4.45it/s]Capturing CUDA graphs (FULL):  78%|███████▊  | 21/27 [00:05<00:01,  4.47it/s]Capturing CUDA graphs (FULL):  81%|████████▏ | 22/27 [00:05<00:01,  4.48it/s]Capturing CUDA graphs (FULL):  85%|████████▌ | 23/27 [00:05<00:00,  4.48it/s]Capturing CUDA graphs (FULL):  89%|████████▉ | 24/27 [00:06<00:00,  4.48it/s]Capturing CUDA graphs (FULL):  93%|█████████▎| 25/27 [00:06<00:00,  4.49it/s]Capturing CUDA graphs (FULL):  96%|█████████▋| 26/27 [00:06<00:00,  4.50it/s]Capturing CUDA graphs (FULL): 100%|██████████| 27/27 [00:06<00:00,  4.51it/s]Capturing CUDA graphs (FULL): 100%|██████████| 27/27 [00:06<00:00,  3.97it/s]
+(Worker_TP0 pid=709) Capturing CUDA graphs [arc-db] (FULL):   0%|          | 0/27 [00:00<?, ?it/s]Capturing CUDA graphs [arc-db] (FULL):   4%|▎         | 1/27 [00:00<00:05,  4.36it/s]Capturing CUDA graphs [arc-db] (FULL):   7%|▋         | 2/27 [00:00<00:05,  4.39it/s]Capturing CUDA graphs [arc-db] (FULL):  11%|█         | 3/27 [00:00<00:05,  4.40it/s]Capturing CUDA graphs [arc-db] (FULL):  15%|█▍        | 4/27 [00:00<00:05,  4.41it/s]Capturing CUDA graphs [arc-db] (FULL):  19%|█▊        | 5/27 [00:01<00:05,  4.40it/s]Capturing CUDA graphs [arc-db] (FULL):  22%|██▏       | 6/27 [00:01<00:04,  4.39it/s]Capturing CUDA graphs [arc-db] (FULL):  26%|██▌       | 7/27 [00:01<00:04,  4.34it/s]Capturing CUDA graphs [arc-db] (FULL):  30%|██▉       | 8/27 [00:01<00:04,  4.35it/s]Capturing CUDA graphs [arc-db] (FULL):  33%|███▎      | 9/27 [00:02<00:04,  4.40it/s]Capturing CUDA graphs [arc-db] (FULL):  37%|███▋      | 10/27 [00:02<00:03,  4.42it/s]Capturing CUDA graphs [arc-db] (FULL):  41%|████      | 11/27 [00:02<00:03,  4.46it/s]Capturing CUDA graphs [arc-db] (FULL):  44%|████▍     | 12/27 [00:02<00:03,  4.49it/s]Capturing CUDA graphs [arc-db] (FULL):  48%|████▊     | 13/27 [00:02<00:03,  4.51it/s]Capturing CUDA graphs [arc-db] (FULL):  52%|█████▏    | 14/27 [00:03<00:02,  4.49it/s]Capturing CUDA graphs [arc-db] (FULL):  56%|█████▌    | 15/27 [00:03<00:02,  4.51it/s]Capturing CUDA graphs [arc-db] (FULL):  59%|█████▉    | 16/27 [00:03<00:02,  4.53it/s]Capturing CUDA graphs [arc-db] (FULL):  63%|██████▎   | 17/27 [00:03<00:02,  4.55it/s]Capturing CUDA graphs [arc-db] (FULL):  67%|██████▋   | 18/27 [00:04<00:01,  4.53it/s]Capturing CUDA graphs [arc-db] (FULL):  70%|███████   | 19/27 [00:04<00:01,  4.55it/s]Capturing CUDA graphs [arc-db] (FULL):  74%|███████▍  | 20/27 [00:04<00:01,  4.55it/s]Capturing CUDA graphs [arc-db] (FULL):  78%|███████▊  | 21/27 [00:04<00:01,  4.57it/s]Capturing CUDA graphs [arc-db] (FULL):  81%|████████▏ | 22/27 [00:04<00:01,  4.58it/s]Capturing CUDA graphs [arc-db] (FULL):  85%|████████▌ | 23/27 [00:05<00:00,  4.58it/s]Capturing CUDA graphs [arc-db] (FULL):  89%|████████▉ | 24/27 [00:05<00:00,  4.57it/s]Capturing CUDA graphs [arc-db] (FULL):  93%|█████████▎| 25/27 [00:05<00:00,  4.56it/s]Capturing CUDA graphs [arc-db] (FULL):  96%|█████████▋| 26/27 [00:05<00:00,  4.56it/s](Worker_TP1 pid=710) INFO 11-29 06:05:00 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 27 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+Capturing CUDA graphs [arc-db] (FULL): 100%|██████████| 27/27 [00:06<00:00,  4.56it/s]Capturing CUDA graphs [arc-db] (FULL): 100%|██████████| 27/27 [00:06<00:00,  4.50it/s]
+(Worker_TP0 pid=709) INFO 11-29 06:05:00 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 27 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+(Worker_TP0 pid=709) INFO 11-29 06:05:00 [model_runner.py:1066] Graph capturing finished in 14 secs, took 0.99 GiB
+(Worker_TP0 pid=709) INFO 11-29 06:05:00 [gpu_worker.py:1094] Free memory on device (30.51/31.89 GiB) on startup. Desired GPU memory utilization is (0.8, 25.51 GiB). Actual usage is 18.91 GiB for consumed memory (weights + non-torch), 0.96 GiB for peak activation, and 0.99 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4834780365` (4.5 GiB) to fit into requested memory, or `--kv-cache-memory=10204067840` (9.5 GiB) to fully utilize gpu memory. Current kv cache memory in use is 5.64 GiB.
+(Worker_TP0 pid=709) INFO 11-29 06:05:00 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=710) INFO 11-29 06:05:00 [model_runner.py:1066] Graph capturing finished in 14 secs, took 0.97 GiB
+(Worker_TP1 pid=710) INFO 11-29 06:05:00 [gpu_worker.py:1094] Free memory on device (30.89/31.89 GiB) on startup. Desired GPU memory utilization is (0.8, 25.51 GiB). Actual usage is 18.91 GiB for consumed memory (weights + non-torch), 0.96 GiB for peak activation, and 0.97 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4850635981` (4.52 GiB) to fit into requested memory, or `--kv-cache-memory=10625734656` (9.9 GiB) to fully utilize gpu memory. Current kv cache memory in use is 5.64 GiB.
+(Worker_TP1 pid=710) INFO 11-29 06:05:00 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=709) INFO 11-29 06:05:01 [torch_utils.py:287] Reducing Torch threads from 32 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=465) INFO 11-29 06:05:01 [core.py:379] init engine (profile, create kv cache, warmup model) took 144.82 s
+(EngineCore pid=465) INFO 11-29 06:05:04 [platform.py:375] ArcXpuPlatform: wheel hook scheduler <- patches.sched_tail_split OK
+(EngineCore pid=465) INFO 11-29 06:05:04 [kv_cache_utils.py:748] kv cache group sizes [64, 64, 64, 64, 64, 128]
+(EngineCore pid=465) INFO 11-29 06:05:04 [kv_cache_utils.py:749] kv lcm block sizes 128
+(EngineCore pid=465) [transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+(EngineCore pid=465) WARNING 11-29 06:05:05 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=465) INFO 11-29 06:05:05 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(EngineCore pid=465) WARNING 11-29 06:05:05 [xpu.py:308] XPU Graph support is experimental and currently only supports single-GPU execution.
+(EngineCore pid=465) INFO 11-29 06:05:05 [graph_safe_output.py:665] ArcXpuPlatform: XPU graph boundary hygiene installed (pid 465, XPUGraph capture_begin/capture_end/replay + graph context __exit__ wrapped).
+(EngineCore pid=465) INFO 11-29 06:05:05 [graph_safe_output.py:791] ArcXpuPlatform: zombie stream-reroute guards installed (pid 465, set_stream substitution + wait_stream skip + Event.record reroute + synchronize tripwire).
+(EngineCore pid=465) INFO 11-29 06:05:05 [graph_safe_output.py:925] ArcXpuPlatform: runner-entry hygiene installed (pid 465, GPUModelRunner.execute_model + sample_tokens wrapped).
+(EngineCore pid=465) INFO 11-29 06:05:05 [graph_safe_output.py:971] ArcXpuPlatform: capture-stream fix installed (pid 465, captures ride torch.xpu.graph.default_capture_stream, EAGERLY INITED before capture #1 — the serving default never enters capture; champion 0.26.1 discipline, r9).
+(EngineCore pid=465) INFO 11-29 06:05:05 [graph_safe_output.py:520] ArcXpuPlatform: r12b kernel-launch tracer installed (triton:CachingAutotuner.run).
+(EngineCore pid=465) INFO 11-29 06:05:05 [graph_safe_output.py:1112] ArcXpuPlatform: graph-safe output patch installed (pid 465, AsyncOutput/AsyncPoolingOutput __init__ + get_output wrapped).
+(EngineCore pid=465) INFO 11-29 06:05:05 [speculator_full_capture.py:117] ArcXpuPlatform: speculator FULL-capture patch installed (pid 465, SpeculatorCudaGraphManager.__init__ wrapped).
+(EngineCore pid=465) INFO 11-29 06:05:05 [first_request_warmup.py:123] ArcXpuPlatform: first-request warmup interlock installed (defect-b lane W, r16 evidence)
+(EngineCore pid=465) INFO 11-29 06:05:05 [gdn_metadata_fastpath.py:286] [arc-p10] gdn metadata fastpath installed (steady spec-decode builds; stock build kept for prefill/mixed)
+(EngineCore pid=465) INFO 11-29 06:05:05 [fp8_block_w8a16.py:97] ArcXpuPlatform: fp8 block linear reroute ACTIVE — XPUFp8BlockScaledMMKernel.apply_input_quant=False, apply_block_scaled_mm -> _xpu_C.fp8_gemm_w8a16 (stock fallback kept; r40: 3-8x/GEMM decode Ms, relerr 4-5e-4)
+(EngineCore pid=465) WARNING 11-29 06:05:05 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_and_update_config: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(EngineCore pid=465) INFO 11-29 06:05:05 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+(EngineCore pid=465) INFO 11-29 06:05:05 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+(EngineCore pid=465) INFO 11-29 06:05:05 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(EngineCore pid=465) INFO 11-29 06:05:05 [graph_exec_doublebuffer.py:127] ArcXpuPlatform: graph-exec double-buffer patch installed (pid 465, CudaGraphManager capture/run_fullgraph wrapped).
+(EngineCore pid=465) INFO 11-29 06:05:05 [platform.py:607] ArcXpuPlatform: Intel Arc Xe2 posture active (Intel(R) Graphics [0xe223]).
+(EngineCore pid=465) INFO 11-29 06:05:05 [platform.py:616] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+(EngineCore pid=465) INFO 11-29 06:05:05 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=13) INFO 11-29 06:05:05 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=13) INFO 11-29 06:05:05 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+(APIServer pid=13) INFO 11-29 06:05:05 [hf.py:642] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=13) WARNING 11-29 06:05:05 [model.py:1772] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=13) INFO 11-29 06:05:05 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:61] Available routes are:
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /docs, Methods: GET, HEAD
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=13) INFO 11-29 06:05:05 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=13) INFO:     Started server process [13]
+(APIServer pid=13) INFO:     Waiting for application startup.
+(APIServer pid=13) INFO:     Application startup complete.
+(APIServer pid=13) INFO:     127.0.0.1:33232 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:05:16 [first_request_warmup.py:101] ArcXpuPlatform: first generate (request chatcmpl-8fd53d338f5845d9) — running defect-b warmup interlock first
+(APIServer pid=13) WARNING 11-29 06:05:16 [input_processor.py:315] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+(APIServer pid=13) INFO 11-29 06:05:16 [first_request_warmup.py:59] ArcXpuPlatform: first-request warmup stage small done in 0.4s (2 outputs, 640 prompt chars)
+(Worker_TP1 pid=710) INFO 11-29 06:05:17 [engine.py:1452] MXKV native dispatch fmt=mxfp8 rows=6 walked_cap=245760 minlen=16384 -> native (E5b crossover)
+(Worker_TP1 pid=710) INFO 11-29 06:05:17 [engine.py:1464] MXKV verify decoder=native fmt=mxfp8 source=native-env
+(Worker_TP0 pid=709) INFO 11-29 06:05:17 [engine.py:1452] MXKV native dispatch fmt=mxfp8 rows=6 walked_cap=245760 minlen=16384 -> native (E5b crossover)
+(Worker_TP0 pid=709) INFO 11-29 06:05:17 [engine.py:1464] MXKV verify decoder=native fmt=mxfp8 source=native-env
+(Worker_TP1 pid=710) INFO 11-29 06:05:17 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=6 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+(Worker_TP0 pid=709) INFO 11-29 06:05:17 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=6 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+(Worker_TP1 pid=710) INFO 11-29 06:05:17 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=6 max_seqlen_k=40960 bt_width=320 stride=2112 splits=auto window=-1 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+(Worker_TP0 pid=709) INFO 11-29 06:05:17 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=6 max_seqlen_k=40960 bt_width=320 stride=2112 splits=auto window=-1 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+(APIServer pid=13) INFO 11-29 06:05:20 [first_request_warmup.py:59] ArcXpuPlatform: first-request warmup stage max-batch done in 3.7s (2 outputs, 44253 prompt chars)
+(APIServer pid=13) INFO 11-29 06:05:20 [first_request_warmup.py:113] ArcXpuPlatform: warmup complete in 4.1s — engine hot, serving request chatcmpl-8fd53d338f5845d9
+(APIServer pid=13) INFO:     127.0.0.1:33238 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:53858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:05:26 [loggers.py:315] Engine 000: Avg prompt throughput: 841.4 tokens/s, Avg generation throughput: 14.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO:     127.0.0.1:53864 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:49996 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:50004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:50018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:50034 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:50050 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:50066 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:05:36 [loggers.py:315] Engine 000: Avg prompt throughput: 19.2 tokens/s, Avg generation throughput: 30.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO:     127.0.0.1:44852 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:44868 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:05:46 [loggers.py:315] Engine 000: Avg prompt throughput: 11.8 tokens/s, Avg generation throughput: 18.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.5%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO:     127.0.0.1:44876 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:44884 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:05:56 [loggers.py:315] Engine 000: Avg prompt throughput: 31.0 tokens/s, Avg generation throughput: 23.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.7%, Prefix cache hit rate: 1.4%
+(APIServer pid=13) INFO:     127.0.0.1:58510 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:06:06 [loggers.py:315] Engine 000: Avg prompt throughput: 9.1 tokens/s, Avg generation throughput: 25.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.7%, Prefix cache hit rate: 2.7%
+(APIServer pid=13) INFO:     127.0.0.1:52076 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:06:16 [loggers.py:315] Engine 000: Avg prompt throughput: 9.1 tokens/s, Avg generation throughput: 25.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.7%, Prefix cache hit rate: 4.0%
+(APIServer pid=13) INFO:     127.0.0.1:54876 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:06:26 [loggers.py:315] Engine 000: Avg prompt throughput: 72.8 tokens/s, Avg generation throughput: 103.1 tokens/s, Running: 8 reqs, Waiting: 0 reqs, XPU KV cache usage: 8.4%, Prefix cache hit rate: 12.4%
+(APIServer pid=13) INFO:     127.0.0.1:46922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:46934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:46944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:46956 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:46962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:46978 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:46982 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:46998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:06:36 [loggers.py:315] Engine 000: Avg prompt throughput: 72.8 tokens/s, Avg generation throughput: 129.6 tokens/s, Running: 8 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.4%, Prefix cache hit rate: 18.6%
+(APIServer pid=13) INFO 11-29 06:06:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 155.2 tokens/s, Running: 8 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.5%, Prefix cache hit rate: 18.6%
+(APIServer pid=13) INFO:     127.0.0.1:54220 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54252 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54274 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:06:56 [loggers.py:315] Engine 000: Avg prompt throughput: 72.8 tokens/s, Avg generation throughput: 135.2 tokens/s, Running: 8 reqs, Waiting: 0 reqs, XPU KV cache usage: 8.4%, Prefix cache hit rate: 23.3%
+(APIServer pid=13) INFO:     127.0.0.1:39116 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39114 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39146 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39168 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=709) WARNING 11-29 06:07:03 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _mx_full_dequant. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=13) INFO 11-29 06:07:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 98.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 23.3%
+(APIServer pid=13) INFO:     127.0.0.1:55530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54208 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54224 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54238 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:54248 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:07:16 [loggers.py:315] Engine 000: Avg prompt throughput: 1333.4 tokens/s, Avg generation throughput: 6.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 12.3%
+(APIServer pid=13) INFO:     127.0.0.1:54254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39494 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:07:26 [loggers.py:315] Engine 000: Avg prompt throughput: 1255.3 tokens/s, Avg generation throughput: 6.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.3%, Prefix cache hit rate: 8.5%
+(APIServer pid=13) INFO:     127.0.0.1:39500 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39510 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40048 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:40062 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40076 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40092 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40104 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40116 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40132 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:40138 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) WARNING 11-29 06:07:33 [hf.py:879] Chat template rejected the request: Cannot apply chat template to an empty conversation. Provide at least one message.
+(APIServer pid=13) INFO:     127.0.0.1:40142 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:40158 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40166 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:40174 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40176 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:40188 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:07:36 [loggers.py:315] Engine 000: Avg prompt throughput: 7.9 tokens/s, Avg generation throughput: 6.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 8.5%
+(APIServer pid=13) INFO:     127.0.0.1:58108 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:58124 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58140 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:58142 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58146 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:58158 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58176 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58178 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:07:46 [loggers.py:315] Engine 000: Avg prompt throughput: 216.8 tokens/s, Avg generation throughput: 12.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 8.0%
+(APIServer pid=13) INFO 11-29 06:07:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 8.0%
+(APIServer pid=13) INFO:     10.100.8.REDACTED:42376 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:42392 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:42390 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:42366 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:42394 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:42412 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:42406 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:08:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 8.0%
+(APIServer pid=13) INFO 11-29 06:08:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 8.0%
+(APIServer pid=13) INFO 11-29 06:08:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 8.0%
+(APIServer pid=13) INFO 11-29 06:08:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 8.0%
+(APIServer pid=13) INFO 11-29 06:08:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 8.0%
+(APIServer pid=13) INFO:     127.0.0.1:58182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:08:56 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 20.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 12.2%
+(APIServer pid=13) INFO 11-29 06:09:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 12.2%
+(APIServer pid=13) INFO 11-29 06:09:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 12.2%
+(APIServer pid=13) INFO 11-29 06:09:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 12.2%
+(APIServer pid=13) INFO 11-29 06:09:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 12.2%
+(APIServer pid=13) INFO 11-29 06:09:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 12.2%
+(APIServer pid=13) INFO 11-29 06:09:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 12.2%
+(APIServer pid=13) INFO:     10.20.3.REDACTED:33634 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:33696 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:33688 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:33680 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:33664 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:33658 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:33646 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45664 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:49524 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:10:06 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 20.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 16.0%
+(APIServer pid=13) INFO 11-29 06:10:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 16.0%
+(APIServer pid=13) INFO 11-29 06:10:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 16.0%
+(APIServer pid=13) INFO 11-29 06:10:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 16.0%
+(APIServer pid=13) INFO 11-29 06:10:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 16.0%
+(APIServer pid=13) INFO 11-29 06:10:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 16.0%
+(APIServer pid=13) INFO 11-29 06:11:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 16.0%
+(APIServer pid=13) INFO:     127.0.0.1:45940 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:11:16 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 20.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 19.5%
+(APIServer pid=13) INFO 11-29 06:11:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 19.5%
+(APIServer pid=13) INFO 11-29 06:11:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 19.5%
+(APIServer pid=13) INFO:     127.0.0.1:40194 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:11:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 19.5%
+(APIServer pid=13) INFO 11-29 06:11:56 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 21.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 22.7%
+(APIServer pid=13) INFO 11-29 06:12:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 22.7%
+(APIServer pid=13) INFO 11-29 06:12:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 22.7%
+(APIServer pid=13) INFO:     127.0.0.1:58544 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:12:26 [loggers.py:315] Engine 000: Avg prompt throughput: 542.8 tokens/s, Avg generation throughput: 16.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.7%, Prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 11-29 06:12:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 11-29 06:12:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 11-29 06:12:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 11-29 06:13:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 11-29 06:13:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 11-29 06:13:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 11-29 06:13:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 11-29 06:13:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 17.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.3%, Prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO:     127.0.0.1:57188 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:13:56 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 17.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 27.3%
+(APIServer pid=13) INFO 11-29 06:14:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 27.3%
+(APIServer pid=13) INFO 11-29 06:14:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 27.3%
+(APIServer pid=13) INFO 11-29 06:14:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 27.3%
+(APIServer pid=13) INFO 11-29 06:14:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 27.3%
+(APIServer pid=13) INFO 11-29 06:14:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 27.3%
+(APIServer pid=13) INFO 11-29 06:14:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 27.3%
+(APIServer pid=13) INFO 11-29 06:15:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 27.3%
+(APIServer pid=13) INFO:     127.0.0.1:35460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:15:16 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 17.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 33.1%
+(APIServer pid=13) INFO 11-29 06:15:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 33.1%
+(APIServer pid=13) INFO 11-29 06:15:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 33.1%
+(APIServer pid=13) INFO 11-29 06:15:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 33.1%
+(APIServer pid=13) INFO 11-29 06:15:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 33.1%
+(APIServer pid=13) INFO 11-29 06:16:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 33.1%
+(APIServer pid=13) INFO 11-29 06:16:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 33.1%
+(APIServer pid=13) INFO 11-29 06:16:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 33.1%
+(APIServer pid=13) INFO:     127.0.0.1:41336 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:16:36 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 16.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.7%, Prefix cache hit rate: 38.0%
+(APIServer pid=13) INFO 11-29 06:16:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 38.0%
+(APIServer pid=13) INFO 11-29 06:16:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 38.0%
+(APIServer pid=13) INFO 11-29 06:17:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 38.0%
+(APIServer pid=13) INFO 11-29 06:17:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 38.0%
+(APIServer pid=13) INFO:     127.0.0.1:58044 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:17:26 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 17.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 42.2%
+(APIServer pid=13) INFO 11-29 06:17:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 42.2%
+(APIServer pid=13) INFO 11-29 06:17:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 42.2%
+(APIServer pid=13) INFO 11-29 06:17:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 42.2%
+(APIServer pid=13) INFO:     127.0.0.1:54936 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:39148 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:39122 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:39136 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:39170 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:39156 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:39174 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:39164 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:18:06 [loggers.py:315] Engine 000: Avg prompt throughput: 344.2 tokens/s, Avg generation throughput: 17.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 40.4%
+(APIServer pid=13) INFO 11-29 06:18:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 40.4%
+(APIServer pid=13) INFO 11-29 06:18:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 40.4%
+(APIServer pid=13) INFO 11-29 06:18:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 40.4%
+(APIServer pid=13) INFO 11-29 06:18:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 40.4%
+(APIServer pid=13) INFO 11-29 06:18:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 40.4%
+(APIServer pid=13) INFO 11-29 06:19:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 40.4%
+(APIServer pid=13) INFO:     127.0.0.1:55632 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:19:16 [loggers.py:315] Engine 000: Avg prompt throughput: 11.4 tokens/s, Avg generation throughput: 17.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 42.7%
+(APIServer pid=13) INFO 11-29 06:19:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 42.7%
+(APIServer pid=13) INFO 11-29 06:19:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 42.7%
+(APIServer pid=13) INFO 11-29 06:19:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 42.7%
+(APIServer pid=13) INFO 11-29 06:19:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 42.7%
+(APIServer pid=13) INFO:     10.20.3.REDACTED:34462 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:34520 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:34518 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:34508 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:34502 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:34486 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:34478 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:47550 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:20:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 42.7%
+(APIServer pid=13) INFO 11-29 06:20:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 42.7%
+(APIServer pid=13) INFO 11-29 06:20:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 42.7%
+(APIServer pid=13) INFO:     127.0.0.1:49952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:20:36 [loggers.py:315] Engine 000: Avg prompt throughput: 11.4 tokens/s, Avg generation throughput: 18.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 44.8%
+(APIServer pid=13) INFO 11-29 06:20:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 44.8%
+(APIServer pid=13) INFO 11-29 06:20:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 44.8%
+(APIServer pid=13) INFO 11-29 06:21:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 44.8%
+(APIServer pid=13) INFO 11-29 06:21:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 44.8%
+(APIServer pid=13) INFO 11-29 06:21:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 44.8%
+(APIServer pid=13) INFO 11-29 06:21:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 44.8%
+(APIServer pid=13) INFO:     127.0.0.1:46372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:21:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 44.8%
+(APIServer pid=13) INFO:     127.0.0.1:54590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:21:56 [loggers.py:315] Engine 000: Avg prompt throughput: 22.8 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO:     127.0.0.1:42700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:22:06 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 24.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.0%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:22:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.0%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:22:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.9%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:22:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.9%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:22:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.2%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:22:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO:     127.0.0.1:51464 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:23:06 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 25.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.0%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:23:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.0%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:23:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.9%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:23:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.9%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:23:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 24.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.2%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO 11-29 06:23:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 48.5%
+(APIServer pid=13) INFO:     127.0.0.1:38548 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:24:06 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 24.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.8%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO 11-29 06:24:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 26.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.7%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO 11-29 06:24:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.7%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO 11-29 06:24:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.7%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO 11-29 06:24:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 24.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.2%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO 11-29 06:24:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO:     127.0.0.1:55966 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:25:06 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 24.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.5%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO 11-29 06:25:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.5%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO 11-29 06:25:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.5%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO:     127.0.0.1:41262 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:25:36 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 25.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.5%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO 11-29 06:25:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.5%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO 11-29 06:25:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.5%, Prefix cache hit rate: 48.4%
+(APIServer pid=13) INFO:     127.0.0.1:59894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:26:06 [loggers.py:315] Engine 000: Avg prompt throughput: 17.2 tokens/s, Avg generation throughput: 36.3 tokens/s, Running: 4 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.0%, Prefix cache hit rate: 48.3%
+(APIServer pid=13) INFO:     127.0.0.1:54820 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54832 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:54852 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:26:16 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 86.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 49.4%
+(APIServer pid=13) INFO 11-29 06:26:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 49.4%
+(APIServer pid=13) INFO 11-29 06:26:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 49.4%
+(APIServer pid=13) INFO 11-29 06:26:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 49.4%
+(APIServer pid=13) INFO 11-29 06:26:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 49.4%
+(APIServer pid=13) INFO 11-29 06:27:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 49.4%
+(APIServer pid=13) INFO 11-29 06:27:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 49.4%
+(APIServer pid=13) INFO:     127.0.0.1:53308 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:27:26 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 20.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 50.4%
+(APIServer pid=13) INFO 11-29 06:27:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 50.4%
+(APIServer pid=13) INFO 11-29 06:27:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 50.4%
+(APIServer pid=13) INFO 11-29 06:27:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 50.4%
+(APIServer pid=13) INFO:     10.100.8.REDACTED:33604 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:33572 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:33578 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:33592 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:33612 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:33644 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:33628 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:28:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 50.4%
+(APIServer pid=13) INFO 11-29 06:28:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 50.4%
+(APIServer pid=13) INFO 11-29 06:28:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 50.4%
+(APIServer pid=13) INFO:     127.0.0.1:45038 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:28:36 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.7%, Prefix cache hit rate: 52.9%
+(APIServer pid=13) INFO 11-29 06:28:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 52.9%
+(APIServer pid=13) INFO 11-29 06:28:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 52.9%
+(APIServer pid=13) INFO 11-29 06:29:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 52.9%
+(APIServer pid=13) INFO 11-29 06:29:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 52.9%
+(APIServer pid=13) INFO 11-29 06:29:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 52.9%
+(APIServer pid=13) INFO 11-29 06:29:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 52.9%
+(APIServer pid=13) INFO 11-29 06:29:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 52.9%
+(APIServer pid=13) INFO 11-29 06:29:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.3%, Prefix cache hit rate: 52.9%
+(APIServer pid=13) INFO:     10.20.3.REDACTED:43588 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:43626 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:43614 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:43604 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:43600 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:43640 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:43654 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45230 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:47478 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:30:06 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 17.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 55.1%
+(APIServer pid=13) INFO 11-29 06:30:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 55.1%
+(APIServer pid=13) INFO 11-29 06:30:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 55.1%
+(APIServer pid=13) INFO 11-29 06:30:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 55.1%
+(APIServer pid=13) INFO 11-29 06:30:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 55.1%
+(APIServer pid=13) INFO 11-29 06:30:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 55.1%
+(APIServer pid=13) INFO 11-29 06:31:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 55.1%
+(APIServer pid=13) INFO 11-29 06:31:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 55.1%
+(APIServer pid=13) INFO:     127.0.0.1:45264 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:31:26 [loggers.py:315] Engine 000: Avg prompt throughput: 11.4 tokens/s, Avg generation throughput: 16.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 56.4%
+(APIServer pid=13) INFO 11-29 06:31:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 56.4%
+(APIServer pid=13) INFO 11-29 06:31:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 56.4%
+(APIServer pid=13) INFO 11-29 06:31:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 56.4%
+(APIServer pid=13) INFO 11-29 06:32:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 56.4%
+(APIServer pid=13) INFO 11-29 06:32:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 56.4%
+(APIServer pid=13) INFO 11-29 06:32:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 56.4%
+(APIServer pid=13) INFO 11-29 06:32:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 56.4%
+(APIServer pid=13) INFO:     127.0.0.1:37850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:32:46 [loggers.py:315] Engine 000: Avg prompt throughput: 11.4 tokens/s, Avg generation throughput: 18.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:32:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:33:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:33:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:33:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:33:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:33:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO:     127.0.0.1:54866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:33:56 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 21.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.5%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:34:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 26.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.7%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:34:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.7%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:34:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.7%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:34:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 24.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.2%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:34:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO:     127.0.0.1:45432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:34:56 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 24.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.5%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:35:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 26.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.5%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:35:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.5%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:35:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.4%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:35:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 24.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.2%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:35:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO 11-29 06:35:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.4%, Prefix cache hit rate: 57.5%
+(APIServer pid=13) INFO:     127.0.0.1:39978 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:36:06 [loggers.py:315] Engine 000: Avg prompt throughput: 17.2 tokens/s, Avg generation throughput: 90.7 tokens/s, Running: 4 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 57.4%
+(APIServer pid=13) INFO:     127.0.0.1:39858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39840 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:39864 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:36:16 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 30.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 58.1%
+(APIServer pid=13) INFO 11-29 06:36:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 58.1%
+(APIServer pid=13) INFO 11-29 06:36:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 58.1%
+(APIServer pid=13) INFO 11-29 06:36:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 58.1%
+(APIServer pid=13) INFO 11-29 06:36:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 58.1%
+(APIServer pid=13) INFO 11-29 06:37:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 58.1%
+(APIServer pid=13) INFO 11-29 06:37:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 58.1%
+(APIServer pid=13) INFO:     127.0.0.1:35064 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:37:26 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 58.8%
+(APIServer pid=13) INFO 11-29 06:37:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 58.8%
+(APIServer pid=13) INFO 11-29 06:37:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 58.8%
+(APIServer pid=13) INFO 11-29 06:37:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 58.8%
+(APIServer pid=13) INFO:     10.100.8.REDACTED:56480 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:56458 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:56472 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:56450 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:56494 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:56490 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:56486 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:38:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 58.8%
+(APIServer pid=13) INFO 11-29 06:38:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 58.8%
+(APIServer pid=13) INFO 11-29 06:38:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 58.8%
+(APIServer pid=13) INFO:     127.0.0.1:47526 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:38:36 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 17.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 60.5%
+(APIServer pid=13) INFO 11-29 06:38:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 60.5%
+(APIServer pid=13) INFO 11-29 06:38:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 60.5%
+(APIServer pid=13) INFO 11-29 06:39:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 60.5%
+(APIServer pid=13) INFO 11-29 06:39:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 60.5%
+(APIServer pid=13) INFO 11-29 06:39:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 60.5%
+(APIServer pid=13) INFO 11-29 06:39:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 60.5%
+(APIServer pid=13) INFO 11-29 06:39:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 60.5%
+(APIServer pid=13) INFO:     127.0.0.1:56006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:39:56 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 17.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 62.1%
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57460 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57446 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57434 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57428 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57424 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57408 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57392 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:49868 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:40:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 62.1%
+(APIServer pid=13) INFO 11-29 06:40:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 62.1%
+(APIServer pid=13) INFO 11-29 06:40:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 62.1%
+(APIServer pid=13) INFO 11-29 06:40:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 62.1%
+(APIServer pid=13) INFO 11-29 06:40:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 62.1%
+(APIServer pid=13) INFO 11-29 06:40:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 62.1%
+(APIServer pid=13) INFO 11-29 06:41:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 62.1%
+(APIServer pid=13) INFO:     127.0.0.1:49858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:41:16 [loggers.py:315] Engine 000: Avg prompt throughput: 11.4 tokens/s, Avg generation throughput: 15.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 62.9%
+(APIServer pid=13) INFO 11-29 06:41:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 62.9%
+(APIServer pid=13) INFO 11-29 06:41:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 62.9%
+(APIServer pid=13) INFO 11-29 06:41:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 62.9%
+(APIServer pid=13) INFO 11-29 06:41:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 62.9%
+(APIServer pid=13) INFO 11-29 06:42:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 62.9%
+(APIServer pid=13) INFO 11-29 06:42:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 62.9%
+(APIServer pid=13) INFO 11-29 06:42:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 62.9%
+(APIServer pid=13) INFO:     127.0.0.1:49876 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:42:36 [loggers.py:315] Engine 000: Avg prompt throughput: 11.4 tokens/s, Avg generation throughput: 18.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 63.8%
+(APIServer pid=13) INFO 11-29 06:42:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 63.8%
+(APIServer pid=13) INFO 11-29 06:42:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 63.8%
+(APIServer pid=13) INFO 11-29 06:43:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 63.8%
+(APIServer pid=13) INFO 11-29 06:43:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 63.8%
+(APIServer pid=13) INFO 11-29 06:43:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 63.8%
+(APIServer pid=13) INFO 11-29 06:43:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 63.8%
+(APIServer pid=13) INFO:     127.0.0.1:59142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:43:46 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 20.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.3%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:43:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 26.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.3%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:44:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.2%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:44:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.2%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:44:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 24.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.2%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:44:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:44:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.4%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO:     127.0.0.1:60390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:44:56 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 25.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.3%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:45:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.2%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:45:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.2%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:45:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.2%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:45:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO 11-29 06:45:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 63.7%
+(APIServer pid=13) INFO:     127.0.0.1:36068 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:45:56 [loggers.py:315] Engine 000: Avg prompt throughput: 17.2 tokens/s, Avg generation throughput: 72.0 tokens/s, Running: 4 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.9%, Prefix cache hit rate: 63.6%
+(APIServer pid=13) INFO:     127.0.0.1:44570 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:44574 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:44584 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:44598 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:46:06 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 49.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 64.1%
+(APIServer pid=13) INFO 11-29 06:46:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 64.1%
+(APIServer pid=13) INFO 11-29 06:46:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 64.1%
+(APIServer pid=13) INFO 11-29 06:46:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 64.1%
+(APIServer pid=13) INFO 11-29 06:46:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 64.1%
+(APIServer pid=13) INFO 11-29 06:46:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 64.1%
+(APIServer pid=13) INFO 11-29 06:47:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 64.1%
+(APIServer pid=13) INFO:     127.0.0.1:58942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:47:16 [loggers.py:315] Engine 000: Avg prompt throughput: 5.2 tokens/s, Avg generation throughput: 21.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.6%, Prefix cache hit rate: 64.6%
+(APIServer pid=13) INFO 11-29 06:47:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 64.6%
+(APIServer pid=13) INFO 11-29 06:47:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.7%, Prefix cache hit rate: 64.6%
+(APIServer pid=13) INFO 11-29 06:47:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.8%, Prefix cache hit rate: 64.6%
+(APIServer pid=13) INFO 11-29 06:47:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 64.6%
+(APIServer pid=13) INFO:     10.100.8.REDACTED:50360 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:50330 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:50358 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:50350 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:50342 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:50368 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:50378 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:48:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 64.6%
+(APIServer pid=13) INFO 11-29 06:48:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 64.6%
+(APIServer pid=13) INFO:     127.0.0.1:56986 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:48:26 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 65.9%
+(APIServer pid=13) INFO 11-29 06:48:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 65.9%
+(APIServer pid=13) INFO 11-29 06:48:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 65.9%
+(APIServer pid=13) INFO 11-29 06:48:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 65.9%
+(APIServer pid=13) INFO 11-29 06:49:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 65.9%
+(APIServer pid=13) INFO 11-29 06:49:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 65.9%
+(APIServer pid=13) INFO 11-29 06:49:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 65.9%
+(APIServer pid=13) INFO 11-29 06:49:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 17.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 65.9%
+(APIServer pid=13) INFO:     127.0.0.1:33436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:49:46 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 17.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.7%, Prefix cache hit rate: 67.0%
+(APIServer pid=13) INFO 11-29 06:49:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.8%, Prefix cache hit rate: 67.0%
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57058 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57126 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57116 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57104 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57090 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57078 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:57072 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:43074 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:50:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 67.0%
+(APIServer pid=13) INFO 11-29 06:50:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.9%, Prefix cache hit rate: 67.0%
+(APIServer pid=13) INFO 11-29 06:50:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 67.0%
+(APIServer pid=13) INFO 11-29 06:50:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 67.0%
+(APIServer pid=13) INFO 11-29 06:50:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.1%, Prefix cache hit rate: 67.0%
+(APIServer pid=13) INFO 11-29 06:50:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.2%, Prefix cache hit rate: 67.0%
+(APIServer pid=13) INFO 11-29 06:51:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.3%, Prefix cache hit rate: 67.0%
+(APIServer pid=13) INFO:     127.0.0.1:44672 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:51:16 [loggers.py:315] Engine 000: Avg prompt throughput: 11.4 tokens/s, Avg generation throughput: 18.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 67.7%
+(APIServer pid=13) INFO 11-29 06:51:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 67.7%
+(APIServer pid=13) INFO 11-29 06:51:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 67.7%
+(APIServer pid=13) INFO 11-29 06:51:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 67.7%
+(APIServer pid=13) INFO 11-29 06:51:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 67.7%
+(APIServer pid=13) INFO 11-29 06:52:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 67.7%
+(APIServer pid=13) INFO 11-29 06:52:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 67.7%
+(APIServer pid=13) INFO:     127.0.0.1:46104 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:52:26 [loggers.py:315] Engine 000: Avg prompt throughput: 11.4 tokens/s, Avg generation throughput: 17.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.0%, Prefix cache hit rate: 68.3%
+(APIServer pid=13) INFO 11-29 06:52:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.1%, Prefix cache hit rate: 68.3%
+(APIServer pid=13) INFO 11-29 06:52:46 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.2%, Prefix cache hit rate: 68.3%
+(APIServer pid=13) INFO 11-29 06:52:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 68.3%
+(APIServer pid=13) INFO 11-29 06:53:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.3%, Prefix cache hit rate: 68.3%
+(APIServer pid=13) INFO 11-29 06:53:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.4%, Prefix cache hit rate: 68.3%
+(APIServer pid=13) INFO 11-29 06:53:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 68.3%
+(APIServer pid=13) INFO 11-29 06:53:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 5.5%, Prefix cache hit rate: 68.3%
+(APIServer pid=13) INFO:     127.0.0.1:55814 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:53:46 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 24.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.0%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:53:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.0%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:54:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.9%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:54:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.9%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:54:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.2%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:54:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO:     127.0.0.1:54330 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-29 06:54:46 [loggers.py:315] Engine 000: Avg prompt throughput: 5.3 tokens/s, Avg generation throughput: 25.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 1.0%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:54:56 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.0%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:55:06 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.9%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:55:16 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 25.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.9%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:55:26 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 24.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.2%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO 11-29 06:55:36 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 68.2%
+(APIServer pid=13) INFO:     127.0.0.1:42448 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:44098 - "GET /metrics HTTP/1.1" 200 OK

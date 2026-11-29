@@ -1,0 +1,31 @@
+{
+ "tag": "c31lmc",
+ "ctx": 8192,
+ "conc": 1,
+ "max_tokens": 64,
+ "model": "qwen3.8-27b-fp8",
+ "temperature": 0.0,
+ "n_ok": 1,
+ "n_fail": 0,
+ "requests": [
+  {
+   "slot": 0,
+   "error": null,
+   "ttft_s": 3.30036504403688,
+   "total_s": 4.2149804920190945,
+   "n_stream_chunks": 19,
+   "itl_ms_p50": 48.56246302369982,
+   "itl_ms_p90": 51.15219601429999,
+   "itl_ms_p99": 82.5012440327555
+  }
+ ],
+ "ttft_mean_s": 3.30036504403688,
+ "ttft_max_s": 3.30036504403688,
+ "per_user_tps": [
+  69.97
+ ],
+ "per_user_mean_tps": 69.9747638651786,
+ "per_user_min_tps": 69.9747638651786,
+ "agg_tps_wall": 15.183937415886401,
+ "wall_s": 4.2149804920190945
+}
