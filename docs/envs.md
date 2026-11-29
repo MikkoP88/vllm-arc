@@ -133,7 +133,13 @@ same registry-exempt class as `ARC_SNAP_PROBE`): `ARC_MXKV_TRACE`,
 `ARC_MXKV_NATIVE_MINLEN` (per-lane native threshold override — the
 shipped defaults live in the wheel), `ARC_MXKV_V5_{SPLITS,WARPS,BN,DOT}`,
 `ARC_MXKV_V7` (dormant research kernel), `ARC_MXKV_V4_VERIFY`,
-`ARC_MXKV_VERIFY_DECODER`.
+`ARC_MXKV_VERIFY_DECODER`, `ARC_MXKV_AB`/`_AB_N`/`_AB_MINSL` (the
+r224a in-vivo Triton-vs-native A/B capture instrument, default off;
+`_N` bounds the dumped budget at 3, `_MINSL` the min seq_len —
+`patches/mx_kv/engine.py:172-191`), `ARC_DENSE_FA_ESIMD_SO` (the
+research-kit ESIMD dense-FA `.so` loader path, default
+`/root/fa_dense_ops.so` — inert unless the serve patch's env gate is
+on, `esimd_fa/__init__.py:30`).
 
 **oneCCL overlay envs (consumed by the patched `libccl`, NOT by
 engine code — registered by `arc-fp8-allreduce.patch`, deliberately
