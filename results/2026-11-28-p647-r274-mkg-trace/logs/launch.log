@@ -1,0 +1,28 @@
+R274_BEGIN 2026-11-28T19:40:26Z image=vllm-arc:v0.30.0-b70-cert30 graph=0 serve_md5=892f298c6d4c52d136b72fe361b2b75d disc_md5=272d497887770215cf32e429c0651593
+=== [r274] build the overlay from the image's OWN mx_kv module ===
+R274_TRITON_MD5_OK e33aa7b749e34ea350441da2e339ff30 (r269-fixed bytes)
+R274_OVERLAY_BUILD_OK engine_md5=86cc5d320baff9baf6357c60d0d2d21d decx=1 triton_md5=e33aa7b749e34ea350441da2e339ff30
+R274_OVERLAY_OK triton_md5=e33aa7b749e34ea350441da2e339ff30
+=== [r274] W14 quiesce 19:40:27 ===
+=== [r274] boot mkg posture (k8v4, g3 skin, graph=0) + overlay 19:40:44 ===
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert30 name=arc-r274 model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=0 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= 
+ARC_SERVE_SKIN family=gemma tmpl=/root/build/chat_template_gemma4.jinja rp=<none> tp=<none> 19:40:47
+=== [r274] health poll (identity-verified) ===
+HEALTH_OK_r274 19:46:29Z (identity-verified)
+=== [r274] the trace discriminator set ===
+[T0_france_control] ts=19:46:29 CLEAN status=200 len=170 lp_n=64 lp_nan=0 err=
+[T1_fib_red_face] ts=19:47:00 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T2_gases_red_face] ts=19:47:08 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T3_france_replay] ts=19:47:16 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T4a_fib] CLEAN status=200 len=166 lp_n=64 lp_nan=0
+[T4a_france] RED status=400 len=None lp_n=None lp_nan=None
+[T5_health_hit1] ts=19:47:32 RED status=400 len=None lp_n=None lp_nan=None err={"error":{"message":"Out of range float values are not JSON compliant: nan","type":"BadRequestError","param":null,"code"
+[T5_health_hit2] ts=19:47:35 CLEAN status=200 len=68 lp_n=24 lp_nan=0 err=
+P274_MKG_DISC cells=8 red=5 t0_clean=True
+wrote /root/build/p647/r274_trace/out/disc.json
+=== [r274] bank: serve.log + trace extraction ===
+trace lines: 137040 total, 45600 store, 44040 decx
+R274_DISC cells=8 red=5 t0_clean=True
+R274_TRACE n=137040 store=45600 decx=44040
+R274_VERDICT RED_REPRODUCED_TRACED (red=5 on graph=0) -- join trace_disc.txt vs disc.json cells (T0 is the reference); next: name the wrong metadata value
+R274_DONE rc=0 2026-11-28T19:47:40Z
