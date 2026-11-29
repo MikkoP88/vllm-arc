@@ -1,4 +1,4 @@
-# Performance reports — 2x Intel Arc Pro B70 (vllm-arc cert28)
+# Performance reports — 2x Intel Arc Pro B70 (vllm-arc)
 
 World-class close-out reports per model x quantization x MTP posture: executive summary and key findings, use-case guidance with capacity verdicts, system throughput, UX-banded speed and TTFT, capacity analysis, technical analysis (queue decomposition, prefill, ITL, scaling efficiency), concurrency sweeps {1,2,3,4,8}, temperature analysis, the full copyable configuration, and charts. Every line chart measures context length on the x-axis (concurrency is the series), range bands span the measured envelope, and each section carries its table, its chart, and an interpretation together. Generated 2026-11-25 from the r240 bank (`results/2026-11-24-p647-r240-reports/`) + r240b bank (`results/2026-11-24-p647-r240b-conc/`) + gemma 128K annex / 64K closure (`results/2026-11-24-p647-r240c-gemma128k/`) + the r241 LMC-free re-measurement of the MX KV lanes (`results/2026-11-25-p647-r241-mxkv-lmcfree/`) — the full battery re-run on the certified image by the 2026-11-24 currency campaign, MX KV lanes corrected by the 2026-11-25 r241 posture-confound re-measurement.
 
@@ -26,7 +26,7 @@ Metric definitions, UX bands and thresholds: [METHODOLOGY.md](METHODOLOGY.md).
 ## Cross-cutting
 
 - [KV-cache dtype comparison — both models + TurboQuant + capacity cliffs](qwen3.8-27b-fp8-kv-cache-dtype.md)
-- [KV-cache dtype comparison — gemma-4-31B: the attempted MX KV lanes (refused at decode: hd512) + the auto/e5m2 refusals](gemma-4-31b-kv-cache-dtype.md)
+- [KV-cache dtype comparison — gemma-4-31B: the attempted MX KV lanes (refused at decode: hd512 — CLOSED on the current image, all three lanes certified since cert31) + the auto/e5m2 refusals](gemma-4-31b-kv-cache-dtype.md)
 - [Benchmark methodology](METHODOLOGY.md)
 
 ![Qwen: solo decode speed vs context (all configs)](charts/qwen3.8-27b_all_decode.svg)

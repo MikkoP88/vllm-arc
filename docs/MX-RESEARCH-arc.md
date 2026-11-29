@@ -13,8 +13,8 @@ scope** (fork law: the `vllm_gaudi/xpu/` lane), its **disposition**
 This is the P-E deliverable (plan phase order: P-A..P-D closed →
 P-E → the cert29 cut). Ranked open candidates feed the improvement
 loop (§5); everything else is dispositioned with a measured or
-structural reason. Currency: cert28 + the build6 lineage (rides
-cert29).
+structural reason. Currency: cert31 (the build34 wheel lineage +
+the r278 windowed-Triton delta).
 
 ## 1. Pinned-stack surface (r247 census)
 

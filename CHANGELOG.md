@@ -12,6 +12,56 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## rel/v0.30.0-b70-cert31 — P6.47: both gemma MX-KV defects closed; the native MX KV lane certified on both models (2026-11-29)
+
+The certificate cut of the gemma close-out ladder. cert31 = the cert28
+content + the image ladder that closed gemma's MX-KV lane:
+
+- **The image** `vllm-arc:v0.30.0-b70-cert31` (manifest
+  `cert31_fork_sha=e6d87de957b6d6c0eb8d942123b7ac6da619a308` = PR #217,
+  the r278 in-tree landing; built by `tools/ar/r279_build_cert31.sh`):
+  the arc7mx **build34 page-128 wheel** (r245a, md5
+  `95451e404b463d9d6efa4bd4a4939b26`, `.so` pins
+  `c20ca755…`/`046e915e…`/`190e261e…` asserted in-image) + the P-H2
+  LMCache×MX packed-row interop fix with the P-D posture-aware boot
+  gate + the r269 both-pool page-64 walk fix (cert30 content) + the
+  **r278 windowed-Triton fix** (`mx_kv/triton_mx_decode.py` d02d703e:
+  the Triton decode kernels carry the flash window law `WINDOW`;
+  `mx_kv/engine.py` 59ceed49: both windowed engine sites reroute to
+  `mx_decode` with `sliding_window=` — the native windowed kernel
+  birthed nan from all-finite inputs, r277).
+- **The certification**: the r280 eleven-leg battery (PR #222) — disc
+  red=0 on 24/24 cells, LP_NAN=0, T1_SEED PASS, garbage 15/15, kernel
+  health 0, all four Law-11 named lanes GREEN — plus the r281 census +
+  r283 amended comparative verdict (PRs #223/#224)
+  `R264_CERT_PRECONDITION … gate_fail=0 -> CERT_CUT_ALLOWED`. The
+  narrative entry for the battery/classification/amendment is the
+  next entry below; the rule the amendment added lives in
+  `tools/ar/r280_cert31_gate.sh` (`gemma_compare()`).
+- **Interim candidates, never tagged** (the interim-cert law): the
+  cert29 (r254/r263 rebuild, fork_sha 16effb49 → 4dd3a1b9) and cert30
+  (r271 build, fork_sha 906e8326) images were candidates that carried
+  the ladder's content stages; their gates are the r264/r271 banks.
+  This release documents them; they were never certified releases.
+- **The close-out commits add zero engine bytes** — this tag's docs
+  currency sweep (PR: the r284 deep modernization) + banks only. Both
+  SHAs documented here: the image was built and gated from
+  e6d87de9; the tag points at the close-out merge.
+- **Docs currency**: every current-facing doc repoints to cert31 in
+  the same change (README badge + certified-release bullets,
+  STATUS/CONFIGURATION/MIGRATION/PERFORMANCE/PATCHES/envs anchors,
+  `release_notes.md` cert31 entry, the reports' gemma-KV closure
+  banners). The wheels.pins.md5 file gains the build28/build34 pins
+  (the full lineage: build25 cert27 → build28 cert28 → build34
+  cert29–cert31).
+- Evidence:
+  [`results/2026-11-29-p647-cert31-battery-r280/`](results/2026-11-29-p647-cert31-battery-r280/)
+  (the battery),
+  [`results/2026-11-29-p647-r281-ramble/`](results/2026-11-29-p647-r281-ramble/)
+  (the census),
+  [`results/2026-11-29-p647-r283-amended/`](results/2026-11-29-p647-r283-amended/)
+  (the amended verdict).
+
 ## r280–r283 — the cert31 battery, the ramble classification, and the amended verdict: ATTRACTOR, NOT CORRUPTION → CERT_CUT_ALLOWED (2026-11-29)
 
 The full eleven-leg battery on the candidate

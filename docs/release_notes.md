@@ -7,7 +7,7 @@ evidence lives. The detailed per-release entries (full change lists,
 fork SHAs, wheel pins, gate numbers) are in
 [`../CHANGELOG.md`](../CHANGELOG.md); superseded doc content is
 archived per-doc under [`history/`](history/). The current certified
-release is **`rel/v0.30.0-b70-cert28`** (`vllm-arc:v0.30.0-b70-cert28`).
+release is **`rel/v0.30.0-b70-cert31`** (`vllm-arc:v0.30.0-b70-cert31`).
 
 Every release below is based on upstream vllm-gaudi **v0.30.0** with
 the pinned wheel stack (`tools/wheel_guard.sh`; per-release wheel shas
@@ -19,9 +19,41 @@ in the upstream per-version detail files
 
 ---
 
+## rel/v0.30.0-b70-cert31 — P6.47: both gemma MX-KV defects closed; the MX KV lane certified on both models (2026-11-29)
+
+Current certified release. cert28 content + the cert29/cert30/cert31
+ladder (the interim images were candidates; their content is folded
+here): the arc7mx **build34 page-128 wheel** (r245a — page-128
+admission at gemma's hd512 full-attention geometry; three installed
+`.so` md5s asserted in-image) + the P-H2 LMCache×MX packed-row interop
+fix with the P-D posture-aware boot gate (the combination is refused
+at connector construction unless the interop marker is live,
+`ARC_LMC_MX_REFUSED`) + the r269 both-pool page-64 walk fix (root
+cause r268c: gemma's slide/glob pools page differently — 64 vs 128 —
+and the default-64 walk read past the glob table's valid prefix) +
+the **r278 windowed-Triton fix** (the Triton decode kernels carry
+the flash window law `WINDOW`; both windowed engine sites reroute to
+`mx_decode` with `sliding_window=` — the native windowed kernel
+birthed nan from all-finite inputs, r277). **For the user**: the
+certified native MX KV-decode lane now covers **both models** —
+qwen unchanged (`ARC_KVDTYPE=mxfp8|mxfp4|mxk8v4` +
+`ARC_MXKV_NATIVE=1`), gemma on all three lanes under its lawful skin
+(`ARC_TEMPLATE` g3 + empty parsers, `ARC_LMC=0`,
+`ARC_RPC_TIMEOUT=1200`, `ARC_SPEC=0`). The r280 eleven-leg battery:
+every corruption-objective face green — disc red=0 on 24/24 cells,
+LP_NAN=0, T1_SEED PASS, garbage 15/15, kernel health 0; the
+comparative REP-LOOP flags dispositioned ATTRACTOR-CLASS by the r281
+census + the r283 evidence-backed rule
+(`R264_CERT_PRECONDITION ... gate_fail=0 -> CERT_CUT_ALLOWED`).
+Manifest `cert31_fork_sha=e6d87de9` (the PR #217 r278 in-tree
+landing; close-out commits are docs/banks only). Evidence:
+`results/2026-11-29-p647-cert31-battery-r280/`,
+`results/2026-11-29-p647-r281-ramble/`,
+`results/2026-11-29-p647-r283-amended/`.
+
 ## rel/v0.30.0-b70-cert28 — P6.47: seqused-tightened split clamp; the MX walk line closed (2026-11-24)
 
-Current certified release. The arc7mx build28 clamp wheel
+Superseded by cert31 (2026-11-29). The arc7mx build28 clamp wheel
 (md5-pinned, three installed-`.so` md5s asserted in-image):
 `seq_num_kv_splits = min(num_kv_splits, max(1, windowed_k_blocks/4))` —
 deep splits at short contexts no longer serialize tiles the attention

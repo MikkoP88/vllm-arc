@@ -52,10 +52,38 @@ eadc44a106a2de1dce8699de699d9774  vllm_xpu_kernels-0.1.14.1+arc5-cp312-cp312-lin
 # cert27 battery (all three MX lanes native PASS; mkq un-refused), r229
 # format-replay mxfp8 8/8 + mxfp4 8/8 with format-invariant full-
 # population residual distributions. Installed libmqa_logits_kernels_xe_2
-# .so md5 190e261edc79b3b497d8d8e801e65757 (asserted in-image). This is
-# the CURRENT wheel (byte-pinned md5 + SO pin in
+# .so md5 190e261edc79b3b497d8d8e801e65757 (asserted in-image).
+# SUPERSEDED 2026-11-24 by the cert28 build28 clamp wheel below (same
+# lineage + the r231d split clamp); retained as the cert27-content pin
+# for tag-rebuild provenance (byte-pinned md5 + SO pin in
 # tools/ar/r227_build_cert27.sh); wheel rig-only (100 MB artifact law).
 aeca45daa740e9973a1c51bfc5ea2bc4  vllm_xpu_kernels-0.1.14.1+arc7mx-cp312-cp312-linux_x86_64.whl
+# P6.47 cert28: the r231d split-clamp wheel (build28) — the build25
+# lineage + seq_num_kv_splits = min(num_kv_splits, max(1,
+# windowed_k_blocks/4)) on the legacy scalar path, mirrored
+# mx_paged_decode_kernel.hpp + mx_reduce_split.hpp. Installed .so md5s
+# 61d2f5a365f05084b3dd72c4ae1da3e0 / 6e6c48508d40cb4c5007f27f79df97cf /
+# 190e261edc79b3b497d8d8e801e65757 (asserted in-image). Validated:
+# r233 cert28 battery (correctness on the clamp wheel) + the r234
+# five-face ITL record. SUPERSEDED 2026-11-26 by the cert29 build34
+# page-128 wheel below (carries the clamp lineage); retained as the
+# cert28-content pin for tag-rebuild provenance (byte-pinned in
+# tools/ar/r232_build_cert28.sh); wheel rig-only (100 MB artifact law).
+e6d8d337e43b907504537061414128f8  vllm_xpu_kernels-0.1.14.1+arc7mx-cp312-cp312-linux_x86_64.whl
+# P6.47 cert29..cert31: the r245a page-128 wheel (build34) — the
+# build28 lineage + page-128 admission at the gemma full-attention
+# geometry (TORCH_CHECK admission + the head_size==512/block_size==128
+# dispatch branch on the _512/_16 sub-tile frame). Installed .so md5s
+# libattn_kernels_xe_2 c20ca75550f29513a0f73b70ebb1243a /
+# _vllm_fa2_C.abi3 046e915ebce0eb33a37832377f8c2aed /
+# libmqa_logits 190e261edc79b3b497d8d8e801e65757 (asserted in-image,
+# fa2/mqa unrelinked). Validated: r245a offline oracle VERDICT PASS
+# (40 faces: page-128 exact/bitwise/boundary/splits + same-wheel
+# regression guards), r245 e2e grid R245_DONE failed=[], r255 cert29
+# battery, r264/r271 cert30 battery, r280 cert31 battery. This is the
+# CURRENT wheel (byte-pinned md5 + .r245a.md5 sidecar in
+# tools/ar/r254_build_cert29.sh); wheel rig-only (100 MB artifact law).
+95451e404b463d9d6efa4bd4a4939b26  vllm_xpu_kernels-0.1.14.1+arc7mx-cp312-cp312-linux_x86_64.whl
 # P6.2: internal lmcache wheel — upstream 0.5.6 sdist (PyPI, official-wheel
 # reference md5 1f96765db1d7b02ecdd3852794e400a1; all 5 patched files
 # byte-verified sdist-vs-wheel) + the 4-patch arc kit (e-adapter-vllm-056-

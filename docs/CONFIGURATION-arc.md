@@ -10,12 +10,12 @@ complete control surface + naming map); test definitions in
 
 | Item | Value |
 |---|---|
-| Image | `vllm-arc:v0.30.0-b70-cert28` — **the certified release**, tag `rel/v0.30.0-b70-cert28` (arc7mx build28 — the seqused-tightened split clamp wheel: `vllm_xpu_kernels-0.1.14.1+arc7mx` md5 `e6d8d337e43b907504537061414128f8` BAKED, installed `.so` md5s `61d2f5a365f05084b3dd72c4ae1da3e0`/`6e6c48508d40cb4c5007f27f79df97cf`/`190e261edc79b3b497d8d8e801e65757` asserted in-image; kernel delta: `seq_num_kv_splits = min(num_kv_splits, max(1, windowed_k_blocks/4))` legacy scalar path, mirrored `mx_paged_decode_kernel.hpp` + `mx_reduce_split.hpp`; **certified KV-dtype decode posture**: `ARC_KVDTYPE={mxfp8,mxfp4,mxk8v4}` + `ARC_MXKV_NATIVE=1` — all three MX lanes native (cert28 record, r234: mxfp4 five-face ITL 43.4/45.2/48.5/52.2/58.1 ms at 2/4/8/16/32K, fp8 ctrl 40.4/41.1/42.5; r233 battery certifies correctness on the clamp wheel); all MX lanes LMCache-free by serve-script auto-off (P-H2 r249: the LMC x MX interop is validated byte-true for the target model — the r168 garble and r240b wedge re-rooted to a packed-metadata misaddress, fixed + proven by the five-gate interop leg; ships with cert29, the auto-off protects cert28 whose image predates the fix), ctrl keeps LMC-on; evidence `results/2026-11-24-p647-cert28-battery/` + `results/2026-11-24-p647-r234-cert28-itl/`; **recommended weights-quant decode posture (serve-line choice)**: `ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_QUANTCFG='{"ignore":["*visual*","*linear_attn*","mtp.fc"]}' ARC_GMU=0.85 ARC_SPEC=3 ARC_FP8=0` = **103.3 tok/s @ 8K**, the best online-quant lane — MTP k3, the certified overall-best depth; deeper drafts measured and dropped, decision record in the CHANGELOG). Prior certified images (wheel shas, Dockerfile asserts, gate evidence): [`../CHANGELOG.md`](../CHANGELOG.md) |
-| Manifest | `/etc/vllm-arc/IMAGE_MANIFEST` inside the image — fork SHA of record, wheel pins, dependency closure (`lmcache_closure=`), build host, and one description + `cert<N>_fork_sha` (+ wheel-sha/built) row set per release layered on it (current stamp: `cert28_fork_sha`). The per-cert row inventory: [`../CHANGELOG.md`](../CHANGELOG.md) |
-| Base | upstream vllm-gaudi v0.30.0 + pinned wheels (vllm 0.30.0+xpu, triton 3.7.2+xpu, lmcache 0.5.6+arc1; `vllm_xpu_kernels` 0.1.14.1 base, overlaid by the certified arc wheels — current `+arc7mx` build28 for cert28, lineage + md5s in `external_patches/wheels.pins.md5`) |
+| Image | `vllm-arc:v0.30.0-b70-cert31` — **the certified release**, tag `rel/v0.30.0-b70-cert31` (fork_sha e6d87de9: the r278 windowed-Triton MX-KV fix — `mx_kv/triton_mx_decode.py` d02d703e + `mx_kv/engine.py` 59ceed49, the Triton decode kernels carry the flash window law `WINDOW` and BOTH windowed engine sites reroute to `mx_decode` with `sliding_window=`; layered over cert30 = the r269 both-pool page fix, cert29 = the build34 arc7mx wheel with page-128 gemma geometry + the P-D LMCache×MX boot gate + the P-H2 packed-row interop fix; installed `.so` md5s asserted in-image — `libattn_kernels_xe_2` c20ca755…, `_vllm_fa2_C` 046e915e…, `libmqa_logits` 190e261e…; **certified KV-dtype decode posture on BOTH models**: `ARC_KVDTYPE={mxfp8,mxfp4,mxk8v4}` + `ARC_MXKV_NATIVE=1` — qwen (record, r234: mxfp4 five-face ITL 43.4/45.2/48.5/52.2/58.1 ms at 2/4/8/16/32K, fp8 ctrl 40.4/41.1/42.5) AND gemma (both MX-KV decode defects fixed; r280 battery: disc red=0 24/24 cells, LP_NAN=0, all three lanes GREEN under the g3 skin); all MX lanes LMCache-free — the combination is structurally refused by the engine (`ARC_LMC_MX_REFUSED`), ctrl keeps LMC-on; evidence `results/2026-11-29-p647-cert31-battery-r280/` + the record legs; **recommended weights-quant decode posture (serve-line choice)**: `ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_QUANTCFG='{"ignore":["*visual*","*linear_attn*","mtp.fc"]}' ARC_GMU=0.85 ARC_SPEC=3 ARC_FP8=0` = **103.3 tok/s @ 8K**, the best online-quant lane — MTP k3, the certified overall-best depth; deeper drafts measured and dropped, decision record in the CHANGELOG). Prior certified images (wheel shas, Dockerfile asserts, gate evidence): [`../CHANGELOG.md`](../CHANGELOG.md) |
+| Manifest | `/etc/vllm-arc/IMAGE_MANIFEST` inside the image — fork SHA of record, wheel pins, dependency closure (`lmcache_closure=`), build host, and one description + `cert<N>_fork_sha` (+ wheel-sha/built) row set per release layered on it (current stamp: `cert31_fork_sha=e6d87de957b6d6c0eb8d942123b7ac6da619a308`). The per-cert row inventory: [`../CHANGELOG.md`](../CHANGELOG.md) |
+| Base | upstream vllm-gaudi v0.30.0 + pinned wheels (vllm 0.30.0+xpu, triton 3.7.2+xpu, lmcache 0.5.6+arc1; `vllm_xpu_kernels` 0.1.14.1 base, overlaid by the certified arc wheels — current `+arc7mx` build34 for cert29–cert31, lineage + md5s in `external_patches/wheels.pins.md5`) |
 
 Superseded images: every prior certified image is superseded by
-cert28 and must never be presented as current; two early images carry
+cert31 and must never be presented as current; two early images carry
 do-not-serve warnings (no `turboquant_*` dtypes on cert6/cert7). The full lineage
 table with per-image carried-content and evidence:
 [`../CHANGELOG.md`](../CHANGELOG.md).
@@ -46,7 +46,7 @@ docker run -d --name arc-test \
   -v /root/build/inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 \
   -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c 'sleep infinity'
+  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
 ```
 
 These are the validated boot bytes (rig `r46t_campaign.sh:54-63`,
@@ -543,7 +543,7 @@ Boot = the same uniform interface; three knobs route a non-default
 model (host dir, served name, quant flag):
 
 ```bash
-ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 \
+ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 \
   ARC_MODEL=/models/qwen3.8-27b-quark-awq-mxfp4 \
   ARC_SERVED=qwen3.8-27b-quark-awq-mxfp4 \
   ARC_QUANT= \
@@ -735,7 +735,7 @@ The certified line on the uniform boot interface (no image change, no
 CLI edit — the env states the default explicitly):
 
 ```bash
-ARC_SPEC_METHOD=probabilistic ARC_IMAGE=vllm-arc:v0.30.0-b70-cert28 \
+ARC_SPEC_METHOD=probabilistic ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 \
   ARC_GRAPH=1 ARC_SPEC=3 bash /root/build/serve_arc_b70.sh
 # appends "draft_sample_method":"probabilistic" to --speculative-config
 # (this is also the DEFAULT when ARC_SPEC_METHOD is unset;
@@ -922,22 +922,20 @@ measures close to the incumbent; the four `turboquant_*` presets
 remain servable via the same flag — their full matrix is the banked
 gate data in the "KV-cache dtype" section below. The native MX lanes
 (`ARC_KVDTYPE=mxfp4|mxfp8|mxk8v4` + `ARC_MXKV_NATIVE=1`) are
-**qwen-only** on this image: on gemma-4 every MX-KV lane boots and
-banks its pool but fatals at the first decode request (the hd512
-instantiation gap — gemma's full-attention layers sit outside the
-compiled head_size 128/256 set; `fp8_e4m3` is gemma's only servable
-KV dtype). On qwen, the r240b sustained-decode deaths of the two
-4-bit-V lanes (context ≥ 32K, concurrency ≥ 4: mxfp4 worker
-silent-hang → the 300 s watchdog; mxk8v4
-`UR_RESULT_ERROR_DEVICE_LOST`) are **re-classified (2026-11-25) as
-posture-confounded**: the r240b gate script forced `ARC_LMC=1` over
-the MX cells against the certified LMC-free posture (LMCache stored
-in both death windows — the r168 e2m1-V × LMCache class; every clean
-MX reference ran LMC-free), so no intrinsic boundary is proven; r241
-re-runs the exact grids LMC-free. The certified law regardless:
-`ARC_LMC=0` (or unset → auto-off) on every MX-KV lane; treat the
-≤ 16K-context restriction on 4-bit-V KV as provisional until r241
-banks.
+**certified on both models**: the build34 wheel's page-128 admission
+closed gemma's hd512 instantiation gap, and the cert30 page-64 walk
+fix + the cert31 windowed-Triton reroute closed both gemma MX-KV
+decode defects (r280 battery: disc red=0 on 24/24 cells, all three
+lanes GREEN under the g3 skin). On qwen the packed-KV lanes are
+capacity-limited only: the r240b ≥ 16K-context restriction was
+posture-confounded (the gate script forced `ARC_LMC=1` over the MX
+cells) and is retracted in full by the r241 LMC-free re-run —
+mxfp4-KV serves 128K at n1–n4, pool 721,994 tokens; e4m3-V
+386,484; mxk8v4 504,832 (evidence
+[`results/2026-11-25-p647-r241-mxkv-lmcfree/`](../results/2026-11-25-p647-r241-mxkv-lmcfree/)).
+The certified law regardless: LMC off on every MX-KV lane — the
+engine enforces it structurally on this image (the combination is
+refused at connector construction, `ARC_LMC_MX_REFUSED`).
 
 ## Posture laws (never change in production)
 
