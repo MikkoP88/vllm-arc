@@ -363,6 +363,7 @@ def _mx_decode(
     N_REP: tl.constexpr,  # GQA: Hq // Hk
     BLOCK_SIZE: tl.constexpr,  # cache block (tokens per block)
     BLOCK_N: tl.constexpr,  # decode tile
+    WINDOW: tl.constexpr,  # r278: sliding window width; 0 = off
 ):
     b = tl.program_id(0)
     hq = tl.program_id(1)
@@ -380,7 +381,17 @@ def _mx_decode(
     l_i = 0.0
     acc = tl.zeros((D,), dtype=tl.float32)
 
-    for start_n in range(0, seq_len, BLOCK_N):
+    # r278: windowed decode rides Triton (the native windowed kernel
+    # births nan from all-finite inputs; results/2026-11-29-p647-
+    # r277-prefill). _start = the row's first live key (flash's
+    # window_size=(W-1,0) law); W >= seq_len keeps _start 0 = the
+    # certified v1 bytes. Tiles start at _start itself -- the block
+    # load indexes offs_n, alignment is not required.
+    if WINDOW > 0:
+        _start = tl.maximum(seq_len - WINDOW, 0)
+    else:
+        _start = 0
+    for start_n in range(_start, seq_len, BLOCK_N):
         offs_n = start_n + tl.arange(0, BLOCK_N)
         nmask = offs_n < seq_len
         blk = tl.load(
@@ -436,6 +447,7 @@ def _mx_decode_split(
     BLOCK_N: tl.constexpr,  # decode tile
     NUM_SPLITS: tl.constexpr,  # grid z; effective count adapts per batch
     SHIFT: tl.constexpr,  # e2m1 unpack flavor (v2 A/B)
+    WINDOW: tl.constexpr,  # r278: sliding window width; 0 = off
 ):
     # Stage 1 of the split-KV decode (the wheel's proven scheduling on
     # MX geometry): one program per (batch, q-head, split), v1's per-row
@@ -457,6 +469,14 @@ def _mx_decode_split(
     split_len = (seq_len + s_eff - 1) // s_eff
     split_start = split_len * sid
     split_end = tl.minimum(split_start + split_len, seq_len)
+    if WINDOW > 0:
+        # r278 window floor: keys [seq_len-W, seq_len) attend (flash's
+        # window_size=(W-1,0) law). Clamping each split's start parks
+        # below-floor splits empty via the guard below and starts the
+        # straddling split AT the floor -- ranges stay disjoint and
+        # cover [floor, seq_len). W >= seq_len -> clamp no-op = the
+        # certified v2/v3 bytes.
+        split_start = tl.maximum(split_start, seq_len - WINDOW)
 
     offs_d = tl.arange(0, D)
     m_i = -float("inf")
@@ -525,6 +545,7 @@ def _mx_decode_split_gqa(
     BLOCK_N: tl.constexpr,  # decode tile
     NUM_SPLITS: tl.constexpr,  # grid z; effective count adapts per batch
     SHIFT: tl.constexpr,  # e2m1 unpack flavor (v2/v3 A/B)
+    WINDOW: tl.constexpr,  # r278: sliding window width; 0 = off
 ):
     # v3 stage 1: same split math as v2, but one program per (batch,
     # kv-head, split) serving all N_REP q-heads of that kv-head. A6
@@ -552,6 +573,14 @@ def _mx_decode_split_gqa(
     split_len = (seq_len + s_eff - 1) // s_eff
     split_start = split_len * sid
     split_end = tl.minimum(split_start + split_len, seq_len)
+    if WINDOW > 0:
+        # r278 window floor: keys [seq_len-W, seq_len) attend (flash's
+        # window_size=(W-1,0) law). Clamping each split's start parks
+        # below-floor splits empty via the guard below and starts the
+        # straddling split AT the floor -- ranges stay disjoint and
+        # cover [floor, seq_len). W >= seq_len -> clamp no-op = the
+        # certified v2/v3 bytes.
+        split_start = tl.maximum(split_start, seq_len - WINDOW)
 
     offs_d = tl.arange(0, D)
     # Per-r unrolled state as TUPLES (the tracer coerces loop-captured
@@ -1306,6 +1335,7 @@ def _split_launch(
     block_size: int,
     block_n: int,
     shift: bool,
+    window: int,
     num_warps: int,
     num_stages: int,
 ) -> torch.Tensor:
@@ -1355,6 +1385,7 @@ def _split_launch(
         BLOCK_N=block_n,
         NUM_SPLITS=_MX_SPLIT_MAX,
         SHIFT=shift,
+        WINDOW=window,
         num_warps=num_warps,
         num_stages=num_stages,
     )
@@ -1383,6 +1414,7 @@ def _mx_decode_v2(
     block_size: int,
     block_n: int,
     shift: bool,
+    window: int = 0,
     num_warps: int = 4,
     num_stages: int = 2,
 ) -> torch.Tensor:
@@ -1391,7 +1423,7 @@ def _mx_decode_v2(
     hq = q.shape[1]
     return _split_launch(
         _mx_decode_split, hq, q, cache, block_tables, seq_lens, sm_scale,
-        block_size, block_n, shift, num_warps, num_stages,
+        block_size, block_n, shift, window, num_warps, num_stages,
     )
 
 
@@ -1638,6 +1670,7 @@ def _mx_decode_v3(
     block_size: int,
     block_n: int,
     shift: bool,
+    window: int = 0,
     num_warps: int = 4,
     num_stages: int = 2,
 ) -> torch.Tensor:
@@ -1647,7 +1680,7 @@ def _mx_decode_v3(
     hk = cache.shape[2]
     return _split_launch(
         _mx_decode_split_gqa, hk, q, cache, block_tables, seq_lens, sm_scale,
-        block_size, block_n, shift, num_warps, num_stages,
+        block_size, block_n, shift, window, num_warps, num_stages,
     )
 
 
@@ -1662,6 +1695,7 @@ def mx_decode(
     decoder: str | None = None,
     num_warps: int | None = None,
     num_stages: int | None = None,
+    sliding_window: int | None = None,  # r278: windowed decode floor
 ) -> torch.Tensor:
     """Host wrapper. q [B, Hq, D] fp32 device; cache uint8 paged
     [num_blocks, block_size, Hk, slot_bytes(fmt)] (format inferred from
@@ -1700,7 +1734,7 @@ def mx_decode(
         launch = _mx_decode_v2 if dec == "v2" else _mx_decode_v3
         return launch(
             q, cache, block_tables, seq_lens, sm_scale, block_size, block_n,
-            shift, num_warps, num_stages,
+            shift, int(sliding_window or 0), num_warps, num_stages,
         )
     # v1 is bit-frozen: fixed launch config (BLOCK_N=block_n — default
     # 128 — and its hardcoded num_warps=4); tuning params are v2/v3's.
@@ -1735,6 +1769,7 @@ def mx_decode(
         N_REP=hq // hk,
         BLOCK_SIZE=block_size,
         BLOCK_N=block_n,
+        WINDOW=int(sliding_window or 0),
         num_warps=4,
     )
     return out

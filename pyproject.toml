@@ -97,6 +97,17 @@ ignore = [
     "UP007",
 ]
 
+[tool.ruff.lint.per-file-ignores]
+# vllm-arc (r278, 2026-11-29): the mx_kv kernel module ships the r278
+# window-floor bytes BYTE-IDENTICAL to the rig-validated overlay
+# (triton d02d703e / engine 59ceed49, banked
+# results/2026-11-29-p647-r278-fix: 22-face floor-oracle canary +
+# 8/8 disc cells CLEAN, red=5 -> red=0). SIM108's if->ternary
+# rewrite is an "unsafe fix" (ruff's own label) and the explicit
+# if/else is the proven kernel form -- validated bytes are never
+# restyled for lint cosmetics (the r269 byte-identity precedent).
+"vllm_gaudi/xpu/patches/mx_kv/*" = ["SIM108"]
+
 [tool.mypy]
 plugins = ['pydantic.mypy']
 ignore_missing_imports = true
