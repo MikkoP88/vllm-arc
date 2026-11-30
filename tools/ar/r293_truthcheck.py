@@ -50,6 +50,12 @@ import os
 import re
 import sys
 
+# failure messages quote the reports' own displayed strings, which
+# carry UTF-8 (≈, —, ·, →); Windows cp1252 stdout would crash before
+# the line prints, turning a caught FAIL into a traceback
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 REPORTS = "docs/reports"
 ROOT = os.getcwd()
 
@@ -1274,6 +1280,186 @@ def check_capacity(slug, banks, cell, solo, grid):
     return bad
 
 
+def speed_band(v):
+    """The generator's speed_class bands (the 'How fast is this?'
+    table): <15 slow, <25 acceptable, <50 fast, else **very fast**."""
+    if v is None:
+        return "-"
+    if v < 15:
+        return "slow"
+    if v < 25:
+        return "acceptable"
+    if v < 50:
+        return "fast"
+    return "**very fast**"
+
+
+def fmt_hourly(tps):
+    """The generator's _fmt_hourly: tokens/hour at human precision
+    (2-dec M or K above the divisors, raw below 1K)."""
+    v = tps * 3600
+    for unit, div in (("M", 1e6), ("K", 1e3)):
+        if v >= div:
+            return "{:.2f} {} tokens/hour".format(v / div, unit)
+    return "{} tokens/hour".format(v)
+
+
+def cache_hit(w):
+    """The generator's warm_face cache_hit flag."""
+    if not w:
+        return False
+    cb = w.get("cache") or {}
+    hits = sum(int(cb.get(k) or 0)
+               for k in ("prefix_cache_hits", "external_hits"))
+    return hits > 0
+
+
+def check_exec_summary(slug, banks, cell, solo, tfaces, grid, t1,
+                       warm):
+    """The '## Executive summary' key-findings table: the derived
+    headline rows (generation speed span, TTFT span, the warm-twin
+    span, peak solo speed + class, peak system throughput + hourly
+    figure, throughput scaling) and the '## Use case guidance' table
+    (the capacity verdicts incl. the solo-only and not-measured
+    forms) -- exact displayed strings."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    hm = re.search(r"## Executive summary", text)
+    if not hm:
+        print("SKIP {}: no executive summary".format(slug))
+        return 0
+    bad = nchk = 0
+    allctx = ctx_axis(set(solo) | set(grid))
+    if not allctx:
+        print("SKIP {}: no measured rungs".format(slug))
+        return 0
+    firstc, lastc = min(allctx), max(allctx)
+    rows = parse_md_table(text[hm.end():], "| Metric | Result |")
+    vals = {r[0]: r[1] for r in rows} if rows else {}
+    # generation speed span + TTFT span (firstc/lastc solo faces)
+    if solo.get(firstc) and solo.get(lastc):
+        want = "{:.1f} tok/s ({}K) → {:.1f} tok/s ({}K)".format(
+            solo[firstc]["max_tokens"] /
+            (solo[firstc]["total_s"] - solo[firstc]["ttft_s"]),
+            firstc // 1024,
+            solo[lastc]["max_tokens"] /
+            (solo[lastc]["total_s"] - solo[lastc]["ttft_s"]),
+            lastc // 1024)
+        if vals.get("Generation speed, single request") != want:
+            bad += fail("{}: gen-speed span {!r} != {!r}".format(
+                slug, vals.get("Generation speed, single request"), want))
+        else:
+            nchk += 1
+        want = "{} ({}K) → {} ({}K)".format(
+            ttft_str(solo[firstc]["ttft_s"]), firstc // 1024,
+            ttft_str(solo[lastc]["ttft_s"]), lastc // 1024)
+        if vals.get("TTFT, single request") != want:
+            bad += fail("{}: TTFT span {!r} != {!r}".format(
+                slug, vals.get("TTFT, single request"), want))
+        else:
+            nchk += 1
+    # warm-twin span (cache-hit warm faces only)
+    wgd = {c: w for c, w in warm.items() if w and cache_hit(w)}
+    if wgd:
+        want = ("{} ({}K) → {} ({}K) — re-sent byte-identical "
+                "prompts, cache-hit-proved".format(
+                    ttft_str(wgd[min(wgd)]["ttft_s"]), min(wgd) // 1024,
+                    ttft_str(wgd[max(wgd)]["ttft_s"]), max(wgd) // 1024))
+        if vals.get("TTFT warm (prefix-cached twin)") != want:
+            bad += fail("{}: warm span {!r} != {!r}".format(
+                slug, vals.get("TTFT warm (prefix-cached twin)"), want))
+        else:
+            nchk += 1
+    # peak per-user speed (solo)
+    if solo:
+        pk = max(solo.values(), key=lambda f: f["max_tokens"] /
+                 max(f["total_s"] - f["ttft_s"], 1e-9))
+        pv = pk["max_tokens"] / (pk["total_s"] - pk["ttft_s"])
+        want = "**{:.1f} tok/s** @ {}K ctx ({})".format(
+            pv, pk["ctx"] // 1024, speed_band(pv))
+        if vals.get("Peak per-user speed (solo)") != want:
+            bad += fail("{}: peak solo {!r} != {!r}".format(
+                slug, vals.get("Peak per-user speed (solo)"), want))
+        else:
+            nchk += 1
+    # peak system throughput + scaling
+    peaks = [(d["agg_tps_wall"], c, n) for c, ng in grid.items()
+             for n, d in ng.items() if cok(d)]
+    if peaks:
+        pagg, pc, pn = max(peaks)
+        want = ("**{:.0f} tok/s** @ {} concurrent, {}K ctx — ≈ {}"
+                .format(pagg, pn, pc // 1024, fmt_hourly(pagg)))
+        if vals.get("Peak system throughput") != want:
+            bad += fail("{}: peak throughput {!r} != {!r}".format(
+                slug, vals.get("Peak system throughput"), want))
+        else:
+            nchk += 1
+        base = grid.get(pc, {}).get(1)
+        if cok(base) and pn > 1:
+            want = ("{:.1f}x ({:.0f}% of ideal linear)".format(
+                pagg / base["agg_tps_wall"],
+                100 * pagg / (pn * base["agg_tps_wall"])))
+            key = "Throughput scaling (1 → {}, {}K ctx)".format(
+                pn, pc // 1024)
+            if vals.get(key) != want:
+                bad += fail("{}: scaling {!r} != {!r}".format(
+                    slug, vals.get(key), want))
+            else:
+                nchk += 1
+    # use-case guidance table
+    gu = re.search(r"## Use case guidance", text)
+    if gu:
+        grows = parse_md_table(text[gu.end():], "| Use case | Context |")
+        if grows is None:
+            bad += fail("{}: use-case guidance table missing".format(slug))
+        else:
+            exp = []
+            for name, uctx_c, ttft_bar, speed_bar in USE_CASES:
+                uctx = uctx_c if uctx_c is not None else lastc
+                thresh = []
+                if ttft_bar is not None:
+                    thresh.append("TTFT < {:g}s".format(ttft_bar))
+                thresh.append("speed >= {:g} tok/s".format(speed_bar))
+                cd = {n: d for n, d in grid.get(uctx, {}).items()
+                      if cok(d)}
+                if cd:
+                    cap, note = uc_verdict(cd, ttft_bar, speed_bar)
+                    verdict = (note if note else
+                               "{} concurrent requests".format(cap))
+                elif uctx in solo:
+                    f = solo[uctx]
+                    dv = f["max_tokens"] / (f["total_s"] - f["ttft_s"])
+                    t_ok = (ttft_bar is None or
+                            f["ttft_s"] < ttft_bar)
+                    s_ok = dv >= speed_bar
+                    verdict = ("1 request (solo meets the bars; "
+                               "concurrency not measured here)"
+                               if t_ok and s_ok else
+                               "solo already below the bars - "
+                               "not recommended")
+                else:
+                    verdict = "not measured at {}K".format(uctx // 1024)
+                exp.append([name, "{}K".format(uctx // 1024),
+                            " · ".join(thresh), verdict])
+            got = [r for r in grows
+                   if r[0] in ("Interactive chat",
+                               "Long-context assistant (RAG)",
+                               "Document processing (batch)")]
+            if got != exp:
+                first = next((i for i, (g, e) in enumerate(zip(got, exp))
+                              if g != e), None)
+                bad += fail("{}: guidance row {} shows {!r}, artifacts "
+                            "say {!r}".format(
+                                slug, first,
+                                got[first] if first is not None else got,
+                                exp[first] if first is not None else exp))
+            else:
+                nchk += 1
+    ok("{}: executive summary traces ({} checks)".format(slug, nchk))
+    return bad
+
+
 def ttft_str_2(v):
     """The context-sweep's fixed 2-decimal TTFT form."""
     return "-" if v is None else "{:.2f}".format(v)
@@ -1363,6 +1549,9 @@ def check_report(slug, cell):
     bad += check_annex_section(slug, banks, cell, grid)
     # capacity analysis (use-case tables + the whole-pool bound)
     bad += check_capacity(slug, banks, cell, solo, grid)
+    # the executive summary + use-case guidance tables
+    bad += check_exec_summary(slug, banks, cell, solo, tfaces, grid, t1,
+                              warm)
     # KV pool row (src names an r-tag, e.g. "r287 serve.log"; the
     # footer bank whose basename carries that tag owns the boot log)
     pm = re.search(r"\| KV pool \(this boot\) \| ([\d,]+) tokens "
