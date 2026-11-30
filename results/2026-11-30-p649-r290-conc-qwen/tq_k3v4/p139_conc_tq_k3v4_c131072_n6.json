@@ -1,0 +1,99 @@
+{
+ "tag": "tq_k3v4_c131072_n6",
+ "ctx": 131072,
+ "conc": 6,
+ "max_tokens": 600,
+ "model": "qwen3.8-27b-fp8",
+ "temperature": 0.0,
+ "n_ok": 6,
+ "n_fail": 0,
+ "requests": [
+  {
+   "slot": 0,
+   "error": null,
+   "ttft_s": 424.38058605999686,
+   "total_s": 731.9033436119789,
+   "n_stream_chunks": 159,
+   "itl_ms_p50": 1889.666001079604,
+   "itl_ms_p90": 4539.903415017761,
+   "itl_ms_p99": 6826.436085044406
+  },
+  {
+   "slot": 1,
+   "error": null,
+   "ttft_s": 78.54581646109,
+   "total_s": 647.4843149750959,
+   "n_stream_chunks": 154,
+   "itl_ms_p50": 4022.2789949038997,
+   "itl_ms_p90": 5973.6883559962735,
+   "itl_ms_p99": 6826.440392993391
+  },
+  {
+   "slot": 2,
+   "error": null,
+   "ttft_s": 331.230600127019,
+   "total_s": 717.7737968249712,
+   "n_stream_chunks": 156,
+   "itl_ms_p50": 1897.824925952591,
+   "itl_ms_p90": 5611.952165956609,
+   "itl_ms_p99": 6826.431335997768
+  },
+  {
+   "slot": 3,
+   "error": null,
+   "ttft_s": 531.9200434740633,
+   "total_s": 749.0667863470735,
+   "n_stream_chunks": 185,
+   "itl_ms_p50": 1276.9617789890617,
+   "itl_ms_p90": 1898.9458860596642,
+   "itl_ms_p99": 1910.4790639830753
+  },
+  {
+   "slot": 4,
+   "error": null,
+   "ttft_s": 156.55831927410327,
+   "total_s": 682.6753812080715,
+   "n_stream_chunks": 159,
+   "itl_ms_p50": 1899.8726319987327,
+   "itl_ms_p90": 5973.678178037517,
+   "itl_ms_p99": 6826.399888028391
+  },
+  {
+   "slot": 5,
+   "error": null,
+   "ttft_s": 243.22367314598523,
+   "total_s": 697.0520075890236,
+   "n_stream_chunks": 152,
+   "itl_ms_p50": 1898.8541780272499,
+   "itl_ms_p90": 5903.402374009602,
+   "itl_ms_p99": 6826.4443459920585
+  }
+ ],
+ "ttft_mean_s": 294.30983975704294,
+ "ttft_max_s": 531.9200434740633,
+ "per_user_tps": [
+  1.05,
+  1.14,
+  1.32,
+  1.55,
+  1.95,
+  2.76
+ ],
+ "per_user_mean_tps": 1.6305858842391074,
+ "per_user_min_tps": 1.0545955346089653,
+ "agg_tps_wall": 4.805980008212474,
+ "wall_s": 749.0667863470735,
+ "pass": "cold",
+ "cache": {
+  "prefix_cache_queries": 780904,
+  "prefix_cache_hits": 0,
+  "prompt_tokens": 780904,
+  "prompt_tokens_cached": 0,
+  "external_queries": 780904,
+  "external_hits": 0,
+  "request_success": 6,
+  "num_preempted": 0,
+  "stats_wait_s": 0.024,
+  "stats_flushed": true
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "tag": "q83_c32768_n3",
+ "ctx": 32768,
+ "conc": 3,
+ "max_tokens": 600,
+ "model": "qwen3.8-27b",
+ "temperature": 0.0,
+ "n_ok": 3,
+ "n_fail": 0,
+ "requests": [
+  {
+   "slot": 0,
+   "error": null,
+   "ttft_s": 37.52465276210569,
+   "total_s": 60.49548696610145,
+   "n_stream_chunks": 204,
+   "itl_ms_p50": 59.65275003109127,
+   "itl_ms_p90": 60.01815793570131,
+   "itl_ms_p99": 2632.4010649695992
+  },
+  {
+   "slot": 1,
+   "error": null,
+   "ttft_s": 49.098035598988645,
+   "total_s": 58.44774561596569,
+   "n_stream_chunks": 157,
+   "itl_ms_p50": 59.691649046726525,
+   "itl_ms_p90": 60.03177596721798,
+   "itl_ms_p99": 80.81863902043551
+  },
+  {
+   "slot": 2,
+   "error": null,
+   "ttft_s": 22.058439349057153,
+   "total_s": 57.861082507064566,
+   "n_stream_chunks": 154,
+   "itl_ms_p50": 59.708319953642786,
+   "itl_ms_p90": 62.4360489891842,
+   "itl_ms_p99": 4083.4276870591566
+  }
+ ],
+ "ttft_mean_s": 36.22704257005049,
+ "ttft_max_s": 49.098035598988645,
+ "per_user_tps": [
+  16.76,
+  26.12,
+  64.17
+ ],
+ "per_user_mean_tps": 35.68391044274862,
+ "per_user_min_tps": 16.758539232760736,
+ "agg_tps_wall": 29.754285654541917,
+ "wall_s": 60.49548696610145,
+ "pass": "cold",
+ "cache": {
+  "prefix_cache_queries": 96125,
+  "prefix_cache_hits": 0,
+  "prompt_tokens": 96125,
+  "prompt_tokens_cached": 0,
+  "external_queries": 96125,
+  "external_hits": 0,
+  "request_success": 3,
+  "num_preempted": 0,
+  "stats_wait_s": 0.022,
+  "stats_flushed": true
+ }
+}
