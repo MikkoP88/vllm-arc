@@ -1,0 +1,2 @@
+cell=kvmk image=vllm-arc:v0.30.0-b70-cert31
+env=[ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_LMC=0 ARC_FP8=1 ARC_SPEC=3 ARC_KVDTYPE=mxk8v4 ARC_MXKV_NATIVE=1]
