@@ -17,7 +17,8 @@ raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 The owner's law (2026-11-29): every `docs/reports/` test up to date on
 the LATEST certified image, captured at every context step
 1K/8K/32K/64K/128K, honest refusal rows where a rung genuinely cannot
-serve. Closed by four battery legs plus one regen:
+serve. Closed by four battery legs plus one regen, and sealed by the
+phase-F truth-sweep:
 
 - **r286 the qwen record-face leg** (PR #228) — 10/10 cold faces on
   cert31, the master-pid census truth (the EngineCore-scrub
@@ -62,6 +63,24 @@ serve. Closed by four battery legs plus one regen:
   r293b provenance fix). The r293 truth-check — the phase-F
   instrument, 128 checks — passes GREEN on the regenerated tree with
   zero edits: every traced value re-derives from the banked artifacts.
+- **r295 the phase-F deep truth-sweep** (PR #255) — the final sweep of
+  the whole `docs/reports/` surface beyond the instrument: all charts
+  ink-box-audited (200 SVGs, zero same-class text collisions, canonical
+  rung ladders on every context axis), the METHODOLOGY/README prose,
+  and the 12 invocation blocks' wrapper-source text against the live
+  serve script. Six real defects found and FIXED in the generator:
+  the three stale r240b-era 64K prose claims contradicting their own
+  tables and charts (F1), the README attribution drift r240b/r240 →
+  r290/r288/r287 (F2), the vestigial METHODOLOGY 64K example (F3),
+  the LMCache posture imprecision — the MX KV lanes certify LMC-free
+  (F4), the invocation blocks' wrapper-source drift + the missing
+  qwen `--chat-template` flag every real boot carried (F5, grep-proven
+  on all 22 banked qwen serve logs), and the orphan `gw_agg8_ctx.svg`
+  (F6, removed — a chart the current generator cannot produce). The
+  fix landed under the law-10 oracle (scratch-regen byte-diff =
+  exactly the 11 intended files; SCRATCH_EQ after the in-place regen)
+  and the instrument re-verified 128/128 GREEN on the fixed tree.
+  Bank `results/2026-11-30-p649-r295-truthsweep/`.
 
 The completion-law consequence: no `docs/reports/` value rides a
 superseded-image bank anywhere — the qwen and gemma conc columns are
