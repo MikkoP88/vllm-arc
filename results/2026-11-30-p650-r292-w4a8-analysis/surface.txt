@@ -1,0 +1,56 @@
+== DECODE verify class M=4 (k3 spec: 3 draft + 1 target) -- weight-bandwidth-bound regime
+linear          K      N    W_bytes    A_bf16   A_e4m3   A_frac ceil_2M/N   AI_f/b
+q_proj       5120   6144   15728640     40960    20480   0.26%   0.130%       16
+k_proj       5120   1024    2621440     40960    20480   1.54%   0.781%       16
+v_proj       5120   1024    2621440     40960    20480   1.54%   0.781%       16
+o_proj       6144   5120   15728640     49152    24576   0.31%   0.156%       16
+gate_proj    5120  17408   44564480     40960    20480   0.09%   0.046%       16
+up_proj      5120  17408   44564480     40960    20480   0.09%   0.046%       16
+down_proj   17408   5120   44564480    139264    69632   0.31%   0.156%       16
+per-layer totals: W 170.4 MB, A(bf16) 393.2 KB, A/W 0.231%; worst per-GEMM A-halving ceiling 0.781% of that GEMM's W-bound time
+
+== DECODE conc class M=8 -- weight-bandwidth-bound regime
+linear          K      N    W_bytes    A_bf16   A_e4m3   A_frac ceil_2M/N   AI_f/b
+q_proj       5120   6144   15728640     81920    40960   0.52%   0.260%       32
+k_proj       5120   1024    2621440     81920    40960   3.03%   1.562%       31
+v_proj       5120   1024    2621440     81920    40960   3.03%   1.562%       31
+o_proj       6144   5120   15728640     98304    49152   0.62%   0.312%       32
+gate_proj    5120  17408   44564480     81920    40960   0.18%   0.092%       32
+up_proj      5120  17408   44564480     81920    40960   0.18%   0.092%       32
+down_proj   17408   5120   44564480    278528   139264   0.62%   0.312%       32
+per-layer totals: W 170.4 MB, A(bf16) 786.4 KB, A/W 0.462%; worst per-GEMM A-halving ceiling 1.562% of that GEMM's W-bound time
+
+== PREFILL M=32768 (32K context) -- DPAS-compute-bound regime
+linear          K      N    W_bytes    A_bf16   A_e4m3   A_frac ceil_2M/N   AI_f/b
+q_proj       5120   6144   15728640 335544320 167772160  95.52% 1066.667%     2734
+k_proj       5120   1024    2621440 335544320 167772160  99.22% 6400.000%      848
+v_proj       5120   1024    2621440 335544320 167772160  99.22% 6400.000%      848
+o_proj       6144   5120   15728640 402653184 201326592  96.24% 1280.000%     2734
+gate_proj    5120  17408   44564480 335544320 167772160  88.28% 376.471%     3840
+up_proj      5120  17408   44564480 335544320 167772160  88.28% 376.471%     3840
+down_proj   17408   5120   44564480 1140850688 570425344  96.24% 1280.000%     3840
+per-layer totals: W 170.4 MB, A(bf16) 3221225.5 KB, A/W 1890.462%; worst per-GEMM A-halving ceiling 6400.000% of that GEMM's W-bound time
+prefill AI at q_proj: 2734 FLOP/byte vs machine balance ~10 -> compute-bound by ~273x; A-halving saves 0 DPAS instructions
+
+== MTP draft head (hidden 1152 / inter 4304) -- same law at smaller N
+mtp_in     K= 1152 N= 1152 ceiling(2M/N) 0.694%
+mtp_up     K= 1152 N= 4304 ceiling(2M/N) 0.186%
+mtp_down   K= 4304 N= 1152 ceiling(2M/N) 0.694%
+
+The bound holds in EITHER regime, for any kernel
+formulation: an A-halving saves bytes, never FLOPs. If
+the GEMM is bandwidth-bound (the decode regime -- the
+empirical premise the whole weights-quant lane rests on,
+banked since cert20: W4A16 gains scale with the W byte
+ratio), the benefit is bounded by A_saved/W = 2M/N
+(<= 0.78% worst GEMM, 0.23% per-layer aggregate at M=4).
+If it is compute-bound (prefill: AI ~2734-3840 FLOP/byte
+vs machine balance ~10 -> ~273x), the benefit is exactly
+0 -- the same DPAS instruction count either way. And no
+native fp8/mx dot on Xe2 (xe2-xmx-fp8-nativeity verdict)
+means the inner product is a bf16 DPAS after conversion
+in every A8 design: W traffic and DPAS count are
+identical to the incumbent W4A16 route, so the only
+deltas are that bounded A-byte saving and the strictly
+positive per-token quant + convert tax (r252: +76-80%
+ITL e2e on the shipping lane).

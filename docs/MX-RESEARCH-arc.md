@@ -91,6 +91,19 @@ candidates — **no open candidate remains pre-cert29**:
    xe_3-only). The r247 "per-token avoids the p630 tax class" framing
    was the third lever slip.
    `results/2026-11-26-p647-pi-r252-w4a8-ab/`.
+   **The custom-kernel ceiling pinned at phase-5 r292 (2026-11-30,
+   CLOSED-DOMINATED-ARITHMETIC)**: rate-free traffic arithmetic on
+   the target's real shapes bounds ANY A8 kernel — decode
+   (weight-bandwidth-bound): the A-halving benefit is A_saved/W =
+   2M/N ≤ 0.78 % worst GEMM / 0.23 % per-layer aggregate at M=4
+   (M=8: 1.56 %/0.46 %); prefill: compute-bound by ~273× (AI
+   2734–3840 FLOP/byte vs balance ~10) → exactly 0; either regime,
+   W traffic and DPAS count are identical to the incumbent (no
+   native fp8/mx dot on Xe2 → bf16 DPAS after conversion in every
+   A8 design). No kernel can beat its own arithmetic ceiling — the
+   vxk const-fill/same-wheel rungs do not run. Phase 5 closes at
+   the analysis rung; no cert32 from the phase-4/5 arc.
+   `results/2026-11-30-p650-r292-w4a8-analysis/`.
 2. per-channel E8M0 / per-head KV scales — open (LOW), post-cert29:
    scale bytes are 3–6 % of payload (the r251 group-capacity law),
    so the ceiling is a few percent; offline-oracle first.
