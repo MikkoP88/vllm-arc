@@ -1,0 +1,87 @@
+model config: /models/target/config.json
+geometry: kv_heads=4 q_heads=24 head_dim=256 full_attn_layers=16 -> Hk/GPU=2 Hq/GPU=12 D=256
+INFO 11-30 21:50:13 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 21:50:13 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-30 21:50:13 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-30 21:50:13 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 21:50:13 [platform.py:421] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 11-30 21:50:13 [platform.py:441] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 11-30 21:50:13 [platform.py:225] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 11-30 21:50:13 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 21:50:13 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-30 21:50:13 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-30 21:50:13 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 21:50:13 [__init__.py:272] Platform plugin arc is activated
+INFO 11-30 21:50:13 [__init__.py:272] Platform plugin arc is activated
+INFO 11-30 21:50:22 [platform.py:375] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+wheel flash entry: /opt/venv/lib/python3.12/site-packages/vllm/_xpu_ops.py sha256=4db00df212d77260
+vllm 0.30.0 torch 2.13.0+xpu triton 3.7.2
+mx module mx_dequant.py sha256=29ab29092abe7527
+mx module triton_mx_decode.py sha256=ac82f0e5122420b8
+mx module mx_layout.py sha256=2ccb7f50fe6f4579
+mx module mx_quant.py sha256=b432edf869094061
+slot bytes: mx_mxfp4=272, mx_mxfp8=528, mx_mxk8v4=400
+xpu Intel(R) Graphics [0xe223] mem free 31.66 GiB / total 31.89 GiB
+fa_paged_fp8 rung 8192 canary: nonfinite=0 -> OK
+fa_paged_fp16 rung 8192 canary: nonfinite=0 -> OK
+fa_dense_fp16 rung 8192 canary: nonfinite=0 -> OK
+value cells rung 8192: |fp8-dense|=0.00000 |p16-dense|=0.00000 |sdpa-dense|=0.00195 -> OK
+  fa_paged_fp8 rung   8192: med    10.76 ms  best    10.69      0.8 GB/s
+  fa_paged_fp16 rung   8192: med     5.61 ms  best     5.57      3.0 GB/s
+  fa_dense_fp16 rung   8192: med     5.56 ms  best     5.54      3.0 GB/s
+offset cells rung 16384: |fp8-dense|=0.00000 |p16-dense|=0.00000 |sdpa-dense|=n/a -> OK
+  fa_paged_fp8 rung  16384: med    32.28 ms  best    31.38      0.5 GB/s
+  fa_paged_fp16 rung  16384: med    16.71 ms  best    16.52      2.0 GB/s
+  fa_dense_fp16 rung  16384: med    16.51 ms  best    16.40      2.0 GB/s
+  fa_paged_fp8 rung  32768: med    76.10 ms  best    75.84      0.4 GB/s
+  fa_paged_fp16 rung  32768: med    39.18 ms  best    38.54      1.7 GB/s
+  fa_dense_fp16 rung  32768: med    38.97 ms  best    38.76      1.7 GB/s
+  fa_paged_fp8 rung  65536: med   164.01 ms  best   163.47      0.4 GB/s
+  fa_paged_fp16 rung  65536: med    85.67 ms  best    82.91      1.6 GB/s
+  fa_dense_fp16 rung  65536: med    84.01 ms  best    83.36      1.6 GB/s
+  fa_paged_fp8 rung 131072: med   335.41 ms  best   334.75      0.4 GB/s
+  fa_paged_fp16 rung 131072: med   178.88 ms  best   174.74      1.5 GB/s
+  fa_dense_fp16 rung 131072: med   174.92 ms  best   173.55      1.5 GB/s
+mx_mxfp4 rung 16384 canary: nonfinite=0 -> OK
+mx_mxfp4 ref cells: dmax=0.00000 -> OK
+  mx_mxfp4 rung  16384: med     0.17 ms  best     0.15    121.9 GB/s
+    0.0208 ns/elem
+mx_mxfp8 rung 16384 canary: nonfinite=0 -> OK
+mx_mxfp8 ref cells: dmax=0.00000 -> OK
+  mx_mxfp8 rung  16384: med     0.22 ms  best     0.21    116.6 GB/s
+    0.0260 ns/elem
+mx_mxk8v4 rung 16384 canary: nonfinite=0 -> OK
+mx_mxk8v4 ref cells: dmax=0.00000 -> OK
+  mx_mxk8v4 rung  16384: med     0.20 ms  best     0.19    117.7 GB/s
+    0.0236 ns/elem
+  mx_mxfp4 rung  32768: med     0.30 ms  best     0.29    213.8 GB/s
+    0.0118 ns/elem
+  mx_mxfp8 rung  32768: med     0.54 ms  best     0.53    141.2 GB/s
+    0.0215 ns/elem
+  mx_mxk8v4 rung  32768: med     0.45 ms  best     0.45    155.7 GB/s
+    0.0179 ns/elem
+  mx_mxfp4 rung  65536: med     0.49 ms  best     0.49    302.3 GB/s
+    0.0084 ns/elem
+  mx_mxfp8 rung  65536: med     0.50 ms  best     0.49    357.3 GB/s
+    0.0085 ns/elem
+  mx_mxk8v4 rung  65536: med     0.47 ms  best     0.46    344.7 GB/s
+    0.0081 ns/elem
+  mx_mxfp4 rung 131072: med     0.83 ms  best     0.83    382.6 GB/s
+    0.0066 ns/elem
+  mx_mxfp8 rung 131072: med     0.95 ms  best     0.94    402.9 GB/s
+    0.0075 ns/elem
+  mx_mxk8v4 rung 131072: med     0.89 ms  best     0.88    392.4 GB/s
+    0.0071 ns/elem
+mx_cast_concat rung 16384 canary: nonfinite=0 -> OK
+  mx_cast_concat rung  16384: med     0.20 ms  best     0.20    335.0 GB/s
+  mx_cast_concat rung  32768: med     0.33 ms  best     0.32    410.6 GB/s
+  mx_cast_concat rung  65536: med     0.58 ms  best     0.58    464.2 GB/s
+  mx_cast_concat rung 131072: med     1.08 ms  best     1.08    496.8 GB/s
+
+=== continuation A/B (ms medians) ===
+  rung   8192: fp8    10.76  p16     5.61  d16     5.56 | deq4   -1.00 cc   -1.00 | MX_TOTAL    -1.00  fp8/MX -
+  rung  16384: fp8    32.28  p16    16.71  d16    16.51 | deq4    0.17 cc    0.20 | MX_TOTAL    16.88  fp8/MX 1.91x
+  rung  32768: fp8    76.10  p16    39.18  d16    38.97 | deq4    0.30 cc    0.33 | MX_TOTAL    39.59  fp8/MX 1.92x
+  rung  65536: fp8   164.01  p16    85.67  d16    84.01 | deq4    0.49 cc    0.58 | MX_TOTAL    85.08  fp8/MX 1.93x
+  rung 131072: fp8   335.41  p16   178.88  d16   174.92 | deq4    0.83 cc    1.08 | MX_TOTAL   176.84  fp8/MX 1.90x
+PROBE_DONE all_ok=True
