@@ -1460,6 +1460,145 @@ def check_exec_summary(slug, banks, cell, solo, tfaces, grid, t1,
     return bad
 
 
+def check_tech_tables(slug, cell, solo, grid):
+    """The '## Technical analysis' prose tables: the queue+prefill
+    decomposition table (added wait = ttft_mean(n) - ttft_mean(1) at
+    n2/n4/n8) + its interpretation sentence, and the per-user prefill
+    speed table (ctx/ttft_mean at n1/n4/n8, the n1 solo-face
+    fallback) + its interpretation -- exact displayed strings."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    if "## Technical analysis" not in text:
+        print("SKIP {}: no technical analysis".format(slug))
+        return 0
+    bad = nchk = 0
+    # queue + prefill decomposition
+    qm = re.search(r"### Queue \+ prefill decomposition \(derived\)", text)
+    if qm:
+        rows = parse_md_table(text[qm.end():],
+                              "| Context | added wait @ n2 |")
+        if rows is None:
+            bad += fail("{}: queue-decomposition table missing".format(
+                slug))
+        else:
+            qmeas = {c for c in grid
+                     if cok(grid[c].get(1)) and any(
+                         cok(grid[c].get(n)) for n in (2, 3, 4, 8))}
+            qxd = ctx_axis([c for c in set(solo) | set(grid)
+                            if qmeas and c <= max(qmeas)])
+            exp = []
+            for c in (qxd or sorted(grid)):
+                base = grid.get(c, {}).get(1)
+                r = ["{} ({:d}K)".format(c, c // 1024)]
+                for n in (2, 4, 8):
+                    d = grid.get(c, {}).get(n)
+                    r.append("+{:.1f} s".format(
+                        d["ttft_mean_s"] - base["ttft_mean_s"])
+                        if cok(d) and cok(base) else "-")
+                exp.append(r)
+            got = [r for r in rows if r[0].endswith("K)")]
+            if got != exp:
+                first = next((i for i, (g, e) in enumerate(zip(got, exp))
+                              if g != e), None)
+                bad += fail("{}: queue table row {} shows {!r}, artifacts "
+                            "say {!r}".format(
+                                slug, first,
+                                got[first] if first is not None else got,
+                                exp[first] if first is not None else exp))
+            else:
+                nchk += 1
+            # interpretation: first/last non-None points of the MAX n
+            # series (the generator's qseries[-1] = the largest qns n)
+            qns = [n for n in (2, 3, 4, 8) if any(
+                cok(grid[c].get(n)) and cok(grid[c].get(1))
+                for c in grid)]
+            if qns:
+                qn = qns[-1]
+                qpts = [(c, grid[c][qn]["ttft_mean_s"] -
+                         grid[c][1]["ttft_mean_s"])
+                        for c in (qxd or sorted(grid))
+                        if cok(grid.get(c, {}).get(qn))
+                        and cok(grid.get(c, {}).get(1))]
+                if len(qpts) >= 2:
+                    (qc1, q1), (qc2, q2) = qpts[0], qpts[-1]
+                    want = ("*Interpretation:* the loaded-request stagger "
+                            "grows from +{:.1f} s at {}K to +{:.1f} s at "
+                            "{}K ({} requests) — the context-carrying "
+                            "requests serialize behind each other's "
+                            "prefill.".format(
+                                q1, qc1 // 1024, q2, qc2 // 1024, qn))
+                    if want not in text:
+                        bad += fail("{}: queue interpretation sentence "
+                                    "does not re-derive".format(slug))
+                    else:
+                        nchk += 1
+    # per-user prefill speed
+    pm = re.search(r"### Per-user prefill speed", text)
+    if pm:
+        rows = parse_md_table(text[pm.end():],
+                              "| Context | prefill @ n1 (tok/s) |")
+        if rows is None:
+            bad += fail("{}: prefill table missing".format(slug))
+        else:
+            pxd = ctx_axis(set(solo) | set(grid))
+            exp = []
+            for c in pxd:
+                cells = ["{} ({:d}K)".format(c, c // 1024)]
+                for n in (1, 4, 8):
+                    d = grid.get(c, {}).get(n)
+                    if cok(d) and d["ttft_mean_s"] > 0:
+                        cells.append("{:.0f}".format(c / d["ttft_mean_s"]))
+                    elif n == 1 and solo.get(c) and \
+                            solo[c].get("ctx") and solo[c]["ttft_s"] > 0:
+                        cells.append("{:.0f}".format(
+                            solo[c]["ctx"] / solo[c]["ttft_s"]))
+                    else:
+                        cells.append("-")
+                exp.append(cells)
+            got = [r for r in rows if r[0].endswith("K)")]
+            if got != exp:
+                first = next((i for i, (g, e) in enumerate(zip(got, exp))
+                              if g != e), None)
+                bad += fail("{}: prefill table row {} shows {!r}, "
+                            "artifacts say {!r}".format(
+                                slug, first,
+                                got[first] if first is not None else got,
+                                exp[first] if first is not None else exp))
+            else:
+                nchk += 1
+            # interpretation: the peak point over the n1 series incl.
+            # the solo-fill (max (c, ctx/ttft) over conc-n1 faces and
+            # solo faces)
+            pk = None
+            for c in pxd:
+                d = grid.get(c, {}).get(1)
+                if cok(d) and d["ttft_mean_s"] > 0:
+                    v = c / d["ttft_mean_s"]
+                    if pk is None or v > pk[1]:
+                        pk = (c, v)
+                elif solo.get(c) and solo[c].get("ctx") \
+                        and solo[c]["ttft_s"] > 0:
+                    v = solo[c]["ctx"] / solo[c]["ttft_s"]
+                    if pk is None or v > pk[1]:
+                        pk = (c, v)
+            if pk is not None:
+                want = ("*Interpretation:* prefill peaks at "
+                        "{:,.0f} tok/s ({}K) and eases as context grows "
+                        "— chunked prefill batches more work per pass at "
+                        "length, trading first-token wait for "
+                        "decode-window protection.".format(
+                            pk[1], pk[0] // 1024))
+                if want not in text:
+                    bad += fail("{}: prefill interpretation sentence "
+                                "does not re-derive".format(slug))
+                else:
+                    nchk += 1
+    if nchk:
+        ok("{}: technical tables trace ({} checks)".format(slug, nchk))
+    return bad
+
+
 def ttft_str_2(v):
     """The context-sweep's fixed 2-decimal TTFT form."""
     return "-" if v is None else "{:.2f}".format(v)
@@ -1552,6 +1691,8 @@ def check_report(slug, cell):
     # the executive summary + use-case guidance tables
     bad += check_exec_summary(slug, banks, cell, solo, tfaces, grid, t1,
                               warm)
+    # the technical-analysis prose tables
+    bad += check_tech_tables(slug, cell, solo, grid)
     # KV pool row (src names an r-tag, e.g. "r287 serve.log"; the
     # footer bank whose basename carries that tag owns the boot log)
     pm = re.search(r"\| KV pool \(this boot\) \| ([\d,]+) tokens "
