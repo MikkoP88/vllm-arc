@@ -12,7 +12,7 @@
 | Speculative decoding | disabled |
 | Max model len | 262144 |
 | KV pool (this boot) | 439,620 tokens (r287 serve.log) |
-| Date | 2026-11-29 |
+| Date | 2026-11-30 |
 | Cell outcome | FACES_OK |
 
 ## Executive summary
@@ -29,9 +29,9 @@ Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output
 | TTFT, single request | 6.63 (1K) → 106.4 (128K) |
 | TTFT warm (prefix-cached twin) | 0.41 (1K) → 1.97 (128K) — re-sent byte-identical prompts, cache-hit-proved |
 | Peak per-user speed (solo) | **28.7 tok/s** @ 1K ctx (fast) |
-| Peak system throughput | **184 tok/s** @ 8 concurrent, 1K ctx — ≈ 662.78 K tokens/hour |
+| Peak system throughput | **186 tok/s** @ 8 concurrent, 1K ctx — ≈ 669.31 K tokens/hour |
 | Throughput scaling (1 → 8, 1K ctx) | 6.5x (81% of ideal linear) |
-| Interactive chat capacity (8K) | ~2 concurrent requests (estimated between the measured 2 and 3 points) |
+| Interactive chat capacity (8K) | ~3 concurrent requests (estimated between the measured 3 and 4 points) |
 | Long-context assistant (RAG) capacity (32K) | thresholds exceeded at concurrency 1 - not recommended |
 | Document processing (batch) capacity (128K) | ~1 concurrent requests (estimated between the measured 1 and 2 points) |
 | Success rate | **100.0%** across 86 requests (28 faces green) |
@@ -44,7 +44,7 @@ The table maps this configuration to common deployment scenarios. Capacity limit
 
 | Use case | Context | Thresholds | Capacity |
 |---|---|---|---|
-| Interactive chat | 8K | TTFT < 10s · speed >= 15 tok/s | ~2 concurrent requests (estimated between the measured 2 and 3 points) |
+| Interactive chat | 8K | TTFT < 10s · speed >= 15 tok/s | ~3 concurrent requests (estimated between the measured 3 and 4 points) |
 | Long-context assistant (RAG) | 32K | TTFT < 10s · speed >= 15 tok/s | thresholds exceeded at concurrency 1 - not recommended |
 | Document processing (batch) | 128K | speed >= 15 tok/s | ~1 concurrent requests (estimated between the measured 1 and 2 points) |
 
@@ -56,19 +56,19 @@ Aggregate token generation across all concurrent requests (output tokens only; p
 
 | Condition | Aggregate throughput |
 |---|---|
-| Peak (1K, 8 req) | 184 tok/s |
+| Peak (1K, 8 req) | 186 tok/s |
 | 8K ctx, 4 req | 68 tok/s |
-| 8K ctx, 8 req | 95 tok/s |
+| 8K ctx, 8 req | 96 tok/s |
 | 32K ctx, 4 req | 27 tok/s |
 | 32K ctx, 8 req | 31 tok/s |
 
-At the peak point this configuration produces approximately **662.78 K tokens/hour** — the number that matters for batch workloads (document processing, synthetic-data generation, offline analysis).
+At the peak point this configuration produces approximately **669.31 K tokens/hour** — the number that matters for batch workloads (document processing, synthetic-data generation, offline analysis).
 
 ![Aggregate throughput vs context length, one line per concurrency — MXFP8, no MTP](charts/qwen3.8-27b-mxfp8-k0_agg_ctx.svg)
 
 <i>Aggregate throughput vs context length, one line per concurrency — MXFP8, no MTP</i>
 
-*Interpretation:* throughput peaks at 184 tok/s (8 requests, 1K); at 128K the heaviest measured load (3 requests) yields 6 tok/s (3% of peak) — long-context KV residency shrinks the resident batch. Batch workloads should batch short and parallel; long-context work is bound by KV residency, not compute.
+*Interpretation:* throughput peaks at 186 tok/s (8 requests, 1K); at 128K the heaviest measured load (3 requests) yields 6 tok/s (3% of peak) — long-context KV residency shrinks the resident batch. Batch workloads should batch short and parallel; long-context work is bound by KV residency, not compute.
 
 ## Per-user generation speed
 
@@ -113,9 +113,9 @@ Time from request submission to the first streamed token — the primary respons
 
 | Context | Solo (s) | class | Warm (s) | proof | @ conc 8 mean (s) | @ conc 8 worst (s) | class |
 |---|---|---|---|---|---|---|---|
-| 1024 (1K) | 6.63 | slow | 0.41 | hit | 1.61 | 1.78 | responsive |
-| 8192 (8K) | 4.28 | noticeable | 0.48 | hit | 17.1 | 26.1 | frustrating |
-| 32768 (32K) | 17.3 | frustrating | 0.71 | hit | 75.3 | 126.2 | frustrating |
+| 1024 (1K) | 6.63 | slow | 0.41 | hit | 1.36 | 1.52 | responsive |
+| 8192 (8K) | 4.28 | noticeable | 0.48 | hit | 16.8 | 25.8 | frustrating |
+| 32768 (32K) | 17.3 | frustrating | 0.71 | hit | 75.0 | 126.0 | frustrating |
 | 65536 (64K) | 40.8 | frustrating | 1.21 | hit | - | - | - |
 | 131072 (128K) | 106.4 | frustrating | 1.97 | hit | - | - | - |
 
@@ -153,7 +153,7 @@ Conversational assistant sessions: system prompt plus a few turns fit 8K. Both f
 
 | Metric | @ 1 | @ 2 | @ 3 | @ 4 | @ 8 |
 |---|---|---|---|---|---|
-| TTFT worst user (s) | 3.40 | 6.80 | 10.1 *(exceeded)* | 13.2 *(exceeded)* | 26.1 *(exceeded)* |
+| TTFT worst user (s) | 3.35 | 6.72 | 9.90 | 13.1 *(exceeded)* | 25.8 *(exceeded)* |
 | Per-user mean speed (tok/s) | 28.6 | 26.3 | 25.4 | 24.1 | 19.0 |
 
 ![Interactive chat (8K): per-user speed by concurrency; the dashed line marks the 15.0 tok/s use-case floor](charts/qwen3.8-27b-mxfp8-k0_uc_chat8_speed.svg)
@@ -164,7 +164,7 @@ Conversational assistant sessions: system prompt plus a few turns fit 8K. Both f
 
 <i>Interactive chat (8K): worst-user TTFT by concurrency; the dashed line marks the 10.0 s use-case bar</i>
 
-**Capacity limit: ~2 concurrent requests (estimated between the measured 2 and 3 points)**
+**Capacity limit: ~3 concurrent requests (estimated between the measured 3 and 4 points)**
 
 ### Long-context assistant (RAG) (32K context)
 
@@ -172,7 +172,7 @@ Retrieval-augmented / large-prompt assistants at 32K context. Thresholds: TTFT <
 
 | Metric | @ 1 | @ 2 | @ 3 | @ 4 | @ 8 |
 |---|---|---|---|---|---|
-| TTFT worst user (s) | 16.1 *(exceeded)* | 31.5 *(exceeded)* | 47.2 *(exceeded)* | 62.8 *(exceeded)* | 126.2 *(exceeded)* |
+| TTFT worst user (s) | 16.2 *(exceeded)* | 31.5 *(exceeded)* | 47.1 *(exceeded)* | 62.8 *(exceeded)* | 126.0 *(exceeded)* |
 | Per-user mean speed (tok/s) | 26.9 | 22.2 | 18.2 | 15.4 | 9.5 *(below)* |
 
 ![Long-context assistant (RAG) (32K): per-user speed by concurrency; the dashed line marks the 15.0 tok/s use-case floor](charts/qwen3.8-27b-mxfp8-k0_uc_assist32_speed.svg)
@@ -222,17 +222,17 @@ At concurrency 1 the queue is empty, so solo TTFT is pure prefill. Under the bar
 
 | Context | added wait @ n2 | @ n4 | @ n8 |
 |---|---|---|---|
-| 1024 (1K) | +-0.1 s | +0.1 s | +1.1 s |
-| 8192 (8K) | +1.7 s | +6.4 s | +13.7 s |
-| 32768 (32K) | +10.3 s | +26.9 s | +59.1 s |
-| 65536 (64K) | +20.8 s | +59.8 s | - |
-| 131072 (128K) | +52.2 s | - | - |
+| 1024 (1K) | +-0.2 s | +0.1 s | +0.9 s |
+| 8192 (8K) | +1.7 s | +6.3 s | +13.4 s |
+| 32768 (32K) | +10.3 s | +26.7 s | +58.8 s |
+| 65536 (64K) | +20.7 s | +59.7 s | - |
+| 131072 (128K) | +52.1 s | - | - |
 
 ![Added first-token wait vs context length, one line per concurrency (derived queue+prefill stagger) — MXFP8, no MTP](charts/qwen3.8-27b-mxfp8-k0_queue_ctx.svg)
 
 <i>Added first-token wait vs context length, one line per concurrency (derived queue+prefill stagger) — MXFP8, no MTP</i>
 
-*Interpretation:* the loaded-request stagger grows from +1.1 s at 1K to +59.1 s at 32K (8 requests) — the context-carrying requests serialize behind each other's prefill.
+*Interpretation:* the loaded-request stagger grows from +0.9 s at 1K to +58.8 s at 32K (8 requests) — the context-carrying requests serialize behind each other's prefill.
 
 ### Per-user prefill speed
 
@@ -240,17 +240,17 @@ Rate at which input context is processed before the first token. Client-observed
 
 | Context | prefill @ n1 (tok/s) | @ n4 | @ n8 |
 |---|---|---|---|
-| 1024 (1K) | 1894 | 1485 | 636 |
-| 8192 (8K) | 2408 | 833 | 480 |
-| 32768 (32K) | 2030 | 762 | 435 |
-| 65536 (64K) | 1742 | 672 | - |
+| 1024 (1K) | 2178 | 1835 | 755 |
+| 8192 (8K) | 2446 | 846 | 489 |
+| 32768 (32K) | 2025 | 764 | 437 |
+| 65536 (64K) | 1740 | 673 | - |
 | 131072 (128K) | 1329 | - | - |
 
 ![Client-observed prefill rate vs context length, one line per concurrency — MXFP8, no MTP](charts/qwen3.8-27b-mxfp8-k0_prefill.svg)
 
 <i>Client-observed prefill rate vs context length, one line per concurrency — MXFP8, no MTP</i>
 
-*Interpretation:* prefill peaks at 2,408 tok/s (8K) and eases as context grows — chunked prefill batches more work per pass at length, trading first-token wait for decode-window protection.
+*Interpretation:* prefill peaks at 2,446 tok/s (8K) and eases as context grows — chunked prefill batches more work per pass at length, trading first-token wait for decode-window protection.
 
 ### Inter-token latency
 
@@ -292,48 +292,48 @@ Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the
 
 | Concurrency | TTFT mean (s) | TTFT max (s) | Per-user mean (tok/s) | Per-user worst (tok/s) | Aggregate (tok/s) | Scaling eff. | ITL p50 med (ms) | ITL p90 max (ms) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0.54 | 0.54 | 29.2 | 29.2 | 28 | 100% | 33.9 | 34.1 |
-| 2 | 0.40 | 0.51 | 28.3 | 28.3 | 56 | 98% | 34.3 | 34.5 |
-| 3 | 0.59 | 0.69 | 27.6 | 27.3 | 80 | 94% | 34.9 | 35.1 |
-| 4 | 0.69 | 0.81 | 27.0 | 26.6 | 105 | 92% | 35.2 | 35.4 |
-| 8 | 1.61 | 1.78 | 24.5 | 23.5 | 184 | 81% | 37.0 | 37.3 |
+| 1 | 0.47 | 0.47 | 29.2 | 29.2 | 29 | 100% | 33.9 | 34.1 |
+| 2 | 0.32 | 0.42 | 28.3 | 28.2 | 56 | 98% | 34.3 | 34.5 |
+| 3 | 0.43 | 0.54 | 27.6 | 27.3 | 81 | 95% | 34.9 | 35.1 |
+| 4 | 0.56 | 0.67 | 27.0 | 26.6 | 105 | 92% | 35.2 | 35.4 |
+| 8 | 1.36 | 1.52 | 24.5 | 23.5 | 186 | 81% | 37.1 | 37.3 |
 
 ### Concurrency sweep — 8192 (8K) context (temperature 0.0)
 
 | Concurrency | TTFT mean (s) | TTFT max (s) | Per-user mean (tok/s) | Per-user worst (tok/s) | Aggregate (tok/s) | Scaling eff. | ITL p50 med (ms) | ITL p90 max (ms) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 3.40 | 3.40 | 28.6 | 28.6 | 25 | 100% | 34.9 | 34.9 |
-| 2 | 5.12 | 6.80 | 26.3 | 24.4 | 43 | 87% | 35.4 | 35.5 |
-| 3 | 7.75 | 10.1 | 25.4 | 21.3 | 57 | 77% | 36.1 | 36.2 |
-| 4 | 9.83 | 13.2 | 24.1 | 19.0 | 68 | 69% | 36.7 | 36.8 |
-| 8 | 17.1 | 26.1 | 19.0 | 12.9 | 95 | 48% | 40.2 | 40.3 |
+| 1 | 3.35 | 3.35 | 28.6 | 28.6 | 25 | 100% | 34.8 | 34.9 |
+| 2 | 5.04 | 6.72 | 26.3 | 24.4 | 43 | 87% | 35.4 | 35.5 |
+| 3 | 7.60 | 9.90 | 25.4 | 21.3 | 57 | 77% | 36.1 | 36.2 |
+| 4 | 9.68 | 13.1 | 24.1 | 19.0 | 68 | 69% | 36.7 | 36.8 |
+| 8 | 16.8 | 25.8 | 19.0 | 12.9 | 96 | 49% | 40.3 | 40.4 |
 
 ### Concurrency sweep — 32768 (32K) context (temperature 0.0)
 
 | Concurrency | TTFT mean (s) | TTFT max (s) | Per-user mean (tok/s) | Per-user worst (tok/s) | Aggregate (tok/s) | Scaling eff. | ITL p50 med (ms) | ITL p90 max (ms) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 16.1 | 16.1 | 26.9 | 26.9 | 16 | 100% | 36.8 | 36.8 |
-| 2 | 26.5 | 31.5 | 22.2 | 18.2 | 22 | 71% | 37.4 | 37.5 |
-| 3 | 35.0 | 47.2 | 18.2 | 12.2 | 25 | 54% | 38.4 | 38.5 |
-| 4 | 43.0 | 62.8 | 15.4 | 9.1 | 27 | 44% | 39.7 | 39.8 |
-| 8 | 75.3 | 126.2 | 9.5 | 4.5 | 31 | 25% | 46.2 | 46.7 |
+| 1 | 16.2 | 16.2 | 26.9 | 26.9 | 16 | 100% | 36.8 | 36.8 |
+| 2 | 26.4 | 31.5 | 22.2 | 18.2 | 22 | 71% | 37.4 | 37.4 |
+| 3 | 34.9 | 47.1 | 18.2 | 12.2 | 25 | 54% | 38.4 | 38.5 |
+| 4 | 42.9 | 62.8 | 15.4 | 9.1 | 27 | 44% | 39.7 | 39.8 |
+| 8 | 75.0 | 126.0 | 9.5 | 4.5 | 31 | 25% | 46.3 | 46.9 |
 
 ### Concurrency sweep — 65536 (64K) context (temperature 0.0)
 
 | Concurrency | TTFT mean (s) | TTFT max (s) | Per-user mean (tok/s) | Per-user worst (tok/s) | Aggregate (tok/s) | Scaling eff. | ITL p50 med (ms) | ITL p90 max (ms) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 37.6 | 37.6 | 25.1 | 25.1 | 10 | 100% | 39.4 | 39.4 |
-| 2 | 58.4 | 75.2 | 17.5 | 10.4 | 12 | 62% | 40.0 | 40.1 |
-| 3 | 78.5 | 112.6 | 13.4 | 6.3 | 13 | 44% | 41.3 | 41.4 |
-| 4 | 97.5 | 150.3 | 10.7 | 4.5 | 14 | 35% | 43.4 | 43.6 |
-| 6 | 135.4 | 225.4 | 7.6 | 2.8 | 14 | 24% | 49.3 | 52.0 |
+| 1 | 37.7 | 37.7 | 25.1 | 25.1 | 10 | 100% | 39.4 | 39.4 |
+| 2 | 58.4 | 75.3 | 17.4 | 10.4 | 12 | 62% | 40.0 | 40.1 |
+| 3 | 78.3 | 112.4 | 13.4 | 6.3 | 13 | 45% | 41.3 | 41.4 |
+| 4 | 97.3 | 150.1 | 10.7 | 4.5 | 14 | 35% | 43.4 | 43.6 |
+| 6 | 135.0 | 225.0 | 7.6 | 2.8 | 14 | 24% | 49.3 | 56.4 |
 
 ### Concurrency sweep — 131072 (128K) context (temperature 0.0)
 
 | Concurrency | TTFT mean (s) | TTFT max (s) | Per-user mean (tok/s) | Per-user worst (tok/s) | Aggregate (tok/s) | Scaling eff. | ITL p50 med (ms) | ITL p90 max (ms) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 98.6 | 98.6 | 22.3 | 22.3 | 5 | 100% | 44.5 | 44.6 |
-| 2 | 150.8 | 197.9 | 13.4 | 5.0 | 5 | 56% | 45.1 | 45.2 |
+| 2 | 150.7 | 197.9 | 13.4 | 5.0 | 5 | 56% | 45.1 | 45.2 |
 | 3 | 200.8 | 297.0 | 9.4 | 2.7 | 6 | 39% | 47.0 | 47.3 |
 
 *Scaling eff. = aggregate / (n x aggregate-at-1): 100% = perfect linear scaling. ITL p50 med = median of per-request p50s; ITL p90 max = worst user. Aggregate is wall-clock (n x 600 tokens / wall) and includes the slowest-user tail.*
@@ -343,7 +343,7 @@ Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the
 ### Validated invocation (skin-law corrected)
 
 ```bash
-# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-29 ; TP2 on 2x Arc Pro B70
+# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-30 ; TP2 on 2x Arc Pro B70
 ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
   ARC_MODEL=/models/qwen3.8-27b ARC_SERVED=qwen3.8-27b ARC_QUANTCFG={"ignore":["*visual*","*linear_attn*","mtp.fc"]} ARC_GMU=0.85 ARC_GRAPH=1 ARC_LMC=1 ARC_FP8=0 ARC_QUANT=mxfp8 ARC_SPEC=0 \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
@@ -400,4 +400,4 @@ exec vllm serve --model /models/target \
 - The r240b 1K t0.0 face runs first after the boot warmup at a cold spec-verify batch shape — its acceptance (2.8 tok/step) sits below the family norm (3.8 at 8K); the 8K/32K faces are the steady reference. Temperature comparisons are within-harness (r240 sweep vs r240b faces, both reported).
 - Prefill rate is the client-observed ctx/TTFT; the engine-side device rate (P6.36 decomposition) is ~2.1–2.9k tok/s at fp8 — the client view includes chunk drain and the decode-transition tail.
 - Metric definitions, UX bands, use-case thresholds and the honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).
-- Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins, per-boot master env census), `results/2026-11-24-p647-r240-reports/` (r240 solo + temperature faces), `results/2026-11-24-p647-r240b-conc/`, `results/2026-11-25-p647-r241-mxkv-lmcfree/` (concurrency faces, cert28-era pending the r288 conc battery); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.
+- Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins, per-boot master env census), `results/2026-11-24-p647-r240-reports/` (r240 solo + temperature faces), `results/2026-11-30-p649-r288-conc-gemma/`, `results/2026-11-30-p649-r290-conc-qwen/` (the conc-completion battery: cert31 conc grids — gemma half r288, qwen half r290) plus the superseded cert28 conc banks `results/2026-11-24-p647-r240b-conc/`, `results/2026-11-25-p647-r241-mxkv-lmcfree/` (historical record); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.

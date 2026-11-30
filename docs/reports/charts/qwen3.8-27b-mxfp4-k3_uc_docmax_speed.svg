@@ -3,27 +3,27 @@
 <text x="84" y="26" font-size="17" font-weight="600" fill="#101828">Document processing (batch) (128K): per-user speed vs concurrency</text>
 <line x1="84" y1="394.0" x2="816" y2="394.0" stroke="#f0f0f0" stroke-width="1"/>
 <text x="76" y="398.0" font-size="11" fill="#667085" text-anchor="end">0</text>
-<line x1="84" y1="322.8" x2="816" y2="322.8" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="326.8" font-size="11" fill="#667085" text-anchor="end">20</text>
-<line x1="84" y1="251.5" x2="816" y2="251.5" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="255.5" font-size="11" fill="#667085" text-anchor="end">40</text>
-<line x1="84" y1="180.3" x2="816" y2="180.3" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="184.3" font-size="11" fill="#667085" text-anchor="end">60</text>
-<line x1="84" y1="109.1" x2="816" y2="109.1" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="113.1" font-size="11" fill="#667085" text-anchor="end">80</text>
-<line x1="84" y1="340.6" x2="816" y2="340.6" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="820" y="343.6" font-size="9.5" fill="#667085" font-style="italic">floor</text>
+<line x1="84" y1="323.3" x2="816" y2="323.3" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="327.3" font-size="11" fill="#667085" text-anchor="end">20</text>
+<line x1="84" y1="252.6" x2="816" y2="252.6" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="256.6" font-size="11" fill="#667085" text-anchor="end">40</text>
+<line x1="84" y1="182.0" x2="816" y2="182.0" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="186.0" font-size="11" fill="#667085" text-anchor="end">60</text>
+<line x1="84" y1="111.3" x2="816" y2="111.3" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="115.3" font-size="11" fill="#667085" text-anchor="end">80</text>
+<line x1="84" y1="341.0" x2="816" y2="341.0" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="820" y="344.0" font-size="9.5" fill="#667085" font-style="italic">floor</text>
 <rect x="160.5" y="99.2" width="30.0" height="294.8" fill="#2563eb" rx="2"/>
 <text x="175.5" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">83</text>
 <text x="175.5" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 1</text>
-<rect x="343.5" y="280.2" width="30.0" height="113.8" fill="#2563eb" rx="2"/>
-<text x="358.5" y="274.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">32</text>
+<rect x="343.5" y="272.0" width="30.0" height="122.0" fill="#2563eb" rx="2"/>
+<text x="358.5" y="266.0" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">35</text>
 <text x="358.5" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 2</text>
-<rect x="526.5" y="325.3" width="30.0" height="68.7" fill="#2563eb" rx="2"/>
-<text x="541.5" y="319.3" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">19</text>
+<rect x="526.5" y="324.7" width="30.0" height="69.3" fill="#2563eb" rx="2"/>
+<text x="541.5" y="318.7" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">20</text>
 <text x="541.5" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 3</text>
-<rect x="709.5" y="345.6" width="30.0" height="48.4" fill="#2563eb" rx="2"/>
-<text x="724.5" y="339.6" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">14</text>
+<rect x="709.5" y="351.3" width="30.0" height="42.7" fill="#2563eb" rx="2"/>
+<text x="724.5" y="345.3" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">12</text>
 <text x="724.5" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 4</text>
 <text x="450" y="428" font-size="12.5" fill="#475467" text-anchor="middle">Per-user mean speed (tok/s)</text>
 </svg>

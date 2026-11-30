@@ -3,28 +3,28 @@
 <text x="84" y="26" font-size="17" font-weight="600" fill="#101828">Long-context assistant (RAG) (32K): worst-user TTFT vs concurrency</text>
 <line x1="84" y1="394.0" x2="816" y2="394.0" stroke="#f0f0f0" stroke-width="1"/>
 <text x="76" y="398.0" font-size="11" fill="#667085" text-anchor="end">0.0</text>
-<line x1="84" y1="284.8" x2="816" y2="284.8" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="288.8" font-size="11" fill="#667085" text-anchor="end">50.0</text>
-<line x1="84" y1="175.5" x2="816" y2="175.5" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="179.5" font-size="11" fill="#667085" text-anchor="end">100.0</text>
-<line x1="84" y1="66.3" x2="816" y2="66.3" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="70.3" font-size="11" fill="#667085" text-anchor="end">150.0</text>
-<line x1="84" y1="372.2" x2="816" y2="372.2" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="820" y="375.2" font-size="9.5" fill="#667085" font-style="italic">bar</text>
+<line x1="84" y1="284.4" x2="816" y2="284.4" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="288.4" font-size="11" fill="#667085" text-anchor="end">50.0</text>
+<line x1="84" y1="174.8" x2="816" y2="174.8" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="178.8" font-size="11" fill="#667085" text-anchor="end">100.0</text>
+<line x1="84" y1="65.2" x2="816" y2="65.2" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="69.2" font-size="11" fill="#667085" text-anchor="end">150.0</text>
+<line x1="84" y1="372.1" x2="816" y2="372.1" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="820" y="375.1" font-size="9.5" fill="#667085" font-style="italic">bar</text>
 <rect x="142.2" y="357.6" width="30.0" height="36.4" fill="#2563eb" rx="2"/>
-<text x="157.2" y="351.6" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">16.7</text>
+<text x="157.2" y="351.6" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">16.6</text>
 <text x="157.2" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 1</text>
-<rect x="288.6" y="321.8" width="30.0" height="72.2" fill="#2563eb" rx="2"/>
-<text x="303.6" y="315.8" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">33.1</text>
+<rect x="288.6" y="321.6" width="30.0" height="72.4" fill="#2563eb" rx="2"/>
+<text x="303.6" y="315.6" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">33.0</text>
 <text x="303.6" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 2</text>
-<rect x="435.0" y="286.0" width="30.0" height="108.0" fill="#2563eb" rx="2"/>
-<text x="450.0" y="280.0" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">49.4</text>
+<rect x="435.0" y="285.8" width="30.0" height="108.2" fill="#2563eb" rx="2"/>
+<text x="450.0" y="279.8" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">49.3</text>
 <text x="450.0" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 3</text>
-<rect x="581.4" y="249.9" width="30.0" height="144.1" fill="#2563eb" rx="2"/>
-<text x="596.4" y="243.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">66.0</text>
+<rect x="581.4" y="249.6" width="30.0" height="144.4" fill="#2563eb" rx="2"/>
+<text x="596.4" y="243.6" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">65.9</text>
 <text x="596.4" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 4</text>
 <rect x="727.8" y="99.2" width="30.0" height="294.8" fill="#2563eb" rx="2"/>
-<text x="742.8" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">135.0</text>
+<text x="742.8" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">134.5</text>
 <text x="742.8" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 8</text>
 <text x="450" y="428" font-size="12.5" fill="#475467" text-anchor="middle">TTFT worst user (s)</text>
 </svg>

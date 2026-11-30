@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="880" height="470" fill="#ffffff"/>
+<text x="84" y="26" font-size="17" font-weight="600" fill="#101828">MX KV aggregate vs concurrency — gemma online-fp8 8K (t0)</text>
+<line x1="84" y1="394.0" x2="816" y2="394.0" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="398.0" font-size="11" fill="#667085" text-anchor="end">0</text>
+<line x1="84" y1="325.5" x2="816" y2="325.5" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="329.5" font-size="11" fill="#667085" text-anchor="end">10</text>
+<line x1="84" y1="257.0" x2="816" y2="257.0" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="261.0" font-size="11" fill="#667085" text-anchor="end">20</text>
+<line x1="84" y1="188.5" x2="816" y2="188.5" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="192.5" font-size="11" fill="#667085" text-anchor="end">30</text>
+<line x1="84" y1="120.0" x2="816" y2="120.0" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="124.0" font-size="11" fill="#667085" text-anchor="end">40</text>
+<line x1="84" y1="51.5" x2="816" y2="51.5" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="55.5" font-size="11" fill="#667085" text-anchor="end">50</text>
+<rect x="126.5" y="269.9" width="30.0" height="124.1" fill="#2563eb" rx="2"/>
+<text x="141.5" y="263.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">18</text>
+<rect x="160.5" y="287.4" width="30.0" height="106.6" fill="#dc2626" rx="2"/>
+<text x="175.5" y="281.4" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">16</text>
+<rect x="194.5" y="282.9" width="30.0" height="111.1" fill="#059669" rx="2"/>
+<text x="209.5" y="276.9" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">16</text>
+<text x="175.5" y="412" font-size="11.5" fill="#475467" text-anchor="middle">c1</text>
+<rect x="309.5" y="206.0" width="30.0" height="188.0" fill="#2563eb" rx="2"/>
+<text x="324.5" y="200.0" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">27</text>
+<rect x="343.5" y="227.1" width="30.0" height="166.9" fill="#dc2626" rx="2"/>
+<text x="358.5" y="221.1" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">24</text>
+<rect x="377.5" y="232.0" width="30.0" height="162.0" fill="#059669" rx="2"/>
+<text x="392.5" y="226.0" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">24</text>
+<text x="358.5" y="412" font-size="11.5" fill="#475467" text-anchor="middle">c2</text>
+<rect x="492.5" y="146.5" width="30.0" height="247.5" fill="#2563eb" rx="2"/>
+<text x="507.5" y="140.5" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">36</text>
+<rect x="526.5" y="167.5" width="30.0" height="226.5" fill="#dc2626" rx="2"/>
+<text x="541.5" y="161.5" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">33</text>
+<rect x="560.5" y="186.7" width="30.0" height="207.3" fill="#059669" rx="2"/>
+<text x="575.5" y="180.7" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">30</text>
+<text x="541.5" y="412" font-size="11.5" fill="#475467" text-anchor="middle">c4</text>
+<rect x="675.5" y="99.2" width="30.0" height="294.8" fill="#2563eb" rx="2"/>
+<text x="690.5" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">43</text>
+<rect x="709.5" y="122.8" width="30.0" height="271.2" fill="#dc2626" rx="2"/>
+<text x="724.5" y="116.8" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">40</text>
+<rect x="743.5" y="151.6" width="30.0" height="242.4" fill="#059669" rx="2"/>
+<text x="758.5" y="145.6" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">35</text>
+<text x="724.5" y="412" font-size="11.5" fill="#475467" text-anchor="middle">c8</text>
+<rect x="84" y="420" width="12" height="12" fill="#2563eb" rx="2"/>
+<text x="101" y="430" font-size="11.5" fill="#1d2939">mxfp4</text>
+<rect x="164" y="420" width="12" height="12" fill="#dc2626" rx="2"/>
+<text x="181" y="430" font-size="11.5" fill="#1d2939">mxfp8</text>
+<rect x="244" y="420" width="12" height="12" fill="#059669" rx="2"/>
+<text x="261" y="430" font-size="11.5" fill="#1d2939">mxk8v4</text>
+<text x="450" y="458" font-size="12.5" fill="#475467" text-anchor="middle">Aggregate (tok/s)</text>
+</svg>
