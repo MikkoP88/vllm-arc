@@ -190,4 +190,4 @@ The completion law re-measured the MX lanes as full SOLO ladders on the certifie
 
 <i>Gemma KV pool by dtype — the dtype menu's real axis</i>
 
-Banks: r240b `results/2026-11-24-p647-r240b-conc/` (the gemma kv cells + the gf8 ladder), r240 `results/2026-11-24-p647-r240-reports/`; knob: `ARC_KVDTYPE` in `tools/serve_arc_b70.sh`. The qwen-side comparison: [qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache-dtype.md).
+Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins — the solo/warm columns), `results/2026-11-24-p647-r240c-gemma128k/` (the conc cells it owns), r240b `results/2026-11-24-p647-r240b-conc/` (the gemma kv cells + the gf8 ladder), r240 `results/2026-11-24-p647-r240-reports/`; knob: `ARC_KVDTYPE` in `tools/serve_arc_b70.sh`. The qwen-side comparison: [qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache-dtype.md).

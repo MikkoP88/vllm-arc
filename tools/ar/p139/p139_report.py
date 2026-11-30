@@ -461,6 +461,46 @@ def owner_banks(banks, cell):
     return [b0] if b0 else list(banks)
 
 
+def kv_bank_prefix(banks, cells):
+    """Provenance prefix for the KV-dtype reports' Banks line: names
+    every bank the tables' values actually ride and the static footer
+    does not already name — under P139_R287 the completion bank
+    (banks[0]: the solo gold + warm columns) plus each distinct owner
+    of the report's cells (argv-order precedence, the same cell_owner
+    the tables read — an r288/r290 era bank when present, else the
+    legacy conc bank the @c8 columns ride). The config-parity law: a
+    footer that omits a value-owning bank breaks the doc's own
+    traceability (the r293 truthcheck is footer-driven by design).
+    Flag-off: empty string (the historical footer stands byte-exact,
+    the law-10 oracle)."""
+    if not R287:
+        return ""
+    parts, seen, named = [], [], {
+        "results/2026-11-24-p647-r240b-conc",
+        "results/2026-11-24-p647-r240-reports",
+    }
+
+    def add(b, desc):
+        ref = bank_ref(b).rstrip("/")
+        if ref in named or ref in seen or not ref:
+            return
+        seen.append(ref)
+        parts.append("`{}/` ({})".format(ref, desc))
+
+    if banks and banks[0].ok and banks[0].path:
+        add(banks[0], "r287, the completion bank: solo gold + warm "
+                      "twins — the solo/warm columns")
+    for c in cells:
+        b = cell_owner(banks, c)
+        if not b:
+            continue
+        m = CONC31_RE.search(os.path.basename(b.path or ""))
+        add(b, "r{}, the conc-completion re-measurement of this "
+               "table's @c8 columns".format(m.group(1))
+            if m else "the conc cells it owns")
+    return "".join(p + ", " for p in parts)
+
+
 def load_conc(banks, cell, ctx, conc, temp="0.0"):
     """Load one concurrency face JSON from whichever bank has it."""
     suf = "" if temp in ("0.0", 0.0) else "_t{}".format(temp)
@@ -3740,7 +3780,10 @@ def kv_report(banks, out, date):
           "deltas: [gemma-4-31b-kv-cache-dtype]"
           "(gemma-4-31b-kv-cache-dtype.md).",
           ""]
-    L.append("Banks: r240b `results/2026-11-24-p647-r240b-conc/` (conc cells + "
+    L.append("Banks: " + kv_bank_prefix(banks, [
+        "qf3", "kvm4", "kvm8", "kvmk", "kvfp8", "kvauto131", "kve5m2",
+        "kvauto", "tq_k8v4", "tq_4bit", "tq_k3v4", "tq_3bit"])
+             + "r240b `results/2026-11-24-p647-r240b-conc/` (conc cells + "
              "posture pools), r240 `results/2026-11-24-p647-r240-reports/` (solo "
              "dtype cells + refusals); knob: `ARC_KVDTYPE` in "
              "`tools/serve_arc_b70.sh`. Identity records per TQ preset: "
@@ -4318,7 +4361,10 @@ def gemma_kv_report(banks, out, date):
     L.append(img("kvdtg_pool", "Gemma KV pool by dtype — the dtype "
                               "menu's real axis"))
     L.append("")
-    L.append("Banks: r240b `results/2026-11-24-p647-r240b-conc/` (the gemma "
+    L.append("Banks: " + kv_bank_prefix(banks, [
+        "gf8", "gkv_m4", "gkv_m8", "gkv_mk", "gkv_auto16", "gkv_auto",
+        "gkv_e5m2", "gkv_m4x", "gkv_mkx", "gkv_m8x64", "gkv_m8x131"])
+             + "r240b `results/2026-11-24-p647-r240b-conc/` (the gemma "
              "kv cells + the gf8 ladder), r240 "
              "`results/2026-11-24-p647-r240-reports/`; knob: `ARC_KVDTYPE` "
              "in `tools/serve_arc_b70.sh`. The qwen-side comparison: "
