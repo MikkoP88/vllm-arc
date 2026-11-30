@@ -1082,6 +1082,198 @@ def check_annex_section(slug, banks, cell, grid):
     return bad
 
 
+CTX_LADDER = [1024, 8192, 32768, 65536, 131072]
+
+USE_CASES = [
+    ("Interactive chat", 8192, 10.0, 15.0),
+    ("Long-context assistant (RAG)", 32768, 10.0, 15.0),
+    ("Document processing (batch)", None, None, 15.0),
+]
+
+
+def ctx_axis(ctxs):
+    """The generator's _ctx_axis: canonical-ladder expansion — when
+    every measured context is a rung, the rows cover the whole ladder
+    up to the highest measured one."""
+    xs = sorted(set(ctxs))
+    if len(xs) > 1 and all(c in CTX_LADDER for c in xs):
+        xs = [c for c in CTX_LADDER if c <= max(xs)]
+    return xs
+
+
+def uc_verdict(cd, ttft_bar, speed_bar):
+    """The generator's uc_verdict mirror: (cap, note) from the green
+    faces' threshold checks, with the between-points linear estimate
+    when exactly one bar breaks at the next concurrency."""
+    ns = sorted(cd)
+    ok = {n: ((ttft_bar is None or cd[n]["ttft_max_s"] < ttft_bar),
+              cd[n]["per_user_mean_tps"] >= speed_bar) for n in ns}
+    hold = [n for n in ns if all(ok[n])]
+    if not hold:
+        return 0, ("thresholds exceeded at concurrency 1 - "
+                   "not recommended")
+    cap = max(hold)
+    nxt = min((n for n in ns if n > cap), default=None)
+    if nxt is None:
+        return cap, None
+    t_ok, s_ok = ok[nxt]
+    if s_ok or t_ok:
+        d0, d1 = cd[cap], cd[nxt]
+        if not s_ok:
+            v0, v1 = d0["per_user_mean_tps"], d1["per_user_mean_tps"]
+            bar = speed_bar
+        else:
+            v0, v1 = d0["ttft_max_s"], d1["ttft_max_s"]
+            bar = ttft_bar
+        if v0 != v1:
+            est = cap + (v0 - bar) / (v0 - v1) * (nxt - cap)
+            est = max(cap, min(nxt, est))
+            return cap, ("~{} concurrent requests (estimated between "
+                         "the measured {} and {} points)".format(
+                             int(est), cap, nxt))
+    return cap, ("{} concurrent requests (measured; the next point, "
+                 "concurrency {}, exceeds the bars)".format(cap, nxt))
+
+
+def check_capacity(slug, banks, cell, solo, grid):
+    """The '## Capacity analysis' section: every use-case table (TTFT
+    worst + per-user rows with their threshold marks, the @-columns =
+    the green conc levels) + the capacity-limit verdict line, and the
+    KV-pool whole-pool bound (intro line, the per-rung capacity table
+    with the annex-pool substitution, the annex note) -- exact
+    displayed strings."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    if "## Capacity analysis" not in text:
+        print("SKIP {}: no capacity section".format(slug))
+        return 0
+    bad = nchk = 0
+    pool, pool_src = pool_of_src(banks, cell)
+    acell = ANNEX_CELLS.get(cell)
+    apoolm = pool_of_src(banks, acell)[0] if acell else None
+    annex_ctxs = set()
+    if acell:
+        mgrid = conc_grid(banks, cell)
+        for c in conc_grid(banks, acell):
+            if c not in mgrid:
+                annex_ctxs.add(c)
+        msolo = solo_faces(banks, cell, "0.0")
+        for c in solo_faces(banks, acell, "0.0"):
+            if c not in msolo:
+                annex_ctxs.add(c)
+    allctx = ctx_axis(set(solo) | set(grid))
+    if not allctx or not pool:
+        return bad
+    lastc = max(allctx)
+    for name, uctx_c, ttft_bar, speed_bar in USE_CASES:
+        uctx = uctx_c if uctx_c is not None else lastc
+        cd = {n: d for n, d in grid.get(uctx, {}).items() if cok(d)}
+        header = "### {} ({}K context)".format(name, uctx // 1024)
+        if not cd:
+            if header in text:
+                bad += fail("{}: {} section rendered without green "
+                            "faces".format(slug, name))
+            continue
+        if header not in text:
+            bad += fail("{}: {} section missing (green faces at {}K)"
+                        .format(slug, name, uctx // 1024))
+            continue
+        nchk += 1
+        want_thr = "Thresholds: {}.".format(" · ".join(
+            (["TTFT < {:g}s".format(ttft_bar)]
+             if ttft_bar is not None else []) +
+            ["speed >= {:g} tok/s".format(speed_bar)]))
+        if want_thr not in text:
+            bad += fail("{}: {} thresholds line {!r} missing".format(
+                slug, name, want_thr))
+        rows = parse_md_table(text.split(header, 1)[1],
+                              "| Metric | @ 1 |")
+        if rows is None:
+            bad += fail("{}: {} metric table missing".format(slug, name))
+            continue
+        ns = sorted(cd)
+        exp_t = ["TTFT worst user (s)"]
+        exp_s = ["Per-user mean speed (tok/s)"]
+        for n in ns:
+            d = cd[n]
+            bad_t = ttft_bar is not None and d["ttft_max_s"] >= ttft_bar
+            bad_s = d["per_user_mean_tps"] < speed_bar
+            exp_t.append(ttft_str(d["ttft_max_s"])
+                         + (" *(exceeded)*" if bad_t else ""))
+            exp_s.append("{:.1f}".format(d["per_user_mean_tps"])
+                         + (" *(below)*" if bad_s else ""))
+        got = [r for r in rows if r[0].startswith(("TTFT worst",
+                                                   "Per-user mean"))]
+        if got != [exp_t, exp_s]:
+            bad += fail("{}: {} metric rows show {}, artifacts "
+                        "re-derive {}".format(slug, name, got,
+                                              [exp_t, exp_s]))
+        else:
+            nchk += 1
+        cap, note = uc_verdict(cd, ttft_bar, speed_bar)
+        want_cap = "**Capacity limit: {}**".format(
+            note if note else "{} concurrent requests".format(cap))
+        if want_cap not in text:
+            bad += fail("{}: {} capacity line {!r} not found".format(
+                slug, name, want_cap))
+        else:
+            nchk += 1
+    # KV pool (the whole-pool bound)
+    want_intro = ("This boot exposed a KV pool of **{} tokens** ({}). A "
+                  "session occupies ctx + {} (output + scheduler slack), "
+                  "so the pool holds:".format(
+                      "{:,}".format(pool), pool_src, 664))
+    if want_intro not in text:
+        bad += fail("{}: KV-pool intro line does not re-derive "
+                    "(pool {}, src {})".format(slug, pool, pool_src))
+    else:
+        nchk += 1
+    krows = parse_md_table(text.split("### KV pool (the whole-pool bound)",
+                                      1)[1],
+                           "| Context | Pool capacity (sessions) |")
+    if krows is None:
+        bad += fail("{}: KV-pool capacity table missing".format(slug))
+    else:
+        exp = []
+        for c in allctx:
+            p = apoolm if (c in annex_ctxs and apoolm) else pool
+            fit = p // (c + 664)
+            measured = max([n for n, d in grid.get(c, {}).items()
+                            if cok(d)] or [0])
+            exp.append(["{} ({:d}K)".format(c, c // 1024),
+                        "{:,}".format(fit),
+                        "{} (green)".format(measured) if measured else "-",
+                        "yes" if fit >= 8 else
+                        ("marginal" if fit >= 4 else "no")])
+        got = [r for r in krows if r[0].endswith("K)")]
+        if got != exp:
+            first = next((i for i, (g, e) in enumerate(zip(got, exp))
+                          if g != e), None)
+            bad += fail("{}: KV-pool table row {} shows {!r}, artifacts "
+                        "say {!r}".format(
+                            slug, first,
+                            got[first] if first is not None else got,
+                            exp[first] if first is not None else exp))
+        else:
+            nchk += 1
+        if annex_ctxs:
+            want_note = ("*The {} row's pool is the annex boot's "
+                         "({} tokens) — the main boot's pool cannot hold "
+                         "that context.*".format(
+                             ", ".join("{}K".format(c // 1024)
+                                       for c in sorted(annex_ctxs)),
+                             "{:,}".format(apoolm)))
+            if want_note not in text:
+                bad += fail("{}: KV-pool annex note does not "
+                            "re-derive".format(slug))
+            else:
+                nchk += 1
+    if nchk:
+        ok("{}: capacity section traces ({} checks)".format(slug, nchk))
+    return bad
+
+
 def ttft_str_2(v):
     """The context-sweep's fixed 2-decimal TTFT form."""
     return "-" if v is None else "{:.2f}".format(v)
@@ -1169,6 +1361,8 @@ def check_report(slug, cell):
     bad += check_temp_table(slug, tfaces)
     # the gemma 128K-annex section (annex cells only)
     bad += check_annex_section(slug, banks, cell, grid)
+    # capacity analysis (use-case tables + the whole-pool bound)
+    bad += check_capacity(slug, banks, cell, solo, grid)
     # KV pool row (src names an r-tag, e.g. "r287 serve.log"; the
     # footer bank whose basename carries that tag owns the boot log)
     pm = re.search(r"\| KV pool \(this boot\) \| ([\d,]+) tokens "
