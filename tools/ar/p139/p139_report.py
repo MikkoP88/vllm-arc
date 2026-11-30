@@ -512,10 +512,14 @@ def load_conc(banks, cell, ctx, conc, temp="0.0"):
 
 
 def conc_ctxs(banks, cell):
-    """Contexts that have at least one concurrency face for the cell."""
+    """Contexts that have at least one concurrency face for the cell —
+    the OWNER bank's rungs only (the cell_owner contract: a
+    re-measurement bank owns the cell outright, so a legacy bank's
+    rungs never union in as slots the owner boot never scheduled)."""
+    ob = owner_banks(banks, cell)
     pre = "p139_conc_{}_c".format(cell)
     xs = set()
-    for b in banks:
+    for b in ob:
         for p in glob.glob(os.path.join(b.path or "\\\\", cell, pre + "*_n*.json")) \
                 if b.ok else []:
             base = os.path.basename(p)
@@ -527,10 +531,14 @@ def conc_ctxs(banks, cell):
 
 
 def conc_concs(banks, cell, ctx, temp="0.0"):
-    """Concurrency levels measured for (cell, ctx) - t0.0 only."""
+    """Concurrency levels measured for (cell, ctx) - t0.0 only —
+    the OWNER bank's n-ladder (same cell_owner contract as conc_ctxs;
+    a union enumeration would leave unreadable None slots where a
+    legacy bank holds an n the owner never scheduled)."""
+    ob = owner_banks(banks, cell)
     pre = f"p139_conc_{cell}_c{ctx}_n"
     out = set()
-    for b in banks:
+    for b in ob:
         for p in glob.glob(os.path.join(b.path or "\\\\", cell, pre + "*.json")) \
                 if b.ok else []:
             base = os.path.basename(p)
