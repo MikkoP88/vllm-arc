@@ -1,0 +1,117 @@
+r297 prefill-path source-read evidence (cert31 banks, zero rig)
+
+=== A. lane posture (qwen r290 cells, banked leg_env.txt) ===
+cell   LMC  KVDTYPE/MXKV/QUANT/SPEC (verbatim env=)
+qf3   LMC=1 kv=- mx=- quant=fp8-ckpt spec=3
+qf0   LMC=1 kv=- mx=- quant=fp8-ckpt spec=0
+q43   LMC=1 kv=- mx=- quant=mxfp4 spec=3
+q40   LMC=1 kv=- mx=- quant=mxfp4 spec=0
+q83   LMC=1 kv=- mx=- quant=mxfp8 spec=3
+q80   LMC=1 kv=- mx=- quant=mxfp8 spec=0
+kvm4  LMC=0 kv=mxfp4 mx=1 quant=fp8-ckpt spec=3
+kvm8  LMC=0 kv=mxfp8 mx=1 quant=fp8-ckpt spec=3
+kvmk  LMC=0 kv=mxk8v4 mx=1 quant=fp8-ckpt spec=3
+posture matrix: fp8-KV lanes qf3,qf0,q43,q40,q83,q80 -> LMC set 1; MX-KV lanes kvm4,kvm8,kvmk -> LMC set 0
+=> the KV-family and ARC_LMC discriminators are CONFOUNDED in the qwen battery (the r240b law); the split comes from C (gemma, LMC-free by law) and D (zero measured LMC benefit).
+
+=== B. prefill fits (conc n1 P, c0 + a*ctx + b*ctx^2) ===
+cell    a (s/tok)     b (s/tok^2)   rms    rungs
+qf3    3.688e-04   2.916e-09   0.09   1024,8192,32768,65536,131072
+qf0    3.534e-04   2.784e-09   0.11   1024,8192,32768,65536,131072
+q43    4.089e-04   2.889e-09   0.14   1024,8192,32768,65536,131072
+q40    4.029e-04   2.687e-09   0.10   1024,8192,32768,65536,131072
+q83    4.055e-04   2.913e-09   0.12   1024,8192,32768,65536,131072
+q80    3.999e-04   2.688e-09   0.11   1024,8192,32768,65536,131072
+kvm4   3.541e-04   1.531e-09   0.03   1024,8192,32768,65536,131072
+kvm8   3.649e-04   1.533e-09   0.15   1024,8192,32768,65536,131072
+kvmk   3.607e-04   1.473e-09   0.08   1024,8192,32768,65536,131072
+
+=== C. gemma LMC-free raw walls (conc n1 P, s -- no fit) ===
+ctx            gf8   gf8x64      gm4     gm4x      gm8   gm8x64 |   gkv_m4  gkv_m8  gkv_mk
+1024          0.65              0.96              0.84          |     0.65    0.64    0.65
+8192          3.72              3.87              3.93          |     3.48    3.48    3.34
+32768        20.51             20.88             20.67          |    17.64   17.75   17.69
+65536                 56.12             56.92             56.45 |    46.00   46.43   46.31
+131072                                 176.03                   |   147.80          148.80
+
+per-rung best-of-family delta (fp8-KV best - MX-KV best):
+  ctx=1024   fp8min    0.65  mxmin    0.64  delta   0.02 s (3% of fp8min)
+  ctx=8192   fp8min    3.72  mxmin    3.34  delta   0.38 s (10% of fp8min)
+  ctx=32768  fp8min   20.51  mxmin   17.64  delta   2.87 s (14% of fp8min)
+  ctx=65536  fp8min   56.12  mxmin   46.00  delta  10.12 s (18% of fp8min)
+  ctx=131072 fp8min  176.03  mxmin  147.80  delta  28.23 s (16% of fp8min)
+LMC posture: gemma runs ARC_LMC=0 on every lane (two-head-size hybrid vs single-HS KV_2LTD; the cert17 gate refuses at boot), so C is the LMC-free kernel-path control.
+
+=== D. LMC-benefit twins (qwen n1, warm t1.0 vs cold t0.0) ===
+cell   ctx      cold P    warm P   ext_hits  pt_cached  pfx_hits
+qf3    1024         0.22     0.21          0         0        0
+qf3    131072      98.29    98.53          0         0        0
+qf3    32768       15.22    15.23          0         0        0
+qf3    65536       36.43    36.54          0         0        0
+qf3    8192         3.00     3.01          0         0        0
+qf0    1024         0.66     0.22          0         0        0
+qf0    131072      94.28    94.10          0         0        0
+qf0    32768       14.71    14.77          0         0        0
+qf0    65536       35.30    35.51          0         0        0
+qf0    8192         3.04     3.08          0         0        0
+q43    1024         0.24     0.20          0         0        0
+q43    131072     103.13   103.17          0         0        0
+q43    32768       16.63    16.66          0         0        0
+q43    65536       38.91    39.01          0         0        0
+q43    8192         3.38     3.40          0         0        0
+q40    1024         0.33     0.19          0         0        0
+q40    131072      98.94    98.95          0         0        0
+q40    32768       16.21    16.07          0         0        0
+q40    65536       37.77    37.83          0         0        0
+q40    8192         3.38     3.40          0         0        0
+q83    1024         0.25     0.21          0         0        0
+q83    131072     103.10   103.04          0         0        0
+q83    32768       16.52    16.53          0         0        0
+q83    65536       38.82    38.86          0         0        0
+q83    8192         3.36     3.36          0         0        0
+q80    1024         0.47     0.21          0         0        0
+q80    131072      98.63    98.62          0         0        0
+q80    32768       16.18    16.03          0         0        0
+q80    65536       37.67    37.60          0         0        0
+q80    8192         3.35     3.34          0         0        0
+kvm4   1024         0.32     0.34          0         0        0
+kvm4   131072      72.62    72.56          0         0        0
+kvm4   32768       13.17    13.15          0         0        0
+kvm4   65536       29.69    29.65          0         0        0
+kvm4   8192         2.86     2.88          0         0        0
+kvm8   1024         0.22     0.34          0         0        0
+kvm8   131072      74.06    74.10          0         0        0
+kvm8   32768       13.74    13.65          0         0        0
+kvm8   65536       30.19    30.21          0         0        0
+kvm8   8192         2.88     2.88          0         0        0
+kvmk   1024         0.21     0.34          0         0        0
+kvmk   131072      72.40    72.24          0         0        0
+kvmk   32768       13.10    13.14          0         0        0
+kvmk   65536       29.90    29.88          0         0        0
+kvmk   8192         2.97     2.95          0         0        0
+=> a warm re-run with zero hits and unchanged TTFT measures LMC's on-lane benefit as ZERO on these faces; its wall cost is then pure overhead (r296 store telemetry ~17 us/token ~= 2.2 s at 128K, <=10% of the 25.7 s qf3-vs-kvm4 gap).
+
+=== E. the wheel's prompt-throughput logger formula (qf3) ===
+distinct nonzero pt values (rounded, with counts), 1K/8K excluded:
+  pt~3201 x2
+  pt~3202 x3
+  pt~3203 x6
+  pt~3204 x5
+  pt~3205 x2
+  pt~3206 x1
+  pt~6470 x1
+  pt~6471 x1
+  pt~6472 x3
+  pt~6473 x1
+  pt~6474 x10
+  pt~6475 x1
+  pt~13010 x1
+  pt~13011 x1
+  pt~13012 x1
+  pt~13013 x1
+  pt~13014 x1
+  pt~13015 x2
+  ctx=32768  prompt_len/pt = 10.23 s (log interval ~10 s)
+  ctx=65536  prompt_len/pt = 10.12 s (log interval ~10 s)
+  ctx=131072 prompt_len/pt = 10.07 s (log interval ~10 s)
+=> the reported rate is prompt_len/10.1 s at every rung -- a flat request-granularity formula, independent of real progress. The counter carries NO marginal-cost information: never cite it as prefill-decay evidence (this leg's law).
