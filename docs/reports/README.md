@@ -65,6 +65,6 @@ Metric definitions, UX bands and thresholds: [METHODOLOGY.md](METHODOLOGY.md).
 
 - **Per-user speed (streaming UX)**: < 15 tok/s slow · 15–25 acceptable · 25–50 fast · ≥ 50 very fast.
 - **TTFT**: < 0.5 s instant · 0.5–2 s responsive · 2–5 s noticeable · 5–10 s slow · > 10 s frustrating.
-- **Concurrency**: r240b barrier-starts N simultaneous requests, each a full cold prefill + 600 streamed tokens — the worst-case burst; sustained interactive user counts run well below request concurrency.
-- Solo faces (r240): concurrency 1, 600 output tokens, temperature 0.0 unless stated; unique per-face prompts (cold prefill). MTP lanes add the 6-point temperature sweep; r240b adds a t1.0 solo face per context on every config.
+- **Concurrency**: the conc-completion battery (r290 qwen / r288 gemma, cert31) barrier-starts N simultaneous requests, each a full cold prefill + 600 streamed tokens — the worst-case burst; sustained interactive user counts run well below request concurrency.
+- Solo faces: the r287 completion bank (gold cold + warm twins, cert31) — concurrency 1, 600 output tokens, temperature 0.0 unless stated; unique per-face prompts (cold prefill). MTP lanes add the 6-point temperature sweep (r240 bank); the batteries add a t1.0 solo face per context on every config.
 - Hardware: 2x Arc Pro B70 (32 GB each, one card per socket, TP2), host 64 GB RAM; close-out F defaults (--shm-size 16g, 16 GB LMCache CPU tier).

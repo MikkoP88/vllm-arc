@@ -216,7 +216,7 @@ This boot exposed a KV pool of **56,128 tokens** (r287 serve.log). A session occ
 
 ### Queue + prefill decomposition (derived)
 
-At concurrency 1 the queue is empty, so solo TTFT is pure prefill. Under the barrier burst the added first-token wait — `ttft_mean(n) − ttft_mean(1)` — is the queue+prefill-share stagger the Nth user pays. Derived client-side; engine-internal queueing is not exported by this engine version. The x-axis keeps the canonical rung ladder up to the highest measured context — an empty slot marks a rung the concurrency measurements skip (64K: only the solo face measured it on qwen; unmeasured entirely on the gemma boots); no stagger exists there.
+At concurrency 1 the queue is empty, so solo TTFT is pure prefill. Under the barrier burst the added first-token wait — `ttft_mean(n) − ttft_mean(1)` — is the queue+prefill-share stagger the Nth user pays. Derived client-side; engine-internal queueing is not exported by this engine version. The x-axis keeps the canonical rung ladder up to the highest measured context — an empty slot marks a rung the concurrency measurements skip; no stagger exists there.
 
 | Context | added wait @ n2 | @ n4 | @ n8 |
 |---|---|---|---|
@@ -229,7 +229,7 @@ At concurrency 1 the queue is empty, so solo TTFT is pure prefill. Under the bar
 
 ### Per-user prefill speed
 
-Rate at which input context is processed before the first token. Client-observed (ctx / TTFT at queue ~0); the engine-side device rate is higher — the client view includes chunk drain and the decode-transition tail. The single-request line spans **every measured context** (sweep plus solo faces — the sweep skipped 64K); loaded lines cover the contexts the concurrency sweep measured.
+Rate at which input context is processed before the first token. Client-observed (ctx / TTFT at queue ~0); the engine-side device rate is higher — the client view includes chunk drain and the decode-transition tail. The single-request line spans **every measured context** (sweep plus solo faces); loaded lines cover the contexts the concurrency sweep measured.
 
 | Context | prefill @ n1 (tok/s) | @ n4 | @ n8 |
 |---|---|---|---|
@@ -254,7 +254,7 @@ Time between consecutive streamed tokens — the smoothness of streaming. Solo p
 
 ### Scaling efficiency
 
-Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the concurrency-1 throughput with no per-user cost). Real efficiency is always lower — the accelerators are shared; high efficiency at your target concurrency signals headroom. The x-axis keeps the canonical rung ladder up to the highest measured context — an empty slot marks a rung the concurrency measurements skip (64K: only the solo face measured it on qwen; unmeasured entirely on the gemma boots).
+Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the concurrency-1 throughput with no per-user cost). Real efficiency is always lower — the accelerators are shared; high efficiency at your target concurrency signals headroom. The x-axis keeps the canonical rung ladder up to the highest measured context — an empty slot marks a rung the concurrency measurements skip.
 
 ![Scaling efficiency vs context length, one line per concurrency — FP8, no MTP](charts/gemma-4-31b-fp8_eff_ctx.svg)
 
@@ -363,18 +363,19 @@ ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
 The wrapper is the audited source of truth (banked posture echo: `gf8x64/posture.txt`). What it expands to:
 
 ```bash
-# 1) container boot layer  [serve_arc_b70.sh:199-210]
+# 1) container boot layer  [serve_arc_b70.sh:310-328]
 docker run -d --name arc-b70 \
+  --label arc_skin=<repo>/assets/chat_template_gemma4.jinja \
   --privileged --network host --ipc host \
   --shm-size 16g \              # close-out F: 64 GB-RAM hosts
   -v /models/gemma4-31b:/models/target:ro \
   -v <repo>/assets/chat_template_gemma4.jinja:/root/chat_template_gemma4.jinja:ro \
-  -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \
-  -v ./inductor_cache:/root/.inductor_cache \
+  -v /root/build/neo_cache:/root/.neo_cache -v /root/build/triton_cache:/root/.triton_cache \
+  -v /root/build/inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
   --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
 
-# 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]
+# 2) engine layer (docker exec)  [serve_arc_b70.sh:472-547]
 # gemma skin law (2026-11-28): the gemma boot carries ONLY the g3
 # template + empty parsers -- never a qwen template or parser (the
 # r264-era run rode the qwen skin; superseded -- content verdicts from
@@ -412,18 +413,19 @@ ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
 The wrapper is the audited source of truth (banked posture echo: `gf8/posture.txt`). What it expands to:
 
 ```bash
-# 1) container boot layer  [serve_arc_b70.sh:199-210]
+# 1) container boot layer  [serve_arc_b70.sh:310-328]
 docker run -d --name arc-b70 \
+  --label arc_skin=<repo>/assets/chat_template_gemma4.jinja \
   --privileged --network host --ipc host \
   --shm-size 16g \              # close-out F: 64 GB-RAM hosts
   -v /models/gemma4-31b:/models/target:ro \
   -v <repo>/assets/chat_template_gemma4.jinja:/root/chat_template_gemma4.jinja:ro \
-  -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \
-  -v ./inductor_cache:/root/.inductor_cache \
+  -v /root/build/neo_cache:/root/.neo_cache -v /root/build/triton_cache:/root/.triton_cache \
+  -v /root/build/inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
   --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
 
-# 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]
+# 2) engine layer (docker exec)  [serve_arc_b70.sh:472-547]
 # gemma skin law (2026-11-28): the gemma boot carries ONLY the g3
 # template + empty parsers -- never a qwen template or parser (the
 # r264-era run rode the qwen skin; superseded -- content verdicts from
