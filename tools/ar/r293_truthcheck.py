@@ -772,6 +772,69 @@ def check_conc_sweeps(slug, cell, grid):
     return bad
 
 
+def check_temp_table(slug, tfaces):
+    """The '## Temperature analysis' table (spec cells only; the
+    generator gates it on cfg[temps] and banked s8192 faces): per
+    temp -- TTFT 2-dec, decode 1-dec (max_tokens / decode window),
+    tok/step 2-dec, ITL p50/p90 1-dec, dashes for missing faces --
+    plus the fixed-template interpretation sentence re-derived as an
+    exact string (the fall percentage, both tok/s, both tok/step)."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    hm = re.search(r"## Temperature analysis", text)
+    if not hm:
+        print("SKIP {}: no temperature section".format(slug))
+        return 0
+    rows = parse_md_table(text[hm.end():], "| Temp | TTFT (s) |")
+    if rows is None:
+        print("SKIP {}: no temperature table".format(slug))
+        return 0
+    bad = nrow = 0
+    for row in rows:
+        if not re.match(r"^[01]\.\d$", row[0]):
+            continue
+        nrow += 1
+        f = tfaces.get(row[0])
+        dw = f["total_s"] - f["ttft_s"] if f else 0
+        exp = [
+            "{:.2f}".format(f["ttft_s"]) if f else "-",
+            "{:.1f}".format(f["max_tokens"] / dw) if f and dw > 0 else "-",
+            "{:.2f}".format(f["max_tokens"] / f["n_stream_chunks"])
+            if f and f.get("n_stream_chunks") else "-",
+            "{:.1f}".format(f["itl_ms_p50"]) if f else "-",
+            "{:.1f}".format(f["itl_ms_p90"]) if f else "-",
+        ]
+        for k, (v, s) in enumerate(zip(exp, row[1:])):
+            if s != v:
+                bad += fail("{} t{} temp: col {} shows {!r}, artifacts "
+                            "say {!r}".format(slug, row[0], k + 2, s, v))
+    t0f, t1f = tfaces.get("0.0"), tfaces.get("1.0")
+    if t0f and t1f:
+        w0 = t0f["total_s"] - t0f["ttft_s"]
+        w1 = t1f["total_s"] - t1f["ttft_s"]
+        if w0 > 0 and t0f["max_tokens"] / w0 > 0:
+            d0 = t0f["max_tokens"] / w0
+            d1 = (t1f["max_tokens"] / w1) if w1 > 0 else 0.0
+            s0 = (t0f["max_tokens"] / t0f["n_stream_chunks"]
+                  if t0f.get("n_stream_chunks") else 0.0)
+            s1 = (t1f["max_tokens"] / t1f["n_stream_chunks"]
+                  if t1f.get("n_stream_chunks") else 0.0)
+            want = ("*Interpretation:* decode falls {:.0f}% from t0.0 "
+                    "({:.1f} tok/s, {:.2f} tok/step) to t1.0 ({:.1f} "
+                    "tok/s, {:.2f} tok/step) — hotter sampling lowers "
+                    "draft acceptance, so fewer speculative tokens ride "
+                    "each step; the target distribution stays exact at "
+                    "every temperature.".format(
+                        100 * (1 - d1 / d0), d0, s0, d1, s1))
+            if want not in text:
+                bad += fail("{}: temperature interpretation sentence "
+                            "does not re-derive from the t0.0/t1.0 "
+                            "faces".format(slug))
+    ok("{}: temperature table traces ({} temps)".format(slug, nrow))
+    return bad
+
+
 def ttft_str_2(v):
     """The context-sweep's fixed 2-decimal TTFT form."""
     return "-" if v is None else "{:.2f}".format(v)
@@ -855,6 +918,8 @@ def check_report(slug, cell):
     # the detail tables (context sweep + per-ctx concurrency sweeps)
     bad += check_ctx_sweep(slug, cell, solo, tfaces, grid, t1, warm)
     bad += check_conc_sweeps(slug, cell, grid)
+    # temperature analysis (spec cells only; SKIP elsewhere)
+    bad += check_temp_table(slug, tfaces)
     # KV pool row (src names an r-tag, e.g. "r287 serve.log"; the
     # footer bank whose basename carries that tag owns the boot log)
     pm = re.search(r"\| KV pool \(this boot\) \| ([\d,]+) tokens "
