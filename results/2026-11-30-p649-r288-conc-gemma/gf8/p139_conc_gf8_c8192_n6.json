@@ -1,0 +1,99 @@
+{
+ "tag": "gf8_c8192_n6",
+ "ctx": 8192,
+ "conc": 6,
+ "max_tokens": 600,
+ "model": "gemma4-31b",
+ "temperature": 0.0,
+ "n_ok": 6,
+ "n_fail": 0,
+ "requests": [
+  {
+   "slot": 0,
+   "error": null,
+   "ttft_s": 14.837271990953013,
+   "total_s": 45.66856208804529,
+   "n_stream_chunks": 600,
+   "itl_ms_p50": 41.3440769771114,
+   "itl_ms_p90": 41.52316797990352,
+   "itl_ms_p99": 42.22144291270524
+  },
+  {
+   "slot": 1,
+   "error": null,
+   "ttft_s": 17.51252866804134,
+   "total_s": 45.7073964610463,
+   "n_stream_chunks": 600,
+   "itl_ms_p50": 41.33763094432652,
+   "itl_ms_p90": 41.527180932462215,
+   "itl_ms_p99": 42.12847491726279
+  },
+  {
+   "slot": 2,
+   "error": null,
+   "ttft_s": 3.600244007073343,
+   "total_s": 45.510353229008615,
+   "n_stream_chunks": 600,
+   "itl_ms_p50": 41.35036398656666,
+   "itl_ms_p90": 41.52134002652019,
+   "itl_ms_p99": 42.637382983230054
+  },
+  {
+   "slot": 3,
+   "error": null,
+   "ttft_s": 11.084735507960431,
+   "total_s": 45.629568594973534,
+   "n_stream_chunks": 600,
+   "itl_ms_p50": 41.348080965690315,
+   "itl_ms_p90": 41.52407799847424,
+   "itl_ms_p99": 42.65961900819093
+  },
+  {
+   "slot": 4,
+   "error": null,
+   "ttft_s": 7.352289038943127,
+   "total_s": 45.58998932596296,
+   "n_stream_chunks": 600,
+   "itl_ms_p50": 41.35024198330939,
+   "itl_ms_p90": 41.522245039232075,
+   "itl_ms_p99": 42.69832302816212
+  },
+  {
+   "slot": 5,
+   "error": null,
+   "ttft_s": 21.025225430028513,
+   "total_s": 45.744466188014485,
+   "n_stream_chunks": 600,
+   "itl_ms_p50": 41.33719392120838,
+   "itl_ms_p90": 41.53306793887168,
+   "itl_ms_p99": 41.99933202471584
+  }
+ ],
+ "ttft_mean_s": 12.568715773833295,
+ "ttft_max_s": 21.025225430028513,
+ "per_user_tps": [
+  14.32,
+  15.69,
+  17.37,
+  19.46,
+  21.28,
+  24.27
+ ],
+ "per_user_mean_tps": 18.731702761457743,
+ "per_user_min_tps": 14.316354959198408,
+ "agg_tps_wall": 78.69804371972836,
+ "wall_s": 45.744466188014485,
+ "pass": "cold",
+ "cache": {
+  "prefix_cache_queries": 45082,
+  "prefix_cache_hits": 0,
+  "prompt_tokens": 45082,
+  "prompt_tokens_cached": 0,
+  "external_queries": 0,
+  "external_hits": 0,
+  "request_success": 6,
+  "num_preempted": 0,
+  "stats_wait_s": 0.018,
+  "stats_flushed": true
+ }
+}
