@@ -166,6 +166,16 @@ def _widen_cache_dtype_literal(src: str) -> str:
 _MX_KV_DTYPES = ("mxfp4", "mxfp8", "mxk8v4")
 _MX_BACKEND_PATH = "vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend"
 
+# fp8-KV continuation override (r298 lever, 2026-11-30): the fp8 lanes keep
+# the wheel's paged-fp8 flash by default; under ARC_FP8_CONT=1 the platform
+# routes them to the subclass whose chunked prefill dequants the cached
+# prefix to a fp16 workspace and runs the dense-varlen flash (the r298
+# probe: fp8/dense-fp16 = 1.9x at every rung, paging free, pre-stages 1.1%
+# of lane cost; decode untouched). Same cache format, same geometry — an
+# implementation choice, not a new backend family.
+_FP8_CONT_DTYPES = ("fp8", "fp8_e4m3")
+_FP8_CONT_BACKEND_PATH = "vllm_gaudi.xpu.patches.fp8_cont.Fp8ContAttentionBackend"
+
 
 def _add_mxkv_backend_member(src: str) -> str:
     """P6.47 leg B: give the MX KV lane its OWN backend-family member —
@@ -649,6 +659,14 @@ class ArcXpuPlatform(XPUPlatform):
             MxAttentionBackend.active_kv_dtype = kv
             logger.info_once("Using MX KV attention backend (%s).", kv)
             return _MX_BACKEND_PATH
+        if kv in _FP8_CONT_DTYPES and os.environ.get("ARC_FP8_CONT", "0") == "1":
+            logger.info_once(
+                "Using fp8 continuation-override backend (%s KV, "
+                "ARC_FP8_CONT=1: dense fp16 chunked prefill, decode "
+                "untouched).",
+                kv,
+            )
+            return _FP8_CONT_BACKEND_PATH
         return super().get_attn_backend_cls(
             selected_backend, attn_selector_config, num_heads=num_heads
         )

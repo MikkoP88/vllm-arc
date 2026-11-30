@@ -327,6 +327,13 @@ if [ "$HAVE_IMG_ID" != "$WANT_IMG_ID" ] || [ "$HAVE_MODEL_SRC" != "$ARC_MODEL" ]
     -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
     --entrypoint /bin/bash "$ARC_IMAGE" -c 'sleep infinity'
 fi
+# r299 (fp8-KV continuation override leg): opt-in file hook. The
+# override's impl module is NEW in the image's patches/ tree, so unlike
+# the ARC_PD_* single-FILE mounts (existing paths) it cannot ride a -v
+# bind (docker shadows a nonexistent dest as a directory); docker cp
+# into the just-created container is race-free -- the engine has not
+# started. Unset = no line, the container is byte-identical to stock.
+${ARC_FP8_CONT_FILE:+docker cp "$ARC_FP8_CONT_FILE" "$ARC_NAME":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/fp8_cont.py;}
 docker exec "$ARC_NAME" pkill -f "vllm serve" 2>/dev/null || true
 # Wait out the old engine: /health can answer for seconds after pkill, and a
 # fresh leg's health probe would race it and "pass" against a corpse.
@@ -517,6 +524,10 @@ ${ARC_MXKV_V5_BN:+export ARC_MXKV_V5_BN=${ARC_MXKV_V5_BN};}
 # r266: the FA2 dispatch-route A/B knob (see the header). Unset = no env
 # line, the served process env is byte-identical to the pre-knob script.
 ${ARC_ATTN_FA2:+export ARC_ATTN_FA2=${ARC_ATTN_FA2};}
+# r299: the fp8-KV continuation-override opt-in (the routing branch in
+# vllm_gaudi/xpu/platform.py reads it; 1 = route fp8/fp8_e4m3 KV to the
+# Fp8Cont backend). Unset = no env line, stock routing byte-identical.
+${ARC_FP8_CONT:+export ARC_FP8_CONT=${ARC_FP8_CONT};}
 $LMC_ENV
 $GRAPH_ENV
 exec /opt/venv/bin/vllm serve --model /models/target \
