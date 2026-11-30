@@ -1599,6 +1599,59 @@ def check_tech_tables(slug, cell, solo, grid):
     return bad
 
 
+def itl_cells_full(d):
+    """(p50 med, p90 max, p99 max) of a conc face's per-request ITLs
+    (the generator's itl_agg spec extended to the p99)."""
+    rs = [r for r in d.get("requests", [])
+          if r.get("itl_ms_p50") is not None and not r.get("error")]
+    if not rs:
+        return None
+    p50s = sorted(r["itl_ms_p50"] for r in rs)
+    return (p50s[len(p50s) // 2], max(r["itl_ms_p90"] for r in rs),
+            max(r["itl_ms_p99"] for r in rs))
+
+
+def check_itl_span(slug, cell, grid):
+    """The '### Inter-token latency' prose paragraph: the solo p50
+    span (min p50 + its ctx, max p50) and the worst p99 (max p99 +
+    its ctx) over the itl_agg of the grid's green n1 faces -- the
+    exact displayed substring."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    im = re.search(r"### Inter-token latency", text)
+    if not im:
+        print("SKIP {}: no ITL section".format(slug))
+        return 0
+    pts = []
+    for c in sorted(grid):
+        d = grid[c].get(1)
+        if not cok(d):
+            continue
+        ia = itl_cells_full(d)
+        if ia:
+            pts.append((c, ia))
+    if not pts:
+        print("SKIP {}: no green n1 faces with ITL".format(slug))
+        return 0
+    lo = min(ia[0] for _c, ia in pts)
+    hi = max(ia[2] for _c, ia in pts)
+    loc = [c for c, ia in pts if ia[0] == lo][0]
+    hic = [c for c, ia in pts if ia[2] == hi][0]
+    want = ("Time between consecutive streamed tokens — the smoothness "
+            "of streaming. Solo p50 spans **{:.1f} ms** ({}K) to {:.1f} "
+            "ms; the worst observed p99 is **{:.0f} ms** ({}K).".format(
+                lo, loc // 1024,
+                max(ia[0] for _c, ia in pts), hi, hic // 1024))
+    if want not in text:
+        return fail("{}: ITL span sentence does not re-derive "
+                    "(p50 {}-{} / p99 {} over {} rungs)".format(
+                        slug, lo, max(ia[0] for _c, ia in pts), hi,
+                        len(pts)))
+    ok("{}: ITL span traces ({} rungs)".format(slug, len(pts)))
+    return 0
+
+
 def ttft_str_2(v):
     """The context-sweep's fixed 2-decimal TTFT form."""
     return "-" if v is None else "{:.2f}".format(v)
@@ -1693,6 +1746,8 @@ def check_report(slug, cell):
                               warm)
     # the technical-analysis prose tables
     bad += check_tech_tables(slug, cell, solo, grid)
+    # the ITL prose span (itl_agg over the green n1 faces)
+    bad += check_itl_span(slug, cell, grid)
     # KV pool row (src names an r-tag, e.g. "r287 serve.log"; the
     # footer bank whose basename carries that tag owns the boot log)
     pm = re.search(r"\| KV pool \(this boot\) \| ([\d,]+) tokens "
