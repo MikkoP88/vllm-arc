@@ -333,7 +333,20 @@ fi
 # bind (docker shadows a nonexistent dest as a directory); docker cp
 # into the just-created container is race-free -- the engine has not
 # started. Unset = no line, the container is byte-identical to stock.
-${ARC_FP8_CONT_FILE:+docker cp "$ARC_FP8_CONT_FILE" "$ARC_NAME":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/fp8_cont.py;}
+# LAUNCH LAW (r299 launch-3 fix, 2026-12-01): the `${...:+...;}` form is
+# FORBIDDEN for top-level commands -- a `;` inside a parameter expansion
+# is a LITERAL character in the expanded word (expansion results are
+# never re-parsed as syntax), so the original one-liner ran
+#   docker cp <src> arc-r299:...patches/fp8_cont.py';'
+# and wrote the module as "fp8_cont.py;" -- a silent wrong-name file and
+# ModuleNotFoundError in both workers (the exec-block env passthroughs
+# with the same shape are SAFE: the inner `bash -c` re-parses the `;`).
+# The explicit if-form also banks the landing md5 into boot.txt (the
+# evidence that would have caught this at launch-1).
+if [ -n "${ARC_FP8_CONT_FILE:-}" ]; then
+  docker cp "$ARC_FP8_CONT_FILE" "$ARC_NAME":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/fp8_cont.py
+  docker exec "$ARC_NAME" md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/fp8_cont.py
+fi
 docker exec "$ARC_NAME" pkill -f "vllm serve" 2>/dev/null || true
 # Wait out the old engine: /health can answer for seconds after pkill, and a
 # fresh leg's health probe would race it and "pass" against a corpse.

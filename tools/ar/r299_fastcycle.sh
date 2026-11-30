@@ -35,7 +35,11 @@
 # first ~3 min (stale-baton law). Health gates on /v1/models identity
 # (W14 owns port 8000).
 #
-# Refuses: stale serve script (md5 a0fa1dfa...), overlay md5 drift,
+# Refuses: stale serve script (md5 56b913da... -- launch-3 form: the
+# docker-cp hook is an explicit if + landing-md5 print; the launch-1/2
+# `${...:+...;}` one-liner wrote the module as "fp8_cont.py;" -- a
+# literal `;` in the expansion word -- and both workers died with
+# ModuleNotFoundError), overlay md5 drift,
 # live arc container, missing p139 probe / image / overlay files, and
 # an image platform.py that no longer matches the overlay base (the
 # pure-overlay guard).
@@ -58,7 +62,7 @@ SERVED=qwen3.8-27b-fp8
 [ -f $R/p139_conc.py ]      || { echo "R299_NO_PROBE (run r299_ship.sh)"; exit 1; }
 [ -f $R/serve_arc_b70.sh ]  || { echo "R299_NO_SERVE_SCRIPT"; exit 1; }
 GOTSS=$(md5sum $R/serve_arc_b70.sh 2>/dev/null | cut -d" " -f1)
-[ "$GOTSS" = "a0fa1dfa1f18461071a4b262700714d5" ] \
+[ "$GOTSS" = "56b913da04b787ee4a3de87991bf0e6c" ] \
   || { echo "R299_SERVE_SCRIPT_STALE ($GOTSS)"; exit 1; }
 [ -f $S299/fp8_cont.py ]    || { echo "R299_NO_OVERLAY fp8_cont.py (run r299_ship.sh)"; exit 1; }
 [ -f $S299/platform.py ]    || { echo "R299_NO_OVERLAY platform.py (run r299_ship.sh)"; exit 1; }
