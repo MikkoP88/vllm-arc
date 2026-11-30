@@ -37,6 +37,11 @@ Usage: p139_report.py <bank_solo(r240)> <bank_conc(r240b)> [bank_annex(r240c)]
        (bank_annex optional: the gemma-128K annex bank; the r240 banks
        re-ran the P6.37/P6.39 battery on cert28 -- same cell names, same
        protocols, plus the three MX KV cells kvm4/kvm8/kvmk)
+      P139_R287=1 form (the cert31 era): argv[1] = the r287 completion
+       bank (solo gold + warm), argv[2] = the r240 solo bank, then the
+       conc banks in precedence order -- the r288 (gemma) + r290 (qwen)
+       conc-completion banks BEFORE r241/r240b/r240c so cell_owner hands
+       them their cells (see the r288/r290 conc-era block below).
 """
 import glob
 import json
@@ -71,6 +76,57 @@ IMAGE = os.environ.get(
     else "vllm-arc:v0.30.0-b70-cert28")
 IMG_SHORT = IMAGE.replace("vllm-arc:", "")
 IMG_TAG = IMAGE.rsplit("-", 1)[-1]   # cert31 flag-on / cert28 flag-off
+
+# ------------------------------------------------------- r288/r290 conc era
+# The conc-completion era (the reports-completion law's second half):
+# the conc grids re-measured on cert31 by the r288 battery (gemma
+# half) + the r290 battery (qwen half). Detection is DATA-DRIVEN from
+# the banks in argv, never a flag: a `-r288-`/`-r290-` bank placed
+# BEFORE the legacy conc banks in argv OWNS its cells (cell_owner
+# scans argv order), so every era note resolves per cell from the
+# owning bank. With the historical bank set (r241/r240b/r240c owners)
+# every note below renders the pre-change text byte-exact -- both
+# law-10 oracles hold (flag-off AND the r287-era regen vs the shipped
+# docs tree). The conc-completion law's split: r288 = the 9 gemma
+# cells, r290 = the 13 qwen cells; the gm8x 8-bit 128K control is
+# deliberately NOT re-measured (its r240c refusal is the capacity
+# boundary fact itself), so its rows stay cert28-era by design.
+CONC31_RE = re.compile(r"-r(288|290)-")
+
+
+def conc31_banks(banks):
+    """The r288/r290 conc-completion banks present in argv (era
+    detection + provenance text). argv[1:] only -- banks[0] is the
+    solo completion bank under P139_R287."""
+    return [b for b in banks[1:]
+            if b.ok and CONC31_RE.search(os.path.basename(b.path or ""))]
+
+
+def bank_ref(b):
+    """The `results/.../` reference string for a bank dir as passed."""
+    return "{}/".format((b.path or "").replace(os.sep, "/").rstrip("/"))
+
+
+def era31(banks, cell):
+    """True when the cell's conc faces are owned by an r288/r290 bank
+    (the cert31 conc re-measurement)."""
+    b0 = cell_owner(banks, cell)
+    return bool(b0 and CONC31_RE.search(os.path.basename(b0.path or "")))
+
+
+def lanes31(banks, lanes):
+    """True when EVERY lane cell of a section is era31."""
+    return all(era31(banks, cell) for _lab, cell in lanes)
+
+
+def era_tag(banks, cell):
+    """The owning bank's r-tag (r288/r290) for an era31 cell, else
+    None (the battery name for era prose, always from the owning
+    bank itself)."""
+    b0 = cell_owner(banks, cell)
+    m = (CONC31_RE.search(os.path.basename(b0.path or ""))
+         if b0 else None)
+    return "r" + m.group(1) if m else None
 
 QCTX = [1024, 8192, 32768, 65536, 131072]
 GCTX = [1024, 8192, 32768]
@@ -1655,8 +1711,13 @@ def per_config_report(banks, out, cfg, date):
                       "agreement at the shared contexts."
                       + (" — r287: the annex points are the completion "
                          "bank's cert31 solo gold + warm faces; the annex "
-                         "section's conc grids ride the r240c bank "
-                         "(cert28-era, pending the r288 conc battery)"
+                         "section's conc grids "
+                         + ("are the r288 conc battery's cert31 "
+                            "re-measurement"
+                            if era31(banks, ann["cell"])
+                            else "ride the r240c bank "
+                                 "(cert28-era, pending the r288 conc "
+                                 "battery)")
                          if R287 else "")).format(
                              ", ".join("{}K".format(c // 1024)
                                        for c in sorted(annex_ctxs)),
@@ -2620,9 +2681,14 @@ def per_config_report(banks, out, cfg, date):
             L.append("*Era note (r287): the solo gold + warm points merged "
                      "into the tables above are the completion bank's "
                      "cert31 faces for this annex cell; the concurrency "
-                     "grids in this section ride the r240c bank "
-                     "(cert28-era) until the r288 conc battery "
-                     "re-measures them on the certified image.*")
+                     "grids in this section "
+                     + ("are the r288 conc battery's cert31 re-measurement "
+                        "on the certified image"
+                        if era31(banks, acell)
+                        else "ride the r240c bank "
+                             "(cert28-era) until the r288 conc battery "
+                             "re-measures them on the certified image")
+                     + ".*")
         L.append("")
         ctrl = ax.get("control")
         if ctrl:
@@ -2888,17 +2954,33 @@ def per_config_report(banks, out, cfg, date):
     L.append("- Metric definitions, UX bands, use-case thresholds and the "
              "honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).")
     if R287:
+        c31 = conc31_banks(banks)
+        conc_txt = ("`results/2026-11-24-p647-r240b-conc/`, "
+                    "`results/2026-11-25-p647-r241-mxkv-lmcfree/` "
+                    "(concurrency faces, cert28-era pending the r288 conc "
+                    "battery)")
+        if c31:
+            conc_txt = (", ".join("`{}`".format(bank_ref(b)) for b in c31)
+                        + " (the conc-completion battery: cert31 conc "
+                          "grids — gemma half r288, qwen half r290) plus "
+                          "the superseded cert28 conc banks "
+                          "`results/2026-11-24-p647-r240b-conc/`, "
+                          "`results/2026-11-25-p647-r241-mxkv-lmcfree/` "
+                          "(historical record)")
+        annex_txt = ""
+        if has_annex:
+            annex_txt = (" and `results/2026-11-24-p647-r240c-gemma128k/` "
+                         "({} annex conc grids, {})".format(
+                             annex_k,
+                             "cert31" if era31(banks, cfg["annex"]["cell"])
+                             else "cert28-era"))
         L.append("- Banks: `results/2026-11-29-p649-r287-complete/` "
                  "(r287, the completion bank: solo gold + warm twins, "
                  "per-boot master env census), "
                  "`results/2026-11-24-p647-r240-reports/` (r240 solo + "
-                 "temperature faces), `results/2026-11-24-p647-r240b-conc/`, "
-                 "`results/2026-11-25-p647-r241-mxkv-lmcfree/` (concurrency "
-                 "faces, cert28-era pending the r288 conc battery){}; tools "
-                 "`tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`."
-                 .format(" and `results/2026-11-24-p647-r240c-gemma128k/` "
-                         "({} annex conc grids, cert28-era)"
-                         .format(annex_k) if has_annex else ""))
+                 "temperature faces), " + conc_txt + annex_txt
+                 + "; tools `tools/ar/p138/p138_face.py`, "
+                   "`tools/ar/p139/p139_conc.py`.")
     else:
         L.append("- Banks: `results/2026-11-24-p647-r240-reports/` (solo + temperature "
                  "faces, r240) and `results/2026-11-24-p647-r240b-conc/` (concurrency "
@@ -2950,15 +3032,23 @@ def _r287_ladder_section(banks, lanes, L):
                          if w else "-"])
     if not rows:
         return L
+    if lanes31(banks, lanes):
+        era_txt = ("This is the current-era ladder; the concurrency "
+                   "grids in the sections above are the {} conc "
+                   "battery's cert31 re-measurement."
+                   .format(era_tag(banks, lanes[0][1])))
+    else:
+        era_txt = ("This is the current-era ladder; the concurrency "
+                   "grids in the sections above ride the r241/r240b-era "
+                   "banks until the r288 conc battery re-measures them "
+                   "on cert31.")
     L += ["## The r287 completion ladder — solo gold + warm (cert31)",
           "",
           "The completion law re-measured the MX lanes as full SOLO "
           "ladders on the certified image: every banked rung as a gold "
           "cold face plus its byte-identical prefix-cached warm twin "
           "(the /metrics counter deltas banked in each face JSON prove "
-          "the hit). This is the current-era ladder; the concurrency "
-          "grids in the sections above ride the r241/r240b-era banks "
-          "until the r288 conc battery re-measures them on cert31.",
+          "the hit). " + era_txt,
           "",
           md_table(["Lane", "Context", "TTFT gold (s)", "Decode gold (tok/s)",
                     "TTFT warm (s)", "Cache proof"], rows),
@@ -3252,12 +3342,19 @@ def kv_report(banks, out, date):
           "`docs/PERFORMANCE-arc.md`.",
           ""]
     if R287:
+        q31 = era31(banks, "qf3")
         L += ["The solo and warm columns of this table are the **r287 "
               "completion ladder** — the cert31 re-measurement (gold "
               "cold + the byte-identical prefix-cached warm twin, per "
-              "the completion law); the `@ c8` columns still ride the "
-              "r241/r240b conc banks (cert28-era) until the r288 conc "
-              "battery re-measures the grids on the certified image.",
+              "the completion law); the `@ c8` columns "
+              + ("ride the r290 conc battery's cert31 grids for every "
+                 "re-measured lane (the legacy probe rows "
+                 "kvfp8/kvauto131/kve5m2 keep their historical banks)"
+                 if q31 else
+                 "still ride the r241/r240b conc banks (cert28-era) "
+                 "until the r288 conc battery re-measures the grids on "
+                 "the certified image")
+              + ".",
               ""]
     rows, kv_warm = _kv_solo_rows(banks, kvdt_entries(KVDTS_Q), (8192, 32768),
                                   lambda c: c in KV139_CELLS)
@@ -3342,31 +3439,60 @@ def kv_report(banks, out, date):
         "re-classified 2026-11-25 and retracted by r241; a dead pair "
         "banked AFTER r241 would be a new class -- bank and re-classify")
     if mx_lines:
-        L += ["## FP8 versus MX KV lanes — the concurrency sweep (r240b, re-measured LMC-free in r241)",
-              "",
-              "Every MX lane swept at concurrency {1,2,4,8} at every "
-              "context step of the canonical ladder — 1K/8K/32K/64K/128K "
-              "(fresh boot per lane; one boot serves its whole grid). "
-              "Outcome (r241, LMC-free): all three lanes serve their "
-              "full grids — the r240b deaths of mxfp4 and mxk8v4 at "
-              "the sustained 32K × n4 face were posture-confounded "
-              "(r240b forced ARC_LMC=1 over the MX cells against the "
-              "certified posture; LMCache stored in both death windows "
-              "— the r168 e2m1-V class), re-classified 2026-11-25 and "
-              "re-measured clean in r241: 68/68 faces, zero LMCache "
-              "lines, zero tracebacks, every death face alive with "
-              "full n_ok. A `-` rung below is the pool's KV_CAP point "
-              "(the grid ends where capacity ends — mxfp4 serves 128K "
-              "at n1–n4; mxfp8/mxk8v4 at n1–n2), never unmeasured "
-              "coverage:",
-              ""]
-        if R287:
-            L += ["> **Era note (r287).** The grids below ride the r241 "
-                  "conc bank (cert28-era). The r287 completion ladder "
-                  "re-measured the SOLO gold + warm ladders on cert31 — "
-                  "the dtype table above carries them; the conc grids on "
-                  "the certified image are the r288 battery's rung.",
+        q31 = R287 and lanes31(banks, MX_Q_CELLS)
+        if q31:
+            L += ["## FP8 versus MX KV lanes — the concurrency sweep "
+                  "(r290, cert31)",
+                  "",
+                  "Every MX lane swept at concurrency {1,2,4,8} at every "
+                  "context step of the canonical ladder — 1K/8K/32K/64K/128K "
+                  "(fresh boot per lane; one boot serves its whole grid). "
+                  "History (r240b → r241): the r240b deaths of mxfp4 and "
+                  "mxk8v4 at the sustained 32K × n4 face were "
+                  "posture-confounded (r240b forced ARC_LMC=1 over the MX "
+                  "cells against the certified posture; LMCache stored in "
+                  "both death windows — the r168 e2m1-V class), "
+                  "re-classified 2026-11-25 and re-measured clean in r241: "
+                  "68/68 faces, zero LMCache lines, zero tracebacks. "
+                  "Outcome (r290, cert31): the grids below are the "
+                  "conc-completion battery's qwen half — the r290 "
+                  "re-measurement at the certified LMC-free posture "
+                  "(ARC_LMC=0 explicit), superseding the r241 grids on "
+                  "the same posture. A `-` rung below is the pool's "
+                  "KV_CAP point (the grid ends where capacity ends), "
+                  "never unmeasured coverage:",
                   ""]
+            L += ["> **Era note (r290).** The grids below are the r290 "
+                  "conc bank (cert31, the conc-completion qwen half); "
+                  "the solo gold + warm ladders are the r287 completion "
+                  "bank's (the dtype table above carries them).",
+                  ""]
+        else:
+            L += ["## FP8 versus MX KV lanes — the concurrency sweep (r240b, re-measured LMC-free in r241)",
+                  "",
+                  "Every MX lane swept at concurrency {1,2,4,8} at every "
+                  "context step of the canonical ladder — 1K/8K/32K/64K/128K "
+                  "(fresh boot per lane; one boot serves its whole grid). "
+                  "Outcome (r241, LMC-free): all three lanes serve their "
+                  "full grids — the r240b deaths of mxfp4 and mxk8v4 at "
+                  "the sustained 32K × n4 face were posture-confounded "
+                  "(r240b forced ARC_LMC=1 over the MX cells against the "
+                  "certified posture; LMCache stored in both death windows "
+                  "— the r168 e2m1-V class), re-classified 2026-11-25 and "
+                  "re-measured clean in r241: 68/68 faces, zero LMCache "
+                  "lines, zero tracebacks, every death face alive with "
+                  "full n_ok. A `-` rung below is the pool's KV_CAP point "
+                  "(the grid ends where capacity ends — mxfp4 serves 128K "
+                  "at n1–n4; mxfp8/mxk8v4 at n1–n2), never unmeasured "
+                  "coverage:",
+                  ""]
+            if R287:
+                L += ["> **Era note (r287).** The grids below ride the r241 "
+                      "conc bank (cert28-era). The r287 completion ladder "
+                      "re-measured the SOLO gold + warm ladders on cert31 — "
+                      "the dtype table above carries them; the conc grids on "
+                      "the certified image are the r288 battery's rung.",
+                      ""]
         L += mx_lines
     _mx_conc_charts(b139, MX_Q_CELLS,
                     (1024, 8192, 32768, 65536, 131072), ch, "qwen fp8 k3",
@@ -3632,6 +3758,34 @@ def gemma_kv_report(banks, out, date):
     2026-11-24: the MX KV lanes cover BOTH models, conc {1,2,4,8})."""
     b138, b139 = banks[0], banks[1:]
     ch = os.path.join(out, "charts")
+    g31 = R287 and era31(banks, "gkv_m4")
+    faces_txt = "r240b: the `gf8` ctrl full ladder {1,2,3,4,5,6,7,8} " \
+                "at 1K/8K/32K + t1.0 (14/14 served); the `gkv_m*` " \
+                "MX lanes banked the {1,2,4,8} grid + t1.0 solos " \
+                "but ZERO faces served (hd512 decode refusal " \
+                "below); r240c annex: `gm4x` (W4A16 weights + " \
+                "fp8 KV at maxlen 131072, 26/26 served) carries " \
+                "the 128K story, `gf8x64`/`gm8x64` close the " \
+                "64K rung (2/2 each), `gkv_m4x`/`gkv_mkx`/" \
+                "`gkv_m8x64` banked the native MX grids but " \
+                "zero faces served, and `gm8x`/`gkv_m8x131` " \
+                "bank the 8-bit 128K refusals"
+    if g31:
+        faces_txt = ("r288 (cert31, the conc-completion gemma half): "
+                     "the `gf8`/`gm8`/`gm4` weights lanes re-measured "
+                     "at 1K/8K/32K (the {1,2,3,4,8}+pool-max family "
+                     "sweep + t1.0 solos), `gf8x64`/`gm8x64` at 64K, "
+                     "`gm4x` at 64K/128K, and the `gkv_m*` native MX "
+                     "lanes SERVE their grids — `gkv_m4`/`gkv_mk` the "
+                     "full 1K–128K ladder at maxlen 131072, `gkv_m8` "
+                     "1K–64K at maxlen 65536 (the r278 windowed-Triton "
+                     "reroute, PR #217, fixed the r240b-era hd512 "
+                     "first-decode fatal); history (r240b/r240c, "
+                     "cert28): the gkv refusal record (`gkv_m4x`/"
+                     "`gkv_mkx`/`gkv_m8x64` zero faces served) and "
+                     "the `gm8x`/`gkv_m8x131` 8-bit 128K refusals "
+                     "(not re-measured — the capacity boundary facts "
+                     "they bank are the answer, not a gap)")
     L = ["# Gemma-4-31B — KV-cache dtype comparison",
          "",
          md_table(["Field", "Value"], [
@@ -3645,17 +3799,7 @@ def gemma_kv_report(banks, out, date):
              ["Menu", "fp8_e4m3 · auto (fp16 KV, maxlen-capped) · mxfp4 · "
                       "mxfp8 · mxk8v4 (MX KV, native) · fp8_e5m2 "
                       "(refusal probe)"],
-             ["Faces", "r240b: the `gf8` ctrl full ladder {1,2,3,4,5,6,7,8} "
-                       "at 1K/8K/32K + t1.0 (14/14 served); the `gkv_m*` "
-                       "MX lanes banked the {1,2,4,8} grid + t1.0 solos "
-                       "but ZERO faces served (hd512 decode refusal "
-                       "below); r240c annex: `gm4x` (W4A16 weights + "
-                       "fp8 KV at maxlen 131072, 26/26 served) carries "
-                       "the 128K story, `gf8x64`/`gm8x64` close the "
-                       "64K rung (2/2 each), `gkv_m4x`/`gkv_mkx`/"
-                       "`gkv_m8x64` banked the native MX grids but "
-                       "zero faces served, and `gm8x`/`gkv_m8x131` "
-                       "bank the 8-bit 128K refusals"],
+             ["Faces", faces_txt],
              ["Engine", "vLLM v0.30.0 — vllm-arc {}, TP2".format(IMG_SHORT)],
              ["Date", date]]),
          "",
@@ -3719,9 +3863,13 @@ def gemma_kv_report(banks, out, date):
               "MX lanes SERVE: the r278 windowed-Triton reroute (PR #217) "
               "fixed the r240b-era hd512 first-decode fatal, so the gkv "
               "rows below carry measured values where the r240b bank "
-              "carried refusals; the `@ c8` columns ride the r240b conc "
-              "bank (its gemma MX grids banked refusals) until the r288 "
-              "conc battery re-measures them.",
+              "carried refusals; the `@ c8` columns "
+              + ("are the r288 conc battery's cert31 re-measurement "
+                 "(the conc-completion gemma half)"
+                 if g31 else
+                 "ride the r240b conc bank (its gemma MX grids banked "
+                 "refusals) until the r288 conc battery re-measures them")
+              + ".",
               ""]
     g_rows, g_warm = _kv_solo_rows(banks, kvdt_entries(KVDTS_G), (8192, 32768),
                                    lambda c: c in KV139_G_CELLS)
@@ -3740,13 +3888,36 @@ def gemma_kv_report(banks, out, date):
     # summary. The 64K/128K steps live in the annex section below.
     mx_lines = _mx_conc_lines(
         b139, MX_G_CELLS, (1024, 8192, 32768), "gemma online-fp8",
-        "first-decode engine refusal (r240b): the engine fatals on "
-        "gemma's hd512 full-attention layers the instant the first "
-        "decode request reaches the native MX path (head_size 512 "
-        "outside the compiled D=128/256 instantiations) -- every face "
-        "of this lane banks as a connection-refused artifact")
+        ("zero-served pair (cert31): a NEW class — the r240b hd512 "
+         "refusal is fixed (the r278 windowed-Triton reroute), so a "
+         "dead face here is a fresh engine-death class: bank it and "
+         "re-classify" if g31 else
+         "first-decode engine refusal (r240b): the engine fatals on "
+         "gemma's hd512 full-attention layers the instant the first "
+         "decode request reaches the native MX path (head_size 512 "
+         "outside the compiled D=128/256 instantiations) -- every face "
+         "of this lane banks as a connection-refused artifact"))
     if mx_lines:
-        if R287:
+        if g31:
+            L += ["## FP8 versus native MX KV — the r288 conc sweep (cert31)",
+                  "",
+                  "On the r240b image (cert28) all three native MX lanes "
+                  "were attempted at maxlen 40960 (grid {1,2,4,8} at "
+                  "1K/8K/32K + t1.0 solos) and zero faces served — every "
+                  "banked face the same first-decode engine refusal "
+                  "(head_size 512 outside the compiled D=128/256 "
+                  "instantiations). **Cert31 fixes it**: the r278 "
+                  "windowed-Triton reroute (PR #217) serves gemma's "
+                  "hd512 full-attention layers — the r287 completion "
+                  "ladder measured the lanes SOLO on the certified image "
+                  "(the dtype table above), and the r288 conc battery "
+                  "measured the full grids on the same image (the "
+                  "conc-completion gemma half; fresh boot per lane). The "
+                  "tables below are the r288 grids: a `-` rung is the "
+                  "pool's KV_CAP point (the grid ends where capacity "
+                  "ends), never unmeasured coverage.",
+                  ""] + mx_lines
+        elif R287:
             L += ["## FP8 versus native MX KV — the r240b refusal record and the cert31 fix",
                   "",
                   "On the r240b image all three native MX lanes were "
@@ -3806,26 +3977,50 @@ def gemma_kv_report(banks, out, date):
           "(mxfp4-KV pool 238,497 tokens, mxk8v4-KV 162,180) — but both "
           "then fatal on the same hd512 first-decode refusal as their "
           "r240b counterparts, so every `gkv_m4x`/`gkv_mkx` face banked "
-          "with zero served requests (the all-dash rows below). The "
+          + ("as zero-served refusal artifacts (superseded history — "
+             "the cert31 update below carries the fix and the measured "
+             "rows). " if g31 else
+             "with zero served requests (the all-dash rows below). ")
+          + "The "
           "128K capacity story that SERVES rides the weights lane: "
           "**`gm4x` — MXFP4 W4A16 weights + fp8_e4m3 KV at maxlen "
           "131072, pool 288,972 tokens — boots and serves the full "
           "128K posture (26/26 faces: 28.3 tok/s single-stream decode "
           "@ c131072, TTFT 175.6 s; 40.1 tok/s @ 1K)**: "
           "[gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md)."
-          + (" **Cert31 update (r287)**: the hd512 refusal the r240c "
-             "annex banked is FIXED by the r278 windowed-Triton reroute "
-             "(PR #217) — the r287 completion ladder re-measures "
-             "`gkv_m4` and `gkv_mk` as SOLO ladders at maxlen 131072 "
-             "on the certified image, so the native packed-KV lanes now "
-             "serve the 64K/128K rungs too (the KV-dtype table above); "
-             "the all-dash rows below remain the r240c-era refusal "
-             "record." if R287 else ""),
+          + ((" **Cert31 update (r287)**: the hd512 refusal the r240c "
+              "annex banked is FIXED by the r278 windowed-Triton reroute "
+              "(PR #217) — the r287 completion ladder re-measures "
+              "`gkv_m4` and `gkv_mk` as SOLO ladders at maxlen 131072 "
+              "on the certified image, so the native packed-KV lanes now "
+              "serve the 64K/128K rungs too (the KV-dtype table above); "
+              "the all-dash rows below remain the r240c-era refusal "
+              "record." if not g31 else
+              " **Cert31 update (r287 + r288)**: the hd512 refusal the "
+              "r240c annex banked is FIXED by the r278 windowed-Triton "
+              "reroute (PR #217) — the r287 completion ladder measured "
+              "`gkv_m4` and `gkv_mk` as SOLO ladders at maxlen 131072 "
+              "on the certified image (the KV-dtype table above), and "
+              "the r288 conc battery measured their 64K/128K conc grids "
+              "on the same image (the measured rows below; a `-` rung "
+              "is the pool's KV_CAP point — the grid ends where "
+              "capacity ends). The r240c `gkv_m4x`/`gkv_mkx` all-dash "
+              "refusal rows are superseded history (the pools they "
+              "banked at boot remain real capacity facts).")
+             if R287 else ""),
           ""]
     ax_rows = []
-    for lab, cell in [("mxfp4 (gkv_m4x)", "gkv_m4x"),
-                      ("mxk8v4 (gkv_mkx)", "gkv_mkx")]:
-        for cv in (1024, 8192, 32768, 65536, 131072):
+    if g31:
+        ax_lanes = [("mxfp4 (gkv_m4, r288)", "gkv_m4", (65536, 131072)),
+                    ("mxfp8 (gkv_m8, r288)", "gkv_m8", (65536,)),
+                    ("mxk8v4 (gkv_mk, r288)", "gkv_mk", (65536, 131072))]
+    else:
+        ax_lanes = [("mxfp4 (gkv_m4x)", "gkv_m4x",
+                     (1024, 8192, 32768, 65536, 131072)),
+                    ("mxk8v4 (gkv_mkx)", "gkv_mkx",
+                     (1024, 8192, 32768, 65536, 131072))]
+    for lab, cell, ctxs_ax in ax_lanes:
+        for cv in ctxs_ax:
             d = load_conc(b139, cell, cv, 1)
             if not _conc_face_ok(d):
                 ax_rows.append([lab, cv // 1024] + ["-"] * 5)
@@ -3847,13 +4042,25 @@ def gemma_kv_report(banks, out, date):
                        "Decode n1 (tok/s)", "ITL p50 (ms)",
                        "max banked n", "Agg @ max n (tok/s)"], ax_rows))
     L.append("")
-    L.append("Every `-` row above is the same banked first-decode "
-             "refusal (hd512 outside the compiled D=128/256 "
-             "instantiations) — attempted, never served. The "
-             "weights-side rows that DID serve at 131072, and the "
-             "mxfp8 controls' refusal that banks the same capacity law "
-             "from the weights side: "
-             "[gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md).")
+    if g31:
+        L.append("A `-` rung above is the pool's KV_CAP point (the r288 "
+                 "grid ends where capacity ends), never unmeasured "
+                 "coverage; the r240c-era `gkv_m4x`/`gkv_mkx` refusal "
+                 "rows are superseded history (the prose above carries "
+                 "the record). The weights-side rows that DID serve at "
+                 "131072, and the mxfp8 control's refusal that banks "
+                 "the same capacity law from the weights side "
+                 "(`gm8x`, not re-measured — its refusal IS the "
+                 "answer): "
+                 "[gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md).")
+    else:
+        L.append("Every `-` row above is the same banked first-decode "
+                 "refusal (hd512 outside the compiled D=128/256 "
+                 "instantiations) — attempted, never served. The "
+                 "weights-side rows that DID serve at 131072, and the "
+                 "mxfp8 controls' refusal that banks the same capacity law "
+                 "from the weights side: "
+                 "[gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md).")
     L.append("")
 
     # ------------------ FP8 versus the weights lane (the serving 128K story)
@@ -4125,24 +4332,43 @@ def gemma_kv_report(banks, out, date):
 
 # --------------------------------------------------------- methodology
 
-def methodology_report(out, date):
+def methodology_report(banks, out, date):
+    c31 = conc31_banks(banks)
+    if R287 and c31:
+        banks_txt = ("`results/2026-11-29-p649-r287-complete/` (r287, "
+                     "the completion bank), "
+                     "`results/2026-11-24-p647-r240-reports/` (r240), "
+                     + ", ".join("`{}`".format(bank_ref(b)) for b in c31)
+                     + " (the conc-completion battery: cert31 conc grids, "
+                       "gemma half r288 + qwen half r290), "
+                       "`results/2026-11-25-p647-r241-mxkv-lmcfree/` "
+                       "(r241, superseded by the conc-completion "
+                       "re-measurement), "
+                       "`results/2026-11-24-p647-r240b-conc/` (r240b, "
+                       "superseded), "
+                       "`results/2026-11-24-p647-r240c-gemma128k/` (gemma "
+                       "128K annex + 64K closure; the gm8x control rows "
+                       "stay this bank's)")
+    elif R287:
+        banks_txt = ("`results/2026-11-29-p649-r287-complete/` (r287, "
+                     "the completion bank), "
+                     "`results/2026-11-24-p647-r240-reports/` (r240), "
+                     "`results/2026-11-25-p647-r241-mxkv-lmcfree/` "
+                     "(r241), "
+                     "`results/2026-11-24-p647-r240b-conc/` (r240b), "
+                     "`results/2026-11-24-p647-r240c-gemma128k/` (gemma "
+                     "128K annex + 64K closure)")
+    else:
+        banks_txt = ("`results/2026-11-24-p647-r240-reports/` (r240), "
+                     "`results/2026-11-24-p647-r240b-conc/` (r240b), "
+                     "`results/2026-11-24-p647-r240c-gemma128k/` (gemma "
+                     "128K annex + 64K closure)")
     L = ["# Benchmark methodology — the performance reports",
          "",
          md_table(["Field", "Value"], [
              ["Harnesses", "`tools/ar/p138/p138_face.py` (solo), "
               "`tools/ar/p139/p139_conc.py` (concurrency)"],
-             ["Banks", ("`results/2026-11-29-p649-r287-complete/` (r287, "
-                        "the completion bank), "
-                        "`results/2026-11-24-p647-r240-reports/` (r240), "
-                        "`results/2026-11-25-p647-r241-mxkv-lmcfree/` "
-                        "(r241), "
-                        "`results/2026-11-24-p647-r240b-conc/` (r240b), "
-                        "`results/2026-11-24-p647-r240c-gemma128k/` (gemma "
-                        "128K annex + 64K closure)" if R287 else
-                        "`results/2026-11-24-p647-r240-reports/` (r240), "
-                        "`results/2026-11-24-p647-r240b-conc/` (r240b), "
-                        "`results/2026-11-24-p647-r240c-gemma128k/` (gemma "
-                        "128K annex + 64K closure)")],
+             ["Banks", banks_txt],
              ["Engine", "vLLM v0.30.0 — vllm-arc fork, image "
               "`{}`, XPU graphs, TP2".format(IMAGE)],
              ["Hardware", "2x Intel Arc Pro B70 (BMG-G31, 32 GB each), "
@@ -4287,7 +4513,11 @@ def methodology_report(out, date):
          "2026-11-25 as posture-confounded: r240b forced ARC_LMC=1 "
          "over the MX cells, re-measured LMC-free in r241). VERDICTs: "
          "`results/2026-11-24-p647-r240b-conc/`, "
-         "`results/2026-11-24-p647-r240c-gemma128k/`.",
+         "`results/2026-11-24-p647-r240c-gemma128k/`"
+         + (", " + ", ".join("`{}`".format(bank_ref(b)) for b in c31)
+            + " (the conc-completion battery; the r278 fix re-measured "
+              "the gemma MX lanes clean on cert31)." if c31 and R287
+            else "."),
          "- By-design capacity skips (pool < n x (ctx + 664)) are recorded "
          "as `KV_CAP` rows in the gate log — the measured capacity wall, "
          "not a failure.",
@@ -4302,7 +4532,12 @@ def methodology_report(out, date):
          "invocation (`tools/serve_arc_b70.sh` + the banked posture echo). "
          "The gate scripts are `tools/ar/r240_reports_cert28.sh` (solo "
          "faces), `tools/ar/r240b_conc_cert28.sh` (concurrency matrix) "
-         "and `tools/ar/r240c_gemma128k_cert28.sh` (gemma 128K annex); "
+         "and `tools/ar/r240c_gemma128k_cert28.sh` (gemma 128K annex)"
+         + ("; the conc-completion battery's halves are "
+            "`tools/ar/r288_conc_battery.sh` (gemma) and "
+            "`tools/ar/r290_conc_battery.sh` (qwen)" if c31 and R287
+            else "")
+         + "; "
          "reports regenerate with `tools/ar/p139/p139_report.py`."]
     with open(os.path.join(out, "METHODOLOGY.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
@@ -4380,6 +4615,43 @@ def index_report(banks, out, date):
                  "{}: aggregate throughput @ concurrency 8 (8K ctx, t0.0)".format(tag.capitalize()),
                  groups, ["aggregate"], av, "Aggregate throughput (tok/s)", yfmt="{:.0f}")
 
+    c31 = conc31_banks(banks)
+    if R287:
+        gen_txt = ("Generated {} from the r287 completion bank "
+                   "(`results/2026-11-29-p649-r287-complete/`) — the cert31 "
+                   "re-measurement of the reports-completion law: solo GOLD "
+                   "(cold) + WARM prefix-cached twins at every rung "
+                   "(1K/8K/32K/64K/128K), per-boot master env census, and the "
+                   "gemma MX-KV lanes serving on cert31 (the r278 "
+                   "windowed-Triton reroute) — plus the r240 solo bank "
+                   "(`results/2026-11-24-p647-r240-reports/`), "
+                   + (", ".join("`{}`".format(bank_ref(b)) for b in c31)
+                      + " (the conc-completion battery: cert31 conc grids — "
+                        "gemma half r288, qwen half r290), the superseded "
+                        "cert28 conc banks (r241/r240b/r240c — the "
+                        "historical record; the gm8x 8-bit 128K control "
+                        "keeps its r240c refusal rows, deliberately not "
+                        "re-measured: the refusal IS the capacity fact)."
+                      if c31 else
+                      "the r241 LMC-free "
+                      "MX conc grids "
+                      "(`results/2026-11-25-p647-r241-mxkv-lmcfree/`), the r240b "
+                      "conc bank (`results/2026-11-24-p647-r240b-conc/`) and the "
+                      "gemma 128K annex / 64K closure "
+                      "(`results/2026-11-24-p647-r240c-gemma128k/`) — the conc "
+                      "grids stay cert28-era until the r288 conc battery "
+                      "re-measures them on the certified image.")
+                   ).format(date)
+    else:
+        gen_txt = ("Generated {} from the r240 bank "
+                   "(`results/2026-11-24-p647-r240-reports/`) + r240b bank "
+                   "(`results/2026-11-24-p647-r240b-conc/`) + gemma 128K annex / 64K "
+                   "closure (`results/2026-11-24-p647-r240c-gemma128k/`) + the r241 "
+                   "LMC-free re-measurement of the MX KV lanes "
+                   "(`results/2026-11-25-p647-r241-mxkv-lmcfree/`) — the full "
+                   "battery re-run on the certified image by the 2026-11-24 currency "
+                   "campaign, MX KV lanes corrected by the 2026-11-25 r241 "
+                   "posture-confound re-measurement.".format(date))
     L = ["# Performance reports — 2x Intel Arc Pro B70 (vllm-arc {})".format(IMG_TAG),
          "",
          "World-class close-out reports per model x quantization x MTP "
@@ -4391,32 +4663,7 @@ def index_report(banks, out, date):
          "Every line chart measures context length on the x-axis "
          "(concurrency is the series), range bands span the measured "
          "envelope, and each section carries its table, its chart, and an "
-         "interpretation together. " + (
-             "Generated {} from the r287 completion bank "
-             "(`results/2026-11-29-p649-r287-complete/`) — the cert31 "
-             "re-measurement of the reports-completion law: solo GOLD "
-             "(cold) + WARM prefix-cached twins at every rung "
-             "(1K/8K/32K/64K/128K), per-boot master env census, and the "
-             "gemma MX-KV lanes serving on cert31 (the r278 "
-             "windowed-Triton reroute) — plus the r240 solo bank "
-             "(`results/2026-11-24-p647-r240-reports/`), the r241 LMC-free "
-             "MX conc grids "
-             "(`results/2026-11-25-p647-r241-mxkv-lmcfree/`), the r240b "
-             "conc bank (`results/2026-11-24-p647-r240b-conc/`) and the "
-             "gemma 128K annex / 64K closure "
-             "(`results/2026-11-24-p647-r240c-gemma128k/`) — the conc "
-             "grids stay cert28-era until the r288 conc battery "
-             "re-measures them on the certified image.".format(date)
-             if R287 else
-             "Generated {} from the r240 bank "
-             "(`results/2026-11-24-p647-r240-reports/`) + r240b bank "
-             "(`results/2026-11-24-p647-r240b-conc/`) + gemma 128K annex / 64K "
-             "closure (`results/2026-11-24-p647-r240c-gemma128k/`) + the r241 "
-             "LMC-free re-measurement of the MX KV lanes "
-             "(`results/2026-11-25-p647-r241-mxkv-lmcfree/`) — the full "
-             "battery re-run on the certified image by the 2026-11-24 currency "
-             "campaign, MX KV lanes corrected by the 2026-11-25 r241 "
-             "posture-confound re-measurement.".format(date)),
+         "interpretation together. " + gen_txt,
          "",
          "Metric definitions, UX bands and thresholds: "
          "[METHODOLOGY.md](METHODOLOGY.md).",
@@ -4525,7 +4772,7 @@ def main():
     print("report: qwen3.8-27b-fp8-kv-cache-dtype.md")
     gemma_kv_report(banks, out, date)
     print("report: gemma-4-31b-kv-cache-dtype.md")
-    methodology_report(out, date)
+    methodology_report(banks, out, date)
     print("report: METHODOLOGY.md")
     index_report(banks, out, date)
     print("report: README.md (index)")
