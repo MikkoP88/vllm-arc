@@ -92,6 +92,9 @@ TQ_ROWS = [("turboquant_k8v4", "tq_k8v4", "1.98x"),
            ("turboquant_4bit_nc", "tq_4bit", "2.86x"),
            ("turboquant_k3v4_nc", "tq_k3v4", "3.22x"),
            ("turboquant_3bit_nc", "tq_3bit", "3.68x")]
+# completion-ladder lane maps (the section's lane label -> cell)
+LANE_CELLS_Q = {"mxfp4": "kvm4", "mxfp8": "kvm8", "mxk8v4": "kvmk"}
+LANE_CELLS_G = {"mxfp4": "gkv_m4", "mxfp8": "gkv_m8", "mxk8v4": "gkv_mk"}
 
 CTX_RE = re.compile(r"^(\d+) \((\d+)K\)$")
 POOL_RE = re.compile(r"KV cache size: ([0-9,]+) tokens")
@@ -355,9 +358,10 @@ def trace_kvdt_row(banks, entries, src139_set, dt, ctx, row):
     return bad
 
 
-def check_kvdt_report(slug, entries, src139_set):
+def check_kvdt_report(slug, entries, src139_set, lane_map):
     """The multi-cell KV-dtype report: footer + the main dtype table
-    re-derived row by row. Returns failure count."""
+    + the r287 completion-ladder section, re-derived row by row.
+    Returns failure count."""
     path = os.path.join(ROOT, REPORTS, slug + ".md")
     if not os.path.isfile(path):
         return fail("{}: no report file".format(slug))
@@ -373,17 +377,62 @@ def check_kvdt_report(slug, entries, src139_set):
         ok("{}: footer banks exist ({})".format(slug, len(banks)))
     rows = parse_md_table(text, "| --kv-cache-dtype | Context |")
     if rows is None:
-        return bad + fail("{}: no KV-dtype table".format(slug))
-    nrow = 0
-    for row in rows:
-        dt, ctxs = row[0], row[1]
-        if not ctxs.endswith("K"):
-            continue
-        nrow += 1
-        ctx = int(ctxs[:-1]) * 1024
-        for msg in trace_kvdt_row(banks, entries, src139_set, dt, ctx, row):
-            bad += fail("{} {}".format(slug, msg))
-    ok("{}: KV-dtype table traces ({} rows)".format(slug, nrow))
+        bad += fail("{}: no KV-dtype table".format(slug))
+    else:
+        nrow = 0
+        for row in rows:
+            dt, ctxs = row[0], row[1]
+            if not ctxs.endswith("K"):
+                continue
+            nrow += 1
+            ctx = int(ctxs[:-1]) * 1024
+            for msg in trace_kvdt_row(banks, entries, src139_set,
+                                      dt, ctx, row):
+                bad += fail("{} {}".format(slug, msg))
+        ok("{}: KV-dtype table traces ({} rows)".format(slug, nrow))
+    # the r287 completion ladder (solo gold + warm per banked rung;
+    # cache proof = the warm face's own counter block: any prefix or
+    # external hit is the hit proof)
+    rows = parse_md_table(text, "| Lane | Context | TTFT gold (s) |")
+    if rows is None:
+        print("SKIP {}: no completion-ladder table".format(slug))
+    else:
+        nrow = 0
+        for row in rows:
+            lane, rung = row[0], row[1]
+            cell = lane_map.get(lane)
+            if not cell or not rung.endswith("K"):
+                continue
+            nrow += 1
+            ctx = int(rung[:-1]) * 1024
+            exp = {}
+            gold = r138_face(banks[:1], cell, ctx)
+            wp = os.path.join(ROOT, banks[0], cell,
+                              "p138_face_{}_c{}_t0.0_warm.json".format(
+                                  cell, ctx))
+            warm = load_json(wp) if os.path.isfile(wp) else None
+            if gold:
+                exp["ttft_gold"] = ttft_str(gold["ttft_s"])
+                exp["decode"] = "{:.1f}".format(
+                    gold["max_tokens"] / (gold["total_s"] - gold["ttft_s"]))
+            else:
+                exp["ttft_gold"] = exp["decode"] = "-"
+            exp["ttft_warm"] = ttft_str(warm["ttft_s"]) if warm else "-"
+            if warm:
+                cb = warm.get("cache", {})
+                exp["proof"] = ("hit" if (cb.get("prefix_cache_hits", 0)
+                                          + cb.get("external_hits", 0)) > 0
+                                else "miss")
+            else:
+                exp["proof"] = "-"
+            got = dict(zip(["ttft_gold", "decode", "ttft_warm", "proof"],
+                           row[2:6]))
+            for k, v in exp.items():
+                if got.get(k) != v:
+                    bad += fail("{} ladder {} c{}: {} shows {!r}, "
+                                "artifacts say {!r}".format(
+                                    slug, lane, ctx, k, got.get(k), v))
+        ok("{}: completion ladder traces ({} rows)".format(slug, nrow))
     return bad
 
 
@@ -632,12 +681,12 @@ def main():
     for slug in reports:
         bad += check_report(slug, CONFIG_CELLS[slug])
         checked += 1
-    # multi-cell KV reports: footer + main dtype table row-by-row
+    # multi-cell KV reports: footer + main dtype table + ladder row-by-row
     bad += check_kvdt_report("qwen3.8-27b-fp8-kv-cache-dtype",
-                             KVDTS_Q, KV139_Q)
+                             KVDTS_Q, KV139_Q, LANE_CELLS_Q)
     checked += 1
     bad += check_kvdt_report("gemma-4-31b-kv-cache-dtype",
-                             KVDTS_G, KV139_G)
+                             KVDTS_G, KV139_G, LANE_CELLS_G)
     checked += 1
     # the qwen report's TurboQuant preset table
     qk = os.path.join(ROOT, REPORTS, "qwen3.8-27b-fp8-kv-cache-dtype.md")
