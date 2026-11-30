@@ -28,8 +28,14 @@ Checks per config report (the 10 slug->cell configs): the Banks footer
 names real dirs; every numeric cell of the Per-user generation speed
 table re-derives within displayed rounding; the Success rate row's
 requests/faces/percent re-derive; the KV-pool row re-derives from the
-named artifact. KV-dtype reports (multi-cell) get footer checks only
-(their tables mix cells; SKIP lines say so).
+named artifact. The multi-cell KV-dtype reports get the footer check
+PLUS a row-by-row re-derivation of the main dtype table (TTFT solo +
+warm, decode, Agg/Per-user @ c8, ITL p50, pool) and the qwen
+TurboQuant preset table — exact displayed-string comparison, dashes
+included (an honest KV_CAP clamp or refusal must render "-"). The
+remaining multi-cell surfaces (charts, ITL detail tables, the annex
+and completion-ladder sections) stay manual-sweep scope — SKIP lines
+say so.
 
 Usage: python tools/ar/r293_truthcheck.py [--reports docs/reports]
 Emits one line per check; exits 1 on any FAIL.
@@ -60,6 +66,32 @@ CONFIG_CELLS = {
 # annex cells (the gemma 64K/128K boots whose rungs merge into the
 # main report's tables): main cell -> annex cell
 ANNEX_CELLS = {"gf8": "gf8x64", "gm8": "gm8x64", "gm4": "gm4x"}
+
+# KV-dtype table specs (independent copies of the generator's maps —
+# the derivation spec, not its code). src139 = rows whose @c8 columns
+# read the conc bank; completion cells take solo gold + warm from the
+# footer's first bank (the r287 completion law).
+KVDTS_Q = [
+    ("fp8_e4m3", "qf3"), ("auto", "kvauto131"), ("fp8", "kvfp8"),
+    ("fp8_e5m2", "kve5m2"), ("mxfp4", "kvm4"), ("mxfp8", "kvm8"),
+    ("mxk8v4", "kvmk"),
+]
+KVDTS_G = [
+    ("fp8_e4m3", "gf8"), ("auto", "gkv_auto16"), ("mxfp4", "gkv_m4"),
+    ("mxfp8", "gkv_m8"), ("mxk8v4", "gkv_mk"), ("fp8_e5m2", "gkv_e5m2"),
+]
+KV139_Q = {"qf3", "kvm4", "kvm8", "kvmk"}
+KV139_G = {"gf8", "gkv_auto16", "gkv_m4", "gkv_m8", "gkv_mk"}
+# banked pool facts for the r138-solo dtype cells that carry no parsed
+# posture pool (the r240 bank's own posture holds a boot-day echo; the
+# table quotes the banked P6.37 fact instead)
+POOL_FACTS = {"kvauto131": 198735, "kvfp8": 397470}
+# the TQ preset ratios are banked r240b facts (pool vs the era's fp8
+# pool, the preset's own VERDICT); the numeric pool IS re-derived
+TQ_ROWS = [("turboquant_k8v4", "tq_k8v4", "1.98x"),
+           ("turboquant_4bit_nc", "tq_4bit", "2.86x"),
+           ("turboquant_k3v4_nc", "tq_k3v4", "3.22x"),
+           ("turboquant_3bit_nc", "tq_3bit", "3.68x")]
 
 CTX_RE = re.compile(r"^(\d+) \((\d+)K\)$")
 POOL_RE = re.compile(r"KV cache size: ([0-9,]+) tokens")
@@ -159,6 +191,250 @@ def conc_t1_solos(banks, cell, ctxs):
 
 def cok(d):
     return d is not None and d.get("n_fail", 1) == 0 and d.get("n_ok", 0) > 0
+
+
+def ttft_str(v):
+    """The generator's ttft_fmt spec: 2-decimals under 10 s, else 1."""
+    if v is None:
+        return "-"
+    return "{:.2f}".format(v) if v < 10 else "{:.1f}".format(v)
+
+
+def r138_face(banks, cell, ctx, temp="0.0"):
+    """First footer bank holding the plain solo face (kv_solo_face's
+    banks[0]-first fall-through, independently implemented)."""
+    for b in banks:
+        p = os.path.join(ROOT, b, cell, "p138_face_{}_c{}_t{}.json".format(
+            cell, ctx, temp))
+        if os.path.isfile(p):
+            return load_json(p)
+    return None
+
+
+def kv_pool(banks, cell):
+    """kv_pool_tokens= from the footer's first bank (the completion-
+    bank absolute-precedence law), then any later footer bank holding
+    the cell dir -- with the same serve-log fallback the era uses: a
+    bank whose cell carries no parsed posture line yields its
+    serve.log's own "KV cache size: N tokens" echo (the r287 gkv
+    cells bank no posture.txt; their pools ARE the serve echoes).
+    None when no artifact carries it."""
+    chain = [banks[0]] if banks else []
+    chain += [b for b in banks[1:]
+              if os.path.isdir(os.path.join(ROOT, b, cell))]
+    for b in chain:
+        p = os.path.join(ROOT, b, cell, "posture.txt")
+        if os.path.isfile(p):
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if line.startswith("kv_pool_tokens="):
+                        v = int(line.split("=", 1)[1].strip())
+                        if v > 0:
+                            return v
+                    if "POOL_PARSE_FAIL" in line or "BOOT_FAIL" in line:
+                        break    # posture scan ends; serve echo may still
+        log = os.path.join(ROOT, b, cell, "serve.log")
+        if os.path.isfile(log):
+            with open(log, encoding="utf-8", errors="replace") as fh:
+                m = POOL_RE.search(fh.read())
+            if m:
+                return int(m.group(1).replace(",", ""))
+    return None
+
+
+def itl_median(d):
+    """The generator's itl_agg p50: median of per-request p50s as a
+    sorted-pick (upper middle on even counts), None-safe."""
+    p50s = sorted(r["itl_ms_p50"] for r in d.get("requests", [])
+                  if r.get("itl_ms_p50") is not None and not r.get("error"))
+    return p50s[len(p50s) // 2] if p50s else None
+
+
+def parse_md_table(text, header_prefix):
+    """Rows of the first markdown table whose header starts with
+    header_prefix: list of cell-lists (data rows only)."""
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        if ln.startswith(header_prefix):
+            rows = []
+            for ln2 in lines[i + 2:]:      # skip header + separator
+                if not ln2.startswith("|"):
+                    break
+                rows.append([c.strip() for c in ln2.strip("|").split("|")])
+            return rows
+    return None
+
+
+def trace_kvdt_row(banks, entries, src139_set, dt, ctx, row):
+    """One KV-dtype table row re-derived; returns a list of defect
+    strings (empty = traces). Column layout: [dt, ctx, ttft_solo,
+    (ttft_warm), decode, agg_c8, peruser_c8, itl_p50, pool, note]."""
+    cell = dict((d, c) for d, c in entries)[dt]
+    bad = []
+    has_warm = len(row) >= 10          # warm column present (the r287 form)
+    vals = row[2:-1]                   # every value cell between ctx and note
+    got = dict(zip(
+        ["ttft", "warm", "decode", "agg", "peruser", "itl", "pool"]
+        if has_warm else
+        ["ttft", "decode", "agg", "peruser", "itl", "pool"], vals))
+    in_completion = bool(banks and os.path.isdir(
+        os.path.join(ROOT, banks[0], cell)))
+    exp = {}
+    if cell in src139_set and in_completion:
+        gold = r138_face(banks[:1], cell, ctx)
+        warm = None
+        wp = os.path.join(ROOT, banks[0], cell,
+                          "p138_face_{}_c{}_t0.0_warm.json".format(cell, ctx))
+        if os.path.isfile(wp):
+            warm = load_json(wp)
+        pool = kv_pool(banks, cell)
+        exp["pool"] = "{:,}".format(pool) if pool else "-"
+        if gold is None:
+            exp.update(dict.fromkeys(
+                ["ttft", "decode", "agg", "peruser", "itl"], "-"))
+            exp["warm"] = "-"
+        else:
+            exp["ttft"] = ttft_str(gold["ttft_s"])
+            exp["decode"] = "{:.1f}".format(
+                gold["max_tokens"] / (gold["total_s"] - gold["ttft_s"]))
+            exp["itl"] = "{:.1f}".format(gold["itl_ms_p50"])
+            exp["warm"] = ttft_str(warm["ttft_s"]) if warm else "-"
+            exp["agg"] = exp["peruser"] = "-"
+        if cell in src139_set:
+            b = owner_bank(banks, cell, "conc")
+            if b:
+                p8 = os.path.join(ROOT, b, cell,
+                                  "p139_conc_{}_c{}_n8.json".format(cell, ctx))
+                d8 = load_json(p8) if os.path.isfile(p8) else None
+                if cok(d8):
+                    exp["agg"] = "{:.0f}".format(d8["agg_tps_wall"])
+                    exp["peruser"] = "{:.1f}".format(d8["per_user_mean_tps"])
+    elif cell in src139_set:            # historical conc read (no r287)
+        b = owner_bank(banks, cell, "conc")
+        d1 = d8 = None
+        if b:
+            for fn, into in (("n1.json", "d1"), ("n8.json", "d8")):
+                p = os.path.join(ROOT, b, cell, "p139_conc_{}_c{}_{}".format(
+                    cell, ctx, fn))
+                if os.path.isfile(p):
+                    if into == "d1":
+                        d1 = load_json(p)
+                    else:
+                        d8 = load_json(p)
+        pool = kv_pool(banks, cell)
+        exp["pool"] = "{:,}".format(pool) if pool else "-"
+        if d1 is None and d8 is None:
+            exp.update(dict.fromkeys(
+                ["ttft", "decode", "agg", "peruser", "itl"], "-"))
+        else:
+            exp["ttft"] = ttft_str(d1["ttft_mean_s"]) if cok(d1) else "-"
+            exp["decode"] = ("{:.1f}".format(d1["per_user_mean_tps"])
+                             if cok(d1) else "-")
+            exp["agg"] = ("{:.0f}".format(d8["agg_tps_wall"])
+                          if cok(d8) else "-")
+            exp["peruser"] = ("{:.1f}".format(d8["per_user_mean_tps"])
+                              if cok(d8) else "-")
+            m = itl_median(d1) if cok(d1) else None
+            exp["itl"] = "{:.1f}".format(m) if m is not None else "-"
+    else:                                # r138-solo dtype cell
+        f = r138_face(banks, cell, ctx)
+        pool = POOL_FACTS.get(cell)
+        exp["pool"] = "{:,}".format(pool) if pool else "-"
+        exp["agg"] = exp["peruser"] = "-"
+        if f is None:
+            exp.update(dict.fromkeys(["ttft", "decode", "itl"], "-"))
+        else:
+            exp["ttft"] = ttft_str(f["ttft_s"])
+            exp["decode"] = "{:.1f}".format(
+                f["max_tokens"] / (f["total_s"] - f["ttft_s"]))
+            exp["itl"] = "{:.1f}".format(f["itl_ms_p50"])
+    for k, v in exp.items():
+        if got.get(k) != v:
+            bad.append("{} {}: {} shows {!r}, artifacts say {!r}".format(
+                dt, ctx, k, got.get(k), v))
+    return bad
+
+
+def check_kvdt_report(slug, entries, src139_set):
+    """The multi-cell KV-dtype report: footer + the main dtype table
+    re-derived row by row. Returns failure count."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    if not os.path.isfile(path):
+        return fail("{}: no report file".format(slug))
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    banks = parse_banks_footer(text)
+    bad = 0
+    missing = [b for b in banks if not os.path.isdir(os.path.join(ROOT, b))]
+    if missing:
+        bad += fail("{}: footer names missing banks {}".format(
+            slug, missing))
+    else:
+        ok("{}: footer banks exist ({})".format(slug, len(banks)))
+    rows = parse_md_table(text, "| --kv-cache-dtype | Context |")
+    if rows is None:
+        return bad + fail("{}: no KV-dtype table".format(slug))
+    nrow = 0
+    for row in rows:
+        dt, ctxs = row[0], row[1]
+        if not ctxs.endswith("K"):
+            continue
+        nrow += 1
+        ctx = int(ctxs[:-1]) * 1024
+        for msg in trace_kvdt_row(banks, entries, src139_set, dt, ctx, row):
+            bad += fail("{} {}".format(slug, msg))
+    ok("{}: KV-dtype table traces ({} rows)".format(slug, nrow))
+    return bad
+
+
+def check_tq_table(banks, slug):
+    """The TurboQuant preset table of the qwen KV-dtype report."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    rows = parse_md_table(text, "| dtype | Context |")
+    if rows is None:
+        return fail("{}: no TQ table".format(slug))
+    bad = 0
+    nrow = 0
+    for row in rows:
+        m = re.match(r"`(\w+)`", row[0])
+        if not m or not row[1].endswith("K"):
+            continue
+        nrow += 1
+        dtype, ctx = m.group(1), int(row[1][:-1]) * 1024
+        cell = dict((d, c) for d, c, _r in TQ_ROWS).get(dtype)
+        if not cell:
+            bad += fail("{}: TQ row {} has no cell".format(slug, dtype))
+            continue
+        ratio = dict((d, r) for d, _c, r in TQ_ROWS)[dtype]
+        b = owner_bank(banks, cell, "conc")
+        exp = {}
+        for fn, which in (("n1.json", (1,)), ("n8.json", (2,))):
+            p = os.path.join(ROOT, b, cell, "p139_conc_{}_c{}_{}".format(
+                cell, ctx, fn))
+            d = load_json(p) if os.path.isfile(p) else None
+            if which == (1,):
+                exp["ttft"] = ttft_str(d["ttft_mean_s"]) if cok(d) else "-"
+                exp["decode"] = ("{:.1f}".format(d["per_user_mean_tps"])
+                                 if cok(d) else "-")
+            else:
+                exp["agg"] = ("{:.0f}".format(d["agg_tps_wall"])
+                              if cok(d) else "-")
+                exp["peruser"] = ("{:.1f}".format(d["per_user_mean_tps"])
+                                  if cok(d) else "-")
+        pool = kv_pool(banks, cell)
+        exp["pool"] = ("{:,} ({})".format(pool, ratio)
+                       if pool else "-")
+        got = dict(zip(["ttft", "decode", "agg", "peruser", "pool"],
+                       row[2:7]))
+        for k, v in exp.items():
+            if got.get(k) != v:
+                bad += fail("{} TQ {} c{}: {} shows {!r}, artifacts "
+                            "say {!r}".format(slug, dtype, ctx, k,
+                                              got.get(k), v))
+    ok("{}: TQ preset table traces ({} rows)".format(slug, nrow))
+    return bad
 
 
 def parse_user_table(text):
@@ -356,25 +632,18 @@ def main():
     for slug in reports:
         bad += check_report(slug, CONFIG_CELLS[slug])
         checked += 1
-    # multi-cell KV reports: footer existence only
-    for slug in ("qwen3.8-27b-fp8-kv-cache-dtype",
-                 "gemma-4-31b-kv-cache-dtype"):
-        path = os.path.join(ROOT, REPORTS, slug + ".md")
-        if not os.path.isfile(path):
-            bad += fail("{}: no report file".format(slug))
-            continue
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
-        banks = parse_banks_footer(text)
-        missing = [b for b in banks
-                   if not os.path.isdir(os.path.join(ROOT, b))]
-        if missing:
-            bad += fail("{}: footer names missing banks {}".format(
-                slug, missing))
-        else:
-            ok("{}: footer banks exist ({}) [multi-cell: table checks "
-               "SKIP]".format(slug, len(banks)))
-        checked += 1
+    # multi-cell KV reports: footer + main dtype table row-by-row
+    bad += check_kvdt_report("qwen3.8-27b-fp8-kv-cache-dtype",
+                             KVDTS_Q, KV139_Q)
+    checked += 1
+    bad += check_kvdt_report("gemma-4-31b-kv-cache-dtype",
+                             KVDTS_G, KV139_G)
+    checked += 1
+    # the qwen report's TurboQuant preset table
+    qk = os.path.join(ROOT, REPORTS, "qwen3.8-27b-fp8-kv-cache-dtype.md")
+    with open(qk, encoding="utf-8") as fh:
+        bad += check_tq_table(parse_banks_footer(fh.read()),
+                              "qwen3.8-27b-fp8-kv-cache-dtype")
     if bad:
         print("R293_TRUTHCHECK_FAIL: {} failure(s) across {} "
               "reports".format(bad, checked))
