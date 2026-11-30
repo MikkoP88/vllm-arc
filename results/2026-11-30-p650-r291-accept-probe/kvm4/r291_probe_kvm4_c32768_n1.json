@@ -1,0 +1,31 @@
+{
+ "tag": "kvm4_c32768_n1",
+ "ctx": 32768,
+ "conc": 1,
+ "max_tokens": 600,
+ "model": "qwen3.8-27b-fp8",
+ "temperature": 0.0,
+ "pass": "fixed-prompt",
+ "prompt_seed": 20261129,
+ "n_ok": 1,
+ "n_fail": 0,
+ "requests": [
+  {
+   "slot": 0,
+   "error": null,
+   "ttft_s": 11.980674298014492,
+   "total_s": 20.83701292099431,
+   "n_stream_chunks": 154
+  }
+ ],
+ "spec": {
+  "drafts": 153,
+  "draft_tokens": 459,
+  "accepted_tokens": 447,
+  "request_success": 1,
+  "stats_wait_s": 0.022,
+  "stats_flushed": true
+ },
+ "acc_per_step": 2.9216,
+ "chunk_acc_per_step": 3.8961
+}
