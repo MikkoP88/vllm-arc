@@ -531,12 +531,37 @@ def temp_faces(banks, cell):
     return out
 
 
+def warm_faces(banks, cell, annex_cell, rungs):
+    """{ctx: warm} -- the completion bank's warm twins for the MAIN
+    cell at every rung, with the annex cell's twins at annex-provided
+    rungs the main cell does not hold (the generator's annex warm
+    merge, spec-mirrored)."""
+    out = {}
+    if not banks:
+        return out
+    for ctx in rungs:
+        p = os.path.join(ROOT, banks[0], cell,
+                         "p138_face_{}_c{}_t0.0_warm.json".format(cell, ctx))
+        if os.path.isfile(p):
+            out[ctx] = load_json(p)
+    if annex_cell:
+        for ctx in rungs:
+            if ctx in out:
+                continue
+            p = os.path.join(ROOT, banks[0], annex_cell,
+                             "p138_face_{}_c{}_t0.0_warm.json".format(
+                                 annex_cell, ctx))
+            if os.path.isfile(p):
+                out[ctx] = load_json(p)
+    return out
+
+
 def merged_scope(banks, cell):
     """The generator's counting scope, independently rebuilt:
     (solo t0.0 faces, temperature-sweep faces, conc t0.0 grid, t1.0
-    conc solos) with the gemma annex rungs merged (annex conc grids at
-    rungs the main cell lacks + annex t1.0 solos where the main's are
-    missing)."""
+    conc solos, warm twins) with the gemma annex rungs merged (annex
+    conc grids at rungs the main cell lacks + annex t1.0 solos where
+    the main's are missing + annex warm at those rungs)."""
     solo = solo_faces(banks, cell, "0.0")
     tfaces = temp_faces(banks, cell)
     grid = conc_grid(banks, cell)
@@ -555,7 +580,8 @@ def merged_scope(banks, cell):
         for ctx, d in conc_t1_solos(banks, acell, ctxs).items():
             if not cok(t1.get(ctx)) and cok(d):
                 t1[ctx] = d
-    return solo, tfaces, grid, t1
+    warm = warm_faces(banks, cell, acell, ctxs)
+    return solo, tfaces, grid, t1, warm
 
 
 def near(shown, value):
@@ -564,6 +590,191 @@ def near(shown, value):
         return abs(float(shown) - value) <= 0.05 + 1e-9
     except ValueError:
         return shown == "-"
+
+
+def ttft_band(v):
+    """The report's own TTFT bands (the 'How responsive is this?'
+    table): <0.5 instant, <2 responsive, <5 noticeable, <10 slow,
+    else frustrating."""
+    if v is None:
+        return "-"
+    if v < 0.5:
+        return "**instant**"
+    if v < 2:
+        return "responsive"
+    if v < 5:
+        return "noticeable"
+    if v < 10:
+        return "slow"
+    return "frustrating"
+
+
+def hit_proof(w):
+    """The warm twin's hit proof: any prefix/external counter hit."""
+    if not w:
+        return "-"
+    cb = w.get("cache") or {}
+    return ("hit" if (cb.get("prefix_cache_hits", 0)
+                      + cb.get("external_hits", 0)) > 0 else "miss")
+
+
+def itl_cells(d):
+    """(p50 med, p90 max) of a conc face's per-request ITLs (the
+    generator's itl_agg spec: median of p50s as a sorted pick, max of
+    per-request p90s)."""
+    rs = [r for r in d.get("requests", [])
+          if r.get("itl_ms_p50") is not None and not r.get("error")]
+    if not rs:
+        return None, None
+    p50s = sorted(r["itl_ms_p50"] for r in rs)
+    return p50s[len(p50s) // 2], max(r["itl_ms_p90"] for r in rs)
+
+
+def ctx_label(ctx):
+    return "{} ({}K)".format(ctx, ctx // 1024)
+
+
+def check_tftt_table(slug, banks, cell, solo, warm, grid):
+    """The '## Time to first token' table: solo/warm/@c8 TTFT cells +
+    the class bands, exact displayed strings."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        rows = parse_md_table(fh.read(), "| Context | Solo (s) | class |")
+    if rows is None:
+        return fail("{}: no TTFT table".format(slug))
+    bad = nrow = 0
+    has_warm = any(warm.values())
+    for row in rows:
+        if not row[0].endswith("K)"):
+            continue
+        nrow += 1
+        ctx = int(row[0].split(" ")[0])
+        exp = {}
+        f = solo.get(ctx)
+        w = warm.get(ctx)
+        exp["solo"] = ttft_str(f["ttft_s"]) if f else "-"
+        exp["sclass"] = ttft_band(f["ttft_s"]) if f else "-"
+        vals = [exp["solo"], exp["sclass"]]
+        if has_warm:
+            exp["warm"] = ttft_str(w["ttft_s"]) if w else "-"
+            exp["proof"] = hit_proof(w)
+            vals += [exp["warm"], exp["proof"]]
+        c8 = grid.get(ctx, {}).get(8)
+        exp["c8m"] = ttft_str(c8["ttft_mean_s"]) if cok(c8) else "-"
+        exp["c8w"] = ttft_str(c8["ttft_max_s"]) if cok(c8) else "-"
+        exp["c8class"] = ttft_band(c8["ttft_max_s"]) if cok(c8) else "-"
+        vals += [exp["c8m"], exp["c8w"], exp["c8class"]]
+        for k, v, s in zip(exp, vals, row[1:]):
+            if s != v:
+                bad += fail("{} c{} TTFT: {} shows {!r}, artifacts "
+                            "say {!r}".format(slug, ctx, k, s, v))
+    ok("{}: TTFT table traces ({} rungs)".format(slug, nrow))
+    return bad
+
+
+def check_ctx_sweep(slug, cell, solo, tfaces, grid, t1, warm):
+    """The '### Context sweep (solo, temperature 0.0)' detail table:
+    TTFT (2-dec), warm, prefill, decode, tok/step, ITL percentiles,
+    decode@t1.0 -- exact displayed strings, dashes included."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        rows = parse_md_table(fh.read(), "| Context | TTFT (s) |")
+    if rows is None:
+        print("SKIP {}: no context-sweep table".format(slug))
+        return 0
+    bad = nrow = 0
+    t1col = None
+    for row in rows:
+        if not row[0].endswith("K)"):
+            continue
+        nrow += 1
+        ctx = int(row[0].split(" ")[0])
+        if t1col is None:
+            t1col = "Decode @ t1.0" in row
+        f = solo.get(ctx)
+        w = warm.get(ctx)
+        exp = [ttft_str_2(f["ttft_s"]) if f else "-"]
+        if any(warm.values()):
+            exp.append("{:.2f}".format(w["ttft_s"]) if w else "-")
+        exp += [
+            "{:,.0f}".format(f["ctx"] / f["ttft_s"]) if f else "-",
+            "{:.1f}".format(f["max_tokens"] / (f["total_s"] - f["ttft_s"]))
+            if f else "-",
+            "{:.2f}".format(f["max_tokens"] / f["n_stream_chunks"])
+            if f and f.get("n_stream_chunks") else "-",
+        ]
+        for k in ("itl_ms_p50", "itl_ms_p90", "itl_ms_p99"):
+            exp.append("{:.1f}".format(f[k]) if f else "-")
+        if t1col:
+            d1 = t1.get(ctx)
+            exp.append("{:.1f}".format(d1["per_user_mean_tps"])
+                       if cok(d1) else "-")
+        for k, v, s in zip(range(len(exp)), exp, row[1:]):
+            if s != v:
+                bad += fail("{} c{} sweep: col {} shows {!r}, artifacts "
+                            "say {!r}".format(slug, ctx, k + 1, s, v))
+    ok("{}: context sweep traces ({} rungs)".format(slug, nrow))
+    return bad
+
+
+def check_conc_sweeps(slug, cell, grid):
+    """Every '### Concurrency sweep -- <ctx> context' detail table:
+    TTFT mean/max, per-user mean/worst, aggregate, scaling eff vs the
+    n1 base, ITL p50 med / p90 max -- exact strings; the FACE_FAIL
+    row form included."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    bad = ntab = 0
+    for hm in re.finditer(
+            r"### Concurrency sweep — (\d+) \((\d+)K\) context", text):
+        ntab += 1
+        ctx = int(hm.group(1))
+        rows = parse_md_table(text[hm.end():],
+                              "| Concurrency | TTFT mean (s) |")
+        ng = grid.get(ctx, {})
+        if rows is None:
+            bad += fail("{} c{}: conc-sweep table missing".format(
+                slug, ctx))
+            continue
+        base = ng.get(1)
+        base_agg = base["agg_tps_wall"] if cok(base) else None
+        for row in rows:
+            m = re.match(r"\d+", row[0])
+            if not m:
+                continue
+            n = int(row[0])
+            d = ng.get(n)
+            if not cok(d):
+                exp = ["-", "FACE_FAIL ({})".format(
+                    d.get("n_fail", "?") if d else "?")] + ["-"] * 6
+            else:
+                p50, p90 = itl_cells(d)
+                eff = ("{:.0f}%".format(
+                    100 * d["agg_tps_wall"] / (n * base_agg))
+                    if base_agg else "-")
+                exp = [ttft_str(d["ttft_mean_s"]),
+                       ttft_str(d["ttft_max_s"]),
+                       "{:.1f}".format(d["per_user_mean_tps"]),
+                       "{:.1f}".format(d["per_user_min_tps"]),
+                       "{:.0f}".format(d["agg_tps_wall"]), eff,
+                       "{:.1f}".format(p50) if p50 is not None else "-",
+                       "{:.1f}".format(p90) if p90 is not None else "-"]
+            for k, (v, s) in enumerate(zip(exp, row[1:])):
+                if s != v:
+                    bad += fail("{} c{} n{}: col {} shows {!r}, artifacts "
+                                "say {!r}".format(slug, ctx, n, k + 2,
+                                                  s, v))
+    if ntab:
+        ok("{}: conc sweep tables trace ({} rungs)".format(slug, ntab))
+    else:
+        print("SKIP {}: no conc-sweep tables".format(slug))
+    return bad
+
+
+def ttft_str_2(v):
+    """The context-sweep's fixed 2-decimal TTFT form."""
+    return "-" if v is None else "{:.2f}".format(v)
 
 
 def check_report(slug, cell):
@@ -580,7 +791,7 @@ def check_report(slug, cell):
             slug, missing))
     else:
         ok("{}: footer banks exist ({})".format(slug, len(banks)))
-    solo, tfaces, grid, t1 = merged_scope(banks, cell)
+    solo, tfaces, grid, t1, warm = merged_scope(banks, cell)
     # success row (solo + temp-sweep faces count 1 each; conc counts
     # every launched request; t1.0 conc solos count requests when OK
     # -- faces-green EXCLUDES the t1.0 conc solos)
@@ -639,6 +850,11 @@ def check_report(slug, cell):
                     slug, ctx, s_c8,
                     "{:.1f}".format(v8) if v8 else "-"))
         ok("{}: per-user table traces ({} rungs)".format(slug, len(rows)))
+    # TTFT headline table (solo + warm + @c8 with the class bands)
+    bad += check_tftt_table(slug, banks, cell, solo, warm, grid)
+    # the detail tables (context sweep + per-ctx concurrency sweeps)
+    bad += check_ctx_sweep(slug, cell, solo, tfaces, grid, t1, warm)
+    bad += check_conc_sweeps(slug, cell, grid)
     # KV pool row (src names an r-tag, e.g. "r287 serve.log"; the
     # footer bank whose basename carries that tag owns the boot log)
     pm = re.search(r"\| KV pool \(this boot\) \| ([\d,]+) tokens "
