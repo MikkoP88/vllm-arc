@@ -37,9 +37,15 @@ check PLUS a row-by-row re-derivation of the main dtype table (TTFT
 solo + warm, decode, Agg/Per-user @ c8, ITL p50, pool) and the qwen
 TurboQuant preset table — exact displayed-string comparison, dashes
 included (an honest KV_CAP clamp or refusal must render "-"). The
-remaining surfaces (charts per the ink-box audit law, ITL detail
-prose, methodology/README prose, the use-case/capacity arithmetic)
-stay manual-sweep scope — SKIP lines say so.
+Validated-invocation blocks get the config-parity byte-diff: the
+ARC_* env token set against the cited cell's banked leg_env.txt (the
+doc's env rides the generator's hardcoded CONFIGS table -- the
+artifact is the truth), the image comment, and the exec block's
+posture-derivable flags (--served-model-name / --max-model-len /
+--max-num-batched-tokens / --max-num-seqs / the speculative-config
+presence+K). The
+remaining surfaces (charts per the ink-box audit law, methodology/
+README prose) stay manual-sweep scope — SKIP lines say so.
 
 Usage: python tools/ar/r293_truthcheck.py [--reports docs/reports]
 Emits one line per check; exits 1 on any FAIL.
@@ -1657,6 +1663,142 @@ def ttft_str_2(v):
     return "-" if v is None else "{:.2f}".format(v)
 
 
+# the invocation's template-path mapping: the banked boots carry the
+# rig-side /root/build path; the doc renders the in-tree asset form
+# (the PR #191 landing -- the asset IS the same bytes)
+TMPL_RIG = "/root/build/chat_template_gemma4.jinja"
+TMPL_REPO = "<repo>/assets/chat_template_gemma4.jinja"
+
+
+def leg_env_of(banks, cell):
+    """(image, tokens) from the first footer bank holding the cell's
+    leg_env.txt -- the env=[...] assignment list, template-mapped to
+    the doc's asset form."""
+    for b in banks:
+        p = os.path.join(ROOT, b, cell, "leg_env.txt")
+        if os.path.isfile(p):
+            with open(p, encoding="utf-8") as fh:
+                lines = fh.read().splitlines()
+            mi = re.search(r"image=(\S+)", lines[0])
+            me = None
+            for ln in lines:
+                # greedy to the line's LAST ']' -- the QUANTCFG JSON
+                # carries inner brackets (an [^]]* class would truncate
+                # at the first one)
+                mm = re.search(r"env=\[(.*)\]", ln)
+                if mm:
+                    me = mm
+                    break
+            if not (mi and me):
+                return None, None
+            toks = ["ARC_TEMPLATE=" + TMPL_REPO
+                    if t == "ARC_TEMPLATE=" + TMPL_RIG else t
+                    for t in me.group(1).split()]
+            return mi.group(1), toks
+    return None, None
+
+
+def posture_of(banks, cell):
+    """The ARC_SERVE_LAUNCHED field dict from the first footer bank
+    holding the cell's posture.txt."""
+    for b in banks:
+        p = os.path.join(ROOT, b, cell, "posture.txt")
+        if os.path.isfile(p):
+            with open(p, encoding="utf-8") as fh:
+                m = re.search(r"^ARC_SERVE_LAUNCHED (.+)$", fh.read(),
+                              re.M)
+            if m:
+                d = {}
+                for kv in m.group(1).split():
+                    if "=" in kv:
+                        k, v = kv.split("=", 1)
+                        d[k] = v
+                return d
+    return None
+
+
+def check_invocation(slug, banks, text):
+    """Every '### Validated invocation (skin-law corrected)' block: the
+    ARC_* env tokens set-compare against the cited cell's banked
+    leg_env.txt env=[...] (the config-parity byte-diff treatment -- the
+    doc's env comes from the generator's hardcoded CONFIGS table, the
+    artifact is the banked truth), the '# image ...' comment against the
+    banked image=, and the docker-exec block's posture-derivable engine
+    flags (--served-model-name / --max-model-len / --max-num-batched-
+    tokens / --max-num-seqs / --speculative-config presence+K) against
+    the cited cell's posture.txt ARC_SERVE_LAUNCHED fields."""
+    blocks = list(re.finditer(
+        r"### Validated invocation \(skin-law corrected\)\n\n"
+        r"```bash\n(.*?)\n```\n\nThe wrapper is the audited source of "
+        r"truth \(banked posture echo: `([^`]+)`\)\. What it expands "
+        r"to:\n\n```bash\n(.*?)\n```", text, re.S))
+    if not blocks:
+        return fail("{}: no Validated invocation block".format(slug))
+    bad = 0
+    for m in blocks:
+        inv, cite, exp = m.group(1), m.group(2), m.group(3)
+        cell = cite.split("/")[0]
+        img, toks = leg_env_of(banks, cell)
+        if toks is None:
+            bad += fail("{}: invocation cites {} but no footer bank "
+                        "holds its leg_env.txt".format(slug, cite))
+            continue
+        doc_toks = []
+        for ln in inv.splitlines():
+            s = ln.strip().rstrip("\\").strip()
+            if s.startswith("ARC_"):
+                # the fixed wrapper layer (ARC_IMAGE/ARC_NAME) is not
+                # cell env -- leg_env banks only the cell-specific set
+                doc_toks.extend(t for t in s.split()
+                                if not t.startswith(("ARC_IMAGE=",
+                                                     "ARC_NAME=")))
+        errs = []
+        # env token sets, both directions
+        missing = [t for t in toks if t not in doc_toks]
+        extra = [t for t in doc_toks if t not in toks]
+        if missing or extra:
+            errs.append("env tokens missing={} extra={}".format(
+                missing, extra))
+        mi = re.match(r"# image (\S+) ;", inv)
+        if not mi:
+            errs.append("no image comment line")
+        elif mi.group(1) != img:
+            errs.append("image {} vs banked {}".format(
+                mi.group(1), img))
+        pf = posture_of(banks, cell)
+        if pf is None:
+            errs.append("no posture.txt for cited cell")
+        else:
+            for flag, key in (("--served-model-name", "served"),
+                              ("--max-model-len", "maxlen"),
+                              ("--max-num-batched-tokens", "mnbt"),
+                              ("--max-num-seqs", "seqs")):
+                mf = re.search(re.escape(flag) + r" (\S+)", exp)
+                if not mf:
+                    errs.append("exec block lacks {}".format(flag))
+                elif mf.group(1) != pf.get(key):
+                    errs.append("{} {} vs posture {}={}".format(
+                        flag, mf.group(1), key, pf.get(key)))
+            spec = pf.get("spec")
+            ms = re.search(r'"num_speculative_tokens":(\d+)', exp)
+            if spec == "0":
+                if ms:
+                    errs.append("spec line present but posture spec=0")
+            elif not ms:
+                errs.append("no spec line but posture spec={}".format(
+                    spec))
+            elif ms.group(1) != spec:
+                errs.append("spec K {} vs posture {}".format(
+                    ms.group(1), spec))
+        if errs:
+            bad += fail("{}: invocation {} ({}) -- {}".format(
+                slug, cell, cite, "; ".join(errs)))
+        else:
+            ok("{}: invocation {} traces ({} env tokens / image / "
+               "exec flags)".format(slug, cell, len(toks)))
+    return bad
+
+
 def check_report(slug, cell):
     path = os.path.join(ROOT, REPORTS, slug + ".md")
     if not os.path.isfile(path):
@@ -1748,6 +1890,9 @@ def check_report(slug, cell):
     bad += check_tech_tables(slug, cell, solo, grid)
     # the ITL prose span (itl_agg over the green n1 faces)
     bad += check_itl_span(slug, cell, grid)
+    # the validated-invocation blocks (config-parity byte-diff: env
+    # tokens vs leg_env.txt, image, exec flags vs posture.txt)
+    bad += check_invocation(slug, banks, text)
     # KV pool row (src names an r-tag, e.g. "r287 serve.log"; the
     # footer bank whose basename carries that tag owns the boot log)
     pm = re.search(r"\| KV pool \(this boot\) \| ([\d,]+) tokens "
