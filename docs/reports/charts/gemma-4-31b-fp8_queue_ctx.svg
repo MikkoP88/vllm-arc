@@ -3,35 +3,35 @@
 <text x="84" y="26" font-size="17" font-weight="600" fill="#101828">Added first-token wait vs context length (derived: ttft_mean(n) - ttft_mean(1))</text>
 <line x1="84" y1="436.0" x2="816" y2="436.0" stroke="#f0f0f0" stroke-width="1"/>
 <text x="76" y="440.0" font-size="11" fill="#667085" text-anchor="end">0.0</text>
-<line x1="84" y1="313.5" x2="816" y2="313.5" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="317.5" font-size="11" fill="#667085" text-anchor="end">2.0</text>
-<line x1="84" y1="191.0" x2="816" y2="191.0" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="195.0" font-size="11" fill="#667085" text-anchor="end">4.0</text>
-<line x1="84" y1="68.6" x2="816" y2="68.6" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="72.6" font-size="11" fill="#667085" text-anchor="end">6.0</text>
+<line x1="84" y1="308.8" x2="816" y2="308.8" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="312.8" font-size="11" fill="#667085" text-anchor="end">2.0</text>
+<line x1="84" y1="181.5" x2="816" y2="181.5" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="185.5" font-size="11" fill="#667085" text-anchor="end">4.0</text>
+<line x1="84" y1="54.3" x2="816" y2="54.3" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="58.3" font-size="11" fill="#667085" text-anchor="end">6.0</text>
 <line x1="84.0" y1="52" x2="84.0" y2="436" stroke="#f0f0f0" stroke-width="1"/>
 <text x="84.0" y="454" font-size="11" fill="#667085" text-anchor="middle">1K</text>
 <line x1="816.0" y1="52" x2="816.0" y2="436" stroke="#f0f0f0" stroke-width="1"/>
 <text x="816.0" y="454" font-size="11" fill="#667085" text-anchor="middle">8K</text>
 <line x1="84" y1="436" x2="816" y2="436" stroke="#d0d5dd" stroke-width="1"/>
 <line x1="84" y1="52" x2="84" y2="436" stroke="#d0d5dd" stroke-width="1"/>
-<polyline points="84.0,456.9 816.0,333.4" fill="none" stroke="#2563eb" stroke-width="2.4"/>
-<circle cx="84.0" cy="456.9" r="4.4" fill="#2563eb"/>
-<circle cx="816.0" cy="333.4" r="4.4" fill="#2563eb"/>
-<polyline points="84.0,440.7 816.0,219.6" fill="none" stroke="#dc2626" stroke-width="2.4"/>
-<rect x="79.5" y="436.2" width="9" height="9" fill="#dc2626"/>
-<rect x="811.5" y="215.1" width="9" height="9" fill="#dc2626"/>
-<polyline points="84.0,431.4 816.0,99.2" fill="none" stroke="#059669" stroke-width="2.4"/>
-<polygon points="84.0,425.9 78.5,435.9 89.5,435.9" fill="#059669"/>
+<polyline points="84.0,457.9 816.0,331.9" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="84.0" cy="457.9" r="4.4" fill="#2563eb"/>
+<circle cx="816.0" cy="331.9" r="4.4" fill="#2563eb"/>
+<polyline points="84.0,443.3 816.0,216.8" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="79.5" y="438.8" width="9" height="9" fill="#dc2626"/>
+<rect x="811.5" y="212.3" width="9" height="9" fill="#dc2626"/>
+<polyline points="84.0,440.9 816.0,99.2" fill="none" stroke="#059669" stroke-width="2.4"/>
+<polygon points="84.0,435.4 78.5,445.4 89.5,445.4" fill="#059669"/>
 <polygon points="816.0,93.7 810.5,103.7 821.5,103.7" fill="#059669"/>
-<polygon points="84.0,386.4 89.5,391.9 84.0,397.4 78.5,391.9" fill="#9333ea"/>
-<text x="96.2" y="382.9" font-size="10" fill="#9333ea" text-anchor="middle" font-weight="600">0.7</text>
-<text x="96.2" y="422.4" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">0.1</text>
-<text x="99.2" y="407.7" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">-0.1</text>
-<text x="99.2" y="363.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">-0.3</text>
-<text x="803.9" y="90.2" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">5.5</text>
-<text x="803.9" y="210.6" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">3.5</text>
-<text x="803.9" y="324.4" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">1.7</text>
+<polygon points="84.0,390.9 89.5,396.4 84.0,401.9 78.5,396.4" fill="#9333ea"/>
+<text x="96.2" y="387.4" font-size="10" fill="#9333ea" text-anchor="middle" font-weight="600">0.6</text>
+<text x="99.2" y="431.9" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">-0.1</text>
+<text x="99.2" y="410.3" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">-0.1</text>
+<text x="99.2" y="364.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">-0.3</text>
+<text x="803.9" y="90.2" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">5.3</text>
+<text x="803.9" y="207.8" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">3.4</text>
+<text x="803.9" y="322.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">1.6</text>
 <line x1="84" y1="494" x2="100" y2="494" stroke="#2563eb" stroke-width="3"/>
 <text x="104" y="498" font-size="11.5" fill="#1d2939">2 requests</text>
 <line x1="192" y1="494" x2="208" y2="494" stroke="#dc2626" stroke-width="3"/>

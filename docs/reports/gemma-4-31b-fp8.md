@@ -12,12 +12,12 @@
 | Speculative decoding | disabled |
 | Max model len | 40960 |
 | KV pool (this boot) | 56,128 tokens (r287 serve.log) |
-| Date | 2026-11-29 |
+| Date | 2026-11-30 |
 | Cell outcome | FACES_OK |
 
 ## Executive summary
 
-The 64K points in the tables and charts below come from the **64K annex boot** — same image and quantization posture; the annex section quantifies both boots' agreement at the shared contexts. — r287: the annex points are the completion bank's cert31 solo gold + warm faces; the annex section's conc grids ride the r240c bank (cert28-era, pending the r288 conc battery)
+The 64K points in the tables and charts below come from the **64K annex boot** — same image and quantization posture; the annex section quantifies both boots' agreement at the shared contexts. — r287: the annex points are the completion bank's cert31 solo gold + warm faces; the annex section's conc grids are the r288 conc battery's cert31 re-measurement
 
 Infrastructure decisions require real performance data. This report measures user-facing performance — how many concurrent requests the configuration supports at a given context length before streaming speed or first-token wait degrade below the user-experience bands.
 
@@ -31,7 +31,7 @@ Test parameters: context lengths 1K–64K tokens; concurrency 1–8; 600 output 
 | TTFT, single request | 5.22 (1K) → 60.3 (64K) |
 | TTFT warm (prefix-cached twin) | 0.17 (1K) → 0.73 (64K) — re-sent byte-identical prompts, cache-hit-proved |
 | Peak per-user speed (solo) | **27.0 tok/s** @ 1K ctx (fast) |
-| Peak system throughput | **178 tok/s** @ 8 concurrent, 1K ctx — ≈ 641.92 K tokens/hour |
+| Peak system throughput | **179 tok/s** @ 8 concurrent, 1K ctx — ≈ 645.83 K tokens/hour |
 | Throughput scaling (1 → 8, 1K ctx) | 6.6x (82% of ideal linear) |
 | Interactive chat capacity (8K) | ~2 concurrent requests (estimated between the measured 2 and 3 points) |
 | Long-context assistant (RAG) capacity (32K) | thresholds exceeded at concurrency 1 - not recommended |
@@ -58,16 +58,16 @@ Aggregate token generation across all concurrent requests (output tokens only; p
 
 | Condition | Aggregate throughput |
 |---|---|
-| Peak (1K, 8 req) | 178 tok/s |
+| Peak (1K, 8 req) | 179 tok/s |
 | 8K ctx, 4 req | 63 tok/s |
 
-At the peak point this configuration produces approximately **641.92 K tokens/hour** — the number that matters for batch workloads (document processing, synthetic-data generation, offline analysis).
+At the peak point this configuration produces approximately **645.83 K tokens/hour** — the number that matters for batch workloads (document processing, synthetic-data generation, offline analysis).
 
 ![Aggregate throughput vs context length, one line per concurrency — FP8, no MTP](charts/gemma-4-31b-fp8_agg_ctx.svg)
 
 <i>Aggregate throughput vs context length, one line per concurrency — FP8, no MTP</i>
 
-*Interpretation:* throughput peaks at 178 tok/s (8 requests, 1K); at 64K the heaviest measured load (1 request) yields 7 tok/s (4% of peak) — long-context KV residency shrinks the resident batch. Batch workloads should batch short and parallel; long-context work is bound by KV residency, not compute.
+*Interpretation:* throughput peaks at 179 tok/s (8 requests, 1K); at 64K the heaviest measured load (1 request) yields 7 tok/s (4% of peak) — long-context KV residency shrinks the resident batch. Batch workloads should batch short and parallel; long-context work is bound by KV residency, not compute.
 
 ## Per-user generation speed
 
@@ -78,7 +78,7 @@ The streaming rate each user experiences. As concurrency rises, per-user speed f
 | 1024 (1K) | 27.0 | fast | 28.1 | 23.6 | acceptable |
 | 8192 (8K) | 26.6 | fast | 26.7 | - | - |
 | 32768 (32K) | 25.4 | fast | 25.4 | - | - |
-| 65536 (64K) | 24.1 | acceptable | 24.1 | - | - |
+| 65536 (64K) | 24.1 | acceptable | 24.2 | - | - |
 
 ### How fast is this?
 
@@ -103,7 +103,7 @@ Solo speed spans **24.1–27.0 tok/s** (64K to 1K context); at concurrency 8 the
 
 <i>Per-user speed range: the band every deployment concurrency lands in — FP8, no MTP</i>
 
-*Interpretation:* at 64K a single user streams 24.1 tok/s while 1 request share down to 24.1 tok/s (100% of solo); at 8K the spread is 18.7-26.7 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+*Interpretation:* at 64K a single user streams 24.2 tok/s while 1 request share down to 24.2 tok/s (100% of solo); at 8K the spread is 18.7-26.7 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
 
 ## Time to first token
 
@@ -111,7 +111,7 @@ Time from request submission to the first streamed token — the primary respons
 
 | Context | Solo (s) | class | Warm (s) | proof | @ conc 8 mean (s) | @ conc 8 worst (s) | class |
 |---|---|---|---|---|---|---|---|
-| 1024 (1K) | 5.22 | slow | 0.17 | hit | 1.45 | 1.60 | responsive |
+| 1024 (1K) | 5.22 | slow | 0.17 | hit | 1.27 | 1.43 | responsive |
 | 8192 (8K) | 3.99 | noticeable | 0.21 | hit | - | - | - |
 | 32768 (32K) | 21.7 | frustrating | 0.45 | hit | - | - | - |
 | 65536 (64K) | 60.3 | frustrating | 0.73 | hit | - | - | - |
@@ -140,7 +140,7 @@ Time from request submission to the first streamed token — the primary respons
 
 <i>TTFT range: single request (bottom) to worst user at max concurrency (top) — FP8, no MTP</i>
 
-*Interpretation:* at 64K the first token takes 56.0 solo but up to 56.0 for the worst user under 1 request — 0% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+*Interpretation:* at 64K the first token takes 56.1 solo but up to 56.1 for the worst user under 1 request — 0% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
 
 ## Capacity analysis
 
@@ -150,7 +150,7 @@ Conversational assistant sessions: system prompt plus a few turns fit 8K. Both f
 
 | Metric | @ 1 | @ 2 | @ 3 | @ 4 | @ 6 |
 |---|---|---|---|---|---|
-| TTFT worst user (s) | 3.75 | 7.19 | 10.7 *(exceeded)* | 14.3 *(exceeded)* | 21.2 *(exceeded)* |
+| TTFT worst user (s) | 3.72 | 7.12 | 10.6 *(exceeded)* | 14.0 *(exceeded)* | 21.0 *(exceeded)* |
 | Per-user mean speed (tok/s) | 26.7 | 24.5 | 22.3 | 21.2 | 18.7 |
 
 ![Interactive chat (8K): per-user speed by concurrency; the dashed line marks the 15.0 tok/s use-case floor](charts/gemma-4-31b-fp8_uc_chat8_speed.svg)
@@ -169,7 +169,7 @@ Retrieval-augmented / large-prompt assistants at 32K context. Thresholds: TTFT <
 
 | Metric | @ 1 |
 |---|---|
-| TTFT worst user (s) | 20.6 *(exceeded)* |
+| TTFT worst user (s) | 20.5 *(exceeded)* |
 | Per-user mean speed (tok/s) | 25.4 |
 
 ![Long-context assistant (RAG) (32K): per-user speed by concurrency; the dashed line marks the 15.0 tok/s use-case floor](charts/gemma-4-31b-fp8_uc_assist32_speed.svg)
@@ -188,8 +188,8 @@ Offline summarization / extraction at the largest measured context. Turnaround m
 
 | Metric | @ 1 |
 |---|---|
-| TTFT worst user (s) | 56.0 |
-| Per-user mean speed (tok/s) | 24.1 |
+| TTFT worst user (s) | 56.1 |
+| Per-user mean speed (tok/s) | 24.2 |
 
 ![Document processing (batch) (64K): per-user speed by concurrency; the dashed line marks the 15.0 tok/s use-case floor](charts/gemma-4-31b-fp8_uc_docmax_speed.svg)
 
@@ -220,8 +220,8 @@ At concurrency 1 the queue is empty, so solo TTFT is pure prefill. Under the bar
 
 | Context | added wait @ n2 | @ n4 | @ n8 |
 |---|---|---|---|
-| 1024 (1K) | +-0.3 s | +0.1 s | +0.7 s |
-| 8192 (8K) | +1.7 s | +5.5 s | - |
+| 1024 (1K) | +-0.3 s | +-0.1 s | +0.6 s |
+| 8192 (8K) | +1.6 s | +5.3 s | - |
 
 ![Added first-token wait vs context length, one line per concurrency (derived queue+prefill stagger) — FP8, no MTP](charts/gemma-4-31b-fp8_queue_ctx.svg)
 
@@ -233,16 +233,16 @@ Rate at which input context is processed before the first token. Client-observed
 
 | Context | prefill @ n1 (tok/s) | @ n4 | @ n8 |
 |---|---|---|---|
-| 1024 (1K) | 1410 | 1278 | 708 |
-| 8192 (8K) | 2183 | 885 | - |
-| 32768 (32K) | 1594 | - | - |
-| 65536 (64K) | 1170 | - | - |
+| 1024 (1K) | 1569 | 1780 | 803 |
+| 8192 (8K) | 2205 | 909 | - |
+| 32768 (32K) | 1598 | - | - |
+| 65536 (64K) | 1168 | - | - |
 
 ![Client-observed prefill rate vs context length, one line per concurrency — FP8, no MTP](charts/gemma-4-31b-fp8_prefill.svg)
 
 <i>Client-observed prefill rate vs context length, one line per concurrency — FP8, no MTP</i>
 
-*Interpretation:* prefill peaks at 2,183 tok/s (8K) and eases as context grows — chunked prefill batches more work per pass at length, trading first-token wait for decode-window protection.
+*Interpretation:* prefill peaks at 2,205 tok/s (8K) and eases as context grows — chunked prefill batches more work per pass at length, trading first-token wait for decode-window protection.
 
 ### Inter-token latency
 
@@ -281,40 +281,40 @@ Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the
 
 | Concurrency | TTFT mean (s) | TTFT max (s) | Per-user mean (tok/s) | Per-user worst (tok/s) | Aggregate (tok/s) | Scaling eff. | ITL p50 med (ms) | ITL p90 max (ms) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0.73 | 0.73 | 28.1 | 28.1 | 27 | 100% | 35.7 | 36.5 |
-| 2 | 0.38 | 0.49 | 27.7 | 27.6 | 54 | 100% | 36.1 | 36.8 |
-| 3 | 0.65 | 0.81 | 27.0 | 26.7 | 79 | 97% | 36.9 | 37.7 |
-| 4 | 0.80 | 0.92 | 27.3 | 26.9 | 105 | 97% | 36.5 | 37.3 |
-| 8 | 1.45 | 1.60 | 23.6 | 22.7 | 178 | 82% | 42.4 | 44.5 |
+| 1 | 0.65 | 0.65 | 28.1 | 28.1 | 27 | 100% | 35.7 | 36.4 |
+| 2 | 0.31 | 0.41 | 27.7 | 27.6 | 54 | 100% | 36.1 | 36.8 |
+| 3 | 0.54 | 0.70 | 27.0 | 26.7 | 79 | 97% | 36.9 | 37.8 |
+| 4 | 0.58 | 0.70 | 27.3 | 26.9 | 106 | 98% | 36.6 | 37.3 |
+| 8 | 1.27 | 1.43 | 23.6 | 22.7 | 179 | 82% | 42.4 | 44.6 |
 
 ### Concurrency sweep — 8192 (8K) context (temperature 0.0)
 
 | Concurrency | TTFT mean (s) | TTFT max (s) | Per-user mean (tok/s) | Per-user worst (tok/s) | Aggregate (tok/s) | Scaling eff. | ITL p50 med (ms) | ITL p90 max (ms) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 3.75 | 3.75 | 26.7 | 26.7 | 23 | 100% | 37.6 | 37.7 |
-| 2 | 5.43 | 7.19 | 24.5 | 22.7 | 40 | 87% | 38.3 | 38.4 |
-| 3 | 7.29 | 10.7 | 22.3 | 19.5 | 52 | 76% | 39.9 | 40.0 |
-| 4 | 9.25 | 14.3 | 21.2 | 17.6 | 63 | 69% | 39.9 | 40.0 |
-| 6 | 12.8 | 21.2 | 18.7 | 14.3 | 78 | 57% | 41.3 | 41.5 |
+| 1 | 3.72 | 3.72 | 26.7 | 26.7 | 23 | 100% | 37.6 | 37.7 |
+| 2 | 5.35 | 7.12 | 24.5 | 22.7 | 40 | 87% | 38.3 | 38.4 |
+| 3 | 7.16 | 10.6 | 22.3 | 19.5 | 52 | 76% | 39.9 | 40.0 |
+| 4 | 9.01 | 14.0 | 21.2 | 17.6 | 63 | 69% | 39.9 | 40.0 |
+| 6 | 12.6 | 21.0 | 18.7 | 14.3 | 79 | 57% | 41.3 | 41.5 |
 
 ### Concurrency sweep — 32768 (32K) context (temperature 0.0)
 
 | Concurrency | TTFT mean (s) | TTFT max (s) | Per-user mean (tok/s) | Per-user worst (tok/s) | Aggregate (tok/s) | Scaling eff. | ITL p50 med (ms) | ITL p90 max (ms) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 20.6 | 20.6 | 25.4 | 25.4 | 14 | 100% | 39.5 | 39.5 |
+| 1 | 20.5 | 20.5 | 25.4 | 25.4 | 14 | 100% | 39.5 | 39.5 |
 
 ### Concurrency sweep — 65536 (64K) context (temperature 0.0)
 
 | Concurrency | TTFT mean (s) | TTFT max (s) | Per-user mean (tok/s) | Per-user worst (tok/s) | Aggregate (tok/s) | Scaling eff. | ITL p50 med (ms) | ITL p90 max (ms) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 56.0 | 56.0 | 24.1 | 24.1 | 7 | 100% | 41.7 | 41.8 |
+| 1 | 56.1 | 56.1 | 24.2 | 24.2 | 7 | 100% | 41.7 | 41.8 |
 
 *Scaling eff. = aggregate / (n x aggregate-at-1): 100% = perfect linear scaling. ITL p50 med = median of per-request p50s; ITL p90 max = worst user. Aggregate is wall-clock (n x 600 tokens / wall) and includes the slowest-user tail.*
 
 ## 64K annex — max_model_len 65536
 
 Raising the certified gemma maxlen (40960) to 65536 is a KV-headroom question. The 64k closure boot — one 64k session fits the fp8-class pool, so the ladder's 64k rung is a measurement; 128k is the 8-bit refusal class only 4-bit weight budgets clear — the boot below is its own cell (`gf8x64`, outcome `FACES_OK`). Its measurements are merged into the tables and charts above (the executive summary notes the provenance); the same-contexts table below quantifies both boots' agreement, and the pools differ — this section holds the boot record.
-*Era note (r287): the solo gold + warm points merged into the tables above are the completion bank's cert31 faces for this annex cell; the concurrency grids in this section ride the r240c bank (cert28-era) until the r288 conc battery re-measures them on the certified image.*
+*Era note (r287): the solo gold + warm points merged into the tables above are the completion bank's cert31 faces for this annex cell; the concurrency grids in this section are the r288 conc battery's cert31 re-measurement on the certified image.*
 
 | Field | Value |
 |---|---|
@@ -343,7 +343,7 @@ Raising the certified gemma maxlen (40960) to 65536 is a KV-headroom question. T
 
 | Context | solo speed, maxlen 40960 | solo speed, 131072 | TTFT, 40960 | TTFT, 131072 | @8 speed, 40960 | @8 speed, 131072 |
 |---|---|---|---|---|---|---|
-| 65536 (64K) | 24.1 | 24.1 | 56.0 | 56.0 | - | - |
+| 65536 (64K) | 24.2 | 24.2 | 56.1 | 56.1 | - | - |
 
 Two boots, one lane: the shared contexts agree within 0% on solo speed (worst relative delta) — the maxlen change costs nothing at short context; what it buys is the 128K point above.
 
@@ -354,7 +354,7 @@ Two boots, one lane: the shared contexts agree within 0% on solo speed (worst re
 ### Validated invocation (skin-law corrected)
 
 ```bash
-# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-29 ; TP2 on 2x Arc Pro B70
+# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-30 ; TP2 on 2x Arc Pro B70
 ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
   ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=65536 ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_QUANT=fp8 \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
@@ -403,7 +403,7 @@ exec vllm serve --model /models/target \
 ### Validated invocation (skin-law corrected)
 
 ```bash
-# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-29 ; TP2 on 2x Arc Pro B70
+# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-30 ; TP2 on 2x Arc Pro B70
 ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
   ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_QUANT=fp8 \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
@@ -460,4 +460,4 @@ exec vllm serve --model /models/target \
 - The r240b 1K t0.0 face runs first after the boot warmup at a cold spec-verify batch shape — its acceptance (2.8 tok/step) sits below the family norm (3.8 at 8K); the 8K/32K faces are the steady reference. Temperature comparisons are within-harness (r240 sweep vs r240b faces, both reported).
 - Prefill rate is the client-observed ctx/TTFT; the engine-side device rate (P6.36 decomposition) is ~2.1–2.9k tok/s at fp8 — the client view includes chunk drain and the decode-transition tail.
 - Metric definitions, UX bands, use-case thresholds and the honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).
-- Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins, per-boot master env census), `results/2026-11-24-p647-r240-reports/` (r240 solo + temperature faces), `results/2026-11-24-p647-r240b-conc/`, `results/2026-11-25-p647-r241-mxkv-lmcfree/` (concurrency faces, cert28-era pending the r288 conc battery) and `results/2026-11-24-p647-r240c-gemma128k/` (64K annex conc grids, cert28-era); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.
+- Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins, per-boot master env census), `results/2026-11-24-p647-r240-reports/` (r240 solo + temperature faces), `results/2026-11-30-p649-r288-conc-gemma/`, `results/2026-11-30-p649-r290-conc-qwen/` (the conc-completion battery: cert31 conc grids — gemma half r288, qwen half r290) plus the superseded cert28 conc banks `results/2026-11-24-p647-r240b-conc/`, `results/2026-11-25-p647-r241-mxkv-lmcfree/` (historical record) and `results/2026-11-24-p647-r240c-gemma128k/` (64K annex conc grids, cert31); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.

@@ -3,30 +3,30 @@
 <text x="84" y="26" font-size="17" font-weight="600" fill="#101828">Long-context assistant (RAG) (32K): per-user speed vs concurrency</text>
 <line x1="84" y1="394.0" x2="816" y2="394.0" stroke="#f0f0f0" stroke-width="1"/>
 <text x="76" y="398.0" font-size="11" fill="#667085" text-anchor="end">0</text>
-<line x1="84" y1="322.5" x2="816" y2="322.5" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="326.5" font-size="11" fill="#667085" text-anchor="end">20</text>
-<line x1="84" y1="251.0" x2="816" y2="251.0" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="255.0" font-size="11" fill="#667085" text-anchor="end">40</text>
-<line x1="84" y1="179.5" x2="816" y2="179.5" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="183.5" font-size="11" fill="#667085" text-anchor="end">60</text>
-<line x1="84" y1="108.1" x2="816" y2="108.1" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="112.1" font-size="11" fill="#667085" text-anchor="end">80</text>
-<line x1="84" y1="340.4" x2="816" y2="340.4" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="820" y="343.4" font-size="9.5" fill="#667085" font-style="italic">floor</text>
+<line x1="84" y1="320.0" x2="816" y2="320.0" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="324.0" font-size="11" fill="#667085" text-anchor="end">20</text>
+<line x1="84" y1="245.9" x2="816" y2="245.9" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="249.9" font-size="11" fill="#667085" text-anchor="end">40</text>
+<line x1="84" y1="171.9" x2="816" y2="171.9" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="175.9" font-size="11" fill="#667085" text-anchor="end">60</text>
+<line x1="84" y1="97.9" x2="816" y2="97.9" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="101.9" font-size="11" fill="#667085" text-anchor="end">80</text>
+<line x1="84" y1="338.5" x2="816" y2="338.5" stroke="#98a2b3" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="820" y="341.5" font-size="9.5" fill="#667085" font-style="italic">floor</text>
 <rect x="142.2" y="99.2" width="30.0" height="294.8" fill="#2563eb" rx="2"/>
-<text x="157.2" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">82</text>
+<text x="157.2" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">80</text>
 <text x="157.2" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 1</text>
-<rect x="288.6" y="217.7" width="30.0" height="176.3" fill="#2563eb" rx="2"/>
-<text x="303.6" y="211.7" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">49</text>
+<rect x="288.6" y="211.2" width="30.0" height="182.8" fill="#2563eb" rx="2"/>
+<text x="303.6" y="205.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">49</text>
 <text x="303.6" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 2</text>
-<rect x="435.0" y="264.3" width="30.0" height="129.7" fill="#2563eb" rx="2"/>
-<text x="450.0" y="258.3" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">36</text>
+<rect x="435.0" y="261.9" width="30.0" height="132.1" fill="#2563eb" rx="2"/>
+<text x="450.0" y="255.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">36</text>
 <text x="450.0" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 3</text>
-<rect x="581.4" y="293.4" width="30.0" height="100.6" fill="#2563eb" rx="2"/>
-<text x="596.4" y="287.4" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">28</text>
+<rect x="581.4" y="290.5" width="30.0" height="103.5" fill="#2563eb" rx="2"/>
+<text x="596.4" y="284.5" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">28</text>
 <text x="596.4" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 4</text>
-<rect x="727.8" y="337.8" width="30.0" height="56.2" fill="#2563eb" rx="2"/>
-<text x="742.8" y="331.8" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">16</text>
+<rect x="727.8" y="334.2" width="30.0" height="59.8" fill="#2563eb" rx="2"/>
+<text x="742.8" y="328.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">16</text>
 <text x="742.8" y="412" font-size="11.5" fill="#475467" text-anchor="middle">@ 8</text>
 <text x="450" y="428" font-size="12.5" fill="#475467" text-anchor="middle">Per-user mean speed (tok/s)</text>
 </svg>

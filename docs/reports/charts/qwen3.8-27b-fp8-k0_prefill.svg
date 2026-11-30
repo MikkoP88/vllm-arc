@@ -3,10 +3,12 @@
 <text x="84" y="26" font-size="17" font-weight="600" fill="#101828">Client-observed prefill rate vs context length (per concurrency level)</text>
 <line x1="84" y1="436.0" x2="816" y2="436.0" stroke="#f0f0f0" stroke-width="1"/>
 <text x="76" y="440.0" font-size="11" fill="#667085" text-anchor="end">0</text>
-<line x1="84" y1="307.4" x2="816" y2="307.4" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="311.4" font-size="11" fill="#667085" text-anchor="end">1,000</text>
-<line x1="84" y1="178.8" x2="816" y2="178.8" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="182.8" font-size="11" fill="#667085" text-anchor="end">2,000</text>
+<line x1="84" y1="311.0" x2="816" y2="311.0" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="315.0" font-size="11" fill="#667085" text-anchor="end">1,000</text>
+<line x1="84" y1="185.9" x2="816" y2="185.9" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="189.9" font-size="11" fill="#667085" text-anchor="end">2,000</text>
+<line x1="84" y1="60.9" x2="816" y2="60.9" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="64.9" font-size="11" fill="#667085" text-anchor="end">3,000</text>
 <line x1="84.0" y1="52" x2="84.0" y2="436" stroke="#f0f0f0" stroke-width="1"/>
 <text x="84.0" y="454" font-size="11" fill="#667085" text-anchor="middle">1K</text>
 <line x1="267.0" y1="52" x2="267.0" y2="436" stroke="#f0f0f0" stroke-width="1"/>
@@ -19,33 +21,33 @@
 <text x="816.0" y="454" font-size="11" fill="#667085" text-anchor="middle">128K</text>
 <line x1="84" y1="436" x2="816" y2="436" stroke="#d0d5dd" stroke-width="1"/>
 <line x1="84" y1="52" x2="84" y2="436" stroke="#d0d5dd" stroke-width="1"/>
-<polyline points="84.0,259.1 267.0,99.2 450.0,151.3 633.0,197.5 816.0,256.9" fill="none" stroke="#2563eb" stroke-width="2.4"/>
-<circle cx="84.0" cy="259.1" r="4.4" fill="#2563eb"/>
+<polyline points="84.0,242.6 267.0,99.2 450.0,157.5 633.0,203.9 816.0,262.2" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="84.0" cy="242.6" r="4.4" fill="#2563eb"/>
 <circle cx="267.0" cy="99.2" r="4.4" fill="#2563eb"/>
-<circle cx="450.0" cy="151.3" r="4.4" fill="#2563eb"/>
-<circle cx="633.0" cy="197.5" r="4.4" fill="#2563eb"/>
-<circle cx="816.0" cy="256.9" r="4.4" fill="#2563eb"/>
-<polyline points="84.0,245.4 267.0,318.2 450.0,330.0 633.0,343.8" fill="none" stroke="#dc2626" stroke-width="2.4"/>
-<rect x="79.5" y="240.9" width="9" height="9" fill="#dc2626"/>
-<rect x="262.5" y="313.7" width="9" height="9" fill="#dc2626"/>
-<rect x="445.5" y="325.5" width="9" height="9" fill="#dc2626"/>
-<rect x="628.5" y="339.3" width="9" height="9" fill="#dc2626"/>
-<polyline points="84.0,362.0 267.0,367.8 450.0,375.2" fill="none" stroke="#059669" stroke-width="2.4"/>
-<polygon points="84.0,356.5 78.5,366.5 89.5,366.5" fill="#059669"/>
-<polygon points="267.0,362.3 261.5,372.3 272.5,372.3" fill="#059669"/>
-<polygon points="450.0,369.7 444.5,379.7 455.5,379.7" fill="#059669"/>
-<text x="102.2" y="236.4" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">1,482</text>
-<text x="102.2" y="275.1" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">1,376</text>
-<text x="96.2" y="353.0" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">575</text>
-<text x="267.0" y="90.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">2,619</text>
-<text x="267.0" y="309.2" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">916</text>
-<text x="267.0" y="358.8" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">530</text>
-<text x="450.0" y="142.3" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">2,214</text>
-<text x="450.0" y="321.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">824</text>
-<text x="450.0" y="366.2" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">473</text>
-<text x="633.0" y="188.5" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">1,854</text>
-<text x="633.0" y="334.8" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">717</text>
-<text x="797.8" y="247.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">1,393</text>
+<circle cx="450.0" cy="157.5" r="4.4" fill="#2563eb"/>
+<circle cx="633.0" cy="203.9" r="4.4" fill="#2563eb"/>
+<circle cx="816.0" cy="262.2" r="4.4" fill="#2563eb"/>
+<polyline points="84.0,190.0 267.0,319.2 450.0,332.3 633.0,346.3" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="79.5" y="185.5" width="9" height="9" fill="#dc2626"/>
+<rect x="262.5" y="314.7" width="9" height="9" fill="#dc2626"/>
+<rect x="445.5" y="327.8" width="9" height="9" fill="#dc2626"/>
+<rect x="628.5" y="341.8" width="9" height="9" fill="#dc2626"/>
+<polyline points="84.0,303.3 267.0,368.5 450.0,376.7" fill="none" stroke="#059669" stroke-width="2.4"/>
+<polygon points="84.0,297.8 78.5,307.8 89.5,307.8" fill="#059669"/>
+<polygon points="267.0,363.0 261.5,373.0 272.5,373.0" fill="#059669"/>
+<polygon points="450.0,371.2 444.5,381.2 455.5,381.2" fill="#059669"/>
+<text x="102.2" y="181.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">1,968</text>
+<text x="102.2" y="233.6" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">1,547</text>
+<text x="102.2" y="294.3" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">1,061</text>
+<text x="267.0" y="90.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">2,694</text>
+<text x="267.0" y="310.2" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">934</text>
+<text x="267.0" y="359.5" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">540</text>
+<text x="450.0" y="148.5" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">2,227</text>
+<text x="450.0" y="323.3" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">829</text>
+<text x="450.0" y="367.7" font-size="10" fill="#059669" text-anchor="middle" font-weight="600">475</text>
+<text x="633.0" y="194.9" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">1,857</text>
+<text x="633.0" y="337.3" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">717</text>
+<text x="797.8" y="253.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">1,390</text>
 <line x1="84" y1="494" x2="100" y2="494" stroke="#2563eb" stroke-width="3"/>
 <text x="104" y="498" font-size="11.5" fill="#1d2939">1 request</text>
 <line x1="184" y1="494" x2="200" y2="494" stroke="#dc2626" stroke-width="3"/>

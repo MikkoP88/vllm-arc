@@ -6,9 +6,9 @@
 | Posture | online-fp8 weights — constant across every row of this report — TP2, maxlen 40960, LMC off, graphs on |
 | Knob | `ARC_KVDTYPE` in `tools/serve_arc_b70.sh` (default `fp8_e4m3`) → `--kv-cache-dtype` |
 | Menu | fp8_e4m3 · auto (fp16 KV, maxlen-capped) · mxfp4 · mxfp8 · mxk8v4 (MX KV, native) · fp8_e5m2 (refusal probe) |
-| Faces | r240b: the `gf8` ctrl full ladder {1,2,3,4,5,6,7,8} at 1K/8K/32K + t1.0 (14/14 served); the `gkv_m*` MX lanes banked the {1,2,4,8} grid + t1.0 solos but ZERO faces served (hd512 decode refusal below); r240c annex: `gm4x` (W4A16 weights + fp8 KV at maxlen 131072, 26/26 served) carries the 128K story, `gf8x64`/`gm8x64` close the 64K rung (2/2 each), `gkv_m4x`/`gkv_mkx`/`gkv_m8x64` banked the native MX grids but zero faces served, and `gm8x`/`gkv_m8x131` bank the 8-bit 128K refusals |
+| Faces | r288 (cert31, the conc-completion gemma half): the `gf8`/`gm8`/`gm4` weights lanes re-measured at 1K/8K/32K (the {1,2,3,4,8}+pool-max family sweep + t1.0 solos), `gf8x64`/`gm8x64` at 64K, `gm4x` at 64K/128K, and the `gkv_m*` native MX lanes SERVE their grids — `gkv_m4`/`gkv_mk` the full 1K–128K ladder at maxlen 131072, `gkv_m8` 1K–64K at maxlen 65536 (the r278 windowed-Triton reroute, PR #217, fixed the r240b-era hd512 first-decode fatal); history (r240b/r240c, cert28): the gkv refusal record (`gkv_m4x`/`gkv_mkx`/`gkv_m8x64` zero faces served) and the `gm8x`/`gkv_m8x131` 8-bit 128K refusals (not re-measured — the capacity boundary facts they bank are the answer, not a gap) |
 | Engine | vLLM v0.30.0 — vllm-arc v0.30.0-b70-cert31, TP2 |
-| Date | 2026-11-29 |
+| Date | 2026-11-30 |
 
 The gemma-side answer to the question the qwen report asks ([qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache-dtype.md)): what the KV-cache dtype menu buys on the second model. Gemma's geometry sets the terms — no MTP head (every row is spec-free k0 decode), maxlen 40960, and pools roughly an order below qwen's, so high-ctx concurrency points can bank as KV_CAP rows rather than measurements. **The r240b/r240c outcome sets the headline: the native MX-KV menu does not serve gemma on this image.** Every `gkv_m*` lane boots and banks its pool, but the FIRST decode request fatals — gemma's 10 hd512 full-attention layers sit outside the arc7 compiled instantiations (`mx_paged_decode` covers head_size 128/256 only), so all 85 banked `gkv_m*` faces across r240b + r240c are connection-refused artifacts with zero served requests. On gemma, `fp8_e4m3` is the only servable KV dtype; the packed-capacity story rides the weights lane instead (`gm4x`: W4A16 + fp8 KV serves the full 128K posture). A `-` cell is a banked boot refusal, capacity cliff, or this banked decode refusal — never unmeasured coverage.
 
@@ -21,7 +21,7 @@ The gemma-side answer to the question the qwen report asks ([qwen3.8-27b-fp8-kv-
 | Weights-quant capacity lane | mxfp4 W4A16 + fp8_e4m3 KV (`gm4x`) | 4-bit weights free the memory the KV pool needs — 5.15x the certified fp8 pool and the maxlen raise to 131072 in one posture | **yes — the only lane that serves 128K** (26/26 faces, 28.3 tok/s n1 @128K) |
 | Hard refusal | fp8_e5m2 | No e5m2 KV dequant path in esimd FA2 on Xe2 — engine-level, same law as qwen | refuses at boot |
 
-The solo and warm columns of this table are the **r287 completion ladder** — the cert31 re-measurement (gold cold + the prefix-cached warm twin). On cert31 the native MX lanes SERVE: the r278 windowed-Triton reroute (PR #217) fixed the r240b-era hd512 first-decode fatal, so the gkv rows below carry measured values where the r240b bank carried refusals; the `@ c8` columns ride the r240b conc bank (its gemma MX grids banked refusals) until the r288 conc battery re-measures them.
+The solo and warm columns of this table are the **r287 completion ladder** — the cert31 re-measurement (gold cold + the prefix-cached warm twin). On cert31 the native MX lanes SERVE: the r278 windowed-Triton reroute (PR #217) fixed the r240b-era hd512 first-decode fatal, so the gkv rows below carry measured values where the r240b bank carried refusals; the `@ c8` columns are the r288 conc battery's cert31 re-measurement (the conc-completion gemma half).
 
 | --kv-cache-dtype | Context | TTFT solo (s) | TTFT warm (s) | Decode solo (tok/s) | Agg @ c8 (tok/s) | Per-user @ c8 (tok/s) | ITL p50 (ms) | KV pool (tok) | Note |
 |---|---|---|---|---|---|---|---|---|---|
@@ -29,34 +29,95 @@ The solo and warm columns of this table are the **r287 completion ladder** — t
 | fp8_e4m3 | 32K | 21.7 | 0.45 | 25.4 | - | - | 39.5 | 56,128 | the gemma incumbent: online-fp8 weights + fp8_e4m3 KV (r240b gf8 cell, full conc ladder) |
 | auto | 8K | - | - | - | - | - | - | - | fp16 KV; refuses at max_model_len 40960 (the certified gemma posture), servable at 16384 |
 | auto | 32K | - | - | - | - | - | - | - | fp16 KV; refuses at max_model_len 40960 (the certified gemma posture), servable at 16384 |
-| mxfp4 | 8K | 3.75 | 1.63 | 19.6 | - | - | 51.1 | 238,497 | MX KV on gemma: e2m1 data + E8M0 scales; the r240b-era hd512 decode fatal is FIXED on cert31 (the r278 windowed-Triton reroute, PR #217) -- the r287 completion ladder re-measures the full rung set on the certified image |
+| mxfp4 | 8K | 3.75 | 1.63 | 19.6 | 43 | 6.3 | 51.1 | 238,497 | MX KV on gemma: e2m1 data + E8M0 scales; the r240b-era hd512 decode fatal is FIXED on cert31 (the r278 windowed-Triton reroute, PR #217) -- the r287 completion ladder re-measures the full rung set on the certified image |
 | mxfp4 | 32K | 18.7 | 2.53 | 10.8 | - | - | 93.1 | 238,497 | MX KV on gemma: e2m1 data + E8M0 scales; the r240b-era hd512 decode fatal is FIXED on cert31 (the r278 windowed-Triton reroute, PR #217) -- the r287 completion ladder re-measures the full rung set on the certified image |
-| mxfp8 | 8K | 3.74 | 1.17 | 16.3 | - | - | 61.4 | 78,175 | MX KV on gemma: e4m3 data + E8M0 scales; the r240b-era hd512 decode fatal is FIXED on cert31 (the r278 windowed-Triton reroute) -- the r287 completion ladder measures it at maxlen 65536 (1K-64K); 128K is the maxlen refusal class for this pool |
+| mxfp8 | 8K | 3.74 | 1.17 | 16.3 | 40 | 5.7 | 61.4 | 78,175 | MX KV on gemma: e4m3 data + E8M0 scales; the r240b-era hd512 decode fatal is FIXED on cert31 (the r278 windowed-Triton reroute) -- the r287 completion ladder measures it at maxlen 65536 (1K-64K); 128K is the maxlen refusal class for this pool |
 | mxfp8 | 32K | 18.8 | 4.74 | 7.6 | - | - | 131.2 | 78,175 | MX KV on gemma: e4m3 data + E8M0 scales; the r240b-era hd512 decode fatal is FIXED on cert31 (the r278 windowed-Triton reroute) -- the r287 completion ladder measures it at maxlen 65536 (1K-64K); 128K is the maxlen refusal class for this pool |
-| mxk8v4 | 8K | 3.74 | 1.48 | 17.1 | - | - | 58.6 | 162,180 | mixed MX KV on gemma: e4m3 K + e2m1 V; the r240b-era hd512 decode fatal is FIXED on cert31 (the r278 windowed-Triton reroute) -- the r287 completion ladder re-measures the full rung set on the certified image |
+| mxk8v4 | 8K | 3.74 | 1.48 | 17.1 | 35 | 5.0 | 58.6 | 162,180 | mixed MX KV on gemma: e4m3 K + e2m1 V; the r240b-era hd512 decode fatal is FIXED on cert31 (the r278 windowed-Triton reroute) -- the r287 completion ladder re-measures the full rung set on the certified image |
 | mxk8v4 | 32K | 18.8 | 1.55 | 8.4 | - | - | 120.1 | 162,180 | mixed MX KV on gemma: e4m3 K + e2m1 V; the r240b-era hd512 decode fatal is FIXED on cert31 (the r278 windowed-Triton reroute) -- the r287 completion ladder re-measures the full rung set on the certified image |
 | fp8_e5m2 | 8K | - | - | - | - | - | - | - | refusal probe: the e5m2 law is engine-level (no e5m2 KV dequant path in esimd FA2 on Xe2, banked on qwen kve5m2) |
 | fp8_e5m2 | 32K | - | - | - | - | - | - | - | refusal probe: the e5m2 law is engine-level (no e5m2 KV dequant path in esimd FA2 on Xe2, banked on qwen kve5m2) |
 
-## FP8 versus native MX KV — the r240b refusal record and the cert31 fix
+## FP8 versus native MX KV — the r288 conc sweep (cert31)
 
-On the r240b image all three native MX lanes were attempted at maxlen 40960 (grid {1,2,4,8} at 1K/8K/32K + t1.0 solos) and zero faces served — every banked face the same first-decode engine refusal (head_size 512 outside the compiled D=128/256 instantiations). **Cert31 fixes it**: the r278 windowed-Triton reroute (PR #217) serves gemma's hd512 full-attention layers, and the r287 completion ladder re-measures the lanes SOLO on the certified image — the measured rows in the dtype table above. The conc grids remain the r288 battery's rung; the refusal-summary table below is the r240b-era record, kept as the historical census (the pools it banked at boot remain real capacity facts).
+On the r240b image (cert28) all three native MX lanes were attempted at maxlen 40960 (grid {1,2,4,8} at 1K/8K/32K + t1.0 solos) and zero faces served — every banked face the same first-decode engine refusal (head_size 512 outside the compiled D=128/256 instantiations). **Cert31 fixes it**: the r278 windowed-Triton reroute (PR #217) serves gemma's hd512 full-attention layers — the r287 completion ladder measured the lanes SOLO on the certified image (the dtype table above), and the r288 conc battery measured the full grids on the same image (the conc-completion gemma half; fresh boot per lane). The tables below are the r288 grids: a `-` rung is the pool's KV_CAP point (the grid ends where capacity ends), never unmeasured coverage.
 
-### Lane/ctx pairs with banked faces but zero served requests
+### `mxfp4` — gemma online-fp8 — 1K context
 
-| Lane | Context (K) | Banked faces | Outcome |
-|---|---|---|---|
-| mxfp4 | 1 | 5 | first-decode engine refusal (r240b) |
-| mxfp4 | 8 | 5 | first-decode engine refusal (r240b) |
-| mxfp4 | 32 | 3 | first-decode engine refusal (r240b) |
-| mxfp8 | 1 | 5 | first-decode engine refusal (r240b) |
-| mxfp8 | 8 | 4 | first-decode engine refusal (r240b) |
-| mxfp8 | 32 | 2 | first-decode engine refusal (r240b) |
-| mxk8v4 | 1 | 5 | first-decode engine refusal (r240b) |
-| mxk8v4 | 8 | 5 | first-decode engine refusal (r240b) |
-| mxk8v4 | 32 | 3 | first-decode engine refusal (r240b) |
+| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | Per-user worst | Aggregate (tok/s) | Scaling eff. | ITL p90 max (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.65 | 0.65 | 26.5 | 26.5 | 26 | 100% | 38.4 |
+| 2 | 0.31 | 0.41 | 24.4 | 24.3 | 48 | 93% | 42.5 |
+| 4 | 0.57 | 0.69 | 20.9 | 20.7 | 82 | 80% | 50.7 |
+| 8 | 1.27 | 1.42 | 16.6 | 16.1 | 128 | 62% | 66.2 |
 
-Outcome detail: first-decode engine refusal (r240b): the engine fatals on gemma's hd512 full-attention layers the instant the first decode request reaches the native MX path (head_size 512 outside the compiled D=128/256 instantiations) -- every face of this lane banks as a connection-refused artifact.
+### `mxfp4` — gemma online-fp8 — 8K context
+
+| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | Per-user worst | Aggregate (tok/s) | Scaling eff. | ITL p90 max (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 3.48 | 3.48 | 20.2 | 20.2 | 18 | 100% | 49.6 |
+| 2 | 5.01 | 6.68 | 15.6 | 14.9 | 27 | 76% | 62.4 |
+| 4 | 8.49 | 13.3 | 10.4 | 9.6 | 36 | 50% | 89.4 |
+| 8 | 15.6 | 26.6 | 6.3 | 5.6 | 43 | 30% | 142.9 |
+
+### `mxfp4` — gemma online-fp8 — 32K context
+
+| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | Per-user worst | Aggregate (tok/s) | Scaling eff. | ITL p90 max (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 17.6 | 17.6 | 11.1 | 11.1 | 8 | 100% | 91.1 |
+| 2 | 26.6 | 35.3 | 6.9 | 6.2 | 10 | 63% | 133.2 |
+| 4 | 44.9 | 71.5 | 3.9 | 3.3 | 12 | 36% | 219.9 |
+
+### `mxfp8` — gemma online-fp8 — 1K context
+
+| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | Per-user worst | Aggregate (tok/s) | Scaling eff. | ITL p90 max (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.64 | 0.64 | 25.6 | 25.6 | 25 | 100% | 39.4 |
+| 2 | 0.31 | 0.42 | 23.3 | 23.2 | 46 | 92% | 44.3 |
+| 4 | 0.57 | 0.69 | 20.1 | 19.9 | 79 | 79% | 54.1 |
+| 8 | 1.28 | 1.43 | 16.0 | 15.6 | 124 | 62% | 71.4 |
+
+### `mxfp8` — gemma online-fp8 — 8K context
+
+| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | Per-user worst | Aggregate (tok/s) | Scaling eff. | ITL p90 max (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 3.48 | 3.48 | 17.1 | 17.1 | 16 | 100% | 58.7 |
+| 2 | 5.05 | 6.73 | 13.6 | 13.1 | 24 | 78% | 71.2 |
+| 4 | 8.53 | 13.3 | 9.4 | 8.7 | 33 | 53% | 100.0 |
+| 8 | 15.2 | 26.8 | 5.7 | 5.1 | 40 | 32% | 159.6 |
+
+### `mxfp8` — gemma online-fp8 — 32K context
+
+| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | Per-user worst | Aggregate (tok/s) | Scaling eff. | ITL p90 max (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 17.7 | 17.7 | 7.8 | 7.8 | 6 | 100% | 129.2 |
+| 2 | 26.8 | 35.8 | 5.2 | 4.8 | 8 | 66% | 178.6 |
+
+### `mxk8v4` — gemma online-fp8 — 1K context
+
+| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | Per-user worst | Aggregate (tok/s) | Scaling eff. | ITL p90 max (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.65 | 0.65 | 25.6 | 25.6 | 25 | 100% | 40.1 |
+| 2 | 0.31 | 0.42 | 23.2 | 23.2 | 46 | 92% | 45.3 |
+| 4 | 0.57 | 0.69 | 19.9 | 19.7 | 78 | 78% | 54.2 |
+| 8 | 1.23 | 1.38 | 15.4 | 15.1 | 120 | 60% | 72.3 |
+
+### `mxk8v4` — gemma online-fp8 — 8K context
+
+| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | Per-user worst | Aggregate (tok/s) | Scaling eff. | ITL p90 max (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 3.34 | 3.34 | 17.8 | 17.8 | 16 | 100% | 56.3 |
+| 2 | 5.03 | 6.70 | 13.2 | 12.7 | 24 | 73% | 74.2 |
+| 4 | 8.52 | 13.3 | 8.5 | 7.9 | 30 | 47% | 111.0 |
+| 8 | 15.7 | 26.8 | 5.0 | 4.6 | 35 | 27% | 183.3 |
+
+### `mxk8v4` — gemma online-fp8 — 32K context
+
+| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | Per-user worst | Aggregate (tok/s) | Scaling eff. | ITL p90 max (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 17.7 | 17.7 | 8.6 | 8.6 | 7 | 100% | 116.8 |
+| 2 | 26.6 | 35.6 | 5.2 | 4.8 | 8 | 62% | 178.5 |
+| 4 | 44.9 | 72.4 | 3.0 | 2.6 | 10 | 35% | 300.8 |
 
 ## The `auto` (fp16 KV) boundary
 
@@ -64,22 +125,17 @@ At the certified gemma posture (maxlen 40960) fp16 KV cannot cover one full 40K 
 
 ## The 128K annex — what actually buys the capacity fp8 cannot
 
-The r240b gemma cells above run at the certified maxlen 40960. The 64K/128K steps of the ladder need maxlen 131072, where fp8 KV no longer boots on this engine (r239: one 40K session needs 5.83 GiB against a 5.64 GiB pool — est. max 120704 tokens). The native packed-KV lanes boot at the full 131072 (mxfp4-KV pool 238,497 tokens, mxk8v4-KV 162,180) — but both then fatal on the same hd512 first-decode refusal as their r240b counterparts, so every `gkv_m4x`/`gkv_mkx` face banked with zero served requests (the all-dash rows below). The 128K capacity story that SERVES rides the weights lane: **`gm4x` — MXFP4 W4A16 weights + fp8_e4m3 KV at maxlen 131072, pool 288,972 tokens — boots and serves the full 128K posture (26/26 faces: 28.3 tok/s single-stream decode @ c131072, TTFT 175.6 s; 40.1 tok/s @ 1K)**: [gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md). **Cert31 update (r287)**: the hd512 refusal the r240c annex banked is FIXED by the r278 windowed-Triton reroute (PR #217) — the r287 completion ladder re-measures `gkv_m4` and `gkv_mk` as SOLO ladders at maxlen 131072 on the certified image, so the native packed-KV lanes now serve the 64K/128K rungs too (the KV-dtype table above); the all-dash rows below remain the r240c-era refusal record.
+The r240b gemma cells above run at the certified maxlen 40960. The 64K/128K steps of the ladder need maxlen 131072, where fp8 KV no longer boots on this engine (r239: one 40K session needs 5.83 GiB against a 5.64 GiB pool — est. max 120704 tokens). The native packed-KV lanes boot at the full 131072 (mxfp4-KV pool 238,497 tokens, mxk8v4-KV 162,180) — but both then fatal on the same hd512 first-decode refusal as their r240b counterparts, so every `gkv_m4x`/`gkv_mkx` face banked as zero-served refusal artifacts (superseded history — the cert31 update below carries the fix and the measured rows). The 128K capacity story that SERVES rides the weights lane: **`gm4x` — MXFP4 W4A16 weights + fp8_e4m3 KV at maxlen 131072, pool 288,972 tokens — boots and serves the full 128K posture (26/26 faces: 28.3 tok/s single-stream decode @ c131072, TTFT 175.6 s; 40.1 tok/s @ 1K)**: [gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md). **Cert31 update (r287 + r288)**: the hd512 refusal the r240c annex banked is FIXED by the r278 windowed-Triton reroute (PR #217) — the r287 completion ladder measured `gkv_m4` and `gkv_mk` as SOLO ladders at maxlen 131072 on the certified image (the KV-dtype table above), and the r288 conc battery measured their 64K/128K conc grids on the same image (the measured rows below; a `-` rung is the pool's KV_CAP point — the grid ends where capacity ends). The r240c `gkv_m4x`/`gkv_mkx` all-dash refusal rows are superseded history (the pools they banked at boot remain real capacity facts).
 
 | Lane | Context (K) | TTFT n1 (s) | Decode n1 (tok/s) | ITL p50 (ms) | max banked n | Agg @ max n (tok/s) |
 |---|---|---|---|---|---|---|
-| mxfp4 (gkv_m4x) | 1 | - | - | - | - | - |
-| mxfp4 (gkv_m4x) | 8 | - | - | - | - | - |
-| mxfp4 (gkv_m4x) | 32 | - | - | - | - | - |
-| mxfp4 (gkv_m4x) | 64 | - | - | - | - | - |
-| mxfp4 (gkv_m4x) | 128 | - | - | - | - | - |
-| mxk8v4 (gkv_mkx) | 1 | - | - | - | - | - |
-| mxk8v4 (gkv_mkx) | 8 | - | - | - | - | - |
-| mxk8v4 (gkv_mkx) | 32 | - | - | - | - | - |
-| mxk8v4 (gkv_mkx) | 64 | - | - | - | - | - |
-| mxk8v4 (gkv_mkx) | 128 | - | - | - | - | - |
+| mxfp4 (gkv_m4, r288) | 64 | 46.0 | 7.7 | 130.5 | n2 | 5 |
+| mxfp4 (gkv_m4, r288) | 128 | 147.8 | 4.8 | 210.9 | n1 | 2 |
+| mxfp8 (gkv_m8, r288) | 64 | 46.4 | 5.7 | 176.7 | n1 | 4 |
+| mxk8v4 (gkv_mk, r288) | 64 | 46.3 | 5.7 | 176.9 | n2 | 4 |
+| mxk8v4 (gkv_mk, r288) | 128 | 148.8 | 3.4 | 297.3 | n1 | 2 |
 
-Every `-` row above is the same banked first-decode refusal (hd512 outside the compiled D=128/256 instantiations) — attempted, never served. The weights-side rows that DID serve at 131072, and the mxfp8 controls' refusal that banks the same capacity law from the weights side: [gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md).
+A `-` rung above is the pool's KV_CAP point (the r288 grid ends where capacity ends), never unmeasured coverage; the r240c-era `gkv_m4x`/`gkv_mkx` refusal rows are superseded history (the prose above carries the record). The weights-side rows that DID serve at 131072, and the mxfp8 control's refusal that banks the same capacity law from the weights side (`gm8x`, not re-measured — its refusal IS the answer): [gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md).
 
 ### FP8 versus the W4A16 weights lane — the comparison that serves
 
@@ -93,10 +149,6 @@ The incumbent (`gf8`: online-fp8 weights + fp8_e4m3 KV at maxlen 40960) against 
 
 <i>FP8 versus W4A16 weights — TTFT vs context length (solo)</i>
 
-![FP8 versus W4A16 weights — aggregate @ c8 vs context length](charts/gw_agg8_ctx.svg)
-
-<i>FP8 versus W4A16 weights — aggregate @ c8 vs context length</i>
-
 *Interpretation:* the fp8 lane is faster per-token but tops out at 32K (its 40960 maxlen and 56,128-token pool); the W4A16 lane pays ~15–30 % solo speed for the 288,972-token pool and serves rungs the 8-bit lanes cannot boot. The lines never cross a refusal — the fp8 line simply ends where the pool ends.
 
 ### The 64K closure — the 8-bit lanes at maxlen 65536
@@ -105,8 +157,8 @@ The 128K annex above is the 4-bit story. The 8-bit lanes close their ladders one
 
 | Lane (cell) | TTFT n1 (s) | Decode n1 (tok/s) | ITL p50 (ms) | Decode n1 t1.0 (tok/s) | outcome |
 |---|---|---|---|---|---|
-| fp8_e4m3 (gf8x64) | 56.0 | 24.1 | 41.7 | 23.8 | FACES_OK |
-| mxfp8 weights (gm8x64) | 56.4 | 23.7 | 42.5 | 23.4 | FACES_OK |
+| fp8_e4m3 (gf8x64) | 56.1 | 24.2 | 41.7 | 23.8 | FACES_OK |
+| mxfp8 weights (gm8x64) | 56.5 | 23.7 | 42.5 | 23.4 | FACES_OK |
 | mxfp8 KV (gkv_m8x64) | decode-refused | - | - | - | CONC_OK (vacuous — 0/2 faces served) |
 | mxfp8 KV @128K (gkv_m8x131) | refused | - | - | - | BOOT_FAIL |
 
@@ -163,9 +215,26 @@ Every chart holds the weights lane constant unless the comparison IS the weights
 <i>Solo decode speed by KV-cache dtype (gemma, 8K/32K)</i>
 *Interpretation:* a missing bar is a banked boot refusal, KV_CAP point, or the hd512 first-decode refusal — never unmeasured coverage.
 
+![Aggregate throughput @ c8 by KV-cache dtype (gemma, 8K/32K)](charts/kvdtg_agg8.svg)
+
+<i>Aggregate throughput @ c8 by KV-cache dtype (gemma, 8K/32K)</i>
+*Interpretation:* a missing bar is a banked boot refusal, KV_CAP point, or the hd512 first-decode refusal — never unmeasured coverage.
+
+![MX KV aggregate vs concurrency — gemma online-fp8 — 1K ctx (a missing bar is a banked refusal, KV_CAP point, or banked engine-death face — never unmeasured coverage)](charts/mxg_agg_1k.svg)
+
+<i>MX KV aggregate vs concurrency — gemma online-fp8 — 1K ctx (a missing bar is a banked refusal, KV_CAP point, or banked engine-death face — never unmeasured coverage)</i>
+
+![MX KV aggregate vs concurrency — gemma online-fp8 — 8K ctx (a missing bar is a banked refusal, KV_CAP point, or banked engine-death face — never unmeasured coverage)](charts/mxg_agg_8k.svg)
+
+<i>MX KV aggregate vs concurrency — gemma online-fp8 — 8K ctx (a missing bar is a banked refusal, KV_CAP point, or banked engine-death face — never unmeasured coverage)</i>
+
+![MX KV aggregate vs concurrency — gemma online-fp8 — 32K ctx (a missing bar is a banked refusal, KV_CAP point, or banked engine-death face — never unmeasured coverage)](charts/mxg_agg_32k.svg)
+
+<i>MX KV aggregate vs concurrency — gemma online-fp8 — 32K ctx (a missing bar is a banked refusal, KV_CAP point, or banked engine-death face — never unmeasured coverage)</i>
+
 ## The r287 completion ladder — solo gold + warm (cert31)
 
-The completion law re-measured the MX lanes as full SOLO ladders on the certified image: every banked rung as a gold cold face plus its byte-identical prefix-cached warm twin (the /metrics counter deltas banked in each face JSON prove the hit). This is the current-era ladder; the concurrency grids in the sections above ride the r241/r240b-era banks until the r288 conc battery re-measures them on cert31.
+The completion law re-measured the MX lanes as full SOLO ladders on the certified image: every banked rung as a gold cold face plus its byte-identical prefix-cached warm twin (the /metrics counter deltas banked in each face JSON prove the hit). This is the current-era ladder; the concurrency grids in the sections above are the r288 conc battery's cert31 re-measurement.
 
 | Lane | Context | TTFT gold (s) | Decode gold (tok/s) | TTFT warm (s) | Cache proof |
 |---|---|---|---|---|---|
@@ -190,4 +259,4 @@ The completion law re-measured the MX lanes as full SOLO ladders on the certifie
 
 <i>Gemma KV pool by dtype — the dtype menu's real axis</i>
 
-Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins — the solo/warm columns), `results/2026-11-24-p647-r240c-gemma128k/` (the conc cells it owns), r240b `results/2026-11-24-p647-r240b-conc/` (the gemma kv cells + the gf8 ladder), r240 `results/2026-11-24-p647-r240-reports/`; knob: `ARC_KVDTYPE` in `tools/serve_arc_b70.sh`. The qwen-side comparison: [qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache-dtype.md).
+Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins — the solo/warm columns), `results/2026-11-30-p649-r288-conc-gemma/` (r288, the conc-completion re-measurement of this table's @c8 columns), `results/2026-11-24-p647-r240c-gemma128k/` (the conc cells it owns), r240b `results/2026-11-24-p647-r240b-conc/` (the gemma kv cells + the gf8 ladder), r240 `results/2026-11-24-p647-r240-reports/`; knob: `ARC_KVDTYPE` in `tools/serve_arc_b70.sh`. The qwen-side comparison: [qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache-dtype.md).

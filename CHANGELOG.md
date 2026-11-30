@@ -12,6 +12,63 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P6.49 — the reports-completion law CLOSED: the full docs/reports surface re-measured on cert31 and regenerated from the banks (2026-11-30)
+
+The owner's law (2026-11-29): every `docs/reports/` test up to date on
+the LATEST certified image, captured at every context step
+1K/8K/32K/64K/128K, honest refusal rows where a rung genuinely cannot
+serve. Closed by four battery legs plus one regen:
+
+- **r286 the qwen record-face leg** (PR #228) — 10/10 cold faces on
+  cert31, the master-pid census truth (the EngineCore-scrub
+  disposition confirmed on every boot); the record faces the
+  completion bank then re-measured with warm twins.
+- **r287 the completion battery, solo** (PR #231) — 18/18 cells,
+  162/162 faces: gold cold + warm twin at every banked rung, 18/18
+  per-boot MASTER env censuses, zero refusals, zero deaths. The gemma
+  MX-KV lanes SERVE on cert31 — the r278 windowed-Triton reroute
+  (PR #217) proven in production: gkv_m4 (e2m1) 10/10 over the full
+  1K-128K ladder, gkv_mk 10/10, gkv_m8 8/8 at 1K-64K under maxlen
+  65536 — lanes that banked 100% first-decode refusals in r240b/r240c.
+  The honest price measured, not hidden: the windowed-Triton
+  correctness path costs ~4-6x decode versus the fp8-KV weights lane
+  at the same rungs. qf3 record: decode 93.8/74.4 tok/s at 1K/128K,
+  TTFT gold 105.73 s → warm 2.64 s (135,616 hit tokens). Phase-4
+  acceptance data banked: kvm4 (e2m1 K) 3.53 at 32K vs kvm8/kvmk
+  3.87-3.90 (~9% e2m1-K acceptance cost, V-precision free). Bank
+  `results/2026-11-29-p649-r287-complete/`; docs/reports regenerated
+  from the cert31 banks the same day (53 files).
+- **r288 the conc-completion battery, GEMMA HALF** (PR #237) — banked
+  GREEN: the gemma conc cells re-measured cert31-current at every
+  rung, cold faces by protocol. Bank
+  `results/2026-11-30-p649-r288-conc-gemma/` (108 conc faces) — the
+  era-31 evidence for the gemma conc columns.
+- **r290 the conc-completion battery, QWEN HALF** (PR #253) — 13/13
+  cells, 355/383 groups (the 28 non-OK ALL honest KV_CAP clamps — the
+  engine's own pool-vs-need arithmetic banked as grid ends), census
+  13/13, 983 request faces with n_fail=0 on every one, zero boot
+  failures. The MX KV lanes' first cert31 conc grids at the certified
+  LMC-free posture (`lmc_lines=0` banked in every kvm posture.txt);
+  pools byte-stable vs cert28; kvm4's long-rung faces gain on cert31
+  (128K n1 34.6 → 40.2 tok/s, +16%). Bank
+  `results/2026-11-30-p649-r290-conc-qwen/`.
+- **The ONE regen (2026-11-30)** — both conc banks in a single
+  `P139_R287=1 p139_report.py` run over the full 8-bank argv; the
+  generator's era surgery (PR #236) resolves every cell to its cert31
+  owner by argv order, so every era note, footer Banks line, and
+  posture label flips from "pending re-measurement" to measured
+  cert31 values — no manual edits, the bank dir name IS the
+  provenance. The KV-dtype footers name the value-owning banks (the
+  r293b provenance fix). The r293 truth-check — the phase-F
+  instrument, 128 checks — passes GREEN on the regenerated tree with
+  zero edits: every traced value re-derives from the banked artifacts.
+
+The completion-law consequence: no `docs/reports/` value rides a
+superseded-image bank anywhere — the qwen and gemma conc columns are
+cert31 bytes (r288/r290), the solo/warm columns are cert31 gold
+(r287), and the superseded cert28 banks are named in every footer as
+the historical record they now are.
+
 ## rel/v0.30.0-b70-cert31 — P6.47: both gemma MX-KV defects closed; the native MX KV lane certified on both models (2026-11-29)
 
 The certificate cut of the gemma close-out ladder. cert31 = the cert28
