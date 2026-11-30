@@ -28,14 +28,18 @@ Checks per config report (the 10 slug->cell configs): the Banks footer
 names real dirs; every numeric cell of the Per-user generation speed
 table re-derives within displayed rounding; the Success rate row's
 requests/faces/percent re-derive; the KV-pool row re-derives from the
-named artifact. The multi-cell KV-dtype reports get the footer check
-PLUS a row-by-row re-derivation of the main dtype table (TTFT solo +
-warm, decode, Agg/Per-user @ c8, ITL p50, pool) and the qwen
+named artifact; the temperature table + its interpretation sentence
+re-derive from the s8192 sweep faces; the gemma reports' annex
+sections trace (posture table, the 131072-point table + its capacity
+and interpretation sentences, the same-contexts both-boots table +
+agreement sentence). The multi-cell KV-dtype reports get the footer
+check PLUS a row-by-row re-derivation of the main dtype table (TTFT
+solo + warm, decode, Agg/Per-user @ c8, ITL p50, pool) and the qwen
 TurboQuant preset table — exact displayed-string comparison, dashes
 included (an honest KV_CAP clamp or refusal must render "-"). The
-remaining multi-cell surfaces (charts, ITL detail tables, the annex
-and completion-ladder sections) stay manual-sweep scope — SKIP lines
-say so.
+remaining surfaces (charts per the ink-box audit law, ITL detail
+prose, methodology/README prose, the use-case/capacity arithmetic)
+stay manual-sweep scope — SKIP lines say so.
 
 Usage: python tools/ar/r293_truthcheck.py [--reports docs/reports]
 Emits one line per check; exits 1 on any FAIL.
@@ -835,6 +839,249 @@ def check_temp_table(slug, tfaces):
     return bad
 
 
+def bank_src(b):
+    """The generator pool_of's source label for a bank dir (e.g.
+    2026-11-29-p649-r287-complete -> r287; the p637 legacy renames)."""
+    src = os.path.basename(b.rstrip("/"))
+    for pat in ("-reports", "-conc", "-gemma128k", "-mxkv-lmcfree",
+                "-complete"):
+        src = src.replace(pat, "")
+    seg = src.split("-")
+    seg = seg[3:] if len(seg) > 3 else seg
+    if seg and seg[0] in ("p647", "p649"):
+        seg = seg[1:]
+    src = "-".join(seg) or "banked"
+    return {"p637b": "r139", "p637": "r138"}.get(src, src)
+
+
+def pool_of_src(banks, cell):
+    """(pool, src) mirroring the generator's pool_of chain exactly:
+    the completion bank (banks[0]) absolute precedence, then the
+    cell's OWNER bank (conc-file preference, dir fallback); per bank
+    the posture kv_pool_tokens line ('X posture'), else the serve.log
+    'XPU KV cache size: N tokens' echo ('X serve.log')."""
+    chain = [banks[0]] if banks else []
+    ob = owner_bank(banks, cell, "conc")
+    if not ob:
+        for b in banks[1:]:
+            if os.path.isdir(os.path.join(ROOT, b, cell)):
+                ob = b
+                break
+    if ob and ob not in chain:
+        chain.append(ob)
+    for b in chain:
+        src = bank_src(b)
+        p = os.path.join(ROOT, b, cell, "posture.txt")
+        if os.path.isfile(p):
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if line.startswith("kv_pool_tokens="):
+                        v = int(line.split("=", 1)[1].strip())
+                        if v > 0:
+                            return v, "{} posture".format(src)
+                    if "POOL_PARSE_FAIL" in line or "BOOT_FAIL" in line:
+                        break
+        log = os.path.join(ROOT, b, cell, "serve.log")
+        if os.path.isfile(log):
+            with open(log, encoding="utf-8", errors="replace") as fh:
+                m = POOL_RE.search(fh.read())
+            if m:
+                return int(m.group(1).replace(",", "")), \
+                    "{} serve.log".format(src)
+    return None, ""
+
+
+def cell_outcome(banks, cell):
+    """The cell's banked outcome.txt (first footer bank holding it)."""
+    for b in banks:
+        p = os.path.join(ROOT, b, cell, "outcome.txt")
+        if os.path.isfile(p):
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                return fh.read().strip()
+    return "MISSING"
+
+
+def reqlab(n):
+    """The generator's _reqlab."""
+    return "1 request" if n == 1 else "{} requests".format(n)
+
+
+def check_annex_section(slug, banks, cell, grid):
+    """The gemma reports' '## 128K annex' section: the posture table
+    (pool + source, contexts measured, cell outcome), the 131072-
+    token point table (per-face TTFT/per-user/agg + the t1.0 solo),
+    the capacity + interpretation sentences (fixed templates), and
+    the same-contexts both-boots table (merged-grid main columns vs
+    the annex cell's own faces) -- exact displayed strings."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    hm = re.search(r"## \d+K annex", text)
+    acell = ANNEX_CELLS.get(cell)
+    if not hm or not acell:
+        print("SKIP {}: no annex section".format(slug))
+        return 0
+    bad = nchk = 0
+    agrid = conc_grid(banks, acell)
+    actxs = sorted(agrid)
+    # posture table
+    rows = parse_md_table(text[hm.end():], "| Field | Value |")
+    if rows is None:
+        bad += fail("{}: annex posture table missing".format(slug))
+    else:
+        vals = {r[0]: r[1] for r in rows if len(r) >= 2}
+        apool, apool_src = pool_of_src(banks, acell)
+        want_pool = ("{:,} tokens ({})".format(apool, apool_src)
+                     if apool else "not parsed")
+        want_ctxs = ", ".join("{}K".format(c // 1024)
+                              for c in actxs) or "-"
+        want_out = cell_outcome(banks, acell)
+        for key, want in (("KV pool (annex boot)", want_pool),
+                          ("Contexts measured", want_ctxs),
+                          ("Cell outcome", want_out)):
+            if vals.get(key) != want:
+                bad += fail("{} annex posture: {} shows {!r}, artifacts "
+                            "say {!r}".format(slug, key, vals.get(key),
+                                              want))
+        nchk += 1
+        ok("{}: annex posture table traces".format(slug))
+    # the 131072-token point
+    pt = re.search(r"### The 131072-token point", text)
+    if pt:
+        prows = parse_md_table(text[pt.end():], "| Face (131K) |")
+        if prows is None:
+            bad += fail("{}: 131072-point table missing".format(slug))
+        else:
+            ng = agrid.get(131072, {})
+            exp = []
+            for n in sorted(ng):
+                d = ng[n]
+                exp.append([reqlab(n), ttft_str(d.get("ttft_mean_s"))
+                            if cok(d) else "-",
+                            "{:.1f}".format(d["per_user_mean_tps"])
+                            if cok(d) else "-",
+                            "{:.0f}".format(d["agg_tps_wall"])
+                            if cok(d) else "-"])
+            t1f = None
+            for b in banks:
+                p = os.path.join(ROOT, b, acell,
+                                 "p139_conc_{}_c131072_n1_t1.0.json"
+                                 .format(acell))
+                if os.path.isfile(p):
+                    t1f = load_json(p)
+                    break
+            if cok(t1f):
+                exp.append(["1 request (t1.0)",
+                            ttft_str(t1f["ttft_mean_s"]),
+                            "{:.1f}".format(t1f["per_user_mean_tps"]),
+                            "{:.0f}".format(t1f["agg_tps_wall"])])
+            got = [r for r in prows if r[0] and not set(r[0]) <= {"-"}]
+            if got != exp:
+                bad += fail("{}: 131072-point table shows {} rows, "
+                            "artifacts re-derive {} rows {}".format(
+                                slug, len(got), len(exp),
+                                "(mismatch)" if got[:1] == exp[:1]
+                                else "starting {!r} vs {!r}".format(
+                                    got[:1], exp[:1])))
+            else:
+                nchk += 1
+                ok("{}: annex 131072-point table traces ({} faces)"
+                   .format(slug, len(exp)))
+        # capacity + interpretation sentences (exact substrings)
+        cd = {n: d for n, d in agrid.get(131072, {}).items() if cok(d)}
+        cap128 = apool // (131072 + 664) if apool else None
+        if cap128 is not None:
+            want_cap = ("A full-length session occupies ctx + 664 tokens, "
+                        "so this boot holds **{} full-length sessions "
+                        "(pool {:,} // 131072 + 664)**; the sweep measured "
+                        "{} at 131072 — higher concurrencies exceed the "
+                        "pool by design and are banked as `KV_CAP` rows, "
+                        "not failures.".format(
+                            cap128, apool,
+                            " and ".join(reqlab(n) for n in sorted(cd))
+                            or "no green faces"))
+            if want_cap not in text:
+                bad += fail("{}: annex capacity sentence does not "
+                            "re-derive".format(slug))
+            else:
+                nchk += 1
+        d1 = cd.get(1)
+        if d1:
+            ref = agrid.get(32768, {}).get(1)
+            reftxt = ""
+            if cok(ref) and ref["per_user_mean_tps"] > 0:
+                reftxt = (" — {:.0f}% of the 32K figure; the cost of "
+                          "128K is KV residency and prefill, not "
+                          "decode".format(
+                              100 * d1["per_user_mean_tps"]
+                              / ref["per_user_mean_tps"]))
+            want_i = ("*Interpretation:* a single 128K request streams "
+                      "{:.1f} tok/s with a {} first-token wait{} — cold "
+                      "prefill of the whole prompt dominates; interactive "
+                      "turns on cached prefixes pay only the new tokens."
+                      .format(d1["per_user_mean_tps"],
+                              ttft_str(d1["ttft_mean_s"]), reftxt))
+            if want_i not in text:
+                bad += fail("{}: annex interpretation sentence does not "
+                            "re-derive".format(slug))
+            else:
+                nchk += 1
+    # same-contexts, both boots
+    sc = re.search(r"### Same contexts, both boots", text)
+    if sc:
+        srows = parse_md_table(text[sc.end():],
+                               "| Context | solo speed, maxlen 40960 |")
+        if srows is None:
+            bad += fail("{}: same-contexts table missing".format(slug))
+        else:
+            shared = [c for c in actxs if c in grid
+                      and any(cok(d) for d in grid[c].values())]
+            exp = []
+            for c in shared:
+                m1, a1 = grid[c].get(1), agrid[c].get(1)
+                m8, a8 = grid[c].get(8), agrid[c].get(8)
+                exp.append([c, "{:.1f}".format(m1["per_user_mean_tps"])
+                            if cok(m1) else "-",
+                            "{:.1f}".format(a1["per_user_mean_tps"])
+                            if cok(a1) else "-",
+                            ttft_str(m1["ttft_mean_s"]) if cok(m1) else "-",
+                            ttft_str(a1["ttft_mean_s"]) if cok(a1) else "-",
+                            "{:.1f}".format(m8["per_user_mean_tps"])
+                            if cok(m8) else "-",
+                            "{:.1f}".format(a8["per_user_mean_tps"])
+                            if cok(a8) else "-"])
+            got = [[int(r[0].split(" ")[0])] + r[1:]
+                   for r in srows if r[0].endswith("K)")]
+            if got != exp:
+                first = next((i for i, (g, e) in enumerate(zip(got, exp))
+                              if g != e), None)
+                bad += fail("{}: same-contexts table row {} shows {!r}, "
+                            "artifacts say {!r}".format(
+                                slug, first, got[first] if first is not None
+                                else got, exp[first] if first is not None
+                                else exp))
+            else:
+                nchk += 1
+                ok("{}: annex same-contexts table traces ({} rungs)"
+                   .format(slug, len(exp)))
+            pairs = [(grid[c].get(1), agrid[c].get(1)) for c in shared]
+            pairs = [(m["per_user_mean_tps"], a["per_user_mean_tps"])
+                     for m, a in pairs if cok(m) and cok(a)]
+            if pairs:
+                worst = max(abs(m - a) / max(m, 1e-9) for m, a in pairs)
+                want_ag = ("Two boots, one lane: the shared contexts agree "
+                           "within {:.0f}% on solo speed (worst relative "
+                           "delta) — the maxlen change costs nothing at "
+                           "short context; what it buys is the 128K point "
+                           "above.".format(100 * worst))
+                if want_ag not in text:
+                    bad += fail("{}: annex agreement sentence does not "
+                                "re-derive".format(slug))
+                else:
+                    nchk += 1
+    return bad
+
+
 def ttft_str_2(v):
     """The context-sweep's fixed 2-decimal TTFT form."""
     return "-" if v is None else "{:.2f}".format(v)
@@ -920,6 +1167,8 @@ def check_report(slug, cell):
     bad += check_conc_sweeps(slug, cell, grid)
     # temperature analysis (spec cells only; SKIP elsewhere)
     bad += check_temp_table(slug, tfaces)
+    # the gemma 128K-annex section (annex cells only)
+    bad += check_annex_section(slug, banks, cell, grid)
     # KV pool row (src names an r-tag, e.g. "r287 serve.log"; the
     # footer bank whose basename carries that tag owns the boot log)
     pm = re.search(r"\| KV pool \(this boot\) \| ([\d,]+) tokens "
