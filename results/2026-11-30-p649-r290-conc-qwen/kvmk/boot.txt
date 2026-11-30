@@ -1,0 +1,5 @@
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-cert31 id=ee29ca76c521 model=/models/qwen3.8-27b-fp8 (recreated from none)
+170f23466a5acf1ca7fd7fa4cae61d3b7c04773777cacb1a722863d75e6acc74
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert31 name=arc-r290 model=/models/qwen3.8-27b-fp8 served=qwen3.8-27b-fp8 quant=fp8 qcfg= graph=1 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 fp8=1 xgc=0 tmpl=__qwen_default__ rp=<qwen3> tp=<qwen3_coder> port=8000 15:06:25
+ARC_SERVE_KNOBS dtype=float16 kvdtype=mxk8v4 attn_fa2=1 15:06:25
+ARC_SERVE_SKIN family=qwen tmpl=__qwen_default__ rp=<none> tp=<none> 15:06:25

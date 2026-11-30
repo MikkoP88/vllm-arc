@@ -1,0 +1,44 @@
+{
+ "tag": "tq_k8v4_c1024_n1_t1.0",
+ "ctx": 1024,
+ "conc": 1,
+ "max_tokens": 600,
+ "model": "qwen3.8-27b-fp8",
+ "temperature": 1.0,
+ "n_ok": 1,
+ "n_fail": 0,
+ "requests": [
+  {
+   "slot": 0,
+   "error": null,
+   "ttft_s": 0.21211205900181085,
+   "total_s": 7.744751319987699,
+   "n_stream_chunks": 180,
+   "itl_ms_p50": 42.11051797028631,
+   "itl_ms_p90": 43.08492096606642,
+   "itl_ms_p99": 43.490338954143226
+  }
+ ],
+ "ttft_mean_s": 0.21211205900181085,
+ "ttft_max_s": 0.21211205900181085,
+ "per_user_tps": [
+  79.65
+ ],
+ "per_user_mean_tps": 79.6533564414275,
+ "per_user_min_tps": 79.6533564414275,
+ "agg_tps_wall": 77.47182255568575,
+ "wall_s": 7.744751319987699,
+ "pass": "cold",
+ "cache": {
+  "prefix_cache_queries": 351,
+  "prefix_cache_hits": 0,
+  "prompt_tokens": 351,
+  "prompt_tokens_cached": 0,
+  "external_queries": 351,
+  "external_hits": 0,
+  "request_success": 1,
+  "num_preempted": 0,
+  "stats_wait_s": 0.021,
+  "stats_flushed": true
+ }
+}
