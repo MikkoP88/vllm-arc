@@ -148,12 +148,22 @@ while [ $H -lt 1500 ]; do
     echo "R299_CONTAINER_ABSENT poll=$H"; break
   fi
   if docker exec $CNAME grep -q "Traceback (most recent call last)" /root/serve_full.log 2>/dev/null; then
-    echo "R299_TRACEBACK poll=$H"; docker exec $CNAME tail -25 /root/serve_full.log 2>/dev/null; break
+    echo "R299_TRACEBACK poll=$H"
+    # BANK THE FULL LOG while the container lives -- the worker's root-cause
+    # traceback sits ABOVE the EngineCore re-raise wrapper at the log's end
+    # (launch-1 lost it: tail-only + the EXIT-trap's docker rm destroyed it).
+    docker cp $CNAME:/root/serve_full.log $P/out/serve.log >/dev/null 2>&1 || true
+    docker exec $CNAME awk '/Traceback \(most recent call last\)/{f=1} f{print; n++} n>=45{exit}' \
+      /root/serve_full.log 2>/dev/null || true
+    echo "R299_TRACEBACK_TAIL (end of log):"
+    docker exec $CNAME tail -12 /root/serve_full.log 2>/dev/null || true
+    break
   fi
   sleep 3; H=$((H+1))
 done
 if [ -z "$HEALTH" ]; then
   echo "R299_HEALTH_FAIL (no $SERVED identity after $((H*3))s)"
+  docker cp $CNAME:/root/serve_full.log $P/out/serve.log >/dev/null 2>&1 || true
   docker exec $CNAME tail -25 /root/serve_full.log 2>/dev/null || true
   exit 4
 fi
