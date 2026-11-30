@@ -1433,19 +1433,24 @@ def config_block(cfg, date):
     lines.append("\nThe wrapper is the audited source of truth (banked posture echo: "
                  "`{}/posture.txt`). What it expands to:\n".format(cfg["cell"]))
     lines.append("```bash")
-    lines.append("# 1) container boot layer  [serve_arc_b70.sh:199-210]")
+    lines.append("# 1) container boot layer  [serve_arc_b70.sh:310-328]")
     lines.append("docker run -d --name arc-b70 \\")
+    lines.append("  --label arc_skin={} \\".format(
+        "<repo>/assets/chat_template_gemma4.jinja" if is_gemma
+        else "__qwen_default__"))
     lines.append("  --privileged --network host --ipc host \\")
     lines.append("  --shm-size 16g \\              # close-out F: 64 GB-RAM hosts")
     lines.append("  -v {}:/models/target:ro \\".format(words.get("ARC_MODEL", "/models/<model>")))
     if is_gemma:
         lines.append("  -v <repo>/assets/chat_template_gemma4.jinja:/root/chat_template_gemma4.jinja:ro \\")
-    lines.append("  -v ./neo_cache:/root/.neo_cache -v ./triton_cache:/root/.triton_cache \\")
-    lines.append("  -v ./inductor_cache:/root/.inductor_cache \\")
+    else:
+        lines.append("  -v <repo>/assets/chat_template_qwen38_high.jinja:/root/chat_template_qwen38_high.jinja:ro \\")
+    lines.append("  -v /root/build/neo_cache:/root/.neo_cache -v /root/build/triton_cache:/root/.triton_cache \\")
+    lines.append("  -v /root/build/inductor_cache:/root/.inductor_cache \\")
     lines.append("  -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \\")
     lines.append("  --entrypoint /bin/bash {} -c 'sleep infinity'".format(IMAGE))
     lines.append("")
-    lines.append("# 2) engine layer (docker exec)  [serve_arc_b70.sh:327-375]")
+    lines.append("# 2) engine layer (docker exec)  [serve_arc_b70.sh:472-547]")
     if is_gemma:
         lines.append("# gemma skin law (2026-11-28): the gemma boot carries ONLY the g3")
         lines.append("# template + empty parsers -- never a qwen template or parser (the")
@@ -1481,6 +1486,7 @@ def config_block(cfg, date):
         lines.append("  --chat-template /root/chat_template_gemma4.jinja \\")
     else:
         lines.append("  --reasoning-parser qwen3 --tool-call-parser qwen3_coder --enable-auto-tool-choice \\")
+        lines.append("  --chat-template /root/chat_template_qwen38_high.jinja \\   # OpenAI reasoning_effort compat")
     lines.append("  --no-disable-hybrid-kv-cache-manager \\")
     if lmc:
         lines.append("  --kv-transfer-config '{\"kv_connector\":\"LMCacheConnectorV1\","
@@ -2310,9 +2316,7 @@ def per_config_report(banks, out, cfg, date):
                      "exported by this engine version. The x-axis keeps the "
                      "canonical rung ladder up to the highest measured "
                      "context — an empty slot marks a rung the concurrency "
-                     "measurements skip (64K: only the solo face measured it "
-                     "on qwen; unmeasured entirely on the gemma boots); no "
-                     "stagger exists there.")
+                     "measurements skip; no stagger exists there.")
             L.append("")
             qmeas = {c for c in cctxs
                      if _conc_face_ok(conc.get(c, {}).get(1)) and any(
@@ -2381,9 +2385,8 @@ def per_config_report(banks, out, cfg, date):
                      "the engine-side device rate is higher — the client view "
                      "includes chunk drain and the decode-transition tail. "
                      "The single-request line spans **every measured "
-                     "context** (sweep plus solo faces — the sweep skipped "
-                     "64K); loaded lines cover the contexts the concurrency "
-                     "sweep measured.")
+                     "context** (sweep plus solo faces); loaded lines cover "
+                     "the contexts the concurrency sweep measured.")
             L.append("")
             rows = []
             pxd = _ctx_axis(fctxs)
@@ -2487,9 +2490,7 @@ def per_config_report(banks, out, cfg, date):
                      "efficiency at your target concurrency signals "
                      "headroom. The x-axis keeps the canonical rung ladder "
                      "up to the highest measured context — an empty slot "
-                     "marks a rung the concurrency measurements skip (64K: "
-                     "only the solo face measured it on qwen; unmeasured "
-                     "entirely on the gemma boots).")
+                     "marks a rung the concurrency measurements skip.")
             L.append("")
             emeas = {c for c in cctxs
                      if _conc_face_ok(conc.get(c, {}).get(1)) and
@@ -4477,8 +4478,8 @@ def methodology_report(banks, out, date):
          "logarithmic compression, no skipped middle labels), and the "
          "axis stops at the highest context actually measured — an "
          "unmeasured trailing context never occupies a slot. Where the "
-         "concurrency sweep skipped a context (64K on the qwen sweep) "
-         "the single-request line and its band edge are completed from "
+         "concurrency sweep skipped a context the single-request line "
+         "and its band edge are completed from "
          "that configuration's solo faces — the same single-request "
          "measurement on the same certified image; the loaded lines keep "
          "their measured points, and every line connects its measured "
@@ -4544,7 +4545,8 @@ def methodology_report(banks, out, date):
          "measuring prefill; and identical prompts across slots would "
          "corrupt the concurrency measurement. The flip side: all TTFT "
          "numbers here are worst-case cold prefill — production traffic "
-         "with prefix caching (LMCache, enabled in the certified posture) "
+         "with prefix caching (LMCache — enabled in the certified posture "
+         "on the weights lanes; the MX KV lanes certify LMC-free) "
          "pays TTFT only for new tokens.",
          "",
          "## Honest limits",
@@ -4790,14 +4792,16 @@ def index_report(banks, out, date):
           "acceptable · 25–50 fast · ≥ 50 very fast.",
           "- **TTFT**: < 0.5 s instant · 0.5–2 s responsive · 2–5 s "
           "noticeable · 5–10 s slow · > 10 s frustrating.",
-          "- **Concurrency**: r240b barrier-starts N simultaneous requests, "
+          "- **Concurrency**: the conc-completion battery (r290 qwen / "
+          "r288 gemma, cert31) barrier-starts N simultaneous requests, "
           "each a full cold prefill + 600 streamed tokens — the worst-case "
           "burst; sustained interactive user counts run well below request "
           "concurrency.",
-          "- Solo faces (r240): concurrency 1, 600 output tokens, "
-          "temperature 0.0 unless stated; unique per-face prompts (cold "
-          "prefill). MTP lanes add the 6-point temperature sweep; r240b adds "
-          "a t1.0 solo face per context on every config.",
+          "- Solo faces: the r287 completion bank (gold cold + warm twins, "
+          "cert31) — concurrency 1, 600 output tokens, temperature 0.0 "
+          "unless stated; unique per-face prompts (cold prefill). MTP "
+          "lanes add the 6-point temperature sweep (r240 bank); the "
+          "batteries add a t1.0 solo face per context on every config.",
           "- Hardware: 2x Arc Pro B70 (32 GB each, one card per socket, TP2), "
           "host 64 GB RAM; close-out F defaults (--shm-size 16g, 16 GB "
           "LMCache CPU tier)."]

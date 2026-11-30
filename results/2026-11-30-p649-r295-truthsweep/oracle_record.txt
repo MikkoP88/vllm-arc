@@ -1,0 +1,23 @@
+== r295 law-10 oracle record ==
+Date: 2026-11-30
+
+-- SCRATCH_EQ (post-landing): diff -rq .r295_scratch docs/reports --
+(zero lines: the landed tree is byte-identical to the scratch regen)
+
+-- the landed change set vs pre-fix HEAD (git diff --stat HEAD -- docs/reports) --
+ docs/reports/METHODOLOGY.md          |  4 ++--
+ docs/reports/README.md               |  4 ++--
+ docs/reports/charts/gw_agg8_ctx.svg  | 33 ---------------------------------
+ docs/reports/gemma-4-31b-fp8.md      | 24 +++++++++++++-----------
+ docs/reports/gemma-4-31b-mxfp4.md    | 24 +++++++++++++-----------
+ docs/reports/gemma-4-31b-mxfp8.md    | 24 +++++++++++++-----------
+ docs/reports/qwen3.8-27b-fp8-k0.md   | 17 ++++++++++-------
+ docs/reports/qwen3.8-27b-fp8-k3.md   | 17 ++++++++++-------
+ docs/reports/qwen3.8-27b-mxfp4-k0.md | 17 ++++++++++-------
+ docs/reports/qwen3.8-27b-mxfp4-k3.md | 17 ++++++++++-------
+ docs/reports/qwen3.8-27b-mxfp8-k0.md | 17 ++++++++++-------
+ docs/reports/qwen3.8-27b-mxfp8-k3.md | 17 ++++++++++-------
+ 12 files changed, 103 insertions(+), 112 deletions(-)
+
+-- truthcheck on the landed tree --
+R293_TRUTHCHECK_OK: 11 reports, every traced value re-derives from the banked artifacts
