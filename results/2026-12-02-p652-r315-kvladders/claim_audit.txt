@@ -1,0 +1,24 @@
+== r315 claim-audit evidence: every corrected claim against the banked artifacts ==
+
+== A. the falsified 'flat 0.79-0.81x' MX speed claim vs the r290 n1 faces ==
+kvm4 n1 solo ratio per rung (r290 bank): [(1, 0.892), (128, 0.528), (32, 0.708), (64, 0.661), (8, 0.825)]
+kvm8 n1 solo ratio per rung (r290 bank): [(1, 0.877), (128, 0.429), (32, 0.64), (64, 0.423), (8, 0.806)]
+kvmk n1 solo ratio per rung (r290 bank): [(1, 0.808), (128, 0.467), (32, 0.683), (64, 0.601), (8, 0.818)]
+derived range: 0.42-0.89  (shipped static claim was 'flat 0.79-0.81x')
+pool multiples vs qf3 398363: mxfp4 721994 -> 1.81x, mxfp8 386484 -> 0.97x, mxk8v4 504832 -> 1.27x
+derived pool range: 0.97-1.81  (static claim was '1.26-1.81x')
+
+== B. the FALSE 'servable at 16384' auto16 claim vs the banks ==
+-- r240b bank cells (in the generator argv):
+BOOT_FAIL
+21:| `BOOT_FAIL` (designed probes) | gkv_auto, gkv_auto16, gkv_e5m2 | by-design refusal banks (below) |
+112:- `gkv_auto16`: at maxlen 16384 — 6.9 GiB > 5.63 (probe posture).
+-- the p637b README passage (the engine's own capacity check):
+
+== C. the corrected derived sentence as shipped ==
+553:*Interpretation:* the MX lanes hold 0.42–0.89× the fp8 control's solo speed across the measured ladder — the ratio decays with context (the dequant cost grows with the cached prefix), so the menu trades a context-growing slice of speed for 0.97–1.81× the KV pool; a broken line is a banked engine-death face or the pool's KV_CAP point, never unmeasured coverage.
+33:- The two `gkv_*` cells are banked boot refusals by design: gemma fp8 +
+- The two `gkv_*` cells are banked boot refusals by design: gemma fp8 +
+  `--kv-cache-dtype auto` caps at ~13.3K ctx on B70 at GMU 0.8 (the
+  engine's own `_check_enough_kv_cache_memory`: 8.23 GiB KV needed for
+

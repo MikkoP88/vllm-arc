@@ -1,0 +1,15 @@
+== r315 law-10 behavior-preservation oracle ==
+Side A: OLD generator (git HEAD 7454ec0a state), flag-off regen
+Side B: NEW generator (r315 edits), flag-off regen
+argv: p139_report.py r287-complete r240-reports <OUT> r288-conc-gemma r290-conc-qwen r241-mxkv-lmcfree r240b-conc r240c-gemma128k 2026-11-30 (no P139_* flags)
+
+REGEN_RC side A = 0, side B = 0
+FILE COUNTS (verified EQUAL before trusting the diff, the r308b vacuity law): old=213 new=213
+diff -r sideA sideB -> exit 0, zero output bytes
+LAW10_DIFF_RC=0
+
+flagship md5 (the qwen kv-dtype report, side A / side B):
+side A  49ecb67ab37e3e7acb361ef9617622b8
+side B  49ecb67ab37e3e7acb361ef9617622b8   (identical -- the flagship byte-identical across the generator change)
+
+Interpretation: every r315 generator change is gated under P139_R287 -- the historical flag-off path is byte-preserved; the flag-on corpus is the only surface that changes.

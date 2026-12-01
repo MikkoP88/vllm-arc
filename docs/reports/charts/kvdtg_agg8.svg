@@ -1,33 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="880" height="470" fill="#ffffff"/>
-<text x="84" y="26" font-size="17" font-weight="600" fill="#101828">Aggregate throughput @ c8 by KV-cache dtype (gemma, 8K/32K)</text>
+<text x="84" y="26" font-size="17" font-weight="600" fill="#101828">Aggregate throughput @ c8 by KV-cache dtype (gemma, the banked rung ladder)</text>
 <line x1="84" y1="394.0" x2="816" y2="394.0" stroke="#f0f0f0" stroke-width="1"/>
 <text x="76" y="398.0" font-size="11" fill="#667085" text-anchor="end">0</text>
-<line x1="84" y1="325.5" x2="816" y2="325.5" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="329.5" font-size="11" fill="#667085" text-anchor="end">10</text>
-<line x1="84" y1="257.0" x2="816" y2="257.0" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="261.0" font-size="11" fill="#667085" text-anchor="end">20</text>
-<line x1="84" y1="188.5" x2="816" y2="188.5" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="192.5" font-size="11" fill="#667085" text-anchor="end">30</text>
-<line x1="84" y1="120.0" x2="816" y2="120.0" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="124.0" font-size="11" fill="#667085" text-anchor="end">40</text>
-<line x1="84" y1="51.5" x2="816" y2="51.5" stroke="#f0f0f0" stroke-width="1"/>
-<text x="76" y="55.5" font-size="11" fill="#667085" text-anchor="end">50</text>
+<line x1="84" y1="311.8" x2="816" y2="311.8" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="315.8" font-size="11" fill="#667085" text-anchor="end">50</text>
+<line x1="84" y1="229.7" x2="816" y2="229.7" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="233.7" font-size="11" fill="#667085" text-anchor="end">100</text>
+<line x1="84" y1="147.5" x2="816" y2="147.5" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="151.5" font-size="11" fill="#667085" text-anchor="end">150</text>
+<line x1="84" y1="65.3" x2="816" y2="65.3" stroke="#f0f0f0" stroke-width="1"/>
+<text x="76" y="69.3" font-size="11" fill="#667085" text-anchor="end">200</text>
+<rect x="103.1" y="99.2" width="13.6" height="294.8" fill="#2563eb" rx="2"/>
+<text x="109.9" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">179</text>
 <text x="145.0" y="412" font-size="11.5" fill="#475467" text-anchor="middle">fp8_e4m3</text>
 <text x="267.0" y="412" font-size="11.5" fill="#475467" text-anchor="middle">auto</text>
-<rect x="357.0" y="99.2" width="30.0" height="294.8" fill="#2563eb" rx="2"/>
-<text x="372.0" y="93.2" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">43</text>
+<rect x="347.1" y="183.7" width="13.6" height="210.3" fill="#2563eb" rx="2"/>
+<text x="353.9" y="177.7" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">128</text>
+<rect x="364.6" y="323.3" width="13.6" height="70.7" fill="#dc2626" rx="2"/>
+<text x="371.4" y="317.3" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">43</text>
 <text x="389.0" y="412" font-size="11.5" fill="#475467" text-anchor="middle">mxfp4</text>
-<rect x="479.0" y="122.8" width="30.0" height="271.2" fill="#2563eb" rx="2"/>
-<text x="494.0" y="116.8" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">40</text>
+<rect x="469.1" y="190.7" width="13.6" height="203.3" fill="#2563eb" rx="2"/>
+<text x="475.9" y="184.7" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">124</text>
+<rect x="486.6" y="328.9" width="13.6" height="65.1" fill="#dc2626" rx="2"/>
+<text x="493.4" y="322.9" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">40</text>
 <text x="511.0" y="412" font-size="11.5" fill="#475467" text-anchor="middle">mxfp8</text>
-<rect x="601.0" y="151.6" width="30.0" height="242.4" fill="#2563eb" rx="2"/>
-<text x="616.0" y="145.6" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">35</text>
+<rect x="591.1" y="197.5" width="13.6" height="196.5" fill="#2563eb" rx="2"/>
+<text x="597.9" y="191.5" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="600">120</text>
+<rect x="608.6" y="335.8" width="13.6" height="58.2" fill="#dc2626" rx="2"/>
+<text x="615.4" y="329.8" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">35</text>
 <text x="633.0" y="412" font-size="11.5" fill="#475467" text-anchor="middle">mxk8v4</text>
 <text x="755.0" y="412" font-size="11.5" fill="#475467" text-anchor="middle">fp8_e5m2</text>
 <rect x="84" y="420" width="12" height="12" fill="#2563eb" rx="2"/>
-<text x="101" y="430" font-size="11.5" fill="#1d2939">8K ctx</text>
+<text x="101" y="430" font-size="11.5" fill="#1d2939">1K ctx</text>
 <rect x="171" y="420" width="12" height="12" fill="#dc2626" rx="2"/>
-<text x="188" y="430" font-size="11.5" fill="#1d2939">32K ctx</text>
+<text x="188" y="430" font-size="11.5" fill="#1d2939">8K ctx</text>
+<rect x="258" y="420" width="12" height="12" fill="#059669" rx="2"/>
+<text x="275" y="430" font-size="11.5" fill="#1d2939">32K ctx</text>
+<rect x="352" y="420" width="12" height="12" fill="#9333ea" rx="2"/>
+<text x="369" y="430" font-size="11.5" fill="#1d2939">64K ctx</text>
+<rect x="447" y="420" width="12" height="12" fill="#ea580c" rx="2"/>
+<text x="464" y="430" font-size="11.5" fill="#1d2939">128K ctx</text>
 <text x="450" y="458" font-size="12.5" fill="#475467" text-anchor="middle">Aggregate @ c8 (tok/s)</text>
 </svg>
