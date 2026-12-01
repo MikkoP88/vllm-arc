@@ -1,0 +1,92 @@
+R303_BEGIN 2026-12-01T09:30:19Z image=vllm-arc:v0.30.0-b70-cert32 bank=/root/build/p649/r303_t1census postures=[fpc ctrl]
+=== [fpc] boot 09:30:36 extra=[ARC_FP8_CONT=1] ===
+HEALTH_OK_fpc 09:41:05
+act_route_lines=1
+act_impl_lines=1
+mx_backend_lines=0
+lmcache_lines=7
+tracebacks=0
+P303_SRC_MD5_OK e452d0cee4016d1d8fef5fbb59a9ce4c
+P303_T0 essay sha=e302eafd17e8 want=e302eafd17e8 pin=OK garble=[] finish=stop chars=4152
+P303_T1P essay sha_a=7dd0dc1c446f sha_b=7dd0dc1c446f want=7dd0dc1c446f pin=OK seed_identical=True garble_a=[] finish=stop chars=3157
+P303_T0 code sha=21cedb008f9a want=a7d34c8b1646 pin=MISMATCH garble=[] finish=stop chars=2237
+P303_T1P code sha_a=4335220e2611 sha_b=4335220e2611 want=dcd30e997792 pin=MISMATCH seed_identical=True garble_a=[] finish=length chars=2774
+P303_T0 multi sha=49b9cc78f32d want=57278a5db648 pin=MISMATCH garble=[] finish=stop chars=524
+P303_T1P multi sha_a=998d6ba98aa4 sha_b=998d6ba98aa4 want=bd5ab831ec77 pin=MISMATCH seed_identical=True garble_a=[] finish=stop chars=1026
+P303_T0 simple sha=84efc84cc142 want=84efc84cc142 pin=OK garble=[] finish=stop chars=1510
+P303_T1P simple sha_a=b74924c4a80b sha_b=b74924c4a80b want=b74924c4a80b pin=OK seed_identical=True garble_a=[] finish=stop chars=1379
+P303_WIN_CENSUS posture=fpc hot_windows=0 max_count=0
+P303_BASE_RATE posture=fpc n=12 reploop_hits=0 reploop_seeds=[]
+P303_DONE posture=fpc fails=4 banked=census_fpc.json
+CENSUS_FAIL[fpc]: probe fails=4 (pins or determinism; bank the capture anyway -- investigate)
+=== [fpc] done 09:44:37 ===
+=== [ctrl] boot 09:44:37 extra=[] ===
+HEALTH_OK_ctrl 09:55:06
+act_route_lines=0
+act_impl_lines=0
+mx_backend_lines=0
+lmcache_lines=7
+tracebacks=0
+P303_SRC_MD5_OK e452d0cee4016d1d8fef5fbb59a9ce4c
+P303_T0 essay sha=e89e81675ae1 want=- pin=SKIP garble=[] finish=stop chars=3738
+P303_T1P essay sha_a=6733c72afd17 sha_b=6733c72afd17 want=- pin=SKIP seed_identical=True garble_a=[] finish=length chars=4215
+P303_T0 code sha=75ed81ebcf44 want=- pin=SKIP garble=[] finish=stop chars=2717
+P303_T1P code sha_a=ef4ced994df7 sha_b=ef4ced994df7 want=- pin=SKIP seed_identical=True garble_a=[] finish=length chars=3024
+P303_T0 multi sha=41338d3d088a want=- pin=SKIP garble=[] finish=stop chars=529
+P303_T1P multi sha_a=d7c82d86008d sha_b=d7c82d86008d want=- pin=SKIP seed_identical=True garble_a=[] finish=stop chars=918
+P303_T0 simple sha=84efc84cc142 want=- pin=SKIP garble=[] finish=stop chars=1510
+P303_T1P simple sha_a=b74924c4a80b sha_b=b74924c4a80b want=- pin=SKIP seed_identical=True garble_a=[] finish=stop chars=1379
+P303_WIN_CENSUS posture=ctrl hot_windows=0 max_count=0
+P303_BASE_RATE posture=ctrl n=12 reploop_hits=2 reploop_seeds=[7003, 7009]
+P303_DONE posture=ctrl fails=0 banked=census_ctrl.json
+CENSUS_PINS_OK[ctrl]: every pin + determinism check green (the census reads the banked bytes)
+=== [ctrl] done 09:58:52 ===
+--- census[fpc]:
+P303_T0 essay sha=e302eafd17e8 want=e302eafd17e8 pin=OK garble=[] finish=stop chars=4152
+P303_T1P essay sha_a=7dd0dc1c446f sha_b=7dd0dc1c446f want=7dd0dc1c446f pin=OK seed_identical=True garble_a=[] finish=stop chars=3157
+P303_T0 code sha=21cedb008f9a want=a7d34c8b1646 pin=MISMATCH garble=[] finish=stop chars=2237
+P303_T1P code sha_a=4335220e2611 sha_b=4335220e2611 want=dcd30e997792 pin=MISMATCH seed_identical=True garble_a=[] finish=length chars=2774
+P303_T0 multi sha=49b9cc78f32d want=57278a5db648 pin=MISMATCH garble=[] finish=stop chars=524
+P303_T1P multi sha_a=998d6ba98aa4 sha_b=998d6ba98aa4 want=bd5ab831ec77 pin=MISMATCH seed_identical=True garble_a=[] finish=stop chars=1026
+P303_T0 simple sha=84efc84cc142 want=84efc84cc142 pin=OK garble=[] finish=stop chars=1510
+P303_T1P simple sha_a=b74924c4a80b sha_b=b74924c4a80b want=b74924c4a80b pin=OK seed_identical=True garble_a=[] finish=stop chars=1379
+P303_BASE seed=1234 sha=4335220e2611 garble=[]
+P303_BASE seed=7001 sha=f74cf9a993ee garble=[]
+P303_BASE seed=7002 sha=daa4e265df9a garble=[]
+P303_BASE seed=7003 sha=3835874a4293 garble=[]
+P303_BASE seed=7004 sha=339356556bb9 garble=[]
+P303_BASE seed=7005 sha=86ed0091b000 garble=[]
+P303_BASE seed=7006 sha=9a55b7b992e2 garble=[]
+P303_BASE seed=7007 sha=66932e8218c3 garble=[]
+P303_BASE seed=7008 sha=bdbacc0e8551 garble=[]
+P303_BASE seed=7009 sha=9897362908ff garble=[]
+P303_BASE seed=7010 sha=a9436a76c74e garble=[]
+P303_BASE seed=7011 sha=e3a26d2242e1 garble=[]
+--- census[ctrl]:
+P303_T0 essay sha=e89e81675ae1 want=- pin=SKIP garble=[] finish=stop chars=3738
+P303_T1P essay sha_a=6733c72afd17 sha_b=6733c72afd17 want=- pin=SKIP seed_identical=True garble_a=[] finish=length chars=4215
+P303_T0 code sha=75ed81ebcf44 want=- pin=SKIP garble=[] finish=stop chars=2717
+P303_T1P code sha_a=ef4ced994df7 sha_b=ef4ced994df7 want=- pin=SKIP seed_identical=True garble_a=[] finish=length chars=3024
+P303_T0 multi sha=41338d3d088a want=- pin=SKIP garble=[] finish=stop chars=529
+P303_T1P multi sha_a=d7c82d86008d sha_b=d7c82d86008d want=- pin=SKIP seed_identical=True garble_a=[] finish=stop chars=918
+P303_T0 simple sha=84efc84cc142 want=- pin=SKIP garble=[] finish=stop chars=1510
+P303_T1P simple sha_a=b74924c4a80b sha_b=b74924c4a80b want=- pin=SKIP seed_identical=True garble_a=[] finish=stop chars=1379
+P303_BASE seed=1234 sha=ef4ced994df7 garble=[]
+P303_BASE seed=7001 sha=27dbeeba2829 garble=[]
+P303_BASE seed=7002 sha=48a8eb8f4f06 garble=[]
+P303_BASE seed=7003 sha=81c0000718a9 garble=['REP-LOOP']
+P303_BASE seed=7004 sha=ac06a673ad10 garble=[]
+P303_BASE seed=7005 sha=b882a7a99ea0 garble=[]
+P303_BASE seed=7006 sha=2b0802c1eb49 garble=[]
+P303_BASE seed=7007 sha=70987adf0d6c garble=[]
+P303_BASE seed=7008 sha=483bd702b71f garble=[]
+P303_BASE seed=7009 sha=88f76cfca205 garble=['REP-LOOP']
+P303_BASE seed=7010 sha=317c1450da2d garble=[]
+P303_BASE seed=7011 sha=011d667f5ce2 garble=[]
+R303_DONE rc=1 2026-12-01T09:58:52Z bank=/root/build/p649/r303_t1census (evidence banked; classification = the next rung)
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-01T09:58:59Z log=/root/build/logs/w14_restore_20261201_095852/w14_serve_only.out
+W14_HEALTH_OK 2026-12-01T10:03:19Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261201_095852
+W14_RESTORE rc=0 2026-12-01T10:03:26Z log=/root/build/logs/w14_restore_r303.log
