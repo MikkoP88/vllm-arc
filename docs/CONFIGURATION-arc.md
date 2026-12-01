@@ -10,8 +10,8 @@ complete control surface + naming map); test definitions in
 
 | Item | Value |
 |---|---|
-| Image | `vllm-arc:v0.30.0-b70-cert31` — **the certified release**, tag `rel/v0.30.0-b70-cert31` (fork_sha e6d87de9: the r278 windowed-Triton MX-KV fix — `mx_kv/triton_mx_decode.py` d02d703e + `mx_kv/engine.py` 59ceed49, the Triton decode kernels carry the flash window law `WINDOW` and BOTH windowed engine sites reroute to `mx_decode` with `sliding_window=`; layered over cert30 = the r269 both-pool page fix, cert29 = the build34 arc7mx wheel with page-128 gemma geometry + the P-D LMCache×MX boot gate + the P-H2 packed-row interop fix; installed `.so` md5s asserted in-image — `libattn_kernels_xe_2` c20ca755…, `_vllm_fa2_C` 046e915e…, `libmqa_logits` 190e261e…; **certified KV-dtype decode posture on BOTH models**: `ARC_KVDTYPE={mxfp8,mxfp4,mxk8v4}` + `ARC_MXKV_NATIVE=1` — qwen (record, r234: mxfp4 five-face ITL 43.4/45.2/48.5/52.2/58.1 ms at 2/4/8/16/32K, fp8 ctrl 40.4/41.1/42.5) AND gemma (both MX-KV decode defects fixed; r280 battery: disc red=0 24/24 cells, LP_NAN=0, all three lanes GREEN under the g3 skin); all MX lanes LMCache-free — the combination is structurally refused by the engine (`ARC_LMC_MX_REFUSED`), ctrl keeps LMC-on; evidence `results/2026-11-29-p647-cert31-battery-r280/` + the record legs; **recommended weights-quant decode posture (serve-line choice)**: `ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_QUANTCFG='{"ignore":["*visual*","*linear_attn*","mtp.fc"]}' ARC_GMU=0.85 ARC_SPEC=3 ARC_FP8=0` = **103.3 tok/s @ 8K**, the best online-quant lane — MTP k3, the certified overall-best depth; deeper drafts measured and dropped, decision record in the CHANGELOG). Prior certified images (wheel shas, Dockerfile asserts, gate evidence): [`../CHANGELOG.md`](../CHANGELOG.md) |
-| Manifest | `/etc/vllm-arc/IMAGE_MANIFEST` inside the image — fork SHA of record, wheel pins, dependency closure (`lmcache_closure=`), build host, and one description + `cert<N>_fork_sha` (+ wheel-sha/built) row set per release layered on it (current stamp: `cert31_fork_sha=e6d87de957b6d6c0eb8d942123b7ac6da619a308`). The per-cert row inventory: [`../CHANGELOG.md`](../CHANGELOG.md) |
+| Image | `vllm-arc:v0.30.0-b70-cert32` — **the certified release**, tag `rel/v0.30.0-b70-cert32` (fork_sha 39302ee1: the r299 **fp8-KV continuation override** — `patches/fp8_cont.py` (NEW: `Fp8ContAttentionBackend`/`Fp8ContAttentionImpl` subclassing the wheel FlashAttention backend; on the r298-proven continuation shape only — single-seq chunked prefill, plain causal, window-free, q_len ≥ 128 — it dequant-gathers the cached paged-fp8 prefix into fp16 via the engine's own view chain, rank-safe out-of-kernel `_descale`, concatenates the raw live chunk, dense-varlen flash `fa_version=2`; first chunk skips the pool read; decode + non-continuation calls inherit the wheel) + `platform.py` routing fp8 to it ONLY under `ARC_FP8_CONT=1` (default = pristine wheel routing = cert31 behavior byte-for-byte); TTFT −23.3 % at 131072, prefill quadratic b 2.9184e-9 → 1.6140e-9 (ratio 0.55 vs the MX class); everything inherited verbatim from cert31 — the r278 windowed-Triton MX-KV fix (`mx_kv/triton_mx_decode.py` d02d703e + `mx_kv/engine.py` 59ceed49), cert30 = the r269 both-pool page fix, cert29 = the build34 arc7mx wheel with page-128 gemma geometry + the P-D LMCache×MX boot gate + the P-H2 packed-row interop fix; installed `.so` md5s asserted in-image — `libattn_kernels_xe_2` c20ca755…, `_vllm_fa2_C` 046e915e…, `libmqa_logits` 190e261e…; **certified KV-dtype decode posture on BOTH models**: `ARC_KVDTYPE={mxfp8,mxfp4,mxk8v4}` + `ARC_MXKV_NATIVE=1` — qwen (record, r234: mxfp4 five-face ITL 43.4/45.2/48.5/52.2/58.1 ms at 2/4/8/16/32K, fp8 ctrl 40.4/41.1/42.5) AND gemma (both MX-KV decode defects fixed; r280 battery: disc red=0 24/24 cells, LP_NAN=0, all three lanes GREEN under the g3 skin); all MX lanes LMCache-free — the combination is structurally refused by the engine (`ARC_LMC_MX_REFUSED`), ctrl keeps LMC-on; evidence `results/2026-12-01-p649-cert32-battery-r301/` (the cut-image twelve-leg battery) + `results/2026-12-01-p649-r303-t1census/` + `results/2026-12-01-p649-r304-amended-replay/` + the record legs; **recommended weights-quant decode posture (serve-line choice)**: `ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 ARC_QUANTCFG='{"ignore":["*visual*","*linear_attn*","mtp.fc"]}' ARC_GMU=0.85 ARC_SPEC=3 ARC_FP8=0` = **103.3 tok/s @ 8K**, the best online-quant lane — MTP k3, the certified overall-best depth; deeper drafts measured and dropped, decision record in the CHANGELOG). Prior certified images (wheel shas, Dockerfile asserts, gate evidence): [`../CHANGELOG.md`](../CHANGELOG.md) |
+| Manifest | `/etc/vllm-arc/IMAGE_MANIFEST` inside the image — fork SHA of record, wheel pins, dependency closure (`lmcache_closure=`), build host, and one description + `cert<N>_fork_sha` (+ wheel-sha/built) row set per release layered on it (current stamp: `cert32_fork_sha=39302ee15879b9b2a3c9ab860a22277f82cb751f`). The per-cert row inventory: [`../CHANGELOG.md`](../CHANGELOG.md) |
 | Base | upstream vllm-gaudi v0.30.0 + pinned wheels (vllm 0.30.0+xpu, triton 3.7.2+xpu, lmcache 0.5.6+arc1; `vllm_xpu_kernels` 0.1.14.1 base, overlaid by the certified arc wheels — current `+arc7mx` build34 for cert29–cert31, lineage + md5s in `external_patches/wheels.pins.md5`) |
 
 Superseded images: every prior certified image is superseded by
@@ -46,7 +46,7 @@ docker run -d --name arc-test \
   -v /root/build/inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 \
   -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
+  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert32 -c 'sleep infinity'
 ```
 
 These are the validated boot bytes (rig `r46t_campaign.sh:54-63`,
@@ -543,7 +543,7 @@ Boot = the same uniform interface; three knobs route a non-default
 model (host dir, served name, quant flag):
 
 ```bash
-ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 \
+ARC_IMAGE=vllm-arc:v0.30.0-b70-cert32 \
   ARC_MODEL=/models/qwen3.8-27b-quark-awq-mxfp4 \
   ARC_SERVED=qwen3.8-27b-quark-awq-mxfp4 \
   ARC_QUANT= \
@@ -611,6 +611,21 @@ the tightest identity record, and the TQ spec-verify fix never engages
 (the hooked module is not imported — control-proven,
 `fix-engaged-on-fp8=0`). Choose it unless KV capacity is the binding
 constraint. Records: PERFORMANCE-arc "Current certified image".
+
+**Opt-in continuation override (cert32, `ARC_FP8_CONT=1`)**: on this
+default `fp8_e4m3` lane, the serve-line env `ARC_FP8_CONT=1` routes
+prefill continuations to the r299 override — on the r298-proven
+continuation shape only (single-seq chunked prefill, plain causal,
+window-free, q_len ≥ 128) it dequant-gathers the cached paged-fp8
+prefix into an fp16 workspace and runs the dense-varlen flash; decode
+and every non-continuation call inherit the wheel untouched. TTFT
+**−23.3 % at 131072** (98.29 → 75.42 s; the cut image's fpc leg
+re-reads 75.36 s), prefill quadratic b 2.9184e-9 → 1.6140e-9 (ratio
+0.55 vs the MX class); corruption face green on both override data
+paths. **Default-silent**: unset = the pristine wheel routing,
+cert31 behavior byte-for-byte — the certified default posture above
+is unchanged. Knob contract: [`envs.md`](envs.md) `ARC_FP8_CONT`;
+record: PERFORMANCE-arc "Current certified image".
 
 ### What each TurboQuant preset buys and costs
 
@@ -735,7 +750,7 @@ The certified line on the uniform boot interface (no image change, no
 CLI edit — the env states the default explicitly):
 
 ```bash
-ARC_SPEC_METHOD=probabilistic ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 \
+ARC_SPEC_METHOD=probabilistic ARC_IMAGE=vllm-arc:v0.30.0-b70-cert32 \
   ARC_GRAPH=1 ARC_SPEC=3 bash /root/build/serve_arc_b70.sh
 # appends "draft_sample_method":"probabilistic" to --speculative-config
 # (this is also the DEFAULT when ARC_SPEC_METHOD is unset;

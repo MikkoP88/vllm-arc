@@ -7,7 +7,7 @@ evidence lives. The detailed per-release entries (full change lists,
 fork SHAs, wheel pins, gate numbers) are in
 [`../CHANGELOG.md`](../CHANGELOG.md); superseded doc content is
 archived per-doc under [`history/`](history/). The current certified
-release is **`rel/v0.30.0-b70-cert31`** (`vllm-arc:v0.30.0-b70-cert31`).
+release is **`rel/v0.30.0-b70-cert32`** (`vllm-arc:v0.30.0-b70-cert32`).
 
 Every release below is based on upstream vllm-gaudi **v0.30.0** with
 the pinned wheel stack (`tools/wheel_guard.sh`; per-release wheel shas
@@ -19,9 +19,58 @@ in the upstream per-version detail files
 
 ---
 
+## rel/v0.30.0-b70-cert32 — P6.49: the fp8-KV continuation override — the fp8-KV lane's prefill quadratic halved, opt-in (2026-12-01)
+
+Current certified release. cert31 content + the r299 in-tree landing
+(PR #260, content commit 39302ee1): the **fp8-KV continuation
+override** — the r296→r298 evidence arc (the fp8-KV prefill quadratic
+was 2× the MX class, ALL of it the in-kernel fp8 dtype path of the
+paged-fp8 flash walk, conversion-bound per the Xe2 no-native-FP8-dot
+law) closed by an opt-in backend: `patches/fp8_cont.py`
+(`Fp8ContAttentionBackend`/`Fp8ContAttentionImpl`, subclassing the
+wheel FlashAttention backend) + `platform.py` routing fp8-KV to it
+ONLY under `ARC_FP8_CONT=1` (default = pristine wheel routing =
+cert31 behavior byte-for-byte). On the r298-proven continuation shape
+only (single-seq chunked prefill, plain causal, window-free, q_len ≥
+128, no padding/cascade/mm-prefix/rswa), it dequant-gathers the cached
+paged-fp8 prefix into a fp16 workspace via the engine's own view chain
+(rank-safe out-of-kernel `_descale`), concatenates the raw live chunk,
+and runs the dense-varlen flash in the r298 byte-exact form
+(`fa_version=2`); the first chunk skips the pool read; decode and
+every non-continuation call inherit the wheel untouched.
+
+**For the user**: `ARC_KVDTYPE=fp8_e4m3` (the certified incumbent
+lane) + `ARC_FP8_CONT=1` (opt-in) buys TTFT **−23.3 % at 131072**
+(98.29 → 75.42 s; −16.1 % at 65536, −8.7 % at 32768, −2.9 % at 8192;
+r299 two independent boots; the cut-image fpc leg re-reads 75.36),
+prefill quadratic b 2.9184e-9 → 1.6140e-9 (ratio 0.55 vs the MX class
+1.47–1.53e-9), decode unchanged; the codeword corruption face proves
+BOTH override data paths (cached-prefix dequant-gather + final-chunk
+live rows). The r301 twelve-leg battery (the r280 eleven + the fpc
+validation cell): the inherited lanes GREEN on the cut image
+(default-silent delta; disc red=0, LP_NAN=0, T1_SEED PASS, garbage
+15/15, kernel health 0) and the fpc leg gates both activation census
+lines + the codeword face + a 131072 TTFT face on the cut image. The
+battery's single sampled-text T1 flag was classified KNOWN-CLASS on the
+r303 census evidence (base rate NOT elevated on the override lane:
+fpc 0/12 vs default 2/12; coherent-enumeration trip-mode; the cert6-era
+DEFAULT-lane precedent) and dispositioned by the r304 amended-verdict
+replay: `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`. Manifest
+`cert32_fork_sha=39302ee15879b9b2a3c9ab860a22277f82cb751f` (the PR
+#260 squash; close-out commits are docs/banks only). Evidence:
+`results/2026-11-30-p649-r296-burst-analysis/`,
+`results/2026-11-30-p649-r297-prefill-path-read/`,
+`results/2026-11-30-p649-r298-kernel-probe/`,
+`results/2026-12-01-p649-r299-fp8cont/`,
+`results/2026-12-01-p649-cert32-battery-r301/`,
+`results/2026-12-01-p649-r303-t1census/`,
+`results/2026-12-01-p649-r304-amended-replay/`.
+
+---
+
 ## rel/v0.30.0-b70-cert31 — P6.47: both gemma MX-KV defects closed; the MX KV lane certified on both models (2026-11-29)
 
-Current certified release. cert28 content + the cert29/cert30/cert31
+Superseded by cert32 (2026-12-01). cert28 content + the cert29/cert30/cert31
 ladder (the interim images were candidates; their content is folded
 here): the arc7mx **build34 page-128 wheel** (r245a — page-128
 admission at gemma's hd512 full-attention geometry; three installed

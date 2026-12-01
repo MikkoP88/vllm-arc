@@ -2,13 +2,14 @@
 
 Migration addendum banked at P5 close-out (2026-10-30) per the banking
 law; identities re-pointed at each certification close-out — currently
-**cert31 (2026-11-29, the r278 windowed-Triton MX-KV fix: both gemma
-MX-KV decode defects closed, both models certified on all three MX
-lanes)**. Every prior cert's content, wheels, fork SHAs,
+**cert32 (2026-12-01, the r299 fp8-KV continuation override: the
+opt-in long-context prefill headroom close, default posture
+byte-identical to cert31 — zero wheel/engine-kernel bytes changed)**.
+Every prior cert's content, wheels, fork SHAs,
 gate evidence, and migration notes live in
 [`../CHANGELOG.md`](../CHANGELOG.md). Target: serve
 **qwen3.8-27b-fp8** (dense hybrid-GDN, **MTP k3 recommended** — the
-real-world campaign of record) on `vllm-arc:v0.30.0-b70-cert31`,
+real-world campaign of record) on `vllm-arc:v0.30.0-b70-cert32`,
 replacing the W14 incumbent (`radiance-test`, flash-next k3) as the
 rig's serving stack. Everything below is rig-proven.
 
@@ -16,10 +17,10 @@ rig's serving stack. Everything below is rig-proven.
 
 | item | value |
 |---|---|
-| image | `vllm-arc:v0.30.0-b70-cert31` (arc7mx build34 — the r245a page-128 wheel: `vllm_xpu_kernels-0.1.14.1+arc7mx` md5 `95451e404b463d9d6efa4bd4a4939b26` BAKED, installed `.so` md5s `c20ca75550f29513a0f73b70ebb1243a`/`046e915ebce0eb33a37832377f8c2aed`/`190e261edc79b3b497d8d8e801e65757` asserted in-image; cert31 content = cert30 + the two-file `vllm_gaudi` delta of the r278 windowed-Triton MX-KV fix — `mx_kv/triton_mx_decode.py` d02d703e (the Triton decode kernels carry the flash window law `WINDOW`) + `mx_kv/engine.py` 59ceed49 (BOTH windowed engine sites reroute to `mx_decode` with `sliding_window=`); certified native MX posture on all three lanes on BOTH models (gemma MX-KV defects closed by the cert30 page-64 walk fix + this reroute); MX lanes LMCache-free — the combination structurally refused by the engine (`ARC_LMC_MX_REFUSED`), ctrl LMC-on; built via the cert31 bake (`tools/ar/r279_build_cert31.sh` — inline Dockerfile on the cert30 base) with build-time asserts + `IMAGE_MANIFEST` rows incl. `cert31_fork_sha`; gate evidence `results/2026-11-29-p647-cert31-battery-r280/` + `results/2026-11-29-p647-r283-amended/`). Prior images, wheel shas, and Dockerfile asserts: [`../CHANGELOG.md`](../CHANGELOG.md) |
-| fork SHA baked | cert31 build commit per the image's `IMAGE_MANIFEST` (`cert31_fork_sha=e6d87de957b6d6c0eb8d942123b7ac6da619a308` = the PR #217 r278 in-tree landing — the commit the image was built and gated from; verify: `docker run --rm --entrypoint cat vllm-arc:v0.30.0-b70-cert31 /etc/vllm-arc/IMAGE_MANIFEST`). The annotated tag `rel/v0.30.0-b70-cert31` points at the cert31 close-out merge (docs + banks only, zero engine bytes — both SHAs documented in the CHANGELOG entry). Full per-cert SHA chain: [`../CHANGELOG.md`](../CHANGELOG.md) |
-| validation image | `vllm-arc:v0.30.0-b70-cert31` itself — r280 full eleven-leg battery (gref/m8g/m4g/mkg/g0/compare/ctrl/m8q/m4q/mkq/lmc; disc red=0 on 24/24 cells t0_clean=True on all three gemma lanes, LP_NAN=0, T1_SEED PASS, garbage 15/15, kernel health 0) with the r283 amended comparative verdict replayed on the same banked evidence (`R264_CERT_PRECONDITION ... gate_fail=0 -> CERT_CUT_ALLOWED`); the MX record legs (r234 ITL five-face) certified on the same wheel lineage. Offline replay lineage: r225t 12/12 + r226a 8/8 (mxk8v4) + r229 mxfp8 8/8 + mxfp4 8/8 + r245a page-128 oracle 40 faces; evidence `results/2026-11-29-p647-cert31-battery-r280/` + `results/2026-11-29-p647-r283-amended/` |
-| canonical serve script | rig `/root/build/serve_arc_b70.sh` (the uniform boot interface; carries the **25-var chain** incl. `LMCACHE_TRACK_USAGE=false`; run with `ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_GRAPH=1 ARC_SPEC=3`; lane knobs — **`ARC_KVDTYPE`** kv-cache dtype pass-through, default `fp8_e4m3` (`fp8` ≈ incumbent; `auto` (fp16 KV) refuses at maxlen 262144 but serves at 131072; `turboquant_*` presets servable; `fp8_e5m2` hard-refused on Xe2; the three MX lanes certified on both models); `ARC_SKINNY_M` (unset/off = stock — certified default); `ARC_QUANT=mxfp8` + `ARC_MXFP8_MODE` + **`ARC_MAXLEN`** (gemma 8-bit weights need 40960); `ARC_QUANT=mxfp4` + `ARC_MXFP4_MODE` + `ARC_QUANTCFG` hybrid ignore list; `ARC_ATTN_FA2` (`=0` = pure triton); gemma-4 lane: `ARC_MODEL`/`ARC_SERVED` + **`ARC_TEMPLATE`** (the g3 skin, empty parsers — the r272 skin law: unset = fully removed, qwen values FATAL boot-loud) + **`ARC_LMC=0`** + **`ARC_RPC_TIMEOUT=1200`** + **`ARC_SPEC=0`**; opt-in `export CCL_SYCL_ALLREDUCE_FP8=1`; **the certified default is probabilistic drafting** — unset or `ARC_SPEC_METHOD=probabilistic` (same bytes), `greedy` = opt-out, `ARC_SPEC=0` = no spec; full per-knob semantics: `docs/envs.md` + CONFIGURATION-arc) |
+| image | `vllm-arc:v0.30.0-b70-cert32` (arc7mx build34 — the r245a page-128 wheel INHERITED VERBATIM from cert31: `vllm_xpu_kernels-0.1.14.1+arc7mx` md5 `95451e404b463d9d6efa4bd4a4939b26` BAKED, installed `.so` md5s `c20ca75550f29513a0f73b70ebb1243a`/`046e915ebce0eb33a37832377f8c2aed`/`190e261edc79b3b497d8d8e801e65757` asserted in-image — cert32 changes ZERO wheel/engine-kernel bytes; cert32 content = cert31 + the two-file `vllm_gaudi` delta of the r299 fp8-KV continuation override — `patches/fp8_cont.py` 44f81664 (NEW: `Fp8ContAttentionBackend`/`Fp8ContAttentionImpl` subclassing the wheel FlashAttention backend; on the r298-proven continuation shape only — single-seq chunked prefill, plain causal, window-free, q_len ≥ 128 — it dequant-gathers the cached paged-fp8 prefix into fp16 via the engine's own view chain, rank-safe out-of-kernel `_descale`, concatenates the raw live chunk, dense-varlen flash `fa_version=2`; first chunk skips the pool read; decode + non-continuation calls inherit the wheel) + `platform.py` c92d5dc2 (routes fp8-KV to the override backend ONLY under `ARC_FP8_CONT=1` — default = pristine wheel routing = cert31 behavior byte-for-byte); TTFT −23.3 % at 131072 (98.29 → 75.42 s), prefill quadratic b 2.9184e-9 → 1.6140e-9 (ratio 0.55); certified native MX posture on all three lanes on BOTH models inherited verbatim (gemma MX-KV defects closed by the cert30 page-64 walk fix + the cert31 reroute); MX lanes LMCache-free — the combination structurally refused by the engine (`ARC_LMC_MX_REFUSED`), ctrl LMC-on; built via the cert32 bake (`tools/ar/r300_build_cert32.sh` — inline Dockerfile on the cert31 base) with build-time asserts + `IMAGE_MANIFEST` rows incl. `cert32_fork_sha`; gate evidence `results/2026-12-01-p649-cert32-battery-r301/` + `results/2026-12-01-p649-r303-t1census/` + `results/2026-12-01-p649-r304-amended-replay/`). Prior images, wheel shas, and Dockerfile asserts: [`../CHANGELOG.md`](../CHANGELOG.md) |
+| fork SHA baked | cert32 build commit per the image's `IMAGE_MANIFEST` (`cert32_fork_sha=39302ee15879b9b2a3c9ab860a22277f82cb751f` = the PR #260 r299 in-tree landing — the commit the image was built and gated from; verify: `docker run --rm --entrypoint cat vllm-arc:v0.30.0-b70-cert32 /etc/vllm-arc/IMAGE_MANIFEST`). The annotated tag `rel/v0.30.0-b70-cert32` points at the cert32 close-out merge (docs + banks only, zero engine bytes — both SHAs documented in the CHANGELOG entry). Full per-cert SHA chain: [`../CHANGELOG.md`](../CHANGELOG.md) |
+| validation image | `vllm-arc:v0.30.0-b70-cert32` itself — r301 full twelve-leg battery (gref/m8g/m4g/mkg/g0/compare/ctrl/m8q/m4q/mkq/lmc/fpc; disc red=0 on 24/24 cells t0_clean=True on all three gemma lanes, LP_NAN=0, T1_SEED PASS, garbage 15/15, kernel health 0) — the eleven inherited legs GREEN + the fpc validation cell, its single sampled-text T1 flag classified KNOWN-CLASS on the r303 census evidence and dispositioned by the r304 amended-verdict replay on the same banked battery (`R264_CERT_PRECONDITION ... gate_fail=0 -> CERT_CUT_ALLOWED`); the MX record legs (r234 ITL five-face) certified on the same wheel lineage. Offline replay lineage: r225t 12/12 + r226a 8/8 (mxk8v4) + r229 mxfp8 8/8 + mxfp4 8/8 + r245a page-128 oracle 40 faces; evidence `results/2026-12-01-p649-cert32-battery-r301/` + `results/2026-12-01-p649-r303-t1census/` + `results/2026-12-01-p649-r304-amended-replay/` |
+| canonical serve script | rig `/root/build/serve_arc_b70.sh` (the uniform boot interface; carries the **25-var chain** incl. `LMCACHE_TRACK_USAGE=false`; run with `ARC_IMAGE=vllm-arc:v0.30.0-b70-cert32 ARC_GRAPH=1 ARC_SPEC=3`; lane knobs — **`ARC_KVDTYPE`** kv-cache dtype pass-through, default `fp8_e4m3` (`fp8` ≈ incumbent; `auto` (fp16 KV) refuses at maxlen 262144 but serves at 131072; `turboquant_*` presets servable; `fp8_e5m2` hard-refused on Xe2; the three MX lanes certified on both models; opt-in **`ARC_FP8_CONT=1`** on the `fp8_e4m3` lane — the P6.49 fp8-KV continuation override, TTFT −23.3 % at 131072, unset = cert31 behavior byte-for-byte); `ARC_SKINNY_M` (unset/off = stock — certified default); `ARC_QUANT=mxfp8` + `ARC_MXFP8_MODE` + **`ARC_MAXLEN`** (gemma 8-bit weights need 40960); `ARC_QUANT=mxfp4` + `ARC_MXFP4_MODE` + `ARC_QUANTCFG` hybrid ignore list; `ARC_ATTN_FA2` (`=0` = pure triton); gemma-4 lane: `ARC_MODEL`/`ARC_SERVED` + **`ARC_TEMPLATE`** (the g3 skin, empty parsers — the r272 skin law: unset = fully removed, qwen values FATAL boot-loud) + **`ARC_LMC=0`** + **`ARC_RPC_TIMEOUT=1200`** + **`ARC_SPEC=0`**; opt-in `export CCL_SYCL_ALLREDUCE_FP8=1`; **the certified default is probabilistic drafting** — unset or `ARC_SPEC_METHOD=probabilistic` (same bytes), `greedy` = opt-out, `ARC_SPEC=0` = no spec; full per-knob semantics: `docs/envs.md` + CONFIGURATION-arc) |
 | long-context profile | rig `/root/build/serve_arc_b70_defer2.sh` (the canonical chain + `--long-prefill-token-threshold 2048` + `LMC_DEFER_CHUNK_STORE=1` + `LMC_DEFER_MIN_TOKENS=40960` — opt-in, see CONFIGURATION-arc "fp8 stall levers") |
 | A/B fallback | same script with `ARC_SPEC=4` (MTP k4 — documented alternative for near-deterministic workloads) |
 | golden reference | rig `/root/build/p25/golden_ref.json` (md5 `e02cbb07…`) |
@@ -32,16 +33,19 @@ installs (lmcache 0.5.6+arc1 closure vendored; in-build import gate +
 the in-image `_WHEEL_HOOKS` registry (`_load_wheel_patch`
 standalone loader).
 
-**cert31 migration note**: for an existing cert28–cert30 deployment
-there is **no action beyond re-pulling the image** — the cert31 delta
-is the two-file `vllm_gaudi` MX-KV windowed-decode reroute (no new
-env vars, no serve-line changes), every certified posture is
-unchanged, and the fix only engages on gemma windowed MX-KV lanes
-(the lane that previously birthed nan — the defect it removes; qwen
-lanes and every `fp8_e4m3` deployment are untouched by the reroute).
-For a deployment still on the default `fp8_e4m3` KV, nothing changes
-— the MX lane activates only when `--kv-cache-dtype` selects an MX
-format. To adopt the capacity lane, add `ARC_KVDTYPE=mxfp4` (1.81× KV
+**cert32 migration note**: for an existing cert28–cert31 deployment
+there is **no action beyond re-pulling the image** — the cert32 delta
+is the two-file opt-in fp8-KV continuation override (no new mandatory
+env vars, no serve-line changes, zero wheel/engine-kernel bytes
+changed; `ARC_FP8_CONT` unset = cert31 behavior byte-for-byte, every
+certified posture unchanged). To adopt the long-context prefill
+headroom on the fp8-KV lane, add `ARC_FP8_CONT=1` (with the default
+`ARC_KVDTYPE=fp8_e4m3`): TTFT **−23.3 % at 131072** (98.29 → 75.42 s),
+−16.1 % at 65536 — the override engages only on the r298-proven
+continuation shape (single-seq chunked prefill, plain causal,
+window-free, q_len ≥ 128) and leaves decode untouched (knob
+contract: `docs/envs.md` `ARC_FP8_CONT`). To adopt the MX capacity
+lane, add `ARC_KVDTYPE=mxfp4` (1.81× KV
 tokens at solo decode parity, the full five-face ITL record
 43.4→58.1 ms) or `mxk8v4`/`mxfp8` — on qwen directly, on gemma under
 its lawful skin (`ARC_TEMPLATE` g3 + empty parsers, `ARC_LMC=0`,
@@ -59,7 +63,7 @@ Per-prior-cert migration notes:
 #                  export SSH_ASKPASS=/tmp/askpass.sh
 #                  SSH_ASKPASS_REQUIRE=force DISPLAY=:0)
 docker stop radiance-test                      # frees port 8000 + both GPUs
-ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-test ARC_GRAPH=1 ARC_SPEC=3 \
+ARC_IMAGE=vllm-arc:v0.30.0-b70-cert32 ARC_NAME=arc-test ARC_GRAPH=1 ARC_SPEC=3 \
   bash /root/build/serve_arc_b70.sh            # boot + serve as one unit
 # draft posture: unset/probabilistic = CERTIFIED; the certified
 # line can be written explicitly as ARC_SPEC_METHOD=probabilistic (same

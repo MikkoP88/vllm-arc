@@ -8,24 +8,45 @@ phase ledger), the changelog [`../CHANGELOG.md`](../CHANGELOG.md)
 [`release_notes.md`](release_notes.md). Every claim traces
 to banked `results/` legs.
 
-**Currency: `rel/v0.30.0-b70-cert31`** (`vllm-arc:v0.30.0-b70-cert31`).
+**Currency: `rel/v0.30.0-b70-cert32`** (`vllm-arc:v0.30.0-b70-cert32`).
 At every certification close-out the anchors repoint (checklist in
 `tools/check_currency.sh`) and this page is rewritten in the same
 change.
 
-## Certified release — `rel/v0.30.0-b70-cert31`
+## Certified release — `rel/v0.30.0-b70-cert32`
 
 Every gate GREEN with banked evidence. The image carries the certified
-engine plus the **MX KV decode lane for both models** (P6.47): the
-`vllm_gaudi/xpu/patches/mx_kv/` family at the r278 windowed-Triton
-fix (`triton_mx_decode.py` d02d703e, `engine.py` 59ceed49 — fork_sha
-e6d87de9), the build34 arc7mx wheel with in-image `.so` md5 asserts,
+engine plus the **opt-in fp8-KV continuation override** (P6.49,
+`patches/fp8_cont.py` + the `platform.py` routing hunk — fork_sha
+39302ee1) layered over the **MX KV decode lane for both models**
+(P6.47): the `vllm_gaudi/xpu/patches/mx_kv/` family at the r278
+windowed-Triton fix (`triton_mx_decode.py` d02d703e, `engine.py`
+59ceed49), the build34 arc7mx wheel with in-image `.so` md5 asserts,
 the page-64/pool-page resolution (cert30), the P-D LMCache×MX boot
-gate, and the P-H2 packed-row interop fix (cert29). Full inventory:
+gate, and the P-H2 packed-row interop fix (cert29). The default
+posture is byte-identical to cert31 — the override engages only under
+`ARC_FP8_CONT=1`. Full inventory:
 [`PATCHES-arc.md`](PATCHES-arc.md).
 
 What the certified stack delivers:
 
+- **fp8-KV continuation override (the P6.49 headroom close, opt-in)** —
+  `ARC_KVDTYPE=fp8_e4m3` + `ARC_FP8_CONT=1` routes the fp8-KV lane to
+  `Fp8ContAttentionBackend`: on the r298-proven continuation shape only
+  (single-seq chunked prefill, plain causal, window-free, q_len ≥ 128),
+  it dequant-gathers the cached paged-fp8 prefix into a fp16 workspace
+  via the engine's own view chain (rank-safe out-of-kernel `_descale`),
+  concatenates the raw live chunk, and runs the dense-varlen flash in
+  the r298 byte-exact form; the first chunk skips the pool read, decode
+  and every non-continuation call inherit the wheel untouched. TTFT
+  **−23.3 % at 131072** (98.29 → 75.42 s, r299 two independent boots;
+  the cut-image fpc leg re-reads 75.36 s), −16.1 % at 65536,
+  −8.7 % at 32768, −2.9 % at 8192; prefill quadratic b 2.9184e-9 →
+  1.6140e-9 (ratio 0.55 vs the MX class 1.47–1.53e-9; the linear term
+  preserved). Default-silent: `ARC_FP8_CONT` unset = pristine wheel
+  routing = cert31 behavior byte-for-byte (the battery's inherited legs
+  re-validated GREEN on the cut image). Knob contract:
+  [`envs.md`](envs.md) `ARC_FP8_CONT`.
 - **Both gemma MX-KV decode defects are FIXED and certified** —
   the two-pool page-64 walk (root cause r268c: gemma's slide/glob pools
   page differently — 64 vs 128 — and the default-64 walk read past the
@@ -52,6 +73,26 @@ What the certified stack delivers:
   pinned deterministic captures, and the baseline itself flags
   REP-LOOP on its own classes — any missing condition leaves it a
   failed check.
+- **The battery's single T1 flag is dispositioned KNOWN-CLASS (r303
+  census + r304 amended replay)** — the r301 battery's one RED was a
+  temperature-1 sampled-text REP-LOOP on the fpc leg's code class (the
+  greedy T0 face clean, hash-stable across cycles + churn rehits,
+  `t1_seed_identical=True`). The census leg (r303) pinned the
+  boot-stable classes byte-identical across boots — including the
+  sampled pairs — measured the base rate NOT elevated on the override
+  lane (fpc 0/12 vs default-lane ctrl 2/12 — the DEFAULT lane trips on
+  fresh seeds), and showed every flagged draw is a coherent enumeration
+  of the deliberately repetitive code prompt (25-char windows ≥ 4×,
+  max_count=4, natural length band, no junk/bleed) — with the cert6-era
+  precedent on the DEFAULT lane and the r280/r301 gates gating
+  `t1_garble` byte-identically (a gate-consistency first-hit, not a new
+  r301 tightening). The amended gate rule (r304, the r283 form) is
+  fail-loud: clean T0 face + exactly REP-LOOP on exactly the code
+  class + the leg's corruption-objective faces green + the census bank
+  carrying the evidence; any missing condition prints its reasons and
+  leaves the RED. The replay on the banked battery (positive + negative
+  control + legality, on copies) printed
+  `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`.
 - **MX KV decode line (the P6.47 record)** — all three MX dtypes
   native-certified on qwen (postures `ARC_MXKV_NATIVE=1`): the n1 ITL
   five-face record (mxfp4 43.4→58.1 ms at 2→32K vs the fp8 ctrl's
@@ -90,22 +131,25 @@ What the certified stack delivers:
 
 ## Project status
 
-P6.47 (the MX KV decode goal) is delivered and certified through
-cert31 on both models: the full eleven-leg battery (r280: gref m8g
-m4g mkg g0 compare ctrl m8q m4q mkq lmc) passed with every
+P6.49 (the fp8-KV prefill headroom) is delivered and certified
+through cert32, layering over P6.47 (the MX KV decode goal, certified
+through cert31 on both models): the r301 twelve-leg battery (the
+eleven inherited legs + the fpc validation cell) passed with every
 corruption-objective face green — the certificate precondition
 `R264_CERT_PRECONDITION gemma_mx+lmcache=[ m8g:GREEN m4g:GREEN
 mkg:GREEN lmc:GREEN ] ... gate_fail=0 -> CERT_CUT_ALLOWED` under the
-r283 amended comparative rule (evidence
-`results/2026-11-29-p647-cert31-battery-r280/` +
-`results/2026-11-29-p647-r281-ramble/` +
-`results/2026-11-29-p647-r283-amended/`). The per-phase ledger:
+r304 amended verdict (the battery's single sampled-text T1 flag
+dispositioned KNOWN-CLASS on the r303 census evidence; evidence
+`results/2026-12-01-p649-cert32-battery-r301/` +
+`results/2026-12-01-p649-r303-t1census/` +
+`results/2026-12-01-p649-r304-amended-replay/`; the P6.47 gemma/MX
+record legs remain the r280 battery). The per-phase ledger:
 [`history/STATUS_HISTORY.md`](history/STATUS_HISTORY.md); per-phase
 changelog entries: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## Improvement-lane status
 
-Prefill: the in-scope ledger is CLOSED — every device slice
+Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
 dispositioned by measurement (GEMM 39.7 %, the fastest on-image route
 deployed, ~99 % of the per-card dense ceiling; allreduce ~30 %
 (quantized e4m3 wire available opt-in at 1.65× the dominant AR, 82 %
@@ -113,11 +157,31 @@ of the measured wire floor); FA ~20 % (ESIMD v2 ceiling-bound at
 0.33× stock); GDN ~5 %, norms/act ~5 %, host path clean;
 cross-stream AR∥GEMM co-tenancy closed measured — the device
 time-slices the two kernel families, overlap slower than serial at
-every k on both wires). **No remaining lawful lever ≥ 10 %**; residual
-headroom bounded ≤1–2 % class. Transport proven clean (direct P2P,
-10.23 GB/s D2D). Decode: the MX KV hunt idles on closed channels —
-engine-shape (no new lineage), workload-shape (all face classes
-measured), counters (the acceptance channel closed by r238);
+every k on both wires); transport proven clean (direct P2P,
+10.23 GB/s D2D). P6.49 then found and closed the one subsequent
+≥ 10 % lever: the fp8-KV lane's prefill quadratic ran b ~ 2× the MX
+class (r296 burst fits), root-caused to the in-kernel fp8 dtype path
+of the paged-fp8 flash walk (r297/r298 — conversion-bound, the Xe2
+no-native-FP8-dot law; the A/B measured fp8 over the whole MX
+continuation pipeline at 1.90–1.93× with paging free), and closed by
+the certified opt-in override (r299: TTFT −23.3 % at 131072, b ratio
+0.55, the linear term preserved). The override's residual —
+b 1.6140e-9 vs the MX class 1.47–1.53e-9, the torch-op pre-stage
+(`.to()` materialize + `_descale` muls + concat) vs the MX lanes'
+fused Triton dequant — is **CLOSED-DEFERRED (arithmetic)**: the
+recoverable gap is a 2.60 % ceiling at 131072 (1.96 s of 75.42 s),
+1.60 % at 65536, 0.88 % at 32768, 0.26 % at 8192 — zero on decode,
+zero on every non-continuation shape, zero on all default lanes —
+against the cost of a new Triton kernel under the oracle laws + a
+fast-cycle convergence leg + another full certification cycle; the
+r298 A/B bounds the fused floor at the MX class (the fused pre-stages
+measured 1.1% of lane cost — fusing reaches the class, cannot pass
+it). Reopen trigger: the override lane becomes a DEFAULT posture,
+or a bundle of pre-stage + other fp8-lane items reaching ≥ 5 %
+together. **No remaining lawful lever ≥ 10 %**; residual headroom
+bounded ≤1–2 % class. Decode: the MX KV hunt idles on closed
+channels — engine-shape (no new lineage), workload-shape (all face
+classes measured), counters (the acceptance channel closed by r238);
 reopening requires a NEW channel. Measurements:
 [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md); route-by-route closure
 history: [`../CHANGELOG.md`](../CHANGELOG.md) (per-phase entries).

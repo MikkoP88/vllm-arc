@@ -6,7 +6,7 @@
 | Knob | `ARC_KVDTYPE` in `tools/serve_arc_b70.sh` (default `fp8_e4m3`) → `--kv-cache-dtype` |
 | Menu | fp8_e4m3 · fp8 · auto (fp16 KV) · mxfp4 · mxfp8 · mxk8v4 (MX KV, native) · turboquant_k8v4 · turboquant_4bit_nc · turboquant_k3v4_nc · turboquant_3bit_nc |
 | Faces | r240b: conc {1,2,3,4,8} at 1K/8K/32K per dtype (MX lanes: the {1,2,4,8} grid at every rung 1K/8K/32K/64K/128K + t1.0 solos; the r241 leg re-measures the MX lanes LMC-free and supersedes r240b on those cells); r240: solo faces for fp8/auto/fp8/e5m2 + the MX lanes (qwen) |
-| Engine | vLLM v0.30.0 — vllm-arc v0.30.0-b70-cert31, TP2 |
+| Engine | vLLM v0.30.0 — vllm-arc v0.30.0-b70-cert31, TP2 (capture provenance; re-validated GREEN on cert32 — default-silent delta, the battery's inherited legs GREEN) |
 | Companion report | Gemma-4-31B: [gemma-4-31b-kv-cache-dtype](gemma-4-31b-kv-cache-dtype.md) — the native MX-KV menu does not serve gemma on this image (the hd512 decode gap); gemma capacity rides the W4A16 weights lane |
 | Date | 2026-11-30 |
 
@@ -45,6 +45,38 @@ The solo and warm columns of this table are the **r287 completion ladder** — t
 | mxfp8 | 32K | 14.5 | 0.97 | 59.7 | 34 | 9.9 | 65.4 | 386,484 | MX KV: e4m3 data + E8M0 group scales; native decode, LMC off; the only packed lane to survive the r240b grid (e4m3-V: the r176 store-tax class, immune to the e2m1-V x LMC kill class); the r287 completion ladder re-measures all five rungs gold + warm on cert31 |
 | mxk8v4 | 8K | 3.78 | 1.04 | 78.1 | 122 | 27.8 | 49.9 | 504,832 | mixed MX KV: e4m3 K + e2m1 V; native decode, LMC off; r240b death at c32768_n4 (DEVICE_LOST) was posture-confounded (ARC_LMC=1 forced -- the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241; the r287 completion ladder re-measures all five rungs gold + warm on cert31 |
 | mxk8v4 | 32K | 14.4 | 1.19 | 55.8 | 35 | 10.5 | 62.7 | 504,832 | mixed MX KV: e4m3 K + e2m1 V; native decode, LMC off; r240b death at c32768_n4 (DEVICE_LOST) was posture-confounded (ARC_LMC=1 forced -- the r168 e2m1-V class); re-classified 2026-11-25, re-measured LMC-free in r241; the r287 completion ladder re-measures all five rungs gold + warm on cert31 |
+
+### The fp8-KV continuation override (cert32, opt-in `ARC_FP8_CONT=1`)
+
+The `fp8_e4m3` rows above are the DEFAULT lane — capture provenance
+cert31, the numbers stand. cert32 adds an opt-in continuation override
+on this same dtype: the serve-line env `ARC_FP8_CONT=1` routes prefill
+continuations to `Fp8ContAttentionBackend` — on the r298-proven
+continuation shape only (single-seq chunked prefill, plain causal,
+window-free, q_len ≥ 128) it dequant-gathers the cached paged-fp8
+prefix into an fp16 workspace, concatenates the raw live chunk, and
+runs the dense-varlen flash; the first chunk skips the pool read;
+decode and every non-continuation call inherit the wheel untouched.
+The long-context prefill headroom, closed (r299 two independent
+boots; the cert32 cut image's fpc cell re-reads the 131072 rung at
+75.36 s):
+
+| Rung | TTFT default (s) | TTFT override (s) | Δ |
+|---|---|---|---|
+| 8192 | 3.00 | 2.92 | −2.9 % |
+| 32768 | 15.22 | 13.89 | −8.7 % |
+| 65536 | 36.43 | 30.56 | −16.1 % |
+| 131072 | 98.29 | 75.42 | −23.3 % |
+
+Prefill-quadratic fits: b 2.9184e-9 → 1.6140e-9 s/token² (ratio 0.55
+vs the MX class 1.47–1.53e-9; the linear term preserved — the r296
+burst fits). Corruption face green on BOTH override data paths (the
+dequant-gathered cached prefix via codeword ZXQ-7741, the final
+chunk's live rows via WR-8829). Default-silent: the knob unset = the
+pristine wheel routing = the rows above. Knob contract:
+[`../envs.md`](../envs.md) `ARC_FP8_CONT`; evidence:
+`results/2026-12-01-p649-r299-fp8cont/` +
+`results/2026-12-01-p649-cert32-battery-r301/` (the fpc cell).
 
 ## FP8 versus TurboQuant — the wheel's capacity presets (r240b sweeps)
 

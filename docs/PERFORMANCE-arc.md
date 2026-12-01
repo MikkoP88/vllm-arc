@@ -34,7 +34,7 @@ and never mix into current-record tables (comparator law).
 | Layer | Identity |
 |---|---|
 | Hardware | dual Intel Arc Pro B70 (BMG-G31, 32 GB each — 31.89 GiB visible), TP2, both cards on one CPU socket (`ZE_AFFINITY_MASK=0,1` exposes both device indices) |
-| Engine image | **current**: `vllm-arc:v0.30.0-b70-cert31` — tag `rel/v0.30.0-b70-cert31` (arc7mx build34 — the r245a page-128 wheel, `vllm_xpu_kernels-0.1.14.1+arc7mx`, the installed `.so` md5s asserted in-image — full pin inventory in `external_patches/wheels.pins.md5` + the per-cert CHANGELOG entries; content detail: the "Current certified image" section below). The decode-posture best on this image: **qwen mxfp4-W4A16 + MTP k3 = 103.3 tok/s @ 8K** (per-config reports: `docs/reports/`). **Record provenance**: the record numbers below are measured natively on the certified image lineage under the certified probabilistic posture (per-cert gate proofs: [`../CHANGELOG.md`](../CHANGELOG.md)) |
+| Engine image | **current**: `vllm-arc:v0.30.0-b70-cert32` — tag `rel/v0.30.0-b70-cert32` (arc7mx build34 — the r245a page-128 wheel, `vllm_xpu_kernels-0.1.14.1+arc7mx`, the installed `.so` md5s asserted in-image; full pin inventory in `external_patches/wheels.pins.md5` + the per-cert CHANGELOG entries; content detail: the "Current certified image" section below). The decode-posture best on this image: **qwen mxfp4-W4A16 + MTP k3 = 103.3 tok/s @ 8K** (per-config reports: `docs/reports/`). **Record provenance**: the record numbers below are measured natively on the certified image lineage under the certified probabilistic posture (per-cert gate proofs: [`../CHANGELOG.md`](../CHANGELOG.md)) |
 | Wheels | md5-pinned at build (`tools/wheel_guard.sh`, 4 pins: vllm/triton/vxk/lmcache 0.5.6+arc1) |
 | Serve line | the certified 25-var env chain + CLI ([`CONFIGURATION-arc.md`](CONFIGURATION-arc.md)): MTP k3 **+ probabilistic drafting (the certified default)**, `mode:none`, FULL_DECODE_ONLY graphs (85 capture sizes, 1–320), MNBT 8192, LMCacheConnectorV1 `kv_both` |
 | Record campaigns | prob-lane record: 5 fresh boots (comprehensive + family + no-spec A/B + default-path + greedy opt-out validation) — `results/2026-11-03-p617a-probcert/`; greedy-lane family baseline — `results/2026-10-31-p70-r70-cert4-comprehensive/` |
@@ -96,27 +96,50 @@ accepted/drafts + 1** (the +1 bonus token). Windows are counter deltas
 snapshotted before/after each battery, so each face's acceptance covers
 that face's traffic only.
 
-## Current certified image — cert31 (`rel/v0.30.0-b70-cert31`): the current record
+## Current certified image — cert32 (`rel/v0.30.0-b70-cert32`): the current record
 
-**Current release = rel/v0.30.0-b70-cert31** (arc7mx build34 wheel +
-the cert31 `vllm_gaudi` delta — the r278 windowed-Triton MX-KV
-reroute: the Triton decode kernels carry the flash window law and
-both windowed engine sites route to them, closing gemma's
-native-windowed nan birth; layered over cert30's both-pool page-64
-walk fix, both gemma MX-KV decode defects are closed and all three
-MX lanes are certified on both models). The record numbers below are
-the **certified record measured on the image lineage** (the qwen
-record faces measured at the cert28 wheel — r234/r235 long+shallow;
-build34 = the same qwen-path kernel lineage + the gemma page-128
-admission, not taken at qwen geometry; every lane re-validated GREEN
-on the current image by the cert29/cert30/cert31 batteries): the fp8
-control rows sit flat at 40.1–42.5 ms; the clamp's shallow-ctx win is
-the certified record and mxfp8/mxk8v4 have their shallow rows.
-Correctness gates on the wheel lineage: the §10 batteries cert28 →
-cert31 (LONGRETURN/T1_SEED absolute PASS; GEMMA_COMPARE PASS under
-the r283 evidence-backed rule); per-gate proofs:
-[`../CHANGELOG.md`](../CHANGELOG.md). Current
+**Current release = rel/v0.30.0-b70-cert32** (arc7mx build34 wheel +
+the cert32 `vllm_gaudi` delta — the r299 **fp8-KV continuation
+override**: `patches/fp8_cont.py` + the `platform.py` routing hunk,
+OPT-IN under `ARC_FP8_CONT=1` and default-silent — every documented
+lane's behavior is byte-identical to cert31 and the battery's
+inherited legs re-validate GREEN on the cut image; layered over the
+cert31 r278 windowed-Triton MX-KV reroute, which closed both gemma
+MX-KV decode defects and certified all three MX lanes on both
+models). The record numbers below are the **certified record measured
+on the image lineage** (the qwen record faces measured at the cert28
+wheel — r234/r235 long+shallow; build34 = the same qwen-path kernel
+lineage + the gemma page-128 admission, not taken at qwen geometry;
+every lane re-validated GREEN on the current image by the
+cert29–cert32 batteries): the fp8 control rows sit flat at 40.1–42.5
+ms; the clamp's shallow-ctx win is the certified record and
+mxfp8/mxk8v4 have their shallow rows. Correctness gates on the wheel
+lineage: the §10 batteries cert28 → cert32 (LONGRETURN/T1_SEED
+absolute PASS; GEMMA_COMPARE PASS under the r283 evidence-backed
+rule; the r301 battery's single sampled-text T1 flag dispositioned
+KNOWN-CLASS by the r303 census + r304 amended replay); per-gate
+proofs: [`../CHANGELOG.md`](../CHANGELOG.md). Current
 certified posture = probabilistic drafting (the serve-script default).
+
+**fp8-KV continuation override (P6.49, opt-in `ARC_FP8_CONT=1`)**:
+on the fp8-KV lane (`ARC_KVDTYPE=fp8_e4m3`) the long-context prefill
+headroom is closed — TTFT **2.92 / 13.89 / 30.56 / 75.42 s** at
+8192/32768/65536/131072 vs the default lane's 3.00 / 15.22 / 36.43 /
+98.29 s (−2.9 / −8.7 / −16.1 / **−23.3 %**, r299 two independent
+boots; the cert32 cut image's fpc leg re-reads the 131072 cell at
+75.36 s). The prefill-quadratic fits move b 2.9184e-9 →
+1.6140e-9/1.6321e-9 s/token² (ratio 0.553/0.559 vs the MX class
+1.47–1.53e-9; the linear term preserved — the r296 burst fits). The
+corruption face is green on BOTH override data paths (the
+dequant-gathered cached prefix via codeword ZXQ-7741, the final
+chunk's live rows via WR-8829). Default-silent: `ARC_FP8_CONT` unset
+= the pristine wheel routing, so the default-lane rows below and the
+`docs/reports/` 18-cell ladder keep their capture provenance —
+the override posture is documented at
+[`envs.md`](envs.md) `ARC_FP8_CONT` and
+[`reports/qwen3.8-27b-fp8-kv-cache-dtype.md`](reports/qwen3.8-27b-fp8-kv-cache-dtype.md).
+Evidence: `results/2026-12-01-p649-r299-fp8cont/` +
+`results/2026-12-01-p649-cert32-battery-r301/`.
 
 **KV-cache MX-dtype decode line (Phase-8; all three lanes native,
 certified-record numbers)**: with
