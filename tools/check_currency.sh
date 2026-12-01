@@ -45,6 +45,18 @@ ck docs/envs.md              "current certified image \`$img\`" "env chain curre
 ck docs/STATUS-arc.md        "**Currency: \`$latest\`**"          "status currency line"
 ck docs/PATCHES-arc.md       "**\`$img\`**"                       "patches image-in-currency pin"
 
+# 2026-12-01 (r310): the counted evidence totals join the anchor set.
+# The r240-docs3 "counted, not carried" law drifted for the third time
+# (r240-docs3 -> r307 -> r308: the r308 bank landed the day after the
+# r307 count-sweep, and nothing owned the two current-facing claims).
+# Deriving the tree's own counts and requiring the claims to carry
+# exactly them closes the class for good: any push whose banked dirs
+# outpace the docs fails here until the counts are re-told.
+nd=$(find results -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
+nv=$(find results -name VERDICT.md | wc -l | tr -d ' ')
+ck README.md            "**$nd evidence dirs, $nv VERDICTs of record**" "evidence-count claim (README)"
+ck docs/TESTING-arc.md "$nd dirs / $nv VERDICTs of record to date"      "evidence-count claim (TESTING-arc)"
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}
