@@ -89,6 +89,23 @@ ck README.md                "release-$badge-blue"                  "release badg
 ck docs/MX-RESEARCH-arc.md  "Currency: $cur_cert ("                "MX-research currency line"
 ck docs/CONFIGURATION-arc.md "superseded by $cur_cert and must never" "superseded-images boundary"
 
+# 2026-12-01 (r313): the phase-ledger member joins the anchor set.
+# The P6.52 close-out landed with the archive header still reading
+# "P0–P6.51" and no P6.52 row -- the exact r306 freeze class (nine
+# certs / fourteen days of closed phases unrecorded, found 2026-11-30).
+# The derivable source is the README's own phase claim ("P0 through
+# P6.NN"): the archive's ledger header must claim through the same
+# phase (en-dash byte form), and the phase must have a ledger row --
+# dedicated "| P6.NN |" or folded "| P6.NN/" / "/P6.NN |" per the
+# P6.50/P6.51 precedent. A phase close-out that bumps the README
+# claim without appending the archive row fails here.
+ph=$(grep -oE 'P0 through P6\.[0-9]+' README.md | grep -oE 'P6\.[0-9]+' | head -1)
+ck docs/history/STATUS_HISTORY.md "Phase ledger P0–$ph" "phase-ledger header (STATUS_HISTORY)"
+if ! grep -qFe "| $ph |" -e "| $ph/" -e "/$ph |" docs/history/STATUS_HISTORY.md; then
+  echo "HIT [currency] docs/history/STATUS_HISTORY.md: missing phase-ledger row for $ph"
+  fail=1
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}
