@@ -1,0 +1,42 @@
+Oracle C corrected — r308b (2026-12-01, same-day addendum)
+
+DEFECT: the first Oracle C (recorded in oracle_proofs.txt above)
+was VACUOUS. The generator's parser takes docs_out = sys.argv[3]
+UNCONDITIONALLY ("out, rest = sys.argv[3], sys.argv[4:]"); the
+first run placed the annex bank at argv[3] (following the module
+docstring's flag-off usage line "<bank_solo> <bank_conc>
+[bank_annex] <docs_out> [date]", which disagrees with the parser)
+-- so all report bytes were written INTO
+results/2026-11-24-p647-r240c-gemma128k/ (the second run
+overwriting the first) and .r308_regen_old / .r308_regen_new stayed
+EMPTY. The recorded "diff -r -> exit 0, no output" compared two
+empty trees. The memory law (p139-report-argv-order: "out dir
+argv[3] ...; banks-first order writes reports INTO the bank") is
+the authoritative interface.
+
+CLEANUP: git clean -fd results/2026-11-24-p647-r240c-gemma128k/
+removed the 14 untracked generator outputs (METHODOLOGY.md,
+README.md, charts/, the 11 report .md files). The pollution was
+never committed -- the bank's tracked bytes were never touched; the
+directory is byte-restored to its committed state.
+
+CORRECTED RUN (out at argv[3], annex bank at argv[4], date at
+argv[5]):
+  old generator = git show c1712dec^:tools/ar/p139/p139_report.py
+                  (the pre-port bytes at the r308 merge's parent)
+  python .r308_oldgen/p139_report.py results/2026-11-24-p647-r240-reports \
+      results/2026-11-24-p647-r240b-conc .r308c_old_out \
+      results/2026-11-24-p647-r240c-gemma128k 2026-11-24
+  python tools/ar/p139/p139_report.py <same argv, out .r308c_new_out>
+  old files: 210    new files: 210   (non-empty, complete output sets)
+  diff -r .r308c_old_out .r308c_new_out -> exit 0, no output
+  md5 qwen3.8-27b-fp8-kv-cache-dtype.md:
+    .r308c_old_out/ f284ac89fe6aefb125ddd5541064c5c6
+    .r308c_new_out/ f284ac89fe6aefb125ddd5541064c5c6   (identical)
+
+The r308 commit's law-10 flag-off behavior-preservation claim is
+TRUE and now proven: the ported generator with both flags unset
+reproduces the pre-port generator byte-for-byte across all 210
+output files. Oracles A and B are unaffected (their out dirs sat at
+argv[3]; 174/174 vs the shipped tree and the full-tree stage-A
+identity both compared real file sets).

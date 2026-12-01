@@ -90,3 +90,24 @@ drift. Evidence: `r293_prefail.txt` / `r293_stagea.txt` /
 bank. No docs/reports bytes changed in this increment — the
 shipped tree was already correct; the instrument and the generator
 now agree with it.
+
+## Addendum (2026-12-01, post-merge, r308b): Oracle C re-proven — the first proof was vacuous
+
+The Oracle C recorded in `oracle_proofs.txt` was mis-invoked: the
+generator's parser takes `docs_out = sys.argv[3]` **unconditionally**
+(`out, rest = sys.argv[3], sys.argv[4:]` — the memory law
+"banks-first order writes reports INTO the bank"; the module
+docstring's flag-off usage line disagrees with the parser and misled
+the invocation). The run placed the annex bank at argv[3] — every
+output byte was written INTO
+`results/2026-11-24-p647-r240c-gemma128k/` and the compared
+`.r308_regen_old` / `.r308_regen_new` dirs stayed **empty**: the
+recorded `diff -r` exit 0 compared two empty trees. Handled in
+r308b, same day: the r240c bank dir was restored to its committed
+state (`git clean` of the 14 untracked generator outputs — never
+committed, tracked bytes untouched); the corrected oracle (out at
+argv[3], annex at argv[4], date at argv[5]) re-ran BOTH generators:
+**210/210 files, `diff -r` empty, md5 `f284ac89…` identical** — the
+law-10 flag-off behavior-preservation claim is now proven, not
+vacuous (`oracle_proofs_c_addendum.txt`). Oracles A and B are
+unaffected (their out dirs sat at argv[3]; real file sets both).
