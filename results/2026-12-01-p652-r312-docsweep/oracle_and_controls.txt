@@ -1,0 +1,75 @@
+r312 reports-corpus regen oracle + currency negative controls (2026-12-01)
+
+Regen oracle (flag-on form, the r308 Oracle A argv — docs_out at
+argv[3] per the p139-report-argv-order law; counts verified EQUAL on
+both sides BEFORE trusting the diff — the r308b vacuity law):
+
+  P139_R287=1 P139_CERT32=1 python tools/ar/p139/p139_report.py \
+    results/2026-11-29-p649-r287-complete \
+    results/2026-11-24-p647-r240-reports \
+    <OUT> \
+    results/2026-11-30-p649-r288-conc-gemma \
+    results/2026-11-30-p649-r290-conc-qwen \
+    results/2026-11-25-p647-r241-mxkv-lmcfree \
+    results/2026-11-24-p647-r240b-conc \
+    results/2026-11-24-p647-r240c-gemma128k \
+    2026-11-30
+
+  regen RC=0
+  find docs/reports -type f      -> 213
+  find <OUT> -type f             -> 213   (equal: not a vacuous diff)
+  diff -r docs/reports <OUT>     -> exit 0, no output
+  md5sum docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md
+       3b41731dfa4aa3d50c275ab131d6cb20
+     <OUT>/qwen3.8-27b-fp8-kv-cache-dtype.md
+       3b41731dfa4aa3d50c275ab131d6cb20   (identical)
+
+Conclusion: the shipped docs/reports tree is byte-identical to what
+the generator re-derives from the seven banks — nothing missing
+(no regen-only file), nothing stale (no byte differs), no orphan
+(no tree-only file). The r293 instrument (r293_reports_sweep.txt)
+independently re-derives every headline value: R293_TRUTHCHECK_OK,
+11 reports, 0 FAILs.
+
+check_currency r312 negative controls (both directions, recorded
+verbatim from the runs; restore via the Edit tool, never
+git checkout, which would read the INDEX and wipe unstaged fixes):
+
+  baseline (all fixes in, gate extended):
+    check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+    BASE_RC=0
+
+  tamper 1 — README badge regressed cert32 -> cert31:
+    HIT [currency] README.md: missing release badge (URL-encoded form)
+    check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+    TAMPER1_RC=1
+    (restored -> present in final clean run)
+
+  tamper 2 — MX-RESEARCH currency regressed cert32 -> cert31:
+    HIT [currency] docs/MX-RESEARCH-arc.md: missing MX-research currency line
+    check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+    TAMPER2_RC=1
+    (restored -> present in final clean run)
+
+  tamper 3 — CONFIGURATION superseded-images boundary regressed cert32 -> cert31:
+    HIT [currency] docs/CONFIGURATION-arc.md: missing superseded-images boundary
+    check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+    TAMPER3_RC=1
+    (restored -> present in final clean run)
+
+  cut direction — temporary LOCAL-ONLY tag rel/v0.30.0-b70-cert99
+  (never pushed; deleted immediately after the control):
+    CUT_RC=1
+    15 total HIT lines — every existing anchor AND all three new
+    anchors fire together (release badge / MX-research currency /
+    superseded-images boundary among them), exactly the cert33-cut
+    behavior: a cut that does not repoint the docs in its docs PR
+    fails the standing gate trio before the tag may land.
+    Deleted tag 'rel/v0.30.0-b70-cert99' (was d0d9c3f7)
+
+  final clean (after temp-tag deletion):
+    check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+    CLEAN_RC=0
+    git tag -l 'rel/v0.30.0-b70-*' | sort -V | tail -2:
+      rel/v0.30.0-b70-cert31
+      rel/v0.30.0-b70-cert32

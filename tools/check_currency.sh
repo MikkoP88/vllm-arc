@@ -14,7 +14,8 @@
 # currency note, STATUS-arc currency line, PATCHES-arc image-in-currency
 # pin (the 2026-11-24 deep-sweep audit found STATUS/PATCHES five certs
 # stale — the drift class closes here: every current-pointer doc gets
-# an anchor).
+# an anchor), README release badge (URL-encoded form) + MX-RESEARCH
+# currency line + CONFIGURATION superseded-images boundary (r312).
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
 
@@ -68,6 +69,25 @@ ck docs/TESTING-arc.md "$nd dirs / $nv VERDICTs of record to date"      "evidenc
 prev=$(git tag -l 'rel/v0.30.0-b70-*' | sort -V | tail -2 | head -1)
 prev_cert=${prev##*-}   # rel/v0.30.0-b70-cert31 -> cert31
 ck docs/history/STATUS_HISTORY.md "| $prev_cert |" "superseded-cert row (STATUS_HISTORY)"
+
+# 2026-12-01 (r312): three more current-pointers join the anchor set.
+# The P6.52 deep docs sweep found each one stale by one cert with no
+# gate owning it — the same silence that froze STATUS_HISTORY for
+# nine certs: (a) the README release badge, whose URL-encoded byte
+# form (rel%2Fv0.30.0--b70--certNN — hyphens doubled, slash %2F)
+# escaped every existing anchor and stayed cert31 through the whole
+# cert32 cut; (b) MX-RESEARCH's "Currency:" line (read cert31); (c)
+# CONFIGURATION's superseded-images boundary ("superseded by
+# certNN" — read cert31; r312 reflowed the sentence so the phrase
+# sits contiguous on one line per the byte-form law). Each anchor is
+# byte-delimited against cert-number prefix collisions (cert32 is
+# never a substring of cert320 + its following char).
+cur_cert=${latest##*-}  # rel/v0.30.0-b70-cert32 -> cert32
+badge=${latest//-/--}   # rel/v0.30.0-b70-cert32 -> rel/v0.30.0--b70--cert32
+badge=${badge//\//%2F}  #                           -> rel%2Fv0.30.0--b70--cert32
+ck README.md                "release-$badge-blue"                  "release badge (URL-encoded form)"
+ck docs/MX-RESEARCH-arc.md  "Currency: $cur_cert ("                "MX-research currency line"
+ck docs/CONFIGURATION-arc.md "superseded by $cur_cert and must never" "superseded-images boundary"
 
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do

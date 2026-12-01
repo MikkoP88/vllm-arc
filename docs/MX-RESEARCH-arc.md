@@ -13,8 +13,9 @@ scope** (fork law: the `vllm_gaudi/xpu/` lane), its **disposition**
 This is the P-E deliverable (plan phase order: P-A..P-D closed →
 P-E → the cert29 cut). Ranked open candidates feed the improvement
 loop (§5); everything else is dispositioned with a measured or
-structural reason. Currency: cert31 (the build34 wheel lineage +
-the r278 windowed-Triton delta).
+structural reason. Currency: cert32 (the build34 wheel lineage —
+inherited verbatim from cert31, cert32 changes zero wheel/engine-
+kernel bytes — + the r278 windowed-Triton delta).
 
 ## 1. Pinned-stack surface (r247 census)
 
@@ -102,7 +103,9 @@ candidates — **no open candidate remains pre-cert29**:
    native fp8/mx dot on Xe2 → bf16 DPAS after conversion in every
    A8 design). No kernel can beat its own arithmetic ceiling — the
    vxk const-fill/same-wheel rungs do not run. Phase 5 closes at
-   the analysis rung; no cert32 from the phase-4/5 arc.
+   the analysis rung; neither phase produced a certified image —
+   both arcs closed measured-negative (cert32 later came from
+   P6.49, the fp8-KV continuation override, not from these lanes).
    `results/2026-11-30-p650-r292-w4a8-analysis/`.
 2. per-channel E8M0 / per-head KV scales — open (LOW), post-cert29:
    scale bytes are 3–6 % of payload (the r251 group-capacity law),
@@ -121,9 +124,9 @@ candidates — **no open candidate remains pre-cert29**:
    every D while paying the twice-convicted e2m1 K on the only axis
    that gates; see §6.
 
-Post-cert29 rungs by default (§10 gates first); nothing here blocks
-the cert29 cut — every blocking issue is closed (P-C kernel, P-D
-gate) and the improvement phase is complete.
+Post-cert29 rungs by default (§10 gates first); nothing here blocked
+the cert29 cut — every blocking issue was closed (P-C kernel, P-D
+gate) and the improvement phase completed.
 
 ## 6. Closed channels (with the reason)
 
