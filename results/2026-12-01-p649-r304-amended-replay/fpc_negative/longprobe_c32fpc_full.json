@@ -1,0 +1,153 @@
+{
+ "tag": "c32fpc",
+ "mode": "full",
+ "probe": "v3",
+ "ts": "2026-12-01 08:54:41",
+ "essay": {
+  "t0_identical": true,
+  "hashes": [
+   "e302eafd17e8",
+   "e302eafd17e8",
+   "e302eafd17e8"
+  ],
+  "content_hashes": [
+   "a5d6cf8abcdf",
+   "a5d6cf8abcdf",
+   "a5d6cf8abcdf"
+  ],
+  "garble": {
+   "cold": [],
+   "rehit": [],
+   "rehit2": []
+  },
+  "finish": [
+   "stop",
+   "stop",
+   "stop"
+  ],
+  "prompt_tok": 2145,
+  "chars": [
+   4152,
+   4152,
+   4152
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "7dd0dc1c446f",
+   "7dd0dc1c446f"
+  ],
+  "t1_garble": [],
+  "dt_cold": 13.0
+ },
+ "code": {
+  "t0_identical": true,
+  "hashes": [
+   "a7d34c8b1646",
+   "a7d34c8b1646",
+   "a7d34c8b1646"
+  ],
+  "content_hashes": [
+   "9b4018f6e9d1",
+   "9b4018f6e9d1",
+   "9b4018f6e9d1"
+  ],
+  "garble": {
+   "cold": [],
+   "rehit": [],
+   "rehit2": []
+  },
+  "finish": [
+   "stop",
+   "stop",
+   "stop"
+  ],
+  "prompt_tok": 5051,
+  "chars": [
+   3506,
+   3506,
+   3506
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "dcd30e997792",
+   "dcd30e997792"
+  ],
+  "t1_garble": [
+   "REP-LOOP"
+  ],
+  "dt_cold": 16.1
+ },
+ "multi": {
+  "t0_identical": true,
+  "hashes": [
+   "57278a5db648",
+   "57278a5db648",
+   "57278a5db648"
+  ],
+  "content_hashes": [
+   "58077973e357",
+   "58077973e357",
+   "58077973e357"
+  ],
+  "garble": {
+   "cold": [],
+   "rehit": [],
+   "rehit2": []
+  },
+  "finish": [
+   "stop",
+   "stop",
+   "stop"
+  ],
+  "prompt_tok": 3400,
+  "chars": [
+   1123,
+   1123,
+   1123
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "bd5ab831ec77",
+   "bd5ab831ec77"
+  ],
+  "t1_garble": [],
+  "dt_cold": 4.7
+ },
+ "simple": {
+  "t0_identical": true,
+  "hashes": [
+   "84efc84cc142",
+   "84efc84cc142",
+   "84efc84cc142"
+  ],
+  "content_hashes": [
+   "bcbf6958e0f1",
+   "bcbf6958e0f1",
+   "bcbf6958e0f1"
+  ],
+  "garble": {
+   "cold": [],
+   "rehit": [],
+   "rehit2": []
+  },
+  "finish": [
+   "stop",
+   "stop",
+   "stop"
+  ],
+  "prompt_tok": 38,
+  "chars": [
+   1510,
+   1510,
+   1510
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "b74924c4a80b",
+   "b74924c4a80b"
+  ],
+  "t1_garble": [],
+  "dt_cold": 4.0
+ },
+ "VERDICT": "CLEAN"
+}

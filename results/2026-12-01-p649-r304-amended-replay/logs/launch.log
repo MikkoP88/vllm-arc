@@ -1,0 +1,19 @@
+R304_BEGIN 2026-12-01T12:54:14Z bank=/root/build/p649/cert32_r301 census=/root/build/p649/r303_t1census gate=/root/build/p304/r301_cert32_gate.sh out=/root/build/p649/r304_amended
+R304_REFUSE_STACK_OK (battery + census + amended gate + picture + image)
+R304_AST_OK extracted_lines=117
+--- positive replay (R303_BANK=/root/build/p649/r303_t1census):
+[essay] hashes=['e302eafd17e8'] finish=['stop', 'stop', 'stop'] chars=[4152, 4152, 4152] t1_seed_identical=True garble_empty=True
+[code] hashes=['a7d34c8b1646'] finish=['stop', 'stop', 'stop'] chars=[3506, 3506, 3506] t1_seed_identical=True garble_empty=False
+[multi] hashes=['57278a5db648'] finish=['stop', 'stop', 'stop'] chars=[1123, 1123, 1123] t1_seed_identical=True garble_empty=True
+[simple] hashes=['84efc84cc142'] finish=['stop', 'stop', 'stop'] chars=[1510, 1510, 1510] t1_seed_identical=True garble_empty=True
+[code] T1_GARBLE_DISPOSITION: KNOWN-CLASS (r303 census: base rate fpc 0/12 <= ctrl 2/12 (not elevated); 2 ctrl flagged draws, coherent-enumeration trip-shape; leg corruption-objective faces green) -- informational, not a failed check
+LONGRETURN: PASS
+T1_SEED: PASS
+R304_POSITIVE disposition=1 oracle=1
+--- negative control (census bank pointed away):
+[code] T1_GARBLE_DISPOSITION: REFUSED (census bank missing at /nonexistent.r304-negative-control)
+LONGRETURN: FAIL code: garble flags [['REP-LOOP']]
+R304_NEGATIVE_CONTROL: every banked RED line byte-matches + the REFUSED diagnosis (missing evidence keeps the original RED)
+R304_AMENDMENT fpc_t1_garble=KNOWN-CLASS (r303 census /root/build/p649/r303_t1census; amended gate /root/build/p304/r301_cert32_gate.sh; PR #262 evidence)
+R264_CERT_PRECONDITION gemma_mx+lmcache=[ m8g:GREEN m4g:GREEN mkg:GREEN lmc:GREEN ] rest=[ gref:GREEN g0:GREEN compare:GREEN ctrl:GREEN m8q:GREEN m4q:GREEN mkq:GREEN fpc:GREEN ] gate_fail=0 -> CERT_CUT_ALLOWED
+R304_END rc=0 cert_cut=ALLOWED 2026-12-01T12:54:14Z bank=/root/build/p649/r304_amended (evidence: positive + negative-control replays + the recomputed precondition)

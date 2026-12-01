@@ -1,0 +1,7 @@
+[essay] hashes=['e302eafd17e8'] finish=['stop', 'stop', 'stop'] chars=[4152, 4152, 4152] t1_seed_identical=True garble_empty=True
+[code] T1_GARBLE_DISPOSITION: REFUSED (census bank missing at /nonexistent.r304-negative-control)
+[code] hashes=['a7d34c8b1646'] finish=['stop', 'stop', 'stop'] chars=[3506, 3506, 3506] t1_seed_identical=True garble_empty=False
+[multi] hashes=['57278a5db648'] finish=['stop', 'stop', 'stop'] chars=[1123, 1123, 1123] t1_seed_identical=True garble_empty=True
+[simple] hashes=['84efc84cc142'] finish=['stop', 'stop', 'stop'] chars=[1510, 1510, 1510] t1_seed_identical=True garble_empty=True
+LONGRETURN: FAIL code: garble flags [['REP-LOOP']]
+T1_SEED: PASS
