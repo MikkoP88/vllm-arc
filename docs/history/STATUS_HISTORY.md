@@ -11,6 +11,13 @@ holds current-cert state only. Per-cert changelog entries:
 
 | Cert | Phase | Content (one line) | Evidence |
 |---|---|---|---|
+| cert31 | P6.47 | r278 windowed-Triton MX-KV fix: both windowed engine sites reroute to `mx_decode`; both gemma MX-KV decode defects closed; **all three MX lanes certified on both models** (the cert29 page-128 wheel + the cert30 both-pool page-64 fix folded in its ladder, never tagged) | `results/2026-11-29-p647-cert31-battery-r280/` |
+| cert28 | P6.47 | seqused-tightened split clamp certified; the MX walk line closed | `results/2026-11-24-p647-cert28-battery/` |
+| cert27 | P6.47 | r225 wheel fixes certified: all three MX lanes native, mxk8v4 un-refused | `results/2026-11-23-p647-cert27-battery/` |
+| cert26 | P6.47 | Phase-8: the arc7 MX-native decode line certified | `results/2026-11-22-p647-cert26-battery/` |
+| cert25zc | P6.47 | Phase-7 MX decode closing rung | `results/2026-11-19-p647-cert25zc-battery/` |
+| cert25zb | P6.47 | MX KV-cache dtype lane: K2 packed-fp16 dequant + K3 e2m1 fast-unpack default-on (the interim chain — cert24 store-strides fix, cert25z v5 decoder, cert25za v6 decoder — documented in the cert25zb CHANGELOG entry, never tagged) | `results/2026-11-13-p647-cert25zb-certification/` |
+| cert23 | P6.35 | graph-exec double-buffer (E2E-neutral hygiene) | `results/2026-11-10-p635-telemetry/` |
 | cert22 | P6.33 | skinny-M kernel family (arc6 wheel), correct but falsified e2e under graph replay — **banked OFF**, serve ≡ cert21 | `results/2026-11-08-p633-skinny-m/` |
 | cert21 | P6.31 | online-mxfp8 **W8A16 route** (arc5 wheel): qwen 1.37–1.55× / gemma 1.57–1.85× over stock W8A8; checkpoint-fp8 keeps the perf crown | `results/2026-11-08-p631-mxfp8-w8a16/` |
 | cert20 | P6.30 | online-mxfp4 **W4A16 route** (arc4 wheel): superior to online mxfp8 on every axis 1.47–1.75×; W4A4 penalty root-caused (act-quant + oneDNN JIT-gate) | `results/2026-11-08-p630-mxfp4-perf/` |
@@ -26,7 +33,7 @@ holds current-cert state only. Per-cert changelog entries:
 | cert5 | P6.13 | sliced final-span store, default OFF (`LMC_STORE_SLICE_TOKENS`) | `results/2026-11-01-p65-cert5/` |
 | cert4–cert | P6.5– | earlier image milestones (cert4 posture image; cert3 tag-built process; cert2/cert pre-date later fixes) | CHANGELOG per-cert entries |
 
-## Phase ledger P0–P6.37
+## Phase ledger P0–P6.51
 
 | Phase | Closed | One-line outcome | Evidence |
 |---|---|---|---|
@@ -52,3 +59,7 @@ holds current-cert state only. Per-cert changelog entries:
 | P6.35 (+V) | 2026-11-10 | **graph-exec double-buffer = cert23** (E2E-neutral hygiene); posture findings: mx4+k5 128.3 tok/s project best | `results/2026-11-10-p635-telemetry/` |
 | P6.36 | 2026-11-10 | final decomposition: prefill = device drain, skew zero, B discriminators negative — **no remaining lawful lever ≥ 10 %**; cert23 stands | `results/2026-11-10-p636-legA/` |
 | P6.37 | 2026-11-10 | close-out: per-config reports, 64 GB-RAM host defaults, `ARC_KVDTYPE` knob + dtype report, patch inventory | `results/2026-11-10-p637-reports/` |
+| P6.38–P6.46 | 2026-11-11 | docs restructure (current-state-only living docs + the two-tier history architecture) + concurrency reports + the gemma 128K annex + the chart-presentation law ladder (P6.40–P6.45: context-length x-axis, linear axes, canonical rung ladder, no-chord padding, connect-lines, the table-row law — oracle-proven regens, no new banks) + **the performance-testing context ladder** (P6.46: the standing {1K, 8K, 32K, 64K, 128K} rung rule in TESTING-arc; 64K added to both conc gates) | `results/2026-11-11-p637b-conc/`, `results/2026-11-11-r140-gemma128k/`, `docs/TESTING-arc.md` |
+| P6.47 | 2026-11-11…11-29 | the MX KV decode arc: admission + store/decode primitives, packed dequant (K2/K3), the arc7mx native bridge, page-128 gemma geometry, the LMC×MX interop + posture-aware boot gate, the acceptance K-precision law (e2m1 K −10 % acc, e2m1 V free); both gemma MX-KV decode defects closed; **all three MX lanes native-certified on both models** = cert25zb → cert31 | per-leg `results/…-p647-*/` (certification of record: the r280 battery) |
+| P6.49 | 2026-11-29…12-01 | the reports-completion law CLOSED (r286 qwen record legs + r287 18-cell completion ladder + r288/r290 conc grids; `docs/reports/` regenerated from the banks) + the phase-F deep truth-sweep (six generator defects found and fixed; every headline number re-derived) + the improvement arc: the fp8-KV prefill headroom pinned (r296 burst fits → r298 kernel A/B) and closed by the **opt-in fp8-KV continuation override** (r299: TTFT −23.3 % at 131072, b 2.9184e-9 → 1.6140e-9) = **cert32** (the r301 twelve-leg battery; the single sampled-text T1 flag dispositioned KNOWN-CLASS by the r303 census + the r304 fail-loud amended replay) | the P6.49 banks `results/2026-11-29…12-01-p649-*/` + `results/2026-12-01-p649-cert32-battery-r301/` |
+| P6.50/P6.51 | 2026-11-30 | phase 4 CLOSED EMPTY (r291 decisive acceptance probe: V byte-identical at every n1 face, K byte-identical at the cleanest face, the hybrid lever measures empty, mxfp4 KV dominant at every measured operating point) + phase 5 ARITHMETICALLY CLOSED on Xe2 (r292: the W4A8 custom-kernel ceiling pinned rate-free at ≤0.78 % decode / exactly 0 prefill against a strictly-positive conversion tax) — no engine bytes; cert32 was triggered by the P6.49 improvement arc instead | `results/2026-11-30-p650-r289-accept-analysis/`, `results/2026-11-30-p650-r291-accept-probe/`, `results/2026-11-30-p650-r292-w4a8-analysis/` |
