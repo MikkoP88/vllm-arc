@@ -26,9 +26,9 @@ Current certified release. cert31 content + the r299 in-tree landing
 override** — the r296→r298 evidence arc (the fp8-KV prefill quadratic
 was 2× the MX class, ALL of it the in-kernel fp8 dtype path of the
 paged-fp8 flash walk, conversion-bound per the Xe2 no-native-FP8-dot
-law) closed by an opt-in backend: `patches/fp8_cont.py`
+law) closed by an opt-in backend: `vllm_gaudi/xpu/patches/fp8_cont.py`
 (`Fp8ContAttentionBackend`/`Fp8ContAttentionImpl`, subclassing the
-wheel FlashAttention backend) + `platform.py` routing fp8-KV to it
+wheel FlashAttention backend) + `vllm_gaudi/xpu/platform.py` routing fp8-KV to it
 ONLY under `ARC_FP8_CONT=1` (default = pristine wheel routing =
 cert31 behavior byte-for-byte). On the r298-proven continuation shape
 only (single-seq chunked prefill, plain causal, window-free, q_len ≥

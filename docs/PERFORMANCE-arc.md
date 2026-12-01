@@ -100,7 +100,7 @@ that face's traffic only.
 
 **Current release = rel/v0.30.0-b70-cert32** (arc7mx build34 wheel +
 the cert32 `vllm_gaudi` delta — the r299 **fp8-KV continuation
-override**: `patches/fp8_cont.py` + the `platform.py` routing hunk,
+override**: `vllm_gaudi/xpu/patches/fp8_cont.py` + the `vllm_gaudi/xpu/platform.py` routing hunk,
 OPT-IN under `ARC_FP8_CONT=1` and default-silent — every documented
 lane's behavior is byte-identical to cert31 and the battery's
 inherited legs re-validate GREEN on the cut image; layered over the
