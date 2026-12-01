@@ -381,9 +381,42 @@ longreturn_summary() {  # $1 = tag $2 = leg dir $3 = gate(1|0, default 1)
   # leg dir. Gemma legs pass 0: bank-only (the native g0 baseline trips
   # REP-LOOP + finish=length -- r164 evidence 2026-11-12; the gemma
   # verdict is comparative, see gemma_compare).
+  # r304 t1-garble disposition amendment (evidence results/2026-12-01-
+  # p649-r303-t1census, classification banked PR #262): a t1_garble
+  # REP-LOOP flag on the code class of a qwen fp8-KV-family lane is
+  # KNOWN-CLASS -- a coherent-enumeration trip of the deliberately
+  # repetitive code prompt at temperature 1.0 (73 template-identical
+  # helper_N functions -> stride/slice/multiplier summary lines
+  # repeating 25-char windows >= 4x), a per-boot sampling lottery
+  # with the cert6-era pre-override precedent on the DEFAULT lane
+  # (results/2026-11-03-p618b-repro: diag-fp8 + fp8v3 code t1s both
+  # flagged; the same note banks the class boundary -- code/multi
+  # cold outputs differ across boots while essay/simple are
+  # boot-stable, so the flagged draw's bytes are not cross-boot
+  # reproducible; within-boot identities always hold) -- and is
+  # dispositioned informational, NOT a failed check, when EVERY
+  # condition holds: (a) the same class's T0 face is fully clean (all
+  # cold/rehit/rehit2 garble empty, single cross-cycle hash, natural
+  # stop finishes) and t1_seed_identical holds; (b) the t1 flag set
+  # is exactly REP-LOOP on exactly the code class (any JUNK/BLEED/
+  # EMPTY or any second class stays a failed check); (c) the leg's
+  # corruption-objective faces are green in THIS bank (qwen fp8-KV
+  # family leg env, tracebacks=0, garbage 15/15, LP_NAN 0, empty
+  # kernel_faults); (d) the r303 census bank (R303_BANK, default
+  # /root/build/p649/r303_t1census) carries the evidence: both
+  # postures' 12-draw base rates with the flagged lane NOT elevated
+  # vs the default lane, and every flagged default-lane draw present
+  # with the coherent-enumeration trip-shape (natural length band
+  # 1k-3.5k chars, window count 4-9 -- the degenerate-attractor
+  # regime is overlong at 4.6k+ chars with runaway counts). Any
+  # missing condition leaves the flag a failed check -- fail-loud,
+  # never a silent pass, and the REFUSED line prints the failed
+  # condition reasons. T0-path garble flags RED unconditionally,
+  # unchanged; the per-class print lines + the FAIL line form stay
+  # byte-identical (the replay oracle).
   local GATE=${3:-1}
   ( cd "$2" && python3 - "$1" > longreturn_summary.txt 2>&1 << 'PYEOF' || true
-import json, os, sys
+import json, os, re, sys
 tag = sys.argv[1]
 def load(fn):
     with open(fn) as f:
@@ -393,19 +426,102 @@ rehits = [load(f"longprobe_{tag}r{c}_rehit.json") for c in (1, 2, 3)
           if os.path.exists(f"longprobe_{tag}r{c}_rehit.json")]
 fail = []
 t1_miss = []
+disp = []
+
+def leg_faces_ok():  # condition (c): the leg's corruption-objective faces
+    try:
+        env = open("leg_env.txt").read()
+        if ("ARC_MODEL=/models/qwen3.8-27b-fp8" not in env
+                or "ARC_FP8=1" not in env):
+            return False, "not the qwen fp8-KV family lane"
+        if "tracebacks=0" not in open("markers.txt").read():
+            return False, "tracebacks in markers"
+        if "GARBAGE_SUITE_PASS (probes=15 fails=0)" not in open("garbage.out").read():
+            return False, "garbage suite not 15/15"
+        if re.search(r"LP_NAN [1-9]", open("probe.out").read()):
+            return False, "LP_NAN nonzero"
+        if open("kernel_faults.txt").read().strip():
+            return False, "kernel faults banked"
+    except OSError as e:
+        return False, f"leg face unreadable ({e})"
+    return True, "leg corruption-objective faces green"
+
+def census_ok():  # condition (d): the r303 census evidence
+    bank = os.environ.get("R303_BANK", "/root/build/p649/r303_t1census")
+    try:
+        fp = load(os.path.join(bank, "fpc", "census_fpc.json"))["base_rate"]
+        ct = load(os.path.join(bank, "ctrl", "census_ctrl.json"))["base_rate"]
+    except (OSError, KeyError, json.JSONDecodeError):
+        return False, f"census bank missing at {bank}"
+    if fp.get("n") != 12 or ct.get("n") != 12:
+        return False, "census base rates not the 12-draw form"
+    hf, hc = fp.get("reploop_hits", 99), ct.get("reploop_hits", -1)
+    if hf > hc:
+        return False, f"base rate elevated (fpc {hf}/12 vs ctrl {hc}/12)"
+    for seed in ct.get("reploop_seeds", []):
+        p = os.path.join(bank, "ctrl", f"t1s{seed}.raw")
+        try:
+            t = open(p, encoding="utf-8", errors="replace").read()
+        except OSError:
+            return False, f"ctrl flagged draw missing (seed {seed})"
+        if not 1000 < len(t) < 3500:
+            return False, (f"ctrl flagged draw outside the natural band "
+                           f"(seed {seed}, {len(t)} ch)")
+        wins = {}
+        for off in range(0, max(0, len(t) - 25), 5):
+            w = t[off:off + 25]
+            wins[w] = wins.get(w, 0) + 1
+        mx = max(wins.values()) if wins else 0
+        if not 4 <= mx <= 9:
+            return False, (f"ctrl flagged draw not the enumeration trip-shape "
+                           f"(seed {seed}, max={mx})")
+    return True, (f"r303 census: base rate fpc {hf}/12 <= ctrl {hc}/12 "
+                  f"(not elevated); {len(ct.get('reploop_seeds', []))} ctrl "
+                  "flagged draws, coherent-enumeration trip-shape")
+
 for cls in ["essay", "code", "multi", "simple"]:
     v = full.get(cls, {})
     hashes = set(v.get("hashes", []))
-    garble_all = list(v.get("garble", {}).values()) + [v.get("t1_garble", [])]
+    cold_vals = list(v.get("garble", {}).values())
+    rehit_vals = []
     for r in rehits:
         rv = r.get(cls, {})
         hashes |= set(rv.get("hashes", []))
-        garble_all += list(rv.get("garble", {}).values())
+        rehit_vals += list(rv.get("garble", {}).values())
+    t1_raw = list(v.get("t1_garble") or [])
+    # the r301 as-run flat form, byte-exact: the t1 flags ride as ONE
+    # nested list element between the cold and rehit entries
+    garble_all = cold_vals + [t1_raw] + rehit_vals
     flat = [g for g in garble_all if g]
+    t0_flagged = [g for g in cold_vals + rehit_vals if g]
     if len(hashes) != 1:
         fail.append(f"{cls}: cross-cycle hash drift {sorted(hashes)}")
-    if flat:
-        fail.append(f"{cls}: garble flags {flat}")
+    if t0_flagged:
+        fail.append(f"{cls}: garble flags {flat}")  # T0 path: unconditional
+    elif flat:  # t1-only flags: the r304 disposition question
+        t0_clean = (len(hashes) == 1
+                    and all(fin == "stop" for fin in v.get("finish", []))
+                    and v.get("t1_seed_identical"))
+        lf_ok, lf_why = leg_faces_ok()
+        cs_ok, cs_why = census_ok()
+        reasons = []
+        if cls != "code":
+            reasons.append("not the code class")
+        if flat != [["REP-LOOP"]]:
+            reasons.append(f"flag set {flat}")
+        if not t0_clean:
+            reasons.append("T0 face not clean")
+        if not lf_ok:
+            reasons.append(lf_why)
+        if not cs_ok:
+            reasons.append(cs_why)
+        if reasons:
+            print(f"[{cls}] T1_GARBLE_DISPOSITION: REFUSED ({'; '.join(reasons)})")
+            fail.append(f"{cls}: garble flags {flat}")  # missing condition: the RED stands
+        else:
+            disp.append(f"[{cls}] T1_GARBLE_DISPOSITION: KNOWN-CLASS "
+                        f"({cs_why}; {lf_why}) -- informational, "
+                        "not a failed check")
     if any(fin != "stop" for fin in v.get("finish", [])):
         fail.append(f"{cls}: truncation finish={v.get('finish')}")
     if not v.get("t1_seed_identical"):
@@ -413,6 +529,8 @@ for cls in ["essay", "code", "multi", "simple"]:
     print(f"[{cls}] hashes={sorted(hashes)} finish={v.get('finish')} "
           f"chars={v.get('chars')} t1_seed_identical={v.get('t1_seed_identical')} "
           f"garble_empty={not flat}")
+for d in disp:
+    print(d)
 print("LONGRETURN:", "PASS" if not fail else "FAIL " + "; ".join(fail))
 print("T1_SEED:", "PASS" if not t1_miss else "MISS " + ",".join(t1_miss))
 PYEOF
