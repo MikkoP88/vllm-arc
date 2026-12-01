@@ -1,0 +1,51 @@
+Oracle proofs — r308 (run 2026-12-01, repo at 6bf3480a + the two tool edits)
+
+The 8-bank regen argv (both flag-on forms):
+  results/2026-11-29-p649-r287-complete
+  results/2026-11-24-p647-r240-reports <OUT>
+  results/2026-11-30-p649-r288-conc-gemma
+  results/2026-11-30-p649-r290-conc-qwen
+  results/2026-11-25-p647-r241-mxkv-lmcfree
+  results/2026-11-24-p647-r240b-conc
+  results/2026-11-24-p647-r240c-gemma128k 2026-11-30
+
+Oracle A — the flag-on regen is byte-identical to the shipped tree
+(the generator now owns the r305 bytes):
+  P139_R287=1 P139_CERT32=1 python tools/ar/p139/p139_report.py <argv> .r308_regen_cert32
+  diff -r docs/reports .r308_regen_cert32   -> exit 0, no output (174/174 files)
+  md5 qwen3.8-27b-fp8-kv-cache-dtype.md:
+    docs/reports/      3b41731dfa4aa3d50c275ab131d6cb20
+    .r308_regen_cert32/ 3b41731dfa4aa3d50c275ab131d6cb20   (identical)
+
+Oracle B — R287-only equals the pre-port stage-A regen (the
+P139_CERT32 flag fully gates the addendum; flag-off reproduces the
+cert31-era output):
+  P139_R287=1 python tools/ar/p139/p139_report.py <argv> .r308_regen_r287
+  diff -r .r308_stageA/docs_reports .r308_regen_r287 -> exit 0, no output
+  md5 qwen3.8-27b-fp8-kv-cache-dtype.md:
+    .r308_stageA/docs_reports/ 416c6ce856d8296f4f032e0e7e59422f
+    .r308_regen_r287/           416c6ce856d8296f4f032e0e7e59422f   (identical)
+
+Oracle C — the law-10 flag-off behavior-preservation oracle (the
+ported generator, no flags, on the historical r240 3-bank argv):
+  git show HEAD:tools/ar/p139/p139_report.py -> .r308_oldgen/ (pre-port bytes)
+  python .r308_oldgen/p139_report.py results/2026-11-24-p647-r240-reports \
+      results/2026-11-24-p647-r240b-conc results/2026-11-24-p647-r240c-gemma128k \
+      .r308_regen_old 2026-11-24
+  python tools/ar/p139/p139_report.py <same argv> .r308_regen_new 2026-11-24
+  diff -r .r308_regen_old .r308_regen_new -> exit 0, no output
+
+r293 truth instrument, post-fix:
+  python tools/ar/r293_truthcheck.py
+    -> R293_TRUTHCHECK_OK: 11 reports, every traced value re-derives
+       from the banked artifacts (r293_postfix.txt; pre-fix FAIL
+       evidence in r293_prefail.txt, isolation in r293_stagea.txt)
+  python tools/ar/r293_truthcheck.py --reports .r308_regen_r287
+    -> R293_TRUTHCHECK_OK (both kv reports SKIP the fp8-cont section)
+
+ruff 0.17.5 (repo pyproject face) on both edited tools:
+  ruff check tools/ar/r293_truthcheck.py tools/ar/p139/p139_report.py
+    -> All checks passed!
+
+Scratch dirs (.r308_*) were regen/oracle workspace only; the banked
+files above are the durable evidence.

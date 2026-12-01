@@ -37,6 +37,11 @@ check PLUS a row-by-row re-derivation of the main dtype table (TTFT
 solo + warm, decode, Agg/Per-user @ c8, ITL p50, pool) and the qwen
 TurboQuant preset table — exact displayed-string comparison, dashes
 included (an honest KV_CAP clamp or refusal must render "-"). The
+qwen report's cert32 fp8-KV continuation-override section gets its
+own check (4-rung TTFT table from the section's cited banks, the
+fpc re-read, the b-refit ratio). The derivation banks are the
+report's footer Banks: line (whole-text scan only for the footerless
+per-config reports — the r308 fix). The
 Validated-invocation blocks get the config-parity byte-diff: the
 ARC_* env token set against the cited cell's banked leg_env.txt (the
 doc's env rides the generator's hardcoded CONFIGS table -- the
@@ -132,8 +137,19 @@ def load_json(path):
 
 
 def parse_banks_footer(text):
-    """The ordered bank dirs named in the report's last Banks: line."""
-    hits = re.findall(r"`(results/[^`]+/?)`", text)
+    """The ordered bank dirs named in the report's last Banks: line;
+    whole-text scan only for the reports that carry no Banks: line
+    (the nine per-config slugs). The derivation-bank contract: a
+    report's DERIVATION banks are its footer's, in footer order --
+    mid-report evidence citations (e.g. the cert32 override section's
+    r299/r301 cites) name evidence, not derivation sources; sections
+    that cite their own banks get dedicated checks instead (the r308
+    fix: a mid-report citation as the first text hit flipped banks[0]
+    and mis-derived 83 rows against the wrong bank)."""
+    bank_lines = [ln for ln in text.splitlines()
+                  if ln.startswith("Banks:")]
+    scan = bank_lines[-1] if bank_lines else text
+    hits = re.findall(r"`(results/[^`]+/?)`", scan)
     seen, out = set(), []
     for h in hits:
         h = h.rstrip("/")
@@ -374,6 +390,115 @@ def trace_kvdt_row(banks, entries, src139_set, dt, ctx, row):
     return bad
 
 
+def check_fp8cont_section(slug, banks, text):
+    """The cert32 fp8-KV continuation-override section of the qwen
+    KV report (SKIP when absent -- the gemma companion + the
+    pre-cert32 era carry none): the 4-rung TTFT table re-derived
+    from the section's own evidence banks -- default column = the
+    banked r290 qf3 n1 baseline faces, override column = the r299
+    leg's launch5 faces (the VERDICT's leg of record; launch4 is
+    the reproduction), delta = the raw-value ratio, pre-rounding
+    (displayed 2.92/3.00 would give -2.7, the banked -2.9 proves
+    the pre-rounding form) -- plus the fpc re-read sentence (the
+    r301 battery's fpc face) and the b-refit line's internal
+    consistency (the displayed ratio re-derived from the displayed
+    b pair). Returns failure count."""
+    sec = text.split("### The fp8-KV continuation override", 1)[1]
+    # bound at the next top-level heading (## ...) -- the section's
+    # own citations only, not the TQ section + footer that follow
+    if "\n## " in sec:
+        sec = sec.split("\n## ", 1)[0]
+    bad = 0
+    cites = [h.rstrip("/") for h in
+             re.findall(r"`(results/[^`]+/?)`", sec)]
+    missing = [b for b in cites
+               if not os.path.isdir(os.path.join(ROOT, b))]
+    if missing:
+        bad += fail("{} fp8-cont: section cites missing banks {}".format(
+            slug, missing))
+    else:
+        ok("{}: fp8-cont section banks exist ({})".format(
+            slug, len(cites)))
+    b299 = next((b for b in cites
+                 if re.search(r"-r299($|-)", b)), None)
+    b301 = next((b for b in cites
+                 if re.search(r"-r301($|-)", b)), None)
+    b290 = next((b for b in banks if "-r290-" in b), None)
+    if not (b299 and b301 and b290):
+        return bad + fail("{} fp8-cont: derivation banks unresolved "
+                          "(r299 {} / r301 {} / r290 {})".format(
+                              slug, b299, b301, b290))
+    rows = parse_md_table(sec, "| Rung | TTFT default (s) |")
+    if rows is None:
+        return bad + fail("{} fp8-cont: no override TTFT table".format(
+            slug))
+    nrow = 0
+    for row in rows:
+        rung = row[0]
+        if not rung.isdigit():
+            continue
+        nrow += 1
+        ctx = int(rung)
+        # default lane: the r290 qf3 n1 baseline (the footer bank)
+        dpath = os.path.join(ROOT, b290, "qf3",
+                             "p139_conc_qf3_c{}_n1.json".format(ctx))
+        # override lane: the r299 launch5 face (the leg of record)
+        opath = os.path.join(ROOT, b299, "launch5", "out",
+                             "p139_conc_r299f_c{}_n1.json".format(ctx))
+        d = load_json(dpath) if os.path.isfile(dpath) else None
+        o = load_json(opath) if os.path.isfile(opath) else None
+        exp = {}
+        exp["default"] = ("{:.2f}".format(d["ttft_mean_s"])
+                          if cok(d) else "-")
+        exp["override"] = ("{:.2f}".format(o["ttft_mean_s"])
+                           if cok(o) else "-")
+        if cok(d) and cok(o):
+            pct = abs(o["ttft_mean_s"] / d["ttft_mean_s"] - 1) * 100
+            exp["delta"] = ("−{:.1f} %".format(pct)
+                            if o["ttft_mean_s"] <= d["ttft_mean_s"]
+                            else "+{:.1f} %".format(pct))
+        else:
+            exp["delta"] = "-"
+        got = dict(zip(["default", "override", "delta"], row[1:4]))
+        for k, v in exp.items():
+            if got.get(k) != v:
+                bad += fail("{} fp8-cont c{}: {} shows {!r}, "
+                            "artifacts say {!r}".format(
+                                slug, ctx, k, got.get(k), v))
+    ok("{}: fp8-cont override table traces ({} rows)".format(slug, nrow))
+    # the fpc re-read sentence: the r301 battery's fpc face
+    m = re.search(r"re-reads the 131072 rung at\s+(\S+) s", sec)
+    fpath = os.path.join(ROOT, b301, "fpc", "p139_conc_c32fpc.json")
+    f = load_json(fpath) if os.path.isfile(fpath) else None
+    if m is None or not cok(f):
+        bad += fail("{} fp8-cont fpc re-read: sentence {} / face {}".format(
+            slug, "present" if m else "absent",
+            "present" if f else "absent"))
+    else:
+        want = "{:.2f}".format(f["ttft_mean_s"])
+        if m.group(1) != want:
+            bad += fail("{} fp8-cont fpc re-read: shows {!r}, "
+                        "artifacts say {!r}".format(
+                            slug, m.group(1), want))
+        else:
+            ok("{}: fp8-cont fpc re-read traces".format(slug))
+    # the b-refit line: internal consistency (the displayed ratio
+    # re-derived from the displayed b pair; the b constants are the
+    # banked r296/r299 fit facts)
+    m = re.search(r"b ([0-9.]+)e-9 → ([0-9.]+)e-9 s/token² "
+                  r"\(ratio ([0-9.]+)", sec)
+    if m is None:
+        bad += fail("{} fp8-cont: no b-refit line".format(slug))
+    else:
+        want = "{:.2f}".format(float(m.group(2)) / float(m.group(1)))
+        if m.group(3) != want:
+            bad += fail("{} fp8-cont b-refit ratio: shows {!r}, "
+                        "pair says {!r}".format(slug, m.group(3), want))
+        else:
+            ok("{}: fp8-cont b-refit ratio consistent".format(slug))
+    return bad
+
+
 def check_kvdt_report(slug, entries, src139_set, lane_map):
     """The multi-cell KV-dtype report: footer + the main dtype table
     + the r287 completion-ladder section, re-derived row by row.
@@ -449,6 +574,12 @@ def check_kvdt_report(slug, entries, src139_set, lane_map):
                                 "artifacts say {!r}".format(
                                     slug, lane, ctx, k, got.get(k), v))
         ok("{}: completion ladder traces ({} rows)".format(slug, nrow))
+    # the cert32 fp8-KV continuation-override section (qwen report
+    # only; SKIP when absent -- the gemma companion carries none)
+    if "### The fp8-KV continuation override" not in text:
+        print("SKIP {}: no fp8-cont override section".format(slug))
+    else:
+        bad += check_fp8cont_section(slug, banks, text)
     return bad
 
 
