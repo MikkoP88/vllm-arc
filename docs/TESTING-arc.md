@@ -256,8 +256,19 @@ leg (pool // 66200 per cell, capped at the n8 design ceiling):
 A 64K fill leg is therefore: same postures, the updated gates
 (`tools/ar/r139_conc.sh`, `tools/ar/r140_gemma128k.sh`), ~60 faces
 across the 11 reachable cells; `tools/ar/p139/p139_report.py` picks
-the faces up with no generator change — the report corpus already
-renders the empty 64K slots per its ladder laws.
+the faces up with no generator change — the report corpus renders
+every unmeasured slot per its ladder laws.
+
+**The fill ran as part of the P6.49 completion batteries (2026-11-29/30,
+cert31)**: the r287 completion ladder banked cold gold + warm twins at
+every rung on the 18 cells (15 gold+warm 64K solo faces), and the r288
+(gemma) + r290 (qwen) conc batteries measured the 64K grids on six gemma
+cells + all 13 qwen cells — the `docs/reports/` 64K slots are measured,
+not empty (the wall table above is the cert28-era arithmetic that
+governed the scheduling). Evidence:
+`results/2026-11-29-p649-r287-complete/`,
+`results/2026-11-30-p649-r288-conc-gemma/`,
+`results/2026-11-30-p649-r290-conc-qwen/`.
 
 ## Laws that every test posture keeps
 
