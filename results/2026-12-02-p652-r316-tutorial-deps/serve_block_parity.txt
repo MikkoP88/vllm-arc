@@ -1,0 +1,10 @@
+== r316 evidence: the README quickstart serve block vs the canonical CONFIGURATION Step-2 block ==
+
+-- PRE-FIX diff (README block vs CONFIGURATION block; README claims byte-identical) --
+6c6
+< export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=300  # RPC watchdog, = vLLM stock default; the ARC_RPC_TIMEOUT passthrough (only the gemma-4 lanes override: 1200 s for long-prefill faces, r108y)
+---
+> export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=300  # RPC watchdog, = vLLM stock default; the ARC_RPC_TIMEOUT passthrough (gemma-4 lanes override: 1200 s, r108y)
+
+-- POST-FIX diff (both blocks re-extracted from the fixed tree) --
+BYTE-IDENTICAL (diff exit 0, zero output)

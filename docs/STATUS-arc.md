@@ -17,7 +17,7 @@ change.
 
 Every gate GREEN with banked evidence. The image carries the certified
 engine plus the **opt-in fp8-KV continuation override** (P6.49,
-`patches/fp8_cont.py` + the `platform.py` routing hunk — fork_sha
+`vllm_gaudi/xpu/patches/fp8_cont.py` + the `vllm_gaudi/xpu/platform.py` routing hunk — fork_sha
 39302ee1) layered over the **MX KV decode lane for both models**
 (P6.47): the `vllm_gaudi/xpu/patches/mx_kv/` family at the r278
 windowed-Triton fix (`triton_mx_decode.py` d02d703e, `engine.py`

@@ -39,6 +39,7 @@ load-layer mechanics: [`docs/PATCHES-arc.md`](docs/PATCHES-arc.md)):
 | XPU graphs | `FULL_DECODE_ONLY` graphs (capture sizes 1–320) with stream hygiene, **first-request warmup interlock**, **graph-safe output copies**, **speculator full-capture coercion** (PIECEWISE→FULL), and **graph-exec double-buffer** (every graph captured ×2, alternate-exec replays — same-exec replay blocking eliminated; E2E-neutral hygiene fix) | `patches/`, `vllm_gaudi/xpu/patches/{first_request_warmup,graph_safe_output,speculator_full_capture,graph_exec_doublebuffer}.py` |
 | Speculative decoding | MTP (multi-token prediction) — **k3: the certified, overall-best depth** (acceptance 83.7 % strict-gate at t0; deeper drafts measured and dropped — decision record in the CHANGELOG); probabilistic drafting default; acceptance-gate instrument | `tools/arc_spec_gate.py`, `tools/serve_arc_b70.sh` |
 | **MX-native KV cache** | The certified `ARC_KVDTYPE=mxfp8 / mxfp4 / mxk8v4` + `ARC_MXKV_NATIVE=1` lane: `MxAttentionBackend` engine integration, slot layout + pool arithmetic, bit-exact quant reference, fused Triton quantize+pack+scatter store, paged flash-decode split-KV v2, whole-cache dequant for continuation prefill, and the arc7mx native-decode bridge | `vllm_gaudi/xpu/patches/mx_kv/`, `vllm_gaudi/xpu/patches/mx_dtype_map.py`, `vllm_gaudi/xpu/patches/mx_kv_mode.py` |
+| **fp8-KV prefill override** | cert32's opt-in **fp8-KV continuation override** (`ARC_FP8_CONT=1`): on the default `fp8_e4m3` lane's r298-proven continuation shape, `Fp8ContAttentionBackend` dequant-gathers the cached paged-fp8 prefix to fp16 and runs the dense-varlen flash — prefill TTFT **−23.3 % at 131072** (quadratic b ratio 0.55); default-silent (unset = cert31 behavior byte-for-byte) | `vllm_gaudi/xpu/patches/fp8_cont.py` |
 | Hybrid-KV cache | LMCache hybrid-KV connector (HMA + 0.5.5 port): mamba/GDN boundary snap, TWO_HS transfer, KV-format detector, lookup memo, pinned-memory safety law; **off-thread store** (default ON — the engine thread never waits on the store body's D2H gathers); MX lanes are certified LMCache-free (P-H2 r249 validated the LMC x MX interop byte-true for the target model — metadata + connector-hidden alignment in the lmcint adapter, shipped cert29 as the packed-row interop fix; the combination is structurally refused by the engine: `ARC_LMC_MX_REFUSED` — ctrl keeps LMC-on) | `vllm_gaudi/xpu/patches/lmcache_hma_connector.py`, `vllm_gaudi/xpu/patches/lmcint/`, `vllm_gaudi/xpu/patches/mamba_*_glue.py` |
 | TurboQuant KV dtypes | All four `turboquant_*` presets **serve clean** (three stacked spec-verify defects fixed wheel-side, fix active by default); opt-in MQ verify kernel (+21 % agg8, experimental) | `vllm_gaudi/xpu/patches/tq_spec_fix.py`, `vllm_gaudi/xpu/patches/tq_mq_aos.py` |
 | Quantization | FP8 checkpoint lane with a block-quant **W8A16** route (vs stock per-token W8A8); **online MXFP4-W4A16** (`ARC_MXFP4_MODE=w4a16`, the best online-quant decode lane); **online MXFP8-W8A16**; skinny-M decode reroute (banked OFF) | `vllm_gaudi/xpu/patches/{fp8_block_w8a16,mxfp4_w4a16,mxfp8_w8a16,skinny_m}.py` |
@@ -47,7 +48,7 @@ load-layer mechanics: [`docs/PATCHES-arc.md`](docs/PATCHES-arc.md)):
 | Telemetry | Silent-off diagnostics instruments: per-step host timeline (`ARC_STEP_TRACE`) + per-call distributed-collective census (`ARC_AR_TRACE`) — registry-exempt, zero cost when off | `vllm_gaudi/xpu/patches/{step_trace,ar_trace}.py` |
 | Comm (image overlay) | **e4m3-wire allreduce** for the TP2 fp16 large ring (oneCCL 2022.0.0 same-version rebuild + patch, default-OFF env `CCL_SYCL_ALLREDUCE_FP8`; ships as a two-file lib overlay — opt-in 1.65× at the dominant AR) | `external_patches/oneccl/`, `tools/build_oneccl_arc.sh` |
 | Structured output | XGrammar backend, compact-JSON posture; qwen3 reasoning + tool-call parsers | `tools/serve_arc_b70.sh` |
-| Wheels | **arc7mx kernel wheel** (`vllm_xpu_kernels 0.1.14.1+arc7mx` build28: MX decode kernels + the r231d seqused-tightened split clamp) pinned by md5 manifest and enforced at image-build time, with in-image pin assertions on the installed `.so`s | `tools/pin_kit.sh`, `tools/wheel_guard.sh`, `external_patches/wheels.pins.md5` |
+| Wheels | **arc7mx kernel wheel** (`vllm_xpu_kernels 0.1.14.1+arc7mx` build34: MX-native decode kernels + the r231d seqused-tightened split clamp + the r245a page-128 gemma admission) pinned by md5 manifest and enforced at image-build time, with in-image pin assertions on the installed `.so`s | `tools/pin_kit.sh`, `tools/wheel_guard.sh`, `external_patches/wheels.pins.md5` |
 | Distribution | Certified Docker image with `IMAGE_MANIFEST` (fork SHA, pinned wheels, vendored lmcache closure); the uniform boot interface `serve_arc_b70.sh` (25-variable chain); push gates: leak sweep, currency check, docs validation | `Dockerfile`, `tools/build_image.sh`, `tools/serve_arc_b70.sh` |
 
 - **Change log** — every change to this fork is recorded in [`CHANGELOG.md`](CHANGELOG.md): per-cert and per-phase entries with what shipped, the release tag, fork SHA, key numbers and the evidence path. Release summaries: [`docs/release_notes.md`](docs/release_notes.md).
@@ -66,7 +67,7 @@ kernel `.so`s are asserted in-image (`IMAGE_MANIFEST`).
 | vLLM core | `0.30.0+xpu` (upstream vllm-gaudi v0.30.0) | pinned wheel, md5-guarded |
 | PyTorch | `2.13.0+xpu` | the validated stack freeze |
 | Triton | `3.7.2+xpu` | pinned wheel |
-| `vllm_xpu_kernels` | `0.1.14.1+arc7mx` (build28) | our custom wheel — MX-native decode kernels + the seqused-tightened split clamp; installed `.so` md5s asserted in-image |
+| `vllm_xpu_kernels` | `0.1.14.1+arc7mx` (build34) | our custom wheel — MX-native decode kernels + the seqused-tightened split clamp + the page-128 gemma full-attention admission (r245a); installed `.so` md5s asserted in-image |
 | LMCache | `0.5.6+arc1` | internal wheel: upstream 0.5.6 sdist + the 4-patch arc kit, SYCL XPU build |
 | oneCCL | `2022.0.0` | torch-pinned exact; the e4m3-wire AR overlay is a same-version rebuild (opt-in) |
 
@@ -180,8 +181,8 @@ ssh root@$RIG bash /root/build/build_image.sh /root/build/fork.tar $SHA vllm-arc
 #       cached — layer-order law in the Dockerfile).
 #
 #    cert32 = cert31 + the r299 fp8-KV continuation override — the
-#    two-file vllm_gaudi delta (patches/fp8_cont.py + the
-#    platform.py routing hunk), opt-in under ARC_FP8_CONT=1 and
+#    two-file vllm_gaudi delta (vllm_gaudi/xpu/patches/fp8_cont.py + the
+#    vllm_gaudi/xpu/platform.py routing hunk), opt-in under ARC_FP8_CONT=1 and
 #    default-silent (unset = cert31 behavior byte-for-byte): on the
 #    fp8-KV lane's continuation shape it dequant-gathers the cached
 #    paged-fp8 prefix to fp16 and runs the dense-varlen flash — TTFT
@@ -221,7 +222,7 @@ cat > serve_k3.sh <<'EOF'
 #     it for the default lane (13 runtime/system + the graph-posture var +
 #     the 10-var LMCACHE_* set; 2 more vars are set at boot in Step 1) ---
 export PYTHONHASHSEED=0                 # init determinism
-export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=300  # RPC watchdog, = vLLM stock default; the ARC_RPC_TIMEOUT passthrough (only the gemma-4 lanes override: 1200 s for long-prefill faces, r108y)
+export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=300  # RPC watchdog, = vLLM stock default; the ARC_RPC_TIMEOUT passthrough (gemma-4 lanes override: 1200 s, r108y)
 export ZE_AFFINITY_MASK=0,1             # expose both B70s (device indices 0,1)
 export LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
 export CCL_ENABLE_SYCL_KERNELS=1
@@ -340,8 +341,8 @@ r272 law").
 ## Repository model
 
 - **`main` is linear and protected**: changes land as squash commits from per-item lanes (`feat/arc-pNN-*`); direct pushes, force pushes, and deletions are blocked; PRs are required.
-- **Certified releases are annotated tags** pointing at the certified `main` commit — current: `rel/v0.30.0-b70-cert32` (fork_sha 39302ee1: the r299 fp8-KV continuation override — `patches/fp8_cont.py` + `platform.py` routing fp8-KV to `Fp8ContAttentionBackend` ONLY under `ARC_FP8_CONT=1` (default = pristine wheel routing = cert31 behavior byte-for-byte); TTFT −23.3 % at 131072, prefill quadratic b ratio 0.55; the r301 twelve-leg battery on the cut image, its single fpc T1 flag classified KNOWN-CLASS on the r303 census and dispositioned by the r304 amended replay: `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`; evidence `results/2026-11-30-p649-r296-burst-analysis/` + `results/2026-11-30-p649-r298-kernel-probe/` + `results/2026-12-01-p649-r299-fp8cont/` + `results/2026-12-01-p649-cert32-battery-r301/` + `results/2026-12-01-p649-r303-t1census/` + `results/2026-12-01-p649-r304-amended-replay/`). The full tag lineage — every cert's content, wheel deltas, validation legs, and supersession notes — lives in [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md). The Docker image embeds the fork SHA in `/etc/vllm-arc/IMAGE_MANIFEST` for A/B verification.
-- **Evidence is in-tree**: every validation leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT + raw outputs) — **296 evidence dirs, 267 VERDICTs of record**, P0 through P6.52.
+- **Certified releases are annotated tags** pointing at the certified `main` commit — current: `rel/v0.30.0-b70-cert32` (fork_sha 39302ee1: the r299 fp8-KV continuation override — `vllm_gaudi/xpu/patches/fp8_cont.py` + `vllm_gaudi/xpu/platform.py` routing fp8-KV to `Fp8ContAttentionBackend` ONLY under `ARC_FP8_CONT=1` (default = pristine wheel routing = cert31 behavior byte-for-byte); TTFT −23.3 % at 131072, prefill quadratic b ratio 0.55; the r301 twelve-leg battery on the cut image, its single fpc T1 flag classified KNOWN-CLASS on the r303 census and dispositioned by the r304 amended replay: `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`; evidence `results/2026-11-30-p649-r296-burst-analysis/` + `results/2026-11-30-p649-r298-kernel-probe/` + `results/2026-12-01-p649-r299-fp8cont/` + `results/2026-12-01-p649-cert32-battery-r301/` + `results/2026-12-01-p649-r303-t1census/` + `results/2026-12-01-p649-r304-amended-replay/`). The full tag lineage — every cert's content, wheel deltas, validation legs, and supersession notes — lives in [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md). The Docker image embeds the fork SHA in `/etc/vllm-arc/IMAGE_MANIFEST` for A/B verification.
+- **Evidence is in-tree**: every validation leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT + raw outputs) — **297 evidence dirs, 268 VERDICTs of record**, P0 through P6.52.
 - **No secrets or real host addresses in-tree (publishing-hygiene law)**: tracked == pushable, so credentials, rig/host addresses, and private identities never enter tracked files; banked logs carry redacted host addresses (each banking-time scrub documented in its `results/REDACTION-*.md` note). `tools/leak_sweep.sh` must exit 0 before every push.
 - The `feat/arc-*` branches are kept deliberately: squash-merging leaves the per-item development history nowhere else.
 

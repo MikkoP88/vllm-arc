@@ -1,0 +1,30 @@
+== r316 evidence: the cert32-delta path forms ==
+-- the real files (tree truth) --
+vllm_gaudi/xpu/patches/fp8_cont.py
+vllm_gaudi/xpu/platform.py
+
+-- the ROOT patches/ tree (where the bare form resolves from repo root; no fp8_cont.py there) --
+00-platform/
+10-attention/
+30-speculative/
+40-cache/
+44-runtime/
+0
+
+-- the envs.md convention definition (in-doc locator law, :65-67) --
+
+Module cites are shorthand, shared with the `envs.py` registry:
+`patches/<m>.py` = `vllm_gaudi/xpu/patches/<m>.py` (the root `patches/`
+tree holds the pNN patch-item docs, not the modules), `platform.py` =
+`vllm_gaudi/xpu/platform.py`, `hpu_model_runner.py` =
+`vllm_gaudi/v1/worker/hpu_model_runner.py`.
+
+-- pre-fix bare-form sites (git HEAD) --
+2
+1
+1
+1
+1
+1
+-- post-fix bare-form sites outside envs.md/PATCHES-arc.md (expect all 0) --
+0
