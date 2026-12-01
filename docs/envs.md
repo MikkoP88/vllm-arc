@@ -2,7 +2,7 @@
 
 Generated from `vllm_gaudi/envs.py` arc-lane markers + the certified
 serve line (spec depth 3 — a serve-time CLI choice). The qwen fp8 chain
-is identical on the current certified image `vllm-arc:v0.30.0-b70-cert31`
+is identical on the current certified image `vllm-arc:v0.30.0-b70-cert32`
 (25 vars incl. `LMCACHE_TRACK_USAGE=false`): every release since the
 chain's certification added ZERO certified serve-line vars — each new
 lane rides an engine env or script arg (`ARC_*`) proven env-free and
@@ -126,6 +126,15 @@ the native `fp8_e4m3` path is untouched):
 | `ARC_MXKV_V5_TFLOOR` | `2` (validated optimum) | v5 verify-decoder TILE_FLOOR launcher default | `patches/mx_kv/triton_mx_decode.py` |
 | `ARC_MXKV_V5_G_MIN` | `8` (validated optimum) | G-adaptive mxfp4 verify-decoder dispatch threshold | `patches/mx_kv/triton_mx_decode.py` |
 | `ARC_MXKV_DECODER` / `ARC_MXKV_UNPACK` | `v2` / `""` | decoder-generation select (`v1`, `v2`, `v3`) and unpack override (`join` or `shift`) — research reachability, not posture | `patches/mx_kv/triton_mx_decode.py:197/202` |
+
+**P6.49 fp8-KV continuation override** (`patches/fp8_cont.py` overlay;
+activates only when `ARC_KVDTYPE={fp8,fp8_e4m3}` selects the fp8-KV
+lane AND the opt-in is set — the MX lanes and the default fp8 posture
+are untouched):
+
+| knob | default | semantics | consumer |
+|---|---|---|---|
+| `ARC_FP8_CONT` | unset = the pristine wheel routing (cert31 behavior byte-for-byte — **default-silent opt-in**) | `=1` + `ARC_KVDTYPE={fp8,fp8_e4m3}` = the **fp8-KV continuation override** (ships cert32): the platform routes the fp8-KV lane to `Fp8ContAttentionBackend` — a subclass of the wheel FlashAttention backend whose impl, on the r298-proven continuation shape ONLY (single-sequence chunked prefill, plain causal, window-free, q_len ≥ 128, no padding/cascade/mm-prefix/rswa), dequant-gathers the cached paged-fp8 prefix into a fp16 workspace via the engine's own view chain (rank-safe out-of-kernel `_descale`), concatenates the raw live chunk, and runs the dense-varlen flash in the r298 byte-exact form (`fa_version=2`); the first chunk skips the pool read; decode and every non-continuation call inherit the wheel untouched. Kills the r296 2×: the fp8-KV prefill quadratic b 2.9184e-9 → 1.6140/1.6321e-9 (ratio 0.553/0.559 vs the MX class 1.47–1.53e-9, linear term preserved), TTFT −23.3/−23.6 % at 131072 (r299, two independent boots; the cut-image fpc leg re-reads 75.36 s; the codeword corruption face proves BOTH override data paths — cached-prefix dequant-gather + final-chunk live rows). Evidence: `results/2026-11-30-p649-r296-burst-analysis/` + `results/2026-11-30-p649-r298-kernel-probe/` + `results/2026-12-01-p649-r299-fp8cont/` + `results/2026-12-01-p649-cert32-battery-r301/` (the cut-image battery, fpc leg) + `results/2026-12-01-p649-r304-amended-replay/` | `platform.py:662` |
 
 Instrument class (silent-off diagnostics, never in the certified line,
 same registry-exempt class as `ARC_SNAP_PROBE`): `ARC_MXKV_TRACE`,

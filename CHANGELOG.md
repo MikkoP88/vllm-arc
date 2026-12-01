@@ -88,6 +88,76 @@ cert31 bytes (r288/r290), the solo/warm columns are cert31 gold
 (r287), and the superseded cert28 banks are named in every footer as
 the historical record they now are.
 
+## rel/v0.30.0-b70-cert32 — P6.49: the fp8-KV continuation override; the fp8-KV lane's prefill quadratic halved, opt-in (2026-12-01)
+
+The certificate cut of the r296→r304 improvement arc. cert32 = the
+cert31 content + the fp8-KV continuation override:
+
+- **The image** `vllm-arc:v0.30.0-b70-cert32` (manifest
+  `cert32_fork_sha=39302ee15879b9b2a3c9ab860a22277f82cb751f` = PR
+  #260, the r299 in-tree landing; built by
+  `tools/ar/r300_build_cert32.sh`, `cert32_built_by=r300`): cert31 +
+  the TWO-file `vllm_gaudi` delta — `patches/fp8_cont.py` (NEW:
+  `Fp8ContAttentionBackend`/`Fp8ContAttentionImpl` subclassing the
+  wheel FlashAttention backend; on the r298-proven continuation shape
+  only — single-seq chunked prefill, plain causal, window-free,
+  q_len ≥ 128, no padding/cascade/mm-prefix/rswa — dequant-gathers the
+  cached paged-fp8 prefix into fp16 via the engine's own view chain,
+  rank-safe out-of-kernel `_descale`, concatenates the raw live chunk,
+  dense-varlen flash `fa_version=2`; the first chunk skips the pool
+  read; decode + non-continuation calls inherit the wheel) +
+  `platform.py` (routes fp8/fp8_e4m3 to it ONLY under `ARC_FP8_CONT=1`;
+  default = pristine wheel routing = cert31 behavior byte-for-byte).
+  Wheel + `.so` pins inherited from cert29/30/31 and re-asserted
+  in-image.
+- **The mechanism evidence**: the r296 burst analysis measured the
+  fp8-KV prefill quadratic at 2× the MX class; the r297 source read
+  closed the confounds (LMCache posture zero-benefit, dispatch map
+  byte-mirrored, the TQ-dequant hypothesis refuted); the r298
+  engine-exact A/B pinned ALL of the 2× on the in-kernel fp8 dtype path
+  of the paged-fp8 flash walk (1.90–1.93× at every rung, paging free,
+  the MX pre-stages at 1.1 % of lane cost — conversion-bound per the
+  Xe2 no-native-FP8-dot law).
+- **The certification**: the r301 twelve-leg battery (the r280 eleven
+  + the fpc validation cell) on the cut image — the eleven inherited
+  legs GREEN (disc red=0 on 24/24 cells, LP_NAN=0, LONGRETURN/T1_SEED
+  absolute PASS on every qwen leg, GEMMA_COMPARE PASS under the r283
+  rule, garbage 15/15, kernel health 0), the fpc leg green on both
+  activation census lines + the codeword corruption face (both
+  override data paths) + the 131072 TTFT face (75.36 s cold on the cut
+  image). The battery's single RED — a temperature-1 sampled-text
+  REP-LOOP on the fpc code class — was classified KNOWN-CLASS by the
+  r303 census (base rate NOT elevated: fpc 0/12 vs default-lane ctrl
+  2/12; coherent-enumeration trip-mode on the deliberately repetitive
+  code prompt; the cert6-era DEFAULT-lane precedent; the r280/r301
+  gates gate `t1_garble` byte-identically — a gate-consistency
+  first-hit) and dispositioned by the r304 amended-verdict replay (the
+  r283 form: fail-loud conditions, the census bank the required
+  evidence artifact, the negative control byte-reproduces the RED) —
+  `R264_CERT_PRECONDITION gemma_mx+lmcache=[ m8g:GREEN m4g:GREEN
+  mkg:GREEN lmc:GREEN ] rest=[ all GREEN, fpc dispositioned ] … ->
+  CERT_CUT_ALLOWED`.
+- **The record**: `ARC_KVDTYPE=fp8_e4m3` + `ARC_FP8_CONT=1` (opt-in):
+  TTFT 2.92 / 13.89 / 30.56 / 75.42 s at 8K/32K/64K/128K n1 cold vs
+  the fp8-lane baselines 3.00 / 15.22 / 36.43 / 98.29 (−2.9 /
+  −8.7 / −16.1 / −23.3 %, r299 two independent boots), prefill
+  quadratic b 2.9184e-9 → 1.6140e-9 (ratio 0.553 vs the MX class
+  1.47–1.53e-9; the linear term preserved), decode +
+  non-continuation calls byte-identical to the wheel.
+- **The close-out commits add zero engine bytes** — this tag's docs +
+  banks only (the marker-free law).
+- **Docs currency**: every current-facing doc repoints to cert32 in
+  the same PR (README/STATUS/CHANGELOG/release_notes/PERFORMANCE;
+  the new `ARC_FP8_CONT` knob documented in envs.md +
+  CONFIGURATION-arc.md).
+- Evidence: `results/2026-11-30-p649-r296-burst-analysis/`,
+  `results/2026-11-30-p649-r297-prefill-path-read/`,
+  `results/2026-11-30-p649-r298-kernel-probe/`,
+  `results/2026-12-01-p649-r299-fp8cont/`,
+  `results/2026-12-01-p649-cert32-battery-r301/`,
+  `results/2026-12-01-p649-r303-t1census/`,
+  `results/2026-12-01-p649-r304-amended-replay/`.
+
 ## rel/v0.30.0-b70-cert31 — P6.47: both gemma MX-KV defects closed; the native MX KV lane certified on both models (2026-11-29)
 
 The certificate cut of the gemma close-out ladder. cert31 = the cert28

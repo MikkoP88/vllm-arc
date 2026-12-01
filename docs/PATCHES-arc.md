@@ -5,14 +5,16 @@ Every code delta this fork layers over upstream `vllm-project/vllm-gaudi`
 provenance, knobs, evidence, cert of adoption, and status. Nothing ships
 unevidenced (law 6): every row cites its banked validating leg under
 `results/`. The engine image in currency is
-**`vllm-arc:v0.30.0-b70-cert31`** (tag `rel/v0.30.0-b70-cert31`):
+**`vllm-arc:v0.30.0-b70-cert32`** (tag `rel/v0.30.0-b70-cert32`):
 manifest
-`cert31_fork_sha=e6d87de957b6d6c0eb8d942123b7ac6da619a308`,
+`cert32_fork_sha=39302ee15879b9b2a3c9ab860a22277f82cb751f`,
 baked wheel `vllm_xpu_kernels-0.1.14.1+arc7mx` (build34) with
 in-image-asserted `.so` pins — `libattn_kernels_xe_2`
 `c20ca75550f29513a0f73b70ebb1243a`, `_vllm_fa2_C.abi3.so`
 `046e915ebce0eb33a37832377f8c2aed`, `libmqa_logits`
-`190e261edc79b3b497d8d8e801e65757`.
+`190e261edc79b3b497d8d8e801e65757` — the cert32 wheel pins are
+inherited VERBATIM from cert31 (the delta is the two-file
+`vllm_gaudi` r299 override, zero wheel/engine-kernel bytes).
 
 Companion docs: [`CONFIGURATION-arc.md`](CONFIGURATION-arc.md) (every knob
 and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
@@ -291,6 +293,39 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   this bridge keeps the non-windowed rows).
 - **Cert**: **cert27** (qwen postures; page-128 gemma geometry since
   cert29). **Status: ACTIVE.**
+
+### `patches/fp8_cont.py` — fp8-KV continuation override (cert32)
+- **Purpose**: closes the r296 prefill-headroom gap on the fp8-KV
+  lane — fp8_e4m3 KV runs the standard FlashAttention backend on a
+  paged-fp8 pool, whose in-kernel fp8 dtype walk is conversion-bound
+  on Xe2 (the r298 A/B: fp8 over the whole MX continuation pipeline
+  at 1.90–1.93× per rung, paging free). The override dequant-gathers
+  the cached paged-fp8 prefix into a dense fp16 workspace via the
+  engine's own view chain (rank-safe out-of-kernel `_descale` — 0-dim
+  or (hk,1,1) storage, the launch-3 rank-strict in-place law),
+  concatenates the raw live chunk, and runs the dense-varlen flash in
+  the r298 byte-exact form (`fa_version=2`); the first chunk
+  (cached_len == 0) skips the pool read; decode and every
+  non-continuation call inherit the wheel untouched. Gated on the
+  r298-proven continuation shape only (single-seq chunked prefill,
+  plain causal, window-free, q_len ≥ `_CONT_MIN_Q_LEN`=128 — the
+  wheel's own continuation threshold).
+- **Provenance**: in-house (P6.49, r299 — PR #260).
+- **Knob**: `ARC_FP8_CONT=1` with `ARC_KVDTYPE={fp8,fp8_e4m3}`
+  (default-off = the pristine wheel routing, cert31 behavior
+  byte-for-byte; routed by `platform.py get_attn_backend_cls`).
+- **Evidence**: `results/2026-11-30-p649-r296-burst-analysis/`,
+  `results/2026-11-30-p649-r297-prefill-path-read/`,
+  `results/2026-11-30-p649-r298-kernel-probe/` (the lever),
+  `results/2026-12-01-p649-r299-fp8cont/` (two-boot validation:
+  TTFT −23.3 % at 131072, b 2.9184e-9 → 1.6140e-9, corruption faces
+  green on both continuation data paths),
+  `results/2026-12-01-p649-cert32-battery-r301/` (the fpc validation
+  cell on the cut image),
+  `results/2026-12-01-p649-r303-t1census/` +
+  `results/2026-12-01-p649-r304-amended-replay/` (the single T1
+  flag dispositioned KNOWN-CLASS; `CERT_CUT_ALLOWED`).
+- **Cert**: **cert32**. **Status: ACTIVE (opt-in).**
 
 ### Admission modules + platform routing (P6.47 leg B)
 - **`patches/mx_dtype_map.py`** (exec-hook on `vllm.utils.torch_utils`):
