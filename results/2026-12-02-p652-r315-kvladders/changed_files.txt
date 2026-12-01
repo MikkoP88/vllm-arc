@@ -1,0 +1,31 @@
+== r315 changed-file census (docs/reports, flag-on regen from the banked cert31/cert32 corpus) ==
+ M docs/reports/charts/kvdt_agg8.svg
+ M docs/reports/charts/kvdt_decode.svg
+ M docs/reports/charts/kvdt_ttft.svg
+ M docs/reports/charts/kvdtg_agg8.svg
+ M docs/reports/charts/kvdtg_decode.svg
+ M docs/reports/charts/kvdtg_ttft.svg
+ M docs/reports/gemma-4-31b-kv-cache-dtype.md
+ M docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md
+
+== row-count census: r312 corpus (BEFORE, git HEAD) vs r315 corpus (AFTER) ==
+qwen main KV-dtype table: 14 data rows -> 26 (r293 parse-derived; 7 dtypes: qf3 5 rungs, kvm4/kvm8/kvmk 5 rungs each, legacy auto/fp8/fp8_e5m2 keep their 2-rung reads)
+gemma main KV-dtype table: 12 data rows -> 21 (gf8 3 rungs, auto 2 honest-refusal, gkv_m4 5, gkv_m8 4 (the 128K maxlen refusal), gkv_mk 5, gkv_e5m2 2)
+TQ preset table: 8 data rows -> 20 (4 presets x 5 rungs 1K-128K, the r290 grid)
+qwen per-preset TQ conc tables: 2 rungs each -> the full r290 rung set each
+qwen capacity table: @1K/@8K/@32K -> @1K/@8K/@32K/@64K/@128K columns (whole-pool arithmetic, the gemma companion's column form; consistent with the TESTING-arc KV walls)
+charts: kvdt_ttft/decode/agg8 + kvdtg_ttft/decode/agg8 regenerated at the full rung axis (5 series slots, honest gap bars beyond each lane's banked set)
+
+== claim-audit census (the prose defects found and fixed) ==
+1. qwen 'Faces' field row: r240b-era description -> the r287/r290 cert31 description
+2. qwen companion-report row: 'does not serve gemma' -> 'SERVES gemma on cert31' (the r278 fix)
+3. qwen TQ section header+prose: '(r240b sweeps)' / 'the r240b gate ran' -> '(r290, cert31)' / the r290 battery description (the shipped values were already r290-era: 3bit 8K 3.00/60.6 traces to r290 2.997/60.59, not r240b 3.05/61.03)
+4. qwen kvdt snapshot section: '8K/32K snapshot' + 'speed is flat' -> 'the context ladder, every banked rung' + the honest decay form
+5. qwen MX overlay intro: 'ride the r240b conc grid' -> 'ride the r290 conc battery's cert31 grids'
+6. qwen MX interpretation: static 'flat 0.79-0.81x ... 1.26-1.81x' (FALSIFIED by the r290 ladder: ratios 0.42-0.89 decaying with context, pools 0.97-1.81) -> DERIVED from the rendered banks (drift-proof per the generated-report drift law)
+7. qwen auto prose: 'exactly half the fp8 pool' -> era-honest form (the P6.37 pair 397,470/2; per-boot absolutes vs structural halving)
+8. gemma Menu row + headline + category table: 'does not serve' / 'servable at 16384' / 'hd512 refusal' -> the cert31 truth (SERVES; auto = banked BOOT_FAIL at both postures)
+9. gemma auto16 table note: 'servable at 16384' (FALSE: both gkv_auto cells are banked BOOT_FAIL - p637b README + r240b VERDICT: 8.23 GiB/6.9 GiB needed vs 5.63 available, engine caps 13312 ctx) -> the banked truth
+10. gemma capacity table auto@16384 row: EMPTY source cell -> 'banked BOOT_FAIL at both postures'
+11. gemma config-delta auto16 row: bare delta -> delta + the banked refusal note
+12. gemma chart block: '8K/32K snapshot' titles + '(gemma, 8K/32K)' captions + the hd512 interpretation -> the context-ladder forms

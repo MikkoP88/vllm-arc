@@ -329,6 +329,16 @@ KV139_G_CELLS = {"gf8", "gkv_auto16", "gkv_m4", "gkv_m8", "gkv_mk"}
 R287_KVM_SUFFIX = ("; the r287 completion ladder re-measures all five "
                    "rungs gold + warm on cert31")
 R287_GKV_NOTES = {
+    # r315: the gkv_auto16 row's historical note claimed "servable at
+    # 16384" — FALSE against the banks (both postures are banked
+    # BOOT_FAIL: p637b README + r240b VERDICT, the engine's own
+    # capacity check). The note swap renders the banked truth.
+    "gkv_auto16":
+        "fp16 KV (2 bytes/elem): a banked BOOT refusal at BOTH "
+        "postures -- maxlen 40960 (8.23 GiB needed vs 5.63 available) "
+        "and the 16384 probe (6.9 GiB vs 5.63; the engine's own check "
+        "caps it at 13312 ctx) -- the fp16 2-byte law on the 31B "
+        "geometry (cells gkv_auto/gkv_auto16, both BOOT_FAIL)",
     "gkv_m4":
         "MX KV on gemma: e2m1 data + E8M0 scales; the r240b-era hd512 "
         "decode fatal is FIXED on cert31 (the r278 windowed-Triton "
@@ -3138,6 +3148,34 @@ def in_completion_bank(banks, cell):
                 and os.path.isdir(os.path.join(banks[0].path or "", cell)))
 
 
+def _kv_lane_ctxs(banks, cell, dflt):
+    """Per-lane rung set for the KV tables and charts (r315): under
+    P139_R287 a lane the completion bank re-measured renders EVERY
+    banked rung (glob-discovered -- the rung set is what the battery
+    measured, the per-lane ladder law of METHODOLOGY.md), not the
+    historical two-rung snapshot; every other lane (legacy refusal
+    lanes, unbanked cells) keeps the snapshot ctxs. Flag-off returns
+    dflt unchanged (the law-10 byte oracle)."""
+    if R287 and in_completion_bank(banks, cell):
+        xs = sorted({c for c, _f, _w in r287_solo_ladder(banks[0], cell)})
+        if xs:
+            return xs
+    return list(dflt)
+
+
+def _chart_ctxs(banks, entries, dflt=(8192, 32768)):
+    """Rung axis for the KV-dtype snapshot charts (r315): under
+    P139_R287 the sorted union of every lane's _kv_lane_ctxs set, so
+    the charts carry every banked rung the table renders; flag-off
+    keeps the historical 8K/32K pair (law 10)."""
+    if not R287:
+        return list(dflt)
+    xs = set()
+    for _dt, cell, _n in entries:
+        xs.update(_kv_lane_ctxs(banks, cell, dflt))
+    return sorted(xs)
+
+
 def kv_solo_face(banks, cell, cv):
     """Solo face for a KV-table/chart cell. banks[0] first (the r287
     completion bank under the flag); a miss falls through the later
@@ -3180,7 +3218,7 @@ def _kv_solo_rows(banks, entries, ctxs, src139):
     for dt, cell, note in entries:
         pool, pool_src = pool_of(banks, cell) if src139(cell) else \
             POOL_FACTS.get(cell, (None, ""))
-        for cv in ctxs:
+        for cv in _kv_lane_ctxs(banks, cell, ctxs):
             core = None
             wv = "-"
             if src139(cell):
@@ -3347,18 +3385,32 @@ def kv_report(banks, out, date):
                       "mxk8v4 (MX KV, native) · turboquant_k8v4 · "
                       "turboquant_4bit_nc · turboquant_k3v4_nc · "
                       "turboquant_3bit_nc"],
-             ["Faces", "r240b: conc {1,2,3,4,8} at 1K/8K/32K per dtype "
-                       "(MX lanes: the {1,2,4,8} grid at every rung "
-                       "1K/8K/32K/64K/128K + t1.0 solos; the r241 leg "
-                       "re-measures the MX lanes LMC-free and supersedes "
-                       "r240b on those cells); r240: solo faces for "
-                       "fp8/auto/fp8/e5m2 + the MX lanes (qwen)"],
+             ["Faces", ("r287: full solo gold + warm ladders on cert31 "
+                        "(qf3 + every MX lane, every banked rung "
+                        "1K-128K as the battery measured; the legacy "
+                        "probe lanes keep their r240-era reads); r290: "
+                        "the conc grids re-measured on cert31 (MX + "
+                        "TurboQuant lanes + qf3, the n-ladder per rung "
+                        "to each pool's KV_CAP)"
+                        if R287 else
+                        "r240b: conc {1,2,3,4,8} at 1K/8K/32K per dtype "
+                        "(MX lanes: the {1,2,4,8} grid at every rung "
+                        "1K/8K/32K/64K/128K + t1.0 solos; the r241 leg "
+                        "re-measures the MX lanes LMC-free and supersedes "
+                        "r240b on those cells); r240: solo faces for "
+                        "fp8/auto/fp8/e5m2 + the MX lanes (qwen)")],
              ["Engine", engine_row],
              ["Companion report",
               "Gemma-4-31B: [gemma-4-31b-kv-cache-dtype]"
-              "(gemma-4-31b-kv-cache-dtype.md) — the native MX-KV menu "
-              "does not serve gemma on this image (the hd512 decode gap); "
-              "gemma capacity rides the W4A16 weights lane"],
+              "(gemma-4-31b-kv-cache-dtype.md) — "
+              + ("the native MX-KV lanes SERVE gemma on cert31 (the "
+                 "r278 windowed-Triton reroute fixed the r240b-era "
+                 "hd512 decode fatal); the W4A16 weights lane carries "
+                 "the 128K capacity story"
+                 if R287 else
+                 "the native MX-KV menu does not serve gemma on this "
+                 "image (the hd512 decode gap); gemma capacity rides "
+                 "the W4A16 weights lane")],
              ["Date", date]]),
          "",
          "## The dtype menu by category",
@@ -3405,8 +3457,15 @@ def kv_report(banks, out, date):
           "at boot (cell `kvauto` holds the refusal log). Its rows below are "
           "measured at `max_model_len=131072` (cell `kvauto131`) — still "
           "covering the full 1K–128K report sweep; its pool (198,735) is "
-          "**exactly half** the fp8 pool — the fp16 byte-doubling law made "
-          "measurable. `fp8_e5m2` is the second refusal and a hard engine "
+          + ("**exactly half** its own era's fp8 pool (the P6.37 pair: "
+             "397,470/2 — the fp16 byte-doubling law made measurable; "
+             "the fp8 pool column shows the current boot's pool, which "
+             "moves with boot-day free memory — the halving is "
+             "structural, the absolutes are per-boot)"
+             if R287 else
+             "**exactly half** the fp8 pool — the fp16 byte-doubling law "
+             "made measurable")
+          + ". `fp8_e5m2` is the second refusal and a hard engine "
           "boundary, not a capacity one: `NotImplementedError: "
           "FlashAttention does not support fp8_e5m2 kv-cache on this device` "
           "(cell `kve5m2`) — the esimd FA2 backend ships no e5m2 KV dequant "
@@ -3427,7 +3486,13 @@ def kv_report(banks, out, date):
         L += ["The solo and warm columns of this table are the **r287 "
               "completion ladder** — the cert31 re-measurement (gold "
               "cold + the byte-identical prefix-cached warm twin, per "
-              "the completion law); the `@ c8` columns "
+              "the completion law); every banked rung of each "
+              "re-measured lane renders below — the per-lane ladder "
+              "law (the rung set is what the battery measured, and a "
+              "`-` rung is the maxlen refusal class or the pool's "
+              "KV_CAP point, never unmeasured coverage); the legacy "
+              "probe rows keep their two-rung reads. The `@ c8` "
+              "columns "
               + ("ride the r290 conc battery's cert31 grids for every "
                  "re-measured lane (the legacy probe rows "
                  "kvfp8/kvauto131/kve5m2 keep their historical banks)"
@@ -3484,19 +3549,30 @@ def kv_report(banks, out, date):
               ""]
 
     # ------------------------------------------------------------ turboquant
-    L += ["## FP8 versus TurboQuant — the wheel's capacity presets (r240b sweeps)",
+    L += ["## FP8 versus TurboQuant — the wheel's capacity presets "
+          + ("(r290, cert31)" if R287 else "(r240b sweeps)"),
           "",
-          "The wheel's four TurboQuant KV dtypes serve via the same knob; the "
-          "r240b gate ran the full conc {1,2,3,4,8} sweep per preset (fresh "
-          "boot per cell, `VLLM_ARC_TQ_SPEC_FIX=1` default posture). Every "
-          "table below is the preset measured against the fp8_e4m3 incumbent "
-          "(`qf3`) on the same protocol:",
+          "The wheel's four TurboQuant KV dtypes serve via the same knob; "
+          + ("the r290 conc battery (cert31, the conc-completion qwen "
+             "half) re-measured every preset's grid on the certified "
+             "image — the rung set below is each preset's banked set "
+             "and the n-ladder in the per-preset tables likewise; a "
+             "`-` cell is the pool's KV_CAP point or a banked face, "
+             "never unmeasured coverage (fresh boot per cell, "
+             "`VLLM_ARC_TQ_SPEC_FIX=1` default posture)"
+             if R287 else
+             "the r240b gate ran the full conc {1,2,3,4,8} sweep per "
+             "preset (fresh boot per cell, `VLLM_ARC_TQ_SPEC_FIX=1` "
+             "default posture)")
+          + ". Every table below is the preset measured against the "
+          "fp8_e4m3 incumbent (`qf3`) on the same protocol:",
           ""]
     tq_rows = []
     for tp in TQ_PRESETS:
         cell = tp["cell"]
         pool, pool_src = pool_of(banks, cell)
-        for cv in (8192, 32768):
+        tq_ctxs = conc_ctxs(b139, cell) if R287 else [8192, 32768]
+        for cv in tq_ctxs:
             d1 = load_conc(b139, cell, cv, 1)
             d8 = load_conc(b139, cell, cv, 8)
             tq_rows.append([
@@ -3514,7 +3590,8 @@ def kv_report(banks, out, date):
     # per-preset conc tables
     for tp in TQ_PRESETS:
         cell = tp["cell"]
-        for cv in (8192, 32768):
+        tq_ctxs = conc_ctxs(b139, cell) if R287 else [8192, 32768]
+        for cv in tq_ctxs:
             ns = conc_concs(b139, cell, cv)
             if not ns:
                 continue
@@ -3627,20 +3704,25 @@ def kv_report(banks, out, date):
           "unmeasured coverage.",
           ""]
     # ------------------------------------------------------------ snapshot charts
-    L += ["### The 8K/32K snapshot — every servable dtype versus fp8",
+    snap_ctxs = _chart_ctxs(banks, KVDTS_Q)
+    snap_lab = "the banked rung ladder" if R287 else "8K/32K"
+    L += ["### The "
+          + ("context ladder" if R287 else "8K/32K snapshot")
+          + " — every servable dtype versus fp8"
+          + (", every banked rung" if R287 else ""),
           ""]
     for met, agg, ylab, yfmt, fname, cap in [
             ("ttft_mean_s", False, "TTFT (s)", "{:.1f}", "kvdt_ttft",
-             "TTFT by KV-cache dtype (solo, 8K/32K)"),
+             "TTFT by KV-cache dtype (solo, {})".format(snap_lab)),
             ("per_user_mean_tps", False, "Decode speed (tok/s)", "{:.0f}", "kvdt_decode",
-             "Solo decode speed by KV-cache dtype (8K/32K)"),
+             "Solo decode speed by KV-cache dtype ({})".format(snap_lab)),
             ("agg_tps_wall", True, "Aggregate @ c8 (tok/s)", "{:.0f}", "kvdt_agg8",
-             "Aggregate throughput @ c8 by KV-cache dtype (8K/32K)")]:
+             "Aggregate throughput @ c8 by KV-cache dtype ({})".format(snap_lab))]:
         groups = [dt for dt, _c, _n in KVDTS_Q]
         values = []
         for dt, cell, _n in KVDTS_Q:
             row = []
-            for cv in (8192, 32768):
+            for cv in snap_ctxs:
                 v = None
                 if cell in KV139_CELLS:
                     # r287: the solo series reads the completion bank's
@@ -3663,13 +3745,24 @@ def kv_report(banks, out, date):
                 row.append(v)
             values.append(row)
         bars(os.path.join(ch, fname + ".svg"), cap + " — qwen fp8 k3",
-             groups, ["8K ctx", "32K ctx"], values, ylab, yfmt=yfmt,
+             groups, ["{}K ctx".format(cv // 1024) for cv in snap_ctxs],
+             values, ylab, yfmt=yfmt,
              hlines=TTFT_HL if "TTFT" in cap else ())
         L.append(img(fname, cap + " — qwen fp8 k3"))
-        L.append("*Interpretation:* speed is flat across the servable "
-                 "dtypes — the KV dtype menu trades pool size, not "
-                 "per-token speed; the capacity table above is the real "
-                 "axis. A missing bar is a banked refusal (boot or "
+        L.append("*Interpretation:* "
+                 + ("at the short-ctx rungs speed is flat across the "
+                    "servable dtypes; across the full ladder the MX "
+                    "lanes decay with context (the exact band derives "
+                    "in the MX overlay section below) — the menu's "
+                    "trade is pool size plus a context-growing speed "
+                    "slice, not a flat one; the capacity table above "
+                    "is the real axis"
+                    if R287 else
+                    "speed is flat across the servable "
+                    "dtypes — the KV dtype menu trades pool size, not "
+                    "per-token speed; the capacity table above is the "
+                    "real axis")
+                 + ". A missing bar is a banked refusal (boot or "
                  "engine-death), never unmeasured coverage.")
         L.append("")
     # pool bars
@@ -3761,8 +3854,14 @@ def kv_report(banks, out, date):
           "",
           "The fp8_e4m3 control (`qf3`) against each native MX lane, "
           "same protocol, same weights lane. The MX lines ride the "
-          "r240b conc grid (the r241 LMC-free re-measurement supersedes "
-          "those cells at close-out):",
+          + ("r290 conc battery's cert31 grids (the conc-completion "
+             "qwen half) — every banked rung per lane; a broken line "
+             "is a banked refusal or the pool's KV_CAP point, never "
+             "unmeasured coverage"
+             if R287 else
+             "r240b conc grid (the r241 LMC-free re-measurement "
+             "supersedes those cells at close-out)")
+          + ":",
           ""]
     mx_overlay = [("fp8_e4m3 (qf3)", "qf3")] + \
                  [(lab, cell) for lab, cell in MX_Q_CELLS]
@@ -3798,12 +3897,47 @@ def kv_report(banks, out, date):
     if any(os.path.isfile(os.path.join(
             ch, f + ".svg")) for f, _c in
             [("mx_speed_ctx", 0), ("mx_agg8_ctx", 0), ("mx_ttft_ctx", 0)]):
-        L.append("*Interpretation:* the MX lanes hold a flat 0.79–0.81× "
-                 "of the fp8 control across the ladder — the menu trades "
-                 "a slice of speed for 1.26–1.81× the KV pool; a broken "
-                 "line is a banked engine-death face (the r240b "
-                 "posture-confound class, superseded by the r241 "
-                 "LMC-free grid), never unmeasured coverage.")
+        # r315: the flat 0.79-0.81x sentence was an r240b-era snapshot
+        # fact the full r290 ladder FALSIFIES -- the solo ratio decays
+        # with context (dequant cost grows with the cached prefix:
+        # 0.81-0.89x at 1K down to 0.42-0.66x at 64K) and mxfp8's
+        # pool sits at ~parity with fp8 on this boot. Under the flag
+        # the sentence DERIVES from the rendered banks (the generated-
+        # report drift law: range claims derive, never carry);
+        # flag-off keeps the historical bytes (law 10).
+        sent = ("*Interpretation:* the MX lanes hold a flat 0.79–0.81× "
+                "of the fp8 control across the ladder — the menu trades "
+                "a slice of speed for 1.26–1.81× the KV pool; a broken "
+                "line is a banked engine-death face (the r240b "
+                "posture-confound class, superseded by the r241 "
+                "LMC-free grid), never unmeasured coverage.")
+        if R287:
+            ratios, pools = [], []
+            fp8_pool, _ps = pool_of(banks, "qf3")
+            for _lab, cell in MX_Q_CELLS:
+                p, _ps2 = pool_of(banks, cell)
+                if p and fp8_pool:
+                    pools.append(p / fp8_pool)
+                for c in conc_ctxs(b139, cell):
+                    d = load_conc(b139, cell, c, 1)
+                    q = load_conc(b139, "qf3", c, 1)
+                    if (_conc_face_ok(d) and _conc_face_ok(q)
+                            and q["per_user_mean_tps"] > 0):
+                        ratios.append(
+                            d["per_user_mean_tps"] / q["per_user_mean_tps"])
+            if ratios and pools:
+                sent = ("*Interpretation:* the MX lanes hold "
+                        "{:.2f}–{:.2f}× the fp8 control's solo speed "
+                        "across the measured ladder — the ratio decays "
+                        "with context (the dequant cost grows with the "
+                        "cached prefix), so the menu trades a "
+                        "context-growing slice of speed for {:.2f}–"
+                        "{:.2f}× the KV pool; a broken line is a banked "
+                        "engine-death face or the pool's KV_CAP point, "
+                        "never unmeasured coverage."
+                        .format(min(ratios), max(ratios),
+                                min(pools), max(pools)))
+        L.append(sent)
         L.append("")
     # ------------------------------------------------------------ capacity
     L += ["## Capacity cliffs (the whole point of the dtype menu)",
@@ -3811,19 +3945,27 @@ def kv_report(banks, out, date):
           "Session footprint = ctx + 600 + 64 tokens; pool = per-boot parsed "
           "(`posture.txt`). Max concurrent **full-length** sessions per dtype:",
           ""]
+    cap_cols = [("@1K", 1024), ("@8K", 8192), ("@32K", 32768)]
+    if R287:
+        # r315: the ladder's upper rungs join the capacity table (the
+        # gemma companion's column form) -- the 64K/128K KV_CAP story
+        # is whole-pool arithmetic on the same banked pools; law 10
+        # keeps flag-off at the historical three columns
+        cap_cols += [("@64K", 65536), ("@128K", 131072)]
     cap_rows = []
     for dt, cell in entries:
         pool, pool_src = pool_of(banks, cell)
         if not pool:
-            cap_rows.append([dt, "-", "-", "-", "-", POOL_FACTS.get(cell, ("", ""))[1]])
+            cap_rows.append([dt] + ["-"] * (len(cap_cols) + 1)
+                            + [POOL_FACTS.get(cell, ("", ""))[1]])
             continue
-        cap_rows.append([dt, _fmt_comma(pool),
-                         f"{pool // (1024 + OVERHEAD)}",
-                         f"{pool // (8192 + OVERHEAD)}",
-                         f"{pool // (32768 + OVERHEAD)}",
-                         pool_src])
-    L.append(md_table(["dtype (cell)", "Pool (tok)", "@1K", "@8K", "@32K",
-                       "pool source"], cap_rows))
+        cap_rows.append([dt, _fmt_comma(pool)]
+                        + [f"{pool // (cv + OVERHEAD)}"
+                           for _lab, cv in cap_cols]
+                        + [pool_src])
+    L.append(md_table(["dtype (cell)", "Pool (tok)"]
+                      + [lab for lab, _cv in cap_cols] + ["pool source"],
+                      cap_rows))
     L.append("")
     L.append("Refusal boundaries: `auto` at max_model_len 262144 (qwen, "
              "fp16 capacity); `fp8_e5m2` at boot (kernel, not memory). "
@@ -3916,9 +4058,15 @@ def gemma_kv_report(banks, out, date):
                          "graphs on"],
              ["Knob", "`ARC_KVDTYPE` in `tools/serve_arc_b70.sh` (default "
                       "`fp8_e4m3`) → `--kv-cache-dtype`"],
-             ["Menu", "fp8_e4m3 · auto (fp16 KV, maxlen-capped) · mxfp4 · "
-                      "mxfp8 · mxk8v4 (MX KV, native) · fp8_e5m2 "
-                      "(refusal probe)"],
+             ["Menu", ("fp8_e4m3 · auto (fp16 KV — refuses at maxlen "
+                       "40960, banked BOOT_FAIL at 16384 too: 6.9 GiB "
+                       "needed vs 5.63 GiB) · mxfp4 · mxfp8 · mxk8v4 "
+                       "(MX KV, native — serving on this image) · "
+                       "fp8_e5m2 (refusal probe)"
+                       if R287 else
+                       "fp8_e4m3 · auto (fp16 KV, maxlen-capped) · mxfp4 · "
+                       "mxfp8 · mxk8v4 (MX KV, native) · fp8_e5m2 "
+                       "(refusal probe)")],
              ["Faces", faces_txt],
              ["Engine", "vLLM v0.30.0 — vllm-arc {}, TP2".format(IMG_SHORT)],
              ["Date", date]]),
@@ -3929,20 +4077,35 @@ def gemma_kv_report(banks, out, date):
          "second model. Gemma's geometry sets the terms — no MTP head "
          "(every row is spec-free k0 decode), maxlen 40960, and pools "
          "roughly an order below qwen's, so high-ctx concurrency points "
-         "can bank as KV_CAP rows rather than measurements. **The "
-         "r240b/r240c outcome sets the headline: the native MX-KV menu "
-         "does not serve gemma on this image.** Every `gkv_m*` lane "
-         "boots and banks its pool, but the FIRST decode request "
-         "fatals — gemma's 10 hd512 full-attention layers sit outside "
-         "the arc7 compiled instantiations (`mx_paged_decode` covers "
-         "head_size 128/256 only), so all 85 banked `gkv_m*` faces "
-         "across r240b + r240c are connection-refused artifacts with "
-         "zero served requests. On gemma, `fp8_e4m3` is the only "
-         "servable KV dtype; the packed-capacity story rides the "
-         "weights lane instead (`gm4x`: W4A16 + fp8 KV serves the full "
-         "128K posture). A `-` cell is a banked boot refusal, capacity "
-         "cliff, or this banked decode refusal — never unmeasured "
-         "coverage.",
+         "can bank as KV_CAP rows rather than measurements. "
+         + ("**The cert31 headline: the native MX-KV menu SERVES gemma "
+            "on this image** — the r278 windowed-Triton reroute (PR "
+            "#217) routes gemma's 10 hd512 full-attention layers "
+            "through the windowed Triton path instead of the arc7 "
+            "compiled instantiations (`mx_paged_decode` covers "
+            "head_size 128/256 only), closing the r240b/r240c "
+            "first-decode fatal (all 85 `gkv_m*` faces across those "
+            "two banks are connection-refused artifacts with zero "
+            "served requests — the historical record the fix closed). "
+            "`fp8_e4m3` remains the incumbent; the packed-capacity "
+            "story also rides the weights lane (`gm4x`: W4A16 + fp8 KV "
+            "serves the full 128K posture). A `-` cell is a banked "
+            "boot refusal, capacity cliff, or maxlen refusal — never "
+            "unmeasured coverage."
+            if R287 else
+            "**The r240b/r240c outcome sets the headline: the native "
+            "MX-KV menu does not serve gemma on this image.** Every "
+            "`gkv_m*` lane boots and banks its pool, but the FIRST "
+            "decode request fatals — gemma's 10 hd512 full-attention "
+            "layers sit outside the arc7 compiled instantiations "
+            "(`mx_paged_decode` covers head_size 128/256 only), so all "
+            "85 banked `gkv_m*` faces across r240b + r240c are "
+            "connection-refused artifacts with zero served requests. "
+            "On gemma, `fp8_e4m3` is the only servable KV dtype; the "
+            "packed-capacity story rides the weights lane instead "
+            "(`gm4x`: W4A16 + fp8 KV serves the full 128K posture). A "
+            "`-` cell is a banked boot refusal, capacity cliff, or this "
+            "banked decode refusal — never unmeasured coverage."),
          "",
          "## The KV menu by category (gemma)",
          "",
@@ -3952,17 +4115,26 @@ def gemma_kv_report(banks, out, date):
               "1- or 2-byte/elem KV; `auto` pays the fp16 2-byte law "
               "on the 31B geometry — the pool cannot cover one 40K "
               "session",
-              "fp8_e4m3 only; `auto` refuses at maxlen 40960, serves "
-              "at 16384"],
+              ("fp8_e4m3 only; `auto` is a banked BOOT refusal at "
+               "maxlen 40960 and at 16384 too (needs 6.9 GiB vs 5.63 "
+               "GiB available — cells `gkv_auto`/`gkv_auto16`)"
+               if R287 else
+               "fp8_e4m3 only; `auto` refuses at maxlen 40960, serves "
+               "at 16384")],
              ["MX microscaling KV",
               "mxfp4, mxfp8, mxk8v4",
               "OCP-MX KV (e2m1/e4m3 + E8M0 scales) via the native "
               "`mx_paged_decode` path; the pools prove the capacity "
               "thesis (mxfp4@131072 banks 238,497 tokens)",
-              "**no — the hd512 decode refusal**: gemma's 10 "
-              "full-attention layers are head_size 512, outside the "
-              "compiled D=128/256 instantiations; every face is a "
-              "banked first-decode refusal"],
+              ("**yes — serving on this image (cert31)**: the r278 "
+               "windowed-Triton reroute (PR #217) closed the r240b-era "
+               "hd512 first-decode refusal; every lane measured at "
+               "every banked rung below"
+               if R287 else
+               "**no — the hd512 decode refusal**: gemma's 10 "
+               "full-attention layers are head_size 512, outside the "
+               "compiled D=128/256 instantiations; every face is a "
+               "banked first-decode refusal")],
              ["Weights-quant capacity lane",
               "mxfp4 W4A16 + fp8_e4m3 KV (`gm4x`)",
               "4-bit weights free the memory the KV pool needs — "
@@ -3983,7 +4155,12 @@ def gemma_kv_report(banks, out, date):
               "MX lanes SERVE: the r278 windowed-Triton reroute (PR #217) "
               "fixed the r240b-era hd512 first-decode fatal, so the gkv "
               "rows below carry measured values where the r240b bank "
-              "carried refusals; the `@ c8` columns "
+              "carried refusals; every banked rung of each re-measured "
+              "lane renders below — the per-lane ladder law (the rung "
+              "set is what the battery measured, and a `-` rung is the "
+              "maxlen refusal class or the pool's KV_CAP point, never "
+              "unmeasured coverage); the legacy probe rows keep their "
+              "two-rung reads. The `@ c8` columns "
               + ("are the r288 conc battery's cert31 re-measurement "
                  "(the conc-completion gemma half)"
                  if g31 else
@@ -4317,8 +4494,18 @@ def gemma_kv_report(banks, out, date):
     for dt, cell in cap_entries:
         pool, pool_src = pool_of(banks, cell)
         if not pool:
-            cap_rows.append([dt] + ["-"] * 6 +
-                            [POOL_FACTS.get(cell, ("", ""))[1]])
+            # r315: the auto@16384 row's source cell was EMPTY under
+            # the flag (POOL_FACTS has no entry and the probe banked
+            # no posture) -- an unlabeled all-dash row reads as a
+            # missing-data gap. Under R287 the banked refusal itself
+            # is the source; flag-off keeps the historical empty cell
+            # (law 10).
+            src = POOL_FACTS.get(cell, ("", ""))[1]
+            if R287 and cell == "gkv_auto16" and not src:
+                src = ("banked BOOT_FAIL at both postures (r240b "
+                       "gkv_auto/gkv_auto16: 8.23/6.9 GiB needed vs "
+                       "5.63 available)")
+            cap_rows.append([dt] + ["-"] * 6 + [src])
             continue
         cap_rows.append([dt, _fmt_comma(pool)] +
                         [f"{pool // (cv + OVERHEAD)}"
@@ -4337,7 +4524,11 @@ def gemma_kv_report(banks, out, date):
           "",
           md_table(["dtype", "cell", "delta"], [
               ["fp8_e4m3", "gf8", "(none — incumbent)"],
-              ["auto", "gkv_auto16", "ARC_KVDTYPE=auto ARC_MAXLEN=16384"],
+              ["auto", "gkv_auto16",
+               ("ARC_KVDTYPE=auto ARC_MAXLEN=16384 — banked BOOT_FAIL "
+                "(refuses at 40960 too: 8.23 GiB needed)"
+                if R287 else
+                "ARC_KVDTYPE=auto ARC_MAXLEN=16384")],
               ["auto", "gkv_auto", "ARC_KVDTYPE=auto — refuses at 40960"],
               ["mxfp4", "gkv_m4",
                "ARC_QUANT=fp8 ARC_KVDTYPE=mxfp4 ARC_MXKV_NATIVE=1"],
@@ -4364,31 +4555,39 @@ def gemma_kv_report(banks, out, date):
           ""]
 
     # ------------------------------------------------------------ charts
+    gsnap_ctxs = _chart_ctxs(banks, KVDTS_G)
+    gsnap_lab = "the banked rung ladder" if R287 else "8K/32K"
     L += ["## FP8 versus the alternatives — the charts in one place",
           "",
           "Every chart holds the weights lane constant unless the "
           "comparison IS the weights lane, and varies the KV dtype; "
           "the fp8_e4m3 incumbent (`gf8`) is the control series. A "
           "missing bar or point is a banked refusal (boot, capacity "
-          "cliff, or the hd512 first-decode refusal) — never "
-          "unmeasured coverage.",
+          "cliff"
+          + (", or maxlen refusal) — never unmeasured coverage."
+             if R287 else
+             ", or the hd512 first-decode refusal) — never "
+             "unmeasured coverage."),
           "",
-          "### The 8K/32K snapshot — every servable dtype versus fp8",
+          "### The "
+          + ("context ladder — every servable dtype versus fp8, "
+             "every banked rung" if R287 else
+             "8K/32K snapshot — every servable dtype versus fp8"),
           ""]
     for met, agg, ylab, yfmt, fname, cap in [
             ("ttft_mean_s", False, "TTFT (s)", "{:.1f}", "kvdtg_ttft",
-             "TTFT by KV-cache dtype (gemma, solo 8K/32K)"),
+             "TTFT by KV-cache dtype (gemma, solo {})".format(gsnap_lab)),
             ("per_user_mean_tps", False, "Decode speed (tok/s)", "{:.0f}",
              "kvdtg_decode",
-             "Solo decode speed by KV-cache dtype (gemma, 8K/32K)"),
+             "Solo decode speed by KV-cache dtype (gemma, {})".format(gsnap_lab)),
             ("agg_tps_wall", True, "Aggregate @ c8 (tok/s)", "{:.0f}",
              "kvdtg_agg8",
-             "Aggregate throughput @ c8 by KV-cache dtype (gemma, 8K/32K)")]:
+             "Aggregate throughput @ c8 by KV-cache dtype (gemma, {})".format(gsnap_lab))]:
         groups = [dt for dt, _c, _n in KVDTS_G]
         values = []
         for dt, cell, _n in KVDTS_G:
             row = []
-            for cv in (8192, 32768):
+            for cv in gsnap_ctxs:
                 v = None
                 if cell in KV139_G_CELLS:
                     # r287: the solo series reads the completion bank's
@@ -4411,13 +4610,18 @@ def gemma_kv_report(banks, out, date):
                 row.append(v)
             values.append(row)
         bars(os.path.join(ch, fname + ".svg"), cap,
-             groups, ["8K ctx", "32K ctx"], values, ylab, yfmt=yfmt,
+             groups, ["{}K ctx".format(cv // 1024) for cv in gsnap_ctxs],
+             values, ylab, yfmt=yfmt,
              hlines=TTFT_HL if "TTFT" in cap else ())
         if os.path.isfile(os.path.join(ch, fname + ".svg")):
             L.append(img(fname, cap))
             L.append("*Interpretation:* a missing bar is a banked boot "
-                     "refusal, KV_CAP point, or the hd512 first-decode "
-                     "refusal — never unmeasured coverage.")
+                     "refusal, KV_CAP point"
+                     + (", or maxlen refusal — never unmeasured "
+                        "coverage."
+                        if R287 else
+                        ", or the hd512 first-decode refusal — never "
+                        "unmeasured coverage."))
             L.append("")
     # MX aggregate-vs-conc charts (the {1,2,4,8} ladder as a picture)
     _mx_conc_charts(b139, MX_G_CELLS, (1024, 8192, 32768), ch,
