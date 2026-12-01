@@ -39,7 +39,13 @@
 # docker-cp hook is an explicit if + landing-md5 print; the launch-1/2
 # `${...:+...;}` one-liner wrote the module as "fp8_cont.py;" -- a
 # literal `;` in the expansion word -- and both workers died with
-# ModuleNotFoundError), overlay md5 drift,
+# ModuleNotFoundError), overlay md5 drift (fp8_cont.py 44f81664... --
+# launch-4 form: the rank-strict descale fix -- launch-3's 4D
+# view(1,-1,1,1) scale against the 3D k_pre raised "output [6656,2,256]
+# doesn't match the broadcast shape [1,6656,2,256]" and killed both
+# workers on the engine-warmup continuation chunk; plus the census
+# logger fix: "vllm.platforms.arc", not __name__ -- module loggers
+# outside the configured vllm tree silently drop INFO),
 # live arc container, missing p139 probe / image / overlay files, and
 # an image platform.py that no longer matches the overlay base (the
 # pure-overlay guard).
@@ -68,7 +74,7 @@ GOTSS=$(md5sum $R/serve_arc_b70.sh 2>/dev/null | cut -d" " -f1)
 [ -f $S299/platform.py ]    || { echo "R299_NO_OVERLAY platform.py (run r299_ship.sh)"; exit 1; }
 [ -f $S299/r299_codeword.py ] || { echo "R299_NO_CODEWORD_PROBE"; exit 1; }
 GOTF=$(md5sum $S299/fp8_cont.py | cut -d" " -f1)
-[ "$GOTF" = "d953ef78b476fb7a0e82bada8949d358" ] \
+[ "$GOTF" = "44f81664be1a5b18ce396c67498ab0bc" ] \
   || { echo "R299_FP8_CONT_MD5_DRIFT ($GOTF)"; exit 1; }
 GOTP=$(md5sum $S299/platform.py | cut -d" " -f1)
 [ "$GOTP" = "c92d5dc2d8212f29342364b9b6120604" ] \

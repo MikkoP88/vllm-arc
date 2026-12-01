@@ -43,7 +43,13 @@ from vllm.v1.attention.backends.flash_attn import (
     FlashAttentionImpl,
 )
 
-logger = init_logger(__name__)
+# House convention (launch-3 lesson): the plugin's loggers live under the
+# configured "vllm" logger tree as "vllm.platforms.arc" -- a bare
+# init_logger(__name__) creates a top-level "vllm_gaudi..." logger OUTSIDE
+# that tree (the dictConfig configures only "vllm"), so INFO records fall
+# through to the handlerless root and are silently dropped: the impl
+# census line never printed in launch-3 even while the impl ran.
+logger = init_logger("vllm.platforms.arc")
 
 # Chunked-prefill continuation threshold, mirroring the wheel TQ
 # continuation/decode split (_CONTINUATION_DECODE_THRESHOLD = 128): at or
@@ -54,6 +60,19 @@ logger = init_logger(__name__)
 _CONT_MIN_Q_LEN = 128
 
 _FP8_KV_DTYPES = ("fp8", "fp8_e4m3")
+
+
+def _descale(scale: torch.Tensor, hk: int, dtype: torch.dtype) -> torch.Tensor:
+    """A rank-3-safe descale view for the (cached_len, hk, d) prefix buffer.
+
+    The wheel expands _k_scale/_v_scale to (n_seq, num_kv_heads) inside its
+    kernel (broadcast rules are rank-free there); out of kernel, an
+    in-place mul_ requires the joint broadcast to match the buffer's shape
+    INCLUDING rank, so the scale must arrive as 0-dim (scalar storage) or
+    (hk, 1, 1) (per-head storage) -- never a 4D view (see _dense_continuation).
+    """
+    s = scale.to(dtype)
+    return s.view(()) if s.numel() == 1 else s.reshape(hk, 1, 1)
 
 
 class Fp8ContAttentionBackend(FlashAttentionBackend):
@@ -211,14 +230,21 @@ class Fp8ContAttentionImpl(FlashAttentionImpl):
             k_pre = k8.to(qdtype).reshape(flat, hk, d)[:cached_len]
             v_pre = v8.to(qdtype).reshape(flat, hk, d)[:cached_len]
             # Apply the per-tensor descales out of kernel (the wheel paged
-            # path applies them inside). _k_scale must broadcast to
-            # (n_seq, num_kv_heads) for the wheel's expand, so it is one of
-            # () / (1,) / (hk,) / (1, hk) -- view(1, -1, 1, 1) maps every
-            # form onto the head axis, and the qdtype cast satisfies the
-            # in-place promotion rule (non-0-dim fp32 into fp16 mul_ would
-            # raise). Exact on the uncalibrated fp8_e4m3 lane (scale 1.0).
-            k_pre.mul_(layer._k_scale.view(1, -1, 1, 1).to(qdtype))
-            v_pre.mul_(layer._v_scale.view(1, -1, 1, 1).to(qdtype))
+            # path expands them inside). _k_scale must expand to
+            # (n_seq, num_kv_heads) per the wheel's contract, so its
+            # storage is one of () / (1,) / (hk,) / (1, hk) -- and an
+            # out-of-kernel in-place mul_ is RANK-STRICT: the joint
+            # broadcast shape must equal self's shape including rank.
+            # Launch-3 crashed both workers here: view(1, -1, 1, 1) built a
+            # rank-4 joint [1, cached, hk, d] against the rank-3 k_pre
+            # (RuntimeError: output [6656, 2, 256] doesn't match the
+            # broadcast shape [1, 6656, 2, 256]) on the first continuation
+            # chunk of the engine's own warmup. 0-dim for scalar storage,
+            # (hk, 1, 1) for per-head: both give a rank-3 joint; the qdtype
+            # cast still satisfies the in-place promotion rule, and the
+            # descale is exact on the uncalibrated fp8_e4m3 lane (1.0).
+            k_pre.mul_(_descale(layer._k_scale, hk, qdtype))
+            v_pre.mul_(_descale(layer._v_scale, hk, qdtype))
             k_full = torch.empty(seq_len, hk, d, dtype=qdtype, device=device)
             v_full = torch.empty_like(k_full)
             k_full[:cached_len] = k_pre
