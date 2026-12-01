@@ -42,6 +42,11 @@ Usage: p139_report.py <bank_solo(r240)> <bank_conc(r240b)> [bank_annex(r240c)]
        conc banks in precedence order -- the r288 (gemma) + r290 (qwen)
        conc-completion banks BEFORE r241/r240b/r240c so cell_owner hands
        them their cells (see the r288/r290 conc-era block below).
+      P139_CERT32=1 (with P139_R287=1): the cert32 addendum on the qwen
+       kv report -- the fp8-KV continuation-override section + the
+       Engine-row provenance clause (the r305 content, generator-owned
+       since r308). Flag-off: byte-identical to the cert31-era regen;
+       flag-on: byte-identical to the shipped docs/reports tree.
 """
 import glob
 import json
@@ -76,6 +81,18 @@ IMAGE = os.environ.get(
     else "vllm-arc:v0.30.0-b70-cert28")
 IMG_SHORT = IMAGE.replace("vllm-arc:", "")
 IMG_TAG = IMAGE.rsplit("-", 1)[-1]   # cert31 flag-on / cert28 flag-off
+
+# ------------------------------------------------------------- cert32 era
+# The cert32 addendum (the fp8-KV continuation override,
+# ARC_FP8_CONT=1): the r305 docs sweep hand-edited the qwen kv report
+# (the Engine-row provenance clause + the override section); r308
+# ports those bytes into the generator so regen owns them (the
+# generated-report drift law: hand edits are regen-clobber bytes).
+# P139_CERT32=1 (with P139_R287=1 -- the addendum cites cert31 capture
+# provenance and rides the completion-era report) emits them; without
+# the flag the output stays byte-identical to the cert31-era regen
+# (the law-10 oracle); with it, byte-identical to the shipped tree.
+CERT32 = os.environ.get("P139_CERT32", "") == "1"
 
 # ------------------------------------------------------- r288/r290 conc era
 # The conc-completion era (the reports-completion law's second half):
@@ -3304,6 +3321,13 @@ def _mx_conc_charts(b139, lanes, ctxs, ch, model, fname, L):
 def kv_report(banks, out, date):
     b138, b139 = banks[0], banks[1:]
     ch = os.path.join(out, "charts")
+    engine_row = "vLLM v0.30.0 — vllm-arc {}, TP2".format(IMG_SHORT)
+    if R287 and CERT32:
+        # the cert32 provenance clause: capture bank = cert31, the
+        # re-validation = the cert32 battery's inherited-legs GREEN
+        engine_row += (" (capture provenance; re-validated GREEN on cert32"
+                       " — default-silent delta, the battery's inherited"
+                       " legs GREEN)")
     L = ["# Qwen3.8-27B FP8 — KV-cache dtype comparison "
          "(FP8 versus MX KV and TurboQuant)",
          "",
@@ -3321,7 +3345,7 @@ def kv_report(banks, out, date):
                        "re-measures the MX lanes LMC-free and supersedes "
                        "r240b on those cells); r240: solo faces for "
                        "fp8/auto/fp8/e5m2 + the MX lanes (qwen)"],
-             ["Engine", "vLLM v0.30.0 — vllm-arc {}, TP2".format(IMG_SHORT)],
+             ["Engine", engine_row],
              ["Companion report",
               "Gemma-4-31B: [gemma-4-31b-kv-cache-dtype]"
               "(gemma-4-31b-kv-cache-dtype.md) — the native MX-KV menu "
@@ -3414,6 +3438,42 @@ def kv_report(banks, out, date):
             "Per-user @ c8 (tok/s)", "ITL p50 (ms)", "KV pool (tok)", "Note"]
     L.append(md_table(hdr, rows))
     L.append("")
+    if R287 and CERT32:
+        # the cert32 addendum (r305 content, ported r308): verbatim
+        # shipped lines -- the section's bytes are the flag-on oracle's
+        # target, edits belong to the banks first, then here
+        L += ["### The fp8-KV continuation override (cert32, opt-in `ARC_FP8_CONT=1`)",
+              "",
+              "The `fp8_e4m3` rows above are the DEFAULT lane — capture provenance",
+              "cert31, the numbers stand. cert32 adds an opt-in continuation override",
+              "on this same dtype: the serve-line env `ARC_FP8_CONT=1` routes prefill",
+              "continuations to `Fp8ContAttentionBackend` — on the r298-proven",
+              "continuation shape only (single-seq chunked prefill, plain causal,",
+              "window-free, q_len ≥ 128) it dequant-gathers the cached paged-fp8",
+              "prefix into an fp16 workspace, concatenates the raw live chunk, and",
+              "runs the dense-varlen flash; the first chunk skips the pool read;",
+              "decode and every non-continuation call inherit the wheel untouched.",
+              "The long-context prefill headroom, closed (r299 two independent",
+              "boots; the cert32 cut image's fpc cell re-reads the 131072 rung at",
+              "75.36 s):",
+              "",
+              "| Rung | TTFT default (s) | TTFT override (s) | Δ |",
+              "|---|---|---|---|",
+              "| 8192 | 3.00 | 2.92 | −2.9 % |",
+              "| 32768 | 15.22 | 13.89 | −8.7 % |",
+              "| 65536 | 36.43 | 30.56 | −16.1 % |",
+              "| 131072 | 98.29 | 75.42 | −23.3 % |",
+              "",
+              "Prefill-quadratic fits: b 2.9184e-9 → 1.6140e-9 s/token² (ratio 0.55",
+              "vs the MX class 1.47–1.53e-9; the linear term preserved — the r296",
+              "burst fits). Corruption face green on BOTH override data paths (the",
+              "dequant-gathered cached prefix via codeword ZXQ-7741, the final",
+              "chunk's live rows via WR-8829). Default-silent: the knob unset = the",
+              "pristine wheel routing = the rows above. Knob contract:",
+              "[`../envs.md`](../envs.md) `ARC_FP8_CONT`; evidence:",
+              "`results/2026-12-01-p649-r299-fp8cont/` +",
+              "`results/2026-12-01-p649-cert32-battery-r301/` (the fpc cell).",
+              ""]
 
     # ------------------------------------------------------------ turboquant
     L += ["## FP8 versus TurboQuant — the wheel's capacity presets (r240b sweeps)",

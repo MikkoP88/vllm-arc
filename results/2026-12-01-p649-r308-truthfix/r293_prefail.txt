@@ -1,0 +1,224 @@
+ok   gemma-4-31b-fp8: footer banks exist (7)
+ok   gemma-4-31b-fp8: success row traces (44 requests / 16 faces / 100.0%)
+ok   gemma-4-31b-fp8: per-user table traces (4 rungs)
+ok   gemma-4-31b-fp8: TTFT table traces (4 rungs)
+ok   gemma-4-31b-fp8: context sweep traces (4 rungs)
+ok   gemma-4-31b-fp8: conc sweep tables trace (4 rungs)
+SKIP gemma-4-31b-fp8: no temperature section
+ok   gemma-4-31b-fp8: annex posture table traces
+ok   gemma-4-31b-fp8: annex same-contexts table traces (1 rungs)
+ok   gemma-4-31b-fp8: capacity section traces (12 checks)
+ok   gemma-4-31b-fp8: executive summary traces (7 checks)
+ok   gemma-4-31b-fp8: technical tables trace (3 checks)
+ok   gemma-4-31b-fp8: ITL span traces (4 rungs)
+ok   gemma-4-31b-fp8: invocation gf8x64 traces (13 env tokens / image / exec flags)
+ok   gemma-4-31b-fp8: invocation gf8 traces (13 env tokens / image / exec flags)
+ok   gemma-4-31b-fp8: KV pool traces to 2026-11-29-p649-r287-complete serve.log (56,128)
+ok   gemma-4-31b-mxfp4: footer banks exist (7)
+ok   gemma-4-31b-mxfp4: success row traces (62 requests / 23 faces / 100.0%)
+ok   gemma-4-31b-mxfp4: per-user table traces (5 rungs)
+ok   gemma-4-31b-mxfp4: TTFT table traces (5 rungs)
+ok   gemma-4-31b-mxfp4: context sweep traces (5 rungs)
+ok   gemma-4-31b-mxfp4: conc sweep tables trace (5 rungs)
+SKIP gemma-4-31b-mxfp4: no temperature section
+ok   gemma-4-31b-mxfp4: annex posture table traces
+ok   gemma-4-31b-mxfp4: annex 131072-point table traces (3 faces)
+ok   gemma-4-31b-mxfp4: annex same-contexts table traces (2 rungs)
+ok   gemma-4-31b-mxfp4: capacity section traces (12 checks)
+ok   gemma-4-31b-mxfp4: executive summary traces (7 checks)
+ok   gemma-4-31b-mxfp4: technical tables trace (4 checks)
+ok   gemma-4-31b-mxfp4: ITL span traces (5 rungs)
+ok   gemma-4-31b-mxfp4: invocation gm4x traces (14 env tokens / image / exec flags)
+ok   gemma-4-31b-mxfp4: invocation gm4 traces (14 env tokens / image / exec flags)
+ok   gemma-4-31b-mxfp4: KV pool traces to 2026-11-29-p649-r287-complete serve.log (128,033)
+ok   gemma-4-31b-mxfp8: footer banks exist (7)
+ok   gemma-4-31b-mxfp8: success row traces (43 requests / 16 faces / 100.0%)
+ok   gemma-4-31b-mxfp8: per-user table traces (4 rungs)
+ok   gemma-4-31b-mxfp8: TTFT table traces (4 rungs)
+ok   gemma-4-31b-mxfp8: context sweep traces (4 rungs)
+ok   gemma-4-31b-mxfp8: conc sweep tables trace (4 rungs)
+SKIP gemma-4-31b-mxfp8: no temperature section
+ok   gemma-4-31b-mxfp8: annex posture table traces
+ok   gemma-4-31b-mxfp8: annex same-contexts table traces (1 rungs)
+ok   gemma-4-31b-mxfp8: capacity section traces (12 checks)
+ok   gemma-4-31b-mxfp8: executive summary traces (7 checks)
+ok   gemma-4-31b-mxfp8: technical tables trace (3 checks)
+ok   gemma-4-31b-mxfp8: ITL span traces (4 rungs)
+ok   gemma-4-31b-mxfp8: invocation gm8x64 traces (13 env tokens / image / exec flags)
+ok   gemma-4-31b-mxfp8: invocation gm8 traces (13 env tokens / image / exec flags)
+ok   gemma-4-31b-mxfp8: KV pool traces to 2026-11-29-p649-r287-complete serve.log (52,822)
+ok   qwen3.8-27b-fp8-k0: footer banks exist (6)
+ok   qwen3.8-27b-fp8-k0: success row traces (87 requests / 28 faces / 100.0%)
+ok   qwen3.8-27b-fp8-k0: per-user table traces (5 rungs)
+ok   qwen3.8-27b-fp8-k0: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-fp8-k0: context sweep traces (5 rungs)
+ok   qwen3.8-27b-fp8-k0: conc sweep tables trace (5 rungs)
+SKIP qwen3.8-27b-fp8-k0: no temperature section
+SKIP qwen3.8-27b-fp8-k0: no annex section
+ok   qwen3.8-27b-fp8-k0: capacity section traces (11 checks)
+ok   qwen3.8-27b-fp8-k0: executive summary traces (7 checks)
+ok   qwen3.8-27b-fp8-k0: technical tables trace (4 checks)
+ok   qwen3.8-27b-fp8-k0: ITL span traces (5 rungs)
+ok   qwen3.8-27b-fp8-k0: invocation qf0 traces (6 env tokens / image / exec flags)
+ok   qwen3.8-27b-fp8-k0: KV pool traces to 2026-11-29-p649-r287-complete serve.log (494,979)
+ok   qwen3.8-27b-fp8-k3: footer banks exist (6)
+ok   qwen3.8-27b-fp8-k3: success row traces (92 requests / 34 faces / 100.0%)
+ok   qwen3.8-27b-fp8-k3: per-user table traces (5 rungs)
+ok   qwen3.8-27b-fp8-k3: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-fp8-k3: context sweep traces (5 rungs)
+ok   qwen3.8-27b-fp8-k3: conc sweep tables trace (5 rungs)
+ok   qwen3.8-27b-fp8-k3: temperature table traces (6 temps)
+SKIP qwen3.8-27b-fp8-k3: no annex section
+ok   qwen3.8-27b-fp8-k3: capacity section traces (11 checks)
+ok   qwen3.8-27b-fp8-k3: executive summary traces (7 checks)
+ok   qwen3.8-27b-fp8-k3: technical tables trace (4 checks)
+ok   qwen3.8-27b-fp8-k3: ITL span traces (5 rungs)
+ok   qwen3.8-27b-fp8-k3: invocation qf3 traces (6 env tokens / image / exec flags)
+ok   qwen3.8-27b-fp8-k3: KV pool traces to 2026-11-29-p649-r287-complete serve.log (398,363)
+ok   qwen3.8-27b-mxfp4-k0: footer banks exist (6)
+ok   qwen3.8-27b-mxfp4-k0: success row traces (97 requests / 30 faces / 100.0%)
+ok   qwen3.8-27b-mxfp4-k0: per-user table traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k0: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k0: context sweep traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k0: conc sweep tables trace (5 rungs)
+SKIP qwen3.8-27b-mxfp4-k0: no temperature section
+SKIP qwen3.8-27b-mxfp4-k0: no annex section
+ok   qwen3.8-27b-mxfp4-k0: capacity section traces (11 checks)
+ok   qwen3.8-27b-mxfp4-k0: executive summary traces (7 checks)
+ok   qwen3.8-27b-mxfp4-k0: technical tables trace (4 checks)
+ok   qwen3.8-27b-mxfp4-k0: ITL span traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k0: invocation q40 traces (10 env tokens / image / exec flags)
+ok   qwen3.8-27b-mxfp4-k0: KV pool traces to 2026-11-29-p649-r287-complete serve.log (708,277)
+ok   qwen3.8-27b-mxfp4-k3: footer banks exist (6)
+ok   qwen3.8-27b-mxfp4-k3: success row traces (98 requests / 35 faces / 100.0%)
+ok   qwen3.8-27b-mxfp4-k3: per-user table traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: context sweep traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: conc sweep tables trace (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: temperature table traces (6 temps)
+SKIP qwen3.8-27b-mxfp4-k3: no annex section
+ok   qwen3.8-27b-mxfp4-k3: capacity section traces (11 checks)
+ok   qwen3.8-27b-mxfp4-k3: executive summary traces (7 checks)
+ok   qwen3.8-27b-mxfp4-k3: technical tables trace (4 checks)
+ok   qwen3.8-27b-mxfp4-k3: ITL span traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: invocation q43 traces (10 env tokens / image / exec flags)
+ok   qwen3.8-27b-mxfp4-k3: KV pool traces to 2026-11-29-p649-r287-complete serve.log (599,525)
+ok   qwen3.8-27b-mxfp8-k0: footer banks exist (6)
+ok   qwen3.8-27b-mxfp8-k0: success row traces (86 requests / 28 faces / 100.0%)
+ok   qwen3.8-27b-mxfp8-k0: per-user table traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k0: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k0: context sweep traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k0: conc sweep tables trace (5 rungs)
+SKIP qwen3.8-27b-mxfp8-k0: no temperature section
+SKIP qwen3.8-27b-mxfp8-k0: no annex section
+ok   qwen3.8-27b-mxfp8-k0: capacity section traces (11 checks)
+ok   qwen3.8-27b-mxfp8-k0: executive summary traces (7 checks)
+ok   qwen3.8-27b-mxfp8-k0: technical tables trace (4 checks)
+ok   qwen3.8-27b-mxfp8-k0: ITL span traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k0: invocation q80 traces (9 env tokens / image / exec flags)
+ok   qwen3.8-27b-mxfp8-k0: KV pool traces to 2026-11-29-p649-r287-complete serve.log (439,620)
+ok   qwen3.8-27b-mxfp8-k3: footer banks exist (6)
+ok   qwen3.8-27b-mxfp8-k3: success row traces (83 requests / 32 faces / 100.0%)
+ok   qwen3.8-27b-mxfp8-k3: per-user table traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: context sweep traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: conc sweep tables trace (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: temperature table traces (6 temps)
+SKIP qwen3.8-27b-mxfp8-k3: no annex section
+ok   qwen3.8-27b-mxfp8-k3: capacity section traces (11 checks)
+ok   qwen3.8-27b-mxfp8-k3: executive summary traces (7 checks)
+ok   qwen3.8-27b-mxfp8-k3: technical tables trace (4 checks)
+ok   qwen3.8-27b-mxfp8-k3: ITL span traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: invocation q83 traces (9 env tokens / image / exec flags)
+ok   qwen3.8-27b-mxfp8-k3: KV pool traces to 2026-11-29-p649-r287-complete serve.log (306,494)
+ok   qwen3.8-27b-fp8-kv-cache-dtype: footer banks exist (6)
+FAIL qwen3.8-27b-fp8-kv-cache-dtype fp8_e4m3 8192: ttft shows '4.33', artifacts say '3.00'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype fp8_e4m3 8192: decode shows '93.0', artifacts say '96.5'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype fp8_e4m3 8192: itl shows '40.5', artifacts say '40.4'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype fp8_e4m3 32768: ttft shows '16.3', artifacts say '15.2'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype fp8_e4m3 32768: decode shows '91.4', artifacts say '93.2'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype fp8_e4m3 32768: itl shows '42.7', artifacts say '42.6'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp4 8192: ttft shows '3.30', artifacts say '2.86'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp4 8192: decode shows '80.3', artifacts say '79.7'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp4 8192: itl shows '49.1', artifacts say '48.4'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp4 32768: ttft shows '14.1', artifacts say '13.2'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp4 32768: decode shows '60.5', artifacts say '66.0'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp4 32768: itl shows '58.8', artifacts say '58.0'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp8 8192: ttft shows '4.01', artifacts say '2.88'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp8 8192: decode shows '76.9', artifacts say '77.8'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp8 8192: itl shows '50.7', artifacts say '49.9'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp8 32768: ttft shows '14.5', artifacts say '13.7'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxfp8 32768: itl shows '65.4', artifacts say '64.2'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxk8v4 8192: ttft shows '3.78', artifacts say '2.97'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxk8v4 8192: decode shows '78.1', artifacts say '78.9'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxk8v4 8192: itl shows '49.9', artifacts say '49.1'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxk8v4 32768: ttft shows '14.4', artifacts say '13.1'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxk8v4 32768: decode shows '55.8', artifacts say '63.7'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype mxk8v4 32768: itl shows '62.7', artifacts say '61.7'
+ok   qwen3.8-27b-fp8-kv-cache-dtype: KV-dtype table traces (14 rows)
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c1024: ttft_gold shows '16.7', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c1024: decode shows '89.5', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c1024: ttft_warm shows '0.40', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c1024: proof shows 'miss', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c131072: ttft_gold shows '77.2', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c131072: decode shows '40.6', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c131072: ttft_warm shows '2.99', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c131072: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c32768: ttft_gold shows '14.1', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c32768: decode shows '60.5', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c32768: ttft_warm shows '1.46', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c32768: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c65536: ttft_gold shows '31.9', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c65536: decode shows '54.9', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c65536: ttft_warm shows '2.25', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c65536: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c8192: ttft_gold shows '3.30', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c8192: decode shows '80.3', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c8192: ttft_warm shows '1.13', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp4 c8192: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c1024: ttft_gold shows '16.2', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c1024: decode shows '86.3', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c1024: ttft_warm shows '0.74', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c1024: proof shows 'miss', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c131072: ttft_gold shows '79.1', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c131072: decode shows '31.7', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c131072: ttft_warm shows '2.18', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c131072: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c32768: ttft_gold shows '14.5', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c32768: decode shows '59.7', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c32768: ttft_warm shows '0.97', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c32768: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c65536: ttft_gold shows '32.1', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c65536: decode shows '45.7', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c65536: ttft_warm shows '1.39', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c65536: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c8192: ttft_gold shows '4.01', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c8192: decode shows '76.9', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c8192: ttft_warm shows '0.72', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxfp8 c8192: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c1024: ttft_gold shows '15.8', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c1024: decode shows '82.6', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c1024: ttft_warm shows '0.41', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c1024: proof shows 'miss', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c131072: ttft_gold shows '77.3', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c131072: decode shows '35.0', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c131072: ttft_warm shows '2.63', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c131072: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c32768: ttft_gold shows '14.4', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c32768: decode shows '55.8', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c32768: ttft_warm shows '1.19', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c32768: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c65536: ttft_gold shows '31.7', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c65536: decode shows '48.3', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c65536: ttft_warm shows '1.77', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c65536: proof shows 'hit', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c8192: ttft_gold shows '3.78', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c8192: decode shows '78.1', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c8192: ttft_warm shows '1.04', artifacts say '-'
+FAIL qwen3.8-27b-fp8-kv-cache-dtype ladder mxk8v4 c8192: proof shows 'hit', artifacts say '-'
+ok   qwen3.8-27b-fp8-kv-cache-dtype: completion ladder traces (15 rows)
+ok   gemma-4-31b-kv-cache-dtype: footer banks exist (5)
+ok   gemma-4-31b-kv-cache-dtype: KV-dtype table traces (12 rows)
+ok   gemma-4-31b-kv-cache-dtype: completion ladder traces (14 rows)
+ok   qwen3.8-27b-fp8-kv-cache-dtype: TQ preset table traces (8 rows)
+R293_TRUTHCHECK_FAIL: 83 failure(s) across 11 reports
