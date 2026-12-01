@@ -11,7 +11,11 @@
 #     live region: answered correctly only if the raw-live-chunk concat
 #     (k_full[cached_len:] = key) preserves the fresh bytes.
 # Neutral numbered padding (varied per line) so a scrambled KV cannot
-# shortcut by redundancy. Greedy, max_tokens 24.
+# shortcut by redundancy. Greedy, max_tokens 256: qwen3.8 opens a think
+# block before answering (launch-4 cut it at 24 tokens mid-recall --
+# "The user is asking me to recall two codewords... 1." -- an artifact,
+# not corruption; the substring check scans the FULL text, where the
+# codewords surface in the recall reasoning even inside the think block).
 #
 # Prints (stdout, banked as codeword.out):
 #   R299_PROMPT chars=N (approx ~N/4 tokens; >8192 forces a continuation
@@ -53,7 +57,7 @@ req = urllib.request.Request(
         {
             "model": MODEL,
             "prompt": prompt,
-            "max_tokens": 24,
+            "max_tokens": 256,
             "temperature": 0,
         }
     ).encode(),
