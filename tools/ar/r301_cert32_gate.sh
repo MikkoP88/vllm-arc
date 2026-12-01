@@ -171,7 +171,7 @@ psrc = pathlib.Path(engine.__file__).parent.parent.parent.joinpath('platform.py'
 vsrc = pathlib.Path(g.__file__).parent.parent.parent.joinpath('envs.py').read_text()
 atxt = pathlib.Path(n.__file__).parent.parent.joinpath('lmcint', 'vllm_v1_adapter.py').read_text()
 # r301: the cert32 delta files, read_text (never import -- the r253 law)
-fsrc = pathlib.Path(engine.__file__).parent.joinpath('fp8_cont.py').read_text()
+fsrc = pathlib.Path(engine.__file__).parent.parent.joinpath('fp8_cont.py').read_text()
 ok = "tl.maximum(1, n_tiles)" in tsrc          # v3 s_eff 1-tile floor
 ok = ok and "query.float()" not in esrc        # native-q decode path (inherited)
 ok = ok and "_split_verify_decode" in esrc     # batched MTP-verify decode
@@ -268,7 +268,7 @@ ok = ok and psrc.count('_FP8_CONT_BACKEND_PATH') == 2         # the backend path
 ok = ok and psrc.count('ARC_FP8_CONT') == 3                  # the opt-in env gate
 # the INSTALLED bytes == the r300 content commit's blobs (what the
 # r300 build asserted; byte-identical to the rig-validated r299 overlay)
-fmd5 = hashlib.md5(pathlib.Path(engine.__file__).parent.joinpath('fp8_cont.py').read_bytes()).hexdigest()
+fmd5 = hashlib.md5(pathlib.Path(engine.__file__).parent.parent.joinpath('fp8_cont.py').read_bytes()).hexdigest()
 pmd5 = hashlib.md5(pathlib.Path(engine.__file__).parent.parent.parent.joinpath('platform.py').read_bytes()).hexdigest()
 ok = ok and fmd5 == "44f81664be1a5b18ce396c67498ab0bc"        # fp8_cont.py blob @ 39302ee1 (the r299 override)
 ok = ok and pmd5 == "c92d5dc2d8212f29342364b9b6120604"        # platform.py blob @ 39302ee1 (the routing hunks)
