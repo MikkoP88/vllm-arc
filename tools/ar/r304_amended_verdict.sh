@@ -58,8 +58,12 @@ docker_probe() {  # $1 = ps | image
   esac
 }
 
-# one-shot: the replay bank is never overwritten (re-derive, don't re-run)
-[ -e "$OUT" ] && { echo "R304_REFUSED: $OUT already exists (one-shot bank; move it first)"; echo "R304_END rc=1 cert_cut=BLOCKED"; exit 1; }
+# one-shot on EVIDENCE, not on the dir: the launch form pre-mkdirs
+# $OUT/logs for the nohup redirect, so the guard refuses only when the
+# bank already carries replay artifacts (files other than the launch
+# log). Re-derive, don't overwrite.
+N=$(find "$OUT" -type f -not -name "launch*.log" 2>/dev/null | wc -l)
+[ "$N" = 0 ] || { echo "R304_REFUSED: $OUT already carries evidence ($N files) -- one-shot bank, move it first"; echo "R304_END rc=1 cert_cut=BLOCKED"; exit 1; }
 
 echo "R304_BEGIN $(date -u +%Y-%m-%dT%H:%M:%SZ) bank=$BANK census=$CENSUS gate=$GATE out=$OUT"
 
