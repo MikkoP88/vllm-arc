@@ -173,7 +173,7 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
   24 → 0.37 ms; r135b control).
 - **Cert**: **cert23**. **Status: ACTIVE — costless hygiene fix.**
 
-## The MX KV lane — `vllm_gaudi/xpu/patches/mx_kv/` (cert24 → cert28)
+## The MX KV lane — `vllm_gaudi/xpu/patches/mx_kv/` (cert24 → cert31)
 
 The MX KV decode lane (P6.47, 2026-11-11+): MX (OCP
 microscaling) `--kv-cache-dtype {mxfp4, mxfp8, mxk8v4}` KV caches at
@@ -294,7 +294,80 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
 - **Cert**: **cert27** (qwen postures; page-128 gemma geometry since
   cert29). **Status: ACTIVE.**
 
-### `patches/fp8_cont.py` — fp8-KV continuation override (cert32)
+### Admission modules + platform routing (P6.47 leg B)
+- **`patches/mx_dtype_map.py`** (exec-hook on `vllm.utils.torch_utils`):
+  the three MX dtypes map to the packed-uint8 allocation class
+  (`STR_DTYPE_TO_TORCH_DTYPE`). **`patches/mx_kv_mode.py`** (exec-hook
+  on `vllm.v1.kv_cache_interface`): bounded element-class alias onto
+  the TURBOQUANT `KVQuantMode` members (the mode conveys only
+  packed-uint8-class semantics; format identity travels on the dtype
+  string + `active_kv_dtype`).
+- **Platform source transforms** (`_SOURCE_XFORMS` +
+  register-time injection in `vllm_gaudi/xpu/platform.py`): the
+  CacheDType Literal widening (`vllm/config/cache.py` — a TRUE schema
+  widening: CLI admission, help text, and config round-trip all see
+  the real members; pydantic dataclass schemas cannot be rebound
+  post-exec) and the MXKV member of `AttentionBackendEnum`
+  (`vllm/v1/attention/backends/registry.py` — anchor-count asserts
+  fail loud on wheel drift).
+- **Evidence**: `results/2026-11-11-p647-r148-mxkv-admission/`.
+  **Status: ACTIVE.**
+
+### `patches/lmc_mx_boot_gate.py` — LMC × MX connector boot gate (P-D → P-H4)
+- **Purpose**: makes the ENGINE decide the LMC × MX posture at boot —
+  an exec-hook on the kv-connector factory refuses LMCache-named
+  connectors over the three MX `--kv-cache-dtype` strings at
+  connector construction (`ARC_LMC_MX_REFUSED`), the same method and
+  shape as the factory's own HMA refusal; the connector glue
+  (`lmcache_hma_connector.py` / `lmcint/`) stays pristine. P-H4
+  (r253) made the gate posture-aware: with the r249 packed-row interop
+  capability marker live (`ARC_LMC_MX_INTEROP`, an adapter-module
+  attribute) the lane is ALLOWED with a `gate=interop-live` posture
+  line; without it the refusal stands (the r240b posture-confound
+  class — pre-r249 images / drifted installs). NIXL/offloading
+  connectors over MX are not refused (no evidence basis); LMCache
+  over non-MX dtypes stays the lawful certified lane.
+- **Provenance**: in-house (P6.47 P-D r246/r246b; posture-aware
+  P-H4 r253).
+- **Knob**: `VLLM_ARC_LMC_MX_GATE` = `1` (ACTIVE, default) / `=0`
+  bypass — A/B evidence only (`patches/lmc_mx_boot_gate.py:128`).
+- **Evidence**: `results/2026-11-26-p647-pd-lmc-mx-boot-gate/`
+  (r246 probe 11/11 + r246b e2e both cells),
+  `results/2026-11-26-p647-ph4-r253-gate-flip/` (15/15: interop-live
+  pass-through ×3 dtypes, stock-adapter refusal ×3 + the legacy
+  surface, bypass, scope, lawful lane, idempotence).
+- **Cert**: **cert29** (the P-H4 capstone rode the cert29 content
+  commit). **Status: ACTIVE.**
+
+### Posture notes (serve-script level)
+- MX lane postures run LMCache-free (the certified posture). The r168
+  e2m1-V × LMCache garble was root-caused and fixed at cert29 (the
+  P-H2 packed-row interop fix — byte-true for the target model), and
+  the P-H4 boot gate is posture-aware: LMC × MX is allowed only with
+  the interop marker live (`ARC_LMC_MX_INTEROP` → `gate=interop-live`
+  with telemetry), otherwise refused at connector construction
+  (`ARC_LMC_MX_REFUSED`; `VLLM_ARC_LMC_MX_GATE=0` bypasses for A/B
+  evidence only). The serve script auto-offs LMCache on MX lanes
+  regardless.
+- Dev knobs, never in a certified posture: `ARC_MXKV_OVERLAY` /
+  `ARC_MXKV_WHEEL` (live swap for A/B legs), `ARC_MXKV_V5_*`,
+  `ARC_MXKV_VERIFY_DECODER`, `ARC_MXKV_K2` / `ARC_MXKV_K3`.
+
+### The lane's evidence spine (cert ladder)
+cert24 gate → cert25zb certification → S1/B1 decode-perf ladder →
+cert25zc / cert26 batteries → arc7mx offline + the r212 e2e chain →
+cert27 battery (qwen native) → cert28 (r231d clamp wheel baked +
+the record legs r234–r238: n1 ITL, agg8, n8 steady-state long-ctx,
+acceptance mining) → cert29 (build34 page-128 wheel: the gemma hd512
+geometry admitted; LMC × MX interop fixed + gated) → cert30 (the
+r269 both-pool page-64 walk fix) → **cert31** (the r278
+windowed-Triton fix: both gemma MX-KV decode defects closed; the
+eleven-leg r280 battery + the r283 amended verdict
+`CERT_CUT_ALLOWED`). Current record carriers:
+[`PERFORMANCE-arc.md`](PERFORMANCE-arc.md).
+
+## The fp8-KV continuation override — `patches/fp8_cont.py` (cert32)
+
 - **Purpose**: closes the r296 prefill-headroom gap on the fp8-KV
   lane — fp8_e4m3 KV runs the standard FlashAttention backend on a
   paged-fp8 pool, whose in-kernel fp8 dtype walk is conversion-bound
@@ -326,52 +399,6 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   `results/2026-12-01-p649-r304-amended-replay/` (the single T1
   flag dispositioned KNOWN-CLASS; `CERT_CUT_ALLOWED`).
 - **Cert**: **cert32**. **Status: ACTIVE (opt-in).**
-
-### Admission modules + platform routing (P6.47 leg B)
-- **`patches/mx_dtype_map.py`** (exec-hook on `vllm.utils.torch_utils`):
-  the three MX dtypes map to the packed-uint8 allocation class
-  (`STR_DTYPE_TO_TORCH_DTYPE`). **`patches/mx_kv_mode.py`** (exec-hook
-  on `vllm.v1.kv_cache_interface`): bounded element-class alias onto
-  the TURBOQUANT `KVQuantMode` members (the mode conveys only
-  packed-uint8-class semantics; format identity travels on the dtype
-  string + `active_kv_dtype`).
-- **Platform source transforms** (`_SOURCE_XFORMS` +
-  register-time injection in `vllm_gaudi/xpu/platform.py`): the
-  CacheDType Literal widening (`vllm/config/cache.py` — a TRUE schema
-  widening: CLI admission, help text, and config round-trip all see
-  the real members; pydantic dataclass schemas cannot be rebound
-  post-exec) and the MXKV member of `AttentionBackendEnum`
-  (`vllm/v1/attention/backends/registry.py` — anchor-count asserts
-  fail loud on wheel drift).
-- **Evidence**: `results/2026-11-11-p647-r148-mxkv-admission/`.
-  **Status: ACTIVE.**
-
-### Posture notes (serve-script level)
-- MX lane postures run LMCache-free (the certified posture). The r168
-  e2m1-V × LMCache garble was root-caused and fixed at cert29 (the
-  P-H2 packed-row interop fix — byte-true for the target model), and
-  the P-H4 boot gate is posture-aware: LMC × MX is allowed only with
-  the interop marker live (`ARC_LMC_MX_INTEROP` → `gate=interop-live`
-  with telemetry), otherwise refused at connector construction
-  (`ARC_LMC_MX_REFUSED`; `VLLM_ARC_LMC_MX_GATE=0` bypasses for A/B
-  evidence only). The serve script auto-offs LMCache on MX lanes
-  regardless.
-- Dev knobs, never in a certified posture: `ARC_MXKV_OVERLAY` /
-  `ARC_MXKV_WHEEL` (live swap for A/B legs), `ARC_MXKV_V5_*`,
-  `ARC_MXKV_VERIFY_DECODER`, `ARC_MXKV_K2` / `ARC_MXKV_K3`.
-
-### The lane's evidence spine (cert ladder)
-cert24 gate → cert25zb certification → S1/B1 decode-perf ladder →
-cert25zc / cert26 batteries → arc7mx offline + the r212 e2e chain →
-cert27 battery (qwen native) → cert28 (r231d clamp wheel baked +
-the record legs r234–r238: n1 ITL, agg8, n8 steady-state long-ctx,
-acceptance mining) → cert29 (build34 page-128 wheel: the gemma hd512
-geometry admitted; LMC × MX interop fixed + gated) → cert30 (the
-r269 both-pool page-64 walk fix) → **cert31** (the r278
-windowed-Triton fix: both gemma MX-KV decode defects closed; the
-eleven-leg r280 battery + the r283 amended verdict
-`CERT_CUT_ALLOWED`). Current record carriers:
-[`PERFORMANCE-arc.md`](PERFORMANCE-arc.md).
 
 ## Layer 2 — exec-wrap finder patches
 
@@ -407,7 +434,7 @@ eleven-leg r280 battery + the r283 amended verdict
   graphs; replay-broken multi-row synthetic-decode dispatch; the wheel's
   MQ kernel reading the wrong tree). Wheel-side hook forces donor-v19b
   capture + split-row dispatch. Default-ON.
-- **Evidence**: `results/2026-11-04-p619-tq-fix/` (all-dtype gate: zero
+- **Evidence**: `results/2026-11-04-p619-tqverify/` (all-dtype gate: zero
   garble on all four TQ dtypes + the fp8 control).
 - **Cert**: **cert8**. **Status: ACTIVE.**
 
@@ -415,7 +442,7 @@ eleven-leg r280 battery + the r283 amended verdict
 - **Purpose**: MQ spec-verify decode attention on the wheel's AoS layout
   (+21 % agg8, experimental).
 - **Knob**: `VLLM_ARC_TQ_VERIFY_MODE=mq` (opt-in).
-- **Evidence**: `results/2026-11-04-p619-tq-fix/`.
+- **Evidence**: `results/2026-11-04-p619-tqverify/`.
 - **Cert**: cert8 (opt-in lane). **Status: ACTIVE, opt-in.**
 
 ### `patches/lmcint/` — LMCache integration kit (4 files)

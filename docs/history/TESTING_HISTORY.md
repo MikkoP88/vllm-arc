@@ -12,7 +12,9 @@ the cited `results/` VERDICTs.
 | P1 platform + first serve | GREEN | `results/2026-10-27-p1-platform/` |
 | P2 spec/graph defects fixed (survival, capture, speculator) | GREEN | `results/2026-10-28-p2-*` (34 legs) |
 | P3 cache lane (connector, hybrid state, elide/memo, tail-split) | GREEN | `results/2026-10-2{8,9}-p3-r3*` |
-| P4 certification battery + certified image + k5 adoption + 12-cell matrix | GREEN | `results/2026-10-30-p4-r42/r43/r44/` |
+| P4 certification battery + certified image + k5 adoption + 12-cell matrix | GREEN | `results/2026-10-30-p4-r42-certified-image/`,
+`results/2026-10-30-p4-r43-k5-adoption/`,
+`results/2026-10-30-p4-r44-matrix-certified/` |
 | P5 env/doc/lint/Dockerfile audits + mypy delta=0 | GREEN | `results/2026-10-30-p5-r45-env-log-audit/`, rig leg `arc-p5-r46` |
 | 64k TTFT face | GREEN (40,926 ms, concurrent-load conservative — cert-era); cert4-native solo U64k: 39.19–40.26 s | rig leg `arc-p5-r46/ttft64k_t1.txt`; `results/2026-10-31-p70-r70-cert4-comprehensive/` |
 | r46 8 h soak | GREEN — 46 cycles, zero errors, integrity 46/46, golden 5/5 zero-drift, pos-1 0.8919 steady, health 200 end-state | `results/2026-10-30-p5-r46-soak/` |

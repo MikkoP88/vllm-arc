@@ -1,0 +1,25 @@
+== r317 pass-1 cite + path sweeps (post-fix state, 29-doc corpus) ==
+
+corpus: 29 docs
+
+MISSING results/ cites: 0 []
+UNRESOLVABLE path cites (outside the two convention docs): 0 []
+
+Fixes this pass:
+  PATCHES-arc.md: 2x results/2026-11-04-p619-tq-fix/ -> results/2026-11-04-p619-tqverify/
+  TESTING_HISTORY.md: results/2026-10-30-p4-r42/r43/r44/ -> the three real dirs
+  CONFIGURATION-arc.md:699 patches/tq_mq_aos.py -> vllm_gaudi/xpu/patches/tq_mq_aos.py
+  CHANGELOG.md:100 patches/fp8_cont.py -> vllm_gaudi/xpu/patches/fp8_cont.py
+  CHANGELOG.md:2062 patches/step_trace.py -> vllm_gaudi/xpu/patches/step_trace.py
+
+Convention docs (bare patches/<m>. forms KEPT, per the r316 classification):
+  docs/envs.md (:65 defines patches/<m>.py = vllm_gaudi/xpu/patches/<m>.py)
+  docs/PATCHES-arc.md (:26 names vllm_gaudi/xpu/patches/ in the layer taxonomy)
+
+Era-phrase sweep (living docs; wrap-aware leads 'until the certNN',
+'blocks the certNN cut', 'certNN ships the', 'no certNN from', 'stays until'):
+  0 hits in every living doc
+
+buildNN consistency: build28 appears only as wheel-lineage provenance
+(PATCHES-arc Layer-4, envs.md dead-note context, CHANGELOG history);
+every current wheel-identity claim site says build34 (r316).

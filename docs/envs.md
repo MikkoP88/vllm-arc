@@ -76,6 +76,7 @@ kill-switch to disable):
 | `VLLM_ARC_GDN_FASTPATH_DISABLE` | `""` → fastpath ACTIVE | `patches/gdn_metadata_fastpath.py:275` | p10/r23 | any non-`0` |
 | `VLLM_ARC_LOOKUP_MEMO` | `1` → memo ACTIVE (async only) | `patches/lmcache_hma_connector.py:260` | p42 | `=0` |
 | `VLLM_ARC_LMC_HMA` | `1` → HMA mixin ACTIVE | `patches/lmcache_hma_connector.py:170` | p41b | `=0` (boot then dies at factory gate — A/B only) |
+| `VLLM_ARC_LMC_MX_GATE` | `1` → LMC × MX boot gate ACTIVE (refuses LMCache-named connectors over the MX `--kv-cache-dtype` strings at construction unless the r249 interop marker is live — `gate=interop-live`) | `patches/lmc_mx_boot_gate.py:128` | p647 P-D/P-H4 | `=0` (bypasses the refusal — A/B evidence only) |
 | `VLLM_ARC_LMC_MAMBA_SNAP` | `1` → boundary snap ACTIVE | `patches/mamba_hybrid_snap_glue.py:94` | p41c | `=0` (breaks integrity) |
 | `VLLM_MAMBA_FP16_SEED_REPAIR` | `1` → repair ACTIVE | `patches/mamba_lmcache_glue.py:69` | p41 | `=0` |
 | `VLLM_ARC_R35_TAIL_SPLIT` | `1` → tail-split v4 ACTIVE | `patches/sched_tail_split.py:59` | p43/r35 | `=0` |
@@ -99,7 +100,9 @@ row in `vllm_gaudi/envs.py:196-198` is engine-layer and stays
 untouched — engine files change only on engine-touching items; cleanup
 belongs to the next one.)
 
-**Default-OFF / opt-in** (inactive unless set):
+**Opt-in, mode, and profile knobs** (the certified serve line exports
+none of these — mode knobs sit at their certified default; the opt-in
+rows are inactive unless set):
 
 | knob | default | semantics | consumer |
 |---|---|---|---|
@@ -204,9 +207,10 @@ twin of the live `VLLM_COMPACT_GDN` above).
 
 ## Naming map (r45g naming audit; completed r45h/r45i full sweep)
 
-In-line with best practice: `VLLM_ARC_*` engine-env namespace (**18 live
-vars** — the audit's 10 + the TQ trio + the store pair + the three
-lane-gate knobs; grep-verified against code consumers and mirrored in
+In-line with best practice: `VLLM_ARC_*` engine-env namespace (**17 live
+vars** — the audit's 10 + the TQ trio + the store pair + the two
+lane-gate knobs `VLLM_ARC_LMC_MX_GATE` and `VLLM_ARC_GRAPH_EXEC_DB`;
+grep-verified against code consumers and mirrored in
 the `vllm_gaudi/envs.py` registry — + 3 dropped + 1 dead, below), the
 `CCL_SYCL_ALLREDUCE_FP8`/
 `_MIN_COUNT`/`_STATS` trio (oneCCL overlay — oneCCL-runtime envs,
@@ -215,13 +219,20 @@ library, not the engine; registered by `arc-fp8-allreduce.patch`, all
 default-off, documented in `CONFIGURATION-arc.md`'s knob table),
 `NN-category/pNN-slug` patch dirs,
 `feat/arc-pNN-<slug>` branches, `vllm-arc:v0.30.0-b70[-pNN]` image tags,
-`ARC_*` **host-side script vars** (24 — the base 11 plus the lane knobs
+`ARC_*` **host-side script vars** (**52 operator-readable** — the
+mechanical expansion-read census of `tools/serve_arc_b70.sh`: 17
+defaulted-overridable script args + 34 set-gated pass-throughs (default
+emits no line) + the `ARC_RPC` legacy-alias fallback at `:494`
+(`${ARC_RPC_TIMEOUT:-${ARC_RPC:-300}}`; the short name is the
+r127–r266 runner/gate spelling — r264 banked the no-op), a
+different layer from engine envs; the r45g-era 24 grew with the lanes —
+the named posture knobs
 `ARC_MODEL`/`ARC_SERVED`/`ARC_QUANT`/`ARC_QUANTCFG`/`ARC_TEMPLATE`/
 `ARC_RPARSER`/`ARC_TPARSER`/`ARC_RPC_TIMEOUT`/`ARC_MXFP4_MODE`/
-`ARC_MXFP8_MODE`/`ARC_MAXLEN`/`ARC_SKINNY_M`/`ARC_KVDTYPE`, most as
-set-only pass-throughs (default emits no line) or defaulted-overridable
-script args; `tools/serve_arc_b70.sh` — a
-different layer from engine envs; the 11th is `ARC_FP8`, the
+`ARC_MXFP8_MODE`/`ARC_MAXLEN`/`ARC_SKINNY_M`/`ARC_KVDTYPE`, then the
+`ARC_MXKV_*` dev/probe pass-through family, the fp8-cont pair
+(`ARC_FP8_CONT`/`ARC_FP8_CONT_FILE`), and the P-D dump-gate set
+(`ARC_PD_*`); the 11th of the base set is `ARC_FP8`, the
 overlay pass-through: `1` appends the oneCCL opt-in env above,
 default emits no line; the 10th is `ARC_SPEC_METHOD`, the
 draft-sampling posture knob: unset = `probabilistic` = the
