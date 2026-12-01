@@ -1,0 +1,34 @@
+R299_BEGIN 2026-12-01T02:28:23Z image=vllm-arc:v0.30.0-b70-cert31 bank=/root/build/p647/r299_fp8cont
+=== [r299] boot qf3 + ARC_FP8_CONT=1 + overlays 02:28:40 ===
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert31 name=arc-r299 model=/models/qwen3.8-27b-fp8 served=qwen3.8-27b-fp8 quant=fp8 qcfg= graph=1 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 fp8=1 xgc=0 tmpl=__qwen_default__ rp=<qwen3> tp=<
+ARC_SERVE_SKIN family=qwen tmpl=__qwen_default__ rp=<none> tp=<none> 02:28:43
+=== [r299] health poll (identity-verified) ===
+HEALTH_OK_r299 02:39:06Z (identity-verified)
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert31 name=arc-r299 model=/models/qwen3.8-27b-fp8 served=qwen3.8-27b-fp8 quant=fp8 qcfg= graph=1 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 fp8=1 xgc=0 tmpl=__qwen_default__ rp=<qwen3> tp=<qwen3_coder> port=8000 02:28:43
+ARC_SERVE_SKIN family=qwen tmpl=__qwen_default__ rp=<none> tp=<none> 02:28:43
+act_route_lines=1 act_impl_lines=1
+lmc_gate_lines=7
+kv_pool=KV cache size: 398,363 tokens
+cell=qf3+fp8cont image=vllm-arc:v0.30.0-b70-cert31 spec=3 skin=q
+env=[ARC_MODEL=/models/qwen3.8-27b-fp8 ARC_SERVED=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_LMC=1 ARC_FP8=1 ARC_SPEC=3 ARC_FP8_CONT=1]
+R299_PROMPT chars=48547 (multi-chunk at MNBT=8192)
+R299_CODEWORD_A FAIL text='<think>\nThe user is asking me to recall two codewords that were mentioned in the text:\n1.'
+R299_CODEWORD_B FAIL text='<think>\nThe user is asking me to recall two codewords that were mentioned in the text:\n1.'
+R299_CODEWORD_FAIL (KV corruption on a continuation path)
+FACE_OK_r299f_c8192_n1
+R299_FACE r299f_c8192_n1 ttft=2.8927000479307026s n_ok=1 base=3.00s delta=-3.6%
+FACE_OK_r299f_c32768_n1
+R299_FACE r299f_c32768_n1 ttft=13.817313421983272s n_ok=1 base=15.22s delta=-9.2%
+FACE_OK_r299f_c65536_n1
+R299_FACE r299f_c65536_n1 ttft=30.337102870922536s n_ok=1 base=36.43s delta=-16.7%
+FACE_OK_r299f_c131072_n1
+R299_FACE r299f_c131072_n1 ttft=75.14190571103245s n_ok=1 base=98.29s delta=-23.6%
+=== [r299] faces done 02:42:45 -- verdict ===
+R299_VERDICT act=1 codeword=0 faces=4/4 ttft131072=75.14190571103245s base131072=98.29 gain=23.6% green=0 -- green=1: activation + corruption-clean + 4/4 faces banked (the gain% line is the r296-class headroom check: projected ~20-27% per the r298 1.9x flash-stage bound); next = the b-refit on the banked faces (r296 tooling) + convergence decision
+R299_DONE rc=1 2026-12-01T02:42:45Z
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-01T02:42:57Z log=/root/build/logs/w14_restore_20261201_024251/w14_serve_only.out
+W14_HEALTH_OK 2026-12-01T02:47:18Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261201_024251
+W14_RESTORE rc=0 2026-12-01T02:47:24Z log=/root/build/logs/w14_restore_r299.log
