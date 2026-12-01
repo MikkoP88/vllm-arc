@@ -99,11 +99,27 @@ ck docs/CONFIGURATION-arc.md "superseded by $cur_cert and must never" "supersede
 # dedicated "| P6.NN |" or folded "| P6.NN/" / "/P6.NN |" per the
 # P6.50/P6.51 precedent. A phase close-out that bumps the README
 # claim without appending the archive row fails here.
-ph=$(grep -oE 'P0 through P6\.[0-9]+' README.md | grep -oE 'P6\.[0-9]+' | head -1)
-ck docs/history/STATUS_HISTORY.md "Phase ledger P0–$ph" "phase-ledger header (STATUS_HISTORY)"
-if ! grep -qFe "| $ph |" -e "| $ph/" -e "/$ph |" docs/history/STATUS_HISTORY.md; then
-  echo "HIT [currency] docs/history/STATUS_HISTORY.md: missing phase-ledger row for $ph"
+#
+# 2026-12-01 (r314): the block is hardened against its own vacuity
+# states (the never-a-vacuous-green law applied to the gate itself).
+# The r313 regex hardcoded "P6" -- a P7-era README claim derived an
+# EMPTY phase, and with ph="" the header anchor degraded to the
+# trivial substring "Phase ledger P0–" (matching ANY header, silently
+# dead -- defect proven empirically before this fix: a P7.1-form claim
+# left the header anchor green while the row half fired with a
+# malformed empty-phase message). Two fixes: the derivation accepts
+# any P<N>.<NN> phase form, and an empty derivation fails LOUD
+# ("phase claim not found") instead of degrading the anchors.
+ph=$(grep -oE 'P0 through P[0-9]+\.[0-9]+' README.md | grep -oE 'P[0-9]+\.[0-9]+' | head -1)
+if [ -z "$ph" ]; then
+  echo "HIT [currency] README.md: phase claim not found (expected 'P0 through P<N>.<NN>')"
   fail=1
+else
+  ck docs/history/STATUS_HISTORY.md "Phase ledger P0–$ph" "phase-ledger header (STATUS_HISTORY)"
+  if ! grep -qFe "| $ph |" -e "| $ph/" -e "/$ph |" docs/history/STATUS_HISTORY.md; then
+    echo "HIT [currency] docs/history/STATUS_HISTORY.md: missing phase-ledger row for $ph"
+    fail=1
+  fi
 fi
 
 # No doc may present an older tag AS THE certified release:
