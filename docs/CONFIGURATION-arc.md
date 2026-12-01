@@ -696,7 +696,7 @@ against the quantized cache) has three dispatch modes:
   graph-replay-safe, all-dtype gate-proven. This is the posture behind
   every certified TQ number above.
 - **`mq` — experimental, opt-in** (`VLLM_ARC_TQ_VERIFY_MODE=mq`): a
-  single-pass multi-query kernel (`patches/tq_mq_aos.py`) re-ported
+  single-pass multi-query kernel (`vllm_gaudi/xpu/patches/tq_mq_aos.py`) re-ported
   onto the engine's slot-interleaved **AoS** layout (the wheel's own MQ
   kernel targets the SoA tree, which is never used on XPU — that
   mismatch was root cause RC3). Offline-exact vs the engine's own
@@ -883,6 +883,7 @@ may change and when:
 | `VLLM_ARC_GDN_FASTPATH_DISABLE` | unset (fastpath ACTIVE, saves ~6.5 ms/req) | any non-`0` value isolates the stock metadata path |
 | `VLLM_ARC_LOOKUP_MEMO` | unset (=1, memo ON) | `=0` to debug lookup replay |
 | `VLLM_ARC_LMC_HMA` | unset (=1, connector ON) | `=0` A/B only (boot then dies at the HMA gate) |
+| `VLLM_ARC_LMC_MX_GATE` | unset (=1, the LMC × MX boot gate ACTIVE — the structural `ARC_LMC_MX_REFUSED` refusal at connector construction, interop-aware per the MX posture law above) | `=0` A/B only — bypasses the refusal (A/B evidence only) |
 | `VLLM_ARC_LMC_MAMBA_SNAP` | unset (=1) | **never `=0`** — breaks output integrity |
 | `VLLM_MAMBA_FP16_SEED_REPAIR` | unset (=1) | `=0` only to reproduce the fp16 seed defect |
 | `VLLM_ARC_R35_TAIL_SPLIT` | unset (=1, v4 tail-split) | `=0` restores upstream backoff exactly (A/B control) |

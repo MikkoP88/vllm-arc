@@ -1,0 +1,20 @@
+== r317 pass-1 assets/ byte-parity (config-parity law: local in-repo copies vs the rig-mounted files) ==
+
+Local (repo):
+  eb69f1c4943227425df69877f64d20fb  assets/chat_template_qwen38_high.jinja  (176 lines)
+  5cbeda9b01d857ae191599cb64b1b274  assets/chat_template_gemma4.jinja     (15 lines)
+
+Rig $ARC_RIG (md5sum, 2026-12-02):
+  eb69f1c4943227425df69877f64d20fb  /root/build/v127_stage/chat_template_qwen38_high.jinja
+  5cbeda9b01d857ae191599cb64b1b274  /root/build/chat_template_gemma4.jinja
+  5cbeda9b01d857ae191599cb64b1b274  /root/build/r266/chat_template_gemma4.jinja
+
+Verdict: BOTH templates byte-identical local <-> rig.
+  - qwen: the certified line mounts the v127_stage copy (serve_arc_b70.sh:262-275)
+    and the doc-block reference "in-repo copy at assets/chat_template_qwen38_high.jinja"
+    is TRUE byte-for-byte.
+  - gemma: the in-repo copy matches both rig copies. The r266
+    chat_template_gemma4_official.jinja (f016bd4bc2846e094d596e4ab02644af) is a
+    DISTINCT file (the upstream-official variant, not the fork's g3 skin copy) --
+    correctly not the in-repo copy.
+No defect. No change.

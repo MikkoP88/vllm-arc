@@ -97,7 +97,7 @@ cert31 content + the fp8-KV continuation override:
   `cert32_fork_sha=39302ee15879b9b2a3c9ab860a22277f82cb751f` = PR
   #260, the r299 in-tree landing; built by
   `tools/ar/r300_build_cert32.sh`, `cert32_built_by=r300`): cert31 +
-  the TWO-file `vllm_gaudi` delta — `patches/fp8_cont.py` (NEW:
+  the TWO-file `vllm_gaudi` delta — `vllm_gaudi/xpu/patches/fp8_cont.py` (NEW:
   `Fp8ContAttentionBackend`/`Fp8ContAttentionImpl` subclassing the
   wheel FlashAttention backend; on the r298-proven continuation shape
   only — single-seq chunked prefill, plain causal, window-free,
@@ -2059,7 +2059,7 @@ Evidence: `results/2026-11-26-p647-r242-hd512/`, `-r243-window/`,
 
 ## rel/v0.30.0-b70-cert9 — P6.20: prefill host-path (2026-11-04)
 
-- cert8 engine + `patches/step_trace.py` diagnostics (silent-off),
+- cert8 engine + `vllm_gaudi/xpu/patches/step_trace.py` diagnostics (silent-off),
   **L3 off-thread LMCache store (default ON**, `arc-lmc-store` worker —
   device ops stay on the engine stream) and L6 dispatch-late. TTFT
   −0.74 s U32k / −1.64 s U64k / −0.08 s U8k; spec/identity faces

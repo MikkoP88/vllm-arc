@@ -1,0 +1,38 @@
+== r317 pass-1 per-doc ledger (29 fork docs; pass 2 and pass 3 append as they land) ==
+
+Instrument key: [C]ite-existence  [P]ath-resolvability  [E]ra-phrase  [K]nob/registry census
+                  [M]odule/tree census  [N]count-claim verify  [A]rtifact byte-parity
+
+  README.md                                       C P E K M N A  counts re-tell 298/269 this PR; else clean (r316 audited build/serve blocks)
+  CHANGELOG.md                                    C P E N        FIXED: 2 bare patches/ paths -> full paths (birth-defect class; append-only preserved otherwise)
+  docs/STATUS-arc.md                              C P E N        clean (cert32 row + superseded row gated by check_currency)
+  docs/PERFORMANCE-arc.md                         C P E N        clean (r315 KV-ladder completion; numbers pass-2-verified next)
+  docs/CONFIGURATION-arc.md                       C P E K N      FIXED: VLLM_ARC_LMC_MX_GATE knob row added; tq_mq_aos full path
+  docs/TESTING-arc.md                             C P E N        counts re-tell 298/269 this PR; else clean
+  docs/MIGRATION-arc.md                           C P E N        clean (r316 end-to-end audit stands)
+  docs/PATCHES-arc.md                             C P E K M N    FIXED: lmc_mx_boot_gate entry added; heading cert24->cert31; fp8_cont own section; 2 dangling cites -> tqverify
+  docs/MX-RESEARCH-arc.md                         C P E N        clean (cert32 currency r312/r316)
+  docs/envs.md                                    C P E K M N A  FIXED: LMC_MX_GATE row; 18->17 live vars; 24->52 operator-readable (self-caught 51->52); opt-in header truthful
+  docs/release_notes.md                           C P E N        clean (r316 full-path fix stands; append-only)
+  docs/history/STATUS_HISTORY.md                  C P N          ledger row extended for r317 this PR; else clean (phase-ledger gated r313)
+  docs/history/PERFORMANCE_HISTORY.md             C P            clean (archive; instruments only)
+  docs/history/CONFIGURATION_HISTORY.md           C P            clean (archive; instruments only)
+  docs/history/TESTING_HISTORY.md                 C P            FIXED: composite cite r42/r43/r44 -> the three real dirs (birth-defect pointer repair)
+  docs/history/MIGRATION_HISTORY.md               C P            clean (archive; instruments only)
+  docs/reports/README.md                          C P E          clean (generator-owned; r315 oracle stands; r293 re-run in pass 2)
+  docs/reports/METHODOLOGY.md                     C P            clean (generator-owned; ladder law)
+  docs/reports/qwen3.8-27b-fp8-k0.md              C P            clean (generator-owned; r293 pass 2)
+  docs/reports/qwen3.8-27b-fp8-k3.md              C P            clean (generator-owned; r293 pass 2)
+  docs/reports/qwen3.8-27b-mxfp4-k0.md            C P            clean (generator-owned; r293 pass 2)
+  docs/reports/qwen3.8-27b-mxfp4-k3.md            C P            clean (generator-owned; r293 pass 2)
+  docs/reports/qwen3.8-27b-mxfp8-k0.md            C P            clean (generator-owned; r293 pass 2)
+  docs/reports/qwen3.8-27b-mxfp8-k3.md            C P            clean (generator-owned; r293 pass 2)
+  docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md  C P            clean (generator-owned; r293 pass 2)
+  docs/reports/gemma-4-31b-fp8.md                 C P            clean (generator-owned; r293 pass 2)
+  docs/reports/gemma-4-31b-mxfp4.md               C P            clean (generator-owned; r293 pass 2)
+  docs/reports/gemma-4-31b-mxfp8.md               C P            clean (generator-owned; r293 pass 2)
+  docs/reports/gemma-4-31b-kv-cache-dtype.md      C P            clean (generator-owned; r293 pass 2)
+
+Pass-1 totals: 29/29 docs swept, 12 defects found, 12 fixed, 0 deferred.
+Pass 2 (content-truth re-read + r293 + cross-doc consistency): pending -- next increment.
+Pass 3 (form/best-practice + gates + final ledger):            pending -- the increment after.

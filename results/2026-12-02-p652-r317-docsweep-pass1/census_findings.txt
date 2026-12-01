@@ -1,0 +1,38 @@
+== r317 pass-1 mechanical censuses (post-fix state, corrected instruments) ==
+
+1. LAYER-1 CENSUS: _XPU_PATCH_MODULES = 11 | tree modules = 21
+   registered: ['graph_safe_output', 'speculator_full_capture', 'first_request_warmup', 'gdn_metadata_fastpath', 'fp8_block_w8a16', 'step_trace', 'ar_trace', 'mxfp4_w4a16', 'mxfp8_w8a16', 'skinny_m', 'graph_exec_doublebuffer']
+   non-Layer-1 (exec-hooks + the routed fp8_cont): ['fp8_cont', 'lmc_mx_boot_gate', 'lmcache_hma_connector', 'mamba_hybrid_snap_glue', 'mamba_lmcache_glue', 'mx_dtype_map', 'mx_kv_mode', 'sched_tail_split', 'tq_mq_aos', 'tq_spec_fix']
+   registered subset of tree: True | tree == registered + non-L1: True
+   [Layer-1 census: the 11 registered == the 11 Layer-1 modules; the other
+    10 tree modules are the Layer-2 exec-hooks (8) + the routing-selected
+    fp8_cont + the MX admission pair -- NOT _XPU_PATCH_MODULES installs]
+
+2. REGISTRY CENSUS: annotated VLLM_ARC_* = 18 | consumed = 18
+   annotated-but-unconsumed: []
+   consumed-but-unannotated: []
+   LIVE = 17 (dead ['VLLM_ARC_LMC_TORCH_KV'] excluded by the doc's own dead-note)
+
+3. SERVE-SCRIPT CENSUS: distinct ARC_* expansion-reads = 53
+   script-derived (never operator-set): ARC_FAMILY (case-derived from ARC_SERVED/ARC_MODEL)
+   operator-readable = 52  (17 defaulted-overridable + 34 set-gated pass-throughs
+   + the ARC_RPC legacy-alias fallback at :494)
+
+4. envs.md CLAIMS (post-fix):
+   '17 live vars' present: True | '18 live' absent: True
+   '52 operator-readable' present: True | '51 operator-readable' absent: True
+   LMC_MX_GATE row present: True | read-site cite: True
+
+5. PIN libattn_kernels_xe_2 c20ca75550f2... in wheels.pins.md5: True
+5. PIN _vllm_fa2_C.abi3 046e915ebce0... in wheels.pins.md5: True
+5. PIN libmqa_logits 190e261edc79... in wheels.pins.md5: True
+5. PIN arc7mx wheel 95451e404b46... in wheels.pins.md5: True
+
+6. PATCHES-arc (post-fix):
+   lmc_mx_boot_gate entry: True
+   heading cert31: True
+   fp8_cont own section: True
+   dangling p619-tq-fix count: 0 (must be 0)
+
+7. CONFIGURATION (post-fix): LMC_MX_GATE row: True | tq_mq_aos full path: True
+   CHANGELOG full paths: fp8_cont = 1 | step_trace = 1 (each must be >= 1)
