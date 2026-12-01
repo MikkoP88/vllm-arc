@@ -57,6 +57,18 @@ nv=$(find results -name VERDICT.md | wc -l | tr -d ' ')
 ck README.md            "**$nd evidence dirs, $nv VERDICTs of record**" "evidence-count claim (README)"
 ck docs/TESTING-arc.md "$nd dirs / $nv VERDICTs of record to date"      "evidence-count claim (TESTING-arc)"
 
+# 2026-12-01 (r311): STATUS_HISTORY joins the anchor set — the LAST
+# ungated member of the drift class. The append-only archive froze at
+# cert22/P6.37 for nine certs because nothing gated it (the r306
+# un-drift). The archive's newest cert row must be the cert the
+# latest tag supersedes = the second-newest tag (never-tagged interim
+# certs fold into the tagged cert's row per the cert17/cert25zb/r306
+# precedent, so the tagged lineage is the derivable member). A cert
+# cut that does not append the superseded cert's row fails here.
+prev=$(git tag -l 'rel/v0.30.0-b70-*' | sort -V | tail -2 | head -1)
+prev_cert=${prev##*-}   # rel/v0.30.0-b70-cert31 -> cert31
+ck docs/history/STATUS_HISTORY.md "| $prev_cert |" "superseded-cert row (STATUS_HISTORY)"
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}
