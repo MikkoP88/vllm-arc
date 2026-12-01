@@ -32,8 +32,16 @@ Derived metrics (client-side, concurrency aware):
                   prefill-share under the barrier burst)
   scaling eff(n) = agg(n) / (n * agg(1))
 
-Usage: p139_report.py <bank_solo(r240)> <bank_conc(r240b)> [bank_annex(r240c)]
-       <docs_out> [date]
+Usage: p139_report.py <bank_solo(r240)> <bank_conc(r240b)> <docs_out>
+       [bank_annex(r240c)] [more banks...] [date]
+       (docs_out is ALWAYS argv[3] -- the parser: out, rest =
+       sys.argv[3], sys.argv[4:]; every later argv entry that is an
+       existing dir joins the bank list in order, a non-dir entry is
+       the date. Placing a bank at argv[3] writes the reports INTO
+       that bank -- the p139-report-argv-order memory law; the r308b
+       fix: this usage line previously said <banks...> <docs_out>
+       [date], which disagrees with the parser and misleads every
+       flag-off invocation that trusts it.)
        (bank_annex optional: the gemma-128K annex bank; the r240 banks
        re-ran the P6.37/P6.39 battery on cert28 -- same cell names, same
        protocols, plus the three MX KV cells kvm4/kvm8/kvmk)
