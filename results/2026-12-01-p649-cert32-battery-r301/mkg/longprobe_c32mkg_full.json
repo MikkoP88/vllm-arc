@@ -1,0 +1,173 @@
+{
+ "tag": "c32mkg",
+ "mode": "full",
+ "probe": "v3",
+ "ts": "2026-12-01 05:52:52",
+ "essay": {
+  "t0_identical": false,
+  "hashes": [
+   "ae9774e7d18e",
+   "1e83217009b6",
+   "1e83217009b6"
+  ],
+  "content_hashes": [
+   "a149bc2cafa2",
+   "ea9579381be6",
+   "ea9579381be6"
+  ],
+  "garble": {
+   "cold": [
+    "REP-LOOP"
+   ],
+   "rehit": [],
+   "rehit2": []
+  },
+  "finish": [
+   "length",
+   "length",
+   "length"
+  ],
+  "prompt_tok": 2100,
+  "chars": [
+   7768,
+   8365,
+   8365
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "dd3adc53d9f1",
+   "dd3adc53d9f1"
+  ],
+  "t1_garble": [
+   "REP-LOOP"
+  ],
+  "dt_cold": 72.3
+ },
+ "code": {
+  "t0_identical": false,
+  "hashes": [
+   "649bca8253f1",
+   "ae4df047d142",
+   "ae4df047d142"
+  ],
+  "content_hashes": [
+   "46e8f0a76da2",
+   "31b9ef2bd7a5",
+   "31b9ef2bd7a5"
+  ],
+  "garble": {
+   "cold": [
+    "REP-LOOP"
+   ],
+   "rehit": [
+    "REP-LOOP"
+   ],
+   "rehit2": [
+    "REP-LOOP"
+   ]
+  },
+  "finish": [
+   "length",
+   "length",
+   "length"
+  ],
+  "prompt_tok": 5429,
+  "chars": [
+   3978,
+   4430,
+   4430
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "c326c3580cb4",
+   "c326c3580cb4"
+  ],
+  "t1_garble": [],
+  "dt_cold": 82.9
+ },
+ "multi": {
+  "t0_identical": false,
+  "hashes": [
+   "58cf9a494b83",
+   "2579b362c605",
+   "2579b362c605"
+  ],
+  "content_hashes": [
+   "fabcd6dff398",
+   "2d1826855c4d",
+   "2d1826855c4d"
+  ],
+  "garble": {
+   "cold": [
+    "REP-LOOP"
+   ],
+   "rehit": [
+    "REP-LOOP"
+   ],
+   "rehit2": [
+    "REP-LOOP"
+   ]
+  },
+  "finish": [
+   "length",
+   "length",
+   "length"
+  ],
+  "prompt_tok": 3442,
+  "chars": [
+   4103,
+   4177,
+   4177
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "d681842270f0",
+   "d681842270f0"
+  ],
+  "t1_garble": [],
+  "dt_cold": 75.6
+ },
+ "simple": {
+  "t0_identical": true,
+  "hashes": [
+   "cf75d9ad1812",
+   "cf75d9ad1812",
+   "cf75d9ad1812"
+  ],
+  "content_hashes": [
+   "f598b6b07247",
+   "f598b6b07247",
+   "f598b6b07247"
+  ],
+  "garble": {
+   "cold": [
+    "REP-LOOP"
+   ],
+   "rehit": [
+    "REP-LOOP"
+   ],
+   "rehit2": [
+    "REP-LOOP"
+   ]
+  },
+  "finish": [
+   "length",
+   "length",
+   "length"
+  ],
+  "prompt_tok": 53,
+  "chars": [
+   7192,
+   7192,
+   7192
+  ],
+  "t1_seed_identical": true,
+  "t1_hashes": [
+   "723137188084",
+   "723137188084"
+  ],
+  "t1_garble": [],
+  "dt_cold": 61.0
+ },
+ "VERDICT": "CORRUPTION_SIGNAL"
+}

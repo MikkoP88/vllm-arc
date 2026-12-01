@@ -1,0 +1,67 @@
+{
+ "tag": "c32mkgr3",
+ "mode": "rehit",
+ "probe": "v3",
+ "ts": "2026-12-01 06:32:08",
+ "essay": {
+  "post_churn_rehit_identical": true,
+  "hashes": [
+   "1e83217009b6",
+   "1e83217009b6"
+  ],
+  "garble": {
+   "r1": [],
+   "r2": []
+  },
+  "prompt_tok": 2100
+ },
+ "code": {
+  "post_churn_rehit_identical": true,
+  "hashes": [
+   "ae4df047d142",
+   "ae4df047d142"
+  ],
+  "garble": {
+   "r1": [
+    "REP-LOOP"
+   ],
+   "r2": [
+    "REP-LOOP"
+   ]
+  },
+  "prompt_tok": 5429
+ },
+ "multi": {
+  "post_churn_rehit_identical": true,
+  "hashes": [
+   "2579b362c605",
+   "2579b362c605"
+  ],
+  "garble": {
+   "r1": [
+    "REP-LOOP"
+   ],
+   "r2": [
+    "REP-LOOP"
+   ]
+  },
+  "prompt_tok": 3442
+ },
+ "simple": {
+  "post_churn_rehit_identical": true,
+  "hashes": [
+   "cf75d9ad1812",
+   "cf75d9ad1812"
+  ],
+  "garble": {
+   "r1": [
+    "REP-LOOP"
+   ],
+   "r2": [
+    "REP-LOOP"
+   ]
+  },
+  "prompt_tok": 53
+ },
+ "VERDICT": "CLEAN"
+}
