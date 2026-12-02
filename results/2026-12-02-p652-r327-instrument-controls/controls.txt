@@ -1,0 +1,26 @@
+r327 instrument negative controls (run live at HEAD, 2026-12-02; every tamper verified-landed before its instrument run, every restore diff-verified after)
+
+== I1 (r293 truthcheck): qwen report fp8_e4m3 1K row ITL p50 39.7 -> 39.8 ==
+tamper landed: 1 (expect 1)
+FAIL qwen3.8-27b-fp8-kv-cache-dtype fp8_e4m3 1024: itl shows '39.8', artifacts say '39.7'
+R293_TRUTHCHECK_FAIL: 1 failure(s) across 11 reports
+I1 instrument rc=1
+RESTORE-VERIFIED
+post-restore: R293_TRUTHCHECK_OK: 11 reports, every traced value re-derive rc=0
+
+== I2 (r318_reverify): the envs.md VLLM_ARC_LMC_MX_GATE knob row removed ==
+tamper landed: rows left = 1 (expect 1: the naming-map mention only)
+FAIL F4  envs.md row cites the real read site patches/lmc_mx_boot_gate.py:128
+R318_FIXREVERIFY_FAIL: 1 failure(s)
+I2 instrument rc=1
+RESTORE-VERIFIED
+post-restore: R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts rc=0
+
+== I3 (r319_form_census): trailing whitespace injected into a fork doc ==
+tamper landed: 1 (expect 1)
+  trailing-ws              1 hits
+      docs/STATUS-arc.md                         215
+TOTAL_KINDS=4
+I3 instrument rc=0
+RESTORE-VERIFIED
+post-restore: TOTAL_KINDS=3 rc=0
