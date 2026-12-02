@@ -147,6 +147,22 @@ record legs remain the r280 battery). The per-phase ledger:
 [`history/STATUS_HISTORY.md`](history/STATUS_HISTORY.md); per-phase
 changelog entries: [`../CHANGELOG.md`](../CHANGELOG.md).
 
+The improvement plan's remaining phases then closed WITHOUT engine
+bytes — P6.50/P6.51: phase 4 (the MTP-acceptance × KV-K precision
+hybrid lane) CLOSED EMPTY (r289 analysis + the r291 decisive probe:
+V byte-identical at every n1 face, K byte-identical at the cleanest
+face — the hybrid lever measures empty, mxfp4 KV dominant at every
+measured operating point) and phase 5 (the W4A8 activation lane)
+ARITHMETICALLY CLOSED on Xe2 (r292: the custom-kernel ceiling pinned
+rate-free at ≤ 0.78 % decode / exactly 0 prefill against a
+strictly-positive conversion tax; no kernel built) — and P6.52 closed
+the post-cert32 docs/truth arc (the ungated-drift class closed to
+zero, the owner's three-pass total-document re-sweep COMPLETE with
+per-pass defect totals 12 → 5 → 1, the corpus held by the standing
+gates and the re-runnable instruments). The arc rests: every phase
+dispositioned, no open lane — cert32 remains the certified release
+and the current state of the tree.
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
@@ -179,9 +195,20 @@ measured 1.1% of lane cost — fusing reaches the class, cannot pass
 it). Reopen trigger: the override lane becomes a DEFAULT posture,
 or a bundle of pre-stage + other fp8-lane items reaching ≥ 5 %
 together. **No remaining lawful lever ≥ 10 %**; residual headroom
-bounded ≤1–2 % class. Decode: the MX KV hunt idles on closed
-channels — engine-shape (no new lineage), workload-shape (all face
-classes measured), counters (the acceptance channel closed by r238);
-reopening requires a NEW channel. Measurements:
+bounded ≤1–2 % class. The W4A8 activation lane (phase 5, the last
+open quant lane) then closed ARITHMETICALLY on Xe2 — r292 pinned the
+custom-kernel ceiling rate-free at ≤ 0.78 % decode / exactly 0
+prefill against the strictly-positive conversion tax, so no kernel
+was ever built (the r252 e2e domination verdict holds; reopen only
+on a native Xe2 W4A8 kernel class change). Decode: the MX KV hunt
+idles on closed channels — engine-shape (no new lineage),
+workload-shape (all face classes measured), counters (the acceptance
+channel closed by r238); reopening requires a NEW channel. The one
+such channel tried since — the MTP-acceptance × KV-K precision
+hybrid (phase 4, P6.50/P6.51) — measured EMPTY by the r291 decisive
+probe: V byte-identical at every n1 face, K byte-identical at the
+cleanest face, the K-at-fp8 + V-at-e2m1 lever gains nothing, mxfp4
+KV dominant at every measured operating point (r289 framed the
+pool-vs-acceptance tradeoff the probe decided). Measurements:
 [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md); route-by-route closure
 history: [`../CHANGELOG.md`](../CHANGELOG.md) (per-phase entries).
