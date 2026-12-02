@@ -328,6 +328,39 @@ if [ -n "$ph" ]; then
   fi
 fi
 
+# 2026-12-02 (r331): the era-phrase ban list. The r328 current-state sweep
+# claimed "the twelve main docs carry era tokens ONLY in the three
+# legitimate residue classes" -- but that claim was held by nothing, and
+# the r328 sweep's own census display truncated hit lines at ~120 chars,
+# hiding the matching token behind a visible cert32 prefix: EIGHT
+# era-framing sites survived the sweep misclassified as current-cert
+# mentions (found by the r331 match-token re-census). This block holds
+# the class: each banned byte form is an era-framing phrase this corpus
+# has fixed at a real site (cited); any reappearance in the twelve main
+# docs fails here. The residue classes (bank paths, tool file names, the
+# gated superseded-boundary section, cert32 itself, the post-cert32 arc
+# name) do not contain any banned form -- verified at write time.
+r331_docs="README.md docs/CONFIGURATION-arc.md docs/PERFORMANCE-arc.md docs/TESTING-arc.md docs/STATUS-arc.md docs/PATCHES-arc.md docs/MIGRATION-arc.md docs/MX-RESEARCH-arc.md docs/envs.md docs/README.md docs/reports/README.md docs/reports/METHODOLOGY.md"
+r331_bans='behavior byte-for-byte|the equivalence phrase (README/CONFIGURATION/MIGRATION, 4 sites fixed r331)
+= cert31 +|the content lineage chain (MIGRATION, fixed r331)
+on cert28 |the wheel-era attribution (MX-RESEARCH, fixed r331)
+cert29 freezes|the freeze attribution (MX-RESEARCH, fixed r331)
+shipped cert2|the era ship stamps (README, fixed r331)
+cert30 page-64|the fix-attribution era stamp (MIGRATION, fixed r331)
+cert31 reroute|the fix-attribution era stamp (MIGRATION, fixed r331)
+for cert29|the wheel-span era range (CONFIGURATION, fixed r331)'
+while IFS='|' read -r ban_form ban_why; do
+  [ -z "$ban_form" ] && continue
+  for f in $r331_docs; do
+    if grep -qF "$ban_form" "$f"; then
+      echo "HIT [currency] $f: banned era-phrase '$ban_form' present ($ban_why)"
+      fail=1
+    fi
+  done
+done <<EOF
+$r331_bans
+EOF
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}

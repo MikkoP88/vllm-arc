@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r330) (2026-12-01…12-02)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r331) (2026-12-01…12-02)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -120,6 +120,19 @@ own PR, bank, and VERDICT:
   post-increment audit). The living records carry no false form;
   the correction-of-record is the r330 bank.
   `results/2026-12-02-p652-r330-count-correction/`
+- **r331** — the era-residue sweep: eight era-framing sites that
+  survived the r328 sweep behind its census display truncation
+  (hit lines truncated at ~120 chars; the matching token hid behind
+  a visible cert32 prefix and the classification mis-recorded the
+  hits as current-cert mentions) — the equivalence phrase at four
+  sites, the ship stamp, the wheel span, the content lineage chain,
+  the fix-attribution stamps, the bake base, the MX-RESEARCH
+  wheel-era and freeze attributions — all fixed with the
+  r328-established current-state forms, and the residue-class claim
+  gated: the r331 block bans the byte form of every era-framing
+  phrase the corpus has fixed, zero tolerance across the twelve
+  main docs, with reintroduction controls firing isolated.
+  `results/2026-12-02-p652-r331-era-residue-sweep/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is

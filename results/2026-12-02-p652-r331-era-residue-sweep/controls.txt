@@ -1,0 +1,47 @@
+# r331 negative controls -- live at HEAD, machine-captured
+
+== clean state ==
+--- clean: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+clean RC=1
+
+== C1: 'cert31 behavior byte-for-byte' reintroduced in README ==
+tamper verified-landed: True
+--- C1: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+   HIT [currency] README.md: banned era-phrase 'behavior byte-for-byte' present (the equivalence phrase (README/CONFIGURATION/MIGRATION, 4 sites fixed r331))
+C1 fired isolated: True (other anchor families green)
+C1 RC=1 (expect 1)
+restore diff-verified: True
+
+== C2: 'on cert28 ' reintroduced in MX-RESEARCH ==
+tamper verified-landed: True
+--- C2: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+   HIT [currency] docs/MX-RESEARCH-arc.md: banned era-phrase 'on cert28 ' present (the wheel-era attribution (MX-RESEARCH, fixed r331))
+C2 fired isolated: True
+C2 RC=1 (expect 1)
+restore diff-verified: True
+
+== C3: 'shipped cert2' reintroduced in MIGRATION ==
+tamper verified-landed: True
+--- C3: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+   HIT [currency] docs/MIGRATION-arc.md: banned era-phrase 'shipped cert2' present (the era ship stamps (README, fixed r331))
+C3 fired isolated: True
+C3 RC=1 (expect 1)
+restore diff-verified: True
+
+== post-control clean state ==
+--- clean2: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+clean RC=1
+
+== post-VERDICT clean re-proof (final tree, counts truthful) ==
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+clean RC=0
