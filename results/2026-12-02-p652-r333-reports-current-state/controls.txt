@@ -1,0 +1,25 @@
+== C1_engine_row: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/reports: Engine row does not state the current release:
+   expected-law FIRED: Engine row does not state the current release
+   restore byte-identical: True
+== C2_heading_paren: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md: heading carries an origin-cert token:
+   HIT: HIT [currency] docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md: provenance paren names an origin cert:
+   expected-law FIRED: heading carries an origin-cert token
+   expected-law FIRED: provenance paren names an origin cert
+   restore byte-identical: True
+== C3_bold_stamp: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/reports/gemma-4-31b-kv-cache-dtype.md: bold segment carries an origin-cert token:
+   expected-law FIRED: bold segment carries an origin-cert token
+   restore byte-identical: True
+== C4_era_suffix: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/reports/gemma-4-31b-kv-cache-dtype.md: eliminated era class reintroduced ('-era ' / 'Era note'):
+   expected-law FIRED: eliminated era class reintroduced
+   restore byte-identical: True
+== C5_vacuity: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/reports: Engine-row derivation 10 vs 11 data pages (vacuous -- r314 family)
+   expected-law FIRED: Engine-row derivation 10 vs 11 data pages
+   restore byte-identical: True
+== clean-state re-proof: gate RC 0
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+R333_CONTROLS_OK

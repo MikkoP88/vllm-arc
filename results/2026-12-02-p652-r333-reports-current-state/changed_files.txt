@@ -1,0 +1,28 @@
+ M docs/reports/gemma-4-31b-fp8.md
+ M docs/reports/gemma-4-31b-kv-cache-dtype.md
+ M docs/reports/gemma-4-31b-mxfp4.md
+ M docs/reports/gemma-4-31b-mxfp8.md
+ M docs/reports/qwen3.8-27b-fp8-k0.md
+ M docs/reports/qwen3.8-27b-fp8-k3.md
+ M docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md
+ M docs/reports/qwen3.8-27b-mxfp4-k0.md
+ M docs/reports/qwen3.8-27b-mxfp4-k3.md
+ M docs/reports/qwen3.8-27b-mxfp8-k0.md
+ M docs/reports/qwen3.8-27b-mxfp8-k3.md
+ M tools/ar/p139/p139_report.py
+ M tools/check_currency.sh
+?? results/2026-12-02-p652-r333-reports-current-state/
+ docs/reports/gemma-4-31b-fp8.md                |  28 +-
+ docs/reports/gemma-4-31b-kv-cache-dtype.md     |  50 +--
+ docs/reports/gemma-4-31b-mxfp4.md              |  28 +-
+ docs/reports/gemma-4-31b-mxfp8.md              |  28 +-
+ docs/reports/qwen3.8-27b-fp8-k0.md             |  12 +-
+ docs/reports/qwen3.8-27b-fp8-k3.md             |  12 +-
+ docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md |  58 +--
+ docs/reports/qwen3.8-27b-mxfp4-k0.md           |  10 +-
+ docs/reports/qwen3.8-27b-mxfp4-k3.md           |  10 +-
+ docs/reports/qwen3.8-27b-mxfp8-k0.md           |  10 +-
+ docs/reports/qwen3.8-27b-mxfp8-k3.md           |  10 +-
+ tools/ar/p139/p139_report.py                   | 512 ++++++++++++++++++-------
+ tools/check_currency.sh                        |  53 +++
+ 13 files changed, 547 insertions(+), 274 deletions(-)
