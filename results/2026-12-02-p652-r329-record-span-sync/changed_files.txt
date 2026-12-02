@@ -1,0 +1,17 @@
+# r329 changed files (tracked diff vs pre-increment HEAD f71af2cd + the bank itself)
+
+ CHANGELOG.md                      | 48 +++++++++++++++++++++++++++++++++++++--
+ README.md                         |  2 +-
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  2 +-
+ docs/history/STATUS_HISTORY.md    |  2 +-
+ docs/history/TESTING_HISTORY.md   |  2 +-
+ tools/check_currency.sh           | 45 ++++++++++++++++++++++++++++++++++++
+ 7 files changed, 96 insertions(+), 7 deletions(-)
+
+== bank contents ==
+ 
+4933 VERDICT.md
+530 changed_files.txt
+3984 controls.txt
+13562 instruments_at_head.txt
