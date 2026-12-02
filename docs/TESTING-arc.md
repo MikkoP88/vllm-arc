@@ -296,8 +296,16 @@ governed the scheduling). Evidence:
 
 Each leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT,
 raw bench outputs, hook audit, integrity shas, serve keylines) —
-301 dirs / 272 VERDICTs of record to date; the naming convention is
+302 dirs / 273 VERDICTs of record to date; the naming convention is
 documented in [`envs.md`](envs.md) (naming map).
+
+The corpus is also held by re-runnable truth instruments — any fresh
+clone can re-verify the documented claim classes:
+`tools/ar/r293_truthcheck.py` re-derives the `docs/reports/` headline
+values from the banked face JSONs (the config-parity law),
+`tools/ar/r318_reverify.py` re-proves the r317 pass-1 doc fixes
+against their artifacts, and `tools/ar/r319_form_census.py` runs the
+mechanical form/best-practice census across the 29 fork docs.
 
 ## Validation record
 
