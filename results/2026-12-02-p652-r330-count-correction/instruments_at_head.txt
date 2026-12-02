@@ -1,0 +1,228 @@
+# r330 instruments at HEAD -- fresh runs at the FINAL tree
+
+== r293_truthcheck ==
+ok   gemma-4-31b-fp8: footer banks exist (7)
+ok   gemma-4-31b-fp8: success row traces (44 requests / 16 faces / 100.0%)
+ok   gemma-4-31b-fp8: per-user table traces (4 rungs)
+ok   gemma-4-31b-fp8: TTFT table traces (4 rungs)
+ok   gemma-4-31b-fp8: context sweep traces (4 rungs)
+ok   gemma-4-31b-fp8: conc sweep tables trace (4 rungs)
+SKIP gemma-4-31b-fp8: no temperature section
+ok   gemma-4-31b-fp8: annex posture table traces
+ok   gemma-4-31b-fp8: annex same-contexts table traces (1 rungs)
+ok   gemma-4-31b-fp8: capacity section traces (12 checks)
+ok   gemma-4-31b-fp8: executive summary traces (7 checks)
+ok   gemma-4-31b-fp8: technical tables trace (3 checks)
+ok   gemma-4-31b-fp8: ITL span traces (4 rungs)
+ok   gemma-4-31b-fp8: invocation gf8x64 traces (13 env tokens / image / exec flags)
+ok   gemma-4-31b-fp8: invocation gf8 traces (13 env tokens / image / exec flags)
+ok   gemma-4-31b-fp8: KV pool traces to 2026-11-29-p649-r287-complete serve.log (56,128)
+ok   gemma-4-31b-mxfp4: footer banks exist (7)
+ok   gemma-4-31b-mxfp4: success row traces (62 requests / 23 faces / 100.0%)
+ok   gemma-4-31b-mxfp4: per-user table traces (5 rungs)
+ok   gemma-4-31b-mxfp4: TTFT table traces (5 rungs)
+ok   gemma-4-31b-mxfp4: context sweep traces (5 rungs)
+ok   gemma-4-31b-mxfp4: conc sweep tables trace (5 rungs)
+SKIP gemma-4-31b-mxfp4: no temperature section
+ok   gemma-4-31b-mxfp4: annex posture table traces
+ok   gemma-4-31b-mxfp4: annex 131072-point table traces (3 faces)
+ok   gemma-4-31b-mxfp4: annex same-contexts table traces (2 rungs)
+ok   gemma-4-31b-mxfp4: capacity section traces (12 checks)
+ok   gemma-4-31b-mxfp4: executive summary traces (7 checks)
+ok   gemma-4-31b-mxfp4: technical tables trace (4 checks)
+ok   gemma-4-31b-mxfp4: ITL span traces (5 rungs)
+ok   gemma-4-31b-mxfp4: invocation gm4x traces (14 env tokens / image / exec flags)
+ok   gemma-4-31b-mxfp4: invocation gm4 traces (14 env tokens / image / exec flags)
+ok   gemma-4-31b-mxfp4: KV pool traces to 2026-11-29-p649-r287-complete serve.log (128,033)
+ok   gemma-4-31b-mxfp8: footer banks exist (7)
+ok   gemma-4-31b-mxfp8: success row traces (43 requests / 16 faces / 100.0%)
+ok   gemma-4-31b-mxfp8: per-user table traces (4 rungs)
+ok   gemma-4-31b-mxfp8: TTFT table traces (4 rungs)
+ok   gemma-4-31b-mxfp8: context sweep traces (4 rungs)
+ok   gemma-4-31b-mxfp8: conc sweep tables trace (4 rungs)
+SKIP gemma-4-31b-mxfp8: no temperature section
+ok   gemma-4-31b-mxfp8: annex posture table traces
+ok   gemma-4-31b-mxfp8: annex same-contexts table traces (1 rungs)
+ok   gemma-4-31b-mxfp8: capacity section traces (12 checks)
+ok   gemma-4-31b-mxfp8: executive summary traces (7 checks)
+ok   gemma-4-31b-mxfp8: technical tables trace (3 checks)
+ok   gemma-4-31b-mxfp8: ITL span traces (4 rungs)
+ok   gemma-4-31b-mxfp8: invocation gm8x64 traces (13 env tokens / image / exec flags)
+ok   gemma-4-31b-mxfp8: invocation gm8 traces (13 env tokens / image / exec flags)
+ok   gemma-4-31b-mxfp8: KV pool traces to 2026-11-29-p649-r287-complete serve.log (52,822)
+ok   qwen3.8-27b-fp8-k0: footer banks exist (6)
+ok   qwen3.8-27b-fp8-k0: success row traces (87 requests / 28 faces / 100.0%)
+ok   qwen3.8-27b-fp8-k0: per-user table traces (5 rungs)
+ok   qwen3.8-27b-fp8-k0: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-fp8-k0: context sweep traces (5 rungs)
+ok   qwen3.8-27b-fp8-k0: conc sweep tables trace (5 rungs)
+SKIP qwen3.8-27b-fp8-k0: no temperature section
+SKIP qwen3.8-27b-fp8-k0: no annex section
+ok   qwen3.8-27b-fp8-k0: capacity section traces (11 checks)
+ok   qwen3.8-27b-fp8-k0: executive summary traces (7 checks)
+ok   qwen3.8-27b-fp8-k0: technical tables trace (4 checks)
+ok   qwen3.8-27b-fp8-k0: ITL span traces (5 rungs)
+ok   qwen3.8-27b-fp8-k0: invocation qf0 traces (6 env tokens / image / exec flags)
+ok   qwen3.8-27b-fp8-k0: KV pool traces to 2026-11-29-p649-r287-complete serve.log (494,979)
+ok   qwen3.8-27b-fp8-k3: footer banks exist (6)
+ok   qwen3.8-27b-fp8-k3: success row traces (92 requests / 34 faces / 100.0%)
+ok   qwen3.8-27b-fp8-k3: per-user table traces (5 rungs)
+ok   qwen3.8-27b-fp8-k3: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-fp8-k3: context sweep traces (5 rungs)
+ok   qwen3.8-27b-fp8-k3: conc sweep tables trace (5 rungs)
+ok   qwen3.8-27b-fp8-k3: temperature table traces (6 temps)
+SKIP qwen3.8-27b-fp8-k3: no annex section
+ok   qwen3.8-27b-fp8-k3: capacity section traces (11 checks)
+ok   qwen3.8-27b-fp8-k3: executive summary traces (7 checks)
+ok   qwen3.8-27b-fp8-k3: technical tables trace (4 checks)
+ok   qwen3.8-27b-fp8-k3: ITL span traces (5 rungs)
+ok   qwen3.8-27b-fp8-k3: invocation qf3 traces (6 env tokens / image / exec flags)
+ok   qwen3.8-27b-fp8-k3: KV pool traces to 2026-11-29-p649-r287-complete serve.log (398,363)
+ok   qwen3.8-27b-mxfp4-k0: footer banks exist (6)
+ok   qwen3.8-27b-mxfp4-k0: success row traces (97 requests / 30 faces / 100.0%)
+ok   qwen3.8-27b-mxfp4-k0: per-user table traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k0: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k0: context sweep traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k0: conc sweep tables trace (5 rungs)
+SKIP qwen3.8-27b-mxfp4-k0: no temperature section
+SKIP qwen3.8-27b-mxfp4-k0: no annex section
+ok   qwen3.8-27b-mxfp4-k0: capacity section traces (11 checks)
+ok   qwen3.8-27b-mxfp4-k0: executive summary traces (7 checks)
+ok   qwen3.8-27b-mxfp4-k0: technical tables trace (4 checks)
+ok   qwen3.8-27b-mxfp4-k0: ITL span traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k0: invocation q40 traces (10 env tokens / image / exec flags)
+ok   qwen3.8-27b-mxfp4-k0: KV pool traces to 2026-11-29-p649-r287-complete serve.log (708,277)
+ok   qwen3.8-27b-mxfp4-k3: footer banks exist (6)
+ok   qwen3.8-27b-mxfp4-k3: success row traces (98 requests / 35 faces / 100.0%)
+ok   qwen3.8-27b-mxfp4-k3: per-user table traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: context sweep traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: conc sweep tables trace (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: temperature table traces (6 temps)
+SKIP qwen3.8-27b-mxfp4-k3: no annex section
+ok   qwen3.8-27b-mxfp4-k3: capacity section traces (11 checks)
+ok   qwen3.8-27b-mxfp4-k3: executive summary traces (7 checks)
+ok   qwen3.8-27b-mxfp4-k3: technical tables trace (4 checks)
+ok   qwen3.8-27b-mxfp4-k3: ITL span traces (5 rungs)
+ok   qwen3.8-27b-mxfp4-k3: invocation q43 traces (10 env tokens / image / exec flags)
+ok   qwen3.8-27b-mxfp4-k3: KV pool traces to 2026-11-29-p649-r287-complete serve.log (599,525)
+ok   qwen3.8-27b-mxfp8-k0: footer banks exist (6)
+ok   qwen3.8-27b-mxfp8-k0: success row traces (86 requests / 28 faces / 100.0%)
+ok   qwen3.8-27b-mxfp8-k0: per-user table traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k0: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k0: context sweep traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k0: conc sweep tables trace (5 rungs)
+SKIP qwen3.8-27b-mxfp8-k0: no temperature section
+SKIP qwen3.8-27b-mxfp8-k0: no annex section
+ok   qwen3.8-27b-mxfp8-k0: capacity section traces (11 checks)
+ok   qwen3.8-27b-mxfp8-k0: executive summary traces (7 checks)
+ok   qwen3.8-27b-mxfp8-k0: technical tables trace (4 checks)
+ok   qwen3.8-27b-mxfp8-k0: ITL span traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k0: invocation q80 traces (9 env tokens / image / exec flags)
+ok   qwen3.8-27b-mxfp8-k0: KV pool traces to 2026-11-29-p649-r287-complete serve.log (439,620)
+ok   qwen3.8-27b-mxfp8-k3: footer banks exist (6)
+ok   qwen3.8-27b-mxfp8-k3: success row traces (83 requests / 32 faces / 100.0%)
+ok   qwen3.8-27b-mxfp8-k3: per-user table traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: TTFT table traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: context sweep traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: conc sweep tables trace (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: temperature table traces (6 temps)
+SKIP qwen3.8-27b-mxfp8-k3: no annex section
+ok   qwen3.8-27b-mxfp8-k3: capacity section traces (11 checks)
+ok   qwen3.8-27b-mxfp8-k3: executive summary traces (7 checks)
+ok   qwen3.8-27b-mxfp8-k3: technical tables trace (4 checks)
+ok   qwen3.8-27b-mxfp8-k3: ITL span traces (5 rungs)
+ok   qwen3.8-27b-mxfp8-k3: invocation q83 traces (9 env tokens / image / exec flags)
+ok   qwen3.8-27b-mxfp8-k3: KV pool traces to 2026-11-29-p649-r287-complete serve.log (306,494)
+ok   qwen3.8-27b-fp8-kv-cache-dtype: footer banks exist (4)
+ok   qwen3.8-27b-fp8-kv-cache-dtype: KV-dtype table traces (26 rows)
+ok   qwen3.8-27b-fp8-kv-cache-dtype: completion ladder traces (15 rows)
+ok   qwen3.8-27b-fp8-kv-cache-dtype: fp8-cont section banks exist (2)
+ok   qwen3.8-27b-fp8-kv-cache-dtype: fp8-cont override table traces (4 rows)
+ok   qwen3.8-27b-fp8-kv-cache-dtype: fp8-cont fpc re-read traces
+ok   qwen3.8-27b-fp8-kv-cache-dtype: fp8-cont b-refit ratio consistent
+ok   gemma-4-31b-kv-cache-dtype: footer banks exist (5)
+ok   gemma-4-31b-kv-cache-dtype: KV-dtype table traces (21 rows)
+ok   gemma-4-31b-kv-cache-dtype: completion ladder traces (14 rows)
+SKIP gemma-4-31b-kv-cache-dtype: no fp8-cont override section
+ok   qwen3.8-27b-fp8-kv-cache-dtype: TQ preset table traces (20 rows)
+R293_TRUTHCHECK_OK: 11 reports, every traced value re-derives from the banked artifacts
+
+== r318_reverify ==
+ok   F1  PATCHES-arc has lmc_mx_boot_gate entry
+ok   F1  entry names the knob
+ok   F1  module file exists
+ok   F1  platform.py exec-hook registration present
+ok   F1  gate read site :128 = VLLM_ARC_LMC_MX_GATE default 1
+ok   F1  envs.py registry: VLLM_ARC_LMC_MX_GATE: bool = True
+ok   F1  evidence bank exists: results/2026-11-26-p647-pd-lmc-mx-boot-gate
+ok   F1  evidence bank exists: results/2026-11-26-p647-ph4-r253-gate-flip
+ok   F2  MX lane heading names the current certified lane
+ok   F3  fp8_cont section exists at top level
+ok   F3  fp8_cont section sits before Layer 2
+ok   F3  fp8_cont section sits after the MX lane section
+ok   F3  promoted entry body byte-preserved from the r328-era pin
+ok   F4  envs.md has VLLM_ARC_LMC_MX_GATE row
+ok   F4  envs.md row cites the real read site patches/lmc_mx_boot_gate.py:128
+ok   F5  envs.py annotated VLLM_ARC_* count is 18
+ok   F5  the dead knob is VLLM_ARC_LMC_TORCH_KV
+ok   F5  live count is 17
+ok   F5  envs.md claims 17 live vars (wrap-aware)
+ok   F6  operator-readable re-count is 52
+ok   F6  envs.md claims 52 operator-readable
+ok   F6  envs.md names the ARC_RPC alias fallback (wrap-aware)
+ok   F6  serve_arc_b70.sh:494 holds the alias read
+ok   F7  CONFIGURATION has VLLM_ARC_LMC_MX_GATE row
+ok   F8  PATCHES-arc cites results/2026-11-04-p619-tqverify/
+ok   F8  the tq-fix shorthand cite is gone from PATCHES-arc
+ok   F8  tqverify bank exists
+ok   F9  composite cite gone
+ok   F9  real bank cited + exists: 2026-10-30-p4-r42-certified-image
+ok   F9  real bank cited + exists: 2026-10-30-p4-r43-k5-adoption
+ok   F9  real bank cited + exists: 2026-10-30-p4-r44-matrix-certified
+ok   F1 0 CONFIGURATION tq_mq_aos full path present
+ok   F1 0 CHANGELOG fp8_cont full path present
+ok   F1 0 CHANGELOG step_trace full path present
+ok   F1 0 target file exists: vllm_gaudi/xpu/patches/tq_mq_aos.py
+ok   F1 0 target file exists: vllm_gaudi/xpu/patches/fp8_cont.py
+ok   F1 0 target file exists: vllm_gaudi/xpu/patches/step_trace.py
+ok   F1 0 no bare patches/*.py forms outside the convention docs
+ok   F1 1 header re-titled
+ok   F1 1 old contradictory header gone
+ok   F1 1 the store pair still documented in that zone
+ok   F1 2 pass-1 VERDICT records the 51->52 self-catch
+ok   F1 2 census_findings records the corrected count
+
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts
+
+== r319_form_census ==
+== dash-form census (prose occurrences) ==
+  em-dash ' — '            total 2203  |  README.md:79, CHANGELOG.md:393, STATUS-arc.md:38, PERFORMANCE-arc.md:160, CONFIGURATION-arc.md:187, TESTING-arc.md:47, MIGRATION-arc.md:33, PATCHES-arc.md:107 ...
+  en-dash ' – '            total    0  |  
+  double-hyphen ' -- '     total   82  |  CHANGELOG.md:3, STATUS_HISTORY.md:39, qwen3.8-27b-fp8-kv-cache-dtype.md:10, gemma-4-31b-kv-cache-dtype.md:18, gemma-4-31b-fp8.md:4, gemma-4-31b-mxfp4.md:4, gemma-4-31b-mxfp8.md:4
+  spaced-hyphen ' - '      total  366  |  CHANGELOG.md:11, README.md:8, qwen3.8-27b-fp8-kv-cache-dtype.md:58, METHODOLOGY.md:7, gemma-4-31b-kv-cache-dtype.md:60, gemma-4-31b-fp8.md:32, gemma-4-31b-mxfp4.md:38, gemma-4-31b-mxfp8.md:32 ...
+== unit-form census ==
+  'tok/s'      total 726
+  'tokens/s'   total 7
+  ' t/s'       total 4
+  'toks/s'     total 0
+  'tokens / s' total 0
+== certNN form census ==
+  'cert32'   total 133
+  'Cert32'   total 0
+  'Cert 32'  total 0
+  'CERT32'   total 1
+== bare-URL census ==
+== 'here' link-text census ==
+
+== mechanical hit census ==
+  bare-url                 3 hits
+      README.md                                  http://127.0.0.1:8000/health
+      docs/CONFIGURATION-arc.md                  http://127.0.0.1:8000/health
+      docs/MIGRATION-arc.md                      http://127.0.0.1:8000/health
+  double-space             108 hits
+  doubled-word             2 hits
+      CHANGELOG.md                               508: "that reproduced the 'Paris our our' corruption byte-exactly now runs 5/5"
+      CHANGELOG.md                               561: "'Paris our our' byte-class) — eliminate every single-axis law (sampling,"
+
+TOTAL_KINDS=3

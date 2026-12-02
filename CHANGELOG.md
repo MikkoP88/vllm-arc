@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r329) (2026-12-01…12-02)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r330) (2026-12-01…12-02)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -110,6 +110,16 @@ own PR, bank, and VERDICT:
   from the canonical ledger row and requires every follower record
   to carry it.
   `results/2026-12-02-p652-r329-record-span-sync/`
+- **r330** — the count correction: the r329 record-of-record's
+  CHANGELOG bullet count corrected — the r329 bank VERDICT
+  (byte-frozen per the immutability law) and the landed r329 squash
+  subjects (immutable git history) say "eight increment bullets
+  landed"; the direct count is **six bullets covering the eight
+  increments r322–r329** (the increment count conflated with the
+  bullet count — the r317 false-count class, self-caught by the
+  post-increment audit). The living records carry no false form;
+  the correction-of-record is the r330 bank.
+  `results/2026-12-02-p652-r330-count-correction/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
