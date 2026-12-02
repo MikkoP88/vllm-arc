@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r333) (2026-12-01…12-02)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r334) (2026-12-01…12-02)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -168,6 +168,25 @@ own PR, bank, and VERDICT:
   zero era labels — with five negative controls, every law proven
   firing, every restore byte-identical.
   `results/2026-12-02-p652-r333-reports-current-state/`
+- **r334** — the nine-doc full-net carrier sweep: the last unswept
+  main-doc surface (the nine docs outside PATCHES and the reports
+  corpus) censused with the FULL cert token net — the r331 sweep had
+  covered them with a curated net (cert5/cert6/cert2x/cert3x), the
+  exact curated-net gap the r332 PATCHES sweep proved; exactly one
+  defect-class member found (the CONFIGURATION deferral paren naming
+  its inertness proof by origin certs with no evidence carrier — the
+  r331 fix-attribution class), fixed with the technical fact + the
+  gate bank (lossless: the bank VERDICT and the cert4 CHANGELOG entry
+  hold the origin), and the class gated: every origin-cert token in
+  the nine docs must sit on a line carrying an evidence carrier
+  (results/ bank path, CHANGELOG pointer, or tool name) or inside the
+  anchor-derived superseded-boundary paragraph — anchor loss fails
+  loud, doc-set members' existence checked — with four negative
+  controls, every law proven firing, every restore byte-identical.
+  With r334 the corpus closure is complete: every main doc has now
+  been swept by the full token net (r331 twelve + r332 PATCHES +
+  r333 reports + r334 nine).
+  `results/2026-12-02-p652-r334-nine-doc-full-net/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -176,7 +195,7 @@ validate_docs, r293, the committed instruments), every gate anchor
 and instrument carries banked both-direction control evidence
 (r326/r327), and every main doc presents the current certified
 release as THE information (r328) — the reports corpus included
-(r333).
+(r333) and the full-token-net sweep closure complete (r334).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

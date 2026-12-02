@@ -362,10 +362,12 @@ export LMC_DEFER_MIN_TOKENS=40960
 ```
 
 **Default posture is unchanged** — the certified serve block above sets
-none of this; the deferral hunk is inert without the envs (cert4 gate:
-default-posture boot + run7n + WARN/ERROR audit byte-class-identical to
-cert3). Enable the long-context profile only when long prompts (≥ ~48k tokens)
-arrive into a fleet with concurrent decoders.
+none of this; the deferral hunk is inert without the envs (the inertness
+gate proved it: default-posture boot + run7n + WARN/ERROR audit,
+byte-for-byte the pre-hunk posture, `DEFER_ENV_ABSENT=0`; evidence
+`results/2026-10-31-p65-cert4/`). Enable the long-context profile only
+when long prompts (≥ ~48k tokens) arrive into a fleet with concurrent
+decoders.
 
 **The problem it fixes** (`results/2026-10-31-p65-r48a-stall-capture/`):
 when a ~64k-token prompt is prefilled alongside ~12 decoding bystanders
