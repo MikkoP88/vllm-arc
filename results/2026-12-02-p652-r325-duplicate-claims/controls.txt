@@ -1,0 +1,37 @@
+== control 1 (record single-site drift): README 103.4 -> 103.5 ==
+1
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+HIT [currency] README.md: duplicate-claim site no longer carries the canonical byte form '103.4 tok/s @ 8K' (single-site drift)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (gate rc=1)
+
+== control 2 (TQ member single-site drift): CONFIGURATION −17.0 -> −17.1 ==
+1
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+HIT [currency] docs/CONFIGURATION-arc.md: TQ TTFT-edge derivation member −17.0 missing (duplicate-site drift)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (gate rc=1)
+
+== control 3 (TQ band single-site drift): PERFORMANCE −7…−17 -> −7…−18 ==
+1
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+HIT [currency] docs/PERFORMANCE-arc.md: duplicate-claim site no longer carries the canonical byte form '−7…−17 %' (single-site drift)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (gate rc=1)
+
+== control 4 (gate-internal derivation guard): registered members max 17.0 -> 18.0, band forgotten ==
+1
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+HIT [currency] this gate: the registered TQ band (−7…−17 %) no longer derives from the registered members (floor(min)=7, floor(max)=18)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (gate rc=1)
+
+== clean state (all anchors green) ==
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+rc=1

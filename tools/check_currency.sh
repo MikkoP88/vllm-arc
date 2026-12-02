@@ -232,6 +232,57 @@ if [ -z "$qs_r" ] || [ -z "$qs_c" ] || [ "$qs_r" != "$qs_c" ]; then
   fail=1
 fi
 
+# 2026-12-02 (r325): the duplicate-claim-site parity registry. The
+# r318 pass proved the class live: the TQ TTFT-edge band was FALSE at
+# all three of its duplicate sites at once -- and the class law
+# (docs-class-sweep: duplicate claim sites drift unwatched) says the
+# fixed copies are not held together by anything. The registry pins
+# the canonical byte form of each multi-site claim at every site
+# where it is stated; a later edit that changes one copy without the
+# others fails here. Registered claims: the TQ band (3 sites), the
+# 103.4 record (4 sites), the fp8-cont TTFT gain (4 sites).
+# The TQ derivation members are checked per-number: each site wraps
+# the eight-member tuple across different line breaks (byte-parity on
+# the full tuple is wrap-fragile), so every signed member must be
+# present at every site -- and the band must still DERIVE from the
+# members (floor of min/max), so a future re-derivation that updates
+# the numbers but forgets the band (the exact r318 defect) fires.
+dc_registry='−7…−17 %|README.md docs/CONFIGURATION-arc.md docs/PERFORMANCE-arc.md
+103.4 tok/s @ 8K|README.md docs/CONFIGURATION-arc.md docs/PERFORMANCE-arc.md docs/STATUS-arc.md
+TTFT −23.3 % at 131072|README.md docs/CONFIGURATION-arc.md docs/STATUS-arc.md docs/PATCHES-arc.md'
+while IFS='|' read -r dc_form dc_files; do
+  [ -z "$dc_form" ] && continue
+  for f in $dc_files; do
+    if ! grep -qF "$dc_form" "$f"; then
+      echo "HIT [currency] $f: duplicate-claim site no longer carries the canonical byte form '$dc_form' (single-site drift)"
+      fail=1
+    fi
+  done
+done <<EOF
+$dc_registry
+EOF
+tq_files="README.md docs/CONFIGURATION-arc.md docs/PERFORMANCE-arc.md"
+tq_members="−11.4 −17.0 −7.8 −14.5 −10.3 −15.1 −7.1 −10.1"
+tq_plain="11.4 17.0 7.8 14.5 10.3 15.1 7.1 10.1"
+for f in $tq_files; do
+  for n in $tq_members; do
+    if ! grep -qF "$n" "$f"; then
+      echo "HIT [currency] $f: TQ TTFT-edge derivation member $n missing (duplicate-site drift)"
+      fail=1
+    fi
+  done
+done
+tq_sorted=$(printf '%s\n' $tq_plain | sort -n)
+tq_min=$(printf '%s\n' "$tq_sorted" | head -1); tq_min=${tq_min%%.*}
+tq_max=$(printf '%s\n' "$tq_sorted" | tail -1); tq_max=${tq_max%%.*}
+tq_band_ints=$(printf '%s\n' "−7…−17 %" | grep -oE '[0-9]+')
+tq_band_min=$(printf '%s\n' "$tq_band_ints" | head -1)
+tq_band_max=$(printf '%s\n' "$tq_band_ints" | tail -1)
+if [ "$tq_band_min" != "$tq_min" ] || [ "$tq_band_max" != "$tq_max" ]; then
+  echo "HIT [currency] this gate: the registered TQ band (−$tq_band_min…−$tq_band_max %) no longer derives from the registered members (floor(min)=$tq_min, floor(max)=$tq_max)"
+  fail=1
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}
