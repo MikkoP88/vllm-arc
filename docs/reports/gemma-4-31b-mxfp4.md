@@ -7,7 +7,7 @@
 | Precision | MXFP4 W4A16 (online, bf16 base checkpoint) |
 | Accelerators | 2x Intel Arc Pro B70 (BMG-G31, 32 GB each, 64 GB total), TP2 |
 | Host RAM | 64 GB (close-out F posture: --shm-size 16g, 16 GB LMCache CPU tier) |
-| Engine | vLLM v0.30.0 — vllm-arc fork, image v0.30.0-b70-cert31, XPU graphs |
+| Engine | vLLM v0.30.0 — vllm-arc fork, image v0.30.0-b70-cert32 — the certified release; every default-posture face unchanged on it (capture provenance below), XPU graphs |
 | KV cache dtype | fp8_e4m3 |
 | Speculative decoding | disabled |
 | Max model len | 40960 |
@@ -17,7 +17,7 @@
 
 ## Executive summary
 
-The 64K, 128K points in the tables and charts below come from the **128K annex boot** — same image and quantization posture; the annex section quantifies both boots' agreement at the shared contexts. — r287: the annex points are the completion bank's cert31 solo gold + warm faces; the annex section's conc grids are the r288 conc battery's cert31 re-measurement
+The 64K, 128K points in the tables and charts below come from the **128K annex boot** — same image and quantization posture; the annex section quantifies both boots' agreement at the shared contexts. — r287: the annex points are the completion bank's solo gold + warm faces; the annex section's conc grids are the r288 conc battery's re-measurement
 
 Infrastructure decisions require real performance data. This report measures user-facing performance — how many concurrent requests the configuration supports at a given context length before streaming speed or first-token wait degrade below the user-experience bands.
 
@@ -338,7 +338,7 @@ Percentage of ideal linear scaling achieved as concurrency rises (100% = n× the
 ## 128K annex — max_model_len 131072
 
 Raising the certified gemma maxlen (40960) to 131072 is a KV-headroom question. MXFP4 weight savings buy the KV headroom for max_model_len 131072 — the boot below is its own cell (`gm4x`, outcome `FACES_OK`). Its measurements are merged into the tables and charts above (the executive summary notes the provenance); the same-contexts table below quantifies both boots' agreement, and the pools differ — this section holds the boot record.
-*Era note (r287): the solo gold + warm points merged into the tables above are the completion bank's cert31 faces for this annex cell; the concurrency grids in this section are the r288 conc battery's cert31 re-measurement on the certified image.*
+*Provenance note (r287): the solo gold + warm points merged into the tables above are the completion bank's faces for this annex cell; the concurrency grids in this section are the r288 conc battery's re-measurement.*
 
 The 8-bit control (`gm8x`) ran the 128K posture at 8-bit weights and refused (outcome `BOOT_FAIL`, pool not parseable) — the refusal is banked with its serve log and is the capacity boundary itself; only the 4-bit weight budget buys the 128K pool.
 
@@ -393,8 +393,8 @@ Two boots, one lane: the shared contexts agree within 0% on solo speed (worst re
 ### Validated invocation (skin-law corrected)
 
 ```bash
-# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-30 ; TP2 on 2x Arc Pro B70
-ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
+# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-30 ; TP2 on 2x Arc Pro B70 ; reproduce on vllm-arc:v0.30.0-b70-cert32 (byte-identical default posture)
+ARC_IMAGE=vllm-arc:v0.30.0-b70-cert32 ARC_NAME=arc-b70 \
   ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=131072 ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
 ```
@@ -412,13 +412,13 @@ docker run -d --name arc-b70 \
   -v /root/build/neo_cache:/root/.neo_cache -v /root/build/triton_cache:/root/.triton_cache \
   -v /root/build/inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
+  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert32 -c 'sleep infinity'
 
 # 2) engine layer (docker exec)  [serve_arc_b70.sh:472-547]
 # gemma skin law (2026-11-28): the gemma boot carries ONLY the g3
 # template + empty parsers -- never a qwen template or parser (the
-# r264-era run rode the qwen skin; superseded -- content verdicts from
-# that posture are void, re-validated under this skin on cert31, r280).
+# r264 run rode the qwen skin; superseded -- content verdicts from
+# that posture are void, re-validated under this skin, r280).
 export PYTHONHASHSEED=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1200 ZE_AFFINITY_MASK=0,1
 export CCL_ENABLE_SYCL_KERNELS=1 CCL_ZE_IPC_EXCHANGE=pidfd CCL_TOPO_P2P_ACCESS=1
 export CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK=0 CCL_SYCL_ALLGATHERV_SMALL_THRESHOLD=131072
@@ -444,8 +444,8 @@ exec vllm serve --model /models/target \
 ### Validated invocation (skin-law corrected)
 
 ```bash
-# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-30 ; TP2 on 2x Arc Pro B70
-ARC_IMAGE=vllm-arc:v0.30.0-b70-cert31 ARC_NAME=arc-b70 \
+# image vllm-arc:v0.30.0-b70-cert31 ; 2026-11-30 ; TP2 on 2x Arc Pro B70 ; reproduce on vllm-arc:v0.30.0-b70-cert32 (byte-identical default posture)
+ARC_IMAGE=vllm-arc:v0.30.0-b70-cert32 ARC_NAME=arc-b70 \
   ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=<repo>/assets/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16 \
   bash serve_arc_b70.sh     # tools/serve_arc_b70.sh in this repo
 ```
@@ -463,13 +463,13 @@ docker run -d --name arc-b70 \
   -v /root/build/neo_cache:/root/.neo_cache -v /root/build/triton_cache:/root/.triton_cache \
   -v /root/build/inductor_cache:/root/.inductor_cache \
   -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
-  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert31 -c 'sleep infinity'
+  --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert32 -c 'sleep infinity'
 
 # 2) engine layer (docker exec)  [serve_arc_b70.sh:472-547]
 # gemma skin law (2026-11-28): the gemma boot carries ONLY the g3
 # template + empty parsers -- never a qwen template or parser (the
-# r264-era run rode the qwen skin; superseded -- content verdicts from
-# that posture are void, re-validated under this skin on cert31, r280).
+# r264 run rode the qwen skin; superseded -- content verdicts from
+# that posture are void, re-validated under this skin, r280).
 export PYTHONHASHSEED=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1200 ZE_AFFINITY_MASK=0,1
 export CCL_ENABLE_SYCL_KERNELS=1 CCL_ZE_IPC_EXCHANGE=pidfd CCL_TOPO_P2P_ACCESS=1
 export CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK=0 CCL_SYCL_ALLGATHERV_SMALL_THRESHOLD=131072
@@ -503,4 +503,4 @@ exec vllm serve --model /models/target \
 - The r240b 1K t0.0 face runs first after the boot warmup at a cold spec-verify batch shape — its acceptance (2.8 tok/step) sits below the family norm (3.8 at 8K); the 8K/32K faces are the steady reference. Temperature comparisons are within-harness (r240 sweep vs r240b faces, both reported).
 - Prefill rate is the client-observed ctx/TTFT; the engine-side device rate (P6.36 decomposition) is ~2.1–2.9k tok/s at fp8 — the client view includes chunk drain and the decode-transition tail.
 - Metric definitions, UX bands, use-case thresholds and the honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).
-- Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins, per-boot master env census), `results/2026-11-24-p647-r240-reports/` (r240 solo + temperature faces), `results/2026-11-30-p649-r288-conc-gemma/`, `results/2026-11-30-p649-r290-conc-qwen/` (the conc-completion battery: cert31 conc grids — gemma half r288, qwen half r290) plus the superseded cert28 conc banks `results/2026-11-24-p647-r240b-conc/`, `results/2026-11-25-p647-r241-mxkv-lmcfree/` (historical record) and `results/2026-11-24-p647-r240c-gemma128k/` (128K annex conc grids, cert31); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.
+- Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins, per-boot master env census), `results/2026-11-24-p647-r240-reports/` (r240 solo + temperature faces), `results/2026-11-30-p649-r288-conc-gemma/`, `results/2026-11-30-p649-r290-conc-qwen/` (the conc-completion battery: the conc grids — gemma half r288, qwen half r290) plus the superseded cert28 conc banks `results/2026-11-24-p647-r240b-conc/`, `results/2026-11-25-p647-r241-mxkv-lmcfree/` (historical record) and `results/2026-11-24-p647-r240c-gemma128k/` (128K annex conc grids); tools `tools/ar/p138/p138_face.py`, `tools/ar/p139/p139_conc.py`.

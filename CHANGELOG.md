@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r332) (2026-12-01…12-02)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r333) (2026-12-01…12-02)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -149,6 +149,25 @@ own PR, bank, and VERDICT:
   name — immune to future forms no byte-ban list can enumerate, with
   three reintroduction controls proving each law fires.
   `results/2026-12-02-p652-r332-patches-era-residue/`
+- **r333** — the reports-corpus current-state sweep: the eleven
+  generated data pages (docs/reports minus README/METHODOLOGY — the
+  last main-doc surface still leading with cert31 as the image of
+  record, never in any census) restated generator-side under
+  P139_CURRENT=1 (the corpus is generator-owned; hand edits are
+  regen bytes) — Engine identity rows state the current certified
+  release, origin-cert heading/bold/paren stamps and era labels
+  eliminated (lossless: the CHANGELOG holds every dropped fact,
+  verified before each drop), capture provenance preserved per the
+  config-parity law with the reproduce-on-cert32 clause appended
+  (the r293 form pin kept byte-exact); the law-10 flag-off oracle
+  213/213 byte-identical, all thirteen reports files
+  regen-reproducible (the generator adopts the r328-landed
+  README/METHODOLOGY forms); five check_currency laws hold the
+  bytes — the Engine-row current-release derivation (empty or short
+  fails loud, the r314 family), no heading/bold/paren origin-cert,
+  zero era labels — with five negative controls, every law proven
+  firing, every restore byte-identical.
+  `results/2026-12-02-p652-r333-reports-current-state/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -156,7 +175,8 @@ held by the standing gates (check_currency's live anchors,
 validate_docs, r293, the committed instruments), every gate anchor
 and instrument carries banked both-direction control evidence
 (r326/r327), and every main doc presents the current certified
-release as THE information (r328).
+release as THE information (r328) — the reports corpus included
+(r333).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 
