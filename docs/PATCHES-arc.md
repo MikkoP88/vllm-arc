@@ -422,7 +422,7 @@ certified release — lives in [`../CHANGELOG.md`](../CHANGELOG.md)
 - **Evidence**: `results/2026-10-30-p3-*` (r42 boot chain).
 - **Status: ACTIVE on `ARC_LMC=1` postures.**
 
-### `tq_spec_fix.py` — TurboQuant spec-verify fix (cert8)
+### `tq_spec_fix.py` — TurboQuant spec-verify fix
 - **Purpose**: the P6.18 corruption root-caused to three stacked
   spec-verify defects (raw-KV fast-path baked into captured verify
   graphs; replay-broken multi-row synthetic-decode dispatch; the wheel's
@@ -430,18 +430,19 @@ certified release — lives in [`../CHANGELOG.md`](../CHANGELOG.md)
   capture + split-row dispatch. Default-ON.
 - **Evidence**: `results/2026-11-04-p619-tqverify/` (all-dtype gate: zero
   garble on all four TQ dtypes + the fp8 control).
-- **Cert**: **cert8**. **Status: ACTIVE.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE.**
 
 ### `tq_mq_aos.py` — TQ multi-query verify kernel (opt-in)
 - **Purpose**: MQ spec-verify decode attention on the wheel's AoS layout
   (+21 % agg8, experimental).
 - **Knob**: `VLLM_ARC_TQ_VERIFY_MODE=mq` (opt-in).
 - **Evidence**: `results/2026-11-04-p619-tqverify/`.
-- **Cert**: cert8 (opt-in lane). **Status: ACTIVE, opt-in.**
+- **Cert**: **cert32** — in the current certified release (opt-in lane). **Status: ACTIVE, opt-in.**
 
 ### `patches/lmcint/` — LMCache integration kit (4 files)
-- `lmc_kvfmt_detector.py` — KV-format detection (BS floor 16, cert17
-  hardening: small-block engines take the byte-true TWO_HS store path).
+- `lmc_kvfmt_detector.py` — KV-format detection (BS floor 16, the
+  small-block hardening: small-block engines take the byte-true
+  TWO_HS store path).
 - `lmc_twohs_transfer.py` — two-head-size KV transfer primitives.
 - `vllm_v1_adapter.py` — v1 adapter (circular-import-safe lazy import);
   carries the P-H2 packed-row MX interop fix (`_mx_fmt`
@@ -461,34 +462,34 @@ certified release — lives in [`../CHANGELOG.md`](../CHANGELOG.md)
 
 ## Layer 3 — image overlay patches (`external_patches/vllm/`)
 
-### `patch_arc_xpu_attn_launcher.py` — B70 prefill launch-config table (cert12)
+### `patch_arc_xpu_attn_launcher.py` — B70 prefill launch-config table
 - **Purpose**: head-256/512 keyed launch-config points in the triton
   unified-attention launcher (upstream PR#60418 pattern; head-512
   M64/T32/w8 = 5.53× stock at the engine chunk band).
 - **Evidence**: `results/2026-11-06-p628-gemma4/` (r108k sweep).
-- **Cert**: cert12+. **Status: ACTIVE in every image since.**
+- **Cert**: **cert32** — in the current certified release (in every image since introduction). **Status: ACTIVE.**
 
-### `patch_arc_xpu_warmup_gate.py` — engine warmup gate (cert13/cert16)
+### `patch_arc_xpu_warmup_gate.py` — engine warmup gate
 - **Purpose**: rank-serialized pre-load of the table points (kills the
   first-load SpirivUtils wedge); v4 passes softcap as int 0 so warm
   kernels live in the engine's triton cache-key space (the r108v
   cache-key split fix — 32/32 warm gate).
 - **Evidence**: `results/2026-11-06-p628-gemma4/`.
-- **Cert**: cert16+. **Status: ACTIVE.**
+- **Cert**: **cert32** — in the current certified release (in every image since introduction). **Status: ACTIVE.**
 
-### `patch_arc_xpu_fa2_route.py` — full-attention FA2 dispatch (cert18)
+### `patch_arc_xpu_fa2_route.py` — full-attention FA2 dispatch
 - **Purpose**: head-512 full-attention calls (gemma-4's 10 global layers)
   dispatch to the `vllm_xpu_kernels` ESVD FA2 kernel — 34× at k32k
   fp8-KV production geometry. `ARC_ATTN_FA2=0` disables.
 - **Evidence**: `results/2026-11-06-p628-gemma4/phaseC/` (r108ac/ad/ae).
-- **Cert**: **cert18**. **Status: ACTIVE.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE.**
 
-### `patch_arc_xpu_fa2_slide_route.py` — sliding-window FA2 dispatch (cert19)
+### `patch_arc_xpu_fa2_slide_route.py` — sliding-window FA2 dispatch
 - **Purpose**: sliding-window head-256 calls (gemma-4's 50 local layers)
   dispatch WINDOWED to the same FA2 kernel — 18–25× prefill, 11–15×
-  decode over the triton path; asserts cert18 v3 bytes.
+  decode over the triton path; asserts the fa2_route patch's v3 bytes.
 - **Evidence**: `results/2026-11-07-p629/` (r109a–r111).
-- **Cert**: **cert19**. **Status: ACTIVE.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE.**
 
 ### `patch_arc_xpu_attn_trace.py` / `patch_arc_xpu_jitkey_trace.py`
 - Diagnostic probe patches (attention call census; triton JIT key trace).
@@ -524,7 +525,7 @@ certified release — lives in [`../CHANGELOG.md`](../CHANGELOG.md)
   wheel lineage (the arc7mx base assert requires jm-absent).
   Evidence: `results/2026-11-09-p634-jm-ladder/`.
 - **oneCCL 2022.0.0 fork rebuild** (`external_patches/oneccl/`): the
-  cert10 quantized-AR layer — same-version ABI-identical rebuild + the
+  quantized-AR layer — same-version ABI-identical rebuild + the
   e4m3-wire ring patch (u32-packed stores, branchless converters,
   min-count 2M elems; `CCL_SYCL_ALLREDUCE_FP8=1` opt-in env). 1.65× at
   the dominant AR opt-in. Swap law: same-version rebuild only
