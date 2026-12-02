@@ -1,0 +1,21 @@
+# r328 controls — the two amended r318_reverify checks (F2/F3) proven to FIRE live at HEAD
+# every tamper verified-landed before its instrument run; every restore diff-verified after
+# (transcript machine-captured: each line below is printed by this control run itself)
+
+== Control A (F2): MX lane heading parenthetical reworded ==
+tamper: '(the certified lane in the current release)' -> '(the certified lane)'
+tamper verified-landed (byte grep): True
+instrument: rc=1  FAIL F2  MX lane heading names the current certified lane
+instrument: rc=1  R318_FIXREVERIFY_FAIL: 1 failure(s)
+restore diff-verified: True
+
+== Control B (F3): fp8_cont body byte drifted ==
+tamper: 'q_len >= _CONT_MIN_Q_LEN=128' -> '=129'
+tamper verified-landed (byte grep): True
+instrument: rc=1  FAIL F3  promoted entry body byte-preserved from the r328-era pin
+instrument: rc=1  R318_FIXREVERIFY_FAIL: 1 failure(s)
+restore diff-verified: True
+
+== Clean state at HEAD ==
+clean rc: 0
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts

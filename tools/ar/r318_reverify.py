@@ -6,7 +6,6 @@ r317 pass-1 fixes against their artifacts, live from the shipped tree
 alongside tools/ar/r293_truthcheck.py and tools/ar/r319_form_census.py)."""
 import os
 import re
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(
@@ -52,11 +51,17 @@ for d in ("results/2026-11-26-p647-pd-lmc-mx-boot-gate",
           "results/2026-11-26-p647-ph4-r253-gate-flip"):
     ok("1 evidence bank exists: " + d, os.path.isdir(d))
 
-# ---- F2: MX lane heading cert24 -> cert31
-m = re.search(r"## The MX KV lane.*?\((cert24 .{1,3} cert\d+)\)", pa)
-ok("2 MX lane heading reads cert24 -> cert31",
-   m is not None and m.group(1) in ("cert24 → cert31", "cert24 -> cert31"),
-   m.group(1) if m else "heading not found")
+# ---- F2: MX lane heading names the current certified lane
+# (r328 amendment: the owner's current-state directive reworded the
+# heading's era span "(cert24 → cert31)" to the current-release form;
+# the era-span proof against the r317 finding stays banked in the
+# r322–r327 control banks)
+m = re.search(
+    r"## The MX KV lane.*?\(the certified lane in the current release\)",
+    pa)
+ok("2 MX lane heading names the current certified lane",
+   m is not None,
+   "heading form not found")
 
 # ---- F3: fp8_cont entry is its own top-level section before Layer 2
 i_fp8 = pa.find("## The fp8-KV continuation override")
@@ -65,23 +70,58 @@ i_mx = pa.find("## The MX KV lane")
 ok("3 fp8_cont section exists at top level", i_fp8 > 0)
 ok("3 fp8_cont section sits before Layer 2", 0 < i_fp8 < i_l2)
 ok("3 fp8_cont section sits after the MX lane section", i_fp8 > i_mx > 0)
-# byte-preservation: compare against the pre-fix parent commit content
-pre = subprocess.run(
-    ["git", "show", "c70dfd41:docs/PATCHES-arc.md"],
-    capture_output=True, text=True, encoding="utf-8").stdout
-i_old = pre.find("### `patches/fp8_cont.py`")
-e_sub = pre.find("\n### ", i_old + 10)
-e_top = pre.find("\n## ", i_old + 10)
-end_old = min(x for x in (e_sub, e_top) if x > 0)
-old_block = pre[i_old:end_old]
-old_body = [ln for ln in old_block.split("\n")[1:]
+# byte-preservation: the expected entry body is embedded here (r328
+# amendment). The original r317 finding-3 proof — the promotion of the
+# fp8_cont entry to its own top-level section is a pure move, verified
+# against the pre-fix parent commit c70dfd41 — stays banked in the
+# r317/r318 runs. The owner's r328 current-state directive reworded
+# one body phrase (the knob line's default-posture equivalence,
+# "cert31 behavior byte-for-byte" -> "the certified default posture");
+# every technical line (mechanism, knobs, evidence) is unchanged. The
+# pin now embeds the r328-era body verbatim, so any future drift
+# inside the section fires this check.
+F3_EXPECTED = """## The fp8-KV continuation override — `patches/fp8_cont.py` (cert32)
+
+- **Purpose**: closes the r296 prefill-headroom gap on the fp8-KV
+  lane — fp8_e4m3 KV runs the standard FlashAttention backend on a
+  paged-fp8 pool, whose in-kernel fp8 dtype walk is conversion-bound
+  on Xe2 (the r298 A/B: fp8 over the whole MX continuation pipeline
+  at 1.90–1.93× per rung, paging free). The override dequant-gathers
+  the cached paged-fp8 prefix into a dense fp16 workspace via the
+  engine's own view chain (rank-safe out-of-kernel `_descale` — 0-dim
+  or (hk,1,1) storage, the launch-3 rank-strict in-place law),
+  concatenates the raw live chunk, and runs the dense-varlen flash in
+  the r298 byte-exact form (`fa_version=2`); the first chunk
+  (cached_len == 0) skips the pool read; decode and every
+  non-continuation call inherit the wheel untouched. Gated on the
+  r298-proven continuation shape only (single-seq chunked prefill,
+  plain causal, window-free, q_len ≥ `_CONT_MIN_Q_LEN`=128 — the
+  wheel's own continuation threshold).
+- **Provenance**: in-house (P6.49, r299 — PR #260).
+- **Knob**: `ARC_FP8_CONT=1` with `ARC_KVDTYPE={fp8,fp8_e4m3}`
+  (default-off = the pristine wheel routing, the certified default
+  posture; routed by `platform.py get_attn_backend_cls`).
+- **Evidence**: `results/2026-11-30-p649-r296-burst-analysis/`,
+  `results/2026-11-30-p649-r297-prefill-path-read/`,
+  `results/2026-11-30-p649-r298-kernel-probe/` (the lever),
+  `results/2026-12-01-p649-r299-fp8cont/` (two-boot validation:
+  TTFT −23.3 % at 131072, b 2.9184e-9 → 1.6140e-9, corruption faces
+  green on both continuation data paths),
+  `results/2026-12-01-p649-cert32-battery-r301/` (the fpc validation
+  cell on the cut image),
+  `results/2026-12-01-p649-r303-t1census/` +
+  `results/2026-12-01-p649-r304-amended-replay/` (the single T1
+  flag dispositioned KNOWN-CLASS; `CERT_CUT_ALLOWED`).
+- **Cert**: **cert32**. **Status: ACTIVE (opt-in).**
+"""
+old_body = [ln for ln in F3_EXPECTED.split("\n")[1:]
             if ln.strip() and not ln.startswith("###")]
 new_block = pa[i_fp8:pa.find("\n## ", i_fp8 + 10)]
 new_body = [re.sub(r"^###?\s*", "", ln) for ln in new_block.split("\n")[1:]
             if ln.strip() and not ln.startswith("## ")]
-ok("3 promoted entry body byte-preserved from the old nesting",
+ok("3 promoted entry body byte-preserved from the r328-era pin",
    old_body == new_body,
-   f"old {len(old_body)} vs new {len(new_body)} non-empty body lines")
+   f"expected {len(old_body)} vs new {len(new_body)} non-empty body lines")
 
 # ---- F4: envs.md knob row + claims match the artifact
 em = rd("docs/envs.md")

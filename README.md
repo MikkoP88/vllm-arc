@@ -10,7 +10,7 @@
 A fork of [vllm-project/vllm-gaudi](https://github.com/vllm-project/vllm-gaudi) at **v0.30.0** (package name `vllm_gaudi` preserved; the Arc/XPU work lives in `vllm_gaudi/xpu/`).
 
 - Certified release: **`rel/v0.30.0-b70-cert32`** — every gate GREEN with banked evidence: the twelve-leg battery on the cut image — the eleven inherited legs GREEN plus the fp8-KV continuation-override validation cell (its single sampled-text T1 flag classified KNOWN-CLASS on the r303 census evidence and dispositioned by the r304 amended-verdict replay: `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`) — all three MX-native KV lanes for BOTH models (qwen m8q/m4q/mkq, gemma m8g/m4g/mkg), the fp8 controls, the LMCache lane, disc faces red=0 on all 24/24 cells, and the new opt-in **fp8-KV continuation override** (`ARC_FP8_CONT=1`: TTFT −23.3 % at 131072). Release content, tag lineage, and validation legs: [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md); current state: [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
-- **Project status: P6.49 certified — the fp8-KV prefill headroom is closed by an opt-in override.** The r296→r298 evidence arc proved the fp8-KV prefill quadratic ran 2× the MX class, all of it the in-kernel fp8 dtype path of the paged-fp8 flash walk (conversion-bound per the Xe2 no-native-FP8-dot law); the r299 **fp8-KV continuation override** closes it opt-in (`ARC_FP8_CONT=1`: the platform routes fp8-KV to `Fp8ContAttentionBackend`, which dequant-gathers the cached paged-fp8 prefix into fp16 and runs the dense-varlen flash on the r298-proven continuation shape only): TTFT **−23.3 % at 131072** (98.29 → 75.42 s, two independent boots; the cut-image fpc leg re-reads 75.36), prefill quadratic b 2.9184e-9 → 1.6140e-9 (ratio 0.55 vs the MX class), decode and every default lane byte-identical to cert31. The MX KV-cache decode line stays closed on both models (cert31, battery r280). The measured close-out and the open-channel disposition live in [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
+- **Project status: P6.52 — every phase dispositioned, the arc at rest; the certified release is `rel/v0.30.0-b70-cert32`, whose fp8-KV prefill headroom is closed by an opt-in override.** The r296→r298 evidence arc proved the fp8-KV prefill quadratic ran 2× the MX class, all of it the in-kernel fp8 dtype path of the paged-fp8 flash walk (conversion-bound per the Xe2 no-native-FP8-dot law); the r299 **fp8-KV continuation override** closes it opt-in (`ARC_FP8_CONT=1`: the platform routes fp8-KV to `Fp8ContAttentionBackend`, which dequant-gathers the cached paged-fp8 prefix into fp16 and runs the dense-varlen flash on the r298-proven continuation shape only): TTFT **−23.3 % at 131072** (98.29 → 75.42 s, two independent boots; the cut-image fpc leg re-reads 75.36), prefill quadratic b 2.9184e-9 → 1.6140e-9 (ratio 0.55 vs the MX class); unset, decode and every default lane run the pre-override posture byte-for-byte. The MX KV-cache decode line is closed on both models (battery r280). The measured close-out and the open-channel disposition live in [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
 - **Per-config performance reports** — [`docs/reports/`](docs/reports/README.md): every model × quantization × MTP posture (qwen3.8-27b fp8/MXFP8/MXFP4-W4A16 with k3 + no-MTP, gemma-4-31b fp8/MXFP8/MXFP4), decode speed / TTFT / prefill rate / ITL at 1K–128K context, the MTP-k3 sampling-temperature sweep, the `--kv-cache-dtype` comparison (stock set + TurboQuant presets), line charts, and the complete copyable configuration for each cell. Every patch module documented with provenance + evidence: [`docs/PATCHES-arc.md`](docs/PATCHES-arc.md).
 - **Improvement-lane status: closed** — every prefill device slice is dispositioned by measurement and the stack sits at the practical in-scope floor. Per-slice table + closed-route disposition: [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
 - **MX design-space map (P-E)** — every model-weights-side and KV-side MX lever: pinned-stack existence proof (the r247 census), Xe2 hardware mapping, disposition, and verified evidence pointer; ranked open candidates for the improvement loop: [`docs/MX-RESEARCH-arc.md`](docs/MX-RESEARCH-arc.md).
@@ -74,7 +74,7 @@ kernel `.so`s are asserted in-image (`IMAGE_MANIFEST`).
 Full pin inventory — every wheel md5, the in-image asserts, and the
 rebuild recipe: [`docs/MIGRATION-arc.md`](docs/MIGRATION-arc.md),
 [`docs/CONFIGURATION-arc.md`](docs/CONFIGURATION-arc.md), and the
-CHANGELOG cert31 entry.
+CHANGELOG's current release entry.
 
 ## Certified performance (dual Arc Pro B70, TP2)
 
@@ -182,17 +182,16 @@ ssh root@$RIG bash /root/build/build_image.sh /root/build/fork.tar $SHA vllm-arc
 #       ~15 min cold; ~1 min when only the source changed (stack layers
 #       cached — layer-order law in the Dockerfile).
 #
-#    cert32 = cert31 + the r299 fp8-KV continuation override — the
+#    The certified image carries the r299 fp8-KV continuation override — the
 #    two-file vllm_gaudi delta (vllm_gaudi/xpu/patches/fp8_cont.py + the
 #    vllm_gaudi/xpu/platform.py routing hunk), opt-in under ARC_FP8_CONT=1 and
-#    default-silent (unset = cert31 behavior byte-for-byte): on the
+#    default-silent (unset = the pristine wheel routing, byte-for-byte): on the
 #    fp8-KV lane's continuation shape it dequant-gathers the cached
 #    paged-fp8 prefix to fp16 and runs the dense-varlen flash — TTFT
 #    −23.3 % at 131072. The certified bytes were cut by the staged
-#    bake tools/ar/r300_build_cert32.sh (the two-file vllm_gaudi
-#    delta layered on the cert31 image); the from-source path above
+#    bake tools/ar/r300_build_cert32.sh; the from-source path above
 #    reproduces the same engine from the tagged tree. The full tag
-#    lineage — every cert's content, validation legs, and the oneCCL
+#    lineage — every release's content, validation legs, and the oneCCL
 #    overlay reproduction recipe — lives in CHANGELOG.md.
 
 # 2. Boot — the validated posture (annotated semantics in
@@ -343,8 +342,8 @@ r272 law").
 ## Repository model
 
 - **`main` is linear and protected**: changes land as squash commits from per-item lanes (`feat/arc-pNN-*`); direct pushes, force pushes, and deletions are blocked; PRs are required.
-- **Certified releases are annotated tags** pointing at the certified `main` commit — current: `rel/v0.30.0-b70-cert32` (fork_sha 39302ee1: the r299 fp8-KV continuation override — `vllm_gaudi/xpu/patches/fp8_cont.py` + `vllm_gaudi/xpu/platform.py` routing fp8-KV to `Fp8ContAttentionBackend` ONLY under `ARC_FP8_CONT=1` (default = pristine wheel routing = cert31 behavior byte-for-byte); TTFT −23.3 % at 131072, prefill quadratic b ratio 0.55; the r301 twelve-leg battery on the cut image, its single fpc T1 flag classified KNOWN-CLASS on the r303 census and dispositioned by the r304 amended replay: `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`; evidence `results/2026-11-30-p649-r296-burst-analysis/` + `results/2026-11-30-p649-r298-kernel-probe/` + `results/2026-12-01-p649-r299-fp8cont/` + `results/2026-12-01-p649-cert32-battery-r301/` + `results/2026-12-01-p649-r303-t1census/` + `results/2026-12-01-p649-r304-amended-replay/`). The full tag lineage — every cert's content, wheel deltas, validation legs, and supersession notes — lives in [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md). The Docker image embeds the fork SHA in `/etc/vllm-arc/IMAGE_MANIFEST` for A/B verification.
-- **Evidence is in-tree**: every validation leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT + raw outputs) — **308 evidence dirs, 279 VERDICTs of record**, P0 through P6.52.
+- **Certified releases are annotated tags** pointing at the certified `main` commit — current: `rel/v0.30.0-b70-cert32` (fork_sha 39302ee1: the r299 fp8-KV continuation override — `vllm_gaudi/xpu/patches/fp8_cont.py` + `vllm_gaudi/xpu/platform.py` routing fp8-KV to `Fp8ContAttentionBackend` ONLY under `ARC_FP8_CONT=1` (unset = the pristine wheel routing — the certified default posture); TTFT −23.3 % at 131072, prefill quadratic b ratio 0.55; the r301 twelve-leg battery on the cut image, its single fpc T1 flag classified KNOWN-CLASS on the r303 census and dispositioned by the r304 amended replay: `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`; evidence `results/2026-11-30-p649-r296-burst-analysis/` + `results/2026-11-30-p649-r298-kernel-probe/` + `results/2026-12-01-p649-r299-fp8cont/` + `results/2026-12-01-p649-cert32-battery-r301/` + `results/2026-12-01-p649-r303-t1census/` + `results/2026-12-01-p649-r304-amended-replay/`). The full tag lineage — every cert's content, wheel deltas, validation legs, and supersession notes — lives in [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md). The Docker image embeds the fork SHA in `/etc/vllm-arc/IMAGE_MANIFEST` for A/B verification.
+- **Evidence is in-tree**: every validation leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT + raw outputs) — **309 evidence dirs, 280 VERDICTs of record**, P0 through P6.52.
 - **No secrets or real host addresses in-tree (publishing-hygiene law)**: tracked == pushable, so credentials, rig/host addresses, and private identities never enter tracked files; banked logs carry redacted host addresses (each banking-time scrub documented in its `results/REDACTION-*.md` note). `tools/leak_sweep.sh` must exit 0 before every push.
 - The `feat/arc-*` branches are kept deliberately: squash-merging leaves the per-item development history nowhere else.
 

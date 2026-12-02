@@ -1,0 +1,55 @@
+# r328 post-sweep era census — the twelve main docs
+# pattern: cert3[01] | cert2[0-9] | cert5\b | cert6\b | -era\b | pre-cert | post-cert
+
+### README.md
+42:| **fp8-KV prefill override** | cert32's opt-in **fp8-KV continuation override** (`ARC_FP8_CONT=1`): on the default `fp8_e4m3` lane's r298-proven continuation shape, `Fp8ContAttentionBackend` dequa
+43:| Hybrid-KV cache | LMCache hybrid-KV connector (HMA + 0.5.5 port): mamba/GDN boundary snap, TWO_HS transfer, KV-format detector, lookup memo, pinned-memory safety law; **off-thread store** (defaul
+
+### docs/CONFIGURATION-arc.md
+13:| Image | `vllm-arc:v0.30.0-b70-cert32` — **the certified release**, tag `rel/v0.30.0-b70-cert32` (fork_sha 39302ee1: the r299 **fp8-KV continuation override** — `vllm_gaudi/xpu/patches/fp8_con
+15:| Base | upstream vllm-gaudi v0.30.0 + pinned wheels (vllm 0.30.0+xpu, triton 3.7.2+xpu, lmcache 0.5.6+arc1; `vllm_xpu_kernels` 0.1.14.1 base, overlaid by the certified arc wheels — current `+arc
+20:cert6/cert7). The full lineage
+
+### docs/PERFORMANCE-arc.md
+170:`results/2026-11-24-p647-cert28-battery/` +
+171:`results/2026-11-24-p647-r234-cert28-itl/`.
+178:`ARC_LMC=1` over the MX cells (`r240b_conc_cert28.sh` env
+213:re-audited) + `results/2026-11-29-p647-cert31-battery-r280/`.
+909:`…-p614-{l1v2,l3,cert6}/`). Two views, same 12 faces:
+
+### docs/TESTING-arc.md
+
+### docs/STATUS-arc.md
+160:the post-cert32 docs/truth arc (the ungated-drift class closed to
+
+### docs/PATCHES-arc.md
+202:  end-to-end admission), `results/2026-11-12-p647-cert24-gate/`.
+227:  `results/2026-11-12-p647-cert24-gate/`.
+257:  `results/2026-11-29-p647-cert31-battery-r280/`.
+287:  `results/2026-11-23-p647-cert27-battery/`,
+288:  `results/2026-11-24-p647-cert28-battery/` (the r231d split clamp),
+291:  `results/2026-11-29-p647-cert31-battery-r280/` (both models GREEN;
+
+### docs/MIGRATION-arc.md
+20:| image | `vllm-arc:v0.30.0-b70-cert32` (arc7mx build34 — the r245a page-128 wheel: `vllm_xpu_kernels-0.1.14.1+arc7mx` md5 `95451e404b463d9d6efa4bd4a4939b26` BAKED, installed `.so` md5s `c20ca755
+23:| canonical serve script | rig `/root/build/serve_arc_b70.sh` (the uniform boot interface; carries the **25-var chain** incl. `LMCACHE_TRACK_USAGE=false`; run with `ARC_IMAGE=vllm-arc:v0.30.0-b70-c
+
+### docs/MX-RESEARCH-arc.md
+40:| **mxfp4-W4A8** | C-ext `fp4_gemm_w4a8` (per-token activation quant + packed f4 weights — the op ships in the onednn family) | e4m3 activations on the counter-operand-conversion dot (the mechani
+41:| group size 16 / 64 | MX standard is 32; the C-ext op contract and the mx_kv layout are group-32 | 64 halves scale bytes (1 B/32 → 1 B/64); 16 doubles them | **closed (deferred, r251)** — band
+
+### docs/envs.md
+126:| `ARC_MXKV_NATIVE` | unset = Triton MX lanes (fallback, all three formats) | `=1` + `ARC_KVDTYPE={mxfp8,mxfp4,mxk8v4}` = the **certified native-decode posture** (both models): the overlay `native
+
+### docs/README.md
+
+### docs/reports/README.md
+3:World-class close-out reports per model x quantization x MTP posture: executive summary and key findings, use-case guidance with capacity verdicts, system throughput, UX-banded speed and TTFT, capac
+
+### docs/reports/METHODOLOGY.md
+71:Each report's **Configuration** block is the byte-exact validated invocation (`tools/serve_arc_b70.sh` + the banked posture echo). The gate scripts are `tools/ar/r240_reports_cert28.sh` (solo faces
+
+# classification: every hit above is one of the three legitimate residue classes:
+#   evidence cites (bank paths / gated anchors / tool file names),
+#   history pointers (the superseded-images boundary section),
+#   current-cert mentions (cert32 = the certified release; post-cert32 = the current arc).

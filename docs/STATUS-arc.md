@@ -22,9 +22,10 @@ engine plus the **opt-in fp8-KV continuation override** (P6.49,
 (P6.47): the `vllm_gaudi/xpu/patches/mx_kv/` family at the r278
 windowed-Triton fix (`triton_mx_decode.py` d02d703e, `engine.py`
 59ceed49), the build34 arc7mx wheel with in-image `.so` md5 asserts,
-the page-64/pool-page resolution (cert30), the P-D LMCache×MX boot
-gate, and the P-H2 packed-row interop fix (cert29). The default
-posture is byte-identical to cert31 — the override engages only under
+the page-64/pool-page resolution, the P-D LMCache×MX boot
+gate, and the P-H2 packed-row interop fix. The default
+posture is the pristine wheel routing, byte-for-byte the pre-override
+engine — the override engages only under
 `ARC_FP8_CONT=1`. Full inventory:
 [`PATCHES-arc.md`](PATCHES-arc.md).
 
@@ -43,17 +44,17 @@ What the certified stack delivers:
   the cut-image fpc leg re-reads 75.36 s), −16.1 % at 65536,
   −8.7 % at 32768, −2.9 % at 8192; prefill quadratic b 2.9184e-9 →
   1.6140e-9 (ratio 0.55 vs the MX class 1.47–1.53e-9; the linear term
-  preserved). Default-silent: `ARC_FP8_CONT` unset = pristine wheel
-  routing = cert31 behavior byte-for-byte (the battery's inherited legs
+  preserved). Default-silent: `ARC_FP8_CONT` unset = the pristine wheel
+  routing, byte-for-byte the pre-override posture (the battery's inherited legs
   re-validated GREEN on the cut image). Knob contract:
   [`envs.md`](envs.md) `ARC_FP8_CONT`.
 - **Both gemma MX-KV decode defects are FIXED and certified** —
   the two-pool page-64 walk (root cause r268c: gemma's slide/glob pools
   page differently — 64 vs 128 — and the default-64 walk read past the
-  glob table's valid prefix; fix r269, cert30) and the native windowed
+  glob table's valid prefix; fix r269) and the native windowed
   decode nan birth (r277 seed: the native windowed kernel births nan
   from ALL-FINITE inputs; fix r278: the Triton base carries the flash
-  window law and both windowed engine sites reroute to it — cert31).
+  window law and both windowed engine sites reroute to it).
   The battery ran the byte-exact r274 disc face on every gemma MX leg:
   **red=0 on 24/24 cells, t0_clean=True on all three lanes**;
   logprobs finite (LP_NAN=0) everywhere. Gemma now serves all three
@@ -83,7 +84,7 @@ What the certified stack delivers:
   lane (fpc 0/12 vs default-lane ctrl 2/12 — the DEFAULT lane trips on
   fresh seeds), and showed every flagged draw is a coherent enumeration
   of the deliberately repetitive code prompt (25-char windows ≥ 4×,
-  max_count=4, natural length band, no junk/bleed) — with the cert6-era
+  max_count=4, natural length band, no junk/bleed) — with the long-standing
   precedent on the DEFAULT lane and the r280/r301 gates gating
   `t1_garble` byte-identically (a gate-consistency first-hit, not a new
   r301 tightening). The amended gate rule (r304, the r283 form) is
@@ -133,7 +134,7 @@ What the certified stack delivers:
 
 P6.49 (the fp8-KV prefill headroom) is delivered and certified
 through cert32, layering over P6.47 (the MX KV decode goal, certified
-through cert31 on both models): the r301 twelve-leg battery (the
+on both models): the r301 twelve-leg battery (the
 eleven inherited legs + the fpc validation cell) passed with every
 corruption-objective face green — the certificate precondition
 `R264_CERT_PRECONDITION gemma_mx+lmcache=[ m8g:GREEN m4g:GREEN
