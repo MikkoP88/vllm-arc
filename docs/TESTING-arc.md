@@ -296,7 +296,7 @@ governed the scheduling). Evidence:
 
 Each leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT,
 raw bench outputs, hook audit, integrity shas, serve keylines) —
-300 dirs / 271 VERDICTs of record to date; the naming convention is
+301 dirs / 272 VERDICTs of record to date; the naming convention is
 documented in [`envs.md`](envs.md) (naming map).
 
 ## Validation record
