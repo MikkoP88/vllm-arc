@@ -1,0 +1,45 @@
+ok   F1  PATCHES-arc has lmc_mx_boot_gate entry
+ok   F1  entry names the knob
+ok   F1  module file exists
+ok   F1  platform.py exec-hook registration present
+ok   F1  gate read site :128 = VLLM_ARC_LMC_MX_GATE default 1
+ok   F1  envs.py registry: VLLM_ARC_LMC_MX_GATE: bool = True
+ok   F1  evidence bank exists: results/2026-11-26-p647-pd-lmc-mx-boot-gate
+ok   F1  evidence bank exists: results/2026-11-26-p647-ph4-r253-gate-flip
+ok   F2  MX lane heading reads cert24 -> cert31
+ok   F3  fp8_cont section exists at top level
+ok   F3  fp8_cont section sits before Layer 2
+ok   F3  fp8_cont section sits after the MX lane section
+ok   F3  promoted entry body byte-preserved from the old nesting
+ok   F4  envs.md has VLLM_ARC_LMC_MX_GATE row
+ok   F4  envs.md row cites the real read site patches/lmc_mx_boot_gate.py:128
+ok   F5  envs.py annotated VLLM_ARC_* count is 18
+ok   F5  the dead knob is VLLM_ARC_LMC_TORCH_KV
+ok   F5  live count is 17
+ok   F5  envs.md claims 17 live vars (wrap-aware)
+ok   F6  operator-readable re-count is 52
+ok   F6  envs.md claims 52 operator-readable
+ok   F6  envs.md names the ARC_RPC alias fallback (wrap-aware)
+ok   F6  serve_arc_b70.sh:494 holds the alias read
+ok   F7  CONFIGURATION has VLLM_ARC_LMC_MX_GATE row
+ok   F8  PATCHES-arc cites results/2026-11-04-p619-tqverify/
+ok   F8  the tq-fix shorthand cite is gone from PATCHES-arc
+ok   F8  tqverify bank exists
+ok   F9  composite cite gone
+ok   F9  real bank cited + exists: 2026-10-30-p4-r42-certified-image
+ok   F9  real bank cited + exists: 2026-10-30-p4-r43-k5-adoption
+ok   F9  real bank cited + exists: 2026-10-30-p4-r44-matrix-certified
+ok   F1 0 CONFIGURATION tq_mq_aos full path present
+ok   F1 0 CHANGELOG fp8_cont full path present
+ok   F1 0 CHANGELOG step_trace full path present
+ok   F1 0 target file exists: vllm_gaudi/xpu/patches/tq_mq_aos.py
+ok   F1 0 target file exists: vllm_gaudi/xpu/patches/fp8_cont.py
+ok   F1 0 target file exists: vllm_gaudi/xpu/patches/step_trace.py
+ok   F1 0 no bare patches/*.py forms outside the convention docs
+ok   F1 1 header re-titled
+ok   F1 1 old contradictory header gone
+ok   F1 1 the store pair still documented in that zone
+ok   F1 2 pass-1 VERDICT records the 51->52 self-catch
+ok   F1 2 census_findings records the corrected count
+
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts

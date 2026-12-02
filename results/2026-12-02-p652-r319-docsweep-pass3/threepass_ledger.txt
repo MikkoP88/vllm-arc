@@ -1,0 +1,101 @@
+== r319 — the final three-pass completion ledger (29 fork docs x pass 1 / pass 2 / pass 3) ==
+
+The owner directive ("EVERY DOCUMENTS AND DOCUMENTS CONTENTS HAS TO BE
+RESWEEPED AT LEAST THREE TIMES SO ALL ARE SUPERIOR!") is complete at this
+ledger: every one of the 29 fork docs has been swept by all three passes,
+every defect each pass found is fixed, and the holding state is re-proven at
+HEAD by the live instruments banked alongside this ledger (r293 truthcheck
+132 ok / 0 FAIL; the 12/12 pass-1-fix reverify; the pass-3 form census).
+
+Pass 1 (r317) = mechanical truth: cite-existence, path-resolvability,
+era-phrase, knob/registry census, module/tree census, count-claims, artifact
+byte-parity.  Pass 2 (r318) = content-truth re-read: every doc re-read in
+full against its own artifacts; r293 for the reports corpus; the cross-doc
+consistency matrix (92 ok / 25 classified FAILs, zero content defects) and
+the two-sided close-out-matrixcells proof; the three-sided law-10 oracle for
+every generator-owned byte.  Pass 3 (r319) = form/best-practice: the
+mechanical form census (trailing whitespace, blank runs, tabs, doubled
+words, common typos, mid-prose double spaces, dash/unit/capitalization
+conventions, bare URLs, "here" link text) + the navigation-completeness
+check + the standing gates.  Verdicts: FIXED = defects found and fixed in
+that pass; CLEAN = swept, no defect; APPENDED = archive row appended (the
+append-only archives record new phases, they do not rewrite old rows).
+
+  Doc                                            Pass 1 (r317)        Pass 2 (r318)                    Pass 3 (r319)
+  ---------------------------------------------  -------------------  -------------------------------  ---------------------------------
+  README.md                                      FIXED (4 findings)   FIXED (TQ band; counts re-tell)   CLEAN (unit sweep clean; nav map ok)
+  CHANGELOG.md                                   FIXED (2 paths)      CLEAN (era-dated 103.3 kept)      CLEAN (census clean; archive law)
+  docs/STATUS-arc.md                             CLEAN                CLEAN (103.4 re-told)             CLEAN
+  docs/PERFORMANCE-arc.md                        CLEAN                FIXED (matrix 9 rows; annex;      FIXED (9 tok/s sites: U-bar table,
+                                                                        provenance; TQ band; band          :623 draft/verify, :768 TQ-band
+                                                                        numbers verified vs :938)         parenthetical, :938 header,
+                                                                                                          :975/:981 prose)
+  docs/CONFIGURATION-arc.md                      FIXED (knob row;     FIXED (Step-2 count 23->24;        FIXED (3 tok/s sites: :175 decode
+                                                path)                  TQ band)                           role violation, :481, :639)
+  docs/TESTING-arc.md                            CLEAN (counts        FIXED (archive endpoint           CLEAN (counts re-tell 299/270 ->
+                                                re-told)              P6.38->P6.52; counts re-told)      300/271 this PR)
+  docs/MIGRATION-arc.md                          CLEAN                CLEAN (full re-read)              CLEAN
+  docs/PATCHES-arc.md                            FIXED (6 findings)   CLEAN (r317 fixes re-verified)    CLEAN
+  docs/MX-RESEARCH-arc.md                        CLEAN                CLEAN (103.4 + cite extension)     CLEAN
+  docs/envs.md                                    FIXED (5 findings)   CLEAN (full re-read)              CLEAN
+  docs/release_notes.md                          CLEAN                CLEAN (currency current)          CLEAN
+  docs/history/STATUS_HISTORY.md                 APPENDED (r317)      APPENDED (r318 coverage in        APPENDED (r319 coverage this PR;
+                                                                        P6.52 row)                        phase-ledger anchor green)
+  docs/history/PERFORMANCE_HISTORY.md             CLEAN                CLEAN (archive instruments)       CLEAN (the one tok/s-era row is a
+                                                                                                          banked-era row, byte-kept)
+  docs/history/CONFIGURATION_HISTORY.md           CLEAN                CLEAN (archive instruments)       CLEAN
+  docs/history/TESTING_HISTORY.md                FIXED (composite     APPENDED + GATED (P6.38-P6.52     CLEAN (r318 anchors green)
+                                                cite -> real dirs)     rows; check_currency r318 block)
+  docs/history/MIGRATION_HISTORY.md              CLEAN                APPENDED + GATED (P6.38-P6.52     CLEAN (r318 anchors green)
+                                                                        rows; check_currency r318 block)
+  docs/reports/README.md                         CLEAN                FIXED (P139_CERT32 title +         CLEAN (census; "2x" = the generator
+                                                                        provenance, generator-side)        family's uniform form, kept)
+  docs/reports/METHODOLOGY.md                    CLEAN                CLEAN (cert31 engine row = the     CLEAN
+                                                                        banks' measured identity)
+  docs/reports/qwen3.8-27b-fp8-k0.md             CLEAN                FIXED (band prose,                CLEAN (r293 132 ok at HEAD)
+                                                                        generator-side)
+  docs/reports/qwen3.8-27b-fp8-k3.md             CLEAN                FIXED (band prose,                CLEAN
+                                                                        generator-side)
+  docs/reports/qwen3.8-27b-mxfp4-k0.md           CLEAN                FIXED (band prose,                CLEAN
+                                                                        generator-side)
+  docs/reports/qwen3.8-27b-mxfp4-k3.md           CLEAN                FIXED (band prose,                CLEAN
+                                                                        generator-side)
+  docs/reports/qwen3.8-27b-mxfp8-k0.md           CLEAN                FIXED (band prose,                CLEAN
+                                                                        generator-side)
+  docs/reports/qwen3.8-27b-mxfp8-k3.md           CLEAN                FIXED (band prose,                CLEAN
+                                                                        generator-side)
+  docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md CLEAN                CLEAN (r315 ladders stand;          CLEAN
+                                                                        r293 20-row TQ trace)
+  docs/reports/gemma-4-31b-fp8.md                CLEAN                FIXED (band prose,                CLEAN
+                                                                        generator-side)
+  docs/reports/gemma-4-31b-mxfp4.md              CLEAN                FIXED (band prose,                CLEAN
+                                                                        generator-side)
+  docs/reports/gemma-4-31b-mxfp8.md              CLEAN                FIXED (band prose,                CLEAN
+                                                                        generator-side)
+  docs/reports/gemma-4-31b-kv-cache-dtype.md    CLEAN                CLEAN (r315 ladders stand)        CLEAN
+
+Three-pass totals: 29/29 docs swept by all three passes.
+  Pass 1: 12 defects found, 12 fixed (r317).
+  Pass 2: 5 content defects found, 5 fixed (r318) + the generator-side
+          band-prose class (18 lines, law-10 oracle) + the archive-freeze
+          closure (2 archives appended + gated).
+  Pass 3: 1 form defect found, fixed at 12 sites (r319: the t/s -> tok/s
+          unit drift in the hand docs -- vLLM's canonical unit, the one
+          the generator-owned reports already use throughout; two of the
+          twelve sites were decode-context role violations of the hand
+          docs' own prefill=t/s shorthand).  All other censused dimensions
+          green at HEAD: 0 trailing whitespace, 0 tabs, 0 blank runs,
+          0 prose double-spaces (108 census hits are bash-fence interior
+          alignment), 0 doubled words outside the banked 'Paris our our'
+          corruption-quote bytes, 0 typos, 0 bare URLs outside curl
+          commands in code fences, 0 "here" links, em-dash prose
+          convention uniform (2155 sites), certNN lowercase uniform
+          (110/111; the 1 is the P139_CERT32 gate token), evidence-count
+          claim sites live-derived green (check_currency), every fork doc
+          reachable from the README Documentation map with a descriptive
+          annotation.
+
+Diminishing-defect yields across the passes (12 -> 5 -> 1) are the
+directive working: each pass found a strictly smaller class, and the
+holding instruments (r293, reverify, census, the standing gates) now
+re-prove the whole corpus at every future HEAD.
