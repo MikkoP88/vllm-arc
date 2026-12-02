@@ -171,6 +171,25 @@ if [ -n "$ph" ]; then
   fi
 fi
 
+# 2026-12-02 (r323): the current-state doc joins the phase-anchor set.
+# STATUS-arc.md froze at the cert32 cut through TWO closed phases and
+# the whole P6.52 arc (zero P6.50/51/52 mentions) while its own
+# header claims cert32 currency and the Project-status section
+# presented P6.49 as the last delivery -- the same r306 freeze class
+# on the LIVING headline doc a reader checks first (the r318
+# content-truth pass could not catch it: every claim the doc made was
+# true against its artifacts; the defect is missing record, not false
+# value). A prose doc takes the prose anchor: the current phase
+# derived from the README claim must be MENTIONED in the doc. A
+# current-state doc current through phase N names phase N; a doc
+# frozen behind it does not.
+if [ -n "$ph" ]; then
+  if ! grep -qF "$ph" docs/STATUS-arc.md; then
+    echo "HIT [currency] docs/STATUS-arc.md: current phase $ph not mentioned (the current-state doc froze behind the README phase claim)"
+    fail=1
+  fi
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}

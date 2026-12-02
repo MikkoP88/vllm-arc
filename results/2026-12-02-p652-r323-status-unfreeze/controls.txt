@@ -1,0 +1,24 @@
+== negative control 1 (freeze direction): the r323-era STATUS-arc state (edits removed via targeted stash of docs/STATUS-arc.md only) ==
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+HIT [currency] docs/STATUS-arc.md: current phase P6.52 not mentioned (the current-state doc froze behind the README phase claim)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (rc=1)
+
+== negative control 2 (drift direction): README phase claim bumped P6.52 -> P6.53 ==
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+HIT [currency] docs/history/STATUS_HISTORY.md: missing phase-ledger header (STATUS_HISTORY)
+HIT [currency] docs/history/STATUS_HISTORY.md: missing phase-ledger row for P6.53
+HIT [currency] docs/history/TESTING_HISTORY.md: no row for phase P6.53 (the evidence index froze behind the README phase claim)
+HIT [currency] docs/history/MIGRATION_HISTORY.md: no row for phase P6.53 (the evidence index froze behind the README phase claim)
+HIT [currency] CHANGELOG.md: no entry heading for phase P6.53 (the changelog froze behind the README phase claim)
+HIT [currency] docs/STATUS-arc.md: current phase P6.53 not mentioned (the current-state doc froze behind the README phase claim)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (rc=1)
+
+== clean state (all anchors green) ==
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+rc=1
