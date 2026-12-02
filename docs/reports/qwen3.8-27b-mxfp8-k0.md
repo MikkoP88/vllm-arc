@@ -105,7 +105,7 @@ Solo speed spans **22.1–28.7 tok/s** (128K to 1K context); at concurrency 8 th
 
 <i>Per-user speed range: the band every deployment concurrency lands in — MXFP8, no MTP</i>
 
-*Interpretation:* at 128K a single user streams 22.3 tok/s while 3 requests share down to 9.4 tok/s (42% of solo); at 8K the spread is 19.0-28.6 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+*Interpretation:* at 128K the band tops at 22.3 tok/s for a single request while 3 requests share down to 9.4 tok/s (42% of the band top); at 8K the spread is 19.0-28.6 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
 
 ## Time to first token
 
@@ -143,7 +143,7 @@ Time from request submission to the first streamed token — the primary respons
 
 <i>TTFT range: single request (bottom) to worst user at max concurrency (top) — MXFP8, no MTP</i>
 
-*Interpretation:* at 128K the first token takes 98.6 solo but up to 297.0 for the worst user under 3 requests — 67% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+*Interpretation:* at 128K the first token takes 98.6 for a single request but up to 297.0 for the worst user under 3 requests — 67% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
 
 ## Capacity analysis
 

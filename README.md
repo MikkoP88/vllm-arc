@@ -86,7 +86,7 @@ full reports with charts and copyable configs:
 | Cell | Peak decode | Notes |
 |---|---|---|
 | qwen fp8 · MTP k3 | 93.8 tok/s @ 1K | the certified default lane |
-| qwen mxfp4-W4A16 · MTP k3 | 103.3 tok/s @ 8K | best online-quant lane |
+| qwen mxfp4-W4A16 · MTP k3 | 103.4 tok/s @ 8K | best online-quant lane |
 | qwen `--kv-cache-dtype mxfp4` · native · k3 | 65.2 tok/s @ 32K (n1) · 258.4 agg8 | the native MX-decode record, full five-face ITL 43.4→58.1 ms (2K→32K), same-ctx gap +8.2% vs the fp8 ctrl @2K (ctrl rows 40.1/40.0/40.4, r235); agg8 0.84× ctrl (r233/r236) |
 | gemma mxfp4-W4A16 | 38.0 tok/s @ 1K | +43 % vs gemma mxfp8 |
 | TTFT (qwen fp8 · MTP k3) | 3.76 s @ 8K | fresh-context, no caching; best-TTFT opt-in `CCL_SYCL_ALLREDUCE_FP8=1`: 3.27 s |
@@ -145,7 +145,9 @@ campaign faces of record. Full per-dtype guide:
 
 ¹ fp8 comparator as run in the dtype A/B (thr2048-profile face);
 true-default fp8 TTFT is 17.25/39.77 s — the honest TQ TTFT edge is
-−10…−16 %.
+**−7…−17 %** (per-preset, per-face derivation in the
+KV-cache-dtype guide: k8v4 −11.4/−17.0, 4bit −7.8/−14.5, k3v4
+−10.3/−15.1, 3bit −7.1/−10.1).
 
 For stall relief on the certified fp8 line the measured levers remain first
 choice: `ARC_MNBT=4096` or the p65 long-context profile — see "Optional
@@ -342,7 +344,7 @@ r272 law").
 
 - **`main` is linear and protected**: changes land as squash commits from per-item lanes (`feat/arc-pNN-*`); direct pushes, force pushes, and deletions are blocked; PRs are required.
 - **Certified releases are annotated tags** pointing at the certified `main` commit — current: `rel/v0.30.0-b70-cert32` (fork_sha 39302ee1: the r299 fp8-KV continuation override — `vllm_gaudi/xpu/patches/fp8_cont.py` + `vllm_gaudi/xpu/platform.py` routing fp8-KV to `Fp8ContAttentionBackend` ONLY under `ARC_FP8_CONT=1` (default = pristine wheel routing = cert31 behavior byte-for-byte); TTFT −23.3 % at 131072, prefill quadratic b ratio 0.55; the r301 twelve-leg battery on the cut image, its single fpc T1 flag classified KNOWN-CLASS on the r303 census and dispositioned by the r304 amended replay: `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`; evidence `results/2026-11-30-p649-r296-burst-analysis/` + `results/2026-11-30-p649-r298-kernel-probe/` + `results/2026-12-01-p649-r299-fp8cont/` + `results/2026-12-01-p649-cert32-battery-r301/` + `results/2026-12-01-p649-r303-t1census/` + `results/2026-12-01-p649-r304-amended-replay/`). The full tag lineage — every cert's content, wheel deltas, validation legs, and supersession notes — lives in [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md). The Docker image embeds the fork SHA in `/etc/vllm-arc/IMAGE_MANIFEST` for A/B verification.
-- **Evidence is in-tree**: every validation leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT + raw outputs) — **298 evidence dirs, 269 VERDICTs of record**, P0 through P6.52.
+- **Evidence is in-tree**: every validation leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT + raw outputs) — **299 evidence dirs, 270 VERDICTs of record**, P0 through P6.52.
 - **No secrets or real host addresses in-tree (publishing-hygiene law)**: tracked == pushable, so credentials, rig/host addresses, and private identities never enter tracked files; banked logs carry redacted host addresses (each banking-time scrub documented in its `results/REDACTION-*.md` note). `tools/leak_sweep.sh` must exit 0 before every push.
 - The `feat/arc-*` branches are kept deliberately: squash-merging leaves the per-item development history nowhere else.
 

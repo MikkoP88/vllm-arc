@@ -34,7 +34,7 @@ and never mix into current-record tables (comparator law).
 | Layer | Identity |
 |---|---|
 | Hardware | dual Intel Arc Pro B70 (BMG-G31, 32 GB each — 31.89 GiB visible), TP2, both cards on one CPU socket (`ZE_AFFINITY_MASK=0,1` exposes both device indices) |
-| Engine image | **current**: `vllm-arc:v0.30.0-b70-cert32` — tag `rel/v0.30.0-b70-cert32` (arc7mx build34 — the r245a page-128 wheel, `vllm_xpu_kernels-0.1.14.1+arc7mx`, the installed `.so` md5s asserted in-image; full pin inventory in `external_patches/wheels.pins.md5` + the per-cert CHANGELOG entries; content detail: the "Current certified image" section below). The decode-posture best on this image: **qwen mxfp4-W4A16 + MTP k3 = 103.3 tok/s @ 8K** (per-config reports: `docs/reports/`). **Record provenance**: the record numbers below are measured natively on the certified image lineage under the certified probabilistic posture (per-cert gate proofs: [`../CHANGELOG.md`](../CHANGELOG.md)) |
+| Engine image | **current**: `vllm-arc:v0.30.0-b70-cert32` — tag `rel/v0.30.0-b70-cert32` (arc7mx build34 — the r245a page-128 wheel, `vllm_xpu_kernels-0.1.14.1+arc7mx`, the installed `.so` md5s asserted in-image; full pin inventory in `external_patches/wheels.pins.md5` + the per-cert CHANGELOG entries; content detail: the "Current certified image" section below). The decode-posture best on this image: **qwen mxfp4-W4A16 + MTP k3 = 103.4 tok/s @ 8K** (per-config reports: `docs/reports/`). **Record provenance**: the record numbers below are measured natively on the certified image lineage under the certified probabilistic posture (per-cert gate proofs: [`../CHANGELOG.md`](../CHANGELOG.md)) |
 | Wheels | md5-pinned at build (`tools/wheel_guard.sh`, 4 pins: vllm/triton/vxk/lmcache 0.5.6+arc1) |
 | Serve line | the certified 25-var env chain + CLI ([`CONFIGURATION-arc.md`](CONFIGURATION-arc.md)): MTP k3 **+ probabilistic drafting (the certified default)**, `mode:none`, FULL_DECODE_ONLY graphs (85 capture sizes, 1–320), MNBT 8192, LMCacheConnectorV1 `kv_both` |
 | Record campaigns | prob-lane record: 5 fresh boots (comprehensive + family + no-spec A/B + default-path + greedy opt-out validation) — `results/2026-11-03-p617a-probcert/`; greedy-lane family baseline — `results/2026-10-31-p70-r70-cert4-comprehensive/` |
@@ -252,33 +252,44 @@ The per-config reports (full data + copyable configs + line charts:
 campaign's close-out; the matrix below is the
 certified per-config record (solo streaming, per-tag seeded unique
 prompts — every face a cold prefill — 600 out tokens, `ignore_eos`).
-Banks: `results/2026-11-10-p637-reports/` (61 faces, 0 tracebacks,
-0 timeouts) +
-`results/2026-11-24-p647-r240-reports/` (the solo-face
-battery).
+Current-generation banks (cert31 completion battery — the reports'
+five-rung solo ladders + the concurrency grids):
+`results/2026-11-29-p649-r287-complete/` (the solo gold + warm
+faces, every lane) +
+`results/2026-11-30-p649-r288-conc-gemma/` +
+`results/2026-11-30-p649-r290-conc-qwen/`. Earlier report
+generations: `results/2026-11-10-p637-reports/` (61 faces, 0
+tracebacks, 0 timeouts) + `results/2026-11-24-p647-r240-reports/`
+(the r240a solo-face battery).
 
 | config (qwen3.8-27b) | MTP | peak decode | 8K decode | 128K TTFT / decode |
 |---|---|---|---|---|
-| fp8 checkpoint (incumbent) | k3 | 93.8 @ 1K | 93.3 | 106.2 s / 74.5 |
-| fp8 checkpoint | none | 34.0 @ 1K | 33.4 | 101.7 s / 24.8 |
-| online mxfp8 | k3 | 81.1 @ 8K/32K | 81.1 | 110.7 s / 68.8 |
-| online mxfp8 | none | 28.7 @ 1K | 28.6 | 106.6 s / 22.1 |
-| online mxfp4-W4A16 | k3 | **103.3 @ 8K** | 103.3 | 111.2 s / 80.9 |
-| online mxfp4-W4A16 | none | 36.9 @ 1K | 36.8 | 106.8 s / 26.6 |
+| fp8 checkpoint (incumbent) | k3 | 93.8 @ 1K | 93.0 | 105.7 s / 74.4 |
+| fp8 checkpoint | none | 33.9 @ 1K | 33.4 | 101.5 s / 24.8 |
+| online mxfp8 | k3 | 81.1 @ 32K | 80.2 | 110.6 s / 68.7 |
+| online mxfp8 | none | 28.7 @ 1K | 28.6 | 106.4 s / 22.1 |
+| online mxfp4-W4A16 | k3 | **103.4 @ 8K** | 103.4 | 110.9 s / 79.8 |
+| online mxfp4-W4A16 | none | 36.9 @ 1K | 36.8 | 106.6 s / 26.6 |
 
 | config (gemma-4-31b, maxlen 40960) | peak decode | 8K decode | 32K TTFT / decode |
 |---|---|---|---|
-| online fp8 | 27.0 @ 1K | 26.6 | 21.8 s / 25.4 |
-| online mxfp8 | 26.5 @ 1K | 26.1 | 22.0 s / 24.9 |
-| online mxfp4-W4A16 | **38.0 @ 1K** | 37.2 | 22.3 s / 34.9 |
+| online fp8 | 27.0 @ 1K | 26.6 | 21.7 s / 25.4 |
+| online mxfp8 | 26.5 @ 1K | 26.1 | 21.9 s / 24.9 |
+| online mxfp4-W4A16 | **38.0 @ 1K** | 37.2 | 22.2 s / 34.9 |
+
+The gemma annex rungs (the completion battery's annex boots, same
+image + posture; per-lane tables in
+[`docs/reports/`](reports/README.md)): fp8 64K TTFT 60.3 s / decode
+24.1 tok/s; mxfp8 64K 60.7 s / 23.7; mxfp4-W4A16 64K 64.5 s / 32.3
+and 128K 175.5 s / 28.4 (the 131072-maxlen lane).
 
 Temperature sweep (qwen fp8 k3 @ 8K, the MTP-acceptance view): decode
 94.4 tok/s at t0.0 → 72.5 at t1.0 (−23%; tok/step 3.85 → 3.00) with
 TTFT flat 3.48–3.53 s — the speedup source is draft acceptance only,
 per the probabilistic-drafting record.
-KV-cache dtype comparison (qwen fp8 k3): `fp8_e4m3` incumbent 93.3
+KV-cache dtype comparison (qwen fp8 k3): `fp8_e4m3` incumbent 93.0
 (8K) / 91.4 (32K) vs `fp8` 94.4 / 91.1 (statistically identical) and
-`auto` (fp16 KV) 95.5 / 92.2 — but `auto` refuses at the certified
+`auto` (fp16 KV) 95.6 / 92.3 — but `auto` refuses at the certified
 `max_model_len=262144` (8.73 GiB KV needed > 6.78 GiB available;
 measured at 131072 instead) and `fp8_e5m2` refuses outright (the
 esimd FA2 backend has no e5m2 KV path on Xe2). Report:
@@ -752,8 +763,10 @@ legs in the same tree.
 **What improves (dtype-wide):** KV capacity 1.55× → 2.0–3.7× max
 concurrency at the same 6.92 GiB pool; U32k/U64k TTFT −30…−35 % vs the
 thr2048-profile fp8 comparator (¹) — vs **true-default fp8 solo U-bars
-the gain is −10…−16 %** (probes; the true-default fp8 solo
-prefill is the slowest of the family, 1623 t/s U64k); t0 greedy
+the gain is −7…−17 %** (per-preset, per-face: k8v4 −11.4/−17.0, 4bit
+−7.8/−14.5, k3v4 −10.3/−15.1, 3bit −7.1/−10.1; probes — the
+true-default fp8 solo prefill is the slowest of the family, 1623 t/s
+U64k); t0 greedy
 throughput in-family or better (294–303 agg across presets); at equal
 posture, bystander prefill stalls (see ¹).
 

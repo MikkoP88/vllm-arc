@@ -34,7 +34,7 @@ kernel bytes — + the r278 windowed-Triton delta).
 
 | lever | existence | Xe2 mapping | disposition |
 |---|---|---|---|
-| **mxfp4-W4A16, group-32 E8M0** | fork C-ext `fp4_gemm_w4a16` (onednn; arc4 wheel lineage) | bf16 activations, packed f4 weights, e8m0 group-32 weight scales on the `int4_gemm_w4a16` decomposition route | **CERTIFIED** — best online-quant lane: qwen mx4-W4A16 + k3 = 103.3 tok/s @ 8K, edge widens with context (`ARC_MXFP4_MODE=w4a16`; `results/2026-11-24-p647-r240-reports/`) |
+| **mxfp4-W4A16, group-32 E8M0** | fork C-ext `fp4_gemm_w4a16` (onednn; arc4 wheel lineage) | bf16 activations, packed f4 weights, e8m0 group-32 weight scales on the `int4_gemm_w4a16` decomposition route | **CERTIFIED** — best online-quant lane: qwen mx4-W4A16 + k3 = 103.4 tok/s @ 8K, edge widens with context (`ARC_MXFP4_MODE=w4a16`; `results/2026-11-29-p649-r287-complete/`, superseding the r240a solo battery `results/2026-11-24-p647-r240-reports/`) |
 | mxfp4-W4A4 (joint dtypes) | stock `XPUMxFp4LinearKernel` + `_xpu_C.fp4_gemm` | per-call activation quant to mxfp4 group-32 then joint-dtypes gemm | **closed (measured inferior)** — the p630 FIX-P reroute exists precisely to skip the per-call activation quant; shape-dependent gemm losses (`results/2026-11-08-p630-mxfp4-perf/`) |
 | mxfp8-W8A16 | torch `float8_e4m3fn` + conversion | no weight savings vs fp8, bf16-activation tax | **closed (measured dud)** — ≈ baseline decode (`results/2026-11-08-p631-mxfp8-w8a16/`, decomposition `results/2026-11-10-p635-telemetry/vmatrix/`) |
 | checkpoint-fp8 | certified incumbent path | native lane | **CERTIFIED** — the perf default |
