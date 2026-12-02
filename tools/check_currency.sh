@@ -148,6 +148,29 @@ if [ -n "$ph" ]; then
   done
 fi
 
+# 2026-12-02 (r322): the changelog joins the phase-anchor set -- the
+# LAST ungated member of the r306 freeze class. CHANGELOG.md froze at
+# the cert32 cut with its only phase entry P6.49 while the ledger moved
+# on: P6.50/P6.51 (phase 4 closed EMPTY, phase 5 arithmetically closed,
+# r289-r292) and P6.52 (fourteen close-out increments, r308-r321) had
+# zero mentions -- while its own header promises "Every certified
+# release and closed phase, newest first" and the README map claims
+# "per-cert and per-phase entries", so a frozen changelog is a false
+# claim on main. Same derivation as r313/r318 (the README phase
+# claim); the entry pattern covers every heading form the changelog
+# conventions produce: a phase entry ("## P6.NN ..."), a fold
+# ("## P6.NN/P6.MM ..."), and the cert/leg heading forms that embed
+# the phase ("## rel/... -- P6.NN: ...", "## rNNN -- P6.NN: ...").
+# The [^0-9] boundary is byte-safe against phase-number prefix
+# collisions ("P6.5" never matches "P6.52": the next byte is a digit).
+if [ -n "$ph" ]; then
+  ph_re=$(printf '%s' "$ph" | sed 's/[.]/\\./g')
+  if ! grep -qE "^## .*${ph_re}([^0-9]|$)" CHANGELOG.md; then
+    echo "HIT [currency] CHANGELOG.md: no entry heading for phase $ph (the changelog froze behind the README phase claim)"
+    fail=1
+  fi
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}

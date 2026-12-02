@@ -1,0 +1,17 @@
+== negative control 1 (freeze direction): the r322-era changelog state (entries removed via targeted stash of CHANGELOG.md only -- the ledger and both archives keep their rows) ==
+HIT [currency] CHANGELOG.md: no entry heading for phase P6.52 (the changelog froze behind the README phase claim)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (rc=1)
+
+== negative control 2 (drift direction): README phase claim bumped P6.52 -> P6.53 ==
+HIT [currency] docs/history/STATUS_HISTORY.md: missing phase-ledger header (STATUS_HISTORY)
+HIT [currency] docs/history/STATUS_HISTORY.md: missing phase-ledger row for P6.53
+HIT [currency] docs/history/TESTING_HISTORY.md: no row for phase P6.53 (the evidence index froze behind the README phase claim)
+HIT [currency] docs/history/MIGRATION_HISTORY.md: no row for phase P6.53 (the evidence index froze behind the README phase claim)
+HIT [currency] CHANGELOG.md: no entry heading for phase P6.53 (the changelog froze behind the README phase claim)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (rc=1)
+
+== clean state (all anchors green) ==
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+rc=0

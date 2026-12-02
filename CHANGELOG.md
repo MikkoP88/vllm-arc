@@ -12,6 +12,90 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE (r308–r321) (2026-12-01…12-02)
+
+The docs/truth arc that followed the cert32 cut — no engine or image
+bytes; every increment is a docs, gate, or tooling landing with its
+own PR, bank, and VERDICT:
+
+- **r308/b** — the r293 truth-instrument regression fixed + the cert32
+  override section ported generator-side (three byte-diff oracles, the
+  vacuous-Oracle-C disclosure).
+  `results/2026-12-01-p649-r308-truthfix/`
+- **r309–r314** — the ungated-drift class closed to ZERO members: the
+  TESTING-arc 64K prescription un-drifted (r309); the evidence counts
+  gated (r310) and the superseded-cert archive row gated (r311); the
+  deep README/docs sweep (r312: 8 stale current-claims fixed, the doc
+  map completed, the docs/reports corpus proven real/valid/complete by
+  three instruments); the phase-ledger member gated (r313) and the
+  derivation hardened against its own vacuity states (r314, both
+  directions control-proven). `results/2026-12-01-p652-r312-docsweep/`
+- **r315** — the docs/reports KV-ladder completion: the qwen/gemma
+  kv-dtype tables + the TurboQuant tables + the capacity columns + the
+  six charts extended from the hardcoded 2-rung snapshot to every
+  banked certified rung (14→26 / 12→21 / 8→20 rows) under the per-lane
+  ladder law; twelve false/stale prose claims fixed, the MX speed band
+  0.42–0.89× and pool band 0.97–1.81× now DERIVED from the rendered
+  banks; law-10 oracle 213/213 byte-clean, r293 132 ok / 0 FAIL.
+  `results/2026-12-02-p652-r315-kvladders/`
+- **r316** — the build-tutorial/dependency-validity sweep: the
+  README's cert28-era build28 wheel identity corrected to the
+  certified build34 page-128 wheel at both claim sites; the quickstart
+  serve block restored to byte-identity with the canonical
+  CONFIGURATION Step-2 block; the cert32-delta path forms made
+  resolvable at all 8 user-facing claim sites.
+  `results/2026-12-02-p652-r316-tutorial-deps/`
+- **r317/r318/r319 — the owner's three-pass total-document re-sweep
+  COMPLETE** (every document and document content re-swept at least
+  three times): pass 1 mechanical truth (r317: twelve defects — the
+  lmc_mx_boot_gate census hole, the missing knob rows, the naming-map
+  false counts, the fp8_cont section promotion, the repaired cites,
+  the bare-path forms); pass 2 content-truth re-read (r318: five
+  defects — the Step-2 export count, the TQ TTFT-edge band
+  −10…−16 % → −7…−17 % at all three duplicate-claim sites, the
+  archive-coverage endpoint; the report band-prose class fixed
+  generator-side under the three-sided law-10 oracle; the r306
+  archive-freeze class closed at TESTING_HISTORY + MIGRATION_HISTORY
+  and gated); pass 3 form/best-practice (r319: the t/s → tok/s unit
+  drift at 12 sites; the final 29-doc × 3-pass completion ledger;
+  per-pass defect totals 12 → 5 → 1).
+  `results/2026-12-02-p652-r317-docsweep-pass1/`,
+  `results/2026-12-02-p652-r318-docsweep-pass2/`,
+  `results/2026-12-02-p652-r319-docsweep-pass3/`
+- **r320/r321** — the three-pass holding instruments land as repo
+  tools (`tools/ar/r318_reverify.py` + `tools/ar/r319_form_census.py`,
+  byte-proven against their banked outputs, lint-clean under the
+  pinned ruff 0.11.7 face) and join the testing doc's Evidence-layout
+  section; all three corpus-truth instruments re-proven green at
+  HEAD. `results/2026-12-02-p652-r320-holding-instruments/`,
+  `results/2026-12-02-p652-r321-instruments-doc/`
+
+Standing state: the arc rests — the improvement map is
+measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
+held by the standing gates (check_currency's live anchors,
+validate_docs, r293, the committed instruments).
+
+## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
+
+- **Phase 4 (the MTP-acceptance × KV-K precision hybrid lane) CLOSED
+  EMPTY** — the analysis leg (r289) framed the pool-vs-acceptance
+  tradeoff and the decisive acceptance probe (r291) measured it: V
+  byte-identical at every n1 face, K byte-identical at the cleanest
+  face — the hybrid lever (K at fp8 + V at e2m1) measures EMPTY, and
+  mxfp4 KV is dominant at every measured operating point. No engine
+  bytes.
+- **Phase 5 (the W4A8 activation lane) ARITHMETICALLY CLOSED on Xe2**
+  — r292 pinned the W4A8 custom-kernel ceiling rate-free at ≤ 0.78 %
+  decode / exactly 0 prefill against a strictly-positive conversion
+  tax.
+- No engine or image bytes from either phase — cert32 was triggered by
+  the P6.49 improvement arc (the fp8-KV continuation override)
+  instead.
+
+`results/2026-11-30-p650-r289-accept-analysis/`,
+`results/2026-11-30-p650-r291-accept-probe/`,
+`results/2026-11-30-p650-r292-w4a8-analysis/`
+
 ## P6.49 — the reports-completion law CLOSED: the full docs/reports surface re-measured on cert31 and regenerated from the banks (2026-11-30)
 
 The owner's law (2026-11-29): every `docs/reports/` test up to date on
