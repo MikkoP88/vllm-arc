@@ -11,11 +11,10 @@ scope** (fork law: the `vllm_gaudi/xpu/` lane), its **disposition**
 (closed / certified / open candidate), and the **evidence pointer**.
 
 This is the P-E deliverable (plan phase order: P-A..P-D closed →
-P-E → the cert29 cut). Ranked open candidates feed the improvement
+P-E). Ranked open candidates feed the improvement
 loop (§5); everything else is dispositioned with a measured or
-structural reason. Currency: cert32 (the build34 wheel lineage —
-inherited verbatim from cert31, cert32 changes zero wheel/engine-
-kernel bytes — + the r278 windowed-Triton delta).
+structural reason. Currency: cert32 (the build34 wheel lineage + the r278 windowed-Triton
+delta; the current release changes zero wheel/engine-kernel bytes).
 
 ## 1. Pinned-stack surface (r247 census)
 
@@ -72,10 +71,10 @@ That asymmetry defines the whole mixed-lane space:
 ## 5. Ranked open candidates (feeds the improvement loop)
 
 The P-I improve phase (2026-11-26) dispositioned all three ranked
-candidates — **no open candidate remains pre-cert29**:
+candidates — **no open candidate remains**:
 
 1. **mxfp4-W4A8 weights lane — CLOSED-DOMINATED at P-I r252**: the
-   first e2e measurement (cert28, the r240 q43 record lane — online
+   first e2e measurement (the r240 q43 record lane — online
    mxfp4 of the base checkpoint, spec3, graphs, KV fp8_e4m3), one
    boot per mode, both legs op-presence-gated on the "probe
    ACTIVE"/"reroute ACTIVE" serve line, erraudit clean, POOL
@@ -107,7 +106,7 @@ candidates — **no open candidate remains pre-cert29**:
    both arcs closed measured-negative (cert32 later came from
    P6.49, the fp8-KV continuation override, not from these lanes).
    `results/2026-11-30-p650-r292-w4a8-analysis/`.
-2. per-channel E8M0 / per-head KV scales — open (LOW), post-cert29:
+2. per-channel E8M0 / per-head KV scales — open (LOW):
    scale bytes are 3–6 % of payload (the r251 group-capacity law),
    so the ceiling is a few percent; offline-oracle first.
 3. group-64 E8M0 — closed DEFERRED at r251 with the band measured:
@@ -117,22 +116,22 @@ candidates — **no open candidate remains pre-cert29**:
    acceptance-free operand; weights side vendor-locked (PWAL
    [k/32, n], OCP MX block); capacity +2.0 % on the champion lane
    with no pool-binding target face, and the wiring surface is
-   exactly the P-H2-validated interop code cert29 freezes. Reopen on
+   exactly the P-H2-validated interop code the current release freezes. Reopen on
    any qwen pool-binding face; the band is the enabling evidence.
    `results/2026-11-26-p647-pi-r251-group64-band/`.
 4. k4v8 — closed dominated at r250: byte-identical to mxk8v4 at
    every D while paying the twice-convicted e2m1 K on the only axis
    that gates; see §6.
 
-Post-cert29 rungs by default (§10 gates first); nothing here blocked
-the cert29 cut — every blocking issue was closed (P-C kernel, P-D
+Rungs run §10-gates-first by default; every issue that once gated the
+release cut was closed (P-C kernel, P-D
 gate) and the improvement phase completed.
 
 ## 6. Closed channels (with the reason)
 
 - mxfp4-W4A8 weights lane (P-I r252, 2026-11-26): dominated by the
   certified W4A16 record lane at every face — the first e2e
-  measurement (cert28, r240 record lane, one boot per mode,
+  measurement (the r240 record lane, one boot per mode,
   op-presence-gated): −34–44 % per-user decode TPS, +76–80 % solo
   ITL, +37–88 % TTFT; acceptance parity (no compensating gain —
   e4m3 acts are informationally a subset of the bf16 acts). The
@@ -145,8 +144,8 @@ gate) and the improvement phase completed.
   mxk8v4 — slot bytes are symmetric in the K/V width mix, so k4v8 is
   byte-identical at every D (200/400/800 B at 128/256/512 — the
   r247 lever map's "K-half capacity" framing was the slip); it pays
-  the twice-convicted e2m1 K (r238 acceptance −10%/step; cert24
-  gate run1: the one REAL quality-limit failure, essay REP-LOOP
+  the twice-convicted e2m1 K (r238 acceptance −10%/step; the first
+  gate conviction: the one REAL quality-limit failure, essay REP-LOOP
   under churn) on the only axis that gates, to upgrade the operand
   two batteries measured quality-free (e2m1 V: r238 sub-noise, r245
   full grid). Zero rig time — banked evidence + arithmetic.

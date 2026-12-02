@@ -12,9 +12,9 @@ baked wheel `vllm_xpu_kernels-0.1.14.1+arc7mx` (build34) with
 in-image-asserted `.so` pins — `libattn_kernels_xe_2`
 `c20ca75550f29513a0f73b70ebb1243a`, `_vllm_fa2_C.abi3.so`
 `046e915ebce0eb33a37832377f8c2aed`, `libmqa_logits`
-`190e261edc79b3b497d8d8e801e65757` — the cert32 wheel pins are
-inherited VERBATIM from cert31 (the delta is the two-file
-`vllm_gaudi` r299 override, zero wheel/engine-kernel bytes).
+`190e261edc79b3b497d8d8e801e65757` — the current certified wheel pins
+(the release's only delta is the two-file `vllm_gaudi` r299 override,
+zero wheel/engine-kernel bytes).
 
 Companion docs: [`CONFIGURATION-arc.md`](CONFIGURATION-arc.md) (every knob
 and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
@@ -60,7 +60,7 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
 - **Provenance**: in-house (P2).
 - **Knob**: always-on (safety class, no opt-out).
 - **Evidence**: `results/2026-10-28-p2-*` (defect-b reproduction + fix A/B).
-- **Cert**: cert5-era; in every image since. **Status: ACTIVE, safety-critical.**
+- **Cert**: **cert32** — in the current certified release (in every image since introduction). **Status: ACTIVE, safety-critical.**
 
 ### `speculator_full_capture.py` — PIECEWISE→FULL graph coercion
 - **Purpose**: v1's default `FULL_AND_PIECEWISE` compilation mode hands the
@@ -69,7 +69,7 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
 - **Provenance**: in-house (defect-a family, P2).
 - **Knob**: always-on.
 - **Evidence**: `results/2026-10-28-p2-*` (defect-a reproduction).
-- **Cert**: cert5-era. **Status: ACTIVE, safety-critical.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE, safety-critical.**
 
 ### `first_request_warmup.py` — first-request warmup interlock
 - **Purpose**: with XPU graphs the boot reports healthy without ever
@@ -79,7 +79,7 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
 - **Provenance**: in-house (lane W, r16/r17).
 - **Knob**: always-on.
 - **Evidence**: `results/2026-10-28-p2-graph-p12b-r16-kwcapture/`.
-- **Cert**: cert5-era. **Status: ACTIVE.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE.**
 
 ### `gdn_metadata_fastpath.py` — GDN attention-metadata fast path
 - **Purpose**: steady decode/spec-decode GDN metadata builds without
@@ -89,7 +89,7 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
 - **Knob**: always-on.
 - **Evidence**: `results/2026-10-28-p2-*` (r19–r21b step decomposition,
   r22a A/B).
-- **Cert**: cert5-era. **Status: ACTIVE.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE.**
 
 ### `fp8_block_w8a16.py` — block-fp8 linear → `fp8_gemm_w8a16`
 - **Purpose**: the fp8-checkpoint lane's block-quantized linears serve as
@@ -99,7 +99,7 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
 - **Knob**: always-on for the fp8-checkpoint lane.
 - **Evidence**: `results/2026-10-29-p4-r40-forward-gemm-capture/`
   (same-silicon two-image microbench at the six per-rank TP2 projections).
-- **Cert**: cert6-era. **Status: ACTIVE (the certified incumbent lane).**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE (the certified incumbent lane).**
 
 ### `step_trace.py` — per-step host timeline (diagnostic)
 - **Purpose**: engine-side per-step host timeline for the prefill
@@ -119,7 +119,7 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
 - **Evidence**: `results/2026-11-05-p622-*`.
 - **Cert**: —. **Status: ACTIVE tooling, silent-off.**
 
-### `mxfp4_w4a16.py` — online MXFP4 → `fp4_gemm_w4a16` (cert20)
+### `mxfp4_w4a16.py` — online MXFP4 → `fp4_gemm_w4a16`
 - **Purpose**: online `--quantization mxfp4` on a BASE bf16 checkpoint
   reroutes standard linears to the arc4 wheel's W4A16 op (bf16 acts × f4
   weights, group-32 e8m0 scales, oneDNN weight-decomposition GEMM) —
@@ -134,9 +134,9 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
   control; enabled by the `ARC_QUANT=mxfp4` posture.
 - **Evidence**: `results/2026-11-08-p630-mxfp4-perf/` (r116–r120d chain
   + r121 gate).
-- **Cert**: **cert20**. **Status: ACTIVE — the superior online lane.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE — the superior online lane.**
 
-### `mxfp8_w8a16.py` — online MXFP8 → `fp8_gemm_w8a16_mxfp8` (cert21)
+### `mxfp8_w8a16.py` — online MXFP8 → `fp8_gemm_w8a16_mxfp8`
 - **Purpose**: the same act-quant elimination for the 8-bit online lane
   (bf16 acts × f8 weights, weight-side group scales). 1.37–1.85× over
   stock W8A8 — but below fp8-checkpoint and mxfp4 on every axis; kept as
@@ -144,9 +144,9 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
 - **Provenance**: in-house (P6.31; arc5 wheel).
 - **Knob**: `ARC_MXFP8_MODE` = `w8a16` (default) / `w8a8` control.
 - **Evidence**: `results/2026-11-08-p631-mxfp8-w8a16/` (r122–r125).
-- **Cert**: **cert21**. **Status: ACTIVE, deprecated for decode.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE, deprecated for decode.**
 
-### `skinny_m.py` — skinny-M decode GEMM reroute (cert22, banked OFF)
+### `skinny_m.py` — skinny-M decode GEMM reroute (banked OFF)
 - **Purpose**: M≤8 decode GEMMs to the arc6 wheel's GEMV-regime kernels
   (register dequant, fixed-order split-K). Eager-kbench wins did not
   survive graph replay (stock oneDNN runs 420–680 GB/s device-side
@@ -157,10 +157,10 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
 - **Knob**: `ARC_SKINNY_M` = `on` (opt-in per-lane M caps) / unset-off.
 - **Evidence**: `results/2026-11-08-p633-skinny-m/` (r126 correctness,
   r127 five-leg falsification, r127g2 cert leg).
-- **Cert**: **cert22** (behaviorally ≡ cert21 at serve).
+- **Cert**: **cert32** — in the current certified release (behaviorally ≡ the W8A16 lane at serve).
   **Status: IN-TREE, DEFAULT OFF.**
 
-### `graph_exec_doublebuffer.py` — XPU graph-exec double-buffer (cert23)
+### `graph_exec_doublebuffer.py` — XPU graph-exec double-buffer
 - **Purpose**: torch 2.13 `XPUGraph.replay()` on the SAME exec object
   blocks the host until that exec's prior launch retires (13.96 ms
   same-graph in-flight vs 8–12 µs alternating). Captures every graph ×2
@@ -171,9 +171,9 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
   kill-switch (dboff proven in-gate).
 - **Evidence**: `results/2026-11-10-p635-telemetry/` (leg J replay max
   24 → 0.37 ms; r135b control).
-- **Cert**: **cert23**. **Status: ACTIVE — costless hygiene fix.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE — costless hygiene fix.**
 
-## The MX KV lane — `vllm_gaudi/xpu/patches/mx_kv/` (cert24 → cert31)
+## The MX KV lane — `vllm_gaudi/xpu/patches/mx_kv/` (the certified lane in the current release)
 
 The MX KV decode lane (P6.47, 2026-11-11+): MX (OCP
 microscaling) `--kv-cache-dtype {mxfp4, mxfp8, mxk8v4}` KV caches at
@@ -200,8 +200,8 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   native decode.
 - **Evidence**: `results/2026-11-11-p647-r148-mxkv-admission/` (first
   end-to-end admission), `results/2026-11-12-p647-cert24-gate/`.
-- **Cert**: **cert24**. **Status: ACTIVE — the certified MX KV lane,
-  current form cert31 (build34 page-128 wheel + the r278
+- **Cert**: **cert32** — in the current certified release. **Status:
+  ACTIVE — the certified MX KV lane (build34 page-128 wheel + the r278
   windowed-Triton delta; certified on both models).**
 
 ### `mx_kv/mx_layout.py` — slot layout + pool arithmetic
@@ -255,11 +255,11 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   `results/2026-11-29-p647-r277-prefill/` +
   `results/2026-11-29-p647-r278-fix/` +
   `results/2026-11-29-p647-cert31-battery-r280/`.
-- **Status: ACTIVE — carries the flash window law `WINDOW` since
-  cert31 (the r278 fix: the native windowed kernel birthed nan from
-  all-finite inputs, so BOTH windowed engine sites reroute here with
-  `sliding_window=`); the qwen MX postures route native since cert27
-  (the native bridge keeps the non-windowed verify-batch rows).**
+- **Status: ACTIVE — carries the flash window law `WINDOW` (the r278
+  fix: the native windowed kernel birthed nan from all-finite inputs,
+  so BOTH windowed engine sites reroute here with `sliding_window=`);
+  the qwen MX postures route native (the native bridge keeps the
+  non-windowed verify-batch rows).**
 
 ### `mx_kv/mx_dequant.py` — whole-cache dequant (continuation prefill)
 - **Purpose**: bulk-dequant the cached prefix into dense fp16 K/V then
@@ -280,7 +280,7 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   missing/old wheel fails LOUD (no silent fallback in A/B legs);
   capture-time telemetry buckets (fmt, rows, max_seqlen_k, bt width).
 - **Knob**: `ARC_MXKV_NATIVE=1` (default-off; the certified qwen MX
-  posture sets it — cert27 battery: all three lanes native PASS).
+  posture sets it — all three lanes native PASS in the battery of record).
 - **Evidence**: `results/2026-11-20-p647-r198-arc7mx-offline/`
   (offline correctness), the r212 e2e chain from
   `results/2026-11-21-p647-arc7-r212a-dispatch-e2e/` onward,
@@ -291,8 +291,8 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   `results/2026-11-29-p647-cert31-battery-r280/` (both models GREEN;
   the windowed rows reroute to the Triton base since the r278 fix,
   this bridge keeps the non-windowed rows).
-- **Cert**: **cert27** (qwen postures; page-128 gemma geometry since
-  cert29). **Status: ACTIVE.**
+- **Cert**: **cert32** — in the current certified release (qwen
+  postures; gemma page-128 geometry). **Status: ACTIVE.**
 
 ### Admission modules + platform routing (P6.47 leg B)
 - **`patches/mx_dtype_map.py`** (exec-hook on `vllm.utils.torch_utils`):
@@ -336,12 +336,11 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   `results/2026-11-26-p647-ph4-r253-gate-flip/` (15/15: interop-live
   pass-through ×3 dtypes, stock-adapter refusal ×3 + the legacy
   surface, bypass, scope, lawful lane, idempotence).
-- **Cert**: **cert29** (the P-H4 capstone rode the cert29 content
-  commit). **Status: ACTIVE.**
+- **Cert**: **cert32** — in the current certified release. **Status: ACTIVE.**
 
 ### Posture notes (serve-script level)
 - MX lane postures run LMCache-free (the certified posture). The r168
-  e2m1-V × LMCache garble was root-caused and fixed at cert29 (the
+  e2m1-V × LMCache garble was root-caused and fixed (the
   P-H2 packed-row interop fix — byte-true for the target model), and
   the P-H4 boot gate is posture-aware: LMC × MX is allowed only with
   the interop marker live (`ARC_LMC_MX_INTEROP` → `gate=interop-live`
@@ -353,17 +352,12 @@ is chosen per posture through the platform's `get_attn_backend_cls`).
   `ARC_MXKV_WHEEL` (live swap for A/B legs), `ARC_MXKV_V5_*`,
   `ARC_MXKV_VERIFY_DECODER`, `ARC_MXKV_K2` / `ARC_MXKV_K3`.
 
-### The lane's evidence spine (cert ladder)
-cert24 gate → cert25zb certification → S1/B1 decode-perf ladder →
-cert25zc / cert26 batteries → arc7mx offline + the r212 e2e chain →
-cert27 battery (qwen native) → cert28 (r231d clamp wheel baked +
-the record legs r234–r238: n1 ITL, agg8, n8 steady-state long-ctx,
-acceptance mining) → cert29 (build34 page-128 wheel: the gemma hd512
-geometry admitted; LMC × MX interop fixed + gated) → cert30 (the
-r269 both-pool page-64 walk fix) → **cert31** (the r278
-windowed-Triton fix: both gemma MX-KV decode defects closed; the
-eleven-leg r280 battery + the r283 amended verdict
-`CERT_CUT_ALLOWED`). Current record carriers:
+### The lane's evidence record
+
+The full per-release validation chronicle — every gate, battery,
+and fix leg from the first admission gate through the current
+certified release — lives in [`../CHANGELOG.md`](../CHANGELOG.md)
+(the per-release entries, newest first). Current record carriers:
 [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md).
 
 ## The fp8-KV continuation override — `patches/fp8_cont.py` (cert32)
@@ -385,8 +379,8 @@ eleven-leg r280 battery + the r283 amended verdict
   wheel's own continuation threshold).
 - **Provenance**: in-house (P6.49, r299 — PR #260).
 - **Knob**: `ARC_FP8_CONT=1` with `ARC_KVDTYPE={fp8,fp8_e4m3}`
-  (default-off = the pristine wheel routing, cert31 behavior
-  byte-for-byte; routed by `platform.py get_attn_backend_cls`).
+  (default-off = the pristine wheel routing, the certified default
+  posture; routed by `platform.py get_attn_backend_cls`).
 - **Evidence**: `results/2026-11-30-p649-r296-burst-analysis/`,
   `results/2026-11-30-p649-r297-prefill-path-read/`,
   `results/2026-11-30-p649-r298-kernel-probe/` (the lever),
@@ -450,7 +444,7 @@ eleven-leg r280 battery + the r283 amended verdict
   hardening: small-block engines take the byte-true TWO_HS store path).
 - `lmc_twohs_transfer.py` — two-head-size KV transfer primitives.
 - `vllm_v1_adapter.py` — v1 adapter (circular-import-safe lazy import);
-  carries the P-H2 packed-row MX interop fix since cert29 (`_mx_fmt`
+  carries the P-H2 packed-row MX interop fix (`_mx_fmt`
   classes MX packed-row pools — `kv_shape=(L,2,chunk,1,H_kv*slot/2)`,
   hidden_dim packed — the 32 B/token cumulative misaddress behind the
   r168 garble and the r240b wedge) + the P-H4 posture marker
@@ -503,11 +497,11 @@ eleven-leg r280 battery + the r283 amended verdict
 ## Layer 4 — custom wheels and donors
 
 - **`vllm-xpu-kernels` arc4/arc5/arc6/arc7mx wheels**
-  (`external_patches/vllm-xpu-kernels/` build kits): the W4A16 op (arc4,
-  cert20), the W8A16-mxfp8 op (arc5, cert21), the skinny-M family (arc6,
-  cert22 OFF), and the **arc7mx wheel lineage, current build34**
+  (`external_patches/vllm-xpu-kernels/` build kits): the W4A16 op (arc4),
+  the W8A16-mxfp8 op (arc5), the skinny-M family (arc6, OFF), and the
+  **arc7mx wheel of record, build34**
   (`vllm_xpu_kernels-0.1.14.1+arc7mx`, md5
-  `95451e404b463d9d6efa4bd4a4939b26`, baked since cert29): the MX-native
+  `95451e404b463d9d6efa4bd4a4939b26`, baked in the current release): the MX-native
   paged-decode kernel (`csrc/xpu/attn/xe_2/mx/` — the vendor-class
   CUTLASS/Xe2 walk with MX dequant fused at the load path) carrying the
   r231d seqused-tightened split clamp
@@ -520,7 +514,7 @@ eleven-leg r280 battery + the r283 amended verdict
   `external_patches/wheels.pins.md5`; `.so` md5s asserted in-image.
   Kit `arc7_mx_attn/`: rig-side patcher on the certified arc6 base —
   exact anchors, refuses on miss/double-apply/drift. Prior wheels
-  (build25 cert27, build28 cert28) pinned in the same file for
+  (build25, build28) pinned in the same file for
   tag-rebuild provenance.
 - **`arc7_jm_gemm` kit (P6.34, research-only)**: the joint-matrix DPAS
   skinny-GEMM redesign (dpas.hf.hf.8.8 fragment geometry, packed pair

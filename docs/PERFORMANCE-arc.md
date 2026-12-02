@@ -102,19 +102,19 @@ that face's traffic only.
 the cert32 `vllm_gaudi` delta — the r299 **fp8-KV continuation
 override**: `vllm_gaudi/xpu/patches/fp8_cont.py` + the `vllm_gaudi/xpu/platform.py` routing hunk,
 OPT-IN under `ARC_FP8_CONT=1` and default-silent — every documented
-lane's behavior is byte-identical to cert31 and the battery's
-inherited legs re-validate GREEN on the cut image; layered over the
-cert31 r278 windowed-Triton MX-KV reroute, which closed both gemma
+lane's behavior is byte-for-byte the pre-override posture and the
+battery's inherited legs re-validate GREEN on the cut image; carrying
+the r278 windowed-Triton MX-KV reroute, which closed both gemma
 MX-KV decode defects and certified all three MX lanes on both
 models). The record numbers below are the **certified record measured
-on the image lineage** (the qwen record faces measured at the cert28
-wheel — r234/r235 long+shallow; build34 = the same qwen-path kernel
+on the image lineage** (the qwen record faces measured at the
+r234/r235 long+shallow legs; build34 = the same qwen-path kernel
 lineage + the gemma page-128 admission, not taken at qwen geometry;
-every lane re-validated GREEN on the current image by the
-cert29–cert32 batteries): the fp8 control rows sit flat at 40.1–42.5
+every lane re-validated GREEN on the current image by the battery
+series through the current release): the fp8 control rows sit flat at 40.1–42.5
 ms; the clamp's shallow-ctx win is the certified record and
 mxfp8/mxk8v4 have their shallow rows. Correctness gates on the wheel
-lineage: the §10 batteries cert28 → cert32 (LONGRETURN/T1_SEED
+lineage: the §10 battery series through the current release (LONGRETURN/T1_SEED
 absolute PASS; GEMMA_COMPARE PASS under the r283 evidence-backed
 rule; the r301 battery's single sampled-text T1 flag dispositioned
 KNOWN-CLASS by the r303 census + r304 amended replay); per-gate
@@ -252,7 +252,7 @@ The per-config reports (full data + copyable configs + line charts:
 campaign's close-out; the matrix below is the
 certified per-config record (solo streaming, per-tag seeded unique
 prompts — every face a cold prefill — 600 out tokens, `ignore_eos`).
-Current-generation banks (cert31 completion battery — the reports'
+Current-generation banks (the completion battery — the reports'
 five-rung solo ladders + the concurrency grids):
 `results/2026-11-29-p649-r287-complete/` (the solo gold + warm
 faces, every lane) +

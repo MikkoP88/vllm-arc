@@ -1,0 +1,24 @@
+# r328 changed files (tracked diff vs pre-sweep HEAD 720d7f9e + the bank itself)
+
+ README.md                      | 17 ++++----
+ docs/CONFIGURATION-arc.md      | 10 ++---
+ docs/MIGRATION-arc.md          | 16 ++++----
+ docs/MX-RESEARCH-arc.md        | 25 ++++++------
+ docs/PATCHES-arc.md            | 92 ++++++++++++++++++++----------------------
+ docs/PERFORMANCE-arc.md        | 18 ++++-----
+ docs/STATUS-arc.md             | 19 ++++-----
+ docs/TESTING-arc.md            | 10 ++---
+ docs/envs.md                   | 10 ++---
+ docs/history/STATUS_HISTORY.md |  2 +-
+ docs/reports/METHODOLOGY.md    |  6 +--
+ docs/reports/README.md         |  6 +--
+ tools/ar/r318_reverify.py      | 76 +++++++++++++++++++++++++---------
+ 13 files changed, 170 insertions(+), 137 deletions(-)
+
+== bank contents ==
+ 
+6233 VERDICT.md
+797 changed_files.txt
+1055 controls.txt
+13612 instruments_at_head.txt
+3711 sweep_census.txt

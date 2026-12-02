@@ -259,13 +259,13 @@ across the 11 reachable cells; `tools/ar/p139/p139_report.py` picks
 the faces up with no generator change — the report corpus renders
 every unmeasured slot per its ladder laws.
 
-**The fill ran as part of the P6.49 completion batteries (2026-11-29/30,
-cert31)**: the r287 completion ladder banked cold gold + warm twins at
+**The fill ran as part of the P6.49 completion batteries
+(2026-11-29/30)**: the r287 completion ladder banked cold gold + warm twins at
 every rung on the 18 cells (15 gold+warm 64K solo faces), and the r288
 (gemma) + r290 (qwen) conc batteries measured the 64K grids on six gemma
 cells + all 13 qwen cells — the `docs/reports/` 64K slots are measured,
-not empty (the wall table above is the cert28-era arithmetic that
-governed the scheduling). Evidence:
+not empty (the wall table above is the pre-fill scheduling arithmetic,
+superseded by the measured grids). Evidence:
 `results/2026-11-29-p649-r287-complete/`,
 `results/2026-11-30-p649-r288-conc-gemma/`,
 `results/2026-11-30-p649-r290-conc-qwen/`.
@@ -296,7 +296,7 @@ governed the scheduling). Evidence:
 
 Each leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT,
 raw bench outputs, hook audit, integrity shas, serve keylines) —
-308 dirs / 279 VERDICTs of record to date; the naming convention is
+309 dirs / 280 VERDICTs of record to date; the naming convention is
 documented in [`envs.md`](envs.md) (naming map).
 
 The corpus is also held by re-runnable truth instruments — any fresh
