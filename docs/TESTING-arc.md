@@ -296,7 +296,7 @@ governed the scheduling). Evidence:
 
 Each leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT,
 raw bench outputs, hook audit, integrity shas, serve keylines) —
-306 dirs / 277 VERDICTs of record to date; the naming convention is
+307 dirs / 278 VERDICTs of record to date; the naming convention is
 documented in [`envs.md`](envs.md) (naming map).
 
 The corpus is also held by re-runnable truth instruments — any fresh

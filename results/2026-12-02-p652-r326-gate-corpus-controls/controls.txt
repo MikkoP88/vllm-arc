@@ -1,0 +1,40 @@
+r326 gate-corpus negative controls (run live at HEAD, 2026-12-02; every tamper verified-landed before its gate run, every restore diff-verified after)
+
+== C1 (r313 freeze): STATUS_HISTORY P6.52 ledger row leading cell -> P6.51 ==
+tamper landed: 1 (expect 1)
+HIT [currency] docs/history/STATUS_HISTORY.md: missing phase-ledger row for P6.52
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORE-VERIFIED (gate rc=1)
+
+== C2a (r318 freeze): TESTING_HISTORY P6.52 row leading cell -> P6.51 ==
+tamper landed: 1 (expect 1)
+HIT [currency] docs/history/TESTING_HISTORY.md: no row for phase P6.52 (the evidence index froze behind the README phase claim)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORE-VERIFIED (gate rc=1)
+
+== C2b (r318 freeze): MIGRATION_HISTORY P6.52 row -> P6.51 ==
+tamper landed: 1 (expect 1)
+HIT [currency] docs/history/MIGRATION_HISTORY.md: no row for phase P6.52 (the evidence index froze behind the README phase claim)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORE-VERIFIED (gate rc=1)
+== C3 (r311 freeze): STATUS_HISTORY cert31 superseded row leading cell -> cert31x ==
+tamper landed: 1 (expect 1)
+HIT [currency] docs/history/STATUS_HISTORY.md: missing superseded-cert row (STATUS_HISTORY)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORE-VERIFIED (gate rc=1)
+
+== C4 (r310 drift): README count claim bumped one AHEAD of the tree (307 -> 308) ==
+tamper landed: 1 (expect 1)
+HIT [currency] README.md: missing evidence-count claim (README)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORE-VERIFIED (gate rc=1)
+
+== C5 (r314 vacuity): the README phase claim (the file's only P0-through form) removed ==
+phase forms left: 0 (expect 0)
+HIT [currency] README.md: phase claim not found (expected 'P0 through P<N>.<NN>')
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORE-VERIFIED (gate rc=1)
+
+== clean state (all anchor families green) ==
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+rc=0
