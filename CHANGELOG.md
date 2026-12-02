@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r334) (2026-12-01…12-02)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure (r308–r335) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -188,6 +188,24 @@ own PR, bank, and VERDICT:
   r333 reports + r334 nine).
   `results/2026-12-02-p652-r334-nine-doc-full-net/`
 
+- **r335** — the release-notes index laws: the sweep-coverage census
+  — the complementary question after four token sweeps, was every
+  fork DOC in some sweep's doc set? — enumerated the 29-doc corpus
+  and found exactly one LIVING doc never covered by any sweep or
+  gate: `docs/release_notes.md` (the other never-swept docs are the
+  history class, era content by design); the audit found the doc's
+  own superseded-marker convention applied to only 4 of its 22
+  superseded entries (the marker-adding stopped at the cert26
+  boundary) — 18 markers backfilled with the doc's own form (each
+  naming its immediate successor + ship date), and the doc gated by
+  three derivable laws keyed to the tag-derived latest release
+  (currency header, newest-heading + Current-marker discipline,
+  per-section Superseded markers, missing file/headings LOUD), with
+  six negative controls every one firing with section-level
+  specificity, every restore byte-identical; with r335 the
+  coverage dimension is closed: every living doc swept + gated.
+  `results/2026-12-02-p652-r335-release-notes-laws/`
+
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
@@ -195,7 +213,9 @@ validate_docs, r293, the committed instruments), every gate anchor
 and instrument carries banked both-direction control evidence
 (r326/r327), and every main doc presents the current certified
 release as THE information (r328) — the reports corpus included
-(r333) and the full-token-net sweep closure complete (r334).
+(r333), the full-token-net sweep closure complete (r334), and the
+sweep-coverage dimension closed with the release-notes index gated
+(r335).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

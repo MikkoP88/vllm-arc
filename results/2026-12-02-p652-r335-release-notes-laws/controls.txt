@@ -1,0 +1,31 @@
+== C1_marker_removed: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/release_notes.md: release section violates the marker convention:
+   HIT:     superseded section lacks its Superseded marker: ## rel/v0.30.0-b70-cert6 — TurboQuant presets (2026-11-02)
+   expected-law FIRED: superseded section lacks its Superseded marker
+   restore byte-identical: True
+== C2_header_stale: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/release_notes.md: the currency header does not name rel/v0.30.0-b70-cert32
+   expected-law FIRED: the currency header does not name
+   restore byte-identical: True
+== C3_current_marker_gone: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/release_notes.md: release section violates the marker convention:
+   HIT:     current section lacks the Current marker: ## rel/v0.30.0-b70-cert32 — P6.49: the fp8-KV continuation override — the fp8-KV lane's prefill quadratic halved, opt-in (2026-12-01)
+   expected-law FIRED: current section lacks the Current marker
+   restore byte-identical: True
+== C4_current_superseded: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/release_notes.md: release section violates the marker convention:
+   HIT:     current section carries a Superseded marker: ## rel/v0.30.0-b70-cert32 — P6.49: the fp8-KV continuation override — the fp8-KV lane's prefill quadratic halved, opt-in (2026-12-01)
+   expected-law FIRED: current section carries a Superseded marker
+   restore byte-identical: True
+== C5_first_heading_stale: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/release_notes.md: the newest release heading is not the current release:
+   HIT:     ## rel/v0.30.0-b70-cert31x — P6.49: the fp8-KV continuation override — the fp8-KV lane's prefill quadratic halved, opt-in (2026-12-01)
+   expected-law FIRED: the newest release heading is not the current release
+   restore byte-identical: True
+== C6_file_missing: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/release_notes.md: the release-notes index is missing (vacuous -- r314 family)
+   expected-law FIRED: the release-notes index is missing (vacuous -- r314 family)
+   restore byte-identical: True
+== clean-state re-proof: gate RC 0
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+R335_CONTROLS_OK

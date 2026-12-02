@@ -492,6 +492,81 @@ while IFS= read -r cline; do
   esac
 done < <(grep -nE 'cert(3[01]|[12][0-9]|[1-9])\b' $r334_docs 2>/dev/null | grep -vE '(results/|CHANGELOG|_cert[0-9]+\.sh|…-p[0-9])' || true)
 
+# --- 2026-12-02 (r335): the release-notes index laws. docs/release_notes.md,
+# the per-release index, was never in any census doc set (r331 twelve,
+# r332 PATCHES, r333 reports, r334 nine) and carried no gate anchor at
+# all (zero check_currency mentions; the generic "Certified release:"
+# block does not match its header phrasing). The r335 audit found the
+# doc's own superseded-marker convention applied to only 4 of its 22
+# superseded entries -- the marker-adding had stopped at the cert26
+# boundary, so a reader scanning an old entry could not tell superseded
+# from current except by position. All 18 backfilled (the standalone
+# marker form, each naming its immediate successor + the successor's
+# ship date), and the class is held by three derivable laws over the
+# doc, all keyed to the tag-derived $latest so a future cert cut that
+# forgets the doc fails loud:
+#   (a) the currency header names the latest tag;
+#   (b) the first (newest) release heading names the latest tag, its
+#       section carries the Current marker, and carries NO Superseded
+#       marker (current + superseded = self-contradiction);
+#   (c) every other release section carries a Superseded marker
+#       (section-scoped: heading to next heading). A missing file or
+#       zero release headings fails LOUD (the r314 vacuity family).
+r335_rn=docs/release_notes.md
+if [ ! -f "$r335_rn" ]; then
+  echo "HIT [currency] $r335_rn: the release-notes index is missing (vacuous -- r314 family)"
+  fail=1
+else
+  if ! grep -qF "release is **\`$latest\`**" "$r335_rn"; then
+    echo "HIT [currency] $r335_rn: the currency header does not name $latest"
+    fail=1
+  fi
+  r335_n=$(grep -c '^## rel/' "$r335_rn" || true)
+  if [ "$r335_n" -eq 0 ]; then
+    echo "HIT [currency] $r335_rn: zero release headings (vacuous -- r314 family)"
+    fail=1
+  else
+    r335_first=$(grep '^## rel/' "$r335_rn" | head -1)
+    case "$r335_first" in
+      "## $latest "*) ;;
+      *)
+        echo "HIT [currency] $r335_rn: the newest release heading is not the current release:"
+        echo "    $r335_first"
+        fail=1 ;;
+    esac
+    while IFS= read -r mline; do
+      echo "HIT [currency] $r335_rn: release section violates the marker convention:"
+      echo "    $mline"
+      fail=1
+    done < <(awk '
+      /^## rel\// {
+        if (sect != "") {
+          if (in_first) {
+            if (sup) print "current section carries a Superseded marker: " sect
+            if (!cur) print "current section lacks the Current marker: " sect
+          } else if (!sup) {
+            print "superseded section lacks its Superseded marker: " sect
+          }
+        }
+        in_first = (sect == "")
+        sect = $0; sup = 0; cur = 0
+      }
+      /Superseded by/ { sup = 1 }
+      /Current certified release/ { cur = 1 }
+      END {
+        if (sect != "") {
+          if (in_first) {
+            if (sup) print "current section carries a Superseded marker: " sect
+            if (!cur) print "current section lacks the Current marker: " sect
+          } else if (!sup) {
+            print "superseded section lacks its Superseded marker: " sect
+          }
+        }
+      }
+    ' "$r335_rn")
+  fi
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}
