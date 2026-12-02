@@ -1,0 +1,30 @@
+===== C1-stamp: tamper verified-landed (byte grep: present) =====
+===== C1-stamp: check_currency RC=1 =====
+HIT [currency] docs/PATCHES-arc.md: Cert stamp does not state the current release:
+    - **Cert**: **cert18**. **Status: ACTIVE.**
+HIT [currency] docs/PATCHES-arc.md: origin-cert token outside the residue classes:
+    485:- **Cert**: **cert18**. **Status: ACTIVE.**
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+
+===== C1-stamp: restore verified (bytes identical to pre-tamper) =====
+
+===== C2-heading: tamper verified-landed (byte grep: present) =====
+===== C2-heading: check_currency RC=1 =====
+HIT [currency] docs/PATCHES-arc.md: heading carries an origin-cert paren: ((cert19))
+HIT [currency] docs/PATCHES-arc.md: origin-cert token outside the residue classes:
+    487:### `patch_arc_xpu_fa2_slide_route.py` — sliding-window FA2 dispatch (cert19)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+
+===== C2-heading: restore verified (bytes identical to pre-tamper) =====
+
+===== C3-prose: tamper verified-landed (byte grep: present) =====
+===== C3-prose: check_currency RC=1 =====
+HIT [currency] docs/PATCHES-arc.md: origin-cert token outside the residue classes:
+    443:- `lmc_kvfmt_detector.py` — KV-format detection (BS floor 16, cert17
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+
+===== C3-prose: restore verified (bytes identical to pre-tamper) =====
+
+===== CLEAN-final: check_currency RC=0 =====
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+

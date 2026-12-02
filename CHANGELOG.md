@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r331) (2026-12-01…12-02)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r332) (2026-12-01…12-02)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -133,6 +133,22 @@ own PR, bank, and VERDICT:
   phrase the corpus has fixed, zero tolerance across the twelve
   main docs, with reintroduction controls firing isolated.
   `results/2026-12-02-p652-r331-era-residue-sweep/`
+- **r332** — the PATCHES era-residue sweep: the r328 restatement's
+  Layer-2/3/4 survivors — six origin-cert stamps (cert8 ×2, cert12+,
+  cert16+, cert18, cert19), five heading origin-cert parens, and three
+  prose origin-cert mentions (the tq / Layer-3 / oneCCL entries) —
+  found by the full-token-net census (the r331 net covered
+  cert5/cert6/cert2x/cert3x only; cert3–cert19 were never swept — a
+  curated token net repeats the display-truncation trap one level
+  up), all fixed with the r328-established forms (lossless: the
+  CHANGELOG holds every dropped fact, verified before each drop), and
+  gated by three DERIVABLE laws — every Cert stamp states the current
+  release or is the probe/tooling dash (empty derivation fails loud),
+  no heading carries an origin-cert paren, and every other certNN
+  token sits on a results/ bank path, CHANGELOG pointer, or tool
+  name — immune to future forms no byte-ban list can enumerate, with
+  three reintroduction controls proving each law fires.
+  `results/2026-12-02-p652-r332-patches-era-residue/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is

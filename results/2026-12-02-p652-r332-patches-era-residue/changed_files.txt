@@ -1,0 +1,18 @@
+ M CHANGELOG.md
+ M README.md
+ M docs/PATCHES-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/check_currency.sh
+?? results/2026-12-02-p652-r332-patches-era-residue/
+ CHANGELOG.md                      | 18 +++++++++++++++++-
+ README.md                         |  2 +-
+ docs/PATCHES-arc.md               | 31 ++++++++++++++++---------------
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  2 +-
+ docs/history/STATUS_HISTORY.md    |  2 +-
+ docs/history/TESTING_HISTORY.md   |  2 +-
+ tools/check_currency.sh           | 37 +++++++++++++++++++++++++++++++++++++
+ 8 files changed, 75 insertions(+), 21 deletions(-)

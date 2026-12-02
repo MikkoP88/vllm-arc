@@ -361,6 +361,43 @@ done <<EOF
 $r331_bans
 EOF
 
+# --- 2026-12-02 (r332): the PATCHES stamp/heading/prose current-state laws.
+# Defect class: the r328 PATCHES restatement stopped at the fp8_cont entry --
+# six origin-cert stamps (cert8 x2, cert12+, cert16+, cert18, cert19), five
+# heading origin-cert parens, and three prose origin-cert mentions survived
+# in the tq / Layer-3 / oneCCL entries while the r328 record claimed every
+# stamp restated. The r331 census net (cert5/cert6/cert2x/cert3x only) never
+# covered cert3-cert19, so they survived that sweep too -- a curated token
+# net repeats the display-truncation trap one level up. Three derivable
+# laws, immune to future forms no byte-ban list can enumerate:
+#   (a) every '- **Cert**:' stamp states **cert32** or is the '---'
+#       probe/tooling form; an empty stamp derivation fails LOUD (r314);
+#   (b) no PATCHES heading carries an origin-cert paren -- '(cert32)' and
+#       the r328 prose paren are the allowed forms;
+#   (c) every other certNN token (NN != 32) in PATCHES must sit on a
+#       legitimate residue-class line: a results/ bank path, a CHANGELOG
+#       provenance pointer, or a *_certNN.sh tool name.
+r332_patches="docs/PATCHES-arc.md"
+r332_stamp_n=$(grep -cE '^- \*\*Cert\*\*:' "$r332_patches" || true)
+if [ "$r332_stamp_n" -eq 0 ]; then
+  echo "HIT [currency] $r332_patches: zero Cert stamp lines derived (vacuous -- r314 family)"
+  fail=1
+fi
+while IFS= read -r sline; do
+  echo "HIT [currency] $r332_patches: Cert stamp does not state the current release:"
+  echo "    $sline"
+  fail=1
+done < <(grep -E '^- \*\*Cert\*\*:' "$r332_patches" | grep -vE '(\*\*cert32\*\*|^- \*\*Cert\*\*: —)' || true)
+while IFS= read -r hparen; do
+  echo "HIT [currency] $r332_patches: heading carries an origin-cert paren: ($hparen)"
+  fail=1
+done < <(grep -E '^#' "$r332_patches" | grep -oE '\(cert[0-9]+(/[a-z0-9]+)*\)' | grep -v '^(cert32)$' || true)
+while IFS= read -r pline; do
+  echo "HIT [currency] $r332_patches: origin-cert token outside the residue classes:"
+  echo "    $pline"
+  fail=1
+done < <(grep -nE 'cert(3[01]|[12][0-9]|[1-9])\b' "$r332_patches" | grep -vE '(results/|CHANGELOG|_cert[0-9]+\.sh)' || true)
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}
