@@ -451,6 +451,47 @@ while IFS= read -r xline; do
   fail=1
 done < <(grep -nE '(-era |Era note)' $r333_pages || true)
 
+# --- 2026-12-02 (r334): the nine-doc full-net certNN carrier law. The
+# r331 sweep covered these nine main docs with a CURATED cert net
+# (cert5/cert6/cert2x/cert3x + the era words); the r332 lesson -- a
+# curated token net repeats the display-truncation trap one level up --
+# left every other certNN token unswept on the docs outside PATCHES
+# (r332) and the reports corpus (r333). The r334 full-net census over
+# the nine found one survivor of the r331 fix-attribution class: the
+# CONFIGURATION deferral paren naming its proof by origin certs
+# ("cert4 gate: ... byte-class-identical to cert3") with no evidence
+# carrier on its lines -- fixed with the technical fact + the gate bank
+# (byte-for-byte the pre-hunk posture, DEFER_ENV_ABSENT=0; evidence
+# results/2026-10-31-p65-cert4/), lossless (that bank's VERDICT + the
+# CHANGELOG cert4 entry hold the origin). The law: every origin-cert
+# token in the nine docs must sit on a line carrying a legitimate
+# evidence carrier -- a results/ bank path (literal or the established
+# `…-pNNN` shorthand cite), a CHANGELOG pointer, or a *_certNN.sh tool
+# name -- or inside the superseded-boundary paragraph (the do-not-serve
+# warning + lineage-pointer section, extracted by its anchor; anchor
+# loss drops the exemption and fails loud on the boundary's own
+# tokens). Doc-set members must exist; a missing member fails loud
+# (the r314 vacuity family).
+r334_docs="README.md docs/CONFIGURATION-arc.md docs/PERFORMANCE-arc.md docs/TESTING-arc.md docs/STATUS-arc.md docs/MIGRATION-arc.md docs/MX-RESEARCH-arc.md docs/envs.md docs/README.md"
+for r334_d in $r334_docs; do
+  if [ ! -f "$r334_d" ]; then
+    echo "HIT [currency] r334: doc-set member missing: $r334_d (vacuous -- r314 family)"
+    fail=1
+  fi
+done
+r334_exempt=$(awk '/^Superseded images:/{f=1} f{print} f&&/^$/{exit}' docs/CONFIGURATION-arc.md 2>/dev/null || true)
+while IFS= read -r cline; do
+  r334_txt=${cline#*:*:}
+  case "$r334_exempt" in
+    *"$r334_txt"*) ;; # the superseded-boundary paragraph -- legitimate
+    *)
+      echo "HIT [currency] ${cline%%:*}: origin-cert token with no evidence carrier on its line:"
+      echo "    $cline"
+      fail=1
+      ;;
+  esac
+done < <(grep -nE 'cert(3[01]|[12][0-9]|[1-9])\b' $r334_docs 2>/dev/null | grep -vE '(results/|CHANGELOG|_cert[0-9]+\.sh|…-p[0-9])' || true)
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}

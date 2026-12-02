@@ -1,0 +1,20 @@
+== C1_origin_cert_paren: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/CONFIGURATION-arc.md: origin-cert token with no evidence carrier on its line:
+   HIT: HIT [currency] docs/CONFIGURATION-arc.md: origin-cert token with no evidence carrier on its line:
+   expected-law FIRED: origin-cert token with no evidence carrier
+   restore byte-identical: True
+== C2_carrier_stripped: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/PERFORMANCE-arc.md: origin-cert token with no evidence carrier on its line:
+   expected-law FIRED: origin-cert token with no evidence carrier
+   restore byte-identical: True
+== C3_anchor_loss: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] docs/CONFIGURATION-arc.md: origin-cert token with no evidence carrier on its line:
+   expected-law FIRED: origin-cert token with no evidence carrier
+   restore byte-identical: True
+== C4_docset_vacuity: tamper verified on disk; gate RC 1
+   HIT: HIT [currency] r334: doc-set member missing: docs/README.md (vacuous -- r314 family)
+   expected-law FIRED: doc-set member missing: docs/README.md (vacuous -- r314 family)
+   restore byte-identical: True
+== clean-state re-proof: gate RC 0
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+R334_CONTROLS_OK
