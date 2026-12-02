@@ -1,0 +1,27 @@
+== control A (ledger-ahead direction): a fake P6.53 row appended to STATUS_HISTORY ==
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+HIT [currency] docs/history/STATUS_HISTORY.md: ledger row for phase P6.53 runs AHEAD of the README claim (P6.52) -- the advertised phase span is false
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (gate rc=1)
+
+== control B1 (drift direction): one byte changed in the README quickstart block ==
+1
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+HIT [currency] README.md: quickstart serve block no longer byte-identical to the canonical CONFIGURATION Step-2 block
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (gate rc=1)
+
+== control B2 (extraction-failure direction): the heredoc marker renamed ==
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+HIT [currency] README.md: quickstart serve block no longer byte-identical to the canonical CONFIGURATION Step-2 block
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+RESTORED (gate rc=1)
+
+== clean state (all anchors green) ==
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+rc=1

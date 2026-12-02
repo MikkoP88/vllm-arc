@@ -190,6 +190,48 @@ if [ -n "$ph" ]; then
   fi
 fi
 
+# 2026-12-02 (r324): the phase-anchor family's LAST uncovered direction --
+# the ledger running AHEAD of the claim. The r313 block catches a claim
+# with no ledger row (claim ahead, row missing); nothing caught the
+# inversion -- a ledger row for a phase BEYOND the README claim (row
+# appended, claim never bumped): the advertised span "P0 through
+# P6.52" would be false while every r313-family anchor stays green,
+# because they all derive FROM the claim. The ledger's row-leading
+# phase cells are its span of record (row prose may legitimately
+# mention hypothetical future phases -- the r322/r323 control
+# descriptions say "bumped P6.53" -- so only the leading cells count;
+# the fold second member is included: a P6.53/P6.54 fold is a P6.54
+# row). The maximum row phase must not exceed the claim.
+if [ -n "$ph" ]; then
+  maxrow=$(sed -n 's/^| \(P[0-9][0-9./P]*\).*/\1/p' docs/history/STATUS_HISTORY.md \
+    | grep -oE 'P[0-9]+\.[0-9]+' | sed 's/^P//' | sort -t. -k1,1n -k2,2n | tail -1)
+  if [ -n "$maxrow" ]; then
+    mmaj=${maxrow%%.*}; mmin=${maxrow##*.}
+    cmaj=${ph#P}; cmaj=${cmaj%%.*}; cmin=${ph##*.}
+    if [ "$mmaj" -gt "$cmaj" ] || { [ "$mmaj" -eq "$cmaj" ] && [ "$mmin" -gt "$cmin" ]; }; then
+      echo "HIT [currency] docs/history/STATUS_HISTORY.md: ledger row for phase P$mmaj.$mmin runs AHEAD of the README claim ($ph) -- the advertised phase span is false"
+      fail=1
+    fi
+  fi
+fi
+
+# 2026-12-02 (r324): the duplicate-claim-site byte-parity anchor. The
+# README quickstart serves the exact canonical CONFIGURATION Step-2
+# script (r316 restored the byte-identity and banked a one-time diff --
+# but a one-time proof holds nothing; the docs-class-sweep law:
+# duplicate claim sites drift unwatched). Both blocks are 61 bytes-
+# identical lines (README heredoc body vs the CONFIGURATION fence
+# body); a future edit to either side without the other is a
+# duplicate-site drift that no structural gate sees. The extraction
+# guards against its own vacuity: a renamed/deleted marker on either
+# side makes an extraction empty and FAILS (never a silent equal).
+qs_r=$(sed -n "/^cat > serve_k3\.sh <<'EOF'$/,/^EOF$/p" README.md | sed '1d;$d')
+qs_c=$(sed -n '/^#!\/bin\/bash$/,/> \/root\/serve_full\.log 2>&1$/p' docs/CONFIGURATION-arc.md)
+if [ -z "$qs_r" ] || [ -z "$qs_c" ] || [ "$qs_r" != "$qs_c" ]; then
+  echo "HIT [currency] README.md: quickstart serve block no longer byte-identical to the canonical CONFIGURATION Step-2 block"
+  fail=1
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}
