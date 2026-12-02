@@ -1,0 +1,30 @@
+== dash-form census (prose occurrences) ==
+  em-dash ' — '            total 2155  |  README.md:78, CHANGELOG.md:367, STATUS-arc.md:32, PERFORMANCE-arc.md:161, CONFIGURATION-arc.md:187, TESTING-arc.md:46, MIGRATION-arc.md:33, PATCHES-arc.md:93 ...
+  en-dash ' – '            total    0  |  
+  double-hyphen ' -- '     total   45  |  CHANGELOG.md:3, STATUS_HISTORY.md:2, qwen3.8-27b-fp8-kv-cache-dtype.md:10, gemma-4-31b-kv-cache-dtype.md:18, gemma-4-31b-fp8.md:4, gemma-4-31b-mxfp4.md:4, gemma-4-31b-mxfp8.md:4
+  spaced-hyphen ' - '      total  366  |  CHANGELOG.md:11, README.md:8, qwen3.8-27b-fp8-kv-cache-dtype.md:58, METHODOLOGY.md:7, gemma-4-31b-kv-cache-dtype.md:60, gemma-4-31b-fp8.md:32, gemma-4-31b-mxfp4.md:38, gemma-4-31b-mxfp8.md:32 ...
+== unit-form census ==
+  'tok/s'      total 723
+  'tokens/s'   total 7
+  ' t/s'       total 1
+  'toks/s'     total 0
+  'tokens / s' total 0
+== certNN form census ==
+  'cert32'   total 110
+  'Cert32'   total 0
+  'Cert 32'  total 0
+  'CERT32'   total 1
+== bare-URL census ==
+== 'here' link-text census ==
+
+== mechanical hit census ==
+  bare-url                 3 hits
+      README.md                                  http://127.0.0.1:8000/health
+      docs/CONFIGURATION-arc.md                  http://127.0.0.1:8000/health
+      docs/MIGRATION-arc.md                      http://127.0.0.1:8000/health
+  double-space             108 hits
+  doubled-word             2 hits
+      CHANGELOG.md                               370: "that reproduced the 'Paris our our' corruption byte-exactly now runs 5/5"
+      CHANGELOG.md                               423: "'Paris our our' byte-class) — eliminate every single-axis law (sampling,"
+
+TOTAL_KINDS=3

@@ -486,10 +486,10 @@ prob lane) is banked in the draft-sampling matrix below.
 
 | Face | prompt tok | TTFT (prob lane) | Family (cross-boot bars) | prefill rate |
 |---|---|---|---|---|
-| U8k | 8,158 | **3.77 s** | 3.74–3.86 s | 2,164 t/s |
-| U16k | 16,354 | **7.90 s** | 7.87 (family) | 2,069 t/s |
-| U32k | 32,553 | **17.38 s** | 17.08–17.36 s | 1,873 t/s |
-| U64k | 65,303 | **40.32 s** | 39.19–40.26 s | 1,620 t/s |
+| U8k | 8,158 | **3.77 s** | 3.74–3.86 s | 2,164 tok/s |
+| U16k | 16,354 | **7.90 s** | 7.87 (family) | 2,069 tok/s |
+| U32k | 32,553 | **17.38 s** | 17.08–17.36 s | 1,873 tok/s |
+| U64k | 65,303 | **40.32 s** | 39.19–40.26 s | 1,620 tok/s |
 
 **Default-posture prefill faces (image-native at the release gate):
 **U8k 3.76 s / U32k 16.93 s / U64k 38.93 s / C32k re-hit 1.09 s**
@@ -620,7 +620,7 @@ do not compare; archived in
 - **`mode: none`** — the 0.30 compile re-validation fired the acceptance
   gate: `vllm_compile` collapses acceptance length
   3.40/3.57 → 2.21/2.32 (−35 %), decode −39 %, prefill flat; a stray
-  first launch re-replicated it exactly (182/52 t/s, mean length 2.12).
+  first launch re-replicated it exactly (182/52 tok/s, mean length 2.12).
 - **MNBT stays 8192** — 16384 A/B: U32k −9.7 % but U8k +9.9 % and KV
   pool −18 %; documented, not adopted. Never combine with the
   long-context profile trio.
@@ -765,7 +765,7 @@ concurrency at the same 6.92 GiB pool; U32k/U64k TTFT −30…−35 % vs the
 thr2048-profile fp8 comparator (¹) — vs **true-default fp8 solo U-bars
 the gain is −7…−17 %** (per-preset, per-face: k8v4 −11.4/−17.0, 4bit
 −7.8/−14.5, k3v4 −10.3/−15.1, 3bit −7.1/−10.1; probes — the
-true-default fp8 solo prefill is the slowest of the family, 1623 t/s
+true-default fp8 solo prefill is the slowest of the family, 1623 tok/s
 U64k); t0 greedy
 throughput in-family or better (294–303 agg across presets); at equal
 posture, bystander prefill stalls (see ¹).
@@ -935,7 +935,7 @@ release-gate bank on the identical posture (**296.25**) stands.
 **Prefill / TTFT / stalls / capacity** (solo U-bars = probe legs; wave =
 banked 12-stream timeline legs; gaps = bystander inter-token p95):
 
-| Face | Prefill solo U32k / U64k (t/s) | TTFT solo U32k / U64k (s) | TTFT wave U32k / U64k (s) | gap p95 U32k / U64k (ms) | KV capacity |
+| Face | Prefill solo U32k / U64k (tok/s) | TTFT solo U32k / U64k (s) | TTFT wave U32k / U64k (s) | gap p95 U32k / U64k (ms) | KV capacity |
 |---|---|---|---|---|---|
 | fp8 default (certified) | 1877 / 1623 | 17.34 / 40.24 | 17.25 / 39.77 | **3986 / 5295 (worst)** | 405,491 (1.55×) |
 | fp8 + MNBT 4096 | 1729 / 1516 | 18.83 / 43.07 | 19.49 / 42.83 | 2030 / 2587 | 433,210 (1.65×) |
@@ -972,12 +972,12 @@ Findings:
   `results/2026-11-03-p615c-t10collapse/`; fp8 immune). On the
   pre-flip greedy lane every TQ preset showed the ragged pair and
   −51…−53 % aggregates (history archive).
-- **Solo prefill is a chunk-size story per dtype** (U64k t/s): tq4
+- **Solo prefill is a chunk-size story per dtype** (U64k tok/s): tq4
   1664→1459, 3328→1791, 6656→1921; k8v4 3456→1716, 8064→1945; k3v4_nc
   3712→1760, 7424→1945; 3bit_nc 2176→1549, 6528→1893; fp8 3328→1516,
   7488→1623 — bigger chunks, fewer steps, less cumulative prefix
   re-read (the B5 mechanism), monotone within every dtype.
 - **k8v4 is the decode+prefill sweet spot**: fastest t0 decode AND fastest
-  default prefill (2097/1945 t/s), mildest sampled-throughput cost
+  default prefill (2097/1945 tok/s), mildest sampled-throughput cost
   (−8.5 %), and the quality-safest preset; its MNBT-4096 face keeps
   top decode (88.3–88.5) with stalls halved.

@@ -172,7 +172,7 @@ Two compile-posture laws (do not re-try blind — evidence
 1. **`mode` stays `none`** — the 0.30 re-validation of the compile-off
    acceptance rule FIRED: `mode=vllm_compile` ×
    `cudagraph_mode=FULL_AND_PIECEWISE` collapses MTP mean acceptance
-   3.40/3.57 → 2.21/2.32 (−35 %) and decode t/s −39 %, with
+   3.40/3.57 → 2.21/2.32 (−35 %) and decode tok/s −39 %, with
    prefill flat — nothing compensates (KV pool +5.3 % aside).
 2. **If a FULL_AND_PIECEWISE experiment is ever repeated**, the capture
    ladder must top at `max_num_seqs × (num_spec+1)` = 64 × 4 = **256**
@@ -478,7 +478,7 @@ Same-image scorecard (qwen3.8-27b, GMU 0.85, MTP k3):
 stock online-mxfp8 (W8A8) 5.59 / 25.20 / 36 / ~197 — **superior on
 every axis (1.47–1.75×)**; vs stock W4A4 control 6.84 / 29.74 / 43.4 / ~210 —
 1.74–1.87× TTFT, 1.43–1.45× decode. Gemma (same image, gemma
-posture): **U8k 3.94 s (2,070 t/s) / U32k 21.16 s / 40.5 solo /
+posture): **U8k 3.94 s (2,070 tok/s) / U32k 21.16 s / 40.5 solo /
 262 agg8** — 1.90–2.21× faster than the W4A4 control and faster than
 gemma's plain-fp8 online record on 3 of 4 axes (U32k the honest
 exception — the bf16-DPAS-par physics ceiling). The qwen plain-fp8
@@ -636,7 +636,7 @@ record: PERFORMANCE-arc "Current certified image".
 
 - **`turboquant_k8v4`** — the balanced TQ choice: 4-bit K/V with 8-level
   scales, the decode+prefill sweet spot of the family (fastest t0
-  decode 88.5+ AND fastest default prefill 2097/1945 t/s),
+  decode 88.5+ AND fastest default prefill 2097/1945 tok/s),
   mildest sampled-aggregate cost (−28 %), the quality-safest preset,
   spec-verify tps solo 54.42/54.59 / agg8 235.97 (split dispatch).
 - **`turboquant_4bit_nc`** — the capacity lane with the cleanest
