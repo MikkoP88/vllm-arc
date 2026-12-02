@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE (r308–r321) (2026-12-01…12-02)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep (r308–r329) (2026-12-01…12-02)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -69,11 +69,55 @@ own PR, bank, and VERDICT:
   section; all three corpus-truth instruments re-proven green at
   HEAD. `results/2026-12-02-p652-r320-holding-instruments/`,
   `results/2026-12-02-p652-r321-instruments-doc/`
+- **r322/r323** — the r306 freeze class closed at its last three
+  members: the changelog (the P6.50/P6.51 fold entry + the P6.52
+  close-out-arc entry landed newest-first, the r322 heading-pattern
+  block) and the STATUS-arc current-state doc (extended with the
+  ledger-true phase record, the r323 phase-mention block), both
+  with both-directions negative controls proven live.
+  `results/2026-12-02-p652-r322-changelog-unfreeze/`,
+  `results/2026-12-02-p652-r323-status-unfreeze/`
+- **r324** — the phase-anchor family completes its last direction
+  (the ledger-ahead inversion: a ledger row beyond the README claim)
+  and the README quickstart serve block is held to byte-parity with
+  the canonical CONFIGURATION Step-2 script on every run,
+  extraction-guarded against vacuous equality.
+  `results/2026-12-02-p652-r324-gate-family/`
+- **r325** — the duplicate-claim-site parity registry: the canonical
+  byte form of each multi-site claim (the TQ band, the 103.4
+  record, the fp8-cont TTFT gain) pinned at every site where it is
+  stated, with the band-derived-from-members guard closing the
+  r318 defect class.
+  `results/2026-12-02-p652-r325-duplicate-claims/`
+- **r326/r327** — the never-a-vacuous-green law applied to the whole
+  corpus: every dated check_currency block's negative direction
+  re-proven live and banked (r326), and all three corpus-truth
+  instruments (r293, the r318 reverify, the r319 census) proven to
+  FIRE, not just to pass (r327).
+  `results/2026-12-02-p652-r326-gate-corpus-controls/`,
+  `results/2026-12-02-p652-r327-instrument-controls/`
+- **r328** — the owner's current-state directive: every main doc
+  presents cert32 as THE information (66 era-framing sites reworded
+  across the twelve non-history docs, PATCHES included), era and
+  versus framing moved to the history class; the two r318_reverify
+  byte forms the directive reworded amended with banked fire-proofs.
+  `results/2026-12-02-p652-r328-current-state-sweep/`
+- **r329** — the record-span sync: the three follower records (this
+  entry, the two evidence-index archive rows) re-synced to the
+  canonical STATUS_HISTORY ledger through r328 after freezing at
+  r318/r321 across seven increments, and the span-drift direction
+  gated — the r329 block derives the current phase's max increment
+  from the canonical ledger row and requires every follower record
+  to carry it.
+  `results/2026-12-02-p652-r329-record-span-sync/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
-validate_docs, r293, the committed instruments).
+validate_docs, r293, the committed instruments), every gate anchor
+and instrument carries banked both-direction control evidence
+(r326/r327), and every main doc presents the current certified
+release as THE information (r328).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

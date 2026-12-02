@@ -283,6 +283,51 @@ if [ "$tq_band_min" != "$tq_min" ] || [ "$tq_band_max" != "$tq_max" ]; then
   fail=1
 fi
 
+# 2026-12-02 (r329): the record-span sync. The three follower records
+# froze behind the canonical ledger: r322-r328 extended the
+# STATUS_HISTORY row seven times while the CHANGELOG P6.52 entry kept
+# its "(r308–r321)" heading span and both evidence-index archive rows
+# kept "(r308–r318)" -- the r306 freeze class INSIDE the history
+# docs: the r313/r318/r322 anchors pin row/entry EXISTENCE for the
+# current phase, nothing pins the SPAN, so the followers drift
+# silently behind the canonical record. The canonical is the ledger
+# row (extended every increment by convention); the span of record
+# is the max rNNN among that row's BANK PATHS -- prose mentions are
+# immune (the row's own control descriptions may legitimately name
+# hypothetical future legs, the r324a leading-cell lesson applied
+# here: the first cut of this block derived from all prose rNNN
+# tokens and the clean state false-fired on the row's own "r330"
+# control description) -- and every follower record must carry that
+# increment: the CHANGELOG phase entry (the whole section under its
+# heading), the TESTING_HISTORY row, and the MIGRATION_HISTORY row.
+# An increment that extends the canonical row without re-telling all
+# three followers fails here; a ledger row with no bank-path rNNN
+# fails LOUD (the naming law gives every leg an rNNN bank).
+if [ -n "$ph" ]; then
+  ph_re2=$(printf '%s' "$ph" | sed 's/[.]/\\./g')
+  ledger_row=$(grep -Fe "| $ph |" -e "| $ph " -e "| $ph/" -e "/$ph |" -e "/$ph " docs/history/STATUS_HISTORY.md || true)
+  span_max=$(printf '%s\n' "$ledger_row" | grep -oE 'results/[0-9]{4}-[0-9]{2}-[0-9]{2}-p[0-9]+[a-z0-9]*-r[0-9]{3}-[a-z0-9-]+/' | grep -oE 'r[0-9]{3}' | cut -c2- | sort -n | tail -1)
+  if [ -z "$span_max" ]; then
+    echo "HIT [currency] docs/history/STATUS_HISTORY.md: phase $ph ledger row carries no rNNN bank paths (span derivation empty)"
+    fail=1
+  else
+    cl_head=$(grep -nE "^## .*${ph_re2}([^0-9]|$)" CHANGELOG.md | head -1 | cut -d: -f1)
+    cl_span=""
+    [ -n "$cl_head" ] && cl_span=$(tail -n +"$cl_head" CHANGELOG.md | awk 'NR > 1 && /^## / {exit} {print}')
+    if ! printf '%s' "$cl_span" | grep -qF "r$span_max"; then
+      echo "HIT [currency] CHANGELOG.md: phase $ph entry does not carry the ledger's max increment r$span_max (the changelog span froze behind the canonical ledger)"
+      fail=1
+    fi
+    for arc in docs/history/TESTING_HISTORY.md docs/history/MIGRATION_HISTORY.md; do
+      arc_row=$(grep -Fe "| $ph |" -e "| $ph " -e "| $ph/" -e "/$ph |" -e "/$ph " "$arc" || true)
+      if ! printf '%s' "$arc_row" | grep -qF "r$span_max"; then
+        echo "HIT [currency] $arc: phase $ph row does not carry the ledger's max increment r$span_max (the evidence index froze behind the canonical ledger)"
+        fail=1
+      fi
+    done
+  fi
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}

@@ -1,0 +1,77 @@
+# r329 negative controls -- live at HEAD, machine-captured
+
+== clean state ==
+--- clean: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+clean RC=1
+
+== C1: ledger-ahead (future bank path on the canonical row) ==
+tamper verified-landed: True
+--- C1: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+   HIT [currency] CHANGELOG.md: phase P6.52 entry does not carry the ledger's max increment r330 (the changelog span froze behind the canonical ledger)
+   HIT [currency] docs/history/TESTING_HISTORY.md: phase P6.52 row does not carry the ledger's max increment r330 (the evidence index froze behind the canonical ledger)
+   HIT [currency] docs/history/MIGRATION_HISTORY.md: phase P6.52 row does not carry the ledger's max increment r330 (the evidence index froze behind the canonical ledger)
+follower checks fired: 3 (expect 3)
+C1 RC=1 (expect 1)
+restore diff-verified: True
+
+== C2: CHANGELOG P6.52 entry does not carry r329 ==
+tamper verified-landed: True (4 r329 tokens renamed)
+--- C2: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+   HIT [currency] CHANGELOG.md: phase P6.52 entry does not carry the ledger's max increment r329 (the changelog span froze behind the canonical ledger)
+CHANGELOG check fired isolated: True
+C2 RC=1 (expect 1)
+restore diff-verified: True
+
+== C3: TESTING_HISTORY P6.52 row does not carry r329 ==
+tamper verified-landed: True
+--- C3: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+   HIT [currency] docs/history/TESTING_HISTORY.md: phase P6.52 row does not carry the ledger's max increment r329 (the evidence index froze behind the canonical ledger)
+TESTING_HISTORY check fired isolated: True
+C3 RC=1 (expect 1)
+restore diff-verified: True
+
+== C4: MIGRATION_HISTORY P6.52 row does not carry r329 ==
+tamper verified-landed: True
+--- C4: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+   HIT [currency] docs/history/MIGRATION_HISTORY.md: phase P6.52 row does not carry the ledger's max increment r329 (the evidence index froze behind the canonical ledger)
+MIGRATION_HISTORY check fired isolated: True
+C4 RC=1 (expect 1)
+restore diff-verified: True
+
+== C5: vacuity (canonical row carries no rNNN bank paths) ==
+tamper verified-landed: True
+--- C5: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+   HIT [currency] docs/history/STATUS_HISTORY.md: phase P6.52 ledger row carries no rNNN bank paths (span derivation empty)
+empty-derivation guard fires LOUD: True
+follower checks correctly silent (else-branch skipped): True
+C5 RC=1 (expect 1)
+restore diff-verified: True
+
+== post-control clean state ==
+--- clean2: gate RC=1 ---
+   HIT [currency] README.md: missing evidence-count claim (README)
+   HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+clean RC=1
+snapshots removed
+
+== post-counts-re-tell clean re-proof (final tree) ==
+HIT [currency] README.md: missing evidence-count claim (README)
+HIT [currency] docs/TESTING-arc.md: missing evidence-count claim (TESTING-arc)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+clean RC=1
+
+== post-VERDICT clean re-proof (final tree, counts truthful) ==
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+clean RC=0
