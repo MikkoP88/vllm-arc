@@ -1,0 +1,16 @@
+# r335 changed files (git status + diff --stat at bank time)
+
+ M docs/release_notes.md
+ M tools/check_currency.sh
+?? results/2026-12-02-p652-r335-release-notes-laws/
+
+ docs/release_notes.md   | 36 ++++++++++++++++++++++++
+ tools/check_currency.sh | 75 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 111 insertions(+)
+
+# bank contents:
+VERDICT.md
+changed_files.txt
+controls.txt
+coverage.txt
+instruments_at_head.txt

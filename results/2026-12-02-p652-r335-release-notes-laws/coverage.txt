@@ -1,0 +1,42 @@
+CHANGELOG.md                                            NEVER-SWEPT
+README.md                                               r331+r334
+docs/CONFIGURATION-arc.md                               r331+r334
+docs/MIGRATION-arc.md                                   r331+r334
+docs/MX-RESEARCH-arc.md                                 r331+r334
+docs/PATCHES-arc.md                                     r331+r332
+docs/PERFORMANCE-arc.md                                 r331+r334
+docs/README.md                                          r331+r334
+docs/STATUS-arc.md                                      r331+r334
+docs/TESTING-arc.md                                     r331+r334
+docs/envs.md                                            r331+r334
+docs/history/CONFIGURATION_HISTORY.md                   NEVER-SWEPT
+docs/history/MIGRATION_HISTORY.md                       NEVER-SWEPT
+docs/history/PERFORMANCE_HISTORY.md                     NEVER-SWEPT
+docs/history/STATUS_HISTORY.md                          NEVER-SWEPT
+docs/history/TESTING_HISTORY.md                         NEVER-SWEPT
+docs/release_notes.md                                   r335
+docs/reports/README.md                                  r331
+docs/reports/gemma-4-31b-fp8.md                         r333
+docs/reports/gemma-4-31b-kv-cache-dtype.md              r333
+docs/reports/gemma-4-31b-mxfp4.md                       r333
+docs/reports/gemma-4-31b-mxfp8.md                       r333
+docs/reports/qwen3.8-27b-fp8-k0.md                      r333
+docs/reports/qwen3.8-27b-fp8-k3.md                      r333
+docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md          r333
+docs/reports/qwen3.8-27b-mxfp4-k0.md                    r333
+docs/reports/qwen3.8-27b-mxfp4-k3.md                    r333
+docs/reports/qwen3.8-27b-mxfp8-k0.md                    r333
+docs/reports/qwen3.8-27b-mxfp8-k3.md                    r333
+
+# fork docs enumerated: 29
+# never in any census doc set (pre-r335): 6
+#   unswept: CHANGELOG.md
+#   unswept: docs/history/CONFIGURATION_HISTORY.md
+#   unswept: docs/history/MIGRATION_HISTORY.md
+#   unswept: docs/history/PERFORMANCE_HISTORY.md
+#   unswept: docs/history/STATUS_HISTORY.md
+#   unswept: docs/history/TESTING_HISTORY.md
+# history-class docs (era content by design, the owner's
+#   designated home): CHANGELOG.md + docs/history/* -- their
+#   per-cert records ARE the historical record; r335 closed the
+#   one LIVING doc among the unswept: docs/release_notes.md

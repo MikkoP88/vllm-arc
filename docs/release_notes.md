@@ -170,6 +170,8 @@ r216–r221 leg banks; details in the
 
 ## rel/v0.30.0-b70-cert25zc — P6.47 Phase-7 MX decode closing rung (2026-11-19)
 
+Superseded by cert26 (2026-11-22).
+
 cert25zb engine + the Phase-7 closing rung of
 the MX decode ladder: TILE_FLOOR launcher default 2 (`ARC_MXKV_V5_TFLOOR`),
 G-adaptive mxfp4 verify-decoder dispatch (`ARC_MXKV_V5_G_MIN=8`), v7
@@ -186,6 +188,8 @@ amended gate from banked markers).
 Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert25zb — P6.47 MX KV-cache dtype lane (2026-11-13)
+
+Superseded by cert25zc (2026-11-19).
 
 cert23-lineage engine + the P6.47 lane:
 `--kv-cache-dtype {mxfp4,mxfp8,mxk8v4}` (Triton MX store/decode in
@@ -205,6 +209,8 @@ Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert23 — graph-exec double-buffer (2026-11-10)
 
+Superseded by cert25zb (2026-11-13).
+
 cert22 engine + one patch module: every XPU
 graph captured ×2 into the manager's shared pool, replays alternate
 execs — removes the torch-2.13 same-exec `XPUGraph.replay()` host block.
@@ -215,6 +221,8 @@ Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert22 — skinny-M kernel family, banked OFF (2026-11-09)
 
+Superseded by cert23 (2026-11-10).
+
 arc6 wheel: three GEMV-regime weight-only GEMM kernels, correct and
 faster in the eager regime, e2e-falsified under XPU-graph replay —
 shipped default OFF (`ARC_SKINNY_M`). Engine otherwise carries cert21.
@@ -222,12 +230,16 @@ Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert21 — online-MXFP8 W8A16 route (2026-11-08)
 
+Superseded by cert22 (2026-11-09).
+
 arc5 wheel: `_xpu_C.fp8_gemm_w8a16_mxfp8` keeps activations bf16 against
 f8 weights — online mxfp8 turns from the slow lane into a real one
 (1.37–1.55× over stock W8A8 on every qwen face). `ARC_MXFP8_MODE` gate
 knob. Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert20 — online-MXFP4 W4A16 route (2026-11-08)
+
+Superseded by cert21 (2026-11-08).
 
 arc4 wheel: `_xpu_C.fp4_gemm_w4a16` — online mxfp4 superior to every
 online lane on every axis (1.47–1.75× over stock mxfp8; 1.74–1.87× TTFT
@@ -237,6 +249,8 @@ probabilistic k5 posture this becomes the recommended decode lane
 
 ## rel/v0.30.0-b70-cert19 — sliding-window FA2 route (2026-11-07)
 
+Superseded by cert20 (2026-11-08).
+
 Wrapper dispatch of gemma-4's sliding-window hd256 layers to the
 `vllm_xpu_kernels` ESVD FA2 kernel (18–25× prefill over the triton
 path); gemma face32k reaches qwen parity (17.2 s). Gemma-4-31B is a
@@ -245,11 +259,15 @@ Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert18 — FA2 hd512 route (2026-11-07)
 
+Superseded by cert19 (2026-11-07).
+
 Wrapper dispatch of gemma-4's full-attention hd512 layers to the ESVD
 FA2 kernel (34× over the triton path at production geometry).
 Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert17 — gemma-4 validation chain (2026-11-07)
+
+Superseded by cert18 (2026-11-07).
 
 cert11 engine + the three build-kit fixes that made gemma-4-31B
 servable (this entry also covers the intermediate build-kit releases
@@ -262,6 +280,8 @@ Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert11 — MXFP4/quark lane (2026-11-06)
 
+Superseded by cert17 (2026-11-07).
+
 Two-override `ArcXpuPlatform` patch (quark in `supported_quantization`,
 truthful `supports_mx()`): pre-quantized MXFP4 checkpoints boot and
 serve under the full certified posture — mxfp4 becomes the certified
@@ -271,6 +291,8 @@ Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert10 — oneCCL fp8-wire allreduce overlay (2026-11-05)
 
+Superseded by cert11 (2026-11-06).
+
 Patched-`libccl` overlay: `CCL_SYCL_ALLREDUCE_FP8=1` moves dominant
 prefill allreduces to the e4m3 wire — the best prefill faces, opt-in
 (U8k −13 %, U64k −8.2 % TTFT), decode/spec neutral, quality parity
@@ -278,11 +300,15 @@ proven. Default OFF. Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert9 — prefill host-path (2026-11-04)
 
+Superseded by cert10 (2026-11-05).
+
 LMCache off-thread store (`VLLM_ARC_LMC_ASYNC_STORE=1`, default ON):
 the store's host wait moves off the engine thread — U32k TTFT −0.74 s,
 U64k −1.64 s at zero cost. Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert8 — TurboQuant spec-verify FIX (2026-11-04)
+
+Superseded by cert9 (2026-11-04).
 
 Root-caused the TurboQuant corruption to three stacked spec-verify
 defects (split-row dispatch, donor capture forcing, the MQ kernel's
@@ -294,6 +320,8 @@ Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert7 — TurboQuant interim refusal (2026-11-03)
 
+Superseded by cert8 (2026-11-04).
+
 Hard-refused the `turboquant_*` dtypes at boot pending the corruption
 root cause (the honest interim posture; the full reproduction battery
 and roundtest are banked from this release).
@@ -301,11 +329,15 @@ Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert6 — TurboQuant presets (2026-11-02)
 
+Superseded by cert7 (2026-11-03).
+
 First certified TurboQuant battery: the five-dtype matrix (capacity,
 TTFT, t0/t1.0 faces, bystander gaps) that remains the TQ record.
 Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert5 — sliced final-span store, default OFF (2026-11-01)
+
+Superseded by cert6 (2026-11-02).
 
 `LMC_STORE_SLICE_TOKENS` ships default-OFF (experimental slice of the
 deferred one-shot store; the gate record is banked).
@@ -313,12 +345,16 @@ Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert4 — certified posture image (2026-10-31)
 
+Superseded by cert5 (2026-11-01).
+
 The first full certified-posture release: the frozen 25-var env chain +
 CLI, the 12-cell load matrix, and the comprehensive battery of record
 (soak GREEN, 4 h). Everything earlier was pre-certification hardening.
 Full detail: [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## rel/v0.30.0-b70-cert3 / cert2 / cert — image-process milestones (2026-10-31 and earlier)
+
+Superseded by cert4 (2026-10-31).
 
 The build/boot/process milestones that led to cert4: wheel-pinning
 guard, IMAGE_MANIFEST, container-freshness law, boot verification.
