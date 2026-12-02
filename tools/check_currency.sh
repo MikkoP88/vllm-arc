@@ -122,6 +122,32 @@ else
   fi
 fi
 
+# 2026-12-02 (r318): the two evidence-index archives join the phase-ledger
+# anchor set. The r313 block gated STATUS_HISTORY's ledger, but
+# TESTING_HISTORY (the per-phase validation record) and MIGRATION_HISTORY
+# (the phase evidence table) each froze at the P6.37 era through NINE
+# later phases (P6.38-P6.52, fourteen days: certs 25zb-32) with nothing
+# firing -- the same r306 freeze class the r313 block was cut from, left
+# half-closed because its other two members were never anchored. The
+# living docs keep claiming them as complete archives (TESTING-arc: "The
+# per-phase validation ledger archive"; MIGRATION-arc §6: "Every
+# phase's evidence bank ... is archived"), so a frozen archive is a
+# false claim on main. Same derivation as r313 (the README phase claim);
+# the row patterns cover every form the archive conventions produce:
+# a dedicated cell ("| P6.NN |"), a cell with descriptor ("| P6.NN ..."),
+# and both fold directions ("| P6.NN/P6.MM ...", ".../P6.NN ...").
+# The trailing-space forms are byte-safe against phase-number prefix
+# collisions ("P6.5 " never matches "| P6.52 |": the next byte is a
+# digit, not a space).
+if [ -n "$ph" ]; then
+  for arc in docs/history/TESTING_HISTORY.md docs/history/MIGRATION_HISTORY.md; do
+    if ! grep -qFe "| $ph |" -e "| $ph " -e "| $ph/" -e "/$ph |" -e "/$ph " "$arc"; then
+      echo "HIT [currency] $arc: no row for phase $ph (the evidence index froze behind the README phase claim)"
+      fail=1
+    fi
+  done
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}

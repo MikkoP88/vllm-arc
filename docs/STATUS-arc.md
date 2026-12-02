@@ -110,7 +110,7 @@ What the certified stack delivers:
   (acceptance 83.7 % strict-gate at t0; deeper drafts measured and
   dropped — decision record in the CHANGELOG). Certified lanes: qwen
   fp8 + k3 = 93.8 tok/s @ 1K (the default posture, `ARC_SPEC=3
-  ARC_FP8=1`); **qwen mxfp4-W4A16 + k3 = 103.3 tok/s @ 8K, the best
+  ARC_FP8=1`); **qwen mxfp4-W4A16 + k3 = 103.4 tok/s @ 8K, the best
   online-quant lane** (BASE checkpoint); W4A16's edge widens
   monotonically with context. Gemma boots spec-off (`ARC_SPEC=0`).
 - **Per-config performance reports** —

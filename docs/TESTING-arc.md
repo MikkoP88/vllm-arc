@@ -296,14 +296,14 @@ governed the scheduling). Evidence:
 
 Each leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT,
 raw bench outputs, hook audit, integrity shas, serve keylines) —
-298 dirs / 269 VERDICTs of record to date; the naming convention is
+299 dirs / 270 VERDICTs of record to date; the naming convention is
 documented in [`envs.md`](envs.md) (naming map).
 
 ## Validation record
 
 Every phase of the project closed GREEN (or measured-negative and
 closed) with banked evidence. The per-phase validation table — gate,
-status, and `results/` pointer for all of P0 through P6.38 — is
+status, and `results/` pointer for all of P0 through P6.52 — is
 archived in [`history/TESTING_HISTORY.md`](history/TESTING_HISTORY.md).
 Per-cert/per-phase changelog entries:
 [`../CHANGELOG.md`](../CHANGELOG.md). Release summaries:

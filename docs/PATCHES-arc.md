@@ -126,7 +126,7 @@ and posture), [`PERFORMANCE-arc.md`](PERFORMANCE-arc.md) (numbers),
   kills the two stock W4A4 defects (per-call act quant ≈ GEMM cost at
   decode Ms; the (f4,f4) joint dtype can never pass oneDNN gemmstone's
   counter-operand gate). **The decode champion lane** (P6.35-V
-  lineage; certified read: qwen mxfp4-W4A16 + MTP k3 = 103.3 tok/s @
+  lineage; certified read: qwen mxfp4-W4A16 + MTP k3 = 103.4 tok/s @
   8K).
 - **Provenance**: in-house (P6.30 FIX-P; wheel op from the
   `vllm-xpu-kernels` arc4 build kit).

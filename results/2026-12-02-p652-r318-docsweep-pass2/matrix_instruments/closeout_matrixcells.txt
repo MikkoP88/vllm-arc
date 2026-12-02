@@ -1,0 +1,42 @@
+== derived from the canonical reports (solo faces) ==
+
+| config (qwen3.8-27b) | MTP | peak decode | 8K decode | 128K TTFT / decode |
+|---|---|---|---|---|
+| fp8 checkpoint (incumbent) | k3 | 93.8 @ 1K | 93.0 | 105.7 s / 74.4 |  <!-- rungs: 1024 8192 32768 65536 131072 -->
+| fp8 checkpoint | none | 33.9 @ 1K | 33.4 | 101.5 s / 24.8 |  <!-- rungs: 1024 8192 32768 65536 131072 -->
+| online mxfp8 | k3 | 81.1 @ 32K | 80.2 | 110.6 s / 68.7 |  <!-- rungs: 1024 8192 32768 65536 131072 -->
+| online mxfp8 | none | 28.7 @ 1K | 28.6 | 106.4 s / 22.1 |  <!-- rungs: 1024 8192 32768 65536 131072 -->
+| online mxfp4-W4A16 | k3 | 103.4 @ 8K | 103.4 | 110.9 s / 79.8 |  <!-- rungs: 1024 8192 32768 65536 131072 -->
+| online mxfp4-W4A16 | none | 36.9 @ 1K | 36.8 | 106.6 s / 26.6 |  <!-- rungs: 1024 8192 32768 65536 131072 -->
+
+| config (gemma-4-31b, maxlen 40960) | peak decode | 8K decode | 32K TTFT / decode |
+|---|---|---|---|
+| online fp8 | 27.0 @ 1K | 26.6 | 21.7 s / 25.4 |  <!-- rungs: 1024 8192 32768 65536 -->
+| online mxfp8 | 26.5 @ 1K | 26.1 | 21.9 s / 24.9 |  <!-- rungs: 1024 8192 32768 65536 -->
+| online mxfp4-W4A16 | 38.0 @ 1K | 37.2 | 22.2 s / 34.9 |  <!-- rungs: 1024 8192 32768 65536 131072 -->
+
+== diff vs the shipped matrix (PERFORMANCE-arc.md) ==
+DIFF fp8 checkpoint (incumbent)|k3 [8K: doc 93.3 vs derived 93.0; 128K/32K pair: doc '106.2 s / 74.5' vs derived '105.7 s / 74.4']
+DIFF fp8 checkpoint|none [peak: doc '34.0 @ 1K' vs derived '33.9 @ 1K'; 128K/32K pair: doc '101.7 s / 24.8' vs derived '101.5 s / 24.8']
+DIFF online mxfp8|k3 [8K: doc 81.1 vs derived 80.2; 128K/32K pair: doc '110.7 s / 68.8' vs derived '110.6 s / 68.7']
+DIFF online mxfp8|none [128K/32K pair: doc '106.6 s / 22.1' vs derived '106.4 s / 22.1']
+DIFF online mxfp4-W4A16|k3 [peak: doc '103.3 @ 8K' vs derived '103.4 @ 8K'; 8K: doc 103.3 vs derived 103.4; 128K/32K pair: doc '111.2 s / 80.9' vs derived '110.9 s / 79.8']
+DIFF online mxfp4-W4A16|none [128K/32K pair: doc '106.8 s / 26.6' vs derived '106.6 s / 26.6']
+DIFF online fp8 [128K/32K pair: doc '21.8 s / 25.4' vs derived '21.7 s / 25.4']
+DIFF online mxfp8 [128K/32K pair: doc '22.0 s / 24.9' vs derived '21.9 s / 24.9']
+DIFF online mxfp4-W4A16 [128K/32K pair: doc '22.3 s / 34.9' vs derived '22.2 s / 34.9']
+
+R318_MATRIXCELLS_DONE: 9 of 9 rows need re-telling
+
+== post-repair live check (live PERFORMANCE-arc.md vs derived) ==
+SAME fp8 checkpoint (incumbent)|k3 [all cells agree]
+SAME fp8 checkpoint|none [all cells agree]
+SAME online mxfp8|k3 [all cells agree]
+SAME online mxfp8|none [all cells agree]
+SAME online mxfp4-W4A16|k3 [all cells agree]
+SAME online mxfp4-W4A16|none [all cells agree]
+SAME online fp8 [all cells agree]
+SAME online mxfp8 [all cells agree]
+SAME online mxfp4-W4A16 [all cells agree]
+
+R318_MATRIXCELLS_LIVECHECK: 9 of 9 live rows agree with the derived bytes

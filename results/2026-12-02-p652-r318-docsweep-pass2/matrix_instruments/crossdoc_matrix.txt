@@ -1,0 +1,145 @@
+ok   C1  README.md: max certNN is 32 (32)
+ok   C1  README.md names cert32
+ok   C1  docs/STATUS-arc.md: max certNN is 32 (32)
+ok   C1  docs/STATUS-arc.md names cert32
+ok   C1  docs/PERFORMANCE-arc.md: max certNN is 32 (32)
+ok   C1  docs/PERFORMANCE-arc.md names cert32
+ok   C1  docs/CONFIGURATION-arc.md: max certNN is 32 (32)
+ok   C1  docs/CONFIGURATION-arc.md names cert32
+FAIL C1  docs/TESTING-arc.md: max certNN is 32 (31)
+      -> certs seen: 28,31
+FAIL C1  docs/TESTING-arc.md names cert32
+      -> missing
+ok   C1  docs/MIGRATION-arc.md: max certNN is 32 (32)
+ok   C1  docs/PATCHES-arc.md: max certNN is 32 (32)
+ok   C1  docs/PATCHES-arc.md names cert32
+ok   C1  docs/MX-RESEARCH-arc.md: max certNN is 32 (32)
+ok   C1  docs/MX-RESEARCH-arc.md names cert32
+ok   C1  docs/envs.md: max certNN is 32 (32)
+ok   C1  docs/envs.md names cert32
+ok   C1  docs/release_notes.md: max certNN is 32 (32)
+ok   C1  docs/release_notes.md names cert32
+ok   C1  docs/reports/README.md: max certNN is 32 (32)
+ok   C2  README.md: build34 mention carries cert29+ provenance
+FAIL C2  README.md: build34 mention carries cert29+ provenance
+      -> ctx: ...pu` | pinned wheel | | `vllm_xpu_kernels` | `0.1.14.1+arc7mx` (build34) | our custom wheel — MX-native decode kernels + the seqused-tightened split clamp + the 
+ok   C2  docs/STATUS-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/PERFORMANCE-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/PERFORMANCE-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/PERFORMANCE-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/PERFORMANCE-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/CONFIGURATION-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/CONFIGURATION-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/CONFIGURATION-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/MIGRATION-arc.md: build34 mention carries cert29+ provenance
+FAIL C2  docs/PATCHES-arc.md: build28 mention is lineage-worded
+      -> ctx: ...uses on miss/double-apply/drift. Prior wheels (build25 cert27, build28 cert28) pinned in the same file for tag-rebuild provenance. - **`arc7_jm_gemm` kit (P6.34
+FAIL C2  docs/PATCHES-arc.md: build34 mention carries cert29+ provenance
+      -> ctx: ...277f82cb751f`, baked wheel `vllm_xpu_kernels-0.1.14.1+arc7mx` (build34) with in-image-asserted `.so` pins — `libattn_kernels_xe_2` `c20ca75550f29513a0f73b70ebb1
+ok   C2  docs/PATCHES-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/PATCHES-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/PATCHES-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/MX-RESEARCH-arc.md: build34 mention carries cert29+ provenance
+ok   C2  docs/envs.md: build34 mention carries cert29+ provenance
+FAIL C2  docs/release_notes.md: build28 mention is lineage-worded
+      -> ctx: ...sed (2026-11-24) Superseded by cert31 (2026-11-29). The arc7mx build28 clamp wheel (md5-pinned, three installed-`.so` md5s asserted in-image): `seq_num_kv_split
+ok   C2  docs/release_notes.md: build34 mention carries cert29+ provenance
+ok   C3  README.md: evidence-dirs count is 298
+ok   C3  README.md: VERDICTs count is 269
+ok   C3  docs/TESTING-arc.md: VERDICTs count is 269
+FAIL C3  actual results/ dir count is 298
+      -> 299
+ok   C4  gain figures all in the 23.x band
+ok   C4  ARC_FP8_CONT documented in CONFIGURATION
+ok   C4  ARC_FP8_CONT documented in PATCHES-arc
+ok   C4  ARC_FP8_CONT documented in envs.md
+ok   C4  ARC_FP8_CONT in README (quickstart/patch row)
+FAIL C4  ARC_FP8_CONT in TESTING (fpc cell context)
+      -> 
+ok   C4  ARC_FP8_CONT in PERFORMANCE (gain context)
+ok   C5  README.md: names ARC_LMC_MX_REFUSED or the structural refusal
+ok   C5  README.md: LMCache-free posture consistent
+ok   C5  docs/CONFIGURATION-arc.md: names ARC_LMC_MX_REFUSED or the structural refusal
+ok   C5  docs/CONFIGURATION-arc.md: LMCache-free posture consistent
+ok   C5  docs/PATCHES-arc.md: names ARC_LMC_MX_REFUSED or the structural refusal
+ok   C5  docs/PATCHES-arc.md: LMCache-free posture consistent
+FAIL C5  docs/MX-RESEARCH-arc.md: names ARC_LMC_MX_REFUSED or the structural refusal
+      -> 
+FAIL C5  docs/MX-RESEARCH-arc.md: LMCache-free posture consistent
+      -> 
+ok   C6  shared knob set non-empty (11)
+ok   C6  VLLM_ARC_FP8_W8A16_DISABLE: defaults agree envs ['0', '1'] vs conf ['0', '1']
+ok   C6  VLLM_ARC_GDN_FASTPATH_DISABLE: defaults agree envs ['0'] vs conf ['0']
+ok   C6  VLLM_ARC_LMC_ASYNC_STORE: defaults agree envs ['0', '1'] vs conf ['0', '1']
+FAIL C6  VLLM_ARC_LMC_EVSYNC: defaults agree envs ['1'] vs conf ['0', '1']
+      -> 
+ok   C6  VLLM_ARC_LMC_HMA: defaults agree envs ['0', '1'] vs conf ['0', '1']
+ok   C6  VLLM_ARC_LMC_MAMBA_SNAP: defaults agree envs ['0', '1'] vs conf ['0', '1']
+ok   C6  VLLM_ARC_LMC_MX_GATE: defaults agree envs ['0', '1'] vs conf ['0', '1']
+ok   C6  VLLM_ARC_LOOKUP_MEMO: defaults agree envs ['0', '1'] vs conf ['0', '1']
+ok   C6  VLLM_ARC_R35_TAIL_SPLIT: defaults agree envs ['0', '1'] vs conf ['0', '1']
+ok   C6  VLLM_ARC_TQ_SPEC_FIX: defaults agree envs ['0', '1'] vs conf ['0', '1']
+FAIL C6  VLLM_ARC_WARMUP_DISABLE: defaults agree envs ['0', '1'] vs conf ['1']
+      -> 
+ok   C6  VLLM_ARC_LMC_MX_GATE present in both tables
+ok   C6  VLLM_ARC_LMC_HMA present in both tables
+FAIL C7  README.md: qwen name forms all canonical
+      -> {'qwen3', 'qwen3.8-27b-fp8-kv-cache-dtype.md', 'qwen38_high.jinja', 'qwen3_coder'}
+FAIL C7  README.md: gemma name forms canonical
+      -> {'gemma4.jinja'}
+ok   C7  README.md: dual Arc Pro B70 context
+FAIL C7  docs/STATUS-arc.md: qwen name forms all canonical
+      -> {'qwen3.8-27b-fp8-kv-cache-dtype.md'}
+FAIL C7  docs/STATUS-arc.md: gemma name forms canonical
+      -> {'gemma_mx'}
+FAIL C7  docs/PERFORMANCE-arc.md: qwen name forms all canonical
+      -> {'qwen3.8-27b-fp8-kv-cache-dtype.md', 'qwen-parity', 'qwen-path'}
+FAIL C7  docs/PERFORMANCE-arc.md: gemma name forms canonical
+      -> {'gemma4.', 'gemma_compare', 'gemma4'}
+ok   C7  docs/PERFORMANCE-arc.md: dual Arc Pro B70 context
+FAIL C7  docs/CONFIGURATION-arc.md: qwen name forms all canonical
+      -> {'qwen3.8-27b-quark-awq-mxfp4', 'qwen3.8-27b-mxfp4xfp8', 'qwen3', 'qwen3_coder', 'qwen38_high.jinja', 'qwen_default__', 'qwen3.8-27b-mxfp8', 'qwen3.8-27b-fp8-kv-cache-dtype.md'}
+FAIL C7  docs/CONFIGURATION-arc.md: gemma name forms canonical
+      -> {'gemma4_official.jinja', 'gemma-4-31b-mxfp8.md', 'gemma4-31b', 'gemma4.jinja', 'gemma4'}
+ok   C7  docs/CONFIGURATION-arc.md: dual Arc Pro B70 context
+ok   C7  docs/TESTING-arc.md: qwen name forms all canonical
+ok   C7  docs/TESTING-arc.md: gemma name forms canonical
+ok   C7  docs/TESTING-arc.md: dual Arc Pro B70 context
+ok   C7  docs/MIGRATION-arc.md: qwen name forms all canonical
+ok   C7  docs/MIGRATION-arc.md: gemma name forms canonical
+ok   C7  docs/MIGRATION-arc.md: dual Arc Pro B70 context
+ok   C7  docs/PATCHES-arc.md: qwen name forms all canonical
+FAIL C7  docs/PATCHES-arc.md: gemma name forms canonical
+      -> {'gemma4'}
+ok   C7  docs/PATCHES-arc.md: dual Arc Pro B70 context
+ok   C7  docs/MX-RESEARCH-arc.md: qwen name forms all canonical
+ok   C7  docs/MX-RESEARCH-arc.md: gemma name forms canonical
+ok   C7  docs/MX-RESEARCH-arc.md: dual Arc Pro B70 context
+FAIL C7  docs/envs.md: qwen name forms all canonical
+      -> {'qwen-path'}
+ok   C7  docs/envs.md: gemma name forms canonical
+ok   C7  docs/envs.md: dual Arc Pro B70 context
+ok   C7  docs/release_notes.md: qwen name forms all canonical
+FAIL C7  docs/release_notes.md: gemma name forms canonical
+      -> {'gemma_compare'}
+ok   C7  docs/release_notes.md: dual Arc Pro B70 context
+FAIL C7  docs/reports/README.md: qwen name forms all canonical
+      -> {'qwen3.8-27b-mxfp8-k3', 'qwen3.8-27b-mxfp4-k3.md', 'qwen3.8-27b-mxfp4-k0', 'qwen3.8-27b-fp8-k0.md', 'qwen3.8-27b_all_c8agg.svg', 'qwen3.8-27b-fp8-k0', 'qwen3.8-27b_all_c8user.svg', 'qwen3.8-27b-mxfp8-k0.md', 'qwen3.8-27
+FAIL C7  docs/reports/README.md: gemma name forms canonical
+      -> {'gemma-4-31b_all_ttft.svg', 'gemma-4-31b-mxfp8.md', 'gemma-4-31b-fp8.md', 'gemma-4-31b-kv-cache-dtype.md', 'gemma-4-31b_all_decode.svg', 'gemma-4-31b_all_c8agg.svg', 'gemma-4-31b-mxfp4.md', 'gemma-4-31b_all_c8user.svg'}
+ok   C7  docs/reports/README.md: dual Arc Pro B70 context
+ok   C8  README.md: max tag certNN is 32
+ok   C8  docs/STATUS-arc.md: max tag certNN is 32
+ok   C8  docs/PERFORMANCE-arc.md: max tag certNN is 32
+ok   C8  docs/CONFIGURATION-arc.md: max tag certNN is 32
+ok   C8  docs/MIGRATION-arc.md: max tag certNN is 32
+ok   C8  docs/PATCHES-arc.md: max tag certNN is 32
+ok   C8  docs/release_notes.md: max tag certNN is 32
+ok   C8  docs/reports/README.md: max tag certNN is 32
+ok   C9  actual report count is 11
+ok   C1 0 STATUS_HISTORY ledger claims through P6.52
+ok   C1 0 P6.52 ledger row mentions r317
+ok   C1 0 STATUS-arc is current-shaped (names cert32 + the 298 count)
+ok   C1 0 STATUS_HISTORY last rNN mention >= r317
+
+R318_MATRIX_FAIL: 25 failure(s)

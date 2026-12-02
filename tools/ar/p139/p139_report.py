@@ -2101,11 +2101,33 @@ def per_config_report(banks, out, cfg, date):
             bits = []
             if (s_top is not None and s_bot is not None and s_top > 0
                     and n_at_last):
-                bits.append("at {}K a single user streams {:.1f} tok/s while "
-                            "{} share down to {:.1f} tok/s ({:.0f}% of "
-                            "solo)".format(
-                                lastc // 1024, s_top, _reqlab(n_at_last),
-                                s_bot, 100 * s_bot / s_top))
+                if R287 and n_at_last == 1:
+                    # r318: a rung whose grid measured n1 faces only --
+                    # the top and bottom edges are the SAME face, so the
+                    # historical "1 request share down to" clause read as
+                    # a self-comparison; name the grid shape instead.
+                    bits.append("at {}K a single request streams {:.1f} "
+                                "tok/s — the conc grid at this rung "
+                                "measured single-request faces "
+                                "only".format(lastc // 1024, s_top))
+                elif R287:
+                    # r318: the band top is the n1 conc-grid face, not
+                    # the gold Solo-table face -- name the edge, never
+                    # "solo" (that term is the Solo column's own).
+                    bits.append("at {}K the band tops at {:.1f} tok/s for "
+                                "a single request while {} share down "
+                                "to {:.1f} tok/s ({:.0f}% of the band "
+                                "top)".format(
+                                    lastc // 1024, s_top,
+                                    _reqlab(n_at_last), s_bot,
+                                    100 * s_bot / s_top))
+                else:
+                    bits.append("at {}K a single user streams {:.1f} tok/s "
+                                "while {} share down to {:.1f} tok/s "
+                                "({:.0f}% of solo)".format(
+                                    lastc // 1024, s_top,
+                                    _reqlab(n_at_last), s_bot,
+                                    100 * s_bot / s_top))
             if s8t is not None and s8b is not None and s8t > 0 and n8k != lastc:
                 bits.append("at {}K the spread is {:.1f}-{:.1f} tok/s".format(
                     n8k // 1024, s8b, s8t))
@@ -2228,13 +2250,40 @@ def per_config_report(banks, out, cfg, date):
             wn_at_last = ttn.get(lastc)
             if (w1 is not None and wx is not None and wx > 0
                     and wn_at_last):
-                L.append("*Interpretation:* at {}K the first token takes {} "
-                         "solo but up to {} for the worst user under {} "
-                         "— {:.0f}% of the loaded wait is "
-                         "queue+prefill stagger, the sharing cost the "
-                         "capacity tables price below.".format(
-                             lastc // 1024, ttft_fmt(w1), ttft_fmt(wx),
-                             _reqlab(wn_at_last), 100 * (wx - w1) / wx))
+                if R287 and wn_at_last == 1:
+                    # r318: same degenerate rung class as the speed
+                    # interpretation above -- no loaded face exists to
+                    # compare against, so no "solo" label and no
+                    # self-comparison.
+                    L.append("*Interpretation:* at {}K the first token "
+                             "takes {} for a single request — the conc "
+                             "grid at this rung measured single-request "
+                             "faces only; the sharing cost the capacity "
+                             "tables price below is priced at the lower "
+                             "rungs.".format(
+                                 lastc // 1024, ttft_fmt(w1)))
+                elif R287:
+                    # r318: w1 is the n1 conc-grid TTFT mean, not the
+                    # gold Solo-table face -- name the face truthfully.
+                    L.append("*Interpretation:* at {}K the first token "
+                             "takes {} for a single request but up to {} "
+                             "for the worst user under {} — {:.0f}% of "
+                             "the loaded wait is queue+prefill stagger, "
+                             "the sharing cost the capacity tables price "
+                             "below.".format(
+                                 lastc // 1024, ttft_fmt(w1), ttft_fmt(wx),
+                                 _reqlab(wn_at_last),
+                                 100 * (wx - w1) / wx))
+                else:
+                    L.append("*Interpretation:* at {}K the first token "
+                             "takes {} "
+                             "solo but up to {} for the worst user "
+                             "under {} "
+                             "— {:.0f}% of the loaded wait is "
+                             "queue+prefill stagger, the sharing cost the "
+                             "capacity tables price below.".format(
+                                 lastc // 1024, ttft_fmt(w1), ttft_fmt(wx),
+                                 _reqlab(wn_at_last), 100 * (wx - w1) / wx))
                 L.append("")
 
         # ------------------------------------------------ capacity analysis
@@ -4980,7 +5029,8 @@ def index_report(banks, out, date):
                    "battery re-run on the certified image by the 2026-11-24 currency "
                    "campaign, MX KV lanes corrected by the 2026-11-25 r241 "
                    "posture-confound re-measurement.".format(date))
-    L = ["# Performance reports — 2x Intel Arc Pro B70 (vllm-arc {})".format(IMG_TAG),
+    L = ["# Performance reports — 2x Intel Arc Pro B70 (vllm-arc {})".format(
+             "cert32" if CERT32 else IMG_TAG),
          "",
          "World-class close-out reports per model x quantization x MTP "
          "posture: executive summary and key findings, use-case guidance "
@@ -4992,10 +5042,29 @@ def index_report(banks, out, date):
          "(concurrency is the series), range bands span the measured "
          "envelope, and each section carries its table, its chart, and an "
          "interpretation together. " + gen_txt,
-         "",
-         "Metric definitions, UX bands and thresholds: "
-         "[METHODOLOGY.md](METHODOLOGY.md).",
          ""]
+    if CERT32:
+        # r318: the index ships at the cert32 release -- the title and a
+        # provenance paragraph (the main-currency law: the index points
+        # at the latest certified release). The ladders themselves are
+        # cert31-capture and unchanged on cert32 -- the release's only
+        # engine delta is the default-off fp8-KV continuation override,
+        # whose lane is the kv-report annex section.
+        L += ["Shipped at the cert32 release "
+              "(`rel/v0.30.0-b70-cert32`): every default-posture ladder "
+              "above is unchanged on cert32 (the release's only engine "
+              "delta is the default-off fp8-KV continuation override), "
+              "and the cert32-defining lane is the annex section of "
+              "[`qwen3.8-27b-fp8-kv-cache-dtype.md`]"
+              "(qwen3.8-27b-fp8-kv-cache-dtype.md) — opt-in "
+              "`ARC_FP8_CONT=1`, TTFT −23.3 % at the 131072 rung "
+              "(`results/2026-12-01-p649-r299-fp8cont/` + "
+              "`results/2026-12-01-p649-cert32-battery-r301/`, the fpc "
+              "cell).",
+              ""]
+    L += ["Metric definitions, UX bands and thresholds: "
+          "[METHODOLOGY.md](METHODOLOGY.md).",
+          ""]
 
     def _annex_col(c):
         ax = c.get("annex")

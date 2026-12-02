@@ -1,0 +1,46 @@
+ M README.md
+ M docs/CONFIGURATION-arc.md
+ M docs/MX-RESEARCH-arc.md
+ M docs/PATCHES-arc.md
+ M docs/PERFORMANCE-arc.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M docs/reports/README.md
+ M docs/reports/gemma-4-31b-fp8.md
+ M docs/reports/gemma-4-31b-mxfp4.md
+ M docs/reports/gemma-4-31b-mxfp8.md
+ M docs/reports/qwen3.8-27b-fp8-k0.md
+ M docs/reports/qwen3.8-27b-fp8-k3.md
+ M docs/reports/qwen3.8-27b-mxfp4-k0.md
+ M docs/reports/qwen3.8-27b-mxfp4-k3.md
+ M docs/reports/qwen3.8-27b-mxfp8-k0.md
+ M docs/reports/qwen3.8-27b-mxfp8-k3.md
+ M tools/ar/p139/p139_report.py
+ M tools/check_currency.sh
+?? results/2026-12-02-p652-r318-docsweep-pass2/
+ README.md                            |   8 +--
+ docs/CONFIGURATION-arc.md            |  12 +++--
+ docs/MX-RESEARCH-arc.md              |   2 +-
+ docs/PATCHES-arc.md                  |   2 +-
+ docs/PERFORMANCE-arc.md              |  49 ++++++++++-------
+ docs/STATUS-arc.md                   |   2 +-
+ docs/TESTING-arc.md                  |   4 +-
+ docs/history/MIGRATION_HISTORY.md    |   5 ++
+ docs/history/STATUS_HISTORY.md       |   2 +-
+ docs/history/TESTING_HISTORY.md      |   9 ++--
+ docs/reports/README.md               |   4 +-
+ docs/reports/gemma-4-31b-fp8.md      |   4 +-
+ docs/reports/gemma-4-31b-mxfp4.md    |   4 +-
+ docs/reports/gemma-4-31b-mxfp8.md    |   4 +-
+ docs/reports/qwen3.8-27b-fp8-k0.md   |   4 +-
+ docs/reports/qwen3.8-27b-fp8-k3.md   |   4 +-
+ docs/reports/qwen3.8-27b-mxfp4-k0.md |   4 +-
+ docs/reports/qwen3.8-27b-mxfp4-k3.md |   4 +-
+ docs/reports/qwen3.8-27b-mxfp8-k0.md |   4 +-
+ docs/reports/qwen3.8-27b-mxfp8-k3.md |   4 +-
+ tools/ar/p139/p139_report.py         | 101 +++++++++++++++++++++++++++++------
+ tools/check_currency.sh              |  26 +++++++++
+ 22 files changed, 193 insertions(+), 69 deletions(-)

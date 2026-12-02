@@ -34,3 +34,8 @@ proved" details live in the cited banks.
 | P6.35-V | `2026-11-10-p635-telemetry/vmatrix/` | 11-cell matrix green; project best 128.3 tok/s |
 | P6.36 | `2026-11-10-p636-legA/` | prefill = device drain; no remaining lawful lever ≥ 10 % |
 | P6.37 | `2026-11-10-p637-reports/` | per-config reports + 64 GB-RAM defaults + `ARC_KVDTYPE` knob |
+| P6.38–P6.46 | `2026-11-11-p637b-conc/`, `2026-11-11-r140-gemma128k/` | docs restructure + concurrency reports + the gemma 128K annex + the chart-law ladder; the standing 5-rung context rule |
+| P6.47 (cert25zb–cert31) | `2026-11-29-p647-cert31-battery-r280/` (per-leg `…-p647-*/`) | the MX KV decode arc — all three MX lanes native-certified on both models |
+| P6.49 (cert32) | `2026-11-29-p649-r286-qwen-record/`, `2026-11-29-p649-r287-complete/`, `2026-11-30-p649-r288-conc-gemma/`, `2026-11-30-p649-r290-conc-qwen/`, `2026-12-01-p649-r299-fp8cont/`, `2026-12-01-p649-cert32-battery-r301/` | reports-completion law closed; the opt-in fp8-KV continuation override = cert32 |
+| P6.50/P6.51 | `2026-11-30-p650-r289-accept-analysis/`, `2026-11-30-p650-r291-accept-probe/`, `2026-11-30-p650-r292-w4a8-analysis/` | phase 4 closed empty; phase 5 arithmetically closed on Xe2 |
+| P6.52 | `2026-12-01-p649-r308-truthfix/`, `2026-12-01-p652-r312-docsweep/`, `2026-12-02-p652-r315-kvladders/`, `2026-12-02-p652-r316-tutorial-deps/`, `2026-12-02-p652-r317-docsweep-pass1/`, `2026-12-02-p652-r318-docsweep-pass2/` | the post-cert32 docs/gates arc (r308–r318), incl. the owner's three-pass total-document re-sweep |

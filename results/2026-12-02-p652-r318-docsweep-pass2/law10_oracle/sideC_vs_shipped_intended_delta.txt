@@ -1,0 +1,81 @@
+diff -r sideC(new-gen,flag-on)/gemma-4-31b-fp8.md shipped-docs-reports/gemma-4-31b-fp8.md
+106c106
+< *Interpretation:* at 64K a single request streams 24.2 tok/s — the conc grid at this rung measured single-request faces only; at 8K the spread is 18.7-26.7 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+---
+> *Interpretation:* at 64K a single user streams 24.2 tok/s while 1 request share down to 24.2 tok/s (100% of solo); at 8K the spread is 18.7-26.7 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+143c143
+< *Interpretation:* at 64K the first token takes 56.1 for a single request — the conc grid at this rung measured single-request faces only; the sharing cost the capacity tables price below is priced at the lower rungs.
+---
+> *Interpretation:* at 64K the first token takes 56.1 solo but up to 56.1 for the worst user under 1 request — 0% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+diff -r sideC(new-gen,flag-on)/gemma-4-31b-mxfp4.md shipped-docs-reports/gemma-4-31b-mxfp4.md
+108c108
+< *Interpretation:* at 128K the band tops at 28.4 tok/s for a single request while 2 requests share down to 15.0 tok/s (53% of the band top); at 8K the spread is 18.2-37.3 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+---
+> *Interpretation:* at 128K a single user streams 28.4 tok/s while 2 requests share down to 15.0 tok/s (53% of solo); at 8K the spread is 18.2-37.3 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+146c146
+< *Interpretation:* at 128K the first token takes 176.0 for a single request but up to 353.5 for the worst user under 2 requests — 50% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+---
+> *Interpretation:* at 128K the first token takes 176.0 solo but up to 353.5 for the worst user under 2 requests — 50% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+diff -r sideC(new-gen,flag-on)/gemma-4-31b-mxfp8.md shipped-docs-reports/gemma-4-31b-mxfp8.md
+106c106
+< *Interpretation:* at 64K a single request streams 23.7 tok/s — the conc grid at this rung measured single-request faces only; at 8K the spread is 19.7-26.1 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+---
+> *Interpretation:* at 64K a single user streams 23.7 tok/s while 1 request share down to 23.7 tok/s (100% of solo); at 8K the spread is 19.7-26.1 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+143c143
+< *Interpretation:* at 64K the first token takes 56.5 for a single request — the conc grid at this rung measured single-request faces only; the sharing cost the capacity tables price below is priced at the lower rungs.
+---
+> *Interpretation:* at 64K the first token takes 56.5 solo but up to 56.5 for the worst user under 1 request — 0% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+diff -r sideC(new-gen,flag-on)/qwen3.8-27b-fp8-k0.md shipped-docs-reports/qwen3.8-27b-fp8-k0.md
+108c108
+< *Interpretation:* at 128K the band tops at 25.1 tok/s for a single request while 3 requests share down to 10.4 tok/s (41% of the band top); at 8K the spread is 21.5-33.4 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+---
+> *Interpretation:* at 128K a single user streams 25.1 tok/s while 3 requests share down to 10.4 tok/s (41% of solo); at 8K the spread is 21.5-33.4 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+146c146
+< *Interpretation:* at 128K the first token takes 94.3 for a single request but up to 283.9 for the worst user under 3 requests — 67% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+---
+> *Interpretation:* at 128K the first token takes 94.3 solo but up to 283.9 for the worst user under 3 requests — 67% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+diff -r sideC(new-gen,flag-on)/qwen3.8-27b-fp8-k3.md shipped-docs-reports/qwen3.8-27b-fp8-k3.md
+108c108
+< *Interpretation:* at 128K the band tops at 76.1 tok/s for a single request while 3 requests share down to 28.3 tok/s (37% of the band top); at 8K the spread is 37.9-96.5 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+---
+> *Interpretation:* at 128K a single user streams 76.1 tok/s while 3 requests share down to 28.3 tok/s (37% of solo); at 8K the spread is 37.9-96.5 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+146c146
+< *Interpretation:* at 128K the first token takes 98.3 for a single request but up to 307.8 for the worst user under 3 requests — 68% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+---
+> *Interpretation:* at 128K the first token takes 98.3 solo but up to 307.8 for the worst user under 3 requests — 68% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+diff -r sideC(new-gen,flag-on)/qwen3.8-27b-mxfp4-k0.md shipped-docs-reports/qwen3.8-27b-mxfp4-k0.md
+109c109
+< *Interpretation:* at 128K the band tops at 27.0 tok/s for a single request while 5 requests share down to 6.2 tok/s (23% of the band top); at 8K the spread is 22.4-36.8 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+---
+> *Interpretation:* at 128K a single user streams 27.0 tok/s while 5 requests share down to 6.2 tok/s (23% of solo); at 8K the spread is 22.4-36.8 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+147c147
+< *Interpretation:* at 128K the first token takes 98.9 for a single request but up to 497.4 for the worst user under 5 requests — 80% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+---
+> *Interpretation:* at 128K the first token takes 98.9 solo but up to 497.4 for the worst user under 5 requests — 80% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+diff -r sideC(new-gen,flag-on)/qwen3.8-27b-mxfp4-k3.md shipped-docs-reports/qwen3.8-27b-mxfp4-k3.md
+109c109
+< *Interpretation:* at 128K the band tops at 83.4 tok/s for a single request while 4 requests share down to 12.1 tok/s (14% of the band top); at 8K the spread is 37.8-103.4 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+---
+> *Interpretation:* at 128K a single user streams 83.4 tok/s while 4 requests share down to 12.1 tok/s (14% of solo); at 8K the spread is 37.8-103.4 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+147c147
+< *Interpretation:* at 128K the first token takes 103.1 for a single request but up to 426.4 for the worst user under 4 requests — 76% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+---
+> *Interpretation:* at 128K the first token takes 103.1 solo but up to 426.4 for the worst user under 4 requests — 76% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+diff -r sideC(new-gen,flag-on)/qwen3.8-27b-mxfp8-k0.md shipped-docs-reports/qwen3.8-27b-mxfp8-k0.md
+108c108
+< *Interpretation:* at 128K the band tops at 22.3 tok/s for a single request while 3 requests share down to 9.4 tok/s (42% of the band top); at 8K the spread is 19.0-28.6 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+---
+> *Interpretation:* at 128K a single user streams 22.3 tok/s while 3 requests share down to 9.4 tok/s (42% of solo); at 8K the spread is 19.0-28.6 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+146c146
+< *Interpretation:* at 128K the first token takes 98.6 for a single request but up to 297.0 for the worst user under 3 requests — 67% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+---
+> *Interpretation:* at 128K the first token takes 98.6 solo but up to 297.0 for the worst user under 3 requests — 67% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+diff -r sideC(new-gen,flag-on)/qwen3.8-27b-mxfp8-k3.md shipped-docs-reports/qwen3.8-27b-mxfp8-k3.md
+108c108
+< *Interpretation:* at 128K the band tops at 68.1 tok/s for a single request while 2 requests share down to 30.5 tok/s (45% of the band top); at 8K the spread is 33.3-83.1 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+---
+> *Interpretation:* at 128K a single user streams 68.1 tok/s while 2 requests share down to 30.5 tok/s (45% of solo); at 8K the spread is 33.3-83.1 tok/s — every concurrency you deploy lands between the band edges; the bands below classify the streaming feel.
+146c146
+< *Interpretation:* at 128K the first token takes 103.1 for a single request but up to 207.6 for the worst user under 2 requests — 50% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
+---
+> *Interpretation:* at 128K the first token takes 103.1 solo but up to 207.6 for the worst user under 2 requests — 50% of the loaded wait is queue+prefill stagger, the sharing cost the capacity tables price below.
