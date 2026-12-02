@@ -1,0 +1,18 @@
+== tools/ar/r293_truthcheck.py ==
+R293_TRUTHCHECK_OK: 11 reports, every traced value re-derives from the banked artifacts
+== tools/ar/r318_reverify.py ==
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts
+== tools/ar/r319_form_census.py ==
+TOTAL_KINDS=3
+== census mechanical-hit kinds at HEAD (self-describing bytes expected: the r320 ledger row + this paragraph shift the convention counts, never the hit kinds) ==
+== mechanical hit census ==
+  bare-url                 3 hits
+      README.md                                  http://127.0.0.1:8000/health
+      docs/CONFIGURATION-arc.md                  http://127.0.0.1:8000/health
+      docs/MIGRATION-arc.md                      http://127.0.0.1:8000/health
+  double-space             108 hits
+  doubled-word             2 hits
+      CHANGELOG.md                               370: "that reproduced the 'Paris our our' corruption byte-exactly now runs 5/5"
+      CHANGELOG.md                               423: "'Paris our our' byte-class) — eliminate every single-axis law (sampling,"
+
+TOTAL_KINDS=3
