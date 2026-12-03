@@ -1,0 +1,22 @@
+# instruments at the final tree (2026-12-03T02:19:43)
+
+## r293 truthcheck
+SKIP gemma-4-31b-kv-cache-dtype: no qf3 control table
+SKIP gemma-4-31b-kv-cache-dtype: no fp8-cont override section
+ok   qwen3.8-27b-fp8-kv-cache-dtype: TQ preset table traces (20 rows)
+R293_TRUTHCHECK_OK: 11 reports, every traced value re-derives from the banked artifacts
+
+## r318 fixreverify
+
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts
+
+## r319 form census (tail)
+      CHANGELOG.md                               649: "'Paris our our' byte-class) — eliminate every single-axis law (sampling,"
+
+TOTAL_KINDS=3
+
+## validate_docs
+== validate_docs: 0 error(s), 0 advisory(ies) across 29 fork docs
+
+## check_currency (r336 block incl.)
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).

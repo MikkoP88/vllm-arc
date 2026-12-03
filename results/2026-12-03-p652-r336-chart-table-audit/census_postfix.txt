@@ -1,0 +1,14 @@
+# r336 chart+table audit -- 200 SVGs, 11 data pages
+# markers checked: 1571; value labels checked: 1571
+gemma-4-31b-mxfp4.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192])
+gemma-4-31b-mxfp4.md: B2 table 'Context' rung ladder SKIPS [1024, 8192, 32768] (rows have [65536, 131072])
+qwen3.8-27b-fp8-k0.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192, 32768, 32768])
+qwen3.8-27b-fp8-k3.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192, 32768, 32768])
+qwen3.8-27b-fp8-kv-cache-dtype.md: B2 table 'Rung' rung ladder SKIPS [1024] (rows have [8192, 32768, 65536, 131072])
+qwen3.8-27b-mxfp4-k0.md: B2 table 'Condition' rung ladder SKIPS [1024, 65536] (rows have [8192, 8192, 32768, 32768, 131072])
+qwen3.8-27b-mxfp4-k3.md: B2 table 'Condition' rung ladder SKIPS [1024, 65536] (rows have [8192, 8192, 32768, 32768, 131072])
+qwen3.8-27b-mxfp8-k0.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192, 32768, 32768])
+qwen3.8-27b-mxfp8-k3.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192, 32768, 32768])
+
+# total findings: 9
+

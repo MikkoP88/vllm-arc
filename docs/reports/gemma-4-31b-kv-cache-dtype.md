@@ -158,6 +158,16 @@ The incumbent (`gf8`: online-fp8 weights + fp8_e4m3 KV at maxlen 40960) against 
 
 <i>FP8 versus W4A16 weights — TTFT vs context length (solo)</i>
 
+The comparison's own per-rung values (every point on both lines, the same conc-battery faces the charts draw):
+
+| Lane | Context (K) | TTFT solo (s) | Speed solo (tok/s) |
+|---|---|---|---|
+| fp8 weights (gf8) | 1 | 0.7 | 28.1 |
+| fp8 weights (gf8) | 8 | 3.7 | 26.7 |
+| fp8 weights (gf8) | 32 | 20.5 | 25.4 |
+| W4A16 weights (gm4x) | 64 | 56.9 | 32.5 |
+| W4A16 weights (gm4x) | 128 | 176.0 | 28.4 |
+
 *Interpretation:* the fp8 lane is faster per-token but tops out at 32K (its 40960 maxlen and 56,128-token pool); the W4A16 lane pays ~15–30 % solo speed for the 288,972-token pool and serves rungs the 8-bit lanes cannot boot. The lines never cross a refusal — the fp8 line simply ends where the pool ends.
 
 ### The 64K closure — the 8-bit lanes at maxlen 65536

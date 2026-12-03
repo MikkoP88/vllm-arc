@@ -1,0 +1,65 @@
+
+=== C1 tamper: qf3 control row 124.4 -> 999.9 (label loses its carrier) ===
+529:| 32 | 93 | 15.2 | 35 | 999.9 |
+HIT [currency] docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md: chart tq_ttft8_ctx.svg: label 124.4 absent from every table on the page
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 1
+EXPECT_MET: C1 law c fires
+C1 restore sha-identical
+
+=== C2 tamper: queue cell '-0.3 s' -> '+-0.3 s' (the pre-r336 form) ===
+223:| 1024 (1K) | +-0.3 s | -0.1 s | -0.1 s | +0.6 s |
+HIT [currency] docs/reports/gemma-4-31b-fp8.md: malformed signed table cell ('+-' bytes):
+    223:| 1024 (1K) | +-0.3 s | -0.1 s | -0.1 s | +0.6 s |
+HIT [currency] docs/reports/gemma-4-31b-fp8.md: chart gemma-4-31b-fp8_queue_ctx.svg: label -0.3 absent from every table on the page
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 2
+EXPECT_MET: C2 law a fires
+EXPECT_MET: C2 law c co-fires
+C2 restore sha-identical
+
+=== C3 tamper: 1K circle cy 434.3 -> 457.9 (below the y=436 axis) ===
+19:<circle cx="84.0" cy="457.9" r="4.4" fill="#2563eb"/>
+HIT [currency] docs/reports/charts\gemma-4-31b-fp8_queue_ctx.svg: circle marker below the bottom axis line (y=457.9 > 436)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 1
+EXPECT_MET: C3 law b fires
+C3 restore sha-identical
+
+=== C4 tamper: queue header '@ n3' -> '@ n9' ===
+223:| Context | added wait @ n2 | @ n9 | @ n4 | @ n8 |
+HIT [currency] docs/reports/qwen3.8-27b-fp8-k0.md: queue chart present but the n2/n3/n4/n8 companion-table header is absent
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 1
+EXPECT_MET: C4 law d fires
+C4 restore sha-identical
+
+=== C5 tamper: qf3 control header 'Worst-user TTFT' -> 'Worst TTFT' ===
+525:| Context (K) | Solo speed n1 (tok/s) | TTFT solo n1 (s) | Agg @ c8 (tok/s) | Worst TTFT @ c8 (s) |
+HIT [currency] docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md: the qf3 control table header absent
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 1
+EXPECT_MET: C5 law e fires
+C5 restore sha-identical
+
+=== C6 tamper: gemma-4-31b-mxfp8.md renamed to .away (page count 11 -> 10) ===
+C:/Projects/vllm-arc/docs/reports/gemma-4-31b-mxfp8.md.away
+HIT [currency] r336: data-page derivation is 10, expected 11 (vacuous -- r314 family)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 1
+EXPECT_MET: C6 vacuity branch fires LOUD
+C6 restore sha-identical
+
+=== clean-state re-proof at the restored tree ===
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+gate RC: 0
+HIT lines in this run: 0
+CLEAN_REPROOF_OK
+
+R336_CONTROLS_OK

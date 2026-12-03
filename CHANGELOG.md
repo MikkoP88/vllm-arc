@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure (r308–r335) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit (r308–r336) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -206,6 +206,39 @@ own PR, bank, and VERDICT:
   coverage dimension is closed: every living doc swept + gated.
   `results/2026-12-02-p652-r335-release-notes-laws/`
 
+- **r336** — the reports chart/table deep audit (owner MAJOR
+  DIRECTIVE: "really deep analyze of all line graphs and table values
+  … multiple tables and line graphs without table values and broken
+  line graphs"): the full corpus audited mechanically — 200 SVGs,
+  1571 markers, 1571 value labels, every table on the 11 data pages —
+  and the 32-finding census held 21 real defects in exactly the
+  directive's classes: 11 markers rendered BELOW the x-axis in 4 queue
+  charts (the derived added-wait goes negative at the 1K rung and the
+  zero-anchored axis cut them out of the plot — "broken line graphs"),
+  12 chart-label sets carried by no same-page table (9 queue charts
+  whose companion table lacked the n3 column, the gemma
+  FP8-vs-W4A16 section with charts + prose and no table, the qwen
+  overlay qf3 control series tabulated only on the incumbent's page —
+  with the 124.4 s worst-user TTFT on no page at all — "line graphs
+  without table values"), plus the `+-` malformed signed cell
+  (`+-0.3 s` — a literal `+` outside the format spec prefixing the
+  minus). All three fixed generator-side under the law-10 oracle (the
+  fix delta = exactly the intended 20 files, 9 queue SVGs + 11 data
+  pages; both regen sides byte-identity; the positive-minimum
+  `y_from_zero=False` chart classes untouched), post-fix census 32 → 9
+  (the 9 the classified by-design subtables), and held by five
+  derivable check_currency laws + the 11-page/200-SVG corpus pin —
+  the label-carrier law with NO whitelist: a new chart class must ship
+  its table; the C6 control found the r333 Engine-row law
+  self-consistent against corpus shrinkage, so the hard pin is the
+  load-bearing vacuity guard; six negative controls all firing, every
+  restore sha-identical, clean re-proof RC 0. The r293 truthcheck
+  initially FAILED 9 checks post-regen (its queue mirror held the
+  pre-r336 cell form) — fixed to mirror the generator, and the two
+  NEW tables added to its trace set (weights-comparison 5 rows, qf3
+  control 5 rows): the chain bank → table → chart closed at both
+  links. `results/2026-12-03-p652-r336-chart-table-audit/`
+
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
@@ -213,9 +246,10 @@ validate_docs, r293, the committed instruments), every gate anchor
 and instrument carries banked both-direction control evidence
 (r326/r327), and every main doc presents the current certified
 release as THE information (r328) — the reports corpus included
-(r333), the full-token-net sweep closure complete (r334), and the
+(r333), the full-token-net sweep closure complete (r334), the
 sweep-coverage dimension closed with the release-notes index gated
-(r335).
+(r335), and every chart marker inside its plot with every chart
+label tracing to a same-page table cell (r336).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

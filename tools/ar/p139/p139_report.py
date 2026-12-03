@@ -1108,7 +1108,12 @@ def chart(path, title, series, xlabel, ylabel, xcat=None, yfmt="{:.1f}",
             i = xi[v]
             return ML + (PW / 2 if n_x == 1 else i / (n_x - 1) * PW)
 
-    ylo = 0.0 if y_from_zero else min(ys) * 0.92
+    # signed floor: min*0.92 RISES above a negative min and cuts those
+    # markers below the axis (the below-axis defect); positive minima
+    # keep the historic 8% headroom byte-exact
+    _ymin = min(ys)
+    ylo = (0.0 if y_from_zero else
+           (_ymin * 1.08 if _ymin < 0 else _ymin * 0.92))
     yhi = max(max(ys), max([h for h, _ in hlines] or [0])) * 1.14
     if yhi <= 0:
         yhi = 1.0
@@ -2474,15 +2479,17 @@ def per_config_report(banks, out, cfg, date):
             for c in (qxd or cctxs):
                 base = conc.get(c, {}).get(1)
                 r = [ctxrow(c)]
-                for n in (2, 4, 8):
+                for n in (2, 3, 4, 8):
                     d = conc.get(c, {}).get(n)
-                    r.append((f'+{d["ttft_mean_s"] - base["ttft_mean_s"]:.1f} s')
+                    # sign rides INSIDE the format spec: a literal '+'
+                    # prefixes the minus on negative deltas ("+-0.3 s")
+                    r.append((f'{d["ttft_mean_s"] - base["ttft_mean_s"]:+.1f} s')
                              if (_conc_face_ok(d) and _conc_face_ok(base))
                              else "-")
                 rows.append(r)
             if rows:
-                L.append(md_table(["Context", "added wait @ n2", "@ n4", "@ n8"],
-                                  rows))
+                L.append(md_table(["Context", "added wait @ n2", "@ n3",
+                                   "@ n4", "@ n8"], rows))
                 L.append("")
                 qns = [n for n in (2, 3, 4, 8) if any(
                     _conc_face_ok(conc[c].get(n)) and
@@ -2502,12 +2509,16 @@ def per_config_report(banks, out, cfg, date):
                             # the line connects straight across its slot
                     qseries.append((_reqlab(n), pts))
                 if qseries:
+                    # the derived wait goes NEGATIVE at the 1K rung (the
+                    # family burst beats the solo barrier wait) -- a
+                    # zero-anchored axis renders those markers below the
+                    # plot floor; the axis spans the data instead
                     chart(os.path.join(ch, "{}_queue_ctx.svg".format(slug)),
                           "Added first-token wait vs context length "
                           "(derived: ttft_mean(n) - ttft_mean(1))",
                           qseries, "Context length (tokens)",
-                          "Added wait (s)", yfmt="{:.1f}", label_all=True,
-                          xdomain=(qxd or None))
+                          "Added wait (s)", yfmt="{:.1f}", y_from_zero=False,
+                          label_all=True, xdomain=(qxd or None))
                     L.append(img("{}_queue_ctx".format(slug),
                                  "Added first-token wait vs context length, one "
                                  "line per concurrency (derived queue+prefill "
@@ -3964,6 +3975,34 @@ def kv_report(banks, out, date):
     # turboquant overlay vs fp8 — x = context length, one line per dtype
     L += ["### FP8 versus TurboQuant — speed, TTFT, aggregate vs context",
           ""]
+    # the qf3 control's own per-rung values: the control series in every
+    # overlay chart in this section and the MX section below was carried
+    # only on the incumbent's own page -- tabulate it here so every
+    # control label traces to a table on the same page
+    qc_rows = []
+    for c in conc_ctxs(b139, "qf3"):
+        d1 = load_conc(b139, "qf3", c, 1)
+        if not _conc_face_ok(d1):
+            continue
+        d8 = load_conc(b139, "qf3", c, 8)
+        qc_rows.append([c // 1024,
+                        "{:.0f}".format(d1["per_user_mean_tps"]),
+                        "{:.1f}".format(d1["ttft_mean_s"]),
+                        "{:.0f}".format(d8["agg_tps_wall"])
+                        if _conc_face_ok(d8) else "-",
+                        "{:.1f}".format(d8["ttft_max_s"])
+                        if _conc_face_ok(d8) else "-"])
+    if qc_rows:
+        L.append("The `fp8_e4m3` incumbent control (`qf3`) on the same "
+                 "protocol — the control series in every overlay chart "
+                 "below and in the MX overlay section; a `-` cell is the "
+                 "pool's KV_CAP point (the n8 grid cannot fit the rung), "
+                 "never unmeasured coverage:")
+        L.append("")
+        L.append(md_table(["Context (K)", "Solo speed n1 (tok/s)",
+                           "TTFT solo n1 (s)", "Agg @ c8 (tok/s)",
+                           "Worst-user TTFT @ c8 (s)"], qc_rows))
+        L.append("")
     overlay = [("fp8_e4m3 (qf3)", "qf3")] + [(tp["dtype"], tp["cell"]) for tp in TQ_PRESETS]
     for met, nsel, ylab, yfmt, fname, cap in [
             ("per_user_mean_tps", 1, "Per-user speed, solo (tok/s)", "{:.0f}",
@@ -4644,6 +4683,26 @@ def gemma_kv_report(banks, out, date):
                   label_all=True)
             L.append(img(fname, cap))
             L.append("")
+    # the comparison's own table: every labeled point on both lines in
+    # one place -- the values were carried only on the two lane pages
+    wl_rows = []
+    for lab, cell in wl_overlay:
+        for c in conc_ctxs(b139, cell):
+            d = load_conc(b139, cell, c, 1)
+            if not _conc_face_ok(d):
+                continue
+            wl_rows.append([lab.split(" (")[0] + " ({})".format(cell),
+                            c // 1024,
+                            "{:.1f}".format(d["ttft_mean_s"]),
+                            "{:.1f}".format(d["per_user_mean_tps"])])
+    if wl_rows:
+        L.append("The comparison's own per-rung values (every point on "
+                 "both lines, the same conc-battery faces the charts "
+                 "draw):")
+        L.append("")
+        L.append(md_table(["Lane", "Context (K)", "TTFT solo (s)",
+                           "Speed solo (tok/s)"], wl_rows))
+        L.append("")
     if any(os.path.isfile(os.path.join(ch, f + ".svg"))
            for f in ("gw_speed_ctx", "gw_ttft_ctx", "gw_agg8_ctx")):
         L.append("*Interpretation:* the fp8 lane is faster per-token "
