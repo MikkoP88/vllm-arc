@@ -574,6 +574,72 @@ def check_kvdt_report(slug, entries, src139_set, lane_map):
                                 "artifacts say {!r}".format(
                                     slug, lane, ctx, k, got.get(k), v))
         ok("{}: completion ladder traces ({} rows)".format(slug, nrow))
+    # the r336 overlay-section tables: every chart label in the
+    # weights-comparison (gemma) and TQ-control (qwen) sections traces
+    # to one of them -- the values must re-derive from the conc
+    # batteries like every other table (SKIP when the page carries
+    # none: each companion has only its own overlay section)
+    gwh = "| Lane | Context (K) | TTFT solo (s) | Speed solo (tok/s) |"
+    if gwh not in text:
+        print("SKIP {}: no weights-comparison table".format(slug))
+    else:
+        # the full header as the parse key: an earlier table on the
+        # page shares the "| Lane | Context (K) |" prefix
+        rows = parse_md_table(text, gwh)
+        exp = []
+        for lab, cell in [("fp8 weights (gf8, maxlen 40960)", "gf8"),
+                          ("W4A16 weights (gm4x, maxlen 131072)", "gm4x")]:
+            grid = conc_grid(banks, cell)
+            for c in sorted(grid):
+                d = grid[c].get(1)
+                if not cok(d):
+                    continue
+                exp.append([lab.split(" (")[0] + " ({})".format(cell),
+                            str(c // 1024),
+                            "{:.1f}".format(d["ttft_mean_s"]),
+                            "{:.1f}".format(d["per_user_mean_tps"])])
+        if rows != exp:
+            first = next((i for i, (g, e) in enumerate(zip(rows, exp))
+                          if g != e), None)
+            bad += fail("{}: weights-comparison table row {} shows {!r}, "
+                        "artifacts say {!r}".format(
+                            slug, first,
+                            rows[first] if first is not None else rows,
+                            exp[first] if first is not None else exp))
+        else:
+            ok("{}: weights-comparison table traces ({} rows)".format(
+                slug, len(exp)))
+    qch = ("| Context (K) | Solo speed n1 (tok/s) | TTFT solo n1 (s) | "
+           "Agg @ c8 (tok/s) | Worst-user TTFT @ c8 (s) |")
+    if qch not in text:
+        print("SKIP {}: no qf3 control table".format(slug))
+    else:
+        rows = parse_md_table(text, qch)
+        grid = conc_grid(banks, "qf3")
+        exp = []
+        for c in sorted(grid):
+            d1 = grid[c].get(1)
+            if not cok(d1):
+                continue
+            d8 = grid[c].get(8)
+            exp.append([str(c // 1024),
+                        "{:.0f}".format(d1["per_user_mean_tps"]),
+                        "{:.1f}".format(d1["ttft_mean_s"]),
+                        "{:.0f}".format(d8["agg_tps_wall"])
+                        if cok(d8) else "-",
+                        "{:.1f}".format(d8["ttft_max_s"])
+                        if cok(d8) else "-"])
+        if rows != exp:
+            first = next((i for i, (g, e) in enumerate(zip(rows, exp))
+                          if g != e), None)
+            bad += fail("{}: qf3 control table row {} shows {!r}, "
+                        "artifacts say {!r}".format(
+                            slug, first,
+                            rows[first] if first is not None else rows,
+                            exp[first] if first is not None else exp))
+        else:
+            ok("{}: qf3 control table traces ({} rows)".format(
+                slug, len(exp)))
     # the cert32 fp8-KV continuation-override section (qwen report
     # only; SKIP when absent -- the gemma companion carries none)
     if "### The fp8-KV continuation override" not in text:
@@ -1600,7 +1666,7 @@ def check_exec_summary(slug, banks, cell, solo, tfaces, grid, t1,
 def check_tech_tables(slug, cell, solo, grid):
     """The '## Technical analysis' prose tables: the queue+prefill
     decomposition table (added wait = ttft_mean(n) - ttft_mean(1) at
-    n2/n4/n8) + its interpretation sentence, and the per-user prefill
+    n2/n3/n4/n8) + its interpretation sentence, and the per-user prefill
     speed table (ctx/ttft_mean at n1/n4/n8, the n1 solo-face
     fallback) + its interpretation -- exact displayed strings."""
     path = os.path.join(ROOT, REPORTS, slug + ".md")
@@ -1628,9 +1694,12 @@ def check_tech_tables(slug, cell, solo, grid):
             for c in (qxd or sorted(grid)):
                 base = grid.get(c, {}).get(1)
                 r = ["{} ({:d}K)".format(c, c // 1024)]
-                for n in (2, 4, 8):
+                for n in (2, 3, 4, 8):
                     d = grid.get(c, {}).get(n)
-                    r.append("+{:.1f} s".format(
+                    # r336 mirror: the generator signs INSIDE the spec
+                    # ("{:+.1f} s" -- the pre-r336 "+{:.1f}" rendered
+                    # "+-0.3 s") and the table gained the n3 column
+                    r.append("{:+.1f} s".format(
                         d["ttft_mean_s"] - base["ttft_mean_s"])
                         if cok(d) and cok(base) else "-")
                 exp.append(r)

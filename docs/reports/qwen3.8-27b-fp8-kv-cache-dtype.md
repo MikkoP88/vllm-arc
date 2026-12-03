@@ -520,6 +520,16 @@ Every chart in this section holds the weights lane constant (checkpoint-fp8 + MT
 
 ### FP8 versus TurboQuant — speed, TTFT, aggregate vs context
 
+The `fp8_e4m3` incumbent control (`qf3`) on the same protocol — the control series in every overlay chart below and in the MX overlay section; a `-` cell is the pool's KV_CAP point (the n8 grid cannot fit the rung), never unmeasured coverage:
+
+| Context (K) | Solo speed n1 (tok/s) | TTFT solo n1 (s) | Agg @ c8 (tok/s) | Worst-user TTFT @ c8 (s) |
+|---|---|---|---|---|
+| 1 | 99 | 0.2 | 376 | 1.6 |
+| 8 | 97 | 3.0 | 136 | 25.6 |
+| 32 | 93 | 15.2 | 35 | 124.4 |
+| 64 | 85 | 36.4 | - | - |
+| 128 | 76 | 98.3 | - | - |
+
 ![Per-user speed vs context length — fp8 vs TurboQuant (solo)](charts/tq_speed_ctx.svg)
 
 <i>Per-user speed vs context length — fp8 vs TurboQuant (solo)</i>

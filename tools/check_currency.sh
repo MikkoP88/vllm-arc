@@ -567,6 +567,152 @@ else
   fi
 fi
 
+# --- 2026-12-03 (r336): the reports chart+table laws. The owner's chart/table
+# MAJOR DIRECTIVE (deep analysis of all line graphs and table values in
+# docs/reports) found three real defect classes the structure gates
+# never see: (1) 11 markers rendered BELOW the x-axis in 4 queue charts
+# -- the derived added-wait goes negative at the 1K rung and the
+# zero-anchored axis cut them out of the plot ("broken line graphs");
+# (2) the queue companion table signed its cells with a literal '+'
+# OUTSIDE the format spec, so negative deltas rendered "+-0.3 s"
+# (malformed table values); (3) two comparison sections drew charts
+# whose labeled values existed in NO table on the same page -- the
+# gemma FP8-vs-W4A16 section had charts + interpretation and no table
+# at all, and the qwen overlay charts' qf3 control series was tabulated
+# only on the incumbent's own page ("line graphs without table
+# values"). All three fixed generator-side (p139_report.py: the signed
+# axis floor + y_from_zero=False on the queue charts, the in-spec
+# signed cell + the n3 column, the comparison and control tables),
+# proven by the law-10 oracle (old-vs-new regen delta = exactly the
+# intended 20 files; the HEAD regen byte-identical to the shipped tree)
+# and the full-corpus audit (32 findings -> 9 by-design subtable rows;
+# 1571/1571 marker<->label bijection). The laws, all derivable so a
+# future regen that reintroduces any class fails loud:
+#   (a) no "+-" cell bytes anywhere in the reports pages;
+#   (b) no chart marker renders below the plot-box bottom axis line;
+#   (c) EVERY value label on EVERY chart SVG referenced by a data page
+#       traces to a numeric cell in a table on the same page
+#       (sign-aware, the label-format tolerance) -- no whitelist: the
+#       METHODOLOGY table+chart convention is enforced, a new chart
+#       class must ship its table;
+#   (d) every page with a queue chart carries the n2/n3/n4/n8
+#       companion-table header;
+#   (e) the two r336 tables exist (the comparison + control headers).
+# The corpus is pinned: 11 data pages, 200 chart SVGs -- a regen that
+# changes either count fails loud until the gate is consciously
+# repinned (the r314 vacuity family).
+r336_pages=$(ls docs/reports/*.md 2>/dev/null | grep -vE '(README|METHODOLOGY)\.md$' | sort)
+r336_np=$(printf '%s\n' "$r336_pages" | grep -c . || true)
+if [ "$r336_np" -ne 11 ]; then
+  echo "HIT [currency] r336: data-page derivation is $r336_np, expected 11 (vacuous -- r314 family)"
+  fail=1
+fi
+r336_nsvg=$(ls docs/reports/charts/*.svg 2>/dev/null | wc -l)
+if [ "$r336_nsvg" -ne 200 ]; then
+  echo "HIT [currency] r336: chart corpus is $r336_nsvg SVGs, expected 200"
+  fail=1
+fi
+while IFS= read -r m; do
+  while IFS= read -r h; do
+    echo "HIT [currency] $m: malformed signed table cell ('+-' bytes):"
+    echo "    $h"
+    fail=1
+  done < <(grep -n -- '+-' "$m" || true)
+done <<< "$r336_pages"
+if ! python - "$r336_pages" <<'PYR336'
+import glob
+import os
+import re
+import sys
+
+pages = [p.strip().replace("\\", "/") for p in sys.argv[1].split() if p.strip()]
+fail = []
+AXIS = re.compile(r'<line x1="84" y1="([\d.]+)" x2="816" '
+                  r'y2="[\d.]+" stroke="#d0d5dd"')
+NUM = re.compile(r"^[+-]?\d+(?:\.\d+)?")
+LBL = re.compile(r'<text x="[\d.]+" y="[\d.]+" font-size="10" '
+                 r'fill="#[0-9a-f]{6}" text-anchor="middle" '
+                 r'font-weight="600">([^<]*)</text>')
+REF = re.compile(r"!\[[^\]]*\]\(charts/([^)]+)\)")
+
+# (b) no marker below the plot-box bottom axis line, any chart class
+for q in sorted(glob.glob("docs/reports/charts/*.svg")):
+    s = open(q, encoding="utf8").read()
+    m = AXIS.search(s)
+    if not m:
+        continue          # categorical bar chart: no line-series markers
+    ybot = float(m.group(1))
+    for cm in re.finditer(r'<circle cx="[\d.]+" cy="([\d.]+)" r="4\.[24]"', s):
+        if float(cm.group(1)) > ybot:
+            fail.append(q + ": circle marker below the bottom axis line "
+                        "(y=" + cm.group(1) + " > " + m.group(1) + ")")
+    for rm in re.finditer(r'<rect x="[\d.]+" y="([\d.]+)" width="9"', s):
+        if float(rm.group(1)) + 4.5 > ybot:
+            fail.append(q + ": square marker below the bottom axis line")
+    for pm in re.finditer(r'<polygon points="([^"]+)"', s):
+        ys = [float(t.split(",")[1]) for t in pm.group(1).split()]
+        cy = ((ys[0] + ys[1]) / 2 + 0.5 if len(ys) == 3
+              else (min(ys) + max(ys)) / 2)
+        if cy > ybot:
+            fail.append(q + ": polygon marker below the bottom axis line")
+
+for pg in pages:
+    md = open(pg, encoding="utf8").read()
+    # (c) every chart label traces to a same-page table cell
+    uni = set()
+    for ln in md.splitlines():
+        if not ln.startswith("|"):
+            continue
+        for cell in ln.split("|")[1:-1]:
+            mm = NUM.match(cell.strip().replace(",", ""))
+            if mm:
+                uni.add(round(float(mm.group(0)), 3))
+    for ref in REF.finditer(md):
+        ch = ref.group(1)
+        p = "docs/reports/charts/" + ch
+        if not os.path.isfile(p):
+            fail.append(pg + ": referenced chart missing: " + ch)
+            continue
+        s = open(p, encoding="utf8").read()
+        for lm in LBL.finditer(s):
+            lab = lm.group(1).replace(",", "")
+            mm = NUM.match(lab)
+            if not mm:
+                fail.append(pg + ": chart " + ch + ": unparseable label " + lab)
+                continue
+            v = float(mm.group(0))
+            tol = 0.051 if "." in lab else 0.51
+            if not any(abs(t - v) <= tol for t in uni):
+                fail.append(pg + ": chart " + ch + ": label " + lab +
+                            " absent from every table on the page")
+    # (d) the queue companion-table columns cover every chart line
+    if re.search(r"charts/[a-z0-9.-]*_queue_ctx\.svg", md) and \
+            "| Context | added wait @ n2 | @ n3 | @ n4 | @ n8 |" not in md:
+        fail.append(pg + ": queue chart present but the n2/n3/n4/n8 "
+                    "companion-table header is absent")
+
+# (e) the two r336 tables exist
+for p, hdr, what in [
+        ("docs/reports/gemma-4-31b-kv-cache-dtype.md",
+         "| Lane | Context (K) | TTFT solo (s) | Speed solo (tok/s) |",
+         "the FP8-vs-W4A16 comparison table"),
+        ("docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md",
+         "| Context (K) | Solo speed n1 (tok/s) | TTFT solo n1 (s) | "
+         "Agg @ c8 (tok/s) | Worst-user TTFT @ c8 (s) |",
+         "the qf3 control table")]:
+    if not os.path.isfile(p):
+        fail.append("r336: " + p + " missing (vacuous -- r314 family)")
+    elif hdr not in open(p, encoding="utf8").read():
+        fail.append(p + ": " + what + " header absent")
+
+for f in fail:
+    print("HIT [currency] " + f)
+sys.exit(1 if fail else 0)
+PYR336
+then
+  fail=1
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}

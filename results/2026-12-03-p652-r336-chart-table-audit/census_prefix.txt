@@ -1,0 +1,36 @@
+# r336 chart+table audit -- 200 SVGs, 11 data pages
+# markers checked: 1571; value labels checked: 1571
+gemma-4-31b-fp8_queue_ctx.svg: A4 circle @84.0,457.9 colour #2563eb below the x-axis (negative value under a zero-anchored axis?) -- broken point
+gemma-4-31b-fp8_queue_ctx.svg: A4 square @84.0,443.3 colour #dc2626 below the x-axis (negative value under a zero-anchored axis?) -- broken point
+gemma-4-31b-fp8_queue_ctx.svg: A4 triangle @84.0,440.9 colour #059669 below the x-axis (negative value under a zero-anchored axis?) -- broken point
+gemma-4-31b-mxfp4_queue_ctx.svg: A4 circle @84.0,438.6 colour #2563eb below the x-axis (negative value under a zero-anchored axis?) -- broken point
+gemma-4-31b-mxfp4_queue_ctx.svg: A4 square @84.0,437.8 colour #dc2626 below the x-axis (negative value under a zero-anchored axis?) -- broken point
+gemma-4-31b-mxfp4_queue_ctx.svg: A4 triangle @84.0,437.5 colour #059669 below the x-axis (negative value under a zero-anchored axis?) -- broken point
+gemma-4-31b-mxfp8_queue_ctx.svg: A4 circle @84.0,469.5 colour #2563eb below the x-axis (negative value under a zero-anchored axis?) -- broken point
+gemma-4-31b-mxfp8_queue_ctx.svg: A4 square @84.0,444.7 colour #dc2626 below the x-axis (negative value under a zero-anchored axis?) -- broken point
+gemma-4-31b-mxfp8_queue_ctx.svg: A4 triangle @84.0,452.5 colour #059669 below the x-axis (negative value under a zero-anchored axis?) -- broken point
+qwen3.8-27b-fp8-k0_queue_ctx.svg: A4 circle @84.0,437.2 colour #2563eb below the x-axis (negative value under a zero-anchored axis?) -- broken point
+qwen3.8-27b-fp8-k0_queue_ctx.svg: A4 square @84.0,436.8 colour #dc2626 below the x-axis (negative value under a zero-anchored axis?) -- broken point
+gemma-4-31b-fp8.md: B1 chart gemma-4-31b-fp8_queue_ctx.svg: 4/7 value labels absent from every table on the page: ['-0.1', '-0.1', '-0.3', '3.4']
+gemma-4-31b-kv-cache-dtype.md: B1 chart gw_speed_ctx.svg: 4/5 value labels absent from every table on the page: ['28.1', '26.7', '32.5', '28.4']
+gemma-4-31b-kv-cache-dtype.md: B1 chart gw_ttft_ctx.svg: 3/5 value labels absent from every table on the page: ['20.5', '56.9', '176.0']
+gemma-4-31b-mxfp4.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192])
+gemma-4-31b-mxfp4.md: B2 table 'Context' rung ladder SKIPS [1024, 8192, 32768] (rows have [65536, 131072])
+gemma-4-31b-mxfp4.md: B1 chart gemma-4-31b-mxfp4_queue_ctx.svg: 5/13 value labels absent from every table on the page: ['-0.4', '-0.5', '-0.7', '3.5', '21.1']
+gemma-4-31b-mxfp8.md: B1 chart gemma-4-31b-mxfp8_queue_ctx.svg: 4/7 value labels absent from every table on the page: ['-0.1', '-0.3', '-0.5', '3.3']
+qwen3.8-27b-fp8-k0.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192, 32768, 32768])
+qwen3.8-27b-fp8-k0.md: B1 chart qwen3.8-27b-fp8-k0_queue_ctx.svg: 7/17 value labels absent from every table on the page: ['-0.1', '-0.2', '-0.3', '3.9', '17.4', '38.3', '97.6']
+qwen3.8-27b-fp8-k3.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192, 32768, 32768])
+qwen3.8-27b-fp8-k3.md: B1 chart qwen3.8-27b-fp8-k3_queue_ctx.svg: 3/17 value labels absent from every table on the page: ['4.1', '18.1', '104.8']
+qwen3.8-27b-fp8-kv-cache-dtype.md: B2 table 'Rung' rung ladder SKIPS [1024] (rows have [8192, 32768, 65536, 131072])
+qwen3.8-27b-fp8-kv-cache-dtype.md: B1 chart tq_ttft8_ctx.svg: 1/18 value labels absent from every table on the page: ['124.4']
+qwen3.8-27b-mxfp4-k0.md: B2 table 'Condition' rung ladder SKIPS [1024, 65536] (rows have [8192, 8192, 32768, 32768, 131072])
+qwen3.8-27b-mxfp4-k0.md: B1 chart qwen3.8-27b-mxfp4-k0_queue_ctx.svg: 5/19 value labels absent from every table on the page: ['0.1', '-0.0', '19.0', '41.1', '102.5']
+qwen3.8-27b-mxfp4-k3.md: B2 table 'Condition' rung ladder SKIPS [1024, 65536] (rows have [8192, 8192, 32768, 32768, 131072])
+qwen3.8-27b-mxfp4-k3.md: B1 chart qwen3.8-27b-mxfp4-k3_queue_ctx.svg: 4/19 value labels absent from every table on the page: ['4.5', '19.8', '41.7', '108.7']
+qwen3.8-27b-mxfp8-k0.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192, 32768, 32768])
+qwen3.8-27b-mxfp8-k0.md: B1 chart qwen3.8-27b-mxfp8-k0_queue_ctx.svg: 6/17 value labels absent from every table on the page: ['-0.0', '-0.2', '4.2', '18.7', '40.7', '102.1']
+qwen3.8-27b-mxfp8-k3.md: B2 table 'Condition' rung ladder SKIPS [1024] (rows have [8192, 8192, 32768, 32768])
+qwen3.8-27b-mxfp8-k3.md: B1 chart qwen3.8-27b-mxfp8-k3_queue_ctx.svg: 3/16 value labels absent from every table on the page: ['4.4', '19.7', '41.4']
+
+# total findings: 32

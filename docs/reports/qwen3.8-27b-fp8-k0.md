@@ -220,13 +220,13 @@ This boot exposed a KV pool of **494,979 tokens** (r287 serve.log). A session oc
 
 At concurrency 1 the queue is empty, so solo TTFT is pure prefill. Under the barrier burst the added first-token wait — `ttft_mean(n) − ttft_mean(1)` — is the queue+prefill-share stagger the Nth user pays. Derived client-side; engine-internal queueing is not exported by this engine version. The x-axis keeps the canonical rung ladder up to the highest measured context — an empty slot marks a rung the concurrency measurements skip; no stagger exists there.
 
-| Context | added wait @ n2 | @ n4 | @ n8 |
-|---|---|---|---|
-| 1024 (1K) | +-0.3 s | +-0.1 s | +0.3 s |
-| 8192 (8K) | +1.6 s | +5.7 s | +12.1 s |
-| 32768 (32K) | +10.1 s | +24.8 s | +54.3 s |
-| 65536 (64K) | +19.7 s | +56.1 s | - |
-| 131072 (128K) | +49.7 s | - | - |
+| Context | added wait @ n2 | @ n3 | @ n4 | @ n8 |
+|---|---|---|---|---|
+| 1024 (1K) | -0.3 s | -0.2 s | -0.1 s | +0.3 s |
+| 8192 (8K) | +1.6 s | +3.9 s | +5.7 s | +12.1 s |
+| 32768 (32K) | +10.1 s | +17.4 s | +24.8 s | +54.3 s |
+| 65536 (64K) | +19.7 s | +38.3 s | +56.1 s | - |
+| 131072 (128K) | +49.7 s | +97.6 s | - | - |
 
 ![Added first-token wait vs context length, one line per concurrency (derived queue+prefill stagger) — FP8, no MTP](charts/qwen3.8-27b-fp8-k0_queue_ctx.svg)
 

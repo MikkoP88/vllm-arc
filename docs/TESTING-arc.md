@@ -296,7 +296,7 @@ superseded by the measured grids). Evidence:
 
 Each leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT,
 raw bench outputs, hook audit, integrity shas, serve keylines) —
-316 dirs / 287 VERDICTs of record to date; the naming convention is
+317 dirs / 288 VERDICTs of record to date; the naming convention is
 documented in [`envs.md`](envs.md) (naming map).
 
 The corpus is also held by re-runnable truth instruments — any fresh

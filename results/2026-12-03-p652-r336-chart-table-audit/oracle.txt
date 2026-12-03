@@ -1,0 +1,43 @@
+# r336 law-10 oracle transcript (re-derived 2026-12-03T02:21:09)
+# The regen argv (from repo root, the r333-canonical form):
+#   P139_CURRENT=1 P139_R287=1 P139_CERT32=1 python p139_report.py \
+#     results/2026-11-29-p649-r287-complete \
+#     results/2026-11-24-p647-r240-reports <OUT> \
+#     results/2026-11-30-p649-r288-conc-gemma \
+#     results/2026-11-30-p649-r290-conc-qwen \
+#     results/2026-11-25-p647-r241-mxkv-lmcfree \
+#     results/2026-11-24-p647-r240b-conc \
+#     results/2026-11-24-p647-r240c-gemma128k 2026-11-30
+
+# A: HEAD-generator regen (old_out) vs the HEAD docs/reports tree
+#    (prefix tree, extracted from git) -- the pre-fix shipped state
+#    is generator-owned, zero hand drift
+A: diff -r RC=0 (identical)
+
+# B: the r336 generator's regen (new_out) vs the landed docs/reports
+#    -- the landed bytes are the generator's own output
+B: diff -r RC=0 (identical)
+
+# C: the fix delta, old regen vs new regen -- exactly the intended
+#    20 files (9 queue SVGs + 11 data pages), 193 untouched files
+Files r336_old_out/charts/gemma-4-31b-fp8_queue_ctx.svg and r336_new_out/charts/gemma-4-31b-fp8_queue_ctx.svg differ
+Files r336_old_out/charts/gemma-4-31b-mxfp4_queue_ctx.svg and r336_new_out/charts/gemma-4-31b-mxfp4_queue_ctx.svg differ
+Files r336_old_out/charts/gemma-4-31b-mxfp8_queue_ctx.svg and r336_new_out/charts/gemma-4-31b-mxfp8_queue_ctx.svg differ
+Files r336_old_out/charts/qwen3.8-27b-fp8-k0_queue_ctx.svg and r336_new_out/charts/qwen3.8-27b-fp8-k0_queue_ctx.svg differ
+Files r336_old_out/charts/qwen3.8-27b-fp8-k3_queue_ctx.svg and r336_new_out/charts/qwen3.8-27b-fp8-k3_queue_ctx.svg differ
+Files r336_old_out/charts/qwen3.8-27b-mxfp4-k0_queue_ctx.svg and r336_new_out/charts/qwen3.8-27b-mxfp4-k0_queue_ctx.svg differ
+Files r336_old_out/charts/qwen3.8-27b-mxfp4-k3_queue_ctx.svg and r336_new_out/charts/qwen3.8-27b-mxfp4-k3_queue_ctx.svg differ
+Files r336_old_out/charts/qwen3.8-27b-mxfp8-k0_queue_ctx.svg and r336_new_out/charts/qwen3.8-27b-mxfp8-k0_queue_ctx.svg differ
+Files r336_old_out/charts/qwen3.8-27b-mxfp8-k3_queue_ctx.svg and r336_new_out/charts/qwen3.8-27b-mxfp8-k3_queue_ctx.svg differ
+Files r336_old_out/gemma-4-31b-fp8.md and r336_new_out/gemma-4-31b-fp8.md differ
+Files r336_old_out/gemma-4-31b-kv-cache-dtype.md and r336_new_out/gemma-4-31b-kv-cache-dtype.md differ
+Files r336_old_out/gemma-4-31b-mxfp4.md and r336_new_out/gemma-4-31b-mxfp4.md differ
+Files r336_old_out/gemma-4-31b-mxfp8.md and r336_new_out/gemma-4-31b-mxfp8.md differ
+Files r336_old_out/qwen3.8-27b-fp8-k0.md and r336_new_out/qwen3.8-27b-fp8-k0.md differ
+Files r336_old_out/qwen3.8-27b-fp8-k3.md and r336_new_out/qwen3.8-27b-fp8-k3.md differ
+Files r336_old_out/qwen3.8-27b-fp8-kv-cache-dtype.md and r336_new_out/qwen3.8-27b-fp8-kv-cache-dtype.md differ
+Files r336_old_out/qwen3.8-27b-mxfp4-k0.md and r336_new_out/qwen3.8-27b-mxfp4-k0.md differ
+Files r336_old_out/qwen3.8-27b-mxfp4-k3.md and r336_new_out/qwen3.8-27b-mxfp4-k3.md differ
+Files r336_old_out/qwen3.8-27b-mxfp8-k0.md and r336_new_out/qwen3.8-27b-mxfp8-k0.md differ
+Files r336_old_out/qwen3.8-27b-mxfp8-k3.md and r336_new_out/qwen3.8-27b-mxfp8-k3.md differ
+C: diff -rq done; files differing: 20
