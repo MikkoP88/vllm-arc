@@ -1,0 +1,43 @@
+=== [r212c2] W14 quiesce 03:40:58 ===
+=== [r212c2:eng256p64] D=256 HREP=6 BLOCK=64 ctx 1024 03:41:14 ===
+=== [r212c2:eng256p64] ctx 1024 exit rc=0 03:43:03 ===
+=== [r212c2:eng256p64] D=256 HREP=6 BLOCK=64 ctx 2048 03:43:03 ===
+=== [r212c2:eng256p64] ctx 2048 exit rc=0 03:45:05 ===
+=== [r212c2:eng256p64] D=256 HREP=6 BLOCK=64 ctx 4096 03:45:05 ===
+=== [r212c2:eng256p64] ctx 4096 exit rc=0 03:47:02 ===
+=== [r212c2:eng256p64] D=256 HREP=6 BLOCK=64 ctx 8192 03:47:02 ===
+=== [r212c2:eng256p64] ctx 8192 exit rc=0 03:49:07 ===
+=== [r212c2:eng256p64] D=256 HREP=6 BLOCK=64 ctx 32768 03:49:07 ===
+=== [r212c2:eng256p64] ctx 32768 exit rc=0 03:52:13 ===
+=== [r212c2:reg128p16] D=128 HREP=4 BLOCK=16 ctx 1024 03:52:13 ===
+=== [r212c2:reg128p16] ctx 1024 exit rc=0 03:53:18 ===
+=== [r212c2:reg128p16] D=128 HREP=4 BLOCK=16 ctx 32768 03:53:18 ===
+=== [r212c2:reg128p16] ctx 32768 exit rc=0 03:54:49 ===
+=== [r212c2] numeric gate 03:54:49 ===
+XOVER _eng256p64 c1024 mxfp8: lane 441.8 native 1236.0 n/lane 2.80x
+XOVER _eng256p64 c1024 mxfp4: lane 221.1 native 1147.5 n/lane 5.19x
+XOVER _eng256p64 c1024 mxk8v4: lane 243.6 native 1159.5 n/lane 4.76x
+XOVER _eng256p64 c2048 mxfp8: lane 531.3 native 2468.7 n/lane 4.65x
+XOVER _eng256p64 c2048 mxfp4: lane 341.5 native 2291.2 n/lane 6.71x
+XOVER _eng256p64 c2048 mxk8v4: lane 415.5 native 2315.2 n/lane 5.57x
+XOVER _eng256p64 c32768 mxfp8: lane 2891.1 native 5039.5 n/lane 1.74x
+XOVER _eng256p64 c32768 mxfp4: lane 4082.8 native 3801.7 n/lane 0.93x
+XOVER _eng256p64 c32768 mxk8v4: lane 5723.4 native 3930.6 n/lane 0.69x
+XOVER _eng256p64 c4096 mxfp8: lane 668.1 native 1768.2 n/lane 2.65x
+XOVER _eng256p64 c4096 mxfp4: lane 625.1 native 1531.2 n/lane 2.45x
+XOVER _eng256p64 c4096 mxk8v4: lane 824.0 native 1546.8 n/lane 1.88x
+XOVER _eng256p64 c8192 mxfp8: lane 1170.2 native 1768.2 n/lane 1.51x
+XOVER _eng256p64 c8192 mxfp4: lane 1182.2 native 1337.5 n/lane 1.13x
+XOVER _eng256p64 c8192 mxk8v4: lane 1610.6 native 1362.5 n/lane 0.85x
+XOVER _reg128p16 c1024 mxfp8: lane 101.7 native 328.1 n/lane 3.23x
+XOVER _reg128p16 c1024 mxfp4: lane 96.7 native 233.8 n/lane 2.42x
+XOVER _reg128p16 c1024 mxk8v4: lane 223.3 native 219.7 n/lane 0.98x
+XOVER _reg128p16 c32768 mxfp8: lane 482.5 native 570.9 n/lane 1.18x
+XOVER _reg128p16 c32768 mxfp4: lane 2529.6 native 349.1 n/lane 0.14x
+XOVER _reg128p16 c32768 mxk8v4: lane 5941.9 native 448.9 n/lane 0.08x
+XOVER _reg128p16 c8192 mxfp8: lane 199.3 native 243.7 n/lane 1.22x
+XOVER _reg128p16 c8192 mxfp4: lane 675.0 native 176.5 n/lane 0.26x
+XOVER _reg128p16 c8192 mxk8v4: lane 1569.6 native 174.1 n/lane 0.11x
+R212C2_GATE_PASS
+R212C2_DONE rc=0 2026-11-21T03:54:49Z
+W14_RESTORE_FIRED_fullres 2026-11-21T03:54:49Z

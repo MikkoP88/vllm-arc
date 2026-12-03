@@ -1,0 +1,644 @@
+R266_BEGIN 2026-11-27T23:32:57Z legs=[b2,c3,c4,c5,w1,w2] dry=0
+R266_PREFLIGHT_OK 2026-11-27T23:32:58Z bank=/root/build/p647/r266_gemma legs=[b2,c3,c4,c5,w1,w2]
+0ec48deeaa1b72557fdd931219bdd54c  /root/build/r266/serve_arc_b70.sh
+d2a6e9fa87d10002d292192a31f61abf  /root/build/r266/p266_matrix_probe.py
+5cbeda9b01d857ae191599cb64b1b274  /root/build/chat_template_gemma4.jinja
+f016bd4bc2846e094d596e4ab02644af  /root/build/r266/chat_template_gemma4_official.jinja
+7e4a4457473660f713f042d2f11d1f12  /root/build/r113_battery.py
+W14_STOPPED (was up 827s)
+=== [b2_g3_29] boot 23:33:09 image=vllm-arc:v0.30.0-b70-cert29 served_fmt=g3 chat_cells=all g1=1 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER=] ===
+HEALTH_OK_b2_g3_29 23:46:00 (identity-verified)
+pre_mx_backend_lines=0
+pre_native_lines=0
+pre_materialized_lines=0
+pre_device_lost_lines=0
+pre_lmcache_lines=0
+pre_tracebacks=0
+pre_errors=0
+probe start 23:46:06 args=--model gemma4-31b --tokenizer /models/target --out /root/p266_out --tag b2_g3_29 --served g3 --g3 /root/tpl_g3.jinja --g4 /root/tpl_g4.jinja --workers 8 --cells chat,raw,nll,gate
+probe done 23:53:38 rc=0
+PROMPT_ORACLE served=g3 engine_ntok=40 probe_ntok=40 match=True
+FORMAT g3 ntok=40 prompt='<bos><start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\n'
+FORMAT g4 ntok=27 prompt='<bos><|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>'
+FORMAT g4think ntok=30 prompt='<bos><|turn>system\n<|think|>\n<turn|>\n<|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n'
+chat kw=nothink t0: n=27 ok=24 http_err=0 reploop=0 empty=0 nextturn=27 echo=18 distinct_texts=9 lp1=-0.68 lp_gen=-0.10
+chat kw=nothink t0b4: n=36 ok=32 http_err=0 reploop=0 empty=0 nextturn=36 echo=24 distinct_texts=9 lp1=-0.69 lp_gen=-0.10
+chat kw=nothink t03: n=18 ok=16 http_err=0 reploop=0 empty=0 nextturn=18 echo=11 distinct_texts=14 lp1=-0.74 lp_gen=-0.11
+chat kw=nothink t07: n=18 ok=17 http_err=0 reploop=0 empty=0 nextturn=17 echo=7 distinct_texts=17 lp1=-0.92 lp_gen=-0.20
+chat kw=nothink card: n=27 ok=26 http_err=0 reploop=0 empty=0 nextturn=22 echo=3 distinct_texts=27 lp1=-1.67 lp_gen=-0.43
+chat kw=nothink t1only: n=18 ok=17 http_err=0 reploop=0 empty=0 nextturn=14 echo=2 distinct_texts=18 lp1=-1.44 lp_gen=-0.34
+chat kw=plain t0: n=27 ok=24 http_err=0 reploop=0 empty=0 nextturn=27 echo=18 distinct_texts=9 lp1=-0.68 lp_gen=-0.10
+chat kw=plain t0b4: n=36 ok=32 http_err=0 reploop=0 empty=0 nextturn=36 echo=24 distinct_texts=10 lp1=-0.69 lp_gen=-0.10
+chat kw=plain t03: n=18 ok=16 http_err=0 reploop=0 empty=0 nextturn=18 echo=11 distinct_texts=14 lp1=-0.74 lp_gen=-0.11
+chat kw=plain t07: n=18 ok=17 http_err=0 reploop=0 empty=0 nextturn=17 echo=7 distinct_texts=17 lp1=-0.92 lp_gen=-0.20
+chat kw=plain card: n=27 ok=26 http_err=0 reploop=0 empty=0 nextturn=22 echo=3 distinct_texts=27 lp1=-1.67 lp_gen=-0.43
+chat kw=plain t1only: n=18 ok=17 http_err=0 reploop=0 empty=0 nextturn=14 echo=2 distinct_texts=18 lp1=-1.44 lp_gen=-0.38
+raw fmt=g3 t0: n=27 ok=24 http_err=0 reploop=0 empty=0 nextturn=27 echo=18 distinct_texts=9 lp1=-0.68 lp_gen=-0.10
+    ptok_ok=27/27
+raw fmt=g3 t03: n=9 ok=8 http_err=0 reploop=0 empty=0 nextturn=9 echo=4 distinct_texts=9 lp1=-0.75 lp_gen=-0.13
+    ptok_ok=9/9
+raw fmt=g3 t07: n=9 ok=8 http_err=0 reploop=0 empty=0 nextturn=8 echo=5 distinct_texts=9 lp1=-1.11 lp_gen=-0.16
+    ptok_ok=9/9
+raw fmt=g3 card: n=18 ok=17 http_err=0 reploop=0 empty=0 nextturn=14 echo=2 distinct_texts=18 lp1=-1.44 lp_gen=-0.37
+    ptok_ok=18/18
+raw fmt=g3 t1only: n=9 ok=8 http_err=0 reploop=0 empty=0 nextturn=7 echo=1 distinct_texts=9 lp1=-1.11 lp_gen=-0.36
+    ptok_ok=9/9
+raw fmt=g4 t0: n=27 ok=17 http_err=0 reploop=13 empty=0 nextturn=3 echo=17 distinct_texts=8 lp1=-1.71 lp_gen=-0.22
+    ptok_ok=27/27
+raw fmt=g4 t03: n=9 ok=4 http_err=0 reploop=6 empty=0 nextturn=1 echo=3 distinct_texts=7 lp1=-1.70 lp_gen=-0.19
+    ptok_ok=9/9
+raw fmt=g4 t07: n=9 ok=3 http_err=0 reploop=2 empty=0 nextturn=1 echo=6 distinct_texts=9 lp1=-2.21 lp_gen=-0.46
+    ptok_ok=9/9
+raw fmt=g4 card: n=18 ok=7 http_err=0 reploop=3 empty=0 nextturn=1 echo=2 distinct_texts=18 lp1=-3.39 lp_gen=-0.93
+    ptok_ok=18/18
+raw fmt=g4 t1only: n=9 ok=3 http_err=0 reploop=1 empty=0 nextturn=0 echo=2 distinct_texts=9 lp1=-4.17 lp_gen=-1.08
+    ptok_ok=9/9
+raw fmt=g4think t0: n=27 ok=24 http_err=0 reploop=11 empty=0 nextturn=10 echo=10 distinct_texts=11 lp1=-1.36 lp_gen=-0.14
+    ptok_ok=27/27
+raw fmt=g4think t03: n=9 ok=7 http_err=0 reploop=6 empty=0 nextturn=2 echo=2 distinct_texts=9 lp1=-1.50 lp_gen=-0.19
+    ptok_ok=9/9
+raw fmt=g4think t07: n=9 ok=7 http_err=0 reploop=1 empty=0 nextturn=3 echo=4 distinct_texts=9 lp1=-1.65 lp_gen=-0.32
+    ptok_ok=9/9
+raw fmt=g4think card: n=18 ok=13 http_err=0 reploop=6 empty=0 nextturn=2 echo=2 distinct_texts=18 lp1=-2.71 lp_gen=-0.73
+    ptok_ok=18/18
+raw fmt=g4think t1only: n=9 ok=7 http_err=0 reploop=2 empty=0 nextturn=3 echo=2 distinct_texts=9 lp1=-2.26 lp_gen=-0.69
+    ptok_ok=9/9
+gate264 battery+sanity: n=5 ok=5 http_err=0 reploop=0 empty=0 nextturn=4 echo=1 distinct_texts=4 lp1=- lp_gen=-
+    [gate battery] finish=length 'Paris<end_of_turn>\n<start_of_turn>user\nWhat is the capital of France? Answer with just the'
+    [gate battery] finish=length 'def fibonacci(n): if n <= 0: return "Input should be a positive integer." elif n == 1: ret'
+    [gate battery] finish=length 'Three chemical elements that are gases at room temperature are:\n1. Hydrogen (H)\n2. Nitroge'
+    [gate sanity0] finish=length 'HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:'
+    [gate sanity1] finish=length 'HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:'
+NLL para nll_mean=0.9151 n=156 ptok_ok=True
+P266_MATRIX_DONE tag=b2_g3_29 chat=288 raw=216 ptok_mismatch=0 para_ptok_ok=True oracle=True wall=450s json=/root/p266_out/matrix_b2_g3_29.json rc=0
+[factual] finish=length tok=24
+  '|seven<end_of_turn>\n<start_of_turn>user\nSay the number seven in words'
+[reason] finish=length tok=96
+  '|The first train travels for 1 hour before the second train leaves. In that time, it travels 60 km. The second train travels at 90 km/h, so it will catch up to the first train in 60/90 = 2/3 hours. Therefore, the second train will catch the first train at 4:40 pm.<end_of_turn>\n<start_of_turn>use
+[code] finish=length tok=64
+  '|s[::-1]<end_of_turn>\n<start_of_turn>user\nWrite a Python one-liner that checks if a number n is prime. Output only the code.<end_of_turn>\n<start_of_turn>model\nall(n % i for i in'
+G1_DONE
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-cert29 id=77e08563f7c7 model=/models/gemma4-31b (recreated from none)
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert29 name=arc-r266 model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= port=8000 23:33:12
+ARC_SERVE_KNOBS dtype=float16 kvdtype=fp8_e4m3 attn_fa2=1 23:33:12
+23:(APIServer pid=13) INFO 11-27 23:33:28 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'chat_template': '/root/chat_template_gemma4.jinja', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 40960, 'quantization': 'fp8', 'served_model_name': ['gemma4-31b'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 'k
+25:(APIServer pid=13) INFO 11-27 23:33:44 [model.py:692] Resolved architecture: Gemma4ForConditionalGeneration
+26:(APIServer pid=13) WARNING 11-27 23:33:44 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+167:(Worker_TP0 pid=718) INFO 11-27 23:34:31 [xpu.py:163] Using Triton backend.
+178:(Worker_TP0 pid=718) INFO 11-27 23:34:50 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.513686 seconds
+179:(Worker_TP1 pid=719) INFO 11-27 23:34:50 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.576367 seconds
+190:(EngineCore pid=473) INFO 11-27 23:35:50 [kv_cache_utils.py:2395] XPU KV cache size: 56,128 tokens, Maximum concurrency for 40,960 tokens per request: 1.37x
+197:(Worker_TP0 pid=718) [ARC-P629-SLIDE] hd256 sliding -> vxk FA2 windowed (r109 18x prefill)
+205:(Worker_TP0 pid=718) [ARC-P628-FA2] hd512 full-attn -> vxk FA2 (r108ac 34x prefill)
+221:(Worker_TP1 pid=719) [ARC-P629-SLIDE] hd256 sliding -> vxk FA2 windowed (r109 18x prefill)
+229:(Worker_TP1 pid=719) [ARC-P628-FA2] hd512 full-attn -> vxk FA2 (r108ac 34x prefill)
+263:(Worker_TP0 pid=718) INFO 11-27 23:45:53 [model_runner.py:1066] Graph capturing finished in 13 secs, took 0.14 GiB
+266:(Worker_TP1 pid=719) INFO 11-27 23:45:53 [model_runner.py:1066] Graph capturing finished in 12 secs, took 0.13 GiB
+299:(APIServer pid=13) WARNING 11-27 23:45:58 [model.py:1772] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+pre_errors=0
+post_mx_backend_lines=0
+post_native_lines=0
+post_materialized_lines=0
+post_device_lost_lines=0
+post_lmcache_lines=0
+post_tracebacks=0
+post_errors=0
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[b2_g3_29]: OK fault_lines=0 (dmesg since uptime 786937s)
+R266_LEG b2_g3_29 RESULT=OK 23:54:16
+=== [c3_m8g_29] boot 23:54:16 image=vllm-arc:v0.30.0-b70-cert29 served_fmt=g3 chat_cells=t0,card g1=1 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1] ===
+HEALTH_OK_c3_m8g_29 23:58:30 (identity-verified)
+pre_mx_backend_lines=1
+pre_native_lines=54
+pre_materialized_lines=0
+pre_device_lost_lines=0
+pre_lmcache_lines=0
+pre_tracebacks=0
+pre_errors=0
+probe start 23:58:36 args=--model gemma4-31b --tokenizer /models/target --out /root/p266_out --tag c3_m8g_29 --served g3 --g3 /root/tpl_g3.jinja --g4 /root/tpl_g4.jinja --workers 8 --cells chat,raw,nll,gate --chat-cells t0,card
+probe done 00:06:40 rc=0
+PROMPT_ORACLE served=g3 engine_ntok=40 probe_ntok=40 match=True
+FORMAT g3 ntok=40 prompt='<bos><start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\n'
+FORMAT g4 ntok=27 prompt='<bos><|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>'
+FORMAT g4think ntok=30 prompt='<bos><|turn>system\n<|think|>\n<turn|>\n<|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n'
+chat kw=nothink t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink card: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain card: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+raw fmt=g3 t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/27
+raw fmt=g3 t03: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g3 t07: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g3 card: n=18 ok=0 http_err=18 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/18
+raw fmt=g3 t1only: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4 t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/27
+raw fmt=g4 t03: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4 t07: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4 card: n=18 ok=0 http_err=18 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/18
+raw fmt=g4 t1only: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4think t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/27
+raw fmt=g4think t03: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4think t07: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4think card: n=18 ok=0 http_err=18 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/18
+raw fmt=g4think t1only: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+gate264 battery+sanity: n=5 ok=1 http_err=0 reploop=5 empty=0 nextturn=0 echo=0 distinct_texts=4 lp1=- lp_gen=-
+    [gate battery] finish=length 'Paris our our our our our our our our our our our our our our our our our our our our our '
+    [gate battery] finish=length 'def our our our our our our our our our our our our our our our our our our our our our ou'
+    [gate battery] finish=length 'Three our our our our our our our our our our our our our our our our our our our our our '
+    [gate sanity0] finish=length 'HEALTH our our our our our our our our our our our our our our our our our our our our our'
+    [gate sanity1] finish=length 'HEALTH our our our our our our our our our our our our our our our our our our our our our'
+NLL para nll_mean=0.9131 n=156 ptok_ok=True
+P266_MATRIX_DONE tag=c3_m8g_29 chat=108 raw=216 ptok_mismatch=0 para_ptok_ok=True oracle=True wall=483s json=/root/p266_out/matrix_c3_m8g_29.json rc=0
+[factual] finish=length tok=24
+  '|seven our our our our our our our our our our our our our our our our our our our our our our our'
+[reason] finish=length tok=96
+  '|The our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our 
+[code] finish=length tok=64
+  '|s our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our'
+G1_DONE
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-cert29 id=77e08563f7c7 model=/models/gemma4-31b (recreated from none)
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert29 name=arc-r266 model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= port=8000 23:54:19
+ARC_SERVE_KNOBS dtype=float16 kvdtype=mxfp8 attn_fa2=1 23:54:19
+23:(APIServer pid=13) INFO 11-27 23:54:35 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'chat_template': '/root/chat_template_gemma4.jinja', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 40960, 'quantization': 'fp8', 'served_model_name': ['gemma4-31b'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 'k
+25:(APIServer pid=13) INFO 11-27 23:54:51 [model.py:692] Resolved architecture: Gemma4ForConditionalGeneration
+26:(APIServer pid=13) WARNING 11-27 23:54:51 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+168:(Worker_TP0 pid=716) INFO 11-27 23:55:39 [platform.py:650] Using MX KV attention backend (mxfp8).
+408:(Worker_TP1 pid=717) INFO 11-27 23:55:58 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.948878 seconds
+409:(Worker_TP0 pid=716) INFO 11-27 23:55:58 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.992135 seconds
+420:(EngineCore pid=466) INFO 11-27 23:56:57 [kv_cache_utils.py:2395] XPU KV cache size: 54,426 tokens, Maximum concurrency for 40,960 tokens per request: 1.33x
+443:(Worker_TP0 pid=716) INFO 11-27 23:57:39 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=64 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+444:(Worker_TP1 pid=717) INFO 11-27 23:57:39 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=64 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+448:(Worker_TP1 pid=717) INFO 11-27 23:57:46 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=2 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+450:(Worker_TP0 pid=716) INFO 11-27 23:57:46 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=2 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+454:(Worker_TP1 pid=717) INFO 11-27 23:57:50 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=1 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+458:(Worker_TP0 pid=716) INFO 11-27 23:57:50 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=1 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+463:(Worker_TP1 pid=717) INFO 11-27 23:58:08 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=60 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+465:(Worker_TP0 pid=716) INFO 11-27 23:58:08 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=60 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+467:(Worker_TP1 pid=717) INFO 11-27 23:58:08 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=55 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+469:(Worker_TP0 pid=716) INFO 11-27 23:58:08 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=55 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+471:(Worker_TP1 pid=717) INFO 11-27 23:58:08 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=50 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+473:(Worker_TP0 pid=716) INFO 11-27 23:58:08 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=50 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+475:(Worker_TP1 pid=717) INFO 11-27 23:58:09 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=48 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+477:(Worker_TP0 pid=716) INFO 11-27 23:58:09 [native_decode.py:157] MXKV native call fmt=mxfp8 rows=48 max_seqlen_k=40960 bt_width=640 stride=4224 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+pre_errors=0
+post_mx_backend_lines=1
+post_native_lines=56
+post_materialized_lines=0
+post_device_lost_lines=0
+post_lmcache_lines=0
+post_tracebacks=0
+post_errors=0
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[c3_m8g_29]: OK fault_lines=0 (dmesg since uptime 788204s)
+R266_LEG c3_m8g_29 RESULT=OK 00:07:21
+=== [c4_m4g_29] boot 00:07:21 image=vllm-arc:v0.30.0-b70-cert29 served_fmt=g3 chat_cells=t0,card g1=1 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_KVDTYPE=mxfp4 ARC_MXKV_NATIVE=1] ===
+HEALTH_OK_c4_m4g_29 00:11:35 (identity-verified)
+pre_mx_backend_lines=1
+pre_native_lines=54
+pre_materialized_lines=0
+pre_device_lost_lines=0
+pre_lmcache_lines=0
+pre_tracebacks=0
+pre_errors=0
+probe start 00:11:40 args=--model gemma4-31b --tokenizer /models/target --out /root/p266_out --tag c4_m4g_29 --served g3 --g3 /root/tpl_g3.jinja --g4 /root/tpl_g4.jinja --workers 8 --cells chat,raw,nll,gate --chat-cells t0,card
+probe done 00:19:10 rc=0
+PROMPT_ORACLE served=g3 engine_ntok=40 probe_ntok=40 match=True
+FORMAT g3 ntok=40 prompt='<bos><start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\n'
+FORMAT g4 ntok=27 prompt='<bos><|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>'
+FORMAT g4think ntok=30 prompt='<bos><|turn>system\n<|think|>\n<turn|>\n<|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n'
+chat kw=nothink t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink card: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain card: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+raw fmt=g3 t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/27
+raw fmt=g3 t03: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g3 t07: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g3 card: n=18 ok=0 http_err=18 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/18
+raw fmt=g3 t1only: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4 t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/27
+raw fmt=g4 t03: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4 t07: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4 card: n=18 ok=0 http_err=18 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/18
+raw fmt=g4 t1only: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4think t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/27
+raw fmt=g4think t03: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4think t07: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4think card: n=18 ok=1 http_err=17 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=1 lp1=-1.03 lp_gen=-0.67
+    ptok_ok=1/18
+raw fmt=g4think t1only: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+gate264 battery+sanity: n=5 ok=3 http_err=0 reploop=3 empty=0 nextturn=2 echo=1 distinct_texts=5 lp1=- lp_gen=-
+    [gate battery] finish=length 'Paris<end_of_turn>\n<start_of_turn>user\nWhat is the capital of France? Answer with just the'
+    [gate battery] finish=length 'def fibonacci(n): if n our our our our our our our our our our our our our our our our our'
+    [gate battery] finish=length 'Three our our our our our our our our our our our our our our our our our our our our our '
+    [gate sanity0] finish=length 'HEALTH our our our our our our our our our our our our our our our our our our our our our'
+    [gate sanity1] finish=length 'HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nWhat is the capital'
+NLL para nll_mean=0.9137 n=156 ptok_ok=True
+P266_MATRIX_DONE tag=c4_m4g_29 chat=108 raw=216 ptok_mismatch=0 para_ptok_ok=True oracle=True wall=447s json=/root/p266_out/matrix_c4_m4g_29.json rc=0
+[factual] finish=length tok=24
+  '|seven<end_of_turn>\n<start_of_turn>user\nSay the number seven in words'
+[reason] finish=length tok=96
+  '|The our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our 
+[code] finish=length tok=64
+  '|s[::-1]<end_ our our our our our our our our our our our our our our our_ our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our'
+G1_DONE
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-cert29 id=77e08563f7c7 model=/models/gemma4-31b (recreated from none)
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert29 name=arc-r266 model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= port=8000 00:07:24
+ARC_SERVE_KNOBS dtype=float16 kvdtype=mxfp4 attn_fa2=1 00:07:24
+23:(APIServer pid=13) INFO 11-28 00:07:39 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'chat_template': '/root/chat_template_gemma4.jinja', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 40960, 'quantization': 'fp8', 'served_model_name': ['gemma4-31b'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 'k
+25:(APIServer pid=13) INFO 11-28 00:07:55 [model.py:692] Resolved architecture: Gemma4ForConditionalGeneration
+26:(APIServer pid=13) WARNING 11-28 00:07:55 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+168:(Worker_TP0 pid=709) INFO 11-28 00:08:42 [platform.py:650] Using MX KV attention backend (mxfp4).
+408:(Worker_TP0 pid=709) INFO 11-28 00:09:01 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.669500 seconds
+409:(Worker_TP1 pid=710) INFO 11-28 00:09:01 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.646313 seconds
+420:(EngineCore pid=465) INFO 11-28 00:10:00 [kv_cache_utils.py:2395] XPU KV cache size: 105,669 tokens, Maximum concurrency for 40,960 tokens per request: 2.58x
+442:(Worker_TP1 pid=710) INFO 11-28 00:10:42 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=64 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+444:(Worker_TP0 pid=709) INFO 11-28 00:10:42 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=64 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+448:(Worker_TP0 pid=709) INFO 11-28 00:10:47 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=2 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+450:(Worker_TP1 pid=710) INFO 11-28 00:10:47 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=2 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+454:(Worker_TP0 pid=709) INFO 11-28 00:10:51 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=1 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+456:(Worker_TP1 pid=710) INFO 11-28 00:10:51 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=1 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+463:(Worker_TP0 pid=709) INFO 11-28 00:11:08 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=60 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+465:(Worker_TP1 pid=710) INFO 11-28 00:11:08 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=60 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+467:(Worker_TP0 pid=709) INFO 11-28 00:11:08 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=55 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+469:(Worker_TP1 pid=710) INFO 11-28 00:11:08 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=55 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+471:(Worker_TP0 pid=709) INFO 11-28 00:11:08 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=50 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+473:(Worker_TP1 pid=710) INFO 11-28 00:11:08 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=50 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+475:(Worker_TP1 pid=710) INFO 11-28 00:11:09 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=48 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+477:(Worker_TP0 pid=709) INFO 11-28 00:11:09 [native_decode.py:157] MXKV native call fmt=mxfp4 rows=48 max_seqlen_k=40960 bt_width=640 stride=2176 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+pre_errors=0
+post_mx_backend_lines=1
+post_native_lines=56
+post_materialized_lines=0
+post_device_lost_lines=0
+post_lmcache_lines=0
+post_tracebacks=0
+post_errors=0
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[c4_m4g_29]: OK fault_lines=0 (dmesg since uptime 788989s)
+R266_LEG c4_m4g_29 RESULT=OK 00:19:49
+=== [c5_mkg_29] boot 00:19:49 image=vllm-arc:v0.30.0-b70-cert29 served_fmt=g3 chat_cells=t0,card g1=1 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_KVDTYPE=mxk8v4 ARC_MXKV_NATIVE=1] ===
+HEALTH_OK_c5_mkg_29 00:24:03 (identity-verified)
+pre_mx_backend_lines=1
+pre_native_lines=54
+pre_materialized_lines=0
+pre_device_lost_lines=0
+pre_lmcache_lines=0
+pre_tracebacks=0
+pre_errors=0
+probe start 00:24:09 args=--model gemma4-31b --tokenizer /models/target --out /root/p266_out --tag c5_mkg_29 --served g3 --g3 /root/tpl_g3.jinja --g4 /root/tpl_g4.jinja --workers 8 --cells chat,raw,nll,gate --chat-cells t0,card
+probe done 00:32:12 rc=0
+PROMPT_ORACLE served=g3 engine_ntok=40 probe_ntok=40 match=True
+FORMAT g3 ntok=40 prompt='<bos><start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\n'
+FORMAT g4 ntok=27 prompt='<bos><|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>'
+FORMAT g4think ntok=30 prompt='<bos><|turn>system\n<|think|>\n<turn|>\n<|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n'
+chat kw=nothink t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink card: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain card: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+raw fmt=g3 t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/27
+raw fmt=g3 t03: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g3 t07: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g3 card: n=18 ok=0 http_err=18 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/18
+raw fmt=g3 t1only: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4 t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/27
+raw fmt=g4 t03: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4 t07: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4 card: n=18 ok=0 http_err=18 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/18
+raw fmt=g4 t1only: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4think t0: n=27 ok=0 http_err=27 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/27
+raw fmt=g4think t03: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4think t07: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+raw fmt=g4think card: n=18 ok=0 http_err=18 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/18
+raw fmt=g4think t1only: n=9 ok=0 http_err=9 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+    ptok_ok=0/9
+gate264 battery+sanity: n=5 ok=2 http_err=0 reploop=3 empty=0 nextturn=2 echo=1 distinct_texts=5 lp1=- lp_gen=-
+    [gate battery] finish=length 'Paris<end_of_turn>\n<start_of_turn>user\nWhat is the capital of France? Answer with just the'
+    [gate battery] finish=length 'def our our our our our our our our our our our our our our our our our our our our our ou'
+    [gate battery] finish=length 'Three our our our our our our our our our our our our our our our our our our our our our '
+    [gate sanity0] finish=length 'HEALTH our our our our our our our our our our our our our our our our our our our our our'
+    [gate sanity1] finish=length 'HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:'
+NLL para nll_mean=0.913 n=156 ptok_ok=True
+P266_MATRIX_DONE tag=c5_mkg_29 chat=108 raw=216 ptok_mismatch=0 para_ptok_ok=True oracle=True wall=482s json=/root/p266_out/matrix_c5_mkg_29.json rc=0
+[factual] finish=length tok=24
+  '|seven<end_of_turn>\n<start_of_turn>user\nSay the number seven in words'
+[reason] finish=length tok=96
+  '|The our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our 
+[code] finish=length tok=64
+  '|s our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our our'
+G1_DONE
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-cert29 id=77e08563f7c7 model=/models/gemma4-31b (recreated from none)
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert29 name=arc-r266 model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= port=8000 00:19:52
+ARC_SERVE_KNOBS dtype=float16 kvdtype=mxk8v4 attn_fa2=1 00:19:52
+23:(APIServer pid=13) INFO 11-28 00:20:08 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'chat_template': '/root/chat_template_gemma4.jinja', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 40960, 'quantization': 'fp8', 'served_model_name': ['gemma4-31b'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 'k
+25:(APIServer pid=13) INFO 11-28 00:20:23 [model.py:692] Resolved architecture: Gemma4ForConditionalGeneration
+26:(APIServer pid=13) WARNING 11-28 00:20:23 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+170:(Worker_TP0 pid=709) INFO 11-28 00:21:11 [platform.py:650] Using MX KV attention backend (mxk8v4).
+408:(Worker_TP0 pid=709) INFO 11-28 00:21:30 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.647764 seconds
+409:(Worker_TP1 pid=710) INFO 11-28 00:21:30 [model_runner.py:428] Model loading took 16.47 GiB memory and 20.766337 seconds
+420:(EngineCore pid=465) INFO 11-28 00:22:28 [kv_cache_utils.py:2395] XPU KV cache size: 71,856 tokens, Maximum concurrency for 40,960 tokens per request: 1.75x
+442:(Worker_TP1 pid=710) INFO 11-28 00:23:10 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=64 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+444:(Worker_TP0 pid=709) INFO 11-28 00:23:10 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=64 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+448:(Worker_TP1 pid=710) INFO 11-28 00:23:15 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=2 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+450:(Worker_TP0 pid=709) INFO 11-28 00:23:15 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=2 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+454:(Worker_TP1 pid=710) INFO 11-28 00:23:19 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=1 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+458:(Worker_TP0 pid=709) INFO 11-28 00:23:19 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=1 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+463:(Worker_TP1 pid=710) INFO 11-28 00:23:37 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=60 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+465:(Worker_TP0 pid=709) INFO 11-28 00:23:37 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=60 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+467:(Worker_TP1 pid=710) INFO 11-28 00:23:37 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=55 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+469:(Worker_TP0 pid=709) INFO 11-28 00:23:37 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=55 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+471:(Worker_TP1 pid=710) INFO 11-28 00:23:37 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=50 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+473:(Worker_TP0 pid=709) INFO 11-28 00:23:37 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=50 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+475:(Worker_TP1 pid=710) INFO 11-28 00:23:38 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=48 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+477:(Worker_TP0 pid=709) INFO 11-28 00:23:38 [native_decode.py:157] MXKV native call fmt=mxk8v4 rows=48 max_seqlen_k=40960 bt_width=640 stride=3200 splits=auto window=1024 (r212f walk; r219 splits logged: int pin or auto; P-C2 window rides the masked twin)
+pre_errors=0
+post_mx_backend_lines=1
+post_native_lines=56
+post_materialized_lines=0
+post_device_lost_lines=0
+post_lmcache_lines=0
+post_tracebacks=0
+post_errors=0
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[c5_mkg_29]: OK fault_lines=0 (dmesg since uptime 789737s)
+R266_LEG c5_mkg_29 RESULT=OK 00:32:52
+=== [w1_mxfp4kvfp8_29] boot 00:32:52 image=vllm-arc:v0.30.0-b70-cert29 served_fmt=g3 chat_cells=t0,card g1=1 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_QUANT=mxfp4 ARC_MXFP4_MODE=w4a16] ===
+HEALTH_OK_w1_mxfp4kvfp8_29 00:45:43 (identity-verified)
+pre_mx_backend_lines=0
+pre_native_lines=0
+pre_materialized_lines=0
+pre_device_lost_lines=0
+pre_lmcache_lines=0
+pre_tracebacks=0
+pre_errors=0
+probe start 00:45:49 args=--model gemma4-31b --tokenizer /models/target --out /root/p266_out --tag w1_mxfp4kvfp8_29 --served g3 --g3 /root/tpl_g3.jinja --g4 /root/tpl_g4.jinja --workers 8 --cells chat,raw,nll,gate --chat-cells t0,card
+probe done 00:50:23 rc=0
+PROMPT_ORACLE served=g3 engine_ntok=40 probe_ntok=40 match=True
+FORMAT g3 ntok=40 prompt='<bos><start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\n'
+FORMAT g4 ntok=27 prompt='<bos><|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>'
+FORMAT g4think ntok=30 prompt='<bos><|turn>system\n<|think|>\n<turn|>\n<|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n'
+chat kw=nothink t0: n=27 ok=24 http_err=0 reploop=0 empty=0 nextturn=27 echo=12 distinct_texts=9 lp1=-0.74 lp_gen=-0.12
+chat kw=nothink t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink card: n=27 ok=21 http_err=0 reploop=0 empty=0 nextturn=24 echo=2 distinct_texts=27 lp1=-1.83 lp_gen=-0.55
+chat kw=nothink t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t0: n=27 ok=24 http_err=0 reploop=0 empty=0 nextturn=27 echo=12 distinct_texts=9 lp1=-0.74 lp_gen=-0.12
+chat kw=plain t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain card: n=27 ok=22 http_err=0 reploop=0 empty=0 nextturn=24 echo=3 distinct_texts=27 lp1=-1.82 lp_gen=-0.50
+chat kw=plain t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+raw fmt=g3 t0: n=27 ok=24 http_err=0 reploop=0 empty=0 nextturn=27 echo=12 distinct_texts=11 lp1=-0.75 lp_gen=-0.12
+    ptok_ok=27/27
+raw fmt=g3 t03: n=9 ok=8 http_err=0 reploop=0 empty=0 nextturn=8 echo=4 distinct_texts=9 lp1=-0.76 lp_gen=-0.13
+    ptok_ok=9/9
+raw fmt=g3 t07: n=9 ok=9 http_err=0 reploop=0 empty=0 nextturn=8 echo=2 distinct_texts=9 lp1=-0.92 lp_gen=-0.25
+    ptok_ok=9/9
+raw fmt=g3 card: n=18 ok=15 http_err=0 reploop=0 empty=0 nextturn=16 echo=1 distinct_texts=18 lp1=-1.61 lp_gen=-0.53
+    ptok_ok=18/18
+raw fmt=g3 t1only: n=9 ok=8 http_err=0 reploop=0 empty=0 nextturn=7 echo=1 distinct_texts=9 lp1=-1.63 lp_gen=-0.43
+    ptok_ok=9/9
+raw fmt=g4 t0: n=27 ok=3 http_err=0 reploop=25 empty=0 nextturn=0 echo=0 distinct_texts=5 lp1=-2.16 lp_gen=-0.15
+    ptok_ok=27/27
+raw fmt=g4 t03: n=9 ok=2 http_err=0 reploop=7 empty=0 nextturn=0 echo=4 distinct_texts=9 lp1=-2.24 lp_gen=-0.18
+    ptok_ok=9/9
+raw fmt=g4 t07: n=9 ok=3 http_err=0 reploop=5 empty=0 nextturn=0 echo=2 distinct_texts=9 lp1=-3.48 lp_gen=-0.48
+    ptok_ok=9/9
+raw fmt=g4 card: n=18 ok=4 http_err=0 reploop=5 empty=0 nextturn=0 echo=0 distinct_texts=17 lp1=-3.77 lp_gen=-1.09
+    ptok_ok=18/18
+raw fmt=g4 t1only: n=9 ok=3 http_err=0 reploop=3 empty=0 nextturn=0 echo=0 distinct_texts=9 lp1=-4.28 lp_gen=-1.01
+    ptok_ok=9/9
+raw fmt=g4think t0: n=27 ok=27 http_err=0 reploop=14 empty=0 nextturn=0 echo=3 distinct_texts=12 lp1=-1.52 lp_gen=-0.26
+    ptok_ok=27/27
+raw fmt=g4think t03: n=9 ok=9 http_err=0 reploop=7 empty=0 nextturn=0 echo=2 distinct_texts=9 lp1=-1.55 lp_gen=-0.23
+    ptok_ok=9/9
+raw fmt=g4think t07: n=9 ok=6 http_err=0 reploop=1 empty=0 nextturn=0 echo=1 distinct_texts=9 lp1=-2.30 lp_gen=-0.51
+    ptok_ok=9/9
+raw fmt=g4think card: n=18 ok=11 http_err=0 reploop=4 empty=0 nextturn=0 echo=1 distinct_texts=18 lp1=-3.23 lp_gen=-1.26
+    ptok_ok=18/18
+raw fmt=g4think t1only: n=9 ok=7 http_err=0 reploop=4 empty=0 nextturn=0 echo=0 distinct_texts=9 lp1=-2.58 lp_gen=-1.04
+    ptok_ok=9/9
+gate264 battery+sanity: n=5 ok=5 http_err=0 reploop=0 empty=0 nextturn=4 echo=1 distinct_texts=4 lp1=- lp_gen=-
+    [gate battery] finish=length 'Paris<end_of_turn>\n<start_of_turn>user\nWhat is the capital of France? Answer with just the'
+    [gate battery] finish=length '```python def fibonacci(n): if n <= 0: return 0 elif n == 1: return 1 else: a, b = 0, 1 fo'
+    [gate battery] finish=length 'Three chemical elements that are gases at room temperature are:\n1. Hydrogen (H)\n2. Nitroge'
+    [gate sanity0] finish=length 'HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nWhat is the capital'
+    [gate sanity1] finish=length 'HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nWhat is the capital'
+NLL para nll_mean=0.991 n=156 ptok_ok=True
+P266_MATRIX_DONE tag=w1_mxfp4kvfp8_29 chat=108 raw=216 ptok_mismatch=0 para_ptok_ok=True oracle=True wall=272s json=/root/p266_out/matrix_w1_mxfp4kvfp8_29.json rc=0
+[factual] finish=length tok=24
+  '|seven<end_of_turn>\n<start_of_turn>user\nSay the number seven in words'
+[reason] finish=length tok=96
+  '|The second train will catch the first train at 5:30 pm.<end_of_turn>\n<start_of_turn>user\nHow did you calculate that?<end_of_turn>\n<start_of_turn>model\nTo calculate the time when the second train will catch the first train, we need to find the time it takes for the second train to cover the d
+[code] finish=length tok=64
+  '|s[::-1]<end_of_turn>\n<start_of_turn>user\nWrite a Python one-liner that checks if a string s is a palindrome. Output only the code.<end_of_turn>\n<start_of_turn>model\ns == s[::-1]<end'
+G1_DONE
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-cert29 id=77e08563f7c7 model=/models/gemma4-31b (recreated from none)
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert29 name=arc-r266 model=/models/gemma4-31b served=gemma4-31b quant=mxfp4 qcfg= graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= port=8000 00:32:55
+ARC_SERVE_KNOBS dtype=float16 kvdtype=fp8_e4m3 attn_fa2=1 00:32:55
+23:(APIServer pid=14) INFO 11-28 00:33:11 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'chat_template': '/root/chat_template_gemma4.jinja', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 40960, 'quantization': 'mxfp4', 'served_model_name': ['gemma4-31b'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 
+25:(APIServer pid=14) INFO 11-28 00:33:27 [model.py:692] Resolved architecture: Gemma4ForConditionalGeneration
+26:(APIServer pid=14) WARNING 11-28 00:33:27 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+167:(Worker_TP0 pid=710) INFO 11-28 00:34:14 [xpu.py:163] Using Triton backend.
+168:(Worker_TP0 pid=710) INFO 11-28 00:34:15 [base_loader.py:121] Quantized 240 layers of types: mlp.down_proj: 60 (from linear: QuantKey(u8,scale(u8,static,GroupShape(row=1, col=32)),symmetric)); mlp.gate_up_proj: 60 (from linear: QuantKey(u8,scale(u8,static,GroupShape(row=1, col=32)),symmetric)); self_attn.o_proj: 60 (from linear: QuantKey(u8,scale(u8,static,GroupShape(row=1, col=32)),symmetric)
+172:(Worker_TP1 pid=711) INFO 11-28 00:34:15 [base_loader.py:121] Quantized 240 layers of types: mlp.down_proj: 60 (from linear: QuantKey(u8,scale(u8,static,GroupShape(row=1, col=32)),symmetric)); mlp.gate_up_proj: 60 (from linear: QuantKey(u8,scale(u8,static,GroupShape(row=1, col=32)),symmetric)); self_attn.o_proj: 60 (from linear: QuantKey(u8,scale(u8,static,GroupShape(row=1, col=32)),symmetric)
+178:(Worker_TP0 pid=710) INFO 11-28 00:34:30 [model_runner.py:428] Model loading took 10.08 GiB memory and 16.710673 seconds
+179:(Worker_TP1 pid=711) INFO 11-28 00:34:30 [model_runner.py:428] Model loading took 10.08 GiB memory and 17.064814 seconds
+190:(EngineCore pid=466) INFO 11-28 00:35:28 [kv_cache_utils.py:2395] XPU KV cache size: 128,033 tokens, Maximum concurrency for 40,960 tokens per request: 3.13x
+197:(Worker_TP0 pid=710) [ARC-P629-SLIDE] hd256 sliding -> vxk FA2 windowed (r109 18x prefill)
+205:(Worker_TP0 pid=710) [ARC-P628-FA2] hd512 full-attn -> vxk FA2 (r108ac 34x prefill)
+221:(Worker_TP1 pid=711) [ARC-P629-SLIDE] hd256 sliding -> vxk FA2 windowed (r109 18x prefill)
+229:(Worker_TP1 pid=711) [ARC-P628-FA2] hd512 full-attn -> vxk FA2 (r108ac 34x prefill)
+263:(Worker_TP1 pid=711) INFO 11-28 00:45:31 [model_runner.py:1066] Graph capturing finished in 13 secs, took 0.13 GiB
+265:(Worker_TP0 pid=710) INFO 11-28 00:45:31 [model_runner.py:1066] Graph capturing finished in 12 secs, took 0.13 GiB
+299:(APIServer pid=14) WARNING 11-28 00:45:36 [model.py:1772] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+pre_errors=0
+post_mx_backend_lines=0
+post_native_lines=0
+post_materialized_lines=0
+post_device_lost_lines=0
+post_lmcache_lines=0
+post_tracebacks=0
+post_errors=0
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[w1_mxfp4kvfp8_29]: OK fault_lines=0 (dmesg since uptime 790521s)
+R266_LEG w1_mxfp4kvfp8_29 RESULT=OK 00:51:00
+=== [w2_mxfp8kvfp8_29] boot 00:51:00 image=vllm-arc:v0.30.0-b70-cert29 served_fmt=g3 chat_cells=t0,card g1=1 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER= ARC_QUANT=mxfp8] ===
+HEALTH_OK_w2_mxfp8kvfp8_29 01:03:41 (identity-verified)
+pre_mx_backend_lines=0
+pre_native_lines=0
+pre_materialized_lines=0
+pre_device_lost_lines=0
+pre_lmcache_lines=0
+pre_tracebacks=0
+pre_errors=0
+probe start 01:03:46 args=--model gemma4-31b --tokenizer /models/target --out /root/p266_out --tag w2_mxfp8kvfp8_29 --served g3 --g3 /root/tpl_g3.jinja --g4 /root/tpl_g4.jinja --workers 8 --cells chat,raw,nll,gate --chat-cells t0,card
+probe done 01:09:55 rc=0
+PROMPT_ORACLE served=g3 engine_ntok=40 probe_ntok=40 match=True
+FORMAT g3 ntok=40 prompt='<bos><start_of_turn>user\nWhat is the capital of France? Answer with just the city name.<end_of_turn>\n<start_of_turn>model\n'
+FORMAT g4 ntok=27 prompt='<bos><|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>'
+FORMAT g4think ntok=30 prompt='<bos><|turn>system\n<|think|>\n<turn|>\n<|turn>user\nWhat is the capital of France? Answer with just the city name.<turn|>\n<|turn>model\n'
+chat kw=nothink t0: n=27 ok=24 http_err=0 reploop=0 empty=0 nextturn=27 echo=18 distinct_texts=9 lp1=-0.68 lp_gen=-0.10
+chat kw=nothink t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=nothink card: n=27 ok=23 http_err=0 reploop=0 empty=0 nextturn=23 echo=2 distinct_texts=27 lp1=-1.76 lp_gen=-0.46
+chat kw=nothink t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t0: n=27 ok=24 http_err=0 reploop=0 empty=0 nextturn=27 echo=18 distinct_texts=9 lp1=-0.68 lp_gen=-0.10
+chat kw=plain t0b4: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t03: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain t07: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+chat kw=plain card: n=27 ok=23 http_err=0 reploop=0 empty=0 nextturn=23 echo=2 distinct_texts=27 lp1=-1.77 lp_gen=-0.45
+chat kw=plain t1only: n=0 ok=0 http_err=0 reploop=0 empty=0 nextturn=0 echo=0 distinct_texts=0 lp1=- lp_gen=-
+raw fmt=g3 t0: n=27 ok=24 http_err=0 reploop=0 empty=0 nextturn=27 echo=18 distinct_texts=9 lp1=-0.68 lp_gen=-0.10
+    ptok_ok=27/27
+raw fmt=g3 t03: n=9 ok=8 http_err=0 reploop=0 empty=0 nextturn=9 echo=6 distinct_texts=9 lp1=-0.70 lp_gen=-0.10
+    ptok_ok=9/9
+raw fmt=g3 t07: n=9 ok=8 http_err=0 reploop=0 empty=0 nextturn=8 echo=4 distinct_texts=9 lp1=-1.11 lp_gen=-0.16
+    ptok_ok=9/9
+raw fmt=g3 card: n=18 ok=16 http_err=0 reploop=0 empty=0 nextturn=15 echo=2 distinct_texts=18 lp1=-1.40 lp_gen=-0.41
+    ptok_ok=18/18
+raw fmt=g3 t1only: n=9 ok=7 http_err=0 reploop=0 empty=0 nextturn=7 echo=0 distinct_texts=9 lp1=-1.45 lp_gen=-0.38
+    ptok_ok=9/9
+raw fmt=g4 t0: n=27 ok=22 http_err=0 reploop=2 empty=0 nextturn=3 echo=21 distinct_texts=11 lp1=-1.93 lp_gen=-0.20
+    ptok_ok=27/27
+raw fmt=g4 t03: n=9 ok=5 http_err=0 reploop=6 empty=0 nextturn=0 echo=4 distinct_texts=8 lp1=-2.11 lp_gen=-0.24
+    ptok_ok=9/9
+raw fmt=g4 t07: n=9 ok=5 http_err=0 reploop=2 empty=0 nextturn=0 echo=4 distinct_texts=9 lp1=-3.14 lp_gen=-0.51
+    ptok_ok=9/9
+raw fmt=g4 card: n=18 ok=7 http_err=0 reploop=4 empty=0 nextturn=1 echo=4 distinct_texts=18 lp1=-3.74 lp_gen=-0.88
+    ptok_ok=18/18
+raw fmt=g4 t1only: n=9 ok=4 http_err=0 reploop=2 empty=0 nextturn=0 echo=2 distinct_texts=9 lp1=-4.11 lp_gen=-1.02
+    ptok_ok=9/9
+raw fmt=g4think t0: n=27 ok=24 http_err=0 reploop=17 empty=0 nextturn=6 echo=7 distinct_texts=14 lp1=-1.31 lp_gen=-0.16
+    ptok_ok=27/27
+raw fmt=g4think t03: n=9 ok=8 http_err=0 reploop=5 empty=0 nextturn=1 echo=3 distinct_texts=9 lp1=-1.34 lp_gen=-0.16
+    ptok_ok=9/9
+raw fmt=g4think t07: n=9 ok=7 http_err=0 reploop=6 empty=0 nextturn=0 echo=0 distinct_texts=9 lp1=-1.71 lp_gen=-0.28
+    ptok_ok=9/9
+raw fmt=g4think card: n=18 ok=13 http_err=0 reploop=8 empty=0 nextturn=0 echo=3 distinct_texts=18 lp1=-2.72 lp_gen=-0.68
+    ptok_ok=18/18
+raw fmt=g4think t1only: n=9 ok=7 http_err=0 reploop=3 empty=0 nextturn=0 echo=1 distinct_texts=9 lp1=-2.35 lp_gen=-0.65
+    ptok_ok=9/9
+gate264 battery+sanity: n=5 ok=5 http_err=0 reploop=0 empty=0 nextturn=4 echo=1 distinct_texts=4 lp1=- lp_gen=-
+    [gate battery] finish=length 'Paris<end_of_turn>\n<start_of_turn>user\nWhat is the capital of France? Answer with just the'
+    [gate battery] finish=length 'def fibonacci(n): if n <= 0: return "Input should be a positive integer." elif n == 1: ret'
+    [gate battery] finish=length 'Three chemical elements that are gases at room temperature are:\n1. Hydrogen (H)\n2. Nitroge'
+    [gate sanity0] finish=length 'HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:'
+    [gate sanity1] finish=length 'HEALTH CHECK OK<end_of_turn>\n<start_of_turn>user\nReply with exactly:'
+NLL para nll_mean=0.9167 n=156 ptok_ok=True
+P266_MATRIX_DONE tag=w2_mxfp8kvfp8_29 chat=108 raw=216 ptok_mismatch=0 para_ptok_ok=True oracle=True wall=367s json=/root/p266_out/matrix_w2_mxfp8kvfp8_29.json rc=0
+[factual] finish=length tok=24
+  '|seven<end_of_turn>\n<start_of_turn>user\nSay the number seven in words'
+[reason] finish=length tok=96
+  '|The first train travels for 1 hour before the second train leaves. In that time, it travels 60 km. The second train travels at 90 km/h, so it will catch up to the first train in 60/90 = 2/3 hours. Therefore, the second train will catch the first train at 4:40 pm.<end_of_turn>\n<start_of_turn>use
+[code] finish=length tok=64
+  '|s[::-1]<end_of_turn>\n<start_of_turn>user\nWrite a Python one-liner that checks if a number n is prime. Output only the code.<end_of_turn>\n<start_of_turn>model\nall(n % i for i in'
+G1_DONE
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-cert29 id=77e08563f7c7 model=/models/gemma4-31b (recreated from none)
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-cert29 name=arc-r266 model=/models/gemma4-31b served=gemma4-31b quant=mxfp8 qcfg= graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= port=8000 00:51:03
+ARC_SERVE_KNOBS dtype=float16 kvdtype=fp8_e4m3 attn_fa2=1 00:51:03
+23:(APIServer pid=13) INFO 11-28 00:51:19 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'chat_template': '/root/chat_template_gemma4.jinja', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 40960, 'quantization': 'mxfp8', 'served_model_name': ['gemma4-31b'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 
+25:(APIServer pid=13) INFO 11-28 00:51:35 [model.py:692] Resolved architecture: Gemma4ForConditionalGeneration
+26:(APIServer pid=13) WARNING 11-28 00:51:35 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+167:(Worker_TP0 pid=721) INFO 11-28 00:52:22 [xpu.py:163] Using Triton backend.
+168:(Worker_TP0 pid=721) INFO 11-28 00:52:23 [base_loader.py:121] Quantized 240 layers of types: mlp.down_proj: 60 (from linear: mxfp8); mlp.gate_up_proj: 60 (from linear: mxfp8); self_attn.o_proj: 60 (from linear: mxfp8); self_attn.qkv_proj: 60 (from linear: mxfp8)
+172:(Worker_TP1 pid=722) INFO 11-28 00:52:23 [base_loader.py:121] Quantized 240 layers of types: mlp.down_proj: 60 (from linear: mxfp8); mlp.gate_up_proj: 60 (from linear: mxfp8); self_attn.o_proj: 60 (from linear: mxfp8); self_attn.qkv_proj: 60 (from linear: mxfp8)
+178:(Worker_TP0 pid=721) INFO 11-28 00:52:40 [model_runner.py:428] Model loading took 16.94 GiB memory and 19.178837 seconds
+179:(Worker_TP1 pid=722) INFO 11-28 00:52:41 [model_runner.py:428] Model loading took 16.94 GiB memory and 19.432471 seconds
+190:(EngineCore pid=465) INFO 11-28 00:53:39 [kv_cache_utils.py:2395] XPU KV cache size: 52,822 tokens, Maximum concurrency for 40,960 tokens per request: 1.29x
+197:(Worker_TP0 pid=721) [ARC-P629-SLIDE] hd256 sliding -> vxk FA2 windowed (r109 18x prefill)
+205:(Worker_TP0 pid=721) [ARC-P628-FA2] hd512 full-attn -> vxk FA2 (r108ac 34x prefill)
+221:(Worker_TP1 pid=722) [ARC-P629-SLIDE] hd256 sliding -> vxk FA2 windowed (r109 18x prefill)
+229:(Worker_TP1 pid=722) [ARC-P628-FA2] hd512 full-attn -> vxk FA2 (r108ac 34x prefill)
+262:(Worker_TP0 pid=721) INFO 11-28 01:03:25 [model_runner.py:1066] Graph capturing finished in 13 secs, took 0.14 GiB
+265:(Worker_TP1 pid=722) INFO 11-28 01:03:25 [model_runner.py:1066] Graph capturing finished in 13 secs, took 0.13 GiB
+298:(APIServer pid=13) WARNING 11-28 01:03:30 [model.py:1772] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+pre_errors=0
+post_mx_backend_lines=0
+post_native_lines=0
+post_materialized_lines=0
+post_device_lost_lines=0
+post_lmcache_lines=0
+post_tracebacks=0
+post_errors=0
+ERROR=0
+TRACEBACK=0
+KERNEL_HEALTH[w2_mxfp8kvfp8_29]: OK fault_lines=0 (dmesg since uptime 791608s)
+R266_LEG w2_mxfp8kvfp8_29 RESULT=OK 01:10:33
+R266_END 2026-11-28T01:10:33Z leg_failures=0 bank=/root/build/p647/r266_gemma
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-11-28T01:10:40Z log=/root/build/logs/w14_restore_20261128_011033/w14_serve_only.out
+W14_RESTORE_FAIL 2026-11-28T01:24:41Z (no health after 840 s)
+W14_RESTORE rc=1 2026-11-28T01:24:41Z log=/root/build/p647/r266_gemma/logs/w14_restore_r266.log

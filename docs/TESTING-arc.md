@@ -296,8 +296,14 @@ superseded by the measured grids). Evidence:
 
 Each leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT,
 raw bench outputs, hook audit, integrity shas, serve keylines) —
-322 dirs / 293 VERDICTs of record to date; the naming convention is
-documented in [`envs.md`](envs.md) (naming map).
+323 dirs / 294 VERDICTs of record to date; the naming convention is
+documented in [`envs.md`](envs.md) (naming map). Every bank's
+`SHA256SUMS` is verified digest-for-digest by the standing r342
+instrument (`tools/ar/r342_bank_digests.py`, wired into
+`tools/check_currency.sh`): listed lines either digest true or carry a
+frozen classified exception, manifests are byte-pinned with
+completeness enforcement, and post-convention VERDICT banks must carry a
+SUMS (banked `results/2026-12-03-p652-r342-bank-digests/`).
 
 The corpus is also held by re-runnable truth instruments — any fresh
 clone can re-verify the documented claim classes:

@@ -1,0 +1,1074 @@
+INFO 11-24 00:08:44 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-24 00:08:44 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-24 00:08:44 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-24 00:08:44 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-24 00:08:45 [platform.py:417] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 11-24 00:08:45 [platform.py:437] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 11-24 00:08:45 [platform.py:221] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 11-24 00:08:45 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-24 00:08:45 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-24 00:08:45 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-24 00:08:45 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-24 00:08:45 [__init__.py:272] Platform plugin arc is activated
+INFO 11-24 00:08:45 [__init__.py:272] Platform plugin arc is activated
+INFO 11-24 00:08:56 [platform.py:371] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+WARNING 11-24 00:08:57 [argparse_utils.py:276] With `vllm serve`, you should provide the model as a positional argument or in a config file instead of via the `--model` option. The `--model` option will be removed in a future version.
+(APIServer pid=13) INFO 11-24 00:08:57 [api_utils.py:347] 
+(APIServer pid=13) INFO 11-24 00:08:57 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=13) INFO 11-24 00:08:57 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=13) INFO 11-24 00:08:57 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/target
+(APIServer pid=13) INFO 11-24 00:08:57 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=13) INFO 11-24 00:08:57 [api_utils.py:347] 
+(APIServer pid=13) INFO 11-24 00:08:57 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'chat_template': '/root/chat_template_qwen38_high.jinja', 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen3_coder', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 262144, 'quantization': 'fp8', 'served_model_name': ['qwen3.8-27b-fp8'], 'reasoning_parser': 'qwen3', 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 'kv_cache_dtype': 'mxfp4', 'enable_prefix_caching': True, 'mamba_ssm_cache_dtype': 'float16', 'mamba_cache_mode': 'align', 'max_num_batched_tokens': 8192, 'max_num_seqs': 64, 'disable_hybrid_kv_cache_manager': False, 'speculative_config': {'method': 'mtp', 'num_speculative_tokens': 3, 'draft_sample_method': 'probabilistic'}, 'compilation_config': {'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}}
+(APIServer pid=13) WARNING 11-24 00:08:57 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_QUANTIZE_Q40_LIB
+(APIServer pid=13) INFO 11-24 00:09:23 [model.py:692] Resolved architecture: Qwen3_5ForConditionalGeneration
+(APIServer pid=13) WARNING 11-24 00:09:23 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=13) INFO 11-24 00:09:23 [model.py:2030] Using max model len 262144
+(APIServer pid=13) WARNING 11-24 00:09:25 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(APIServer pid=13) INFO 11-24 00:09:40 [model.py:692] Resolved architecture: Qwen3_5MTP
+(APIServer pid=13) WARNING 11-24 00:09:40 [model.py:2364] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=13) INFO 11-24 00:09:40 [model.py:2030] Using max model len 262144
+(APIServer pid=13) INFO 11-24 00:09:40 [model.py:900] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=13) WARNING 11-24 00:09:40 [speculative.py:1361] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+(APIServer pid=13) INFO 11-24 00:09:40 [scheduler.py:288] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=13) WARNING 11-24 00:09:40 [config.py:819] Qwen3.5 model specifies mamba_ssm_dtype='float32' in its config, but --mamba-ssm-cache-dtype='float16' was passed. Using the user-specified value.
+(APIServer pid=13) WARNING 11-24 00:09:40 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=13) INFO 11-24 00:09:40 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(APIServer pid=13) WARNING 11-24 00:09:40 [xpu.py:308] XPU Graph support is experimental and currently only supports single-GPU execution.
+(APIServer pid=13) INFO 11-24 00:09:40 [xpu.py:382] XPU platform: set server shutdown_timeout=5.
+(APIServer pid=13) INFO 11-24 00:09:40 [graph_safe_output.py:665] ArcXpuPlatform: XPU graph boundary hygiene installed (pid 13, XPUGraph capture_begin/capture_end/replay + graph context __exit__ wrapped).
+(APIServer pid=13) INFO 11-24 00:09:40 [graph_safe_output.py:791] ArcXpuPlatform: zombie stream-reroute guards installed (pid 13, set_stream substitution + wait_stream skip + Event.record reroute + synchronize tripwire).
+(APIServer pid=13) INFO 11-24 00:09:41 [graph_safe_output.py:925] ArcXpuPlatform: runner-entry hygiene installed (pid 13, GPUModelRunner.execute_model + sample_tokens wrapped).
+(APIServer pid=13) INFO 11-24 00:09:41 [graph_safe_output.py:971] ArcXpuPlatform: capture-stream fix installed (pid 13, captures ride torch.xpu.graph.default_capture_stream, EAGERLY INITED before capture #1 — the serving default never enters capture; champion 0.26.1 discipline, r9).
+(APIServer pid=13) INFO 11-24 00:09:41 [graph_safe_output.py:520] ArcXpuPlatform: r12b kernel-launch tracer installed (triton:CachingAutotuner.run).
+(APIServer pid=13) INFO 11-24 00:09:41 [graph_safe_output.py:1112] ArcXpuPlatform: graph-safe output patch installed (pid 13, AsyncOutput/AsyncPoolingOutput __init__ + get_output wrapped).
+(APIServer pid=13) INFO 11-24 00:09:41 [speculator_full_capture.py:117] ArcXpuPlatform: speculator FULL-capture patch installed (pid 13, SpeculatorCudaGraphManager.__init__ wrapped).
+(APIServer pid=13) INFO 11-24 00:09:41 [first_request_warmup.py:123] ArcXpuPlatform: first-request warmup interlock installed (defect-b lane W, r16 evidence)
+(APIServer pid=13) INFO 11-24 00:09:41 [gdn_metadata_fastpath.py:286] [arc-p10] gdn metadata fastpath installed (steady spec-decode builds; stock build kept for prefill/mixed)
+(APIServer pid=13) INFO 11-24 00:09:41 [fp8_block_w8a16.py:97] ArcXpuPlatform: fp8 block linear reroute ACTIVE — XPUFp8BlockScaledMMKernel.apply_input_quant=False, apply_block_scaled_mm -> _xpu_C.fp8_gemm_w8a16 (stock fallback kept; r40: 3-8x/GEMM decode Ms, relerr 4-5e-4)
+(APIServer pid=13) WARNING 11-24 00:09:41 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_and_update_config: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(APIServer pid=13) INFO 11-24 00:09:41 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+(APIServer pid=13) INFO 11-24 00:09:41 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+(APIServer pid=13) INFO 11-24 00:09:41 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(APIServer pid=13) INFO 11-24 00:09:41 [graph_exec_doublebuffer.py:127] ArcXpuPlatform: graph-exec double-buffer patch installed (pid 13, CudaGraphManager capture/run_fullgraph wrapped).
+(APIServer pid=13) INFO 11-24 00:09:41 [platform.py:603] ArcXpuPlatform: Intel Arc Xe2 posture active (Intel(R) Graphics [0xe223]).
+(APIServer pid=13) INFO 11-24 00:09:41 [platform.py:612] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+(APIServer pid=13) INFO 11-24 00:09:41 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=13) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+INFO 11-24 00:09:58 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-24 00:09:58 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-24 00:09:58 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-24 00:09:58 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-24 00:09:59 [platform.py:417] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 11-24 00:09:59 [platform.py:437] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 11-24 00:09:59 [platform.py:221] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 11-24 00:09:59 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-24 00:09:59 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-24 00:09:59 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-24 00:09:59 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-24 00:09:59 [__init__.py:272] Platform plugin arc is activated
+INFO 11-24 00:09:59 [__init__.py:272] Platform plugin arc is activated
+INFO 11-24 00:10:07 [platform.py:371] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+(EngineCore pid=782) INFO 11-24 00:10:09 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='/models/target', speculative_config=SpeculativeConfig(method='mtp', model='/models/target', num_spec_tokens=3), tokenizer='/models/target', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=262144, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=fp8, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=mxfp4, device_config=xpu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='qwen3', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=qwen3.8-27b-fp8, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'all', '+quant_fp8'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 320, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=782) INFO 11-24 00:10:09 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.20.3.REDACTED (local), world_size=2, local_world_size=2
+INFO 11-24 00:10:11 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-24 00:10:11 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-24 00:10:11 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-24 00:10:11 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-24 00:10:12 [platform.py:417] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 11-24 00:10:12 [platform.py:437] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 11-24 00:10:12 [platform.py:221] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 11-24 00:10:12 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-24 00:10:12 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-24 00:10:12 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-24 00:10:12 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-24 00:10:12 [__init__.py:272] Platform plugin arc is activated
+INFO 11-24 00:10:12 [__init__.py:272] Platform plugin arc is activated
+INFO 11-24 00:10:21 [platform.py:371] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+WARNING 11-24 00:10:23 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+INFO 11-24 00:10:23 [platform.py:371] ArcXpuPlatform: wheel hook mamba_utils <- patches.mamba_lmcache_glue OK
+INFO 11-24 00:10:24 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-24 00:10:24 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-24 00:10:24 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-24 00:10:24 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+(Worker pid=1026) INFO 11-24 00:10:24 [graph_safe_output.py:665] ArcXpuPlatform: XPU graph boundary hygiene installed (pid 1026, XPUGraph capture_begin/capture_end/replay + graph context __exit__ wrapped).
+(Worker pid=1026) INFO 11-24 00:10:24 [graph_safe_output.py:791] ArcXpuPlatform: zombie stream-reroute guards installed (pid 1026, set_stream substitution + wait_stream skip + Event.record reroute + synchronize tripwire).
+(Worker pid=1026) INFO 11-24 00:10:24 [graph_safe_output.py:925] ArcXpuPlatform: runner-entry hygiene installed (pid 1026, GPUModelRunner.execute_model + sample_tokens wrapped).
+(Worker pid=1026) INFO 11-24 00:10:24 [graph_safe_output.py:971] ArcXpuPlatform: capture-stream fix installed (pid 1026, captures ride torch.xpu.graph.default_capture_stream, EAGERLY INITED before capture #1 — the serving default never enters capture; champion 0.26.1 discipline, r9).
+(Worker pid=1026) INFO 11-24 00:10:24 [graph_safe_output.py:520] ArcXpuPlatform: r12b kernel-launch tracer installed (triton:CachingAutotuner.run).
+(Worker pid=1026) INFO 11-24 00:10:24 [graph_safe_output.py:1112] ArcXpuPlatform: graph-safe output patch installed (pid 1026, AsyncOutput/AsyncPoolingOutput __init__ + get_output wrapped).
+(Worker pid=1026) INFO 11-24 00:10:24 [speculator_full_capture.py:117] ArcXpuPlatform: speculator FULL-capture patch installed (pid 1026, SpeculatorCudaGraphManager.__init__ wrapped).
+(Worker pid=1026) INFO 11-24 00:10:25 [first_request_warmup.py:123] ArcXpuPlatform: first-request warmup interlock installed (defect-b lane W, r16 evidence)
+(Worker pid=1026) INFO 11-24 00:10:25 [gdn_metadata_fastpath.py:286] [arc-p10] gdn metadata fastpath installed (steady spec-decode builds; stock build kept for prefill/mixed)
+(Worker pid=1026) INFO 11-24 00:10:25 [fp8_block_w8a16.py:97] ArcXpuPlatform: fp8 block linear reroute ACTIVE — XPUFp8BlockScaledMMKernel.apply_input_quant=False, apply_block_scaled_mm -> _xpu_C.fp8_gemm_w8a16 (stock fallback kept; r40: 3-8x/GEMM decode Ms, relerr 4-5e-4)
+(Worker pid=1026) WARNING 11-24 00:10:25 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_if_supports_dtype: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(Worker pid=1026) INFO 11-24 00:10:25 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+(Worker pid=1026) INFO 11-24 00:10:25 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+(Worker pid=1026) INFO 11-24 00:10:25 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(Worker pid=1026) INFO 11-24 00:10:25 [graph_exec_doublebuffer.py:127] ArcXpuPlatform: graph-exec double-buffer patch installed (pid 1026, CudaGraphManager capture/run_fullgraph wrapped).
+INFO 11-24 00:10:25 [platform.py:417] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 11-24 00:10:25 [platform.py:437] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 11-24 00:10:25 [platform.py:221] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 11-24 00:10:25 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-24 00:10:25 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 11-24 00:10:25 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 11-24 00:10:25 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-24 00:10:25 [__init__.py:272] Platform plugin arc is activated
+INFO 11-24 00:10:25 [__init__.py:272] Platform plugin arc is activated
+(Worker pid=1026) INFO 11-24 00:10:25 [parallel_state.py:1827] world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_6bbb35d6796d44c287cf57a66583c301 backend=xccl
+INFO 11-24 00:10:34 [platform.py:371] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+(APIServer pid=13) [transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+WARNING 11-24 00:10:36 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+INFO 11-24 00:10:36 [platform.py:371] ArcXpuPlatform: wheel hook mamba_utils <- patches.mamba_lmcache_glue OK
+(APIServer pid=13) INFO 11-24 00:10:37 [base.py:261] Multi-modal warmup completed in 28.572s
+(Worker pid=1139) INFO 11-24 00:10:38 [graph_safe_output.py:665] ArcXpuPlatform: XPU graph boundary hygiene installed (pid 1139, XPUGraph capture_begin/capture_end/replay + graph context __exit__ wrapped).
+(Worker pid=1139) INFO 11-24 00:10:38 [graph_safe_output.py:791] ArcXpuPlatform: zombie stream-reroute guards installed (pid 1139, set_stream substitution + wait_stream skip + Event.record reroute + synchronize tripwire).
+(Worker pid=1139) INFO 11-24 00:10:38 [graph_safe_output.py:925] ArcXpuPlatform: runner-entry hygiene installed (pid 1139, GPUModelRunner.execute_model + sample_tokens wrapped).
+(Worker pid=1139) INFO 11-24 00:10:38 [graph_safe_output.py:971] ArcXpuPlatform: capture-stream fix installed (pid 1139, captures ride torch.xpu.graph.default_capture_stream, EAGERLY INITED before capture #1 — the serving default never enters capture; champion 0.26.1 discipline, r9).
+(Worker pid=1139) INFO 11-24 00:10:38 [graph_safe_output.py:520] ArcXpuPlatform: r12b kernel-launch tracer installed (triton:CachingAutotuner.run).
+(Worker pid=1139) INFO 11-24 00:10:38 [graph_safe_output.py:1112] ArcXpuPlatform: graph-safe output patch installed (pid 1139, AsyncOutput/AsyncPoolingOutput __init__ + get_output wrapped).
+(Worker pid=1139) INFO 11-24 00:10:38 [speculator_full_capture.py:117] ArcXpuPlatform: speculator FULL-capture patch installed (pid 1139, SpeculatorCudaGraphManager.__init__ wrapped).
+(Worker pid=1139) INFO 11-24 00:10:38 [first_request_warmup.py:123] ArcXpuPlatform: first-request warmup interlock installed (defect-b lane W, r16 evidence)
+(Worker pid=1139) INFO 11-24 00:10:38 [gdn_metadata_fastpath.py:286] [arc-p10] gdn metadata fastpath installed (steady spec-decode builds; stock build kept for prefill/mixed)
+(Worker pid=1139) INFO 11-24 00:10:38 [fp8_block_w8a16.py:97] ArcXpuPlatform: fp8 block linear reroute ACTIVE — XPUFp8BlockScaledMMKernel.apply_input_quant=False, apply_block_scaled_mm -> _xpu_C.fp8_gemm_w8a16 (stock fallback kept; r40: 3-8x/GEMM decode Ms, relerr 4-5e-4)
+(Worker pid=1139) WARNING 11-24 00:10:38 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_if_supports_dtype: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(Worker pid=1139) INFO 11-24 00:10:38 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+(Worker pid=1139) INFO 11-24 00:10:38 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+(Worker pid=1139) INFO 11-24 00:10:38 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(Worker pid=1139) INFO 11-24 00:10:38 [graph_exec_doublebuffer.py:127] ArcXpuPlatform: graph-exec double-buffer patch installed (pid 1139, CudaGraphManager capture/run_fullgraph wrapped).
+(Worker pid=1139) INFO 11-24 00:10:38 [parallel_state.py:1827] world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_6bbb35d6796d44c287cf57a66583c301 backend=xccl
+(Worker pid=1026) INFO 11-24 00:10:38 [parallel_state.py:2267] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+2026:11:24-00:10:38: 1139 |CCL_WARN| value of CCL_ATL_TRANSPORT changed to be ofi (default:mpi)
+2026:11:24-00:10:38: 1139 |CCL_WARN| value of CCL_SYCL_ALLREDUCE_FP8 changed to be 1 (default:0)
+2026:11:24-00:10:38: 1139 |CCL_WARN| value of CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD changed to be 1048576 (default:1073741824)
+2026:11:24-00:10:38: 1139 |CCL_WARN| value of CCL_TOPO_P2P_ACCESS changed to be 1 (default:-1)
+2026:11:24-00:10:38: 1139 |CCL_WARN| value of CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK changed to be 0 (default:1)
+2026:11:24-00:10:38: 1026 |CCL_WARN| value of CCL_ATL_TRANSPORT changed to be ofi (default:mpi)
+2026:11:24-00:10:38: 1026 |CCL_WARN| value of CCL_SYCL_ALLREDUCE_FP8 changed to be 1 (default:0)
+2026:11:24-00:10:38: 1026 |CCL_WARN| value of CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD changed to be 1048576 (default:1073741824)
+2026:11:24-00:10:38: 1026 |CCL_WARN| value of CCL_TOPO_P2P_ACCESS changed to be 1 (default:-1)
+2026:11:24-00:10:38: 1026 |CCL_WARN| value of CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK changed to be 0 (default:1)
+2026:11:24-00:10:38: 1139 |CCL_WARN| could not get local_idx/count from environment variables, trying to get them from ATL
+2026:11:24-00:10:38: 1026 |CCL_WARN| could not get local_idx/count from environment variables, trying to get them from ATL
+(Worker pid=1026) INFO 11-24 00:10:39 [xpu_worker.py:169] Using V2 Model Runner
+(APIServer pid=13) INFO 11-24 00:10:40 [base.py:261] Readonly multi-modal warmup completed in 2.749s
+(Worker_TP0 pid=1026) INFO 11-24 00:10:40 [model_runner.py:396] Loading model from scratch...
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [xpu.py:233] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [__init__.py:726] Selected XPUFp8BlockScaledMMKernel for Fp8LinearMethod
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [qwen_gdn_linear_attn.py:176] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [qwen_gdn_linear_attn.py:528] GDN decode kernel: cuda
+(Worker_TP0 pid=1026) P619 tq_spec_fix v6 installed (active=True mode=split mq_kernel=True): v19b verify-capture forcing + split-row continuation dispatch
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [platform.py:371] ArcXpuPlatform: wheel hook turboquant_attn <- patches.tq_spec_fix OK
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [platform.py:646] Using MX KV attention backend (mxfp4).
+(Worker_TP0 pid=1026) WARNING 11-24 00:10:41 [rocm.py:42] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(Worker_TP0 pid=1026) WARNING 11-24 00:10:41 [rocm.py:47] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(Worker_TP0 pid=1026) WARNING 11-24 00:10:41 [rocm.py:53] Failed to import from vllm._C_stable_libtorch with ModuleNotFoundError("No module named 'vllm._C_stable_libtorch'")
+(Worker_TP0 pid=1026) WARNING 11-24 00:10:41 [rocm.py:58] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+(Worker_TP0 pid=1026) WARNING 11-24 00:10:41 [flydsl_turboquant_decode.py:95] FlyDSL TQ decode launcher: unavailable (Torch not compiled with CUDA enabled). Falling back to SoA Triton decode.
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=0
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=1
+(Worker_TP1 pid=1139) P619 tq_spec_fix v6 installed (active=True mode=split mq_kernel=True): v19b verify-capture forcing + split-row continuation dispatch
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [platform.py:371] ArcXpuPlatform: wheel hook turboquant_attn <- patches.tq_spec_fix OK
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=2
+(Worker_TP1 pid=1139) WARNING 11-24 00:10:41 [rocm.py:42] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(Worker_TP1 pid=1139) WARNING 11-24 00:10:41 [rocm.py:47] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(Worker_TP1 pid=1139) WARNING 11-24 00:10:41 [rocm.py:53] Failed to import from vllm._C_stable_libtorch with ModuleNotFoundError("No module named 'vllm._C_stable_libtorch'")
+(Worker_TP1 pid=1139) WARNING 11-24 00:10:41 [rocm.py:58] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=0
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=1
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=3
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=4
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=2
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=3
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=5
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=4
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=6
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=5
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=7
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=6
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=7
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=8
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=8
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=9
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=9
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=10
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=10
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=11
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=11
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=12
+(Worker_TP1 pid=1139) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=12
+(Worker_TP0 pid=1026) INFO 11-24 00:10:41 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=13
+(Worker_TP1 pid=1139) INFO 11-24 00:10:42 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=13
+(Worker_TP0 pid=1026) INFO 11-24 00:10:42 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=14
+(Worker_TP1 pid=1139) INFO 11-24 00:10:42 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=14
+(Worker_TP0 pid=1026) INFO 11-24 00:10:42 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=15
+(Worker_TP1 pid=1139) INFO 11-24 00:10:42 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=15
+(Worker_TP0 pid=1026) INFO 11-24 00:10:42 [weight_utils.py:895] Filesystem type for checkpoints: EXT4. Checkpoint size: 28.75 GiB. Available RAM: 362.26 GiB.
+(Worker_TP0 pid=1026) INFO 11-24 00:10:42 [weight_utils.py:918] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:   0% Completed | 0/66 [00:00<?, ?it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:   3% Completed | 2/66 [00:00<00:04, 15.90it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:   6% Completed | 4/66 [00:00<00:03, 16.01it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:   9% Completed | 6/66 [00:00<00:03, 16.44it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  12% Completed | 8/66 [00:00<00:03, 16.59it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  15% Completed | 10/66 [00:00<00:03, 16.77it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  18% Completed | 12/66 [00:00<00:03, 16.83it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  21% Completed | 14/66 [00:00<00:03, 17.00it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  24% Completed | 16/66 [00:00<00:02, 16.99it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  27% Completed | 18/66 [00:01<00:02, 17.09it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  30% Completed | 20/66 [00:01<00:02, 16.62it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  33% Completed | 22/66 [00:01<00:02, 17.11it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  36% Completed | 24/66 [00:01<00:02, 17.57it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  39% Completed | 26/66 [00:01<00:02, 17.90it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  42% Completed | 28/66 [00:01<00:02, 18.17it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  45% Completed | 30/66 [00:01<00:01, 18.40it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  48% Completed | 32/66 [00:01<00:01, 18.70it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  52% Completed | 34/66 [00:01<00:01, 18.76it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  55% Completed | 36/66 [00:02<00:01, 18.84it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  58% Completed | 38/66 [00:02<00:01, 18.79it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  61% Completed | 40/66 [00:02<00:01, 18.74it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  64% Completed | 42/66 [00:02<00:01, 18.23it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  67% Completed | 44/66 [00:02<00:01, 17.94it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  70% Completed | 46/66 [00:02<00:01, 17.67it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  73% Completed | 48/66 [00:02<00:01, 17.69it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  76% Completed | 50/66 [00:02<00:00, 17.75it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  79% Completed | 52/66 [00:02<00:00, 17.76it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  82% Completed | 54/66 [00:03<00:00, 17.72it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  85% Completed | 56/66 [00:03<00:00, 17.68it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  88% Completed | 58/66 [00:03<00:00, 17.55it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  91% Completed | 60/66 [00:03<00:00, 17.24it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  94% Completed | 62/66 [00:03<00:00, 16.16it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  97% Completed | 64/66 [00:03<00:00, 14.63it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards: 100% Completed | 66/66 [00:04<00:00,  4.91it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards: 100% Completed | 66/66 [00:04<00:00, 13.87it/s]
+(Worker_TP0 pid=1026) 
+(Worker_TP0 pid=1026) INFO 11-24 00:10:47 [default_loader.py:430] Loading weights took 4.85 seconds
+(Worker_TP1 pid=1139) INFO 11-24 00:10:47 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=16
+(Worker_TP0 pid=1026) INFO 11-24 00:10:47 [engine.py:590] MXKV impl: fmt=mxfp4 head=256 slot=272 B (capacity 3.76x fp16 KV) dump=False ord=16
+(Worker_TP0 pid=1026) INFO 11-24 00:10:47 [weight_utils.py:895] Filesystem type for checkpoints: EXT4. Checkpoint size: 28.75 GiB. Available RAM: 360.40 GiB.
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:   0% Completed | 0/66 [00:00<?, ?it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards:  98% Completed | 65/66 [00:00<00:00, 551.28it/s]
+(Worker_TP0 pid=1026) Loading safetensors checkpoint shards: 100% Completed | 66/66 [00:00<00:00, 71.58it/s]
+(Worker_TP0 pid=1026)  
+(Worker_TP0 pid=1026) INFO 11-24 00:10:48 [default_loader.py:430] Loading weights took 0.98 seconds
+(Worker_TP1 pid=1139) INFO 11-24 00:10:49 [model_runner.py:428] Model loading took 14.74 GiB memory and 8.909057 seconds
+(Worker_TP1 pid=1139) [p41c] mamba_hybrid snap glue installed (pid=1139)
+(Worker_TP1 pid=1139) INFO 11-24 00:10:49 [platform.py:371] ArcXpuPlatform: wheel hook mamba_hybrid <- patches.mamba_hybrid_snap_glue OK
+(Worker_TP1 pid=1139) INFO 11-24 00:10:49 [interface.py:933] Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP1 pid=1139) INFO 11-24 00:10:49 [interface.py:957] Padding mamba page size by 2.66% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP0 pid=1026) INFO 11-24 00:10:49 [model_runner.py:428] Model loading took 14.74 GiB memory and 9.142955 seconds
+(Worker_TP0 pid=1026) [p41c] mamba_hybrid snap glue installed (pid=1026)
+(Worker_TP0 pid=1026) INFO 11-24 00:10:49 [platform.py:371] ArcXpuPlatform: wheel hook mamba_hybrid <- patches.mamba_hybrid_snap_glue OK
+(Worker_TP0 pid=1026) INFO 11-24 00:10:49 [interface.py:933] Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP0 pid=1026) INFO 11-24 00:10:49 [interface.py:957] Padding mamba page size by 2.66% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=782) INFO 11-24 00:10:49 [torch_utils.py:287] Reducing Torch threads from 32 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=782) INFO 11-24 00:10:49 [utils.py:320] Using LBNHC KV cache layout.
+(Worker_TP0 pid=1026) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(Worker_TP1 pid=1139) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(Worker_TP0 pid=1026) INFO 11-24 00:10:59 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items of the maximum feature size.
+(Worker_TP1 pid=1139) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP1 pid=1139)   return func(*args, **kwargs)
+(Worker_TP0 pid=1026) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP0 pid=1026)   return func(*args, **kwargs)
+(Worker_TP0 pid=1026) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP0 pid=1026)   return func(*args, **kwargs)
+(Worker_TP1 pid=1139) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP1 pid=1139)   return func(*args, **kwargs)
+(Worker_TP0 pid=1026) INFO 11-24 00:11:22 [gpu_worker.py:839] Available KV cache memory: 6.8 GiB
+(EngineCore pid=782) WARNING 11-24 00:11:22 [kv_cache_utils.py:1556] Add 3 padding layers, may waste at most 6.25% KV cache memory
+(EngineCore pid=782) WARNING 11-24 00:11:22 [kv_cache_utils.py:2206] Speculative decoding (method=mtp) is enabled but no KV cache group could be identified as the draft model's.
+(EngineCore pid=782) INFO 11-24 00:11:22 [kv_cache_utils.py:2395] XPU KV cache size: 721,994 tokens, Maximum concurrency for 262,144 tokens per request: 2.75x
+(Worker_TP0 pid=1026) INFO 11-24 00:11:22 [speculator.py:120] Fused multi-step draft decode is not supported by attention backend(s) MXKV; falling back to rebuilding attention metadata between draft steps.
+(Worker_TP0 pid=1026) WARNING 11-24 00:11:23 [gpu_worker.py:137] ARC XPU tune warmup: no engine KV cache for head=256 nkvh=2 — skipping geometry
+(Worker_TP0 pid=1026) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+(Worker_TP0 pid=1026)   return func(*args, **kwargs)
+(Worker_TP1 pid=1139) WARNING 11-24 00:11:23 [gpu_worker.py:137] ARC XPU tune warmup: no engine KV cache for head=256 nkvh=2 — skipping geometry
+(Worker_TP0 pid=1026) INFO 11-24 00:11:23 [gpu_worker.py:257] ARC XPU tune warmup complete on rank 0/2 in 0.0s (1 geometries)
+(Worker_TP1 pid=1139) INFO 11-24 00:11:23 [gpu_worker.py:257] ARC XPU tune warmup complete on rank 1/2 in 0.0s (1 geometries)
+(Worker_TP1 pid=1139) INFO 11-24 00:11:23 [kernel_warmup.py:172] JIT kernel warmup starting.
+(Worker_TP0 pid=1026) INFO 11-24 00:11:23 [kernel_warmup.py:172] JIT kernel warmup starting.
+(Worker_TP1 pid=1139) INFO 11-24 00:11:23 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(Worker_TP0 pid=1026) INFO 11-24 00:11:23 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(Worker_TP1 pid=1139) INFO 11-24 00:11:23 [qwen_triton_warmup.py:294] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(Worker_TP0 pid=1026) INFO 11-24 00:11:23 [qwen_triton_warmup.py:294] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(Worker_TP0 pid=1026) INFO 11-24 00:11:27 [qwen_vl_triton_warmup.py:57] Warmed position embedding and vision rotary kernels on grids=[(1, 16, 16), (1, 16, 2), (1, 2, 16), (1, 2, 2)].
+(Worker_TP1 pid=1139) INFO 11-24 00:11:27 [qwen_vl_triton_warmup.py:57] Warmed position embedding and vision rotary kernels on grids=[(1, 16, 16), (1, 16, 2), (1, 2, 16), (1, 2, 2)].
+(Worker_TP0 pid=1026) INFO 11-24 00:11:28 [qwen_vl_triton_warmup.py:98] Warmed M-RoPE Triton kernels.
+(Worker_TP1 pid=1139) INFO 11-24 00:11:28 [qwen_vl_triton_warmup.py:98] Warmed M-RoPE Triton kernels.
+(Worker_TP0 pid=1026) [p41c] wrap live (pid=1026 bs=1600 gids=3)
+(Worker_TP1 pid=1139) [p41c] wrap live (pid=1139 bs=1600 gids=3)
+(Worker_TP0 pid=1026) P619I forward: is_prefill=True n_tok=185 qlens=(5, 10, 15, 20, 25, 30, 35, 40) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=5 msl=5
+(Worker_TP1 pid=1139) P619I forward: is_prefill=True n_tok=185 qlens=(5, 10, 15, 20, 25, 30, 35, 40) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=5 msl=5
+(Worker_TP0 pid=1026) INFO 11-24 00:12:10 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP1 pid=1139) INFO 11-24 00:12:10 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP0 pid=1026) P619I forward: is_prefill=False n_tok=37 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[6, 6, 6, 6, 6, 6, 6, 6] ndec=37 mql=1 msl=8
+(Worker_TP1 pid=1139) P619I forward: is_prefill=False n_tok=37 qlens=(1, 2, 3, 4, 5, 6, 7, 8) seqs=[6, 6, 6, 6, 6, 6, 6, 6] ndec=37 mql=1 msl=8
+(Worker_TP0 pid=1026) P619I forward: is_prefill=True n_tok=148 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[9, 9, 9, 9, 9, 9, 9, 9] ndec=0 mql=4 msl=9
+(Worker_TP1 pid=1139) P619I forward: is_prefill=True n_tok=148 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[9, 9, 9, 9, 9, 9, 9, 9] ndec=0 mql=4 msl=9
+(Worker_TP0 pid=1026) INFO 11-24 00:12:15 [engine.py:1279] MXKV native dispatch fmt=mxfp4 rows=148 walked_cap=38835200 minlen=8192 -> native (E5b crossover)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:15 [engine.py:1291] MXKV verify decoder=native fmt=mxfp4 source=native-env
+(Worker_TP0 pid=1026) INFO 11-24 00:12:15 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=148 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:15 [engine.py:1279] MXKV native dispatch fmt=mxfp4 rows=148 walked_cap=38835200 minlen=8192 -> native (E5b crossover)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:15 [engine.py:1291] MXKV verify decoder=native fmt=mxfp4 source=native-env
+(Worker_TP1 pid=1139) INFO 11-24 00:12:15 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=148 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:19 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP0 pid=1026) INFO 11-24 00:12:19 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP0 pid=1026) P619I forward: is_prefill=True n_tok=5 qlens=(4, 5) seqs=[13, 10] ndec=0 mql=4 msl=13
+(Worker_TP1 pid=1139) P619I forward: is_prefill=True n_tok=5 qlens=(4, 5) seqs=[13, 10] ndec=0 mql=4 msl=13
+(Worker_TP0 pid=1026) INFO 11-24 00:12:19 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=4 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:19 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=4 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:19 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP1 pid=1139) INFO 11-24 00:12:19 [graph_safe_output.py:1055] ArcXpuPlatform: graph-safe output applied — reroute guards active, upstream copy event retained.
+(Worker_TP0 pid=1026) P619I forward: is_prefill=False n_tok=2 qlens=(1, 2) seqs=[14, 11] ndec=2 mql=1 msl=16
+(Worker_TP1 pid=1139) P619I forward: is_prefill=False n_tok=2 qlens=(1, 2) seqs=[14, 11] ndec=2 mql=1 msl=16
+(Worker_TP1 pid=1139) P619I forward: is_prefill=True n_tok=4 qlens=(4,) seqs=[18] ndec=0 mql=4 msl=18
+(Worker_TP0 pid=1026) P619I forward: is_prefill=True n_tok=4 qlens=(4,) seqs=[18] ndec=0 mql=4 msl=18
+(Worker_TP0 pid=1026) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP0 pid=1026)   return func(*args, **kwargs)
+(Worker_TP1 pid=1139) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP1 pid=1139)   return func(*args, **kwargs)
+(Worker_TP0 pid=1026) P619I forward: is_prefill=False n_tok=1 qlens=(1,) seqs=[19] ndec=1 mql=1 msl=21
+(Worker_TP1 pid=1139) P619I forward: is_prefill=False n_tok=1 qlens=(1,) seqs=[19] ndec=1 mql=1 msl=21
+(EngineCore pid=782) INFO 11-24 00:12:24 [shm_broadcast.py:801] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(Worker_TP0 pid=1026) Capturing CUDA graphs (FULL):   0%|          | 0/54 [00:00<?, ?it/s]P619I forward: is_prefill=True n_tok=256 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP0 pid=1026) INFO 11-24 00:12:39 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=256 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) P619I forward: is_prefill=True n_tok=256 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP1 pid=1139) INFO 11-24 00:12:39 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=256 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) Capturing CUDA graphs (FULL):   2%|▏         | 1/54 [00:02<01:47,  2.02s/it](Worker_TP1 pid=1139) P619I forward: is_prefill=True n_tok=252 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP1 pid=1139) INFO 11-24 00:12:40 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=252 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+P619I forward: is_prefill=True n_tok=252 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP0 pid=1026) INFO 11-24 00:12:40 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=252 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) Capturing CUDA graphs (FULL):   4%|▎         | 2/54 [00:02<00:53,  1.02s/it](Worker_TP1 pid=1139) P619I forward: is_prefill=True n_tok=248 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP1 pid=1139) INFO 11-24 00:12:41 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=248 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+P619I forward: is_prefill=True n_tok=248 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP0 pid=1026) INFO 11-24 00:12:41 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=248 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) Capturing CUDA graphs (FULL):   6%|▌         | 3/54 [00:02<00:35,  1.43it/s]P619I forward: is_prefill=True n_tok=240 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP0 pid=1026) INFO 11-24 00:12:41 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=240 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) P619I forward: is_prefill=True n_tok=240 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP1 pid=1139) INFO 11-24 00:12:41 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=240 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) Capturing CUDA graphs (FULL):   7%|▋         | 4/54 [00:02<00:27,  1.81it/s](Worker_TP1 pid=1139) P619I forward: is_prefill=True n_tok=236 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP1 pid=1139) INFO 11-24 00:12:41 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=236 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+P619I forward: is_prefill=True n_tok=236 qlens=(4, 8, 12, 16, 20, 24, 28, 32) seqs=[5, 5, 5, 5, 5, 5, 5, 5] ndec=0 mql=4 msl=5
+(Worker_TP0 pid=1026) INFO 11-24 00:12:41 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=236 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) Capturing CUDA graphs (FULL):   9%|▉         | 5/54 [00:03<00:23,  2.13it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:42 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=232 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:42 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=232 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  11%|█         | 6/54 [00:03<00:20,  2.39it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:42 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=228 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:42 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=228 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  13%|█▎        | 7/54 [00:03<00:17,  2.62it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:42 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=224 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:42 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=224 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  15%|█▍        | 8/54 [00:04<00:16,  2.79it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:42 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=220 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:42 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=220 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  17%|█▋        | 9/54 [00:04<00:15,  2.91it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:43 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=216 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:43 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=216 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  19%|█▊        | 10/54 [00:04<00:14,  2.98it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:43 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=212 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:43 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=212 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  20%|██        | 11/54 [00:05<00:14,  3.06it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:43 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=208 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:43 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=208 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  22%|██▏       | 12/54 [00:05<00:13,  3.09it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:44 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=200 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:44 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=200 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:44 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=196 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  24%|██▍       | 13/54 [00:05<00:13,  3.09it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:44 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=196 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  26%|██▌       | 14/54 [00:06<00:12,  3.12it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:44 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=192 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:44 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=192 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  28%|██▊       | 15/54 [00:06<00:12,  3.16it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:45 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=188 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:45 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=188 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  30%|██▉       | 16/54 [00:06<00:11,  3.19it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:45 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=180 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:45 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=180 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  31%|███▏      | 17/54 [00:07<00:11,  3.19it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:45 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=176 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:45 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=176 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  33%|███▎      | 18/54 [00:07<00:11,  3.23it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:46 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=172 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:46 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=172 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  35%|███▌      | 19/54 [00:07<00:10,  3.24it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:46 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=168 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:46 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=168 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  37%|███▋      | 20/54 [00:07<00:10,  3.26it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:46 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=160 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:46 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=160 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  39%|███▉      | 21/54 [00:08<00:09,  3.30it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:47 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=156 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:47 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=156 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  41%|████      | 22/54 [00:08<00:09,  3.28it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:47 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=152 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:47 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=152 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  43%|████▎     | 23/54 [00:08<00:09,  3.32it/s]Capturing CUDA graphs (FULL):  44%|████▍     | 24/54 [00:09<00:08,  3.34it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:47 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=140 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:47 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=140 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  46%|████▋     | 25/54 [00:09<00:08,  3.36it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:48 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=136 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:48 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=136 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  48%|████▊     | 26/54 [00:09<00:08,  3.40it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:48 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=132 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:48 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=132 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  50%|█████     | 27/54 [00:10<00:07,  3.42it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:48 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=128 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:48 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=128 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  52%|█████▏    | 28/54 [00:10<00:08,  2.99it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:49 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=120 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:49 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=120 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  54%|█████▎    | 29/54 [00:10<00:07,  3.16it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:49 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=116 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:49 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=116 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  56%|█████▌    | 30/54 [00:11<00:07,  3.28it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:49 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=112 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:49 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=112 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  57%|█████▋    | 31/54 [00:11<00:06,  3.32it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:50 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=108 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:50 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=108 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  59%|█████▉    | 32/54 [00:11<00:06,  3.36it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:50 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=100 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:50 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=100 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  61%|██████    | 33/54 [00:11<00:06,  3.42it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:50 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=96 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:50 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=96 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  63%|██████▎   | 34/54 [00:12<00:06,  2.96it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:51 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=92 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:51 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=92 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  65%|██████▍   | 35/54 [00:12<00:05,  3.18it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:51 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=88 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:51 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=88 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  67%|██████▋   | 36/54 [00:12<00:05,  3.35it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:51 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=80 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:51 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=80 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  69%|██████▊   | 37/54 [00:13<00:04,  3.48it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:51 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=76 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:51 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=76 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  70%|███████   | 38/54 [00:13<00:04,  3.55it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:52 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=72 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:52 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=72 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  72%|███████▏  | 39/54 [00:13<00:04,  3.64it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:52 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=68 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:52 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=68 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  74%|███████▍  | 40/54 [00:13<00:03,  3.68it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:52 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=64 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:52 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=64 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  76%|███████▌  | 41/54 [00:14<00:03,  3.70it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:52 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=60 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:52 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=60 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:53 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=256 p50=0.51ms p90=0.68ms max=1.34ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+(Worker_TP1 pid=1139) INFO 11-24 00:12:53 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=256 p50=0.49ms p90=0.64ms max=1.27ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+Capturing CUDA graphs (FULL):  78%|███████▊  | 42/54 [00:14<00:03,  3.72it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:53 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=56 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:53 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=56 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  80%|███████▉  | 43/54 [00:14<00:03,  3.64it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:53 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=52 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:53 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=52 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  81%|████████▏ | 44/54 [00:14<00:02,  3.69it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:53 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=48 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:53 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=48 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  83%|████████▎ | 45/54 [00:15<00:02,  3.76it/s](Worker_TP1 pid=1139) INFO 11-24 00:12:54 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=40 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP0 pid=1026) INFO 11-24 00:12:54 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=40 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  85%|████████▌ | 46/54 [00:15<00:02,  3.52it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:54 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=36 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:54 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=36 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  87%|████████▋ | 47/54 [00:15<00:01,  3.69it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:54 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=32 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:54 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=32 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  89%|████████▉ | 48/54 [00:16<00:01,  3.58it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:54 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=28 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:54 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=28 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  91%|█████████ | 49/54 [00:16<00:01,  3.73it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:55 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=20 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:55 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=20 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  93%|█████████▎| 50/54 [00:16<00:01,  3.85it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:55 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=16 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:55 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=16 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  94%|█████████▍| 51/54 [00:16<00:00,  3.77it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:55 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=12 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:55 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=12 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  96%|█████████▋| 52/54 [00:17<00:00,  3.91it/s](Worker_TP0 pid=1026) INFO 11-24 00:12:55 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=8 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+(Worker_TP1 pid=1139) INFO 11-24 00:12:55 [native_decode.py:112] MXKV native call fmt=mxfp4 rows=8 max_seqlen_k=262400 bt_width=4100 stride=544 splits=auto (r212f walk; r219 splits logged: int pin or auto)
+Capturing CUDA graphs (FULL):  98%|█████████▊| 53/54 [00:17<00:00,  4.03it/s]Capturing CUDA graphs (FULL): 100%|██████████| 54/54 [00:17<00:00,  4.08it/s]Capturing CUDA graphs (FULL): 100%|██████████| 54/54 [00:17<00:00,  3.08it/s]
+(Worker_TP0 pid=1026) Capturing CUDA graphs [arc-db] (FULL):   0%|          | 0/54 [00:00<?, ?it/s]Capturing CUDA graphs [arc-db] (FULL):   2%|▏         | 1/54 [00:00<00:18,  2.94it/s]Capturing CUDA graphs [arc-db] (FULL):   4%|▎         | 2/54 [00:00<00:17,  3.05it/s]Capturing CUDA graphs [arc-db] (FULL):   6%|▌         | 3/54 [00:00<00:16,  3.04it/s]Capturing CUDA graphs [arc-db] (FULL):   7%|▋         | 4/54 [00:01<00:16,  3.06it/s]Capturing CUDA graphs [arc-db] (FULL):   9%|▉         | 5/54 [00:01<00:15,  3.08it/s]Capturing CUDA graphs [arc-db] (FULL):  11%|█         | 6/54 [00:01<00:15,  3.10it/s]Capturing CUDA graphs [arc-db] (FULL):  13%|█▎        | 7/54 [00:02<00:15,  3.08it/s]Capturing CUDA graphs [arc-db] (FULL):  15%|█▍        | 8/54 [00:02<00:14,  3.08it/s]Capturing CUDA graphs [arc-db] (FULL):  17%|█▋        | 9/54 [00:02<00:14,  3.12it/s]Capturing CUDA graphs [arc-db] (FULL):  19%|█▊        | 10/54 [00:03<00:14,  3.13it/s]Capturing CUDA graphs [arc-db] (FULL):  20%|██        | 11/54 [00:03<00:13,  3.14it/s]Capturing CUDA graphs [arc-db] (FULL):  22%|██▏       | 12/54 [00:03<00:13,  3.13it/s]Capturing CUDA graphs [arc-db] (FULL):  24%|██▍       | 13/54 [00:04<00:13,  3.15it/s]Capturing CUDA graphs [arc-db] (FULL):  26%|██▌       | 14/54 [00:04<00:12,  3.16it/s]Capturing CUDA graphs [arc-db] (FULL):  28%|██▊       | 15/54 [00:04<00:12,  3.19it/s]Capturing CUDA graphs [arc-db] (FULL):  30%|██▉       | 16/54 [00:05<00:11,  3.22it/s]Capturing CUDA graphs [arc-db] (FULL):  31%|███▏      | 17/54 [00:05<00:11,  3.24it/s]Capturing CUDA graphs [arc-db] (FULL):  33%|███▎      | 18/54 [00:05<00:11,  3.25it/s]Capturing CUDA graphs [arc-db] (FULL):  35%|███▌      | 19/54 [00:06<00:10,  3.27it/s]Capturing CUDA graphs [arc-db] (FULL):  37%|███▋      | 20/54 [00:06<00:10,  3.30it/s]Capturing CUDA graphs [arc-db] (FULL):  39%|███▉      | 21/54 [00:06<00:09,  3.34it/s]Capturing CUDA graphs [arc-db] (FULL):  41%|████      | 22/54 [00:06<00:09,  3.37it/s]Capturing CUDA graphs [arc-db] (FULL):  43%|████▎     | 23/54 [00:07<00:09,  3.40it/s]Capturing CUDA graphs [arc-db] (FULL):  44%|████▍     | 24/54 [00:07<00:08,  3.39it/s]Capturing CUDA graphs [arc-db] (FULL):  46%|████▋     | 25/54 [00:07<00:08,  3.42it/s]Capturing CUDA graphs [arc-db] (FULL):  48%|████▊     | 26/54 [00:08<00:08,  3.45it/s]Capturing CUDA graphs [arc-db] (FULL):  50%|█████     | 27/54 [00:08<00:07,  3.46it/s]Capturing CUDA graphs [arc-db] (FULL):  52%|█████▏    | 28/54 [00:08<00:07,  3.44it/s]Capturing CUDA graphs [arc-db] (FULL):  54%|█████▎    | 29/54 [00:08<00:07,  3.47it/s](Worker_TP1 pid=1139) INFO 11-24 00:13:05 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=512 p50=0.50ms p90=0.65ms max=1.38ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+Capturing CUDA graphs [arc-db] (FULL):  56%|█████▌    | 30/54 [00:09<00:06,  3.50it/s](Worker_TP0 pid=1026) INFO 11-24 00:13:05 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=512 p50=0.50ms p90=0.65ms max=1.34ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+Capturing CUDA graphs [arc-db] (FULL):  57%|█████▋    | 31/54 [00:09<00:06,  3.54it/s]Capturing CUDA graphs [arc-db] (FULL):  59%|█████▉    | 32/54 [00:09<00:06,  3.57it/s]Capturing CUDA graphs [arc-db] (FULL):  61%|██████    | 33/54 [00:10<00:05,  3.60it/s]Capturing CUDA graphs [arc-db] (FULL):  63%|██████▎   | 34/54 [00:10<00:05,  3.48it/s]Capturing CUDA graphs [arc-db] (FULL):  65%|██████▍   | 35/54 [00:10<00:05,  3.55it/s]Capturing CUDA graphs [arc-db] (FULL):  67%|██████▋   | 36/54 [00:10<00:05,  3.58it/s]Capturing CUDA graphs [arc-db] (FULL):  69%|██████▊   | 37/54 [00:11<00:04,  3.63it/s]Capturing CUDA graphs [arc-db] (FULL):  70%|███████   | 38/54 [00:11<00:04,  3.67it/s]Capturing CUDA graphs [arc-db] (FULL):  72%|███████▏  | 39/54 [00:11<00:04,  3.72it/s]Capturing CUDA graphs [arc-db] (FULL):  74%|███████▍  | 40/54 [00:11<00:03,  3.74it/s]Capturing CUDA graphs [arc-db] (FULL):  76%|███████▌  | 41/54 [00:12<00:03,  3.76it/s]Capturing CUDA graphs [arc-db] (FULL):  78%|███████▊  | 42/54 [00:12<00:03,  3.77it/s]Capturing CUDA graphs [arc-db] (FULL):  80%|███████▉  | 43/54 [00:12<00:02,  3.78it/s]Capturing CUDA graphs [arc-db] (FULL):  81%|████████▏ | 44/54 [00:12<00:02,  3.81it/s]Capturing CUDA graphs [arc-db] (FULL):  83%|████████▎ | 45/54 [00:13<00:02,  3.83it/s]Capturing CUDA graphs [arc-db] (FULL):  85%|████████▌ | 46/54 [00:13<00:02,  3.87it/s]Capturing CUDA graphs [arc-db] (FULL):  87%|████████▋ | 47/54 [00:13<00:01,  3.93it/s]Capturing CUDA graphs [arc-db] (FULL):  89%|████████▉ | 48/54 [00:13<00:01,  3.93it/s]Capturing CUDA graphs [arc-db] (FULL):  91%|█████████ | 49/54 [00:14<00:01,  3.99it/s]Capturing CUDA graphs [arc-db] (FULL):  93%|█████████▎| 50/54 [00:14<00:00,  4.03it/s]Capturing CUDA graphs [arc-db] (FULL):  94%|█████████▍| 51/54 [00:14<00:00,  4.03it/s]Capturing CUDA graphs [arc-db] (FULL):  96%|█████████▋| 52/54 [00:14<00:00,  4.09it/s]Capturing CUDA graphs [arc-db] (FULL):  98%|█████████▊| 53/54 [00:15<00:00,  4.14it/s](Worker_TP1 pid=1139) INFO 11-24 00:13:11 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 54 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+(Worker_TP1 pid=1139) INFO 11-24 00:13:11 [speculator.py:151] Capturing model for speculator...
+Capturing CUDA graphs [arc-db] (FULL): 100%|██████████| 54/54 [00:15<00:00,  4.17it/s]Capturing CUDA graphs [arc-db] (FULL): 100%|██████████| 54/54 [00:15<00:00,  3.50it/s]
+(Worker_TP0 pid=1026) INFO 11-24 00:13:11 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 54 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+(Worker_TP0 pid=1026) INFO 11-24 00:13:11 [speculator.py:151] Capturing model for speculator...
+(Worker_TP0 pid=1026) Capturing prefill CUDA graphs (FULL):   0%|          | 0/54 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):   2%|▏         | 1/54 [00:00<00:07,  7.19it/s]Capturing prefill CUDA graphs (FULL):   9%|▉         | 5/54 [00:00<00:02, 20.67it/s]Capturing prefill CUDA graphs (FULL):  17%|█▋        | 9/54 [00:00<00:01, 26.00it/s]Capturing prefill CUDA graphs (FULL):  22%|██▏       | 12/54 [00:00<00:03, 13.13it/s]Capturing prefill CUDA graphs (FULL):  26%|██▌       | 14/54 [00:01<00:07,  5.11it/s]Capturing prefill CUDA graphs (FULL):  30%|██▉       | 16/54 [00:02<00:07,  5.30it/s]Capturing prefill CUDA graphs (FULL):  33%|███▎      | 18/54 [00:02<00:07,  4.52it/s](Worker_TP1 pid=1139) INFO 11-24 00:13:14 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=768 p50=0.50ms p90=0.67ms max=1.42ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+(Worker_TP0 pid=1026) INFO 11-24 00:13:14 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=768 p50=0.50ms p90=0.71ms max=1.41ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+Capturing prefill CUDA graphs (FULL):  35%|███▌      | 19/54 [00:03<00:08,  4.23it/s]Capturing prefill CUDA graphs (FULL):  37%|███▋      | 20/54 [00:03<00:07,  4.71it/s]Capturing prefill CUDA graphs (FULL):  39%|███▉      | 21/54 [00:03<00:07,  4.62it/s]Capturing prefill CUDA graphs (FULL):  43%|████▎     | 23/54 [00:03<00:05,  5.77it/s]Capturing prefill CUDA graphs (FULL):  46%|████▋     | 25/54 [00:03<00:04,  6.80it/s]Capturing prefill CUDA graphs (FULL):  48%|████▊     | 26/54 [00:03<00:03,  7.24it/s]Capturing prefill CUDA graphs (FULL):  52%|█████▏    | 28/54 [00:04<00:03,  8.02it/s]Capturing prefill CUDA graphs (FULL):  56%|█████▌    | 30/54 [00:04<00:02,  8.80it/s]Capturing prefill CUDA graphs (FULL):  59%|█████▉    | 32/54 [00:04<00:02,  9.64it/s]Capturing prefill CUDA graphs (FULL):  63%|██████▎   | 34/54 [00:04<00:02,  9.96it/s]Capturing prefill CUDA graphs (FULL):  67%|██████▋   | 36/54 [00:04<00:01, 11.22it/s]Capturing prefill CUDA graphs (FULL):  70%|███████   | 38/54 [00:04<00:01, 12.88it/s]Capturing prefill CUDA graphs (FULL):  80%|███████▉  | 43/54 [00:05<00:00, 21.03it/s]Capturing prefill CUDA graphs (FULL):  87%|████████▋ | 47/54 [00:05<00:00, 24.29it/s]Capturing prefill CUDA graphs (FULL):  93%|█████████▎| 50/54 [00:05<00:00, 24.10it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 54/54 [00:05<00:00, 10.00it/s]
+(Worker_TP0 pid=1026) Capturing prefill CUDA graphs [arc-db] (FULL):   0%|          | 0/54 [00:00<?, ?it/s]Capturing prefill CUDA graphs [arc-db] (FULL):   2%|▏         | 1/54 [00:00<00:08,  6.08it/s]Capturing prefill CUDA graphs [arc-db] (FULL):   4%|▎         | 2/54 [00:00<00:09,  5.64it/s]Capturing prefill CUDA graphs [arc-db] (FULL):   6%|▌         | 3/54 [00:00<00:09,  5.52it/s]Capturing prefill CUDA graphs [arc-db] (FULL):   7%|▋         | 4/54 [00:00<00:08,  5.86it/s]Capturing prefill CUDA graphs [arc-db] (FULL):   9%|▉         | 5/54 [00:00<00:08,  6.03it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  11%|█         | 6/54 [00:01<00:07,  6.08it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  13%|█▎        | 7/54 [00:01<00:07,  6.18it/s](Worker_TP1 pid=1139) INFO 11-24 00:13:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=1024 p50=0.52ms p90=0.80ms max=1.42ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+(Worker_TP0 pid=1026) INFO 11-24 00:13:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=1024 p50=0.58ms p90=0.98ms max=1.46ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+Capturing prefill CUDA graphs [arc-db] (FULL):  15%|█▍        | 8/54 [00:01<00:07,  6.25it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  17%|█▋        | 9/54 [00:01<00:07,  6.04it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  19%|█▊        | 10/54 [00:01<00:06,  6.50it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  20%|██        | 11/54 [00:01<00:06,  6.68it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  22%|██▏       | 12/54 [00:01<00:06,  6.42it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  24%|██▍       | 13/54 [00:02<00:06,  6.58it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  26%|██▌       | 14/54 [00:02<00:05,  7.09it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  28%|██▊       | 15/54 [00:02<00:05,  7.25it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  30%|██▉       | 16/54 [00:02<00:05,  7.56it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  31%|███▏      | 17/54 [00:02<00:04,  7.62it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  33%|███▎      | 18/54 [00:02<00:04,  7.89it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  35%|███▌      | 19/54 [00:02<00:04,  7.89it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  37%|███▋      | 20/54 [00:02<00:04,  8.28it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  41%|████      | 22/54 [00:03<00:03,  8.55it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  43%|████▎     | 23/54 [00:03<00:03,  8.87it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  44%|████▍     | 24/54 [00:03<00:03,  9.03it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  48%|████▊     | 26/54 [00:04<00:06,  4.30it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  50%|█████     | 27/54 [00:04<00:06,  4.01it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  52%|█████▏    | 28/54 [00:04<00:06,  4.26it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  56%|█████▌    | 30/54 [00:04<00:04,  5.79it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  57%|█████▋    | 31/54 [00:04<00:03,  6.30it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  61%|██████    | 33/54 [00:05<00:03,  6.71it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  67%|██████▋   | 36/54 [00:05<00:02,  6.11it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  74%|███████▍  | 40/54 [00:05<00:01,  9.93it/s]Capturing prefill CUDA graphs [arc-db] (FULL):  83%|████████▎ | 45/54 [00:05<00:00, 15.56it/s](Worker_TP0 pid=1026) INFO 11-24 00:13:23 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=1280 p50=0.59ms p90=1.16ms max=1.46ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+(Worker_TP1 pid=1139) INFO 11-24 00:13:23 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=1280 p50=0.58ms p90=1.02ms max=1.74ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+Capturing prefill CUDA graphs [arc-db] (FULL):  94%|█████████▍| 51/54 [00:06<00:00, 22.56it/s](EngineCore pid=782) INFO 11-24 00:13:24 [shm_broadcast.py:801] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+Capturing prefill CUDA graphs [arc-db] (FULL): 100%|██████████| 54/54 [00:08<00:00,  6.38it/s]
+(Worker_TP0 pid=1026) INFO 11-24 00:13:25 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 54 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+(Worker_TP0 pid=1026) Capturing decode CUDA graphs (FULL):   0%|          | 0/27 [00:00<?, ?it/s](Worker_TP1 pid=1139) INFO 11-24 00:13:25 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 54 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+Capturing decode CUDA graphs (FULL):   4%|▎         | 1/27 [00:02<01:17,  3.00s/it]Capturing decode CUDA graphs (FULL):   7%|▋         | 2/27 [00:03<00:32,  1.30s/it]Capturing decode CUDA graphs (FULL):  15%|█▍        | 4/27 [00:03<00:12,  1.91it/s]Capturing decode CUDA graphs (FULL):  26%|██▌       | 7/27 [00:03<00:05,  3.97it/s]Capturing decode CUDA graphs (FULL):  37%|███▋      | 10/27 [00:03<00:02,  6.48it/s]Capturing decode CUDA graphs (FULL):  48%|████▊     | 13/27 [00:03<00:01,  8.66it/s]Capturing decode CUDA graphs (FULL):  56%|█████▌    | 15/27 [00:03<00:01,  9.80it/s]Capturing decode CUDA graphs (FULL):  81%|████████▏ | 22/27 [00:03<00:00, 19.28it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 27/27 [00:03<00:00,  6.81it/s]
+(Worker_TP0 pid=1026) Capturing decode CUDA graphs [arc-db] (FULL):   0%|          | 0/27 [00:00<?, ?it/s]Capturing decode CUDA graphs [arc-db] (FULL):  15%|█▍        | 4/27 [00:00<00:00, 36.37it/s]Capturing decode CUDA graphs [arc-db] (FULL):  30%|██▉       | 8/27 [00:00<00:00, 34.73it/s]Capturing decode CUDA graphs [arc-db] (FULL):  44%|████▍     | 12/27 [00:00<00:00, 35.92it/s]Capturing decode CUDA graphs [arc-db] (FULL):  59%|█████▉    | 16/27 [00:00<00:00, 25.36it/s]Capturing decode CUDA graphs [arc-db] (FULL):  85%|████████▌ | 23/27 [00:00<00:00, 36.01it/s]Capturing decode CUDA graphs [arc-db] (FULL): 100%|██████████| 27/27 [00:00<00:00, 36.71it/s]
+(Worker_TP0 pid=1026) INFO 11-24 00:13:30 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 27 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+(Worker_TP1 pid=1139) INFO 11-24 00:13:30 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 27 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+(Worker_TP0 pid=1026) INFO 11-24 00:13:30 [model_runner.py:1066] Graph capturing finished in 53 secs, took 4.91 GiB
+(Worker_TP0 pid=1026) INFO 11-24 00:13:30 [gpu_worker.py:1094] Free memory on device (30.51/31.89 GiB) on startup. Desired GPU memory utilization is (0.8, 25.51 GiB). Actual usage is 17.26 GiB for consumed memory (weights + non-torch), 1.46 GiB for peak activation, and 4.91 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=1869257421` (1.74 GiB) to fit into requested memory, or `--kv-cache-memory=7238557184` (6.74 GiB) to fully utilize gpu memory. Current kv cache memory in use is 6.8 GiB.
+(Worker_TP1 pid=1139) INFO 11-24 00:13:30 [model_runner.py:1066] Graph capturing finished in 53 secs, took 5.29 GiB
+(Worker_TP1 pid=1139) INFO 11-24 00:13:30 [gpu_worker.py:1094] Free memory on device (30.89/31.89 GiB) on startup. Desired GPU memory utilization is (0.8, 25.51 GiB). Actual usage is 17.25 GiB for consumed memory (weights + non-torch), 1.46 GiB for peak activation, and 5.29 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=1463728845` (1.36 GiB) to fit into requested memory, or `--kv-cache-memory=7238823424` (6.74 GiB) to fully utilize gpu memory. Current kv cache memory in use is 6.8 GiB.
+(Worker_TP0 pid=1026) INFO 11-24 00:13:30 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=1139) INFO 11-24 00:13:30 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=1026) INFO 11-24 00:13:31 [torch_utils.py:287] Reducing Torch threads from 32 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=782) INFO 11-24 00:13:31 [core.py:379] init engine (profile, create kv cache, warmup model) took 161.80 s
+(EngineCore pid=782) INFO 11-24 00:13:32 [platform.py:371] ArcXpuPlatform: wheel hook scheduler <- patches.sched_tail_split OK
+(EngineCore pid=782) INFO 11-24 00:13:32 [kv_cache_utils.py:748] kv cache group sizes [1600, 1600, 1600, 1600]
+(EngineCore pid=782) INFO 11-24 00:13:32 [kv_cache_utils.py:749] kv lcm block sizes 1600
+(EngineCore pid=782) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(EngineCore pid=782) WARNING 11-24 00:13:42 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=782) INFO 11-24 00:13:42 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(EngineCore pid=782) WARNING 11-24 00:13:42 [xpu.py:308] XPU Graph support is experimental and currently only supports single-GPU execution.
+(EngineCore pid=782) INFO 11-24 00:13:42 [graph_safe_output.py:665] ArcXpuPlatform: XPU graph boundary hygiene installed (pid 782, XPUGraph capture_begin/capture_end/replay + graph context __exit__ wrapped).
+(EngineCore pid=782) INFO 11-24 00:13:42 [graph_safe_output.py:791] ArcXpuPlatform: zombie stream-reroute guards installed (pid 782, set_stream substitution + wait_stream skip + Event.record reroute + synchronize tripwire).
+(EngineCore pid=782) INFO 11-24 00:13:42 [graph_safe_output.py:925] ArcXpuPlatform: runner-entry hygiene installed (pid 782, GPUModelRunner.execute_model + sample_tokens wrapped).
+(EngineCore pid=782) INFO 11-24 00:13:42 [graph_safe_output.py:971] ArcXpuPlatform: capture-stream fix installed (pid 782, captures ride torch.xpu.graph.default_capture_stream, EAGERLY INITED before capture #1 — the serving default never enters capture; champion 0.26.1 discipline, r9).
+(EngineCore pid=782) INFO 11-24 00:13:42 [graph_safe_output.py:520] ArcXpuPlatform: r12b kernel-launch tracer installed (triton:CachingAutotuner.run).
+(EngineCore pid=782) INFO 11-24 00:13:42 [graph_safe_output.py:1112] ArcXpuPlatform: graph-safe output patch installed (pid 782, AsyncOutput/AsyncPoolingOutput __init__ + get_output wrapped).
+(EngineCore pid=782) INFO 11-24 00:13:42 [speculator_full_capture.py:117] ArcXpuPlatform: speculator FULL-capture patch installed (pid 782, SpeculatorCudaGraphManager.__init__ wrapped).
+(EngineCore pid=782) INFO 11-24 00:13:42 [first_request_warmup.py:123] ArcXpuPlatform: first-request warmup interlock installed (defect-b lane W, r16 evidence)
+(EngineCore pid=782) INFO 11-24 00:13:42 [gdn_metadata_fastpath.py:286] [arc-p10] gdn metadata fastpath installed (steady spec-decode builds; stock build kept for prefill/mixed)
+(EngineCore pid=782) INFO 11-24 00:13:42 [fp8_block_w8a16.py:97] ArcXpuPlatform: fp8 block linear reroute ACTIVE — XPUFp8BlockScaledMMKernel.apply_input_quant=False, apply_block_scaled_mm -> _xpu_C.fp8_gemm_w8a16 (stock fallback kept; r40: 3-8x/GEMM decode Ms, relerr 4-5e-4)
+(EngineCore pid=782) WARNING 11-24 00:13:42 [platform.py:100] ArcXpuPlatform: ar_trace install failed at check_and_update_config: ModuleNotFoundError("No module named 'vllm_gaudi.xpu.patches.ar_trace'")
+(EngineCore pid=782) INFO 11-24 00:13:42 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+(EngineCore pid=782) INFO 11-24 00:13:42 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+(EngineCore pid=782) INFO 11-24 00:13:42 [skinny_m.py:169] ArcXpuPlatform: skinny-M reroute OFF (ARC_SKINNY_M unset/off — stock routes at all Ms; the certified default after r127; set ARC_SKINNY_M=on to opt in)
+(EngineCore pid=782) INFO 11-24 00:13:42 [graph_exec_doublebuffer.py:127] ArcXpuPlatform: graph-exec double-buffer patch installed (pid 782, CudaGraphManager capture/run_fullgraph wrapped).
+(EngineCore pid=782) INFO 11-24 00:13:42 [platform.py:603] ArcXpuPlatform: Intel Arc Xe2 posture active (Intel(R) Graphics [0xe223]).
+(EngineCore pid=782) INFO 11-24 00:13:42 [platform.py:612] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+(EngineCore pid=782) INFO 11-24 00:13:42 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=13) INFO 11-24 00:13:42 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=13) INFO 11-24 00:13:43 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+(APIServer pid=13) INFO 11-24 00:13:43 [parser_manager.py:36] "auto" tool choice has been enabled.
+(APIServer pid=13) INFO 11-24 00:13:43 [hf.py:642] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=13) WARNING 11-24 00:13:43 [model.py:1772] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.0, 'temperature': 0.6, 'top_k': 20, 'top_p': 0.95, 'min_p': 0.0}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=13) INFO 11-24 00:13:43 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:61] Available routes are:
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /docs, Methods: GET, HEAD
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=13) INFO 11-24 00:13:43 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=13) INFO:     Started server process [13]
+(APIServer pid=13) INFO:     Waiting for application startup.
+(APIServer pid=13) INFO:     Application startup complete.
+(APIServer pid=13) INFO:     127.0.0.1:48496 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:13:49 [first_request_warmup.py:101] ArcXpuPlatform: first generate (request cmpl-a9e21ff50d80c8c9-0) — running defect-b warmup interlock first
+(APIServer pid=13) WARNING 11-24 00:13:49 [input_processor.py:315] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+(Worker_TP0 pid=1026) WARNING 11-24 00:13:51 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _compute_local_logits_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=1026) WARNING 11-24 00:13:52 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _rejection_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=1026) WARNING 11-24 00:13:52 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _resample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=13) INFO 11-24 00:14:00 [first_request_warmup.py:59] ArcXpuPlatform: first-request warmup stage small done in 10.5s (2 outputs, 640 prompt chars)
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=arc-warmup-max-batch-9617a353 B=6400 nf=10625 am=2.01e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=arc-warmup-max-batch-9617a353 B=6400 nf=10763 am=3.24e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO 11-24 00:14:03 [loggers.py:315] Engine 000: Avg prompt throughput: 9.7 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:14:03 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.00, Accepted throughput: 0.00 tokens/s, Drafted throughput: 0.14 tokens/s, Accepted: 0 tokens, Drafted: 3 tokens, Per-position acceptance rate: 0.000, 0.000, 0.000, Avg Draft acceptance rate: 0.0%
+(Worker_TP0 pid=1026) WARNING 11-24 00:14:04 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _mx_full_dequant. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=13) INFO 11-24 00:14:05 [first_request_warmup.py:59] ArcXpuPlatform: first-request warmup stage max-batch done in 5.5s (2 outputs, 44253 prompt chars)
+(APIServer pid=13) INFO 11-24 00:14:05 [first_request_warmup.py:113] ArcXpuPlatform: warmup complete in 16.0s — engine hot, serving request cmpl-a9e21ff50d80c8c9-0
+(APIServer pid=13) INFO:     127.0.0.1:39712 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:36260 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:36264 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:36272 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:36286 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:14:12 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=1536 p50=0.51ms p90=0.84ms max=1.74ms fallbacks=39 {'zero-spec': 36, 'mixed': 3}
+(Worker_TP0 pid=1026) INFO 11-24 00:14:12 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=1536 p50=0.52ms p90=0.89ms max=1.43ms fallbacks=39 {'zero-spec': 36, 'mixed': 3}
+(APIServer pid=13) INFO 11-24 00:14:13 [loggers.py:315] Engine 000: Avg prompt throughput: 872.5 tokens/s, Avg generation throughput: 26.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.6%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:14:13 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.84, Accepted throughput: 17.30 tokens/s, Drafted throughput: 28.20 tokens/s, Accepted: 173 tokens, Drafted: 282 tokens, Per-position acceptance rate: 0.819, 0.606, 0.415, Avg Draft acceptance rate: 61.3%
+(APIServer pid=13) INFO:     127.0.0.1:36294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:14:17 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=1792 p50=0.48ms p90=0.60ms max=0.76ms fallbacks=42 {'zero-spec': 39, 'mixed': 3}
+(Worker_TP0 pid=1026) INFO 11-24 00:14:17 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=1792 p50=0.50ms p90=0.62ms max=1.42ms fallbacks=42 {'zero-spec': 39, 'mixed': 3}
+(Worker_TP1 pid=1139) INFO 11-24 00:14:21 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=2048 p50=0.48ms p90=0.60ms max=0.68ms fallbacks=42 {'zero-spec': 39, 'mixed': 3}
+(Worker_TP0 pid=1026) INFO 11-24 00:14:21 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=2048 p50=0.49ms p90=0.62ms max=1.42ms fallbacks=42 {'zero-spec': 39, 'mixed': 3}
+(APIServer pid=13) INFO:     127.0.0.1:60604 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:14:23 [loggers.py:315] Engine 000: Avg prompt throughput: 48.8 tokens/s, Avg generation throughput: 52.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.6%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:14:23 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.69, Accepted throughput: 33.39 tokens/s, Drafted throughput: 59.39 tokens/s, Accepted: 334 tokens, Drafted: 594 tokens, Per-position acceptance rate: 0.803, 0.551, 0.333, Avg Draft acceptance rate: 56.2%
+(Worker_TP1 pid=1139) INFO 11-24 00:14:25 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=2304 p50=0.48ms p90=0.60ms max=0.67ms fallbacks=45 {'zero-spec': 42, 'mixed': 3}
+(Worker_TP0 pid=1026) INFO 11-24 00:14:25 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=2304 p50=0.49ms p90=0.62ms max=0.79ms fallbacks=45 {'zero-spec': 42, 'mixed': 3}
+(APIServer pid=13) INFO:     127.0.0.1:60608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:14:31 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=2560 p50=0.48ms p90=0.61ms max=1.20ms fallbacks=54 {'zero-spec': 45, 'mixed': 9}
+(Worker_TP0 pid=1026) INFO 11-24 00:14:31 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=2560 p50=0.49ms p90=0.62ms max=0.79ms fallbacks=54 {'zero-spec': 45, 'mixed': 9}
+(APIServer pid=13) INFO 11-24 00:14:33 [loggers.py:315] Engine 000: Avg prompt throughput: 195.2 tokens/s, Avg generation throughput: 197.4 tokens/s, Running: 8 reqs, Waiting: 0 reqs, XPU KV cache usage: 21.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:14:33 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.57, Accepted throughput: 120.10 tokens/s, Drafted throughput: 229.49 tokens/s, Accepted: 1201 tokens, Drafted: 2295 tokens, Per-position acceptance rate: 0.790, 0.478, 0.302, Avg Draft acceptance rate: 52.3%
+(APIServer pid=13) INFO:     127.0.0.1:45062 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45026 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45000 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45068 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:44984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45014 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:14:38 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=2816 p50=0.48ms p90=0.60ms max=1.20ms fallbacks=60 {'zero-spec': 48, 'mixed': 12}
+(Worker_TP0 pid=1026) INFO 11-24 00:14:38 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=2816 p50=0.49ms p90=0.62ms max=0.71ms fallbacks=60 {'zero-spec': 48, 'mixed': 12}
+(APIServer pid=13) INFO:     127.0.0.1:45108 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45084 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45146 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45124 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45140 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:45138 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:14:43 [loggers.py:315] Engine 000: Avg prompt throughput: 390.3 tokens/s, Avg generation throughput: 234.8 tokens/s, Running: 8 reqs, Waiting: 0 reqs, XPU KV cache usage: 21.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:14:43 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.44, Accepted throughput: 138.28 tokens/s, Drafted throughput: 288.86 tokens/s, Accepted: 1383 tokens, Drafted: 2889 tokens, Per-position acceptance rate: 0.724, 0.444, 0.268, Avg Draft acceptance rate: 47.9%
+(Worker_TP1 pid=1139) INFO 11-24 00:14:44 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=3072 p50=0.48ms p90=0.60ms max=1.07ms fallbacks=66 {'zero-spec': 51, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:14:44 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=3072 p50=0.49ms p90=0.62ms max=1.25ms fallbacks=66 {'zero-spec': 51, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:58358 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58412 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:14:50 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=3328 p50=0.48ms p90=0.60ms max=1.07ms fallbacks=66 {'zero-spec': 51, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:14:50 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=3328 p50=0.49ms p90=0.62ms max=1.25ms fallbacks=66 {'zero-spec': 51, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:58388 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58378 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:14:53 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 197.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 4.9%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:14:53 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.46, Accepted throughput: 117.79 tokens/s, Drafted throughput: 241.78 tokens/s, Accepted: 1178 tokens, Drafted: 2418 tokens, Per-position acceptance rate: 0.730, 0.469, 0.263, Avg Draft acceptance rate: 48.7%
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-991cf41d15ffcad5-b8647d9a B=8000 nf=13336 am=3.28e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-991cf41d15ffcad5-b8647d9a B=8000 nf=13149 am=5.88e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-991cf41d15ffcad5-b8647d9a B=12800 nf=13149 am=7.24e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-991cf41d15ffcad5-b8647d9a B=12800 nf=13336 am=3.26e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO:     10.20.3.REDACTED:55656 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:55718 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:55706 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:55690 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:55686 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:55674 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.20.3.REDACTED:55664 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:35670 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:35664 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:59860 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:59866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:59880 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:59896 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:59910 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:15:03 [loggers.py:315] Engine 000: Avg prompt throughput: 1464.7 tokens/s, Avg generation throughput: 6.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:15:03 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.91, Accepted throughput: 4.20 tokens/s, Drafted throughput: 6.60 tokens/s, Accepted: 42 tokens, Drafted: 66 tokens, Per-position acceptance rate: 0.909, 0.636, 0.364, Avg Draft acceptance rate: 63.6%
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-805e4774826b3424-b1f18ce0 B=8000 nf=5809 am=2.85e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-805e4774826b3424-b1f18ce0 B=8000 nf=5906 am=3.24e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-805e4774826b3424-b1f18ce0 B=9600 nf=5809 am=2.85e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-805e4774826b3424-b1f18ce0 B=9600 nf=5906 am=3.25e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO:     127.0.0.1:59926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:42732 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:42748 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:42760 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:42766 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:42778 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) WARNING 11-24 00:15:10 [hf.py:879] Chat template rejected the request: No user query found in messages.
+(APIServer pid=13) INFO:     127.0.0.1:42780 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:42784 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:42786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:42788 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:42794 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:42810 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:15:13 [loggers.py:315] Engine 000: Avg prompt throughput: 1257.7 tokens/s, Avg generation throughput: 7.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:15:13 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.78, Accepted throughput: 4.80 tokens/s, Drafted throughput: 8.10 tokens/s, Accepted: 48 tokens, Drafted: 81 tokens, Per-position acceptance rate: 0.778, 0.556, 0.444, Avg Draft acceptance rate: 59.3%
+(APIServer pid=13) WARNING 11-24 00:15:14 [hf.py:879] Chat template rejected the request: Cannot apply chat template to an empty conversation. Provide at least one message.
+(APIServer pid=13) INFO:     127.0.0.1:42822 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:42830 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:42838 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:42852 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:42854 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:42856 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:53494 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:53510 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:53518 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:53530 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:53532 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=13) INFO:     127.0.0.1:53548 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:53552 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:53554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:53564 - "GET /health HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:15:22 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=3584 p50=0.48ms p90=0.60ms max=0.71ms fallbacks=105 {'zero-spec': 90, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:15:22 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=3584 p50=0.49ms p90=0.62ms max=0.73ms fallbacks=105 {'zero-spec': 90, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:15:23 [loggers.py:315] Engine 000: Avg prompt throughput: 218.3 tokens/s, Avg generation throughput: 13.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:15:23 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.70, Accepted throughput: 8.00 tokens/s, Drafted throughput: 14.10 tokens/s, Accepted: 80 tokens, Drafted: 141 tokens, Per-position acceptance rate: 0.851, 0.532, 0.319, Avg Draft acceptance rate: 56.7%
+(Worker_TP1 pid=1139) INFO 11-24 00:15:26 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=3840 p50=0.48ms p90=0.61ms max=0.70ms fallbacks=105 {'zero-spec': 90, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:15:26 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=3840 p50=0.49ms p90=0.62ms max=0.68ms fallbacks=105 {'zero-spec': 90, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:15:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=4096 p50=0.49ms p90=0.62ms max=0.66ms fallbacks=105 {'zero-spec': 90, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:15:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=4096 p50=0.48ms p90=0.61ms max=0.73ms fallbacks=105 {'zero-spec': 90, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:15:33 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 57.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:15:33 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.54, Accepted throughput: 34.90 tokens/s, Drafted throughput: 67.80 tokens/s, Accepted: 349 tokens, Drafted: 678 tokens, Per-position acceptance rate: 0.765, 0.487, 0.292, Avg Draft acceptance rate: 51.5%
+(Worker_TP1 pid=1139) INFO 11-24 00:15:33 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=4352 p50=0.48ms p90=0.60ms max=0.73ms fallbacks=105 {'zero-spec': 90, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:15:33 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=4352 p50=0.49ms p90=0.62ms max=0.64ms fallbacks=105 {'zero-spec': 90, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:53576 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-b2c22e42a28bca03-a319553a B=1600 nf=13164 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-b2c22e42a28bca03-a319553a B=1600 nf=13232 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:15:38 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=4608 p50=0.48ms p90=0.60ms max=0.66ms fallbacks=111 {'zero-spec': 96, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:15:38 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=4608 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=111 {'zero-spec': 96, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:15:42 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=4864 p50=0.48ms p90=0.60ms max=0.72ms fallbacks=111 {'zero-spec': 96, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:15:42 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=4864 p50=0.49ms p90=0.62ms max=0.80ms fallbacks=111 {'zero-spec': 96, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:15:43 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 52.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:15:43 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.60, Accepted throughput: 32.30 tokens/s, Drafted throughput: 60.60 tokens/s, Accepted: 323 tokens, Drafted: 606 tokens, Per-position acceptance rate: 0.772, 0.510, 0.317, Avg Draft acceptance rate: 53.3%
+(Worker_TP1 pid=1139) INFO 11-24 00:15:46 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=5120 p50=0.48ms p90=0.60ms max=0.72ms fallbacks=111 {'zero-spec': 96, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:15:46 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=5120 p50=0.48ms p90=0.62ms max=0.80ms fallbacks=111 {'zero-spec': 96, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:59700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-a183113176539888-9208e9ed B=1600 nf=13164 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-a183113176539888-9208e9ed B=1600 nf=13232 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:15:51 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=5376 p50=0.48ms p90=0.60ms max=0.67ms fallbacks=117 {'zero-spec': 102, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:15:51 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=5376 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=117 {'zero-spec': 102, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:15:53 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 51.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:15:53 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.58, Accepted throughput: 31.70 tokens/s, Drafted throughput: 60.30 tokens/s, Accepted: 317 tokens, Drafted: 603 tokens, Per-position acceptance rate: 0.761, 0.498, 0.318, Avg Draft acceptance rate: 52.6%
+(Worker_TP0 pid=1026) INFO 11-24 00:15:54 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=5632 p50=0.49ms p90=0.62ms max=0.65ms fallbacks=117 {'zero-spec': 102, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:15:54 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=5632 p50=0.48ms p90=0.60ms max=0.69ms fallbacks=117 {'zero-spec': 102, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:15:58 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=5888 p50=0.48ms p90=0.60ms max=0.69ms fallbacks=117 {'zero-spec': 102, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:15:58 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=5888 p50=0.49ms p90=0.62ms max=0.65ms fallbacks=117 {'zero-spec': 102, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:35234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-84931563d11a0b4d-b0af3d64 B=1600 nf=13164 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-84931563d11a0b4d-b0af3d64 B=1600 nf=13232 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:16:03 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=6144 p50=0.48ms p90=0.60ms max=0.66ms fallbacks=123 {'zero-spec': 108, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:03 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=6144 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=123 {'zero-spec': 108, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:16:03 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 48.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:16:03 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.44, Accepted throughput: 28.80 tokens/s, Drafted throughput: 59.99 tokens/s, Accepted: 288 tokens, Drafted: 600 tokens, Per-position acceptance rate: 0.740, 0.455, 0.245, Avg Draft acceptance rate: 48.0%
+(Worker_TP1 pid=1139) INFO 11-24 00:16:07 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=6400 p50=0.48ms p90=0.60ms max=0.67ms fallbacks=123 {'zero-spec': 108, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:07 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=6400 p50=0.49ms p90=0.62ms max=0.89ms fallbacks=123 {'zero-spec': 108, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:16:11 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=6656 p50=0.48ms p90=0.60ms max=0.71ms fallbacks=123 {'zero-spec': 108, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:11 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=6656 p50=0.49ms p90=0.62ms max=0.89ms fallbacks=123 {'zero-spec': 108, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:47846 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:16:13 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 56.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:16:13 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.54, Accepted throughput: 34.30 tokens/s, Drafted throughput: 66.89 tokens/s, Accepted: 343 tokens, Drafted: 669 tokens, Per-position acceptance rate: 0.740, 0.480, 0.318, Avg Draft acceptance rate: 51.3%
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-bcba1b29bc326be7-805bbdda B=1600 nf=13164 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-bcba1b29bc326be7-805bbdda B=1600 nf=13232 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:16:16 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=6912 p50=0.48ms p90=0.61ms max=0.71ms fallbacks=129 {'zero-spec': 114, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:16 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=6912 p50=0.49ms p90=0.62ms max=0.69ms fallbacks=129 {'zero-spec': 114, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:16:19 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=7168 p50=0.48ms p90=0.61ms max=0.67ms fallbacks=129 {'zero-spec': 114, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:19 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=7168 p50=0.49ms p90=0.62ms max=0.69ms fallbacks=129 {'zero-spec': 114, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:23 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=7424 p50=0.48ms p90=0.62ms max=0.65ms fallbacks=129 {'zero-spec': 114, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:16:23 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=7424 p50=0.48ms p90=0.61ms max=0.67ms fallbacks=129 {'zero-spec': 114, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:16:23 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 49.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:16:23 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.49, Accepted throughput: 29.80 tokens/s, Drafted throughput: 59.99 tokens/s, Accepted: 298 tokens, Drafted: 600 tokens, Per-position acceptance rate: 0.730, 0.455, 0.305, Avg Draft acceptance rate: 49.7%
+(APIServer pid=13) INFO:     127.0.0.1:56258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-8c46f57171803373-8465f34b B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-8c46f57171803373-8465f34b B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:16:29 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=7680 p50=0.48ms p90=0.61ms max=0.65ms fallbacks=135 {'zero-spec': 120, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:29 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=7680 p50=0.48ms p90=0.62ms max=0.66ms fallbacks=135 {'zero-spec': 120, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:16:33 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=7936 p50=0.48ms p90=0.61ms max=0.68ms fallbacks=135 {'zero-spec': 120, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:33 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=7936 p50=0.48ms p90=0.62ms max=0.79ms fallbacks=135 {'zero-spec': 120, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:16:33 [loggers.py:315] Engine 000: Avg prompt throughput: 505.1 tokens/s, Avg generation throughput: 49.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=13) INFO 11-24 00:16:33 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.87, Accepted throughput: 31.90 tokens/s, Drafted throughput: 51.30 tokens/s, Accepted: 319 tokens, Drafted: 513 tokens, Per-position acceptance rate: 0.819, 0.608, 0.439, Avg Draft acceptance rate: 62.2%
+(Worker_TP1 pid=1139) INFO 11-24 00:16:37 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=8192 p50=0.48ms p90=0.61ms max=0.69ms fallbacks=135 {'zero-spec': 120, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:37 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=8192 p50=0.49ms p90=0.62ms max=0.79ms fallbacks=135 {'zero-spec': 120, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:16:41 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=8448 p50=0.48ms p90=0.61ms max=0.69ms fallbacks=135 {'zero-spec': 120, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:41 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=8448 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=135 {'zero-spec': 120, 'mixed': 15}
+(APIServer pid=13) INFO:     10.100.8.REDACTED:58078 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:58092 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:58104 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:58096 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:58108 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:58114 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     10.100.8.REDACTED:58120 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-b659d246d9038e63-93599958 B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-b659d246d9038e63-93599958 B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO 11-24 00:16:43 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 65.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 5.1%
+(APIServer pid=13) INFO 11-24 00:16:43 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.41, Accepted throughput: 46.49 tokens/s, Drafted throughput: 57.89 tokens/s, Accepted: 465 tokens, Drafted: 579 tokens, Per-position acceptance rate: 0.959, 0.813, 0.637, Avg Draft acceptance rate: 80.3%
+(Worker_TP0 pid=1026) INFO 11-24 00:16:46 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=8704 p50=0.49ms p90=0.62ms max=0.66ms fallbacks=138 {'zero-spec': 123, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:16:46 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=8704 p50=0.48ms p90=0.61ms max=0.72ms fallbacks=138 {'zero-spec': 123, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:50 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=8960 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=138 {'zero-spec': 123, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:16:50 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=8960 p50=0.48ms p90=0.60ms max=0.72ms fallbacks=138 {'zero-spec': 123, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:16:53 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 65.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 5.1%
+(APIServer pid=13) INFO 11-24 00:16:53 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.05, Accepted throughput: 43.99 tokens/s, Drafted throughput: 64.49 tokens/s, Accepted: 440 tokens, Drafted: 645 tokens, Per-position acceptance rate: 0.856, 0.670, 0.521, Avg Draft acceptance rate: 68.2%
+(Worker_TP1 pid=1139) INFO 11-24 00:16:54 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=9216 p50=0.48ms p90=0.60ms max=0.69ms fallbacks=138 {'zero-spec': 123, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:54 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=9216 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=138 {'zero-spec': 123, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:16:58 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=9472 p50=0.49ms p90=0.62ms max=0.72ms fallbacks=138 {'zero-spec': 123, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:16:58 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=9472 p50=0.48ms p90=0.61ms max=0.74ms fallbacks=138 {'zero-spec': 123, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:40248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-8cfcc5fabea49960-84921582 B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-8cfcc5fabea49960-84921582 B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:17:03 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=9728 p50=0.48ms p90=0.61ms max=0.74ms fallbacks=141 {'zero-spec': 126, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:03 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=9728 p50=0.48ms p90=0.62ms max=0.72ms fallbacks=141 {'zero-spec': 126, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:17:03 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 63.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 9.4%
+(APIServer pid=13) INFO 11-24 00:17:03 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.31, Accepted throughput: 44.60 tokens/s, Drafted throughput: 57.89 tokens/s, Accepted: 446 tokens, Drafted: 579 tokens, Per-position acceptance rate: 0.933, 0.782, 0.596, Avg Draft acceptance rate: 77.0%
+(Worker_TP1 pid=1139) INFO 11-24 00:17:07 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=9984 p50=0.48ms p90=0.61ms max=0.71ms fallbacks=141 {'zero-spec': 126, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:07 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=9984 p50=0.48ms p90=0.62ms max=0.68ms fallbacks=141 {'zero-spec': 126, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:11 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=10240 p50=0.48ms p90=0.62ms max=0.66ms fallbacks=141 {'zero-spec': 126, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:17:11 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=10240 p50=0.48ms p90=0.61ms max=0.71ms fallbacks=141 {'zero-spec': 126, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:17:13 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 69.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 9.4%
+(APIServer pid=13) INFO 11-24 00:17:13 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.25, Accepted throughput: 48.20 tokens/s, Drafted throughput: 64.20 tokens/s, Accepted: 482 tokens, Drafted: 642 tokens, Per-position acceptance rate: 0.902, 0.743, 0.607, Avg Draft acceptance rate: 75.1%
+(APIServer pid=13) INFO:     127.0.0.1:47938 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-8c195a8433de392c-bd851442 B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-8c195a8433de392c-bd851442 B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:17:16 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=10496 p50=0.48ms p90=0.60ms max=0.65ms fallbacks=144 {'zero-spec': 129, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:16 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=10496 p50=0.48ms p90=0.62ms max=0.66ms fallbacks=144 {'zero-spec': 129, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:17:20 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=10752 p50=0.48ms p90=0.61ms max=0.65ms fallbacks=144 {'zero-spec': 129, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:20 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=10752 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=144 {'zero-spec': 129, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:17:23 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 62.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 13.1%
+(APIServer pid=13) INFO 11-24 00:17:23 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.29, Accepted throughput: 43.89 tokens/s, Drafted throughput: 57.59 tokens/s, Accepted: 439 tokens, Drafted: 576 tokens, Per-position acceptance rate: 0.880, 0.771, 0.635, Avg Draft acceptance rate: 76.2%
+(Worker_TP1 pid=1139) INFO 11-24 00:17:24 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11008 p50=0.48ms p90=0.61ms max=0.65ms fallbacks=144 {'zero-spec': 129, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:24 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11008 p50=0.48ms p90=0.62ms max=0.70ms fallbacks=144 {'zero-spec': 129, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:59300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-a8640c6a5cb937d1-8ac24a7a B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-a8640c6a5cb937d1-8ac24a7a B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:17:29 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11264 p50=0.48ms p90=0.61ms max=0.65ms fallbacks=147 {'zero-spec': 132, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:29 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11264 p50=0.48ms p90=0.62ms max=0.68ms fallbacks=147 {'zero-spec': 132, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:17:33 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11520 p50=0.48ms p90=0.61ms max=0.66ms fallbacks=147 {'zero-spec': 132, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:33 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11520 p50=0.48ms p90=0.62ms max=0.68ms fallbacks=147 {'zero-spec': 132, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:17:33 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 62.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 16.3%
+(APIServer pid=13) INFO 11-24 00:17:33 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.27, Accepted throughput: 43.40 tokens/s, Drafted throughput: 57.30 tokens/s, Accepted: 434 tokens, Drafted: 573 tokens, Per-position acceptance rate: 0.874, 0.759, 0.639, Avg Draft acceptance rate: 75.7%
+(Worker_TP0 pid=1026) INFO 11-24 00:17:37 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11776 p50=0.48ms p90=0.62ms max=0.64ms fallbacks=147 {'zero-spec': 132, 'mixed': 15}
+(Worker_TP1 pid=1139) INFO 11-24 00:17:37 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11776 p50=0.48ms p90=0.61ms max=0.70ms fallbacks=147 {'zero-spec': 132, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:32874 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-b2d6ce1857bd5a96-bbefefe3 B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-b2d6ce1857bd5a96-bbefefe3 B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO:     127.0.0.1:47842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-a0557ab5a0b8f37c-a06801e6 B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-a0557ab5a0b8f37c-a06801e6 B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:17:43 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12032 p50=0.48ms p90=0.61ms max=0.73ms fallbacks=156 {'zero-spec': 141, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:43 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12032 p50=0.49ms p90=0.62ms max=0.65ms fallbacks=156 {'zero-spec': 141, 'mixed': 15}
+(APIServer pid=13) INFO 11-24 00:17:43 [loggers.py:315] Engine 000: Avg prompt throughput: 520.0 tokens/s, Avg generation throughput: 54.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.0%, Prefix cache hit rate: 16.9%
+(APIServer pid=13) INFO 11-24 00:17:43 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.33, Accepted throughput: 37.70 tokens/s, Drafted throughput: 48.60 tokens/s, Accepted: 377 tokens, Drafted: 486 tokens, Per-position acceptance rate: 0.926, 0.747, 0.654, Avg Draft acceptance rate: 77.6%
+(APIServer pid=13) INFO:     127.0.0.1:47844 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-b8adfd1f381d3a4a-81d806f7 B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-b8adfd1f381d3a4a-81d806f7 B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO:     127.0.0.1:47854 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-8f3be48f6cf3df4f-b54555b4 B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-8f3be48f6cf3df4f-b54555b4 B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:17:49 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12288 p50=0.48ms p90=0.61ms max=0.77ms fallbacks=162 {'zero-spec': 147, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:49 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12288 p50=0.49ms p90=0.62ms max=0.65ms fallbacks=162 {'zero-spec': 147, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:46060 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-932e77c252f0a2e3-92f6a57f B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-932e77c252f0a2e3-92f6a57f B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO 11-24 00:17:53 [loggers.py:315] Engine 000: Avg prompt throughput: 539.9 tokens/s, Avg generation throughput: 45.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.0%, Prefix cache hit rate: 20.1%
+(APIServer pid=13) INFO 11-24 00:17:53 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.87, Accepted throughput: 29.30 tokens/s, Drafted throughput: 47.10 tokens/s, Accepted: 293 tokens, Drafted: 471 tokens, Per-position acceptance rate: 0.834, 0.592, 0.439, Avg Draft acceptance rate: 62.2%
+(Worker_TP1 pid=1139) INFO 11-24 00:17:54 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12544 p50=0.48ms p90=0.61ms max=0.77ms fallbacks=165 {'zero-spec': 150, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:54 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12544 p50=0.49ms p90=0.62ms max=0.65ms fallbacks=165 {'zero-spec': 150, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:46070 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:17:58 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12800 p50=0.48ms p90=0.60ms max=0.64ms fallbacks=168 {'zero-spec': 153, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:17:58 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12800 p50=0.49ms p90=0.62ms max=0.69ms fallbacks=168 {'zero-spec': 153, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:46076 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:18:02 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=13056 p50=0.48ms p90=0.60ms max=0.67ms fallbacks=171 {'zero-spec': 156, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:02 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=13056 p50=0.49ms p90=0.62ms max=0.76ms fallbacks=171 {'zero-spec': 156, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:60740 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:18:03 [loggers.py:315] Engine 000: Avg prompt throughput: 11.4 tokens/s, Avg generation throughput: 72.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.6%, Prefix cache hit rate: 20.1%
+(APIServer pid=13) INFO 11-24 00:18:03 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.46, Accepted throughput: 51.70 tokens/s, Drafted throughput: 63.00 tokens/s, Accepted: 517 tokens, Drafted: 630 tokens, Per-position acceptance rate: 0.948, 0.810, 0.705, Avg Draft acceptance rate: 82.1%
+(Worker_TP1 pid=1139) INFO 11-24 00:18:06 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=13312 p50=0.48ms p90=0.60ms max=0.69ms fallbacks=174 {'zero-spec': 159, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:06 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=13312 p50=0.49ms p90=0.62ms max=0.76ms fallbacks=174 {'zero-spec': 159, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:60752 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:18:10 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=13568 p50=0.48ms p90=0.60ms max=0.69ms fallbacks=177 {'zero-spec': 162, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:10 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=13568 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=177 {'zero-spec': 162, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:50338 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:18:13 [loggers.py:315] Engine 000: Avg prompt throughput: 7.6 tokens/s, Avg generation throughput: 72.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.6%, Prefix cache hit rate: 20.1%
+(APIServer pid=13) INFO 11-24 00:18:13 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.42, Accepted throughput: 51.59 tokens/s, Drafted throughput: 63.89 tokens/s, Accepted: 516 tokens, Drafted: 639 tokens, Per-position acceptance rate: 0.934, 0.803, 0.685, Avg Draft acceptance rate: 80.8%
+(Worker_TP1 pid=1139) INFO 11-24 00:18:14 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=13824 p50=0.48ms p90=0.60ms max=0.67ms fallbacks=180 {'zero-spec': 165, 'mixed': 15}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:14 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=13824 p50=0.49ms p90=0.62ms max=0.69ms fallbacks=180 {'zero-spec': 165, 'mixed': 15}
+(APIServer pid=13) INFO:     127.0.0.1:50350 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:18:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=14080 p50=0.48ms p90=0.61ms max=0.69ms fallbacks=186 {'zero-spec': 168, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=14080 p50=0.49ms p90=0.62ms max=0.69ms fallbacks=186 {'zero-spec': 168, 'mixed': 18}
+(APIServer pid=13) INFO:     127.0.0.1:48698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=1026) INFO 11-24 00:18:23 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=14336 p50=0.49ms p90=0.62ms max=1.10ms fallbacks=186 {'zero-spec': 168, 'mixed': 18}
+(Worker_TP1 pid=1139) INFO 11-24 00:18:23 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=14336 p50=0.48ms p90=0.61ms max=1.20ms fallbacks=186 {'zero-spec': 168, 'mixed': 18}
+(APIServer pid=13) INFO:     127.0.0.1:48676 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:48686 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:48696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:18:23 [loggers.py:315] Engine 000: Avg prompt throughput: 27.6 tokens/s, Avg generation throughput: 124.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 20.0%
+(APIServer pid=13) INFO 11-24 00:18:23 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.59, Accepted throughput: 76.59 tokens/s, Drafted throughput: 144.59 tokens/s, Accepted: 766 tokens, Drafted: 1446 tokens, Per-position acceptance rate: 0.743, 0.510, 0.336, Avg Draft acceptance rate: 53.0%
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-9a7dddad1cbea80b-afd4548a B=1600 nf=12780 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-9a7dddad1cbea80b-afd4548a B=1600 nf=13173 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:18:28 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=14592 p50=0.48ms p90=0.61ms max=1.20ms fallbacks=192 {'zero-spec': 174, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:28 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=14592 p50=0.49ms p90=0.62ms max=1.10ms fallbacks=192 {'zero-spec': 174, 'mixed': 18}
+(Worker_TP1 pid=1139) INFO 11-24 00:18:31 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=14848 p50=0.48ms p90=0.61ms max=0.68ms fallbacks=192 {'zero-spec': 174, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:31 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=14848 p50=0.49ms p90=0.62ms max=0.68ms fallbacks=192 {'zero-spec': 174, 'mixed': 18}
+(APIServer pid=13) INFO 11-24 00:18:33 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 56.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 19.6%
+(APIServer pid=13) INFO 11-24 00:18:34 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.60, Accepted throughput: 34.40 tokens/s, Drafted throughput: 64.49 tokens/s, Accepted: 344 tokens, Drafted: 645 tokens, Per-position acceptance rate: 0.791, 0.507, 0.302, Avg Draft acceptance rate: 53.3%
+(Worker_TP1 pid=1139) INFO 11-24 00:18:35 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=15104 p50=0.48ms p90=0.60ms max=0.67ms fallbacks=192 {'zero-spec': 174, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:35 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=15104 p50=0.49ms p90=0.62ms max=0.75ms fallbacks=192 {'zero-spec': 174, 'mixed': 18}
+(APIServer pid=13) INFO:     127.0.0.1:48706 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-af800002f68bea2d-acd2fc0e B=1600 nf=13164 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-af800002f68bea2d-acd2fc0e B=1600 nf=13232 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:18:40 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=15360 p50=0.48ms p90=0.60ms max=0.66ms fallbacks=198 {'zero-spec': 180, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:40 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=15360 p50=0.49ms p90=0.62ms max=0.75ms fallbacks=198 {'zero-spec': 180, 'mixed': 18}
+(APIServer pid=13) INFO 11-24 00:18:44 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 51.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 19.2%
+(APIServer pid=13) INFO 11-24 00:18:44 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.58, Accepted throughput: 31.70 tokens/s, Drafted throughput: 60.29 tokens/s, Accepted: 317 tokens, Drafted: 603 tokens, Per-position acceptance rate: 0.761, 0.498, 0.318, Avg Draft acceptance rate: 52.6%
+(Worker_TP1 pid=1139) INFO 11-24 00:18:44 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=15616 p50=0.48ms p90=0.61ms max=0.66ms fallbacks=198 {'zero-spec': 180, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:44 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=15616 p50=0.49ms p90=0.62ms max=0.66ms fallbacks=198 {'zero-spec': 180, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:48 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=15872 p50=0.49ms p90=0.62ms max=0.66ms fallbacks=198 {'zero-spec': 180, 'mixed': 18}
+(Worker_TP1 pid=1139) INFO 11-24 00:18:48 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=15872 p50=0.48ms p90=0.61ms max=0.76ms fallbacks=198 {'zero-spec': 180, 'mixed': 18}
+(APIServer pid=13) INFO:     127.0.0.1:54894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-abfc4963a2c19252-879fcb23 B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-abfc4963a2c19252-879fcb23 B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:18:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16128 p50=0.48ms p90=0.61ms max=0.76ms fallbacks=201 {'zero-spec': 183, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:18:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16128 p50=0.49ms p90=0.62ms max=0.65ms fallbacks=201 {'zero-spec': 183, 'mixed': 18}
+(APIServer pid=13) INFO 11-24 00:18:54 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 51.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 21.3%
+(APIServer pid=13) INFO 11-24 00:18:54 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.57, Accepted throughput: 31.60 tokens/s, Drafted throughput: 60.30 tokens/s, Accepted: 316 tokens, Drafted: 603 tokens, Per-position acceptance rate: 0.766, 0.507, 0.299, Avg Draft acceptance rate: 52.4%
+(Worker_TP0 pid=1026) INFO 11-24 00:18:56 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16384 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=201 {'zero-spec': 183, 'mixed': 18}
+(Worker_TP1 pid=1139) INFO 11-24 00:18:56 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16384 p50=0.48ms p90=0.61ms max=0.96ms fallbacks=201 {'zero-spec': 183, 'mixed': 18}
+(Worker_TP1 pid=1139) INFO 11-24 00:19:00 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16640 p50=0.48ms p90=0.61ms max=0.96ms fallbacks=201 {'zero-spec': 183, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:00 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16640 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=201 {'zero-spec': 183, 'mixed': 18}
+(APIServer pid=13) INFO 11-24 00:19:04 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 68.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 21.3%
+(APIServer pid=13) INFO 11-24 00:19:04 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.16, Accepted throughput: 46.50 tokens/s, Drafted throughput: 64.50 tokens/s, Accepted: 465 tokens, Drafted: 645 tokens, Per-position acceptance rate: 0.874, 0.707, 0.581, Avg Draft acceptance rate: 72.1%
+(Worker_TP1 pid=1139) INFO 11-24 00:19:04 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16896 p50=0.48ms p90=0.61ms max=0.67ms fallbacks=201 {'zero-spec': 183, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:04 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16896 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=201 {'zero-spec': 183, 'mixed': 18}
+(APIServer pid=13) INFO:     127.0.0.1:35054 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-96dc900202c61bbc-ba76fce6 B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-96dc900202c61bbc-ba76fce6 B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:19:09 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17152 p50=0.48ms p90=0.61ms max=0.66ms fallbacks=204 {'zero-spec': 186, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:09 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17152 p50=0.49ms p90=0.62ms max=0.65ms fallbacks=204 {'zero-spec': 186, 'mixed': 18}
+(Worker_TP1 pid=1139) INFO 11-24 00:19:13 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17408 p50=0.48ms p90=0.61ms max=0.66ms fallbacks=204 {'zero-spec': 186, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:13 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17408 p50=0.49ms p90=0.62ms max=0.69ms fallbacks=204 {'zero-spec': 186, 'mixed': 18}
+(APIServer pid=13) INFO 11-24 00:19:14 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 60.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 23.2%
+(APIServer pid=13) INFO 11-24 00:19:14 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.11, Accepted throughput: 40.90 tokens/s, Drafted throughput: 58.20 tokens/s, Accepted: 409 tokens, Drafted: 582 tokens, Per-position acceptance rate: 0.892, 0.701, 0.515, Avg Draft acceptance rate: 70.3%
+(Worker_TP1 pid=1139) INFO 11-24 00:19:17 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17664 p50=0.48ms p90=0.61ms max=0.66ms fallbacks=204 {'zero-spec': 186, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:17 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17664 p50=0.49ms p90=0.62ms max=0.69ms fallbacks=204 {'zero-spec': 186, 'mixed': 18}
+(Worker_TP1 pid=1139) INFO 11-24 00:19:21 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17920 p50=0.48ms p90=0.61ms max=0.70ms fallbacks=204 {'zero-spec': 186, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:21 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17920 p50=0.49ms p90=0.62ms max=0.75ms fallbacks=204 {'zero-spec': 186, 'mixed': 18}
+(APIServer pid=13) INFO:     127.0.0.1:55188 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-a503532340f4d1d8-9c0ae242 B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-a503532340f4d1d8-9c0ae242 B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO 11-24 00:19:24 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 67.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 23.2%
+(APIServer pid=13) INFO 11-24 00:19:24 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.34, Accepted throughput: 47.30 tokens/s, Drafted throughput: 60.60 tokens/s, Accepted: 473 tokens, Drafted: 606 tokens, Per-position acceptance rate: 0.931, 0.787, 0.624, Avg Draft acceptance rate: 78.1%
+(APIServer pid=13) INFO:     127.0.0.1:51522 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-8af76a9468688a27-b93ae601 B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-8af76a9468688a27-b93ae601 B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:19:27 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=18176 p50=0.48ms p90=0.60ms max=1.28ms fallbacks=210 {'zero-spec': 192, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:27 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=18176 p50=0.49ms p90=0.62ms max=0.80ms fallbacks=210 {'zero-spec': 192, 'mixed': 18}
+(APIServer pid=13) INFO:     127.0.0.1:51528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:19:31 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=18432 p50=0.48ms p90=0.60ms max=1.28ms fallbacks=213 {'zero-spec': 195, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:31 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=18432 p50=0.49ms p90=0.62ms max=0.80ms fallbacks=213 {'zero-spec': 195, 'mixed': 18}
+(APIServer pid=13) INFO:     127.0.0.1:46234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:19:34 [loggers.py:315] Engine 000: Avg prompt throughput: 367.6 tokens/s, Avg generation throughput: 59.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.6%, Prefix cache hit rate: 24.6%
+(APIServer pid=13) INFO 11-24 00:19:34 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.21, Accepted throughput: 40.70 tokens/s, Drafted throughput: 55.20 tokens/s, Accepted: 407 tokens, Drafted: 552 tokens, Per-position acceptance rate: 0.913, 0.696, 0.603, Avg Draft acceptance rate: 73.7%
+(Worker_TP1 pid=1139) INFO 11-24 00:19:35 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=18688 p50=0.48ms p90=0.60ms max=0.68ms fallbacks=216 {'zero-spec': 198, 'mixed': 18}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:35 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=18688 p50=0.49ms p90=0.62ms max=0.66ms fallbacks=216 {'zero-spec': 198, 'mixed': 18}
+(APIServer pid=13) INFO:     127.0.0.1:46248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:19:39 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=18944 p50=0.48ms p90=0.60ms max=0.70ms fallbacks=222 {'zero-spec': 201, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:39 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=18944 p50=0.49ms p90=0.62ms max=0.80ms fallbacks=222 {'zero-spec': 201, 'mixed': 21}
+(APIServer pid=13) INFO:     127.0.0.1:58954 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 11-24 00:19:44 [loggers.py:315] Engine 000: Avg prompt throughput: 27.6 tokens/s, Avg generation throughput: 128.5 tokens/s, Running: 3 reqs, Waiting: 0 reqs, XPU KV cache usage: 7.9%, Prefix cache hit rate: 24.5%
+(APIServer pid=13) INFO 11-24 00:19:44 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.58, Accepted throughput: 78.70 tokens/s, Drafted throughput: 149.09 tokens/s, Accepted: 787 tokens, Drafted: 1491 tokens, Per-position acceptance rate: 0.708, 0.503, 0.372, Avg Draft acceptance rate: 52.8%
+(APIServer pid=13) INFO:     127.0.0.1:58978 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58956 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:58992 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-96fc5db20e405c86-ae1f8c98 B=1600 nf=12788 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-96fc5db20e405c86-ae1f8c98 B=1600 nf=13116 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:19:45 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=19200 p50=0.48ms p90=0.60ms max=0.70ms fallbacks=228 {'zero-spec': 207, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:45 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=19200 p50=0.49ms p90=0.62ms max=1.16ms fallbacks=228 {'zero-spec': 207, 'mixed': 21}
+(Worker_TP1 pid=1139) INFO 11-24 00:19:49 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=19456 p50=0.48ms p90=0.60ms max=0.70ms fallbacks=228 {'zero-spec': 207, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:49 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=19456 p50=0.49ms p90=0.62ms max=1.16ms fallbacks=228 {'zero-spec': 207, 'mixed': 21}
+(Worker_TP1 pid=1139) INFO 11-24 00:19:53 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=19712 p50=0.48ms p90=0.60ms max=0.68ms fallbacks=228 {'zero-spec': 207, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:53 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=19712 p50=0.49ms p90=0.62ms max=0.68ms fallbacks=228 {'zero-spec': 207, 'mixed': 21}
+(APIServer pid=13) INFO 11-24 00:19:54 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 52.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 24.1%
+(APIServer pid=13) INFO 11-24 00:19:54 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.57, Accepted throughput: 32.50 tokens/s, Drafted throughput: 62.10 tokens/s, Accepted: 325 tokens, Drafted: 621 tokens, Per-position acceptance rate: 0.783, 0.488, 0.300, Avg Draft acceptance rate: 52.3%
+(Worker_TP1 pid=1139) INFO 11-24 00:19:56 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=19968 p50=0.48ms p90=0.60ms max=0.73ms fallbacks=228 {'zero-spec': 207, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:19:56 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=19968 p50=0.49ms p90=0.62ms max=0.68ms fallbacks=228 {'zero-spec': 207, 'mixed': 21}
+(APIServer pid=13) INFO:     127.0.0.1:58996 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-84a263ac52275e9d-8834cb6c B=1600 nf=13164 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-84a263ac52275e9d-8834cb6c B=1600 nf=13232 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:20:01 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=20224 p50=0.48ms p90=0.60ms max=1.14ms fallbacks=234 {'zero-spec': 213, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:01 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=20224 p50=0.49ms p90=0.62ms max=0.88ms fallbacks=234 {'zero-spec': 213, 'mixed': 21}
+(APIServer pid=13) INFO 11-24 00:20:04 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 51.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 23.7%
+(APIServer pid=13) INFO 11-24 00:20:04 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.59, Accepted throughput: 31.89 tokens/s, Drafted throughput: 60.29 tokens/s, Accepted: 319 tokens, Drafted: 603 tokens, Per-position acceptance rate: 0.766, 0.502, 0.318, Avg Draft acceptance rate: 52.9%
+(Worker_TP1 pid=1139) INFO 11-24 00:20:05 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=20480 p50=0.48ms p90=0.60ms max=1.14ms fallbacks=234 {'zero-spec': 213, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:05 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=20480 p50=0.49ms p90=0.62ms max=0.88ms fallbacks=234 {'zero-spec': 213, 'mixed': 21}
+(Worker_TP1 pid=1139) INFO 11-24 00:20:09 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=20736 p50=0.48ms p90=0.60ms max=0.67ms fallbacks=234 {'zero-spec': 213, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:09 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=20736 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=234 {'zero-spec': 213, 'mixed': 21}
+(APIServer pid=13) INFO:     127.0.0.1:39392 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-8b79e42516253c7a-b24b5b4f B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-8b79e42516253c7a-b24b5b4f B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO 11-24 00:20:14 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 50.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 25.2%
+(APIServer pid=13) INFO 11-24 00:20:14 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.50, Accepted throughput: 30.20 tokens/s, Drafted throughput: 60.59 tokens/s, Accepted: 302 tokens, Drafted: 606 tokens, Per-position acceptance rate: 0.752, 0.470, 0.272, Avg Draft acceptance rate: 49.8%
+(Worker_TP1 pid=1139) INFO 11-24 00:20:14 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=20992 p50=0.48ms p90=0.60ms max=0.67ms fallbacks=237 {'zero-spec': 216, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:14 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=20992 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=237 {'zero-spec': 216, 'mixed': 21}
+(Worker_TP1 pid=1139) INFO 11-24 00:20:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=21248 p50=0.48ms p90=0.60ms max=0.63ms fallbacks=237 {'zero-spec': 216, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=21248 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=237 {'zero-spec': 216, 'mixed': 21}
+(Worker_TP1 pid=1139) INFO 11-24 00:20:22 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=21504 p50=0.48ms p90=0.61ms max=0.84ms fallbacks=237 {'zero-spec': 216, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:22 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=21504 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=237 {'zero-spec': 216, 'mixed': 21}
+(APIServer pid=13) INFO 11-24 00:20:24 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 66.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 25.2%
+(APIServer pid=13) INFO 11-24 00:20:24 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.08, Accepted throughput: 44.79 tokens/s, Drafted throughput: 64.49 tokens/s, Accepted: 448 tokens, Drafted: 645 tokens, Per-position acceptance rate: 0.860, 0.684, 0.540, Avg Draft acceptance rate: 69.5%
+(Worker_TP1 pid=1139) INFO 11-24 00:20:26 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=21760 p50=0.48ms p90=0.61ms max=0.84ms fallbacks=237 {'zero-spec': 216, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:26 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=21760 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=237 {'zero-spec': 216, 'mixed': 21}
+(APIServer pid=13) INFO:     127.0.0.1:35782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-99a4bab2620c3ad6-bce0b693 B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-99a4bab2620c3ad6-bce0b693 B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:20:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=22016 p50=0.48ms p90=0.61ms max=0.70ms fallbacks=240 {'zero-spec': 219, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=22016 p50=0.49ms p90=0.62ms max=0.76ms fallbacks=240 {'zero-spec': 219, 'mixed': 21}
+(APIServer pid=13) INFO 11-24 00:20:34 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 62.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 26.7%
+(APIServer pid=13) INFO 11-24 00:20:34 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.23, Accepted throughput: 43.09 tokens/s, Drafted throughput: 57.89 tokens/s, Accepted: 431 tokens, Drafted: 579 tokens, Per-position acceptance rate: 0.912, 0.751, 0.570, Avg Draft acceptance rate: 74.4%
+(Worker_TP1 pid=1139) INFO 11-24 00:20:34 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=22272 p50=0.48ms p90=0.60ms max=0.70ms fallbacks=240 {'zero-spec': 219, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:34 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=22272 p50=0.49ms p90=0.62ms max=0.76ms fallbacks=240 {'zero-spec': 219, 'mixed': 21}
+(Worker_TP1 pid=1139) INFO 11-24 00:20:38 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=22528 p50=0.48ms p90=0.60ms max=0.83ms fallbacks=240 {'zero-spec': 219, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:38 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=22528 p50=0.49ms p90=0.62ms max=0.67ms fallbacks=240 {'zero-spec': 219, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:42 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=22784 p50=0.49ms p90=0.62ms max=0.68ms fallbacks=240 {'zero-spec': 219, 'mixed': 21}
+(Worker_TP1 pid=1139) INFO 11-24 00:20:42 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=22784 p50=0.48ms p90=0.61ms max=0.83ms fallbacks=240 {'zero-spec': 219, 'mixed': 21}
+(APIServer pid=13) INFO 11-24 00:20:44 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 70.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 26.7%
+(APIServer pid=13) INFO 11-24 00:20:44 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.27, Accepted throughput: 48.59 tokens/s, Drafted throughput: 64.19 tokens/s, Accepted: 486 tokens, Drafted: 642 tokens, Per-position acceptance rate: 0.916, 0.757, 0.598, Avg Draft acceptance rate: 75.7%
+(APIServer pid=13) INFO:     127.0.0.1:57710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-8645c3f64e4e8640-84deecf5 B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-8645c3f64e4e8640-84deecf5 B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO:     127.0.0.1:34386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-a546b7e3e68456b7-b3d907b8 B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-a546b7e3e68456b7-b3d907b8 B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:20:48 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=23040 p50=0.48ms p90=0.61ms max=0.69ms fallbacks=246 {'zero-spec': 225, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:48 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=23040 p50=0.49ms p90=0.62ms max=0.80ms fallbacks=246 {'zero-spec': 225, 'mixed': 21}
+(APIServer pid=13) INFO:     127.0.0.1:58628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:20:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=23296 p50=0.48ms p90=0.60ms max=0.69ms fallbacks=249 {'zero-spec': 228, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=23296 p50=0.49ms p90=0.62ms max=0.80ms fallbacks=249 {'zero-spec': 228, 'mixed': 21}
+(APIServer pid=13) INFO 11-24 00:20:54 [loggers.py:315] Engine 000: Avg prompt throughput: 363.7 tokens/s, Avg generation throughput: 56.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.6%, Prefix cache hit rate: 27.7%
+(APIServer pid=13) INFO 11-24 00:20:54 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.20, Accepted throughput: 38.69 tokens/s, Drafted throughput: 52.79 tokens/s, Accepted: 387 tokens, Drafted: 528 tokens, Per-position acceptance rate: 0.915, 0.693, 0.591, Avg Draft acceptance rate: 73.3%
+(APIServer pid=13) INFO:     127.0.0.1:58634 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:20:56 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=23552 p50=0.48ms p90=0.60ms max=0.63ms fallbacks=252 {'zero-spec': 231, 'mixed': 21}
+(Worker_TP0 pid=1026) INFO 11-24 00:20:56 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=23552 p50=0.49ms p90=0.62ms max=0.75ms fallbacks=252 {'zero-spec': 231, 'mixed': 21}
+(APIServer pid=13) INFO:     127.0.0.1:58650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:21:01 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=23808 p50=0.48ms p90=0.60ms max=0.69ms fallbacks=258 {'zero-spec': 234, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:01 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=23808 p50=0.49ms p90=0.62ms max=0.72ms fallbacks=258 {'zero-spec': 234, 'mixed': 24}
+(APIServer pid=13) INFO 11-24 00:21:04 [loggers.py:315] Engine 000: Avg prompt throughput: 31.4 tokens/s, Avg generation throughput: 124.1 tokens/s, Running: 4 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.6%, Prefix cache hit rate: 27.6%
+(APIServer pid=13) INFO 11-24 00:21:04 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.76, Accepted throughput: 78.99 tokens/s, Drafted throughput: 134.98 tokens/s, Accepted: 790 tokens, Drafted: 1350 tokens, Per-position acceptance rate: 0.764, 0.560, 0.431, Avg Draft acceptance rate: 58.5%
+(APIServer pid=13) INFO:     127.0.0.1:40074 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40068 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40090 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:40064 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-8d7bf2f05a490f93-be8c155d B=1600 nf=12807 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-8d7bf2f05a490f93-be8c155d B=1600 nf=13196 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:21:06 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=24064 p50=0.48ms p90=0.61ms max=0.69ms fallbacks=264 {'zero-spec': 240, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:06 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=24064 p50=0.49ms p90=0.62ms max=0.72ms fallbacks=264 {'zero-spec': 240, 'mixed': 24}
+(Worker_TP1 pid=1139) INFO 11-24 00:21:10 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=24320 p50=0.48ms p90=0.61ms max=0.68ms fallbacks=264 {'zero-spec': 240, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:10 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=24320 p50=0.49ms p90=0.62ms max=0.71ms fallbacks=264 {'zero-spec': 240, 'mixed': 24}
+(APIServer pid=13) INFO 11-24 00:21:14 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 59.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 27.2%
+(APIServer pid=13) INFO 11-24 00:21:14 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.44, Accepted throughput: 35.30 tokens/s, Drafted throughput: 73.49 tokens/s, Accepted: 353 tokens, Drafted: 735 tokens, Per-position acceptance rate: 0.735, 0.441, 0.265, Avg Draft acceptance rate: 48.0%
+(Worker_TP1 pid=1139) INFO 11-24 00:21:14 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=24576 p50=0.48ms p90=0.60ms max=0.75ms fallbacks=264 {'zero-spec': 240, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:14 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=24576 p50=0.49ms p90=0.62ms max=0.71ms fallbacks=264 {'zero-spec': 240, 'mixed': 24}
+(Worker_TP1 pid=1139) INFO 11-24 00:21:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=24832 p50=0.48ms p90=0.61ms max=0.75ms fallbacks=264 {'zero-spec': 240, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=24832 p50=0.49ms p90=0.62ms max=0.85ms fallbacks=264 {'zero-spec': 240, 'mixed': 24}
+(APIServer pid=13) INFO:     127.0.0.1:40098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-a31d82b4aa025c15-8c4d0555 B=1600 nf=13164 am=3.90e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-a31d82b4aa025c15-8c4d0555 B=1600 nf=13232 am=3.21e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:21:23 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=25088 p50=0.48ms p90=0.60ms max=0.72ms fallbacks=270 {'zero-spec': 246, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:23 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=25088 p50=0.49ms p90=0.62ms max=0.85ms fallbacks=270 {'zero-spec': 246, 'mixed': 24}
+(APIServer pid=13) INFO 11-24 00:21:24 [loggers.py:315] Engine 000: Avg prompt throughput: 214.5 tokens/s, Avg generation throughput: 51.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.8%, Prefix cache hit rate: 26.8%
+(APIServer pid=13) INFO 11-24 00:21:24 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.59, Accepted throughput: 32.00 tokens/s, Drafted throughput: 60.30 tokens/s, Accepted: 320 tokens, Drafted: 603 tokens, Per-position acceptance rate: 0.766, 0.507, 0.318, Avg Draft acceptance rate: 53.1%
+(Worker_TP1 pid=1139) INFO 11-24 00:21:26 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=25344 p50=0.48ms p90=0.60ms max=0.65ms fallbacks=270 {'zero-spec': 246, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:26 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=25344 p50=0.49ms p90=0.62ms max=0.72ms fallbacks=270 {'zero-spec': 246, 'mixed': 24}
+(Worker_TP1 pid=1139) INFO 11-24 00:21:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=25600 p50=0.48ms p90=0.61ms max=0.65ms fallbacks=270 {'zero-spec': 246, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=25600 p50=0.49ms p90=0.62ms max=0.72ms fallbacks=270 {'zero-spec': 246, 'mixed': 24}
+(APIServer pid=13) INFO:     127.0.0.1:55566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-993d8840f94d2974-a331cc1b B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-993d8840f94d2974-a331cc1b B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO 11-24 00:21:34 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 49.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 28.0%
+(APIServer pid=13) INFO 11-24 00:21:34 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.46, Accepted throughput: 29.70 tokens/s, Drafted throughput: 60.89 tokens/s, Accepted: 297 tokens, Drafted: 609 tokens, Per-position acceptance rate: 0.749, 0.458, 0.256, Avg Draft acceptance rate: 48.8%
+(Worker_TP1 pid=1139) INFO 11-24 00:21:35 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=25856 p50=0.48ms p90=0.61ms max=1.20ms fallbacks=273 {'zero-spec': 249, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:35 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=25856 p50=0.49ms p90=0.62ms max=1.02ms fallbacks=273 {'zero-spec': 249, 'mixed': 24}
+(Worker_TP1 pid=1139) INFO 11-24 00:21:39 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=26112 p50=0.48ms p90=0.61ms max=1.20ms fallbacks=273 {'zero-spec': 249, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:39 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=26112 p50=0.49ms p90=0.62ms max=1.02ms fallbacks=273 {'zero-spec': 249, 'mixed': 24}
+(Worker_TP1 pid=1139) INFO 11-24 00:21:43 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=26368 p50=0.48ms p90=0.61ms max=2.46ms fallbacks=273 {'zero-spec': 249, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:43 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=26368 p50=0.49ms p90=0.62ms max=0.66ms fallbacks=273 {'zero-spec': 249, 'mixed': 24}
+(APIServer pid=13) INFO 11-24 00:21:44 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 65.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 28.0%
+(APIServer pid=13) INFO 11-24 00:21:44 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.03, Accepted throughput: 43.59 tokens/s, Drafted throughput: 64.49 tokens/s, Accepted: 436 tokens, Drafted: 645 tokens, Per-position acceptance rate: 0.856, 0.660, 0.512, Avg Draft acceptance rate: 67.6%
+(Worker_TP1 pid=1139) INFO 11-24 00:21:47 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=26624 p50=0.48ms p90=0.61ms max=2.46ms fallbacks=273 {'zero-spec': 249, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:47 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=26624 p50=0.49ms p90=0.62ms max=0.85ms fallbacks=273 {'zero-spec': 249, 'mixed': 24}
+(APIServer pid=13) INFO:     127.0.0.1:41988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-8efefd7c1c3dafee-97167928 B=3200 nf=13232 am=3.58e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-8efefd7c1c3dafee-97167928 B=3200 nf=13164 am=4.08e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:21:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=26880 p50=0.48ms p90=0.61ms max=0.86ms fallbacks=276 {'zero-spec': 252, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=26880 p50=0.49ms p90=0.62ms max=0.85ms fallbacks=276 {'zero-spec': 252, 'mixed': 24}
+(APIServer pid=13) INFO 11-24 00:21:54 [loggers.py:315] Engine 000: Avg prompt throughput: 185.1 tokens/s, Avg generation throughput: 64.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 29.2%
+(APIServer pid=13) INFO 11-24 00:21:54 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.35, Accepted throughput: 45.40 tokens/s, Drafted throughput: 57.89 tokens/s, Accepted: 454 tokens, Drafted: 579 tokens, Per-position acceptance rate: 0.943, 0.798, 0.611, Avg Draft acceptance rate: 78.4%
+(Worker_TP1 pid=1139) INFO 11-24 00:21:56 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=27136 p50=0.48ms p90=0.61ms max=0.76ms fallbacks=276 {'zero-spec': 252, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:21:56 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=27136 p50=0.49ms p90=0.62ms max=0.72ms fallbacks=276 {'zero-spec': 252, 'mixed': 24}
+(Worker_TP1 pid=1139) INFO 11-24 00:22:00 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=27392 p50=0.48ms p90=0.61ms max=0.67ms fallbacks=276 {'zero-spec': 252, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:22:00 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=27392 p50=0.49ms p90=0.62ms max=0.77ms fallbacks=276 {'zero-spec': 252, 'mixed': 24}
+(APIServer pid=13) INFO 11-24 00:22:04 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 68.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 3.3%, Prefix cache hit rate: 29.2%
+(APIServer pid=13) INFO 11-24 00:22:04 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.22, Accepted throughput: 47.49 tokens/s, Drafted throughput: 64.19 tokens/s, Accepted: 475 tokens, Drafted: 642 tokens, Per-position acceptance rate: 0.893, 0.729, 0.598, Avg Draft acceptance rate: 74.0%
+(Worker_TP1 pid=1139) INFO 11-24 00:22:04 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=27648 p50=0.48ms p90=0.61ms max=0.71ms fallbacks=276 {'zero-spec': 252, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:22:04 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=27648 p50=0.49ms p90=0.62ms max=0.77ms fallbacks=276 {'zero-spec': 252, 'mixed': 24}
+(APIServer pid=13) INFO:     127.0.0.1:37716 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-aef1c3eef42257f5-b866170e B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-aef1c3eef42257f5-b866170e B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(APIServer pid=13) INFO:     127.0.0.1:36794 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=1026) LMCBOUND NONFINITE req=chatcmpl-9871629398ea2723-91330b06 B=1600 nf=13230 am=4.48e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) LMCBOUND NONFINITE req=chatcmpl-9871629398ea2723-91330b06 B=1600 nf=13135 am=4.14e+01 (v138c sanitize-carry REVAL trigger)
+(Worker_TP1 pid=1139) INFO 11-24 00:22:09 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=27904 p50=0.48ms p90=0.60ms max=0.71ms fallbacks=282 {'zero-spec': 258, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:22:09 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=27904 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=282 {'zero-spec': 258, 'mixed': 24}
+(APIServer pid=13) INFO:     127.0.0.1:43688 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:22:13 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=28160 p50=0.48ms p90=0.60ms max=0.70ms fallbacks=285 {'zero-spec': 261, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:22:13 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=28160 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=285 {'zero-spec': 261, 'mixed': 24}
+(APIServer pid=13) INFO 11-24 00:22:14 [loggers.py:315] Engine 000: Avg prompt throughput: 363.8 tokens/s, Avg generation throughput: 55.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 2.6%, Prefix cache hit rate: 30.0%
+(APIServer pid=13) INFO 11-24 00:22:14 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.15, Accepted throughput: 37.90 tokens/s, Drafted throughput: 52.80 tokens/s, Accepted: 379 tokens, Drafted: 528 tokens, Per-position acceptance rate: 0.909, 0.688, 0.557, Avg Draft acceptance rate: 71.8%
+(APIServer pid=13) INFO:     127.0.0.1:43702 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP1 pid=1139) INFO 11-24 00:22:17 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=28416 p50=0.48ms p90=0.60ms max=0.70ms fallbacks=288 {'zero-spec': 264, 'mixed': 24}
+(Worker_TP0 pid=1026) INFO 11-24 00:22:17 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=28416 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=288 {'zero-spec': 264, 'mixed': 24}
+(APIServer pid=13) INFO:     127.0.0.1:43710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     127.0.0.1:37394 - "GET /metrics HTTP/1.1" 200 OK
