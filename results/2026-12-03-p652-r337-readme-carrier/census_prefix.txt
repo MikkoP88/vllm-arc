@@ -1,0 +1,11 @@
+# r337 pre-fix census: the law-(c) carrier semantics over docs/reports/README.md
+# (the r336 gate walks the 11 data pages only; the README displays 8 charts)
+qwen3.8-27b_all_decode.svg: 16/30 labels absent from every README table: ['77', '72', '93', '80', '99', '91', '31', '90', '85', '75', '31', '25', '80', '74', '69', '25']
+qwen3.8-27b_all_ttft.svg: 30/30 labels absent from every README table: ['16.1', '8.3', '8.1', '7.3', '6.7', '6.6', '4.3', '4.3', '4.3', '4.2', '4.1', '3.9', '18.1', '17.6', '17.6', '17.3', '16.3', '15.8', '41.6', '41.5', '40.8', '40.7', '39.0', '38.2', '110.9', '110.6', '106.6', '106.4', '105.7', '101.5']
+gemma-4-31b_all_decode.svg: 3/10 labels absent from every README table: ['35', '25', '25']
+gemma-4-31b_all_ttft.svg: 10/10 labels absent from every README table: ['5.4', '5.2', '5.0', '4.1', '4.0', '4.0', '22.2', '21.9', '21.7', '176.0']
+qwen3.8-27b_all_c8user.svg: 0/6 labels absent from every README table
+qwen3.8-27b_all_c8agg.svg: 0/6 labels absent from every README table
+gemma-4-31b_all_c8user.svg: 0/1 labels absent from every README table
+gemma-4-31b_all_c8agg.svg: 0/1 labels absent from every README table
+# total unc carried labels: 59

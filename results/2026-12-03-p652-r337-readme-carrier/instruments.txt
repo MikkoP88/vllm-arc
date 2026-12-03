@@ -1,0 +1,22 @@
+=== r293_truthcheck (12 reports incl. the r337 README ladders) ===
+ok   qwen3.8-27b-fp8-kv-cache-dtype: TQ preset table traces (20 rows)
+ok   README qwen3.8-27b decode ladder traces (6 rows x 5 rungs)
+ok   README qwen3.8-27b ttft ladder traces (6 rows x 5 rungs)
+ok   README gemma-4-31b decode ladder traces (3 rows x 4 rungs)
+ok   README gemma-4-31b ttft ladder traces (3 rows x 4 rungs)
+R293_TRUTHCHECK_OK: 12 reports, every traced value re-derives from the banked artifacts
+
+=== r318_reverify ===
+ok   F1 2 pass-1 VERDICT records the 51->52 self-catch
+ok   F1 2 census_findings records the corrected count
+
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts
+
+=== r319_form_census ===
+      CHANGELOG.md                               630: "that reproduced the 'Paris our our' corruption byte-exactly now runs 5/5"
+      CHANGELOG.md                               683: "'Paris our our' byte-class) — eliminate every single-axis law (sampling,"
+
+TOTAL_KINDS=3
+
+=== validate_docs ===
+== validate_docs: 0 error(s), 0 advisory(ies) across 29 fork docs

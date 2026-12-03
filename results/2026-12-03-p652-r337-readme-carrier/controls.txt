@@ -1,0 +1,57 @@
+
+=== C1 tamper: qwen decode ladder '93' (FP8 MTP k3 @ 8K) -> 999 ===
+42:| FP8 MTP k3 | 94 | 999 | 91 | 85 | 74 |
+HIT [currency] docs/reports/README.md: chart qwen3.8-27b_all_decode.svg: label 93 absent from every table on the page
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 1
+EXPECT_MET: C1 law c fires on the README
+restore sha-identical: README.md
+
+=== C2 tamper: ladder header '64K' -> '64 k' (both qwen tables) ===
+40:| Config | 1K | 8K | 32K | 64 k | 128K |
+55:| Config | 1K | 8K | 32K | 64 k | 128K |
+HIT [currency] r337: docs/reports/README.md: leaderboard ladder-table header absent: | Config | 1K | 8K | 32K | 64K | 128K |
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 1
+EXPECT_MET: C2 law f fires isolated
+restore sha-identical: README.md
+
+=== C3 tamper: docs/reports/README.md renamed to .away ===
+grep: docs/reports/README.md: No such file or directory
+grep: docs/reports/README.md: No such file or directory
+grep: docs/reports/README.md: No such file or directory
+grep: docs/reports/README.md: No such file or directory
+grep: docs/reports/README.md: No such file or directory
+grep: docs/reports/README.md: No such file or directory
+grep: docs/reports/README.md: No such file or directory
+grep: docs/reports/README.md: No such file or directory
+HIT [currency] r337: docs/reports/README.md missing -- the leaderboard carrier walk is vacuous (r314 family)
+HIT [currency] r337: docs/reports/README.md: leaderboard ladder-table header absent: | Config | 1K | 8K | 32K | 64K | 128K |
+HIT [currency] r337: docs/reports/README.md: leaderboard ladder-table header absent: | Config | 1K | 8K | 32K | 128K |
+HIT [currency] docs/reports/README.md: page missing from the carrier walk (vacuous -- r314 family)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 4
+EXPECT_MET: C3 existence guard fires
+EXPECT_MET: C3 law f fires (both headers)
+EXPECT_MET: C3 python walk fires LOUD
+restore sha-identical: README.md
+
+=== C4 tamper: summary Per-user @ c8, 8K 19.0 -> 15.0 (bar label '19') ===
+16:| [qwen3.8-27b-mxfp8-k0](qwen3.8-27b-mxfp8-k0.md) | MXFP8 (online, bf16 base checkpoint) | no MTP | 28.7 tok/s @ 1K | 15.0 | 96 | 345K | 25.8 | ~3 concurrent requests | FACES_OK |
+HIT [currency] docs/reports/README.md: chart qwen3.8-27b_all_c8user.svg: label 19 absent from every table on the page
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+gate RC: 1
+HIT lines in this run: 1
+EXPECT_MET: C4 law c fires (the summary is the live bar carrier)
+restore sha-identical: README.md
+
+=== clean-state re-proof at the restored tree ===
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+gate RC: 0
+HIT lines in this run: 0
+CLEAN_REPROOF_OK
+
+R337_CONTROLS_OK

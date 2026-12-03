@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit (r308–r336) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure (r308–r337) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -238,6 +238,54 @@ own PR, bank, and VERDICT:
   NEW tables added to its trace set (weights-comparison 5 rows, qf3
   control 5 rows): the chain bank → table → chart closed at both
   links. `results/2026-12-03-p652-r336-chart-table-audit/`
+- **r337** — the README leaderboard carrier closure (the MAJOR
+  DIRECTIVE's "line graphs without table values" class on the one
+  page the r336 walk structurally never walked): the gap hunt went
+  structural — which chart SVGs are referenced by NO walked page? —
+  and the orphan census over `docs/reports/charts/` found exactly
+  the eight `*_all_*` leaderboard charts, every one referenced ONLY
+  by `docs/reports/README.md` (the index page the r336 law-(c) walk
+  excluded); the pre-fix census under the same mechanical ink-box
+  method held **59 unc carried labels** (qwen all_decode 16/30,
+  all_ttft 30/30, gemma all_decode 3/10, all_ttft 10/10; the four
+  @ c8 bar charts already carried by the summary tables' own c8
+  columns — rounded forms: 38 ↔ 37.9, 136 exact). Fixed
+  generator-side (the r333 law) with two capture-only edits in
+  `index_report`: the ladders capture (the same faces the chart
+  draws, in the chart's own yfmt, the rung set the chart's own ctxs
+  + the annex 131072 rung when the annex conc-1 face banks it) and
+  the emission (each of the four line charts ships its companion
+  ladder table; the bars keep the summary columns as their carrier,
+  now stated in a sentence) — every cell byte-matches its chart
+  label BY CONSTRUCTION. The law-10 oracle: leg A HEAD-generator
+  regen vs the HEAD tree = **0 diffs** (213/213 files — the pre-fix
+  state was generator-owned, zero hand drift), leg B the
+  r337-generator regen vs the landed tree = **0 diffs** (the landed
+  bytes are the generator's own output), leg C the delta = exactly
+  `README.md` (the four companion tables + the bars sentence; no
+  chart SVG, no data page). Post-fix census 59 → **0** (94 labels
+  walked). The gate extended with the README existence guard, law
+  (f) pinning the two ladder-table headers byte-exact, the README
+  joined to the law-(a)/(c) carrier walk, and the per-page isfile
+  guard (r314 family). Four negative controls all firing: C1 a
+  ladder cell broken from its chart label → law (c); C2 the ladder
+  header reworded → law (f) — the rev-1 incident recorded honestly:
+  the first tamper hit one of the TWO tables sharing the header and
+  the gate correctly stayed clean (EXPECT_MISSED), rev-2 tampers
+  both; C3 the README renamed away → the guard + both header pins +
+  the python walk all LOUD (4 HITs); C4 the bars' live carrier (the
+  summary c8 cell broken from its bar label) → law (c) — the
+  carrier-collision pre-catch recorded honestly: the '38' label
+  double-traces via 37.9 and 37.8, so the '19' label with its single
+  19.0 carrier was chosen, verified before any gate run; every
+  restore sha-identical, clean-state re-proof RC 0, R337_CONTROLS_OK.
+  The r293 truthcheck extended with `check_readme_ladders()` — the
+  four ladders re-derived cell-by-cell from the banked faces
+  (completion-bank r138 solo + the conc-1 fallback, the annex rung
+  from the annex boot's conc-1 face, '-' when no face banks the
+  rung), all tracing first-run, the instrument now **12 reports**,
+  the bank → table → chart chain closed at both links on the index
+  page too. `results/2026-12-03-p652-r337-readme-carrier/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -249,7 +297,8 @@ release as THE information (r328) — the reports corpus included
 (r333), the full-token-net sweep closure complete (r334), the
 sweep-coverage dimension closed with the release-notes index gated
 (r335), and every chart marker inside its plot with every chart
-label tracing to a same-page table cell (r336).
+label tracing to a same-page table cell (r336), the index page's
+leaderboard charts included (r337).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

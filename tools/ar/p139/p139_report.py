@@ -5218,6 +5218,7 @@ def index_report(banks, out, date):
     ch = os.path.join(out, "charts")
     qcfgs = [c for c in CONFIGS if c["plan"].startswith("qwen")]
     gcfgs = [c for c in CONFIGS if c["plan"] == "gemma"]
+    ladders = {}   # fname -> (sorted ctxs, [(legend label, {ctx: cell str})])
     for fam, cfgs, tag in [(qcfgs, qcfgs, "qwen3.8-27b"), (gcfgs, gcfgs, "gemma-4-31b")]:
         for met, ylab, yfmt, fname, cap, zeroy in [
                 ("decode_tps", "Decode speed (tok/s)", "{:.0f}", tag + "_all_decode",
@@ -5225,18 +5226,32 @@ def index_report(banks, out, date):
                 ("ttft_s", "TTFT (s)", "{:.1f}", tag + "_all_ttft",
                  "{}: TTFT vs context (all configs, t0.0)".format(tag.capitalize()), False)]:
             series = []
+            # r337: capture the same faces the chart draws, in the
+            # chart's own label formats -- the README emits them as the
+            # chart's companion table so every label has a same-page
+            # carrier (the r336 carrier law extended to the index page)
+            lrows, lctxs = [], set()
             for c in cfgs:
                 pts = []
+                cells = {}
                 for ctxv in c["ctxs"]:
                     f = solo_face(banks, c["cell"], ctxv)
                     pts.append((ctxv, f[met] if f else None))
+                    if f:
+                        cells[ctxv] = yfmt.format(f[met])
+                    lctxs.add(ctxv)
                 ann = c.get("annex")
                 if ann:   # the annex boot's solo face extends the ladder
                     af = _annex_solo_face(banks[1:], ann["cell"], 131072)
                     if af:
                         pts.append((131072, af[met]))
+                        cells[131072] = yfmt.format(af[met])
+                        lctxs.add(131072)
                 pts.sort()
-                series.append(("{} {}".format(c["quant"].split(" (")[0], c["mtp"]), pts))
+                lab = "{} {}".format(c["quant"].split(" (")[0], c["mtp"])
+                series.append((lab, pts))
+                lrows.append((lab, cells))
+            ladders[fname] = (sorted(lctxs), lrows)
             chart(os.path.join(ch, fname + ".svg"), cap, series,
                   "Context length (tokens)", ylab, yfmt=yfmt, y_from_zero=zeroy,
                   hlines=SPEED_HL if "speed" in cap.lower() else TTFT_HL)
@@ -5392,11 +5407,34 @@ def index_report(banks, out, date):
           "refusals](gemma-4-31b-kv-cache-dtype.md)",
           "- [Benchmark methodology](METHODOLOGY.md)",
           ""]
+    # r337: every line chart ships with its own ladder table -- the
+    # chart's own per-rung values in the chart's own label formats, so
+    # every chart label on the index page traces to a same-page table
+    # cell (the r336 carrier law; the @ c8 bars below need no new
+    # table -- their values ARE the summary tables' own c8 columns)
     for nm, cap in [("qwen3.8-27b_all_decode", "Qwen: solo decode speed vs context (all configs)"),
                     ("qwen3.8-27b_all_ttft", "Qwen: TTFT vs context (all configs)"),
                     ("gemma-4-31b_all_decode", "Gemma: solo decode speed vs context (all configs)"),
-                    ("gemma-4-31b_all_ttft", "Gemma: TTFT vs context (all configs)"),
-                    ("qwen3.8-27b_all_c8user", "Qwen: per-user speed @ c8 (8K ctx)"),
+                    ("gemma-4-31b_all_ttft", "Gemma: TTFT vs context (all configs)")]:
+        if not os.path.isfile(os.path.join(ch, nm + ".svg")):
+            continue
+        L.append(img(nm, cap))
+        L.append("")
+        if nm in ladders:
+            ctxs, rows = ladders[nm]
+            L.append("The chart's own per-rung values (every labeled "
+                     "point on every line — the same solo faces):")
+            L.append("")
+            L.append(md_table(
+                ["Config"] + ["{:d}K".format(x // 1024) for x in ctxs],
+                [[lab] + [cells.get(x, "-") for x in ctxs]
+                 for lab, cells in rows]))
+            L.append("")
+    L.append("The @ c8 bars below draw the summary tables' own "
+             "**Per-user @ c8, 8K** and **Agg @ c8, 8K** columns — the "
+             "same concurrency-8 faces, one bar per config.")
+    L.append("")
+    for nm, cap in [("qwen3.8-27b_all_c8user", "Qwen: per-user speed @ c8 (8K ctx)"),
                     ("qwen3.8-27b_all_c8agg", "Qwen: aggregate throughput @ c8 (8K ctx)"),
                     ("gemma-4-31b_all_c8user", "Gemma: per-user speed @ c8 (8K ctx)"),
                     ("gemma-4-31b_all_c8agg", "Gemma: aggregate throughput @ c8 (8K ctx)")]:
