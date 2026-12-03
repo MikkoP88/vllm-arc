@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin (r308–r343) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide (r308–r344) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -541,6 +541,61 @@ own PR, bank, and VERDICT:
   both evidence-count claim sites re-told (324 dirs / 295
   VERDICTs).
 
+- **r344** — the residue closure + the skeleton pin corpus-wide: the
+  r343 census's 69 residue lines all dispositioned — zero untraced
+  prose left anywhere in `docs/reports/`. The 41 pin-able lines (the
+  27 config/identity census members + 3 gemma model-identity lines
+  the decimal census never saw + 3 blockquotes + the kv pages'
+  hand-annotated paragraphs + the Banks provenance bullet + the
+  index's cert32/TTFT/solo-faces lines) held as FULL physical-line
+  pins (`PROSE_PINS`, 71 entries, prefix-anchored one-hit-per-page at
+  freeze, chunk-wrapped under the 120 ruff face) in the new
+  `check_prose_pins`; the qwen KV page's three derived sentences join
+  the bank-ward walk in `check_kvdt_prose` — the TurboQuant
+  cost-of-capacity sentence (worst relative solo delta, 93 %), the
+  MX-vs-fp8 bands (0.42–0.89× speed / 0.97–1.81× pool), and the
+  annex's prefill-quadratic fit constants (the b pair tracing to the
+  r299 bank's fit table; the 1.47–1.53e-9 MX-class band re-derived
+  from the r296 bank's three qwen MX-KV fits) — all first-run green:
+  coverage, not corruption, the sixth consecutive leg
+  (r338/r339/r340/r341/r343/r344) — and the standing internal-ratio
+  check had held only ratio-from-pair, so the b constants themselves
+  were UNVERIFIED before r344, proven live by the C7 discrimination
+  (a swapped pair keeping the ratio consistent stays GREEN on the
+  standing check and fires only the new bank trace). The
+  structural-skeleton pin extends to ALL 13 walked pages (the two
+  KV-dtype pages 79/40 lines, the reports index 21, METHODOLOGY 11 —
+  pinned from main()), closing the silent-SKIP class corpus-wide;
+  the C1 pair proves the extension live (a caption byte on the index
+  page: HEAD GREEN — those four pages' captions watched by nothing —
+  tree FIRED with the digest arm). The boundary drawn honestly per
+  line: 1 residue line already held (the fpc re-read tail), 10
+  structural, 7 root-README lines held by the currency/registry laws
+  (the release-badge URL anchor, the Certified-release anchor, the
+  r325 registry members, the evidence-count site), and 6 root-README
+  duplicate-site lines — main-doc prose outside phase F's
+  docs/reports corpus, each with its canonical carrier named
+  (17.25/39.77 → CONFIGURATION:330; the FP8-AR/MNBT/defer figures →
+  the CONFIGURATION postures) — scoped as the r345 candidate (the
+  r325 registry extension). Nine negative controls live (C1a/C1b the
+  PRE/POST caption pair; C2/C3/C4/C8 pin breaks across the pin
+  classes; C5/C6 the derived sentences; C7 the discriminating
+  pair-swap), every tamper verified on disk before its run, every
+  restore sha-identical, clean-state re-proof RC 0 + check_currency
+  RC 0, R344_CONTROLS_OK, the instrument's first-run defect (the
+  r296 section-header parse firing found-0-of-3 LOUD before any
+  green), the battery's rev-1 environment defect (bare `bash`
+  resolving to WSL — the MSYS bash invoked explicitly in rev-3), the
+  banking-sequence incident (a first re-freeze cut against
+  pre-correction VERDICT bytes — the re-cut chain run in full), and
+  the changed-files self-listing staleness (the two-pass fixed-point
+  write) all recorded honestly. Banked
+  `results/2026-12-03-p652-r344-residue-prose/`, zero corpus bytes,
+  both evidence-count claim sites re-told (325 dirs / 296 VERDICTs),
+  the r342 registry consciously re-frozen (243 manifest pins; the
+  growth path proven: MISMATCH/MISSING/PRE byte-identical,
+  FROZEN_SUMS +1 exactly).
+
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
@@ -571,7 +626,15 @@ face-derived lane sentence re-derived bank-ward with the static
 generator prose pinned and the heading/caption skeletons
 digest-pinned so no section check can silently skip (r343 — 334 of
 403 censused prose lines covered, the 69-line hand-annotated
-residue scoped for r344).
+residue scoped for r344), and the residue itself closed — every one
+of those 69 lines dispositioned (41 full-line prose pins, the qwen
+KV page's derived sentences re-derived bank-ward including the
+prefill-quadratic fit constants tracing to the r296/r299 banks, 1
+pre-held, 10 structural, 7 currency/registry-held, 6 root-README
+duplicate-site boundary lines carrier-named as the r345 candidate)
+with the structural-skeleton pin extended to all 13 walked pages so
+no section check anywhere can silently skip (r344 — zero untraced
+prose in docs/reports, the prose dimension closed corpus-wide).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

@@ -902,6 +902,136 @@ def check_kvdt_64k(slug):
     return 0
 
 
+def check_kvdt_prose(slug, tq_lanes, mx_lanes):
+    """The derived interpretation sentences on the qwen KV-dtype page
+    (r344): the TurboQuant cost-of-capacity sentence (worst relative
+    solo delta over the contexts shared with the fp8 control), the
+    MX-vs-fp8 band sentence (the solo-speed ratio band + the KV-pool
+    multiple band), and the annex's prefill-quadratic fit constants
+    (the b pair + the MX-class comparison band) -- re-derived
+    bank-ward with the generator's own derivations (p139:4052-4066 /
+    4137-4162); the conc loading rides the r340 bank-scope soundness
+    proof (the full-footer conc_grid equals the generator's scoped
+    cell owner); the fit constants trace to the r299 bank's fit table
+    and the r296 bank's MX-KV fits (the same banked facts the r299
+    landing shipped). Returns failure count."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf8") as fh:
+        text = fh.read()
+    banks = parse_banks_footer(text)
+    bad = 0
+    grid_q = conc_grid(banks, "qf3")
+    # 1. the TurboQuant cost-of-capacity sentence: the worst relative
+    #    per-user delta between the fp8 control and any TQ preset at
+    #    any shared measured context (n1 conc faces, both green)
+    tq_pairs = []
+    for _lab, cell in tq_lanes:
+        grid_p = conc_grid(banks, cell)
+        for c in sorted(set(grid_q) & set(grid_p)):
+            a = grid_q[c].get(1)
+            b_ = grid_p[c].get(1)
+            if cok(a) and cok(b_) and a["per_user_mean_tps"] > 0:
+                tq_pairs.append(abs(b_["per_user_mean_tps"]
+                                    - a["per_user_mean_tps"])
+                                / a["per_user_mean_tps"])
+    if tq_pairs:
+        want = ("*Interpretation:* TurboQuant holds solo speed within "
+                "{:.0f}% of fp8 at every measured context (worst "
+                "relative delta) while multiplying the KV pool up to "
+                "3.68x — the capacity table is the payoff; a line that "
+                "stops before 128K is the pool cliff reached later, "
+                "not sooner.".format(100 * max(tq_pairs)))
+        if want not in text:
+            bad += fail("{}: TQ cost-of-capacity sentence shows drift, "
+                        "artifacts say {!r}".format(slug, want))
+        else:
+            ok("{}: TQ cost-of-capacity prose traces (worst delta "
+               "{:.0f}%)".format(slug, 100 * max(tq_pairs)))
+    # 2. the MX-vs-fp8 band sentence: the min/max solo-speed ratio
+    #    over every green MX n1 face against the control at the same
+    #    context, and the min/max pool multiple over the MX cells
+    ratios, pools = [], []
+    fp8_pool, _ps = pool_of_src(banks, "qf3")
+    for _lab, cell in mx_lanes:
+        p, _ps2 = pool_of_src(banks, cell)
+        if p and fp8_pool:
+            pools.append(p / fp8_pool)
+        grid_m = conc_grid(banks, cell)
+        for c in sorted(grid_m):
+            d = grid_m[c].get(1)
+            q = grid_q.get(c, {}).get(1)
+            if cok(d) and cok(q) and q["per_user_mean_tps"] > 0:
+                ratios.append(d["per_user_mean_tps"]
+                              / q["per_user_mean_tps"])
+    if ratios and pools:
+        want = ("*Interpretation:* the MX lanes hold "
+                "{:.2f}–{:.2f}× the fp8 control's solo speed across the "
+                "measured ladder — the ratio decays with context (the "
+                "dequant cost grows with the cached prefix), so the "
+                "menu trades a context-growing slice of speed for "
+                "{:.2f}–{:.2f}× the KV pool; a broken line is a banked "
+                "engine-death face or the pool's KV_CAP point, never "
+                "unmeasured coverage."
+                .format(min(ratios), max(ratios),
+                        min(pools), max(pools)))
+        if want not in text:
+            bad += fail("{}: MX-vs-fp8 band sentence shows drift, "
+                        "artifacts say {!r}".format(slug, want))
+        else:
+            ok("{}: MX-vs-fp8 band prose traces ({:.2f}–{:.2f}× speed "
+               "/ {:.2f}–{:.2f}× pool)".format(
+                   slug, min(ratios), max(ratios),
+                   min(pools), max(pools)))
+    # 3. the annex's prefill-quadratic fit constants: the displayed b
+    #    pair (default -> override) traces to the r299 bank's fit table
+    #    (base 2.9184e-9 / launch-5 1.6140e-9) and the MX-class
+    #    comparison band to the r296 bank's three qwen MX-KV fits
+    #    (kvm4/kvm8/kvmk, min-max over the banked coefficients)
+    v299 = os.path.join(ROOT, "results/2026-12-01-p649-r299-fp8cont",
+                        "VERDICT.md")
+    b296 = os.path.join(ROOT,
+                        "results/2026-11-30-p649-r296-burst-analysis",
+                        "burst_analysis.txt")
+    mb = mo = None
+    with open(v299, encoding="utf8") as fh:
+        vtxt = fh.read()
+    mb = re.search(r"base \(r290 qf3\).*?([0-9.]+)e-9", vtxt)
+    mo = re.search(r"launch-5.*?([0-9.]+)e-9", vtxt)
+    if not (mb and mo):
+        bad += fail("{}: r299 fit-table lines not found".format(slug))
+    else:
+        b1m, b2m = mb.group(1), mo.group(1)
+        with open(b296, encoding="utf8") as fh:
+            btxt = fh.read()
+        mx_b = []
+        for sec in re.split(r"^=== ", btxt, flags=re.M):
+            # section header form: "qwen kvm4 ===" -- split off the
+            # trailing "===" before the name compare
+            head = sec.split("\n", 1)[0].split("==")[0].strip()
+            if head in ("qwen kvm4", "qwen kvm8", "qwen kvmk"):
+                mm = re.search(r"fit P = .*?([0-9.]+)e-09\*ctx\^2", sec)
+                if mm:
+                    mx_b.append(float(mm.group(1)))
+        if len(mx_b) != 3:
+            bad += fail("{}: r296 MX-class fits: found {} of 3".format(
+                slug, len(mx_b)))
+        else:
+            lo, hi = min(mx_b), max(mx_b)
+            want3 = ("Prefill-quadratic fits: b {}e-9 → {}e-9 s/token² "
+                     "(ratio {:.2f}\nvs the MX class {:.2f}–{:.2f}e-9; "
+                     "the linear term preserved — the r296\nburst "
+                     "fits).".format(b1m, b2m,
+                                     float(b2m) / float(b1m), lo, hi))
+            if want3 not in text:
+                bad += fail("{}: b-refit constants sentence shows drift, "
+                            "artifacts say {!r}".format(slug, want3))
+            else:
+                ok("{}: b-refit constants prose traces (b {} -> {}e-9, "
+                   "MX class {:.2f}-{:.2f}e-9)".format(
+                       slug, b1m, b2m, lo, hi))
+    return bad
+
+
 
 
 def parse_user_table(text):
@@ -2156,6 +2286,506 @@ STATIC_PROSE_PINS = [
 ]
 
 
+# r344: the residue prose pinned at full physical-line bytes -- the
+# config/identity class (model-identity, test-parameter, and harness
+# bullets, the gemma prompt-budget blockquotes) + the hand-annotated
+# kv-page and index paragraphs. Each pin is one FULL line,
+# prefix-anchored at freeze time (exactly one hit per page); the
+# chunk-wrapped adjacent literals reassemble the exact bytes. Any
+# edit, re-word, or re-wrap breaks the pin -- a legitimate generator
+# regen re-freezes it consciously (provenance: the r343 census's
+# 69-line residue, closed at r344).
+PROSE_PINS = [
+    ('qwen3.8-27b-fp8-k0',
+     'This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27'
+     'B parameters, dense hybrid-GDN) running **FP8 (fp8 checkpoin'
+     't, compressed-tensors)** on **2x Intel Arc Pro B70** (32 GB '
+     'each, TP2) — the MTP-off ablation of the incumbent.'
+     ),
+    ('qwen3.8-27b-fp8-k0',
+     'Test parameters: context lengths 1K–128K tokens; concurrency'
+     ' 1–8; 600 output tokens per request; unique seeded-random pr'
+     'ompts (cold prefill, no prefix-cache hits); no speculative d'
+     'ecoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.'
+     '0 faces.'
+     ),
+    ('qwen3.8-27b-fp8-k0',
+     '- Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K'
+     ', 128K — barrier-started simultaneous requests, 600 output t'
+     'okens each, temperature 0.0, plus one temperature-1.0 solo f'
+     'ace per context.'
+     ),
+    ('qwen3.8-27b-fp8-k0',
+     '- Client-side timing on the rig loopback; TTFT includes the '
+     'full engine prefill window (at c=1 queue wait ~0; at c=N the'
+     ' TTFT spread IS the queue+prefill stagger).'
+     ),
+    ('qwen3.8-27b-fp8-k0',
+     '- Per-user speed = output tokens / decode window (spec-decod'
+     'e aware; with MTP one stream chunk carries multiple accepted'
+     ' tokens). Aggregate = n x 600 tokens / wall clock.'
+     ),
+    ('qwen3.8-27b-fp8-k0',
+     '- Metric definitions, UX bands, use-case thresholds and the '
+     'honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).'
+     ),
+    ('qwen3.8-27b-fp8-k3',
+     'This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27'
+     'B parameters, dense hybrid-GDN) running **FP8 (fp8 checkpoin'
+     't, compressed-tensors)** on **2x Intel Arc Pro B70** (32 GB '
+     'each, TP2) — the certified incumbent posture.'
+     ),
+    ('qwen3.8-27b-fp8-k3',
+     'Test parameters: context lengths 1K–128K tokens; concurrency'
+     ' 1–8; 600 output tokens per request; unique seeded-random pr'
+     'ompts (cold prefill, no prefix-cache hits); MTP k3 (probabil'
+     'istic drafting); KV cache `fp8_e4m3`; temperature 0.0 with p'
+     'aired 1.0 faces.'
+     ),
+    ('qwen3.8-27b-fp8-k3',
+     '- Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K'
+     ', 128K — barrier-started simultaneous requests, 600 output t'
+     'okens each, temperature 0.0, plus one temperature-1.0 solo f'
+     'ace per context.'
+     ),
+    ('qwen3.8-27b-fp8-k3',
+     '- Client-side timing on the rig loopback; TTFT includes the '
+     'full engine prefill window (at c=1 queue wait ~0; at c=N the'
+     ' TTFT spread IS the queue+prefill stagger).'
+     ),
+    ('qwen3.8-27b-fp8-k3',
+     '- Per-user speed = output tokens / decode window (spec-decod'
+     'e aware; with MTP one stream chunk carries multiple accepted'
+     ' tokens). Aggregate = n x 600 tokens / wall clock.'
+     ),
+    ('qwen3.8-27b-fp8-k3',
+     '- Metric definitions, UX bands, use-case thresholds and the '
+     'honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).'
+     ),
+    ('qwen3.8-27b-fp8-k3',
+     '- Temperature sweep (MTP acceptance): 0.0, 0.2, 0.4, 0.6, 0.'
+     '8, 1.0 at 8K context.'
+     ),
+    ('qwen3.8-27b-mxfp4-k0',
+     'This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27'
+     'B parameters, dense hybrid-GDN) running **MXFP4 W4A16 (onlin'
+     'e, bf16 base checkpoint)** on **2x Intel Arc Pro B70** (32 G'
+     'B each, TP2) — the MTP-off ablation of the MXFP4 lane.'
+     ),
+    ('qwen3.8-27b-mxfp4-k0',
+     'Test parameters: context lengths 1K–128K tokens; concurrency'
+     ' 1–8; 600 output tokens per request; unique seeded-random pr'
+     'ompts (cold prefill, no prefix-cache hits); no speculative d'
+     'ecoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.'
+     '0 faces.'
+     ),
+    ('qwen3.8-27b-mxfp4-k0',
+     '- Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K'
+     ', 128K — barrier-started simultaneous requests, 600 output t'
+     'okens each, temperature 0.0, plus one temperature-1.0 solo f'
+     'ace per context.'
+     ),
+    ('qwen3.8-27b-mxfp4-k0',
+     '- Client-side timing on the rig loopback; TTFT includes the '
+     'full engine prefill window (at c=1 queue wait ~0; at c=N the'
+     ' TTFT spread IS the queue+prefill stagger).'
+     ),
+    ('qwen3.8-27b-mxfp4-k0',
+     '- Per-user speed = output tokens / decode window (spec-decod'
+     'e aware; with MTP one stream chunk carries multiple accepted'
+     ' tokens). Aggregate = n x 600 tokens / wall clock.'
+     ),
+    ('qwen3.8-27b-mxfp4-k0',
+     '- Metric definitions, UX bands, use-case thresholds and the '
+     'honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).'
+     ),
+    ('qwen3.8-27b-mxfp4-k3',
+     'This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27'
+     'B parameters, dense hybrid-GDN) running **MXFP4 W4A16 (onlin'
+     'e, bf16 base checkpoint)** on **2x Intel Arc Pro B70** (32 G'
+     'B each, TP2) — the decode champion posture (P6.35-V winner).'
+     ),
+    ('qwen3.8-27b-mxfp4-k3',
+     'Test parameters: context lengths 1K–128K tokens; concurrency'
+     ' 1–8; 600 output tokens per request; unique seeded-random pr'
+     'ompts (cold prefill, no prefix-cache hits); MTP k3 (probabil'
+     'istic drafting); KV cache `fp8_e4m3`; temperature 0.0 with p'
+     'aired 1.0 faces.'
+     ),
+    ('qwen3.8-27b-mxfp4-k3',
+     '- Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K'
+     ', 128K — barrier-started simultaneous requests, 600 output t'
+     'okens each, temperature 0.0, plus one temperature-1.0 solo f'
+     'ace per context.'
+     ),
+    ('qwen3.8-27b-mxfp4-k3',
+     '- Client-side timing on the rig loopback; TTFT includes the '
+     'full engine prefill window (at c=1 queue wait ~0; at c=N the'
+     ' TTFT spread IS the queue+prefill stagger).'
+     ),
+    ('qwen3.8-27b-mxfp4-k3',
+     '- Per-user speed = output tokens / decode window (spec-decod'
+     'e aware; with MTP one stream chunk carries multiple accepted'
+     ' tokens). Aggregate = n x 600 tokens / wall clock.'
+     ),
+    ('qwen3.8-27b-mxfp4-k3',
+     '- Metric definitions, UX bands, use-case thresholds and the '
+     'honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).'
+     ),
+    ('qwen3.8-27b-mxfp4-k3',
+     '- Temperature sweep (MTP acceptance): 0.0, 0.2, 0.4, 0.6, 0.'
+     '8, 1.0 at 8K context.'
+     ),
+    ('qwen3.8-27b-mxfp8-k0',
+     'This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27'
+     'B parameters, dense hybrid-GDN) running **MXFP8 (online, bf1'
+     '6 base checkpoint)** on **2x Intel Arc Pro B70** (32 GB each'
+     ', TP2) — the MTP-off ablation of the MXFP8 lane.'
+     ),
+    ('qwen3.8-27b-mxfp8-k0',
+     'Test parameters: context lengths 1K–128K tokens; concurrency'
+     ' 1–8; 600 output tokens per request; unique seeded-random pr'
+     'ompts (cold prefill, no prefix-cache hits); no speculative d'
+     'ecoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.'
+     '0 faces.'
+     ),
+    ('qwen3.8-27b-mxfp8-k0',
+     '- Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K'
+     ', 128K — barrier-started simultaneous requests, 600 output t'
+     'okens each, temperature 0.0, plus one temperature-1.0 solo f'
+     'ace per context.'
+     ),
+    ('qwen3.8-27b-mxfp8-k0',
+     '- Client-side timing on the rig loopback; TTFT includes the '
+     'full engine prefill window (at c=1 queue wait ~0; at c=N the'
+     ' TTFT spread IS the queue+prefill stagger).'
+     ),
+    ('qwen3.8-27b-mxfp8-k0',
+     '- Per-user speed = output tokens / decode window (spec-decod'
+     'e aware; with MTP one stream chunk carries multiple accepted'
+     ' tokens). Aggregate = n x 600 tokens / wall clock.'
+     ),
+    ('qwen3.8-27b-mxfp8-k0',
+     '- Metric definitions, UX bands, use-case thresholds and the '
+     'honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).'
+     ),
+    ('qwen3.8-27b-mxfp8-k3',
+     'This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27'
+     'B parameters, dense hybrid-GDN) running **MXFP8 (online, bf1'
+     '6 base checkpoint)** on **2x Intel Arc Pro B70** (32 GB each'
+     ', TP2) — the online-MXFP8 lane.'
+     ),
+    ('qwen3.8-27b-mxfp8-k3',
+     'Test parameters: context lengths 1K–128K tokens; concurrency'
+     ' 1–8; 600 output tokens per request; unique seeded-random pr'
+     'ompts (cold prefill, no prefix-cache hits); MTP k3 (probabil'
+     'istic drafting); KV cache `fp8_e4m3`; temperature 0.0 with p'
+     'aired 1.0 faces.'
+     ),
+    ('qwen3.8-27b-mxfp8-k3',
+     '- Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K'
+     ', 128K — barrier-started simultaneous requests, 600 output t'
+     'okens each, temperature 0.0, plus one temperature-1.0 solo f'
+     'ace per context.'
+     ),
+    ('qwen3.8-27b-mxfp8-k3',
+     '- Client-side timing on the rig loopback; TTFT includes the '
+     'full engine prefill window (at c=1 queue wait ~0; at c=N the'
+     ' TTFT spread IS the queue+prefill stagger).'
+     ),
+    ('qwen3.8-27b-mxfp8-k3',
+     '- Per-user speed = output tokens / decode window (spec-decod'
+     'e aware; with MTP one stream chunk carries multiple accepted'
+     ' tokens). Aggregate = n x 600 tokens / wall clock.'
+     ),
+    ('qwen3.8-27b-mxfp8-k3',
+     '- Metric definitions, UX bands, use-case thresholds and the '
+     'honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).'
+     ),
+    ('qwen3.8-27b-mxfp8-k3',
+     '- Temperature sweep (MTP acceptance): 0.0, 0.2, 0.4, 0.6, 0.'
+     '8, 1.0 at 8K context.'
+     ),
+    ('gemma-4-31b-fp8',
+     'This benchmark evaluates **Gemma-4-31B** (Google; 31B parame'
+     'ters, dense hybrid) running **FP8 (online, bf16 base checkpo'
+     'int)** on **2x Intel Arc Pro B70** (32 GB each, TP2) — the g'
+     'emma online-FP8 capability lane.'
+     ),
+    ('gemma-4-31b-fp8',
+     'Test parameters: context lengths 1K–64K tokens; concurrency '
+     '1–8; 600 output tokens per request; unique seeded-random pro'
+     'mpts (cold prefill, no prefix-cache hits); no speculative de'
+     'coding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0'
+     ' faces.'
+     ),
+    ('gemma-4-31b-fp8',
+     '- Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K'
+     ' — barrier-started simultaneous requests, 600 output tokens '
+     'each, temperature 0.0, plus one temperature-1.0 solo face pe'
+     'r context.'
+     ),
+    ('gemma-4-31b-fp8',
+     '- Client-side timing on the rig loopback; TTFT includes the '
+     'full engine prefill window (at c=1 queue wait ~0; at c=N the'
+     ' TTFT spread IS the queue+prefill stagger).'
+     ),
+    ('gemma-4-31b-fp8',
+     '- Per-user speed = output tokens / decode window (spec-decod'
+     'e aware; with MTP one stream chunk carries multiple accepted'
+     ' tokens). Aggregate = n x 600 tokens / wall clock.'
+     ),
+    ('gemma-4-31b-fp8',
+     '- Metric definitions, UX bands, use-case thresholds and the '
+     'honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).'
+     ),
+    ('gemma-4-31b-mxfp8',
+     'This benchmark evaluates **Gemma-4-31B** (Google; 31B parame'
+     'ters, dense hybrid) running **MXFP8 (online, bf16 base check'
+     'point)** on **2x Intel Arc Pro B70** (32 GB each, TP2) — the'
+     ' gemma MXFP8 lane.'
+     ),
+    ('gemma-4-31b-mxfp8',
+     'Test parameters: context lengths 1K–64K tokens; concurrency '
+     '1–8; 600 output tokens per request; unique seeded-random pro'
+     'mpts (cold prefill, no prefix-cache hits); no speculative de'
+     'coding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0'
+     ' faces.'
+     ),
+    ('gemma-4-31b-mxfp8',
+     '- Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K'
+     ' — barrier-started simultaneous requests, 600 output tokens '
+     'each, temperature 0.0, plus one temperature-1.0 solo face pe'
+     'r context.'
+     ),
+    ('gemma-4-31b-mxfp8',
+     '- Client-side timing on the rig loopback; TTFT includes the '
+     'full engine prefill window (at c=1 queue wait ~0; at c=N the'
+     ' TTFT spread IS the queue+prefill stagger).'
+     ),
+    ('gemma-4-31b-mxfp8',
+     '- Per-user speed = output tokens / decode window (spec-decod'
+     'e aware; with MTP one stream chunk carries multiple accepted'
+     ' tokens). Aggregate = n x 600 tokens / wall clock.'
+     ),
+    ('gemma-4-31b-mxfp8',
+     '- Metric definitions, UX bands, use-case thresholds and the '
+     'honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).'
+     ),
+    ('gemma-4-31b-mxfp4',
+     'This benchmark evaluates **Gemma-4-31B** (Google; 31B parame'
+     'ters, dense hybrid) running **MXFP4 W4A16 (online, bf16 base'
+     ' checkpoint)** on **2x Intel Arc Pro B70** (32 GB each, TP2)'
+     ' — the gemma MXFP4 lane.'
+     ),
+    ('gemma-4-31b-mxfp4',
+     'Test parameters: context lengths 1K–128K tokens; concurrency'
+     ' 1–8; 600 output tokens per request; unique seeded-random pr'
+     'ompts (cold prefill, no prefix-cache hits); no speculative d'
+     'ecoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.'
+     '0 faces.'
+     ),
+    ('gemma-4-31b-mxfp4',
+     '- Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K'
+     ', 128K — barrier-started simultaneous requests, 600 output t'
+     'okens each, temperature 0.0, plus one temperature-1.0 solo f'
+     'ace per context.'
+     ),
+    ('gemma-4-31b-mxfp4',
+     '- Client-side timing on the rig loopback; TTFT includes the '
+     'full engine prefill window (at c=1 queue wait ~0; at c=N the'
+     ' TTFT spread IS the queue+prefill stagger).'
+     ),
+    ('gemma-4-31b-mxfp4',
+     '- Per-user speed = output tokens / decode window (spec-decod'
+     'e aware; with MTP one stream chunk carries multiple accepted'
+     ' tokens). Aggregate = n x 600 tokens / wall clock.'
+     ),
+    ('gemma-4-31b-mxfp4',
+     '- Metric definitions, UX bands, use-case thresholds and the '
+     'honest-limits statement: [METHODOLOGY.md](METHODOLOGY.md).'
+     ),
+    ('gemma-4-31b-fp8',
+     '> **Prompt-budget rule (banked).** The API server enforces p'
+     'rompt + max_tokens <= max_model_len — the completion budget '
+     "counts — and gemma's tokenizer round-trip inflates decoded t"
+     'ext ~1.026x. The annex faces size the server-side prompt bud'
+     'get as ctx - max_tokens - 64 (`p139_conc.py` v2, verify-and-'
+     'trim); the boundary probes are banked in the r240c bank (`p1'
+     '40_probe_gm4x_probe_b131000.json` = the server stating the r'
+     'ule verbatim).'
+     ),
+    ('gemma-4-31b-mxfp8',
+     '> **Prompt-budget rule (banked).** The API server enforces p'
+     'rompt + max_tokens <= max_model_len — the completion budget '
+     "counts — and gemma's tokenizer round-trip inflates decoded t"
+     'ext ~1.026x. The annex faces size the server-side prompt bud'
+     'get as ctx - max_tokens - 64 (`p139_conc.py` v2, verify-and-'
+     'trim); the boundary probes are banked in the r240c bank (`p1'
+     '40_probe_gm4x_probe_b131000.json` = the server stating the r'
+     'ule verbatim).'
+     ),
+    ('gemma-4-31b-mxfp4',
+     '> **Prompt-budget rule (banked).** The API server enforces p'
+     'rompt + max_tokens <= max_model_len — the completion budget '
+     "counts — and gemma's tokenizer round-trip inflates decoded t"
+     'ext ~1.026x. The annex faces size the server-side prompt bud'
+     'get as ctx - max_tokens - 64 (`p139_conc.py` v2, verify-and-'
+     'trim); the boundary probes are banked in the r240c bank (`p1'
+     '40_probe_gm4x_probe_b131000.json` = the server stating the r'
+     'ule verbatim).'
+     ),
+    ('qwen3.8-27b-fp8-kv-cache-dtype',
+     '`auto` (fp16 KV — 2 bytes/elem) refuses at the certified `ma'
+     'x_model_len 262144`: one max-len request needs 8.73 GiB of K'
+     'V against 6.78 GiB available at GMU 0.8 / TP2, so the engine'
+     ' raises at boot (cell `kvauto` holds the refusal log). Its r'
+     'ows below are measured at `max_model_len=131072` (cell `kvau'
+     'to131`) — still covering the full 1K–128K report sweep; its '
+     'pool (198,735) is **exactly half** the P6.37 fp8 pool (397,4'
+     '70/2 — the fp16 byte-doubling law made measurable; the fp8 p'
+     "ool column shows the current boot's pool, which moves with b"
+     'oot-day free memory — the halving is structural, the absolut'
+     'es are per-boot). `fp8_e5m2` is the second refusal and a har'
+     'd engine boundary, not a capacity one: `NotImplementedError:'
+     ' FlashAttention does not support fp8_e5m2 kv-cache on this d'
+     'evice` (cell `kve5m2`) — the esimd FA2 backend ships no e5m2'
+     ' KV dequant path on Xe2.'
+     ),
+    ('qwen3.8-27b-fp8-kv-cache-dtype',
+     'The three `mxfp4`/`mxfp8`/`mxk8v4` rows are the P6.47 MX KV '
+     'lane, native-certified on this image (`ARC_MXKV_NATIVE=1`; t'
+     'he MX postures auto-off LMC by the e2m1-V law): microscaling'
+     ' KV with E8M0 group scales, decoded by the native `mx_paged_'
+     'decode` path. They trade a slice of decode speed for KV-toke'
+     'n capacity per byte — the capacity table below carries the m'
+     'easured pools. Full lane documentation: `docs/PATCHES-arc.md'
+     '` (the mx_kv family), the P6.47 record in `docs/PERFORMANCE-'
+     'arc.md`.'
+     ),
+    ('qwen3.8-27b-fp8-kv-cache-dtype',
+     'MX-KV posture law: `ARC_LMC=0` (or unset — the serve script '
+     'auto-offs) on every MX lane; the r240b deaths that ran `ARC_'
+     'LMC=1` are banked as the posture-confound class (re-measured'
+     ' LMC-free in r241). `ARC_MAXLEN` is what makes fp16-KV `auto'
+     '` servable — the refusal is the capacity cliff itself. The f'
+     'ull qwen3.8-27b-fp8-k3 invocation: [qwen3.8-27b-fp8-k3.md](q'
+     'wen3.8-27b-fp8-k3.md). The gemma deltas: [gemma-4-31b-kv-cac'
+     'he-dtype](gemma-4-31b-kv-cache-dtype.md).'
+     ),
+    ('gemma-4-31b-kv-cache-dtype',
+     'The gemma-side answer to the question the qwen report asks ('
+     '[qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache'
+     '-dtype.md)): what the KV-cache dtype menu buys on the second'
+     " model. Gemma's geometry sets the terms — no MTP head (every"
+     ' row is spec-free k0 decode), maxlen 40960, and pools roughl'
+     "y an order below qwen's, so high-ctx concurrency points can "
+     'bank as KV_CAP rows rather than measurements. **The headline'
+     ': the native MX-KV menu SERVES gemma on this image** — the r'
+     "278 windowed-Triton reroute (PR #217) routes gemma's 10 hd51"
+     '2 full-attention layers through the windowed Triton path ins'
+     'tead of the arc7 compiled instantiations (`mx_paged_decode` '
+     'covers head_size 128/256 only), closing the r240b/r240c firs'
+     't-decode fatal (all 85 `gkv_m*` faces across those two banks'
+     ' are connection-refused artifacts with zero served requests '
+     '— the historical record the fix closed). `fp8_e4m3` remains '
+     'the incumbent; the packed-capacity story also rides the weig'
+     'hts lane (`gm4x`: W4A16 + fp8 KV serves the full 128K postur'
+     'e). A `-` cell is a banked boot refusal, capacity cliff, or '
+     'maxlen refusal — never unmeasured coverage.'
+     ),
+    ('gemma-4-31b-kv-cache-dtype',
+     'On the r240b image (cert28) all three native MX lanes were a'
+     'ttempted at maxlen 40960 (grid {1,2,4,8} at 1K/8K/32K + t1.0'
+     ' solos) and zero faces served — every banked face the same f'
+     'irst-decode engine refusal (head_size 512 outside the compil'
+     'ed D=128/256 instantiations). **Fixed in the current release'
+     "**: the r278 windowed-Triton reroute (PR #217) serves gemma'"
+     's hd512 full-attention layers — the r287 completion ladder m'
+     'easured the lanes SOLO (the dtype table above), and the r288'
+     ' conc battery measured the full grids (the conc-completion g'
+     'emma half; fresh boot per lane). The tables below are the r2'
+     "88 grids: a `-` rung is the pool's KV_CAP point (the grid en"
+     'ds where capacity ends), never unmeasured coverage.'
+     ),
+    ('gemma-4-31b-kv-cache-dtype',
+     'The r240b gemma cells above run at the certified maxlen 4096'
+     '0. The 64K/128K steps of the ladder need maxlen 131072, wher'
+     'e fp8 KV no longer boots on this engine (r239: one 40K sessi'
+     'on needs 5.83 GiB against a 5.64 GiB pool — est. max 120704 '
+     'tokens). The native packed-KV lanes boot at the full 131072 '
+     '(mxfp4-KV pool 238,497 tokens, mxk8v4-KV 162,180) — but both'
+     ' then fatal on the same hd512 first-decode refusal as their '
+     'r240b counterparts, so every `gkv_m4x`/`gkv_mkx` face banked'
+     ' as zero-served refusal artifacts (superseded history — the '
+     'update below carries the fix and the measured rows). The 128'
+     'K capacity story that SERVES rides the weights lane: **`gm4x'
+     '` — MXFP4 W4A16 weights + fp8_e4m3 KV at maxlen 131072, pool'
+     ' 288,972 tokens — boots and serves the full 128K posture (26'
+     '/26 faces: 28.3 tok/s single-stream decode @ c131072, TTFT 1'
+     '75.6 s; 40.1 tok/s @ 1K)**: [gemma-4-31b-mxfp4.md](gemma-4-3'
+     '1b-mxfp4.md). **Update (r287 + r288)**: the hd512 refusal th'
+     'e r240c annex banked is FIXED by the r278 windowed-Triton re'
+     'route (PR #217) — the r287 completion ladder measured `gkv_m'
+     '4` and `gkv_mk` as SOLO ladders at maxlen 131072 (the KV-dty'
+     'pe table above), and the r288 conc battery measured their 64'
+     'K/128K conc grids (the measured rows below; a `-` rung is th'
+     "e pool's KV_CAP point — the grid ends where capacity ends). "
+     'The r240c `gkv_m4x`/`gkv_mkx` all-dash refusal rows are supe'
+     'rseded history (the pools they banked at boot remain real ca'
+     'pacity facts).'
+     ),
+    ('gemma-4-31b-kv-cache-dtype',
+     'The 128K annex above is the 4-bit story. The 8-bit lanes clo'
+     'se their ladders one rung down: at `ARC_MAXLEN=65536` a sing'
+     'le 64K session fits every fp8-class pool, so 64K is a measur'
+     'ement on the serving lanes (`gf8x64` 24.1, `gm8x64` 23.7 tok'
+     '/s n1) — while 128K on these lanes is the refusal `gkv_m8x13'
+     '1` banks from the KV side (mxfp8 KV = fp8 bytes, the 5.83-vs'
+     '-5.64 GiB class) and `gm8x` from the weights side. The nativ'
+     'e mxfp8-KV cell `gkv_m8x64` is in neither class: it boots, b'
+     'anks the 78,175-token pool, and then fatals at the first dec'
+     'ode request on the same hd512 layers (both its faces banked '
+     'with zero served requests — the `-` row below). Only 4-bit b'
+     'udgets buy the 128K pool:'
+     ),
+    ('gemma-4-31b-kv-cache-dtype',
+     'Banks: `results/2026-11-29-p649-r287-complete/` (r287, the c'
+     'ompletion bank: solo gold + warm twins — the solo/warm colum'
+     'ns), `results/2026-11-30-p649-r288-conc-gemma/` (r288, the c'
+     "onc-completion re-measurement of this table's @c8 columns), "
+     '`results/2026-11-24-p647-r240c-gemma128k/` (the conc cells i'
+     't owns), r240b `results/2026-11-24-p647-r240b-conc/` (the ge'
+     'mma kv cells + the gf8 ladder), r240 `results/2026-11-24-p64'
+     '7-r240-reports/`; knob: `ARC_KVDTYPE` in `tools/serve_arc_b7'
+     '0.sh`. The qwen-side comparison: [qwen3.8-27b-fp8-kv-cache-d'
+     'type.md](qwen3.8-27b-fp8-kv-cache-dtype.md).'
+     ),
+    ('README',
+     'Shipped at the cert32 release (`rel/v0.30.0-b70-cert32`): ev'
+     'ery default-posture ladder above is unchanged on cert32 (the'
+     " release's only engine delta is the default-off fp8-KV conti"
+     'nuation override), and the cert32-defining lane is the annex'
+     ' section of [`qwen3.8-27b-fp8-kv-cache-dtype.md`](qwen3.8-27'
+     'b-fp8-kv-cache-dtype.md) — opt-in `ARC_FP8_CONT=1`, TTFT −23'
+     '.3 % at the 131072 rung (`results/2026-12-01-p649-r299-fp8co'
+     'nt/` + `results/2026-12-01-p649-cert32-battery-r301/`, the f'
+     'pc cell).'
+     ),
+    ('README',
+     '- **TTFT**: < 0.5 s instant · 0.5–2 s responsive · 2–5 s not'
+     'iceable · 5–10 s slow · > 10 s frustrating.'
+     ),
+    ('README',
+     '- Solo faces: the r287 completion bank (gold cold + warm twi'
+     'ns) — concurrency 1, 600 output tokens, temperature 0.0 unle'
+     'ss stated; unique per-face prompts (cold prefill). MTP lanes'
+     ' add the 6-point temperature sweep (r240 bank); the batterie'
+     's add a t1.0 solo face per context on every config.'
+     ),
+]
+
+
 def _pick_n1(cd):
     n = 1 if 1 in cd else min(cd)
     return n, cd[n]
@@ -2502,6 +3132,18 @@ PAGE_SKELETON = {
      "1a24b5ff438371598693e149fcb048c5175f0219ebce43d0bc8bd6f0a0483439"),
     "gemma-4-31b-mxfp4": (77,
      "1fd1ac90269c55d23d086ced4ffd4421f7c842bb1e1bf69cbb67071c94257aa0"),
+    # r344: the remaining walked pages join the pin -- the
+    # silent-SKIP class closed corpus-wide (the kv pages'
+    # section-regex checks + the index/METHODOLOGY pages ride the
+    # same heading-drift risk the 9 lane pages carried)
+    "qwen3.8-27b-fp8-kv-cache-dtype": (79,
+     "b41acc221dcfa498071826f377230768e0eb4d2b5aa5990afe7d6723befb0274"),
+    "gemma-4-31b-kv-cache-dtype": (40,
+     "46347af08eeb4a7b4caf18e8c0dbe676c0e9fdf6b83003b406210bda7946cee9"),
+    "README": (21,
+     "aa1713d4d9cc6c58cf4e65477967f888eb754df8089dedff5fdec625c37ba630"),
+    "METHODOLOGY": (11,
+     "c0642042d38a4bafa12c056107a5800ba870ce24bbc4563757e382adf66a1c66"),
 }
 
 
@@ -2532,6 +3174,33 @@ def check_page_skeleton(slug, text):
     ok("{}: structural skeleton pinned ({} heading/caption lines)".format(
         slug, want_n))
     return 0
+
+
+def check_prose_pins():
+    """The r343 census residue pinned line-for-line (r344): every prose
+    line the lane-prose sweep left untraced that is not a face- or
+    bank-derived sentence -- the config/identity strings (model
+    identity, test parameters, harness bullets, the gemma prompt-budget
+    blockquotes) and the hand-annotated kv-page/index paragraphs (pool
+    laws, posture notes, provenance bullets). Held to the shipped
+    bytes as FULL-line pins: any edit, re-word, or re-wrap breaks the
+    pin (a legitimate generator regen re-freezes it consciously).
+    Returns failure count."""
+    per, held = {}, {}
+    bad = 0
+    for slug, line in PROSE_PINS:
+        if slug not in per:
+            with open(os.path.join(ROOT, REPORTS, slug + ".md"),
+                      encoding="utf8") as fh:
+                per[slug] = fh.read().splitlines()
+        if line not in per[slug]:
+            bad += fail("{}: prose pin broken (line absent or edited): "
+                        "{!r}".format(slug, line[:64]))
+        else:
+            held[slug] = held.get(slug, 0) + 1
+    for slug in sorted(held):
+        ok("{}: prose pins hold ({} lines)".format(slug, held[slug]))
+    return bad
 
 
 def check_report(slug, cell):
@@ -3400,6 +4069,11 @@ def main():
                            KV_MX_G, (1024, 8192, 32768),
                            "gemma online-fp8", KV_GEMMA_REFUSED_SHORT)
     bad += check_kvdt_64k("gemma-4-31b-kv-cache-dtype")
+    # r344: the two derived interpretation sentences on the qwen
+    # KV-dtype page (the TQ cost-of-capacity sentence + the MX-vs-fp8
+    # bands) -- the residue census's measured members, re-derived
+    bad += check_kvdt_prose("qwen3.8-27b-fp8-kv-cache-dtype",
+                            KV_TQ_PRESETS, KV_MX_Q)
     # the r337 README leaderboard ladders (the index page's own tables)
     bad += check_readme_ladders()
     checked += 1
@@ -3416,6 +4090,19 @@ def main():
     checked += 1
     bad += check_methodology()
     checked += 1
+    # r344: the structural skeleton pin on the remaining walked pages
+    # (the 9 lane pages pin inside check_report; the kv/index/
+    # METHODOLOGY pages pin here -- the silent-SKIP class closed
+    # corpus-wide)
+    for slug in ("qwen3.8-27b-fp8-kv-cache-dtype",
+                 "gemma-4-31b-kv-cache-dtype", "README", "METHODOLOGY"):
+        with open(os.path.join(ROOT, REPORTS, slug + ".md"),
+                  encoding="utf-8") as fh:
+            bad += check_page_skeleton(slug, fh.read())
+    # r344: the residue prose pins -- the config/identity strings and
+    # the hand-annotated kv/index paragraphs held to the shipped bytes
+    # line-for-line (the 69-line census residue's pinned share)
+    bad += check_prose_pins()
     if bad:
         print("R293_TRUTHCHECK_FAIL: {} failure(s) across {} "
               "reports".format(bad, checked))
