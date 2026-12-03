@@ -2338,16 +2338,39 @@ def _hr_cell(tps):
         int(v / 1e3))
 
 
+def _uc_short_cell(banks, cell, annex_cell):
+    """The generator's _uc_short for USE_CASES[0] (Interactive chat,
+    8K, TTFT < 10 s · speed >= 15 tok/s -- the README's Chat capacity
+    (8K) column): the green 8K conc grid of the main cell, else the
+    annex cell's, through the SAME uc_verdict mirror the lane pages'
+    guidance check runs every pass; the note's short form (split at
+    ' ('), else '{cap} req'; '-' when neither cell holds a green
+    face. The recommendation cells therefore trace bank-ward like
+    every other column -- the verdict mirror is a re-derivation of
+    the banked faces, not a copy of any page prose."""
+    for c2 in ([cell] + ([annex_cell] if annex_cell else [])):
+        cd = {n: d for n, d in
+              conc_grid(banks, c2).get(8192, {}).items() if cok(d)}
+        if cd:
+            cap, note = uc_verdict(cd, USE_CASES[0][2], USE_CASES[0][3])
+            return note.split(" (")[0] if note else "{} req".format(cap)
+    return "-"
+
+
 def check_readme_summary():
     """The r338 README summary tables re-derived cell-by-cell: the two
-    leaderboard tables' measured and artifact cells trace to the same
-    banked faces/records the generator reads -- the bank -> table link
-    for the last untraced table class on the index page (the table ->
-    chart link is the check_currency r336/r337 carrier law; the bar
-    labels draw these columns). Chat capacity stays untraced BY
-    DESIGN: it is the uc_verdict recommendation (interpolated prose
-    whose own carrier is each lane page's capacity tables), not a
-    banked measurement. Returns a defect count."""
+    leaderboard tables' every cell traces to the same banked
+    faces/records/derivations the generator reads -- the bank ->
+    table link for the last untraced table class on the index page
+    (the table -> chart link is the check_currency r336/r337 carrier
+    law; the bar labels draw these columns). The Chat capacity
+    column traces through the r339 _uc_short_cell mirror: the green
+    8K conc grids through the same uc_verdict mirror the lane pages'
+    guidance check runs (a re-derivation from the banked faces -- the
+    r338 'by design' scoping was retired once the mirror's
+    provenance was recognized: r293 already held and control-used
+    the verdict engine for the lane pages). Returns a defect
+    count."""
     with open(os.path.join(ROOT, REPORTS, "README.md"),
               encoding="utf8") as fh:
         text = fh.read()
@@ -2381,7 +2404,7 @@ def check_readme_summary():
                    "{:.0f}".format(d8["agg_tps_wall"]) if ok8 else "-",
                    _hr_cell(d8["agg_tps_wall"]) if ok8 else "-",
                    ttft_str(d8["ttft_max_s"]) if ok8 else "-",
-                   None,                      # Chat capacity: by design
+                   _uc_short_cell(banks, cell, README_ANNEX.get(cell)),
                    _outcome_txt(banks, cell)]
             if fam == "gemma-4-31b":
                 acell = README_ANNEX[cell]
@@ -2401,8 +2424,8 @@ def check_readme_summary():
                     bad += fail("README {} summary row {}: col {} "
                                 "shows {!r}, artifacts say {!r}".format(
                                     fam, slug, k, g, e))
-        ok("README {} summary table traces ({} rows; Chat capacity "
-           "is the by-design untraced recommendation col)".format(
+        ok("README {} summary table traces ({} rows x every col; "
+           "Chat capacity via the uc_verdict mirror)".format(
                fam, len(lanes)))
     return bad
 
