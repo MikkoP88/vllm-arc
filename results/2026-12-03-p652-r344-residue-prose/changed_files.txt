@@ -1,0 +1,18 @@
+r344 changed files (git status at bank time):
+
+ M tools/ar/r293_truthcheck.py
+
+-- diffstat vs HEAD:
+README.md                     |   2 +-
+ docs/TESTING-arc.md           |   2 +-
+ tools/ar/r293_truthcheck.py   | 687 ++++++++++++++++++++++++++++++++++++++++++
+ tools/ar/r342_bank_digests.py |   1 +
+ 4 files changed, 690 insertions(+), 2 deletions(-)
+
+-- bank contents (names + sizes):
+       399  SHA256SUMS
+     12583  VERDICT.md
+     34671  census.txt
+       537  changed_files.txt
+    159962  controls.txt
+     17974  instruments.txt

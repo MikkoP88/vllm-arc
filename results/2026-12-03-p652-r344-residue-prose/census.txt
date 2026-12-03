@@ -1,0 +1,368 @@
+r344 census -- the 69 residue lines of the r343 census (banked
+results/2026-12-03-p652-r343-lane-prose/census.txt), every line
+dispositioned. Provenance: the 69 rows are read verbatim from the
+banked r343 census; the disposition map is asserted exactly
+coextensive with them (any wrong page/line key fires the
+missing/unmapped guard before a number is quoted). The generator
+scratch scripts (freeze/census/battery) live outside the tree and are
+described in the VERDICT.
+
+r344 final census -- the 69 residue lines of the r343 census,
+every line dispositioned (no unclassified residue).
+
+== class table ==
+PINNED:PROSE:            41
+DERIVED:BANK:            4
+HELD:STANDING:           1
+HELD:                    7
+STRUCTURAL:              10
+BOUNDARY:DUPLICATE-SITE: 6
+
+summary: 45 newly covered inside the phase-F corpus (41 pinned + 4 bank-derived), 1 held by a standing pre-r344 check, 10 structural (no measured claim), 7 held by the currency/registry laws, 6 boundary duplicate-site lines -- all six on the ROOT-README main-doc prose, outside phase F's docs/reports corpus, each with its canonical carrier named (the r345 candidate: the r325 registry extension).
+
+== per-line listing (class | page:line | disposition | holder) ==
+NARRATIVE:page-prose	reports/README:5
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Shipped at the cert32 release (`rel/v0.30.0-b70-cert32`): every default-posture ladder above is unchanged on cert32 (the release's only engine delta is the default-off fp8-KV continuation override), and the cert32-defining lane is the annex section of [`qwen3.8-27b-fp8-kv-cache-dtype.md`](qwen3.8-27b-fp8-kv-cache-dtype.md) — opt-in `ARC_FP8_CONT=1`, TTFT −23.3 % at the 131072 rung (`results/2026-12-01-p649-r299-fp8cont/` + `results/2026-12-01-p649-cert32-battery-r301/`, the fpc cell).
+
+NARRATIVE:page-prose	reports/README:109
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - **TTFT**: < 0.5 s instant · 0.5–2 s responsive · 2–5 s noticeable · 5–10 s slow · > 10 s frustrating.
+
+NARRATIVE:page-prose	reports/README:111
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Solo faces: the r287 completion bank (gold cold + warm twins) — concurrency 1, 600 output tokens, temperature 0.0 unless stated; unique per-face prompts (cold prefill). MTP lanes add the 6-point temperature sweep (r240 bank); the batteries add a t1.0 solo face per context on every config.
+
+CONFIG:test-params	reports/gemma-4-31b-fp8:26
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Test parameters: context lengths 1K–64K tokens; concurrency 1–8; 600 output tokens per request; unique seeded-random prompts (cold prefill, no prefix-cache hits); no speculative decoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0 faces.
+
+NARRATIVE:blockquote	reports/gemma-4-31b-fp8:350
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: > **Prompt-budget rule (banked).** The API server enforces prompt + max_tokens <= max_model_len — the completion budget counts — and gemma's tokenizer round-trip inflates decoded text ~1.026x. The annex faces size the server-side prompt budget as ctx - max_tokens - 64 (`p139_conc.py` v2, verify-and-trim); the boundary probes are banked in the r240c bank (`p140_probe_gm4x_probe_b131000.json` = the server stating the rule verbatim).
+
+CONFIG:methodology-bullet	reports/gemma-4-31b-fp8:455
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
+
+NARRATIVE:page-prose	reports/gemma-4-31b-kv-cache-dtype:13
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: The gemma-side answer to the question the qwen report asks ([qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache-dtype.md)): what the KV-cache dtype menu buys on the second model. Gemma's geometry sets the terms — no MTP head (every row is spec-free k0 decode), maxlen 40960, and pools roughly an order below qwen's, so high-ctx concurrency points can bank as KV_CAP rows rather than measurements. **The headline: the native MX-KV menu SERVES gemma on this image** — the r278 windowed-Triton reroute (PR #217) routes gemma's 10 hd512 full-attention layers through the windowed Triton path instead of the arc7 compiled instantiations (`mx_paged_decode` covers head_size 128/256 only), closing the r240b/r240c first-decode fatal (all 85 `gkv_m*` faces across those two banks are connection-refused artifacts with zero served requests — the historical record the fix closed). `fp8_e4m3` remains the incumbent; the packed-capacity story also rides the weights lane (`gm4x`: W4A16 + fp8 KV serves the full 128K posture). A `-` cell is a banked boot refusal, capacity cliff, or maxlen refusal — never unmeasured coverage.
+
+NARRATIVE:page-prose	reports/gemma-4-31b-kv-cache-dtype:52
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: On the r240b image (cert28) all three native MX lanes were attempted at maxlen 40960 (grid {1,2,4,8} at 1K/8K/32K + t1.0 solos) and zero faces served — every banked face the same first-decode engine refusal (head_size 512 outside the compiled D=128/256 instantiations). **Fixed in the current release**: the r278 windowed-Triton reroute (PR #217) serves gemma's hd512 full-attention layers — the r287 completion ladder measured the lanes SOLO (the dtype table above), and the r288 conc battery measured the full grids (the conc-completion gemma half; fresh boot per lane). The tables below are the r288 grids: a `-` rung is the pool's KV_CAP point (the grid ends where capacity ends), never unmeasured coverage.
+
+NARRATIVE:page-prose	reports/gemma-4-31b-kv-cache-dtype:137
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: The r240b gemma cells above run at the certified maxlen 40960. The 64K/128K steps of the ladder need maxlen 131072, where fp8 KV no longer boots on this engine (r239: one 40K session needs 5.83 GiB against a 5.64 GiB pool — est. max 120704 tokens). The native packed-KV lanes boot at the full 131072 (mxfp4-KV pool 238,497 tokens, mxk8v4-KV 162,180) — but both then fatal on the same hd512 first-decode refusal as their r240b counterparts, so every `gkv_m4x`/`gkv_mkx` face banked as zero-served refusal artifacts (superseded history — the update below carries the fix and the measured rows). The 128K capacity story that SERVES rides the weights lane: **`gm4x` — MXFP4 W4A16 weights + fp8_e4m3 KV at maxlen 131072, pool 288,972 tokens — boots and serves the full 128K posture (26/26 faces: 28.3 tok/s single-stream decode @ c131072, TTFT 175.6 s; 40.1 tok/s @ 1K)**: [gemma-4-31b-mxfp4.md](gemma-4-31b-mxfp4.md). **Update (r287 + r288)**: the hd512 refusal the r240c annex banked is FIXED by the r278 windowed-Triton reroute (PR #217) — the r287 completion ladder measured `gkv_m4` and `gkv_mk` as SOLO ladders at maxlen 131072 (the KV-dtype table above), and the r288 conc battery measured their 64K/128K conc grids (the measured rows below; a `-` rung is the pool's KV_CAP point — the grid ends where capacity ends). The r240c `gkv_m4x`/`gkv_mkx` all-dash refusal rows are superseded history (the pools they banked at boot remain real capacity facts).
+
+NARRATIVE:page-prose	reports/gemma-4-31b-kv-cache-dtype:175
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: The 128K annex above is the 4-bit story. The 8-bit lanes close their ladders one rung down: at `ARC_MAXLEN=65536` a single 64K session fits every fp8-class pool, so 64K is a measurement on the serving lanes (`gf8x64` 24.1, `gm8x64` 23.7 tok/s n1) — while 128K on these lanes is the refusal `gkv_m8x131` banks from the KV side (mxfp8 KV = fp8 bytes, the 5.83-vs-5.64 GiB class) and `gm8x` from the weights side. The native mxfp8-KV cell `gkv_m8x64` is in neither class: it boots, banks the 78,175-token pool, and then fatals at the first decode request on the same hd512 layers (both its faces banked with zero served requests — the `-` row below). Only 4-bit budgets buy the 128K pool:
+
+PROVENANCE:banks-bullet	reports/gemma-4-31b-kv-cache-dtype:281
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Banks: `results/2026-11-29-p649-r287-complete/` (r287, the completion bank: solo gold + warm twins — the solo/warm columns), `results/2026-11-30-p649-r288-conc-gemma/` (r288, the conc-completion re-measurement of this table's @c8 columns), `results/2026-11-24-p647-r240c-gemma128k/` (the conc cells it owns), r240b `results/2026-11-24-p647-r240b-conc/` (the gemma kv cells + the gf8 ladder), r240 `results/2026-11-24-p647-r240-reports/`; knob: `ARC_KVDTYPE` in `tools/serve_arc_b70.sh`. The qwen-side comparison: [qwen3.8-27b-fp8-kv-cache-dtype.md](qwen3.8-27b-fp8-kv-cache-dtype.md).
+
+CONFIG:test-params	reports/gemma-4-31b-mxfp4:26
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output tokens per request; unique seeded-random prompts (cold prefill, no prefix-cache hits); no speculative decoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0 faces.
+
+NARRATIVE:blockquote	reports/gemma-4-31b-mxfp4:389
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: > **Prompt-budget rule (banked).** The API server enforces prompt + max_tokens <= max_model_len — the completion budget counts — and gemma's tokenizer round-trip inflates decoded text ~1.026x. The annex faces size the server-side prompt budget as ctx - max_tokens - 64 (`p139_conc.py` v2, verify-and-trim); the boundary probes are banked in the r240c bank (`p140_probe_gm4x_probe_b131000.json` = the server stating the rule verbatim).
+
+CONFIG:methodology-bullet	reports/gemma-4-31b-mxfp4:496
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
+
+CONFIG:test-params	reports/gemma-4-31b-mxfp8:26
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Test parameters: context lengths 1K–64K tokens; concurrency 1–8; 600 output tokens per request; unique seeded-random prompts (cold prefill, no prefix-cache hits); no speculative decoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0 faces.
+
+NARRATIVE:blockquote	reports/gemma-4-31b-mxfp8:350
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: > **Prompt-budget rule (banked).** The API server enforces prompt + max_tokens <= max_model_len — the completion budget counts — and gemma's tokenizer round-trip inflates decoded text ~1.026x. The annex faces size the server-side prompt budget as ctx - max_tokens - 64 (`p139_conc.py` v2, verify-and-trim); the boundary probes are banked in the r240c bank (`p140_probe_gm4x_probe_b131000.json` = the server stating the rule verbatim).
+
+CONFIG:methodology-bullet	reports/gemma-4-31b-mxfp8:455
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
+
+CONFIG:model-desc	reports/qwen3.8-27b-fp8-k0:22
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27B parameters, dense hybrid-GDN) running **FP8 (fp8 checkpoint, compressed-tensors)** on **2x Intel Arc Pro B70** (32 GB each, TP2) — the MTP-off ablation of the incumbent.
+
+CONFIG:test-params	reports/qwen3.8-27b-fp8-k0:24
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output tokens per request; unique seeded-random prompts (cold prefill, no prefix-cache hits); no speculative decoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0 faces.
+
+CONFIG:methodology-bullet	reports/qwen3.8-27b-fp8-k0:397
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
+
+CONFIG:model-desc	reports/qwen3.8-27b-fp8-k3:22
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27B parameters, dense hybrid-GDN) running **FP8 (fp8 checkpoint, compressed-tensors)** on **2x Intel Arc Pro B70** (32 GB each, TP2) — the certified incumbent posture.
+
+CONFIG:test-params	reports/qwen3.8-27b-fp8-k3:24
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output tokens per request; unique seeded-random prompts (cold prefill, no prefix-cache hits); MTP k3 (probabilistic drafting); KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0 faces.
+
+CONFIG:methodology-bullet	reports/qwen3.8-27b-fp8-k3:417
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
+
+CONFIG:methodology-bullet	reports/qwen3.8-27b-fp8-k3:418
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Temperature sweep (MTP acceptance): 0.0, 0.2, 0.4, 0.6, 0.8, 1.0 at 8K context.
+
+NARRATIVE:page-prose	reports/qwen3.8-27b-fp8-kv-cache-dtype:26
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: `auto` (fp16 KV — 2 bytes/elem) refuses at the certified `max_model_len 262144`: one max-len request needs 8.73 GiB of KV against 6.78 GiB available at GMU 0.8 / TP2, so the engine raises at boot (cell `kvauto` holds the refusal log). Its rows below are measured at `max_model_len=131072` (cell `kvauto131`) — still covering the full 1K–128K report sweep; its pool (198,735) is **exactly half** the P6.37 fp8 pool (397,470/2 — the fp16 byte-doubling law made measurable; the fp8 pool column shows the current boot's pool, which moves with boot-day free memory — the halving is structural, the absolutes are per-boot). `fp8_e5m2` is the second refusal and a hard engine boundary, not a capacity one: `NotImplementedError: FlashAttention does not support fp8_e5m2 kv-cache on this device` (cell `kve5m2`) — the esimd FA2 backend ships no e5m2 KV dequant path on Xe2.
+
+NARRATIVE:page-prose	reports/qwen3.8-27b-fp8-kv-cache-dtype:28
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: The three `mxfp4`/`mxfp8`/`mxk8v4` rows are the P6.47 MX KV lane, native-certified on this image (`ARC_MXKV_NATIVE=1`; the MX postures auto-off LMC by the e2m1-V law): microscaling KV with E8M0 group scales, decoded by the native `mx_paged_decode` path. They trade a slice of decode speed for KV-token capacity per byte — the capacity table below carries the measured pools. Full lane documentation: `docs/PATCHES-arc.md` (the mx_kv family), the P6.47 record in `docs/PERFORMANCE-arc.md`.
+
+NARRATIVE:page-prose	reports/qwen3.8-27b-fp8-kv-cache-dtype:598
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: MX-KV posture law: `ARC_LMC=0` (or unset — the serve script auto-offs) on every MX lane; the r240b deaths that ran `ARC_LMC=1` are banked as the posture-confound class (re-measured LMC-free in r241). `ARC_MAXLEN` is what makes fp16-KV `auto` servable — the refusal is the capacity cliff itself. The full qwen3.8-27b-fp8-k3 invocation: [qwen3.8-27b-fp8-k3.md](qwen3.8-27b-fp8-k3.md). The gemma deltas: [gemma-4-31b-kv-cache-dtype](gemma-4-31b-kv-cache-dtype.md).
+
+CONFIG:model-desc	reports/qwen3.8-27b-mxfp4-k0:22
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27B parameters, dense hybrid-GDN) running **MXFP4 W4A16 (online, bf16 base checkpoint)** on **2x Intel Arc Pro B70** (32 GB each, TP2) — the MTP-off ablation of the MXFP4 lane.
+
+CONFIG:test-params	reports/qwen3.8-27b-mxfp4-k0:24
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output tokens per request; unique seeded-random prompts (cold prefill, no prefix-cache hits); no speculative decoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0 faces.
+
+CONFIG:methodology-bullet	reports/qwen3.8-27b-mxfp4-k0:400
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
+
+CONFIG:model-desc	reports/qwen3.8-27b-mxfp4-k3:22
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27B parameters, dense hybrid-GDN) running **MXFP4 W4A16 (online, bf16 base checkpoint)** on **2x Intel Arc Pro B70** (32 GB each, TP2) — the decode champion posture (P6.35-V winner).
+
+CONFIG:test-params	reports/qwen3.8-27b-mxfp4-k3:24
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output tokens per request; unique seeded-random prompts (cold prefill, no prefix-cache hits); MTP k3 (probabilistic drafting); KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0 faces.
+
+CONFIG:methodology-bullet	reports/qwen3.8-27b-mxfp4-k3:419
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
+
+CONFIG:methodology-bullet	reports/qwen3.8-27b-mxfp4-k3:420
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Temperature sweep (MTP acceptance): 0.0, 0.2, 0.4, 0.6, 0.8, 1.0 at 8K context.
+
+CONFIG:model-desc	reports/qwen3.8-27b-mxfp8-k0:22
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27B parameters, dense hybrid-GDN) running **MXFP8 (online, bf16 base checkpoint)** on **2x Intel Arc Pro B70** (32 GB each, TP2) — the MTP-off ablation of the MXFP8 lane.
+
+CONFIG:test-params	reports/qwen3.8-27b-mxfp8-k0:24
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output tokens per request; unique seeded-random prompts (cold prefill, no prefix-cache hits); no speculative decoding; KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0 faces.
+
+CONFIG:methodology-bullet	reports/qwen3.8-27b-mxfp8-k0:396
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
+
+CONFIG:model-desc	reports/qwen3.8-27b-mxfp8-k3:22
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: This benchmark evaluates **Qwen3.8-27B** (Qwen (Alibaba); 27B parameters, dense hybrid-GDN) running **MXFP8 (online, bf16 base checkpoint)** on **2x Intel Arc Pro B70** (32 GB each, TP2) — the online-MXFP8 lane.
+
+CONFIG:test-params	reports/qwen3.8-27b-mxfp8-k3:24
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: Test parameters: context lengths 1K–128K tokens; concurrency 1–8; 600 output tokens per request; unique seeded-random prompts (cold prefill, no prefix-cache hits); MTP k3 (probabilistic drafting); KV cache `fp8_e4m3`; temperature 0.0 with paired 1.0 faces.
+
+CONFIG:methodology-bullet	reports/qwen3.8-27b-mxfp8-k3:414
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Concurrency sweeps: 1/2/3/4/8 at contexts 1K, 8K, 32K, 64K, 128K — barrier-started simultaneous requests, 600 output tokens each, temperature 0.0, plus one temperature-1.0 solo face per context.
+
+CONFIG:methodology-bullet	reports/qwen3.8-27b-mxfp8-k3:415
+  disposition: PINNED:PROSE
+  holder: check_prose_pins (PROSE_PINS, full line)
+  text: - Temperature sweep (MTP acceptance): 0.0, 0.2, 0.4, 0.6, 0.8, 1.0 at 8K context.
+
+NARRATIVE:page-prose	reports/qwen3.8-27b-fp8-kv-cache-dtype:83
+  disposition: DERIVED:BANK
+  holder: check_kvdt_prose part 3: the b pair traces to the r299 bank's fit table (base 2.9184e-9 / launch-5 1.6140e-9); the standing internal ratio check held only ratio-from-pair (the C7 discrimination proves the pair was unverified before r344)
+  text: Prefill-quadratic fits: b 2.9184e-9 → 1.6140e-9 s/token² (ratio 0.55
+
+NARRATIVE:page-prose	reports/qwen3.8-27b-fp8-kv-cache-dtype:84
+  disposition: DERIVED:BANK
+  holder: check_kvdt_prose part 3: the MX-class band 1.47-1.53e-9 re-derives from the r296 bank's three qwen MX-KV fits (kvm4/kvm8/kvmk, min-max)
+  text: vs the MX class 1.47–1.53e-9; the linear term preserved — the r296
+
+NARRATIVE:page-prose	reports/qwen3.8-27b-fp8-kv-cache-dtype:545
+  disposition: DERIVED:BANK
+  holder: check_kvdt_prose part 1: worst relative solo delta over the contexts shared with the fp8 control (bank-ward, the generator's derivation)
+  text: *Interpretation:* TurboQuant holds solo speed within 93% of fp8 at every measured context (worst relative delta) while multiplying the KV pool up to 3.68x — the capacity table is the payoff; a line that stops before 128K is the pool cliff reached later, not sooner.
+
+NARRATIVE:page-prose	reports/qwen3.8-27b-fp8-kv-cache-dtype:563
+  disposition: DERIVED:BANK
+  holder: check_kvdt_prose part 2: the solo-speed ratio band + the KV-pool multiple band (bank-ward, the generator's derivation)
+  text: *Interpretation:* the MX lanes hold 0.42–0.89× the fp8 control's solo speed across the measured ladder — the ratio decays with context (the dequant cost grows with the cached prefix), so the menu trades a context-growing slice of speed for 0.97–1.81× the KV pool; a broken line is a banked engine-death face or the pool's KV_CAP point, never unmeasured coverage.
+
+NARRATIVE:page-prose	reports/qwen3.8-27b-fp8-kv-cache-dtype:74
+  disposition: HELD:STANDING
+  holder: the fpc re-read check (standing, pre-r344): the sentence tail 're-reads the 131072 rung at 75.36 s' re-derives from the r301 battery's banked fpc face
+  text: 75.36 s):
+
+NARRATIVE:page-prose	ROOT-README:5
+  disposition: HELD
+  holder: the release badge URL byte form -- a live check_currency anchor (ck README.md 'release-...-blue', derived from the latest tag)
+  text: [![Release](https://img.shields.io/badge/release-rel%2Fv0.30.0--b70--cert32-blue)](CHANGELOG.md)
+
+NARRATIVE:page-prose	ROOT-README:12
+  disposition: HELD
+  holder: the Certified-release anchor byte form (currency law) + the registered 'TTFT -23.3 % at 131072' form (r325 registry site) + the banked R264 gate-log form; the battery-narrative tail is hand-doc prose
+  text: - Certified release: **`rel/v0.30.0-b70-cert32`** — every gate GREEN with banked evidence: the twelve-leg battery on the cut image — the eleven inherited legs GREEN plus the fp8-KV continuation-override validation cell (its single sampled-text T1 flag classified KNOWN-CLASS on the r303 census evidence and dispositioned by the r304 amended-verdict replay: `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`) — all three MX-native KV lanes for BOTH models (qwen m8q/m4q/mkq, gemma m8g/m4g/mkg), the fp8 controls, the LMCache lane, disc faces red=0 on all 24/24 cells, and the new opt-in **fp8-KV continuation override** (`ARC_FP8_CONT=1`: TTFT −23.3 % at 131072). Release content, tag lineage, and validation legs: [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md); current state: [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
+
+NARRATIVE:page-prose	ROOT-README:13
+  disposition: HELD
+  holder: registered '-23.3 % at 131072' (r325) + the 98.29->75.42 / 75.36 / b-pair figures whose carrier is bank-ward-verified on the qwen page (fp8-cont table + fpc check + the r344 part-3 constants) + the P6.52 claim (STATUS-arc carrier); the sentence itself is hand-doc prose
+  text: - **Project status: P6.52 — every phase dispositioned, the arc at rest; the certified release is `rel/v0.30.0-b70-cert32`, whose fp8-KV prefill headroom is closed by an opt-in override.** The r296→r298 evidence arc proved the fp8-KV prefill quadratic ran 2× the MX class, all of it the in-kernel fp8 dtype path of the paged-fp8 flash walk (conversion-bound per the Xe2 no-native-FP8-dot law); the r299 **fp8-KV continuation override** closes it opt-in (`ARC_FP8_CONT=1`: the platform routes fp8-KV to `Fp8ContAttentionBackend`, which dequant-gathers the cached paged-fp8 prefix into fp16 and runs the dense-varlen flash on the r298-proven continuation shape only): TTFT **−23.3 % at 131072** (98.29 → 75.42 s, two independent boots; the cut-image fpc leg re-reads 75.36), prefill quadratic b 2.9184e-9 → 1.6140e-9 (ratio 0.55 vs the MX class); unset, decode and every default lane run the pre-override posture byte-for-byte. The MX KV-cache decode line is closed on both models (battery r280). The measured close-out and the open-channel disposition live in [`docs/STATUS-arc.md`](docs/STATUS-arc.md).
+
+NARRATIVE:page-prose	ROOT-README:149
+  disposition: HELD
+  holder: the r325 TQ TTFT-edge derivation members -11.4 -17.0 -7.8 -14.5 (registry-checked per-number at this site)
+  text: KV-cache-dtype guide: k8v4 −11.4/−17.0, 4bit −7.8/−14.5, k3v4
+
+NARRATIVE:page-prose	ROOT-README:150
+  disposition: HELD
+  holder: the r325 TQ TTFT-edge derivation members -10.3 -15.1 -7.1 -10.1 (registry-checked per-number at this site)
+  text: −10.3/−15.1, 3bit −7.1/−10.1).
+
+NARRATIVE:page-prose	ROOT-README:345
+  disposition: HELD
+  holder: registered 'TTFT -23.3 % at 131072' (r325) + the release-tag lineage (CHANGELOG/release-notes carriers); the paragraph is hand-doc prose
+  text: - **Certified releases are annotated tags** pointing at the certified `main` commit — current: `rel/v0.30.0-b70-cert32` (fork_sha 39302ee1: the r299 fp8-KV continuation override — `vllm_gaudi/xpu/patches/fp8_cont.py` + `vllm_gaudi/xpu/platform.py` routing fp8-KV to `Fp8ContAttentionBackend` ONLY under `ARC_FP8_CONT=1` (unset = the pristine wheel routing — the certified default posture); TTFT −23.3 % at 131072, prefill quadratic b ratio 0.55; the r301 twelve-leg battery on the cut image, its single fpc T1 flag classified KNOWN-CLASS on the r303 census and dispositioned by the r304 amended replay: `R264_CERT_PRECONDITION … -> CERT_CUT_ALLOWED`; evidence `results/2026-11-30-p649-r296-burst-analysis/` + `results/2026-11-30-p649-r298-kernel-probe/` + `results/2026-12-01-p649-r299-fp8cont/` + `results/2026-12-01-p649-cert32-battery-r301/` + `results/2026-12-01-p649-r303-t1census/` + `results/2026-12-01-p649-r304-amended-replay/`). The full tag lineage — every cert's content, wheel deltas, validation legs, and supersession notes — lives in [`CHANGELOG.md`](CHANGELOG.md); release summaries: [`docs/release_notes.md`](docs/release_notes.md). The Docker image embeds the fork SHA in `/etc/vllm-arc/IMAGE_MANIFEST` for A/B verification.
+
+NARRATIVE:page-prose	ROOT-README:346
+  disposition: HELD
+  holder: the evidence-count claim site -- check_currency derives the counts from the tree and verifies both claim sites every run
+  text: - **Evidence is in-tree**: every validation leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT + raw outputs) — **323 evidence dirs, 294 VERDICTs of record**, P0 through P6.52. The banks verify digest-for-digest: `tools/ar/r342_bank_digests.py` (wired into `tools/check_currency.sh`) re-derives every `SHA256SUMS` in the corpus every push — every listed line digests true or carries a frozen, drift-guarded classified exception (redaction-born, the documented post-SUMS amendment, rerun overwrites, pre-final cuts, self-listing forms), every manifest is byte-pinned with mechanical recursive-completeness enforcement, and every post-convention VERDICT bank carries a SHA256SUMS (banked `results/2026-12-03-p652-r342-bank-digests/`).
+
+NARRATIVE:page-prose	ROOT-README:3
+  disposition: STRUCTURAL
+  holder: identity title (no measured claim)
+  text: **Certified vLLM stack for `qwen3.8-27b-fp8` (dense hybrid-GDN + MTP) on dual Intel® Arc™ Pro B70 — TP2.**
+
+NARRATIVE:page-prose	ROOT-README:6
+  disposition: STRUCTURAL
+  holder: license badge (link/image structure, validate_docs)
+  text: [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
+
+NARRATIVE:page-prose	ROOT-README:7
+  disposition: STRUCTURAL
+  holder: python badge (link/image structure, validate_docs)
+  text: [![Python](https://img.shields.io/badge/python-3.12-blue)](#dependencies)
+
+NARRATIVE:page-prose	ROOT-README:8
+  disposition: STRUCTURAL
+  holder: vLLM-core badge (link/image structure, validate_docs)
+  text: [![vLLM core](https://img.shields.io/badge/vLLM-0.30.0%2Bxpu-blue)](#dependencies)
+
+NARRATIVE:page-prose	ROOT-README:10
+  disposition: STRUCTURAL
+  holder: fork-identity line (no measured claim)
+  text: A fork of [vllm-project/vllm-gaudi](https://github.com/vllm-project/vllm-gaudi) at **v0.30.0** (package name `vllm_gaudi` preserved; the Arc/XPU work lives in `vllm_gaudi/xpu/`).
+
+NARRATIVE:page-prose	ROOT-README:14
+  disposition: STRUCTURAL
+  holder: reports pointer (nav line, validate_docs link law)
+  text: - **Per-config performance reports** — [`docs/reports/`](docs/reports/README.md): every model × quantization × MTP posture (qwen3.8-27b fp8/MXFP8/MXFP4-W4A16 with k3 + no-MTP, gemma-4-31b fp8/MXFP8/MXFP4), decode speed / TTFT / prefill rate / ITL at 1K–128K context, the MTP-k3 sampling-temperature sweep, the `--kv-cache-dtype` comparison (stock set + TurboQuant presets), line charts, and the complete copyable configuration for each cell. Every patch module documented with provenance + evidence: [`docs/PATCHES-arc.md`](docs/PATCHES-arc.md).
+
+NARRATIVE:page-prose	ROOT-README:99
+  disposition: STRUCTURAL
+  holder: code-block lead-in line (no measured claim)
+  text: qwen3.8-27b-fp8, dtype `fp8_e4m3`:
+
+NARRATIVE:page-prose	ROOT-README:136
+  disposition: STRUCTURAL
+  holder: link line (validate_docs link law)
+  text: [`docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md`](docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md)):
+
+NARRATIVE:page-prose	ROOT-README:352
+  disposition: STRUCTURAL
+  holder: fork/license footer (identity, no measured claim)
+  text: Fork of [vllm-project/vllm-gaudi](https://github.com/vllm-project/vllm-gaudi) @ tag `v0.30.0` (the vLLM hardware plugin for Intel® Gaudi®). Upstream's README and docs for the base plugin: [vllm-gaudi docs](https://vllm-gaudi.readthedocs.io/en/latest/index.html). License: Apache-2.0 (see [LICENSE](LICENSE)).
+
+NARRATIVE:page-prose	reports/README:30
+  disposition: STRUCTURAL
+  holder: nav link line (no measured claim); validate_docs verifies the link target exists
+  text: - [KV-cache dtype comparison — both models + TurboQuant + capacity cliffs](qwen3.8-27b-fp8-kv-cache-dtype.md)
+
+NARRATIVE:page-prose	ROOT-README:133
+  disposition: BOUNDARY:DUPLICATE-SITE
+  holder: the pool-moves note -- a wrapped duplicate of the qkv page's pinned kvauto sentence (carrier: qwen3.8-27b-fp8-kv-cache-dtype:26, PINNED)
+  text: tracks boot-day free memory; TTFT/t1.0-agg columns are the dtype
+
+NARRATIVE:page-prose	ROOT-README:147
+  disposition: BOUNDARY:DUPLICATE-SITE
+  holder: 17.25/39.77 s -- multi-site copies at CONFIGURATION:330/:605 and PERFORMANCE:713/:868/:940; unregistered (r345 candidate)
+  text: true-default fp8 TTFT is 17.25/39.77 s — the honest TQ TTFT edge is
+
+NARRATIVE:page-prose	ROOT-README:294
+  disposition: BOUNDARY:DUPLICATE-SITE
+  holder: the FP8-AR posture figures (U8k -13 % / U64k -8.2 % / U32k -3.8 % / C32k -4.6 %) -- canonical carrier CONFIGURATION:272/:899; unregistered (r345 candidate)
+  text: - **Best TTFT / prefill — the recommended perf opt-in** — one env line in the serve block: `export CCL_SYCL_ALLREDUCE_FP8=1` (e4m3-wire allreduce on the dominant prefill ARs — every long-context TTFT face improves: U8k −13 %, U64k −8.2 %, U32k −3.8 %, C32k −4.6 % vs the no-overlay baseline; decode/spec neutral, task-level quality parity; silent no-op on images without the overlay; CONFIGURATION "Best-performance postures")
+
+NARRATIVE:page-prose	ROOT-README:302
+  disposition: BOUNDARY:DUPLICATE-SITE
+  holder: the MNBT figures (+8-13 %, KV +6.8 %) -- canonical carrier CONFIGURATION postures; unregistered (r345 candidate)
+  text: +8–13 %, KV +6.8 %, decode-neutral;
+
+NARRATIVE:page-prose	ROOT-README:307
+  disposition: BOUNDARY:DUPLICATE-SITE
+  holder: the defer figure (U64k TTFT 51.16 s) -- carriers CONFIGURATION:330 / STATUS-arc; unregistered (r345 candidate)
+  text: `LMC_DEFER_MIN_TOKENS=40960` (U64k TTFT 51.16 s, bystander p95/max
+
+NARRATIVE:page-prose	ROOT-README:309
+  disposition: BOUNDARY:DUPLICATE-SITE
+  holder: the defer regression figure (+4.2 s) -- canonical carrier CONFIGURATION; unregistered (r345 candidate)
+  text: below 40960 (32k-class prompts regress +4.2 s). Prefer
+
