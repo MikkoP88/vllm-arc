@@ -56,6 +56,7 @@ Usage: python tools/ar/r293_truthcheck.py [--reports docs/reports]
 Emits one line per check; exits 1 on any FAIL.
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -2131,6 +2132,219 @@ TMPL_RIG = "/root/build/chat_template_gemma4.jinja"
 TMPL_REPO = "<repo>/assets/chat_template_gemma4.jinja"
 
 
+def _reqlab(n):
+    """The generator's _reqlab (1 stays singular)."""
+    return "1 request" if n == 1 else "{} requests".format(n)
+
+
+# the static prose sentences pinned at the generator's own bytes (the
+# fixed strings p139_report emits verbatim on every lane page)
+STATIC_PROSE_PINS = [
+    ("*Sessions are the whole-pool bound; `--max-num-seqs 64` bounds "
+     "the running batch above it. TurboQuant dtypes multiply the pool "
+     "up to 3.68x: see the "
+     "[KV-cache dtype report](qwen3.8-27b-fp8-kv-cache-dtype.md).*"),
+    ("- The r240b 1K t0.0 face runs first after the boot warmup at a "
+     "cold spec-verify batch shape — its acceptance (2.8 tok/step) "
+     "sits below the family norm (3.8 at 8K); the 8K/32K faces are "
+     "the steady reference. Temperature comparisons are within-harness "
+     "(r240 sweep vs r240b faces, both reported)."),
+    ("- Prefill rate is the client-observed ctx/TTFT; the engine-side "
+     "device rate (P6.36 decomposition) is ~2.1–2.9k tok/s at fp8 — "
+     "the client view includes chunk drain and the decode-transition "
+     "tail."),
+]
+
+
+def _pick_n1(cd):
+    n = 1 if 1 in cd else min(cd)
+    return n, cd[n]
+
+
+def _pick_nmax(cd):
+    n = max(cd)
+    return n, cd[n]
+
+
+def _ctx_edge(conc, ctxs, field, chooser):
+    """The generator's _ctx_edge: one band edge over ctxs. chooser(cd)
+    -> (n, face) picks the edge face per rung; a scheduled rung with
+    no green face stays None (the edge breaks honestly); a rung the
+    sweep never scheduled has no point."""
+    pts, ns = [], {}
+    for c in ctxs:
+        cell_c = conc.get(c)
+        if cell_c is None:
+            continue
+        cd = {n: d for n, d in cell_c.items() if cok(d)}
+        if not cd:
+            pts.append((c, None))
+            continue
+        n, d = chooser(cd)
+        pts.append((c, d[field]))
+        ns[c] = n
+    return pts, ns
+
+
+def _solo_fill_edge(pts, faces, sfield):
+    """The generator's _solo_fill_edge: complete a band's single-request
+    edge with the solo face where the grid failed or never scheduled."""
+    out = [((c, faces[c][sfield]) if v is None and faces.get(c)
+            and faces.get(c, {}).get(sfield) else (c, v))
+           for c, v in pts]
+    have = {c for c, _ in out}
+    out += [(c, faces[c][sfield]) for c in sorted(faces)
+            if c not in have and faces.get(c)
+            and faces.get(c, {}).get(sfield)]
+    return sorted(out)
+
+
+def check_lane_prose(slug, solo, grid):
+    """The lane pages' measured PROSE (r343): the generator's three
+    face-derived sentences that live OUTSIDE every table -- the solo
+    speed span under '## Per-user generation speed', the band
+    interpretation sentence ('*Interpretation:* ... band tops ... /
+    single request streams ... / the 8K spread'), and the TTFT
+    interpretation sentence ('*Interpretation:* ... the first token
+    takes ...'), all re-derived from the same banked faces with the
+    generator's exact branch logic (the r287-era forms: the
+    n_at_last==1 degenerate variants included)."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf8") as fh:
+        text = fh.read()
+    if "Solo speed spans" not in text:
+        print("SKIP {}: no lane prose".format(slug))
+        return 0
+    bad = 0
+    # the generator's face fields, computed: decode_tps = max_tokens /
+    # decode window (the per-user table's own derivation)
+    faces = {}
+    for c, f in solo.items():
+        dw = (f.get("total_s") or 0) - (f.get("ttft_s") or 0)
+        faces[c] = {
+            "ctx": c,
+            "decode_tps": f["max_tokens"] / dw if dw > 0 else 0.0,
+            "ttft_s": f.get("ttft_s"),
+        }
+    # 1. the solo speed span (generator: the '### How fast is this?'
+    #    block that follows the per-user table)
+    lo = min(faces.values(), key=lambda f: f["decode_tps"])
+    hi = max(faces.values(), key=lambda f: f["decode_tps"])
+    worst8 = [(c, d) for c, cd in grid.items()
+              for n, d in cd.items() if n == 8 and cok(d)]
+    extra = ""
+    if worst8:
+        wc, wd = min(worst8, key=lambda x: x[1]["per_user_mean_tps"])
+        extra = ("; at concurrency 8 the floor is {:.1f} tok/s "
+                 "({}K ctx)".format(wd["per_user_mean_tps"], wc // 1024))
+    want_span = ("Solo speed spans **{:.1f}–{:.1f} tok/s** ({}K to {}K "
+                 "context){}.".format(
+                     lo["decode_tps"], hi["decode_tps"],
+                     lo["ctx"] // 1024, hi["ctx"] // 1024, extra))
+    if want_span not in text:
+        bad += fail("{}: solo-span sentence shows drift, artifacts "
+                    "say {!r}".format(slug, want_span))
+    else:
+        ok("{}: solo-span prose traces ({}–{} tok/s{})".format(
+            slug, "{:.1f}".format(lo["decode_tps"]),
+            "{:.1f}".format(hi["decode_tps"]), extra[:36]))
+    # shared derivation context: the full chart domain and the last
+    # rung (the generator's allctx/lastc over the axis expansion)
+    allctx = ctx_axis(set(faces) | set(grid))
+    if not allctx:
+        return bad
+    lastc = max(allctx)
+    fctxs = sorted(set(grid) | set(faces))
+    cctxs = sorted(grid)
+    n8k = 8192 if 8192 in cctxs else cctxs[0]
+    # 2. the band interpretation (the range chart's reading)
+    top_e, _tn = _ctx_edge(grid, fctxs, "per_user_mean_tps", _pick_n1)
+    top_e = _solo_fill_edge(top_e, faces, "decode_tps")
+    bot_e, bn = _ctx_edge(grid, fctxs, "per_user_mean_tps", _pick_nmax)
+    s_top = next((v for c, v in top_e if c == lastc), None)
+    s_bot = next((v for c, v in bot_e if c == lastc), None)
+    n_at_last = bn.get(lastc)
+    s8t = next((v for c, v in top_e if c == n8k), None)
+    s8b = next((v for c, v in bot_e if c == n8k), None)
+    bits = []
+    if (s_top is not None and s_bot is not None and s_top > 0
+            and n_at_last):
+        if n_at_last == 1:
+            bits.append("at {}K a single request streams {:.1f} tok/s — "
+                        "the conc grid at this rung measured "
+                        "single-request faces only".format(
+                            lastc // 1024, s_top))
+        else:
+            bits.append("at {}K the band tops at {:.1f} tok/s for "
+                        "a single request while {} share down "
+                        "to {:.1f} tok/s ({:.0f}% of the band "
+                        "top)".format(
+                            lastc // 1024, s_top, _reqlab(n_at_last),
+                            s_bot, 100 * s_bot / s_top))
+    if s8t is not None and s8b is not None and s8t > 0 and n8k != lastc:
+        bits.append("at {}K the spread is {:.1f}-{:.1f} tok/s".format(
+            n8k // 1024, s8b, s8t))
+    if bits:
+        want_band = ("*Interpretation:* {} — every concurrency you "
+                     "deploy lands between the band edges; the bands "
+                     "below classify the streaming feel.".format(
+                         "; ".join(bits)))
+        if want_band not in text:
+            bad += fail("{}: band-interpretation sentence shows drift, "
+                        "artifacts say {!r}".format(slug, want_band))
+        else:
+            ok("{}: band-interpretation prose traces ({} "
+               "bit(s))".format(slug, len(bits)))
+    # 3. the TTFT interpretation (the TTFT range chart's reading)
+    tb_e, _tbn = _ctx_edge(grid, fctxs, "ttft_mean_s", _pick_n1)
+    tb_e = _solo_fill_edge(tb_e, faces, "ttft_s")
+    tt_e, ttn = _ctx_edge(grid, fctxs, "ttft_max_s", _pick_nmax)
+    w1 = next((v for c, v in tb_e if c == lastc), None)
+    wx = next((v for c, v in tt_e if c == lastc), None)
+    wn_at_last = ttn.get(lastc)
+    if w1 is not None and wx is not None and wx > 0 and wn_at_last:
+        if wn_at_last == 1:
+            want_ttft = ("*Interpretation:* at {}K the first token "
+                         "takes {} for a single request — the conc "
+                         "grid at this rung measured single-request "
+                         "faces only; the sharing cost the capacity "
+                         "tables price below is priced at the lower "
+                         "rungs.".format(lastc // 1024, ttft_str(w1)))
+        else:
+            want_ttft = ("*Interpretation:* at {}K the first token "
+                         "takes {} for a single request but up to {} "
+                         "for the worst user under {} — {:.0f}% of "
+                         "the loaded wait is queue+prefill stagger, "
+                         "the sharing cost the capacity tables price "
+                         "below.".format(
+                             lastc // 1024, ttft_str(w1), ttft_str(wx),
+                             _reqlab(wn_at_last), 100 * (wx - w1) / wx))
+        if want_ttft not in text:
+            bad += fail("{}: TTFT-interpretation sentence shows drift, "
+                        "artifacts say {!r}".format(slug, want_ttft))
+        else:
+            ok("{}: TTFT-interpretation prose traces".format(slug))
+    # 4. the static generator bytes (the pinned-constants class,
+    #    r341's legend-pinning form): the pool note + the two Notes
+    #    bullets -- fixed strings the generator emits verbatim on
+    #    every lane page (their numbers -- 3.68x, 2.8 tok/step,
+    #    3.8 at 8K, ~2.1-2.9k tok/s -- are static prose, not
+    #    per-page face derivations)
+    npin = 0
+    for pin in STATIC_PROSE_PINS:
+        if pin not in text:
+            bad += fail("{}: static prose sentence absent or edited "
+                        "(pinned generator bytes): {!r}".format(
+                        slug, pin[:64]))
+        else:
+            npin += 1
+    if npin:
+        ok("{}: static prose pins hold ({} sentences)".format(
+            slug, npin))
+    return bad
+
+
+
 def leg_env_of(banks, cell):
     """(image, tokens) from the first footer bank holding the cell's
     leg_env.txt -- the env=[...] assignment list, template-mapped to
@@ -2260,6 +2474,66 @@ def check_invocation(slug, banks, text):
     return bad
 
 
+# the lane pages' structural skeleton (r343): every heading and
+# image-caption line, byte-pinned as one digest per page. A drifted
+# section heading SILENTLY SKIPs its dependent checks (proven live:
+# '### Inter-token latency' edited to '### Inter token latency' ->
+# 'SKIP ... no ITL section' with the instrument still green), and no
+# standing check holds the caption bytes at all. The digest is the
+# r342 manifest law: a dropped/added/edited skeleton line is drift
+# even when every survivor verifies. Re-freeze consciously on a
+# legitimate regen (the notes lines list the frozen counts).
+PAGE_SKELETON = {
+    "qwen3.8-27b-fp8-k0": (64,
+     "0a33d33cb68b5a5fca19596d9848cd3bbbd7eb4adb3d1b67f98420e9d839c467"),
+    "qwen3.8-27b-fp8-k3": (67,
+     "721ad2d3f3334d680a7ee5a4d8655431f386218355bb55604c08c36a7fea8cdb"),
+    "qwen3.8-27b-mxfp4-k0": (64,
+     "fbadeb4acb65bd8d5522ee6473cec222a03a0c60eba6228b1efb24bc37baa965"),
+    "qwen3.8-27b-mxfp4-k3": (67,
+     "f874493b5de900c37c5446eb4d720e20c3b3a64decbb2715e7ac4d9b69547b25"),
+    "qwen3.8-27b-mxfp8-k0": (64,
+     "88279af9b923334f5172567bf840d06fb3f74ec1e64049f40b949313897b9d68"),
+    "qwen3.8-27b-mxfp8-k3": (67,
+     "83781be908f0430241fa55e4a9601dbd748c095fadf324a55d4ee850cb92ad29"),
+    "gemma-4-31b-fp8": (75,
+     "a60a010d740eb55e070848c56df530ecb5815a3116601cf43dd11e3d47d49254"),
+    "gemma-4-31b-mxfp8": (75,
+     "1a24b5ff438371598693e149fcb048c5175f0219ebce43d0bc8bd6f0a0483439"),
+    "gemma-4-31b-mxfp4": (77,
+     "1fd1ac90269c55d23d086ced4ffd4421f7c842bb1e1bf69cbb67071c94257aa0"),
+}
+
+
+def check_page_skeleton(slug, text):
+    """Pin the page's heading+caption skeleton (the frozen digest
+    above); fires on any structural drift with the page named. The
+    line-count prints alongside the digest so a count-only change
+    (a heading added/removed) is diagnosable from the failure alone."""
+    if slug not in PAGE_SKELETON:
+        return 0
+    in_f = False
+    sk = []
+    for ln in text.splitlines():
+        st = ln.strip()
+        if st.startswith("```"):
+            in_f = not in_f
+            continue
+        if in_f:
+            continue
+        if st.startswith("#") or st.startswith("![") or st.startswith("<i>"):
+            sk.append(st)
+    want_n, want_h = PAGE_SKELETON[slug]
+    h = hashlib.sha256("\n".join(sk).encode("utf-8")).hexdigest()
+    if len(sk) != want_n or h != want_h:
+        return fail("{}: structural skeleton drifted ({} lines, digest "
+                    "{}...; pinned {} lines, {}...)".format(
+                        slug, len(sk), h[:16], want_n, want_h[:16]))
+    ok("{}: structural skeleton pinned ({} heading/caption lines)".format(
+        slug, want_n))
+    return 0
+
+
 def check_report(slug, cell):
     path = os.path.join(ROOT, REPORTS, slug + ".md")
     if not os.path.isfile(path):
@@ -2268,6 +2542,10 @@ def check_report(slug, cell):
         text = fh.read()
     banks = parse_banks_footer(text)
     bad = 0
+    # the structural skeleton pin (r343: headings + captions, the
+    # silent-SKIP class -- runs before the section-regex checks so a
+    # drifted heading cannot quietly zero them)
+    bad += check_page_skeleton(slug, text)
     missing = [b for b in banks if not os.path.isdir(os.path.join(ROOT, b))]
     if missing:
         bad += fail("{}: footer names missing banks {}".format(
@@ -2354,6 +2632,10 @@ def check_report(slug, cell):
     bad += check_tech_tables(slug, cell, solo, grid)
     # the ITL prose span (itl_agg over the green n1 faces)
     bad += check_itl_span(slug, cell, grid)
+    # the measured lane prose (r343: the solo span + the band and TTFT
+    # interpretation sentences -- every face-derived sentence that
+    # lives outside a table)
+    bad += check_lane_prose(slug, solo, grid)
     # the validated-invocation blocks (config-parity byte-diff: env
     # tokens vs leg_env.txt, image, exec flags vs posture.txt)
     bad += check_invocation(slug, banks, text)
