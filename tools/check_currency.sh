@@ -629,6 +629,24 @@ for h in "| Config | 1K | 8K | 32K | 64K | 128K |" \
     fail=1
   fi
 done
+# --- r338: the two summary tables ARE the @ c8 bar charts' carrier
+# (the bars sentence names their columns); a regen that drops or
+# rewords a summary header would strand every bar label's provenance
+# prose while law (c) still passes (it checks cells, not headers).
+# Both header rows pinned byte-exact -- the qwen form and the gemma
+# form (qwen + " 128K annex |").
+r338_hdr="| Report | Precision | MTP | Peak decode (solo) | Per-user @ c8, 8K | Agg @ c8, 8K | Tokens/hr @ c8 | TTFT max @ c8 (s) | Chat capacity (8K) | Outcome |"
+# -x: WHOLE-line match -- the gemma header line is the qwen form + a
+# suffix, so a plain substring grep would stay green when only the
+# qwen header is gone (the r337 C2 collision class, fixed pre-run)
+if ! grep -qx -F "$r338_hdr" "$r336_rdme" 2>/dev/null; then
+  echo "HIT [currency] r338: $r336_rdme: summary-table header absent (qwen form): $r338_hdr"
+  fail=1
+fi
+if ! grep -qx -F "$r338_hdr 128K annex |" "$r336_rdme" 2>/dev/null; then
+  echo "HIT [currency] r338: $r336_rdme: summary-table header absent (gemma form): $r338_hdr 128K annex |"
+  fail=1
+fi
 r337_walk=$(printf '%s\n%s\n' "$r336_pages" "$r336_rdme")
 while IFS= read -r m; do
   while IFS= read -r h; do

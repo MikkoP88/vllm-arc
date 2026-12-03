@@ -1,0 +1,19 @@
+=== r293_truthcheck (13 reports incl. the r338 summary traces) ===
+ok   README gemma-4-31b ttft ladder traces (3 rows x 4 rungs)
+ok   README qwen3.8-27b summary table traces (6 rows; Chat capacity is the by-design untraced recommendation col)
+ok   README gemma-4-31b summary table traces (3 rows; Chat capacity is the by-design untraced recommendation col)
+R293_TRUTHCHECK_OK: 13 reports, every traced value re-derives from the banked artifacts
+
+=== r318_reverify ===
+
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts
+
+=== r319_form_census ===
+
+TOTAL_KINDS=3
+
+=== validate_docs ===
+== validate_docs: 0 error(s), 0 advisory(ies) across 29 fork docs
+
+=== ruff (the edited tools) ===
+All checks passed!

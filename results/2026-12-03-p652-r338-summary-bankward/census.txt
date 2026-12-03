@@ -1,0 +1,32 @@
+# r338 census: the README summary tables' cell-coverage pre vs post
+# pre-r338: the r293 at HEAD traces ZERO of these cells (its README
+# coverage is the four r337 ladder tables only); post-r338: every
+# cell class below marked traced is re-derived by check_readme_summary
+
+== qwen3.8-27b summary table: 6 rows x 10 cols = 60 cells
+  col  0 Report(link)           x6  traced (pinned-config)
+  col  1 Precision              x6  traced (pinned-config)
+  col  2 MTP                    x6  traced (pinned-config)
+  col  3 Peak decode (solo)     x6  traced (measured)
+  col  4 Per-user @ c8          x6  traced (measured)
+  col  5 Agg @ c8               x6  traced (measured)
+  col  6 Tokens/hr @ c8         x6  traced (derived-from-measured)
+  col  7 TTFT max @ c8          x6  traced (measured)
+  col  8 Chat capacity (8K)     x6  UNTRACED (by design: the uc_verdict recommendation)
+  col  9 Outcome                x6  traced (artifact(outcome.txt))
+
+== gemma-4-31b summary table: 3 rows x 11 cols = 33 cells
+  col  0 Report(link)           x3  traced (pinned-config)
+  col  1 Precision              x3  traced (pinned-config)
+  col  2 MTP                    x3  traced (pinned-config)
+  col  3 Peak decode (solo)     x3  traced (measured)
+  col  4 Per-user @ c8          x3  traced (measured)
+  col  5 Agg @ c8               x3  traced (measured)
+  col  6 Tokens/hr @ c8         x3  traced (derived-from-measured)
+  col  7 TTFT max @ c8          x3  traced (measured)
+  col  8 Chat capacity (8K)     x3  UNTRACED (by design: the uc_verdict recommendation)
+  col  9 Outcome                x3  traced (artifact(outcome.txt))
+  col 10 128K annex             x3  traced (measured+pool / artifact)
+
+TOTAL cells: 93 ; traced post-r338: 84 ; untraced by design: 9 (Chat capacity, the uc_verdict recommendation whose own carrier is each lane page's capacity tables)
+pre-r338 traced: 0 (the r293 at HEAD holds no summary check -- git show HEAD:tools/ar/r293_truthcheck.py | grep -c check_readme_summary = 0)
