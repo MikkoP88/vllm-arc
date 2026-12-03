@@ -285,6 +285,30 @@ def itl_median(d):
     return p50s[len(p50s) // 2] if p50s else None
 
 
+def itl_p90(d):
+    """The generator's itl_agg p90: the worst user's p90 over the same
+    p50-present error-free request set (None-safe; the caller prints
+    the literal 'nan' cell when absent, exactly as the generator's
+    ia.get('p90', nan) does)."""
+    rs = [r for r in d.get("requests", [])
+          if r.get("itl_ms_p50") is not None and not r.get("error")]
+    if not rs:
+        return None
+    return max(r["itl_ms_p90"] for r in rs)
+
+
+def conc_face_count(banks, cell, ctx):
+    """The generator's conc_face_count: every banked conc face JSON for
+    (cell, ctx) across ALL footer banks, every temperature -- the
+    refusal census's count, not the t0.0-only rung count."""
+    n = 0
+    for b in banks:
+        n += len(glob.glob(os.path.join(
+            ROOT, b, cell,
+            "p139_conc_{}_c{}_n*.json".format(cell, ctx))))
+    return n
+
+
 def parse_md_table(text, header_prefix):
     """Rows of the first markdown table whose header starts with
     header_prefix: list of cell-lists (data rows only)."""
@@ -697,6 +721,186 @@ def check_tq_table(banks, slug):
                                               got.get(k), v))
     ok("{}: TQ preset table traces ({} rows)".format(slug, nrow))
     return bad
+
+
+# the per-preset concurrency grids on the KV-dtype pages (r340): the
+# r290 TQ battery's four presets (banked rung set each) + the MX KV
+# lanes (the fixed ladder: qwen 1K..128K, gemma 1K..32K)
+KV_TQ_PRESETS = [("turboquant_k8v4", "tq_k8v4"),
+                 ("turboquant_4bit_nc", "tq_4bit"),
+                 ("turboquant_k3v4_nc", "tq_k3v4"),
+                 ("turboquant_3bit_nc", "tq_3bit")]
+KV_MX_Q = [("mxfp4", "kvm4"), ("mxfp8", "kvm8"), ("mxk8v4", "kvmk")]
+KV_MX_G = [("mxfp4", "gkv_m4"), ("mxfp8", "gkv_m8"), ("mxk8v4", "gkv_mk")]
+KV_CONC_8COL = ("| Conc | TTFT mean (s) | TTFT max (s) | Per-user mean | "
+                "Per-user worst | Aggregate (tok/s) | Scaling eff. | "
+                "ITL p90 max (ms) |")
+# the refusal-summary Outcome cell = the generator's refusal_note cut at
+# the first ':' (the CURRENT-era notes). Both branches are unexercised on
+# the shipped corpus (every MX pair serves post-r278); a future all-dead
+# pair regen that re-words the note makes this pin fail loud -- the
+# intended drift gate, disclosed in the r340 VERDICT.
+KV_QWEN_REFUSED_SHORT = ("all-dead pair (renders only from the r240b bank, "
+                         "never the r241 LMC-free re-measurement which "
+                         "served 68/68 faces clean)")
+KV_GEMMA_REFUSED_SHORT = "zero-served pair"
+
+
+def _kvdt_conc_rows(ng):
+    """The generator's per-preset row set for one (cell, ctx) rung map
+    ({n: face}, t0.0, owner bank): dead faces as in-place dash rows,
+    scaling against the n1 base's RAW agg, ITL p90 via the itl_agg
+    mirror ('nan' when the face holds no p50-present requests)."""
+    base = ng.get(1)
+    base_agg = base["agg_tps_wall"] if cok(base) else None
+    rows = []
+    for n in sorted(ng):
+        d = ng[n]
+        if not cok(d):
+            rows.append([str(n), "-", "-"] + ["-"] * 5)
+            continue
+        ip = itl_p90(d)
+        rows.append([str(n), ttft_str(d["ttft_mean_s"]),
+                     ttft_str(d["ttft_max_s"]),
+                     "{:.1f}".format(d["per_user_mean_tps"]),
+                     "{:.1f}".format(d["per_user_min_tps"]),
+                     "{:.0f}".format(d["agg_tps_wall"]),
+                     ("%.0f%%" % (100 * d["agg_tps_wall"] / (n * base_agg))
+                      if base_agg else "-"),
+                     "{:.1f}".format(ip) if ip is not None else "nan"])
+    return rows
+
+
+def check_kvdt_conc(slug, tq_lanes, mx_lanes, mx_ctxs, mx_model,
+                    refused_short):
+    """The per-preset concurrency grids (r340): every '### `{lab}`'
+    detail table on the KV-dtype pages re-derived row-by-row from the
+    owner bank's faces -- the TQ battery's four presets (a heading per
+    banked rung) and the MX KV lanes (the fixed ladder, one heading per
+    rung with banked faces; an all-dead MX pair renders into the
+    refusal-summary table instead, its row re-derived with the face
+    count). The biggest untraced measured class of the r340 census."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf8") as fh:
+        text = fh.read()
+    banks = parse_banks_footer(text)
+    tq_set = set(tq_lanes)
+    bad = ntab = 0
+    refused = []
+    for lab, cell in tq_lanes + mx_lanes:
+        grid = conc_grid(banks, cell)
+        ctxs = sorted(grid) if (lab, cell) in tq_set else mx_ctxs
+        for cv in ctxs:
+            ng = grid.get(cv, {})
+            if not ng:
+                continue
+            if ((lab, cell) not in tq_set and
+                    not any(cok(ng[n]) for n in ng)):
+                refused.append((lab, cv, conc_face_count(banks, cell, cv)))
+                continue
+            heading = ("### `{}` — {}K context".format(lab, cv // 1024)
+                       if (lab, cell) in tq_set else
+                       "### `{}` — {} — {}K context".format(
+                           lab, mx_model, cv // 1024))
+            hm = re.search(re.escape(heading) + r"\n", text)
+            if hm is None:
+                bad += fail("{}: preset table heading {!r} absent".format(
+                    slug, heading))
+                continue
+            rows = parse_md_table(text[hm.end():], KV_CONC_8COL)
+            exp = _kvdt_conc_rows(ng)
+            if rows is None or rows != exp:
+                first = next((i for i, (g, e) in enumerate(
+                    zip(rows or [], exp or [])) if g != e), None)
+                bad += fail("{}: {} c{} conc table row {} shows {!r}, "
+                            "artifacts say {!r}".format(
+                                slug, lab, cv, first,
+                                (rows or [None])[first]
+                                if first is not None else rows,
+                                (exp or [None])[first]
+                                if first is not None else exp))
+            else:
+                ntab += 1
+    if refused:
+        rm = re.search(r"### Lane/ctx pairs with banked faces but zero "
+                       r"served requests", text)
+        rrows = parse_md_table(
+            text[rm.end():] if rm else "",
+            "| Lane | Context (K) | Banked faces | Outcome |")
+        exp = [[lab, str(cv // 1024), str(cnt), refused_short]
+               for lab, cv, cnt in refused]
+        if rrows != exp:
+            bad += fail("{}: refusal table shows {!r}, artifacts say "
+                        "{!r}".format(slug, rrows, exp))
+        else:
+            ntab += 1
+    ok("{}: preset conc tables trace ({} tables; the page's remaining "
+       "untraced class is config/constants -- the r341 scope)".format(
+           slug, ntab))
+    return bad
+
+
+# the gemma 64K closure table (r340): the 8-bit lanes' 64K
+# measurements + the two refusal forms (the vacuous-CONC_OK re-audit
+# and the 128K boot refusal)
+KV_64K_ROWS = [("fp8_e4m3 (gf8x64)", "gf8x64", 65536),
+               ("mxfp8 weights (gm8x64)", "gm8x64", 65536),
+               ("mxfp8 KV (gkv_m8x64)", "gkv_m8x64", 65536),
+               ("mxfp8 KV @128K (gkv_m8x131)", "gkv_m8x131", 131072)]
+
+
+def check_kvdt_64k(slug):
+    """The gemma '64K closure' table: per-lane the n1 t0.0 face (TTFT /
+    decode / ITL p50) + the t1.0 twin + the outcome record; the
+    refused forms mirror the generator's branches exactly (the 128K
+    'refused' row; the 'decode-refused' row carrying the re-audited
+    vacuous CONC_OK with the face count)."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf8") as fh:
+        text = fh.read()
+    hm = re.search(r"### The 64K closure", text)
+    if hm is None:
+        return fail("{}: 64K closure heading absent".format(slug))
+    banks = parse_banks_footer(text)
+    rows = parse_md_table(text[hm.end():],
+                          "| Lane (cell) | TTFT n1 (s) |")
+    if rows is None:
+        return fail("{}: 64K closure table missing".format(slug))
+    exp = []
+    for lab, cell, cv in KV_64K_ROWS:
+        oc = _outcome_txt(banks, cell)
+        ng = conc_grid(banks, cell).get(cv, {})
+        d = ng.get(1)
+        if not cok(d):
+            nbc = conc_face_count(banks, cell, cv)
+            if cv == 131072:
+                exp.append([lab, "refused", "-", "-", "-", oc])
+            elif nbc:
+                exp.append([lab, "decode-refused", "-", "-", "-",
+                             "{} (vacuous — 0/{} faces served)".format(
+                                 oc, nbc)])
+            else:
+                exp.append([lab, "-", "-", "-", "-", oc])
+            continue
+        d1 = conc_t1_solos(banks, cell, [cv]).get(cv)
+        ip = itl_median(d)
+        exp.append([lab, ttft_str(d["ttft_mean_s"]),
+                    "{:.1f}".format(d["per_user_mean_tps"]),
+                    "{:.1f}".format(ip) if ip is not None else "nan",
+                    ("{:.1f}".format(d1["per_user_mean_tps"])
+                     if cok(d1) else "-"), oc])
+    if rows != exp:
+        first = next((i for i, (g, e) in enumerate(zip(rows, exp))
+                      if g != e), None)
+        return fail("{}: 64K closure row {} shows {!r}, artifacts say "
+                    "{!r}".format(
+                        slug, first,
+                        rows[first] if first is not None else rows,
+                        exp[first] if first is not None else exp))
+    ok("{}: 64K closure table traces ({} rows)".format(slug, len(exp)))
+    return 0
+
+
 
 
 def parse_user_table(text):
@@ -1663,6 +1867,63 @@ def check_exec_summary(slug, banks, cell, solo, tfaces, grid, t1,
     return bad
 
 
+def check_sys_tp(slug, grid):
+    """The '## System throughput' highlight table (the agg-ctx chart's
+    carrier, r340): the peak row (the max agg over every green conc
+    face, tuple-max on (agg, ctx, n)) plus the saturated-burst rows
+    (8K/32K/128K x n4/n8, present-when-green), every cell the
+    generator's own derivation re-derived from the same faces -- the
+    last untraced measured table class on the lane pages (the r338
+    census's coverage defect, found by the r340 table census). Also
+    the tokens/hour prose line (fmt_hourly on the RAW peak)."""
+    path = os.path.join(ROOT, REPORTS, slug + ".md")
+    with open(path, encoding="utf8") as fh:
+        text = fh.read()
+    hm = re.search(r"## System throughput", text)
+    if not hm:
+        return 0
+    peaks = [(d["agg_tps_wall"], c, n) for c, ng in grid.items()
+             for n, d in ng.items() if cok(d)]
+    bad = 0
+    if not peaks:
+        return 0
+    pagg, pc, pn = max(peaks)
+    rows = parse_md_table(text[hm.end():],
+                         "| Condition | Aggregate throughput |")
+    if rows is None:
+        return fail("{}: no System throughput table".format(slug))
+    exp = [["Peak ({}K, {} req)".format(pc // 1024, pn),
+            "{:.0f} tok/s".format(pagg)]]
+    for c in (8192, 32768, 131072):
+        for n in (4, 8):
+            d = grid.get(c, {}).get(n)
+            if cok(d):
+                exp.append(["{}K ctx, {} req".format(c // 1024, n),
+                            "{:.0f} tok/s".format(d["agg_tps_wall"])])
+    if rows != exp:
+        first = next((i for i, (g, e) in enumerate(zip(rows, exp))
+                      if g != e), None)
+        bad += fail("{}: system-throughput row {} shows {!r}, "
+                    "artifacts say {!r}".format(
+                        slug, first,
+                        rows[first] if first is not None else rows,
+                        exp[first] if first is not None else exp))
+    else:
+        ok("{}: system-throughput table traces ({} rows)".format(
+            slug, len(exp)))
+    prose = ("At the peak point this configuration produces "
+             "approximately **{}** — the number that matters for batch "
+             "workloads (document processing, synthetic-data generation, "
+             "offline analysis).").format(fmt_hourly(pagg))
+    if prose not in text[hm.end():]:
+        bad += fail("{}: tokens/hour prose {!r} absent or drifted".format(
+            slug, prose))
+    else:
+        ok("{}: tokens/hour prose traces ({})".format(
+            slug, fmt_hourly(pagg)))
+    return bad
+
+
 def check_tech_tables(slug, cell, solo, grid):
     """The '## Technical analysis' prose tables: the queue+prefill
     decomposition table (added wait = ttft_mean(n) - ttft_mean(1) at
@@ -2086,6 +2347,9 @@ def check_report(slug, cell):
     # the executive summary + use-case guidance tables
     bad += check_exec_summary(slug, banks, cell, solo, tfaces, grid, t1,
                               warm)
+    # the System throughput highlight table + the tokens/hour prose
+    # (r340: the agg-ctx chart's own carrier, bank-ward traced)
+    bad += check_sys_tp(slug, grid)
     # the technical-analysis prose tables
     bad += check_tech_tables(slug, cell, solo, grid)
     # the ITL prose span (itl_agg over the green n1 faces)
@@ -2453,6 +2717,15 @@ def main():
     with open(qk, encoding="utf-8") as fh:
         bad += check_tq_table(parse_banks_footer(fh.read()),
                               "qwen3.8-27b-fp8-kv-cache-dtype")
+    # the per-preset concurrency grids (r340) + the gemma 64K closure
+    bad += check_kvdt_conc("qwen3.8-27b-fp8-kv-cache-dtype",
+                           KV_TQ_PRESETS, KV_MX_Q,
+                           (1024, 8192, 32768, 65536, 131072),
+                           "qwen fp8 k3", KV_QWEN_REFUSED_SHORT)
+    bad += check_kvdt_conc("gemma-4-31b-kv-cache-dtype", [],
+                           KV_MX_G, (1024, 8192, 32768),
+                           "gemma online-fp8", KV_GEMMA_REFUSED_SHORT)
+    bad += check_kvdt_64k("gemma-4-31b-kv-cache-dtype")
     # the r337 README leaderboard ladders (the index page's own tables)
     bad += check_readme_ladders()
     checked += 1

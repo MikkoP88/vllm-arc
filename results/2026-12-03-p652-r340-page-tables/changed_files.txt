@@ -1,0 +1,27 @@
+git status at the final tree (the r340 changes):
+ M CHANGELOG.md
+ M README.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/ar/r293_truthcheck.py
+?? results/2026-12-03-p652-r340-page-tables/
+
+diffstat vs HEAD (tracked):
+ CHANGELOG.md                      |  63 ++++++++-
+ README.md                         |   2 +-
+ docs/TESTING-arc.md               |   2 +-
+ docs/history/MIGRATION_HISTORY.md |   2 +-
+ docs/history/STATUS_HISTORY.md    |   2 +-
+ docs/history/TESTING_HISTORY.md   |   2 +-
+ tools/ar/r293_truthcheck.py       | 273 ++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 339 insertions(+), 7 deletions(-)
+
+bank contents:
+SHA256SUMS
+VERDICT.md
+census.txt
+changed_files.txt
+controls.txt
+instruments.txt

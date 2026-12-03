@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror (r308–r339) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace (r308–r340) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -355,6 +355,62 @@ own PR, bank, and VERDICT:
   Zero corpus bytes (one tool + records; law (g) already pins
   both summary headers; no oracle legs when the generator is
   untouched). `results/2026-12-03-p652-r339-capacity-mirror/`
+- **r340** — the data-page table census + the measured-class
+  bank-ward trace: the r339 landing claim ("the bank → table → chart
+  chain holds at every link on every walked page") audited at the
+  TABLE level and found overreached — the r293 coverage was
+  page-keyed, and a mechanical census of every markdown table on the
+  11 data pages (250 total) against the instrument's actual parse
+  keys found 78 with ZERO bank-ward trace (PRE 172/78): the 44
+  per-preset concurrency grids (20 TQ + 15 MX on the qwen kv page,
+  9 MX on the gemma kv page — the very grids the r336/r337 carrying
+  tables were built from), the 9 System-throughput Condition tables
+  + their tokens/hour prose, and the gemma 64K closure. Closed with
+  three instrument families — `check_kvdt_conc` (the `_mx_conc_lines`
+  mirror: the cok face filter, the base ng[1] scaling denominator,
+  the 8-column row incl. the ITL p90, the refusal branch with the
+  all-temps `conc_face_count`, byte-exact heading anchors),
+  `check_kvdt_64k` (the closure's branch order: 'refused' at 131072,
+  'decode-refused' + the vacuous count, the plain dash row), and
+  `check_sys_tp` (the Condition rows + the tokens/hour prose derived
+  from the RAW peak aggregate, never the rounded cell) — plus the
+  two primitives `itl_p90` / `conc_face_count` and the bank-scope
+  soundness proof (the footer's banks[0] holds zero conc faces for
+  every preset cell, so the full-footer owner ≡ the generator's
+  scoped `cell_owner`). All 54 tables trace FIRST-RUN (no drift —
+  coverage, not corruption), census POST 226/24, the 24-residue
+  classified mechanically as exactly the config/constants class
+  (18 legends + 2 Category menus + 2 capacity cliffs + 2 config
+  deltas — the r341 scope). Seven controls machine-captured: C1 a
+  TQ measured cell fires naming lab+ctx+row; C2 a Condition Peak
+  cell (179 → 182 tok/s) fires WHILE the standing gate stays CLEAN
+  on the tampered tree — the agg-ctx chart's '179' label
+  double-traces through the sweep table's own 179 cell, the r337 C4
+  carrier-collision class observed live at the gate (the capture
+  banked — law (c) is structurally blind to a drifted cell whenever
+  another same-page cell carries the same value); **C2b the
+  DISCRIMINATING raw-vs-rounded prose tamper (645.83 → 644.40 K =
+  exactly 179×3600 — only the raw-agg derivation distinguishes
+  them; fires quoting the raw-derived prose, proving the
+  derivation, not assuming it)**; C3 the min-into-mean
+  column-mapping trap value fires; C4 the t0.0-only face-count trap
+  value fires (the all-temps count proven); C5 the
+  missing-128K-branch trap value fires; C6 a renamed heading fires
+  the heading-absent branch. Every tamper verified on disk before
+  its run, every restore sha-identical, clean-state re-proof of
+  r293 AND the gate RC 0, R340_CONTROLS_OK; the rev-1/rev-2
+  incidents recorded honestly (the C6 signature pre-run catch, the
+  C2b capture-sig mis-frame — a capture defect, not an instrument
+  defect — the C2 co-fire expectation corrected to the documented
+  blind-spot finding, and the perl `\Q..\E` @-interpolation trap: a
+  bare '@128K' is silently swallowed as an empty array, no match,
+  no error, replaced with the binary python tamper helper for
+  rev-3); the unexercised refusal/dash/nan branches disclosed in
+  the VERDICT; the census's own rev-1 catch recorded (the dropped
+  KV-pool key putting 9 traced tables in the residue, corrected
+  before any number was quoted). Zero corpus bytes (one tool +
+  records; the bank-ward trace IS the gate, running standing in
+  r293). `results/2026-12-03-p652-r340-page-tables/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -371,7 +427,10 @@ leaderboard charts included (r337), and every summary/ladder
 table cell on the walked pages re-deriving bank-ward through
 the truth instrument (r338), the Chat-capacity recommendation
 cells included via the verdict mirror (r339 — 93/93, no
-by-design exceptions).
+by-design exceptions), and every measured table on the data
+pages included via the per-preset/Condition/closure mirrors
+(r340 — 226/250 tables traced, the residue exactly the
+config/constants class).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 
