@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace (r308–r340) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure (r308–r341) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -411,6 +411,51 @@ own PR, bank, and VERDICT:
   before any number was quoted). Zero corpus bytes (one tool +
   records; the bank-ward trace IS the gate, running standing in
   r293). `results/2026-12-03-p652-r340-page-tables/`
+- **r341** — the config/constants closure + the METHODOLOGY page:
+  the r340 residue traced and the table census closed at 260/260.
+  The 24-table data-page residue (18 UX band legends, 2 dtype
+  Category menus, 2 capacity cliffs, 2 config-delta tables) plus a
+  discovery — METHODOLOGY.md, the one walked page (linked from the
+  README's Cross-cutting section) holding 4 tables with ZERO r293
+  coverage (the r340 census walked the 11 data pages only;
+  docs/reports holds exactly 13 files) — 28 tables, all tracing
+  FIRST-RUN (coverage, not corruption, the fourth consecutive leg):
+  the capacity cliffs re-derived BANK-WARD in `check_kvdt_cliffs`
+  (pool via the control-proven `pool_of_src` chain, caps
+  `pool // (ctx + 664)`, the `gkv_auto16` BOOT_FAIL source override,
+  the `CLIFF_POOL_FACTS` fallback mirroring the generator's last
+  resort), the legends/menus/deltas pinned in `check_config_pins`
+  at the generator's band constants + the shipped CURRENT-era bytes
+  with every named cell existence-checked against the banks (all 25
+  verified banked), and METHODOLOGY joining the walk in
+  `check_methodology` (identity + metrics pinned, every cited
+  results/ bank + the two harness files existence-checked); the
+  walk grows 13 → 16 reports. Census 232/28 → 260/0 with the keys
+  PAGE-SCOPED (the honest PRE for METHODOLOGY — the annex
+  `| Field | Value |` key proves nothing about the identity table;
+  and the census's own rev-1 catch: the README ladder key matched
+  only the qwen pair, the gemma ladders shipping without the 64K
+  rung, fixed to the common prefix before any number was banked).
+  Seven negative controls live + machine-captured (C1 the
+  DISCRIMINATING +664-overhead proof — 389 = the no-overhead trap
+  value 398,363 // 1024; C2 the pool cell; C3 a legend site; C4 a
+  menu fact; C5 the DISCRIMINATING row-confusion trap — 262144 =
+  the kvauto row's value; C6 the METHODOLOGY stale-image tamper with
+  the gate capture proving NEW coverage — check_currency CLEAN on
+  the cert32→cert31 tree, the currency laws pin the main-doc
+  anchors, not the Engine-row image tag; C7 the table-missing
+  branch), every tamper verified on disk, every restore
+  sha-identical, clean-state re-proof of r293 (16 reports) AND the
+  gate RC 0, the banked transcript ending R341_CONTROLS_OK; the
+  rev-1 capture defect recorded (C7's second signature quoted the
+  `_pinned_table` missing-branch form — the instrument fired
+  correctly, the expectation was wrong, fixed and re-run) and the
+  instrument's own first-run crash recorded (the new block's
+  `POOL_FACTS` redefined a name r293 already held for the r138-solo
+  era-fixed pools — a loud crash before any green, renamed
+  `CLIFF_POOL_FACTS`). Zero corpus bytes (one tool + records;
+  docs/reports byte-identical to the r340 landing).
+  `results/2026-12-03-p652-r341-config-constants/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -427,10 +472,12 @@ leaderboard charts included (r337), and every summary/ladder
 table cell on the walked pages re-deriving bank-ward through
 the truth instrument (r338), the Chat-capacity recommendation
 cells included via the verdict mirror (r339 — 93/93, no
-by-design exceptions), and every measured table on the data
+by-design exceptions), every measured table on the data
 pages included via the per-preset/Condition/closure mirrors
-(r340 — 226/250 tables traced, the residue exactly the
-config/constants class).
+(r340), and the config/constants class included via the cliff
+bank-ward derivations + the pinned config bytes with METHODOLOGY
+joining the walk (r341 — 260/260 tables on every walked page,
+zero residue, the table-coverage dimension CLOSED).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 
