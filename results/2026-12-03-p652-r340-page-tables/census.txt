@@ -1,0 +1,30 @@
+total tables on the 11 data pages: 250
+
+== PRE (r339-era instrument): traced 172 / untraced 78
+
+== POST (r340): traced 226 / untraced 24
+-- the untraced residue (the r341 scope) --
+  qwen3.8-27b-fp8-k3  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-fp8-k3  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-fp8-k0  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-fp8-k0  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-mxfp8-k3  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-mxfp8-k3  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-mxfp8-k0  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-mxfp8-k0  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-mxfp4-k3  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-mxfp4-k3  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-mxfp4-k0  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-mxfp4-k0  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  gemma-4-31b-fp8  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  gemma-4-31b-fp8  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  gemma-4-31b-mxfp8  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  gemma-4-31b-mxfp8  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  gemma-4-31b-mxfp4  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  gemma-4-31b-mxfp4  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-fp8-kv-cache-dtype  [| Category | dtypes | What it is | Serves on qwen (this image) |] rows=4  hint='The dtype menu by category'
+  qwen3.8-27b-fp8-kv-cache-dtype  [| dtype (cell) | Pool (tok) | @1K | @8K | @32K | @64K | @128K | pool source |] rows=10  hint='Capacity cliffs (the whole point of the dtype menu)'
+  qwen3.8-27b-fp8-kv-cache-dtype  [| dtype | cell | delta | max_model_len |] rows=9  hint='Configuration (copyable deltas on the certified posture)'
+  gemma-4-31b-kv-cache-dtype  [| Category | dtypes | What it is | Serves on gemma (this image) |] rows=4  hint='The KV menu by category (gemma)'
+  gemma-4-31b-kv-cache-dtype  [| dtype (cell) | Pool (tok) | @1K | @8K | @32K | @64K | @128K | pool source |] rows=8  hint='Capacity (gemma pools)'
+  gemma-4-31b-kv-cache-dtype  [| dtype | cell | delta |] rows=11  hint='Configuration (copyable deltas on the certified gemma posture)'
