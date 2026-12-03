@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace (r308–r338) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror (r308–r339) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -325,6 +325,36 @@ own PR, bank, and VERDICT:
   immutable): the r337 VERDICT §10 heading "Files changed (11 + this
   bank)" overcounts by one (the list it heads names 10 tracked files
   + the bank). `results/2026-12-03-p652-r338-summary-bankward/`
+- **r339** — the Chat-capacity bank-ward trace, the by-design
+  remainder retired: the r338 scoping was audited and found WRONG
+  in its framing — r293 already held the full uc_verdict mirror
+  (control-proven in the earlier legs, running every pass for the
+  lane pages' capacity/guidance checks), so the recommendation
+  column needed only the last mile: `_uc_short_cell` mirrors the
+  generator's `_uc_short` for USE_CASES[0] (the green 8K conc
+  grid of the main cell, else the annex cell; the note's short
+  form split at ' (', else '{cap} req', else '-'), all 9 shipped
+  cells re-derive FIRST-RUN (ALL MATCH — no drift; the defect was
+  coverage, not corruption), summary-table coverage 84/93 →
+  93/93, the retirement recorded honestly in the r339 VERDICT
+  (the r338 bank immutable, the r337-errata convention). Four
+  controls machine-captured: C1 a qwen cell ('~3' → '~9') fires
+  naming row+col, C2 the gemma annex-row cell ('~2' → '~8') fires,
+  **C3 the DISCRIMINATING tilde-drop — '3 concurrent requests' is
+  exactly the cap-only form; only the note-form derivation
+  distinguishes them, proving the derivation, not assuming it**,
+  C4 the empty-grid '-' form fires (qf3 banks green 8K faces);
+  the tamper-verify gate is new in this leg (a failed tamper
+  marks MISS and SKIPS the tool run — no vacuous firing), every
+  restore sha-identical (ALL_4_RESTORES_OK), clean-state re-proof
+  of r293 AND the gate RC 0, R339_CONTROLS_OK; the two
+  unexercised mirror branches (the '{cap} req' no-note form, the
+  annex fallback) disclosed honestly in the VERDICT, as was the
+  controls script's own rev-1 pre-run catch (the qf3 cell string
+  asserted twice is actually UNIQUE — qf0's TTFT column is 23.4).
+  Zero corpus bytes (one tool + records; law (g) already pins
+  both summary headers; no oracle legs when the generator is
+  untouched). `results/2026-12-03-p652-r339-capacity-mirror/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -339,7 +369,9 @@ sweep-coverage dimension closed with the release-notes index gated
 label tracing to a same-page table cell (r336), the index page's
 leaderboard charts included (r337), and every summary/ladder
 table cell on the walked pages re-deriving bank-ward through
-the truth instrument (r338).
+the truth instrument (r338), the Chat-capacity recommendation
+cells included via the verdict mirror (r339 — 93/93, no
+by-design exceptions).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

@@ -1,0 +1,16 @@
+the 9 Chat-capacity cells: shipped vs mirror-derived
+OK  qwen3.8-27b qwen3.8-27b-fp8-k3: shipped='~3 concurrent requests' derived='~3 concurrent requests'
+OK  qwen3.8-27b qwen3.8-27b-fp8-k0: shipped='~3 concurrent requests' derived='~3 concurrent requests'
+OK  qwen3.8-27b qwen3.8-27b-mxfp8-k3: shipped='~2 concurrent requests' derived='~2 concurrent requests'
+OK  qwen3.8-27b qwen3.8-27b-mxfp8-k0: shipped='~3 concurrent requests' derived='~3 concurrent requests'
+OK  qwen3.8-27b qwen3.8-27b-mxfp4-k3: shipped='~2 concurrent requests' derived='~2 concurrent requests'
+OK  qwen3.8-27b qwen3.8-27b-mxfp4-k0: shipped='~3 concurrent requests' derived='~3 concurrent requests'
+OK  gemma-4-31b gemma-4-31b-fp8: shipped='~2 concurrent requests' derived='~2 concurrent requests'
+OK  gemma-4-31b gemma-4-31b-mxfp8: shipped='~2 concurrent requests' derived='~2 concurrent requests'
+OK  gemma-4-31b gemma-4-31b-mxfp4: shipped='~2 concurrent requests' derived='~2 concurrent requests'
+ALL MATCH: True
+
+pre-r339 instrument state (HEAD held the by-design placeholder):
+  HEAD: "pool by design and are banked as `KV_CAP` rows, "
+  HEAD: None,                      # Chat capacity: by design
+post-r339 coverage: 93/93 summary cells traced (9 Chat-capacity cells were the r338 by-design remainder; untraced now 0)
