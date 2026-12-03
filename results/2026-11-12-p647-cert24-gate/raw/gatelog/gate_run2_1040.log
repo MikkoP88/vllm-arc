@@ -1,0 +1,24 @@
+p647_longprobe.py derived OK
+=== [m8g] boot 11:22:41 env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=mxfp8 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=0 ARC_RPC=1200 ARC_MAXLEN=40960 ARC_FP8=0 ARC_KVDTYPE=mxfp8] ===
+HEALTH_OK_m8g 11:27:26
+mx_backend_lines=1
+lmcache_lines=0
+tracebacks=0
+(EngineCore pid=529) INFO 11-12 11:25:18 [kv_cache_utils.py:2395] XPU KV cache size: 51,218 tokens, Maximum concurrency for 40,960 tokens per request: 1.25x
+PROMPT_OK 0 ''
+PROMPT_OK 0 ''
+PROMPT_OK 0 ''
+P1_PARIS: FAIL /root/build/p647/cert24/m8g
+solo conc1 rep2 wall=15.1s ctok=256 tps=16.9
+solo conc1 rep3 wall=15.1s ctok=256 tps=16.9
+agg8 conc8 rep1 wall=25.1s ctok=2048 tps=81.7
+agg8 conc8 rep2 wall=25.1s ctok=2048 tps=81.6
+agg8 conc8 rep3 wall=25.1s ctok=2048 tps=81.5
+DECODE_BATTERY_DONE
+[temperature_string] status=400 ok=True
+[raw_truncated_json] status=400 ok=True
+[raw_wrong_content_type] status=400 ok=True
+[state_stability] 200:fbfa5ad7d9aa0afe:'\n\n\n\n\n\n\n\n\n\n\n\n' == 200:fbfa5ad7d9aa0afe:'\n\n\n\n\n\n\n\n\n\n\n\n' -> True
+=== GARBAGE_SUITE_PASS (probes=15 fails=0) ===
+Terminated
+W14_RESTORED 2026-11-12T11:35:28Z

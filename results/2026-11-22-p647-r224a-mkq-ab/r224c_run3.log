@@ -1,0 +1,30 @@
+== /bank/mxkv_ab.2447.18.pt
+   fmt=mxk8v4 banked_rows=4 scale=0.0625 sl=[5462, 5463, 5464, 5465] off=0 shape=(8500, 64, 2, 400) stride=(51200, 800, 400, 1)
+   bt: dtype=torch.int32 head=[391, 392, 393, 394, 395, 396]... width=96 rows_identical=True
+   banked: dmax=7.748e-02 dmean=8.059e-03 nan=0/0
+   REPLAY triton-vs-banked  dmax=0.000e+00
+   REPLAY native-vs-banked  dmax=0.000e+00
+   REPLAY native-vs-oracle  dmax=7.748e-02  (banked 7.748e-02)
+   VARIANT offset0   native-vs-oracle dmax=7.748e-02
+   VARIANT bf16floor triton(bf16)-vs-oracle dmax=7.812e-03  (noise floor)
+R224C_DONE
+== /bank/mxkv_ab.2447.30.pt
+   fmt=mxk8v4 banked_rows=4 scale=0.0625 sl=[5462, 5463, 5464, 5465] off=5222400000 shape=(8500, 64, 2, 400) stride=(51200, 800, 400, 1)
+   bt: dtype=torch.int32 head=[391, 392, 393, 394, 395, 396]... width=96 rows_identical=True
+   banked: dmax=5.527e-01 dmean=3.664e-02 nan=0/0
+   REPLAY triton-vs-banked  dmax=0.000e+00
+   REPLAY native-vs-banked  dmax=0.000e+00
+   REPLAY native-vs-oracle  dmax=5.527e-01  (banked 5.527e-01)
+   VARIANT offset0   native-vs-oracle dmax=5.527e-01
+   VARIANT bf16floor triton(bf16)-vs-oracle dmax=5.078e-02  (noise floor)
+R224C_DONE
+== /bank/mxkv_ab.2547.18.pt
+   fmt=mxk8v4 banked_rows=4 scale=0.0625 sl=[5462, 5463, 5464, 5465] off=0 shape=(8500, 64, 2, 400) stride=(51200, 800, 400, 1)
+   bt: dtype=torch.int32 head=[391, 392, 393, 394, 395, 396]... width=96 rows_identical=True
+   banked: dmax=1.478e-01 dmean=1.179e-02 nan=0/0
+   REPLAY triton-vs-banked  dmax=0.000e+00
+   REPLAY native-vs-banked  dmax=0.000e+00
+   REPLAY native-vs-oracle  dmax=1.478e-01  (banked 1.478e-01)
+   VARIANT offset0   native-vs-oracle dmax=1.478e-01
+   VARIANT bf16floor triton(bf16)-vs-oracle dmax=5.859e-03  (noise floor)
+R224C_DONE

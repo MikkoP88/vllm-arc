@@ -1,0 +1,25 @@
+r342 law-8 redaction pass over the force-added logs (byte-exact, digit-form regex, newline counts asserted)
+form: rig -> 10.20.3.REDACTED ; client -> 10.100.8.REDACTED
+pre sha == the banked listed digest (cut pre-redaction); post sha == the r342 pin digest
+
+file|verdict|pre_sha256|post_sha256|rig_hits|client_hits
+results/2026-11-12-p647-cert24-gate/raw/cert24/ctrl/serve.log|REDACTED|e35aa77e62f690e496f9c74f71943b1e932ec7e34af36d8bbe543564568863cf|da5f6d9dbe5b81ca42a1414494feeedcb8a448001880951f413b6d38198a2e9d|1|0
+results/2026-11-12-p647-cert24-gate/raw/cert24/m4g/serve.log|REDACTED|26c6d76d4cd2cd6fc6c6289c181624206a4ace9f683601174bac2951a8d6e4d6|9a090ca874ebc039e390d63a3c124748484361bd62d95d479c2c9d9dc07cec2b|8|7
+results/2026-11-12-p647-cert24-gate/raw/cert24/m4q/serve.log|REDACTED|55c825c1c76d173eed069e100a38c180f897a54d0531cb9711a6715f06a443ab|1e1682fe0d2a869b9049b22d72f0fef3b31f362b06c65ea4cb17cbf46585ebe4|57|56
+results/2026-11-12-p647-cert24-gate/raw/cert24/m8g.run1/serve.log|REDACTED|b9d59e838f2e39c338496b34c620bced44f0eae8a17030be38997fe15dabcdbc|c44145fffa026d3ed3aee87e4aae223ed06691ba904e12be2afafc44dac3acf7|8|7
+results/2026-11-12-p647-cert24-gate/raw/cert24/m8q/serve.log|REDACTED|e4986f40f2abde88ed195c5f7033c2f7f2e00efadee2017ca59dc3b46ff2e329|2a2f6ad4f83ae94907ac3266a8cc65861e377f35367b133bd5e1a49d3e68c018|22|21
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m4qa/c1024_n1/serve_snapshot.log|REDACTED|48ea8e7501657c597a03378667873737e4b7e419b23df7d21f128dd43acb6ced|19a13be8928ce75c55a3a8c87622fcfed752d676176958d8c4afb77227dc9f9a|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m4qa/c32768_n1/serve_snapshot.log|REDACTED|1096515616511be7bc0058229801564fcbb08a1b1551021bf432ead5081ab938|7de8b67648b8541c6909ca8057ebe8c535a226a9b2689ca82e0a96a0ec824a23|8|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m4qa/c4096_n1/serve_snapshot.log|REDACTED|5929144f84f52dba46ef77ef7b36cb255026036c6cdac1dd88ac9f26faeedd0d|5f28c30805e764c4bd9a05e30e0b93068e50b599a977515d1724dfa866ec28f2|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m4qa/c8192_n1/serve_snapshot.log|REDACTED|ae2ffb595285a84e8f994b58f048270e6ac70020a3efe32c0e73df0ba8479239|e848827a061ea6da8a73b21308e5531c0cb006436a34dedb223fa5b25fb9163c|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m4qa/serve.log|REDACTED|c1640bfa0a0956c32c732041046a982cdcb9475ac97bc84836d9ffd7308bd4c8|4fe3d478437094105cf6ad79c7c5a3ff60d8377a1c777736d3aadfd9d9bbd84e|8|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m8qa/c1024_n1/serve_snapshot.log|REDACTED|d34d8bc96fa86b8652a146b99f1fb1b5acb474312807398b75413bafafbc32fc|773a574bdf168be92de336c31ba06dc74db15ce344c2eb038fe942bfff750d32|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m8qa/c32768_n1/serve_snapshot.log|REDACTED|723c71f750b5bf139dec2ab243953c2af5528710f051dfc7fce76406785854b1|ca52002cc220f943890fd389b6e4e061e3f6263ab0c6307058e06d4ae19b2e4d|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m8qa/c4096_n1/serve_snapshot.log|REDACTED|65df100ce7f92334b8eb2bac247fed1ebf41f36579f332a8b449fa117371a6b2|018b99c46af5590ff93ed1fb057fe503b7d504a67a5d4a1a09cf28a406e52a8d|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m8qa/c8192_n1/serve_snapshot.log|REDACTED|9180c5c8591d50c3a44945d5ee8b89bb16a9881d9dc926817b95ea5667ac4c23|2315ca5e9240df61c65c413272b10ef93857b5ab40a7524471064e7ae278d1da|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/m8qa/serve.log|REDACTED|57adef2890973f40c6fb62d82c62a85bf64c6ac5997ac182ae9e0fafd8b69264|a5be330c7d44f3461f4f4404ab477549f2531ffb83ae4b3ad3bb36815090e514|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/mkqa/c1024_n1/serve_snapshot.log|REDACTED|792f74d49c6c42ccd735909885b6ae148566ef7e5521da39d7b72d5496d4f332|5f22f2e5b2d50e0d0634c8516706ad32ca1959c9d58d055178042763bd535612|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/mkqa/c32768_n1/serve_snapshot.log|REDACTED|6e021314128abaa47d3f3b67751f00aa0ee1fdf28e59789008aa7de1e3171db9|df8b02c14f4fdc9afacd550ee4653babb0dd1137f5b2d1ea5d620350857fd9d2|1|7
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/mkqa/c4096_n1/serve_snapshot.log|REDACTED|e471a2d2ddd955d33f58c0185227845b1a0a51223c85d8663896d2acd4f01b56|f702f55cbcd68f2255b63824d1458d9a55d112c62c55ce4a851bbd48fdff8c5c|1|0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/mkqa/c8192_n1/serve_snapshot.log|REDACTED|85a2ea89a2800ac85e0286af815df9f7b85aac885ddf0ebf898a660aa9a90fd8|7216530d2ba7e41e21dc719acafe12c0d777656fc616d1ea2447f913b94f41f2|1|7
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl/mkqa/serve.log|REDACTED|962d7934c5d8b0d21640c80988cfa3ffe7126a71eea54b38562a6b1a7d0aa5f4|caee58c070fcc6026a79c5f143d9ef766175a22d5807d94efdd8d6d6e9e45765|1|7

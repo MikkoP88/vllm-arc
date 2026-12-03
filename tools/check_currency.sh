@@ -753,6 +753,27 @@ then
   fail=1
 fi
 
+# 2026-12-03 (r342): the bank-digest law. The deep-truth sweep names the
+# evidence chain "results/ banks + SHA256SUMS + rig artifacts" -- but at
+# the r342 discovery NOTHING standing verified a single banked digest
+# (no gate or instrument touched SHA256SUMS; the census found 156
+# listed lines whose digest no longer equals the tree bytes plus 17
+# unresolvable ones, every one since classified). The standing verifier
+# re-derives the whole state every push: every listed line digests to
+# its listed value (or carries a frozen classified-exception pin whose
+# CURRENT bytes must not drift -- redaction-born, the one documented
+# post-SUMS amendment, rerun overwrites, pre-final cuts, self-listing
+# SUMS), every unresolvable line is the classified rig-homed/stale
+# class, and every VERDICT bank dated >= the 2026-11-11 law-10
+# convention carries a SHA256SUMS (the 16 coverage gaps r342 closed).
+# Bank bytes are immutable: the tool never edits a digest to pass --
+# it compares against the frozen classification and fails loudly on
+# anything new.
+if ! python tools/ar/r342_bank_digests.py; then
+  echo "HIT [currency] r342: bank-digest verify FAILED (details above)"
+  fail=1
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}

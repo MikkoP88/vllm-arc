@@ -1,0 +1,279 @@
+=== [r212c] W14 quiesce 02:47:29 ===
+=== [r212c:eng256p64] D=256 HREP=6 BLOCK=64 ctx 1024 02:47:45 ===
+=== [r212c:eng256p64] ctx 1024 exit rc=0 02:49:26 ===
+=== [r212c:eng256p64] D=256 HREP=6 BLOCK=64 ctx 2048 02:49:26 ===
+=== [r212c:eng256p64] ctx 2048 exit rc=0 02:51:12 ===
+=== [r212c:eng256p64] D=256 HREP=6 BLOCK=64 ctx 4096 02:51:12 ===
+=== [r212c:eng256p64] ctx 4096 exit rc=0 02:53:02 ===
+=== [r212c:eng256p64] D=256 HREP=6 BLOCK=64 ctx 8192 02:53:02 ===
+=== [r212c:eng256p64] ctx 8192 exit rc=0 02:54:57 ===
+=== [r212c:eng256p64] D=256 HREP=6 BLOCK=64 ctx 32768 02:54:57 ===
+=== [r212c:eng256p64] ctx 32768 exit rc=0 02:57:39 ===
+=== [r212c:eng256p16] D=256 HREP=6 BLOCK=16 ctx 1024 02:57:39 ===
+=== [r212c:eng256p16] ctx 1024 exit rc=0 02:59:22 ===
+=== [r212c:eng256p16] D=256 HREP=6 BLOCK=16 ctx 4096 02:59:22 ===
+=== [r212c:eng256p16] ctx 4096 exit rc=0 03:01:09 ===
+=== [r212c:eng256p16] D=256 HREP=6 BLOCK=16 ctx 8192 03:01:09 ===
+=== [r212c:eng256p16] ctx 8192 exit rc=0 03:03:05 ===
+=== [r212c:eng256p16] D=256 HREP=6 BLOCK=16 ctx 32768 03:03:05 ===
+=== [r212c:eng256p16] ctx 32768 exit rc=0 03:05:43 ===
+=== [r212c:reg128p16] D=128 HREP=4 BLOCK=16 ctx 1024 03:05:43 ===
+=== [r212c:reg128p16] ctx 1024 exit rc=0 03:06:49 ===
+=== [r212c:reg128p16] D=128 HREP=4 BLOCK=16 ctx 8192 03:06:49 ===
+=== [r212c:reg128p16] ctx 8192 exit rc=0 03:07:59 ===
+=== [r212c:reg128p16] D=128 HREP=4 BLOCK=16 ctx 32768 03:07:59 ===
+=== [r212c:reg128p16] ctx 32768 exit rc=0 03:09:31 ===
+=== [r212c] numeric gate 03:09:31 ===
+GATE_FAIL _eng256p64 c1024 mxfp8 native_auto: canary 0.448242
+GATE_FAIL _eng256p64 c1024 mxfp8 native_es: canary 0.647461
+GATE_FAIL _eng256p64 c1024 mxfp4 native_auto: canary 0.717773
+GATE_FAIL _eng256p64 c1024 mxfp4 native_es: canary 0.640137
+GATE_FAIL _eng256p64 c1024 mxk8v4 native_auto: canary 0.676514
+GATE_FAIL _eng256p64 c1024 mxk8v4 native_es: canary 0.644043
+GATE_FAIL _eng256p64 c2048 mxfp8 native_auto: canary 0.369141
+GATE_FAIL _eng256p64 c2048 mxfp8 native_es: canary 0.396973
+GATE_FAIL _eng256p64 c2048 mxfp4 native_auto: canary 0.391602
+GATE_FAIL _eng256p64 c2048 mxfp4 native_es: canary 0.466797
+GATE_FAIL _eng256p64 c2048 mxk8v4 native_auto: canary 0.325195
+GATE_FAIL _eng256p64 c2048 mxk8v4 native_es: canary 0.37793
+GATE_FAIL _eng256p64 c32768 mxfp8 native_auto: canary 0.074829
+GATE_FAIL _eng256p64 c32768 mxfp8 native_es: canary 0.089844
+GATE_FAIL _eng256p64 c32768 mxfp4 native_auto: canary 0.092285
+GATE_FAIL _eng256p64 c32768 mxfp4 native_es: canary 0.084961
+GATE_FAIL _eng256p64 c32768 mxk8v4 native_auto: canary 0.066162
+GATE_FAIL _eng256p64 c32768 mxk8v4 native_es: canary 0.10083
+GATE_FAIL _eng256p64 c4096 mxfp8 native_auto: canary 0.21875
+GATE_FAIL _eng256p64 c4096 mxfp8 native_es: canary 0.277832
+GATE_FAIL _eng256p64 c4096 mxfp4 native_auto: canary 0.222626
+GATE_FAIL _eng256p64 c4096 mxfp4 native_es: canary 0.266602
+GATE_FAIL _eng256p64 c4096 mxk8v4 native_auto: canary 0.275391
+GATE_FAIL _eng256p64 c4096 mxk8v4 native_es: canary 0.266602
+GATE_FAIL _eng256p64 c8192 mxfp8 native_auto: canary 0.17627
+GATE_FAIL _eng256p64 c8192 mxfp8 native_es: canary 0.189941
+GATE_FAIL _eng256p64 c8192 mxfp4 native_auto: canary 0.159912
+GATE_FAIL _eng256p64 c8192 mxfp4 native_es: canary 0.196777
+GATE_FAIL _eng256p64 c8192 mxk8v4 native_auto: canary 0.190186
+GATE_FAIL _eng256p64 c8192 mxk8v4 native_es: canary 0.167725
+XOVER _eng256p16 c1024 mxfp8: lane 441.6 native 644.1 n/lane 1.46x
+XOVER _eng256p16 c1024 mxfp4: lane 221.2 native 598.7 n/lane 2.71x
+XOVER _eng256p16 c1024 mxk8v4: lane 477.6 native 605.0 n/lane 1.27x
+XOVER _eng256p16 c32768 mxfp8: lane 2888.6 native 1952.9 n/lane 0.68x
+XOVER _eng256p16 c32768 mxfp4: lane 4102.3 native 1270.6 n/lane 0.31x
+XOVER _eng256p16 c32768 mxk8v4: lane 4289.5 native 1454.7 n/lane 0.34x
+XOVER _eng256p16 c4096 mxfp8: lane 665.8 native 547.5 n/lane 0.82x
+XOVER _eng256p16 c4096 mxfp4: lane 627.0 native 411.3 n/lane 0.66x
+XOVER _eng256p16 c4096 mxk8v4: lane 877.9 native 415.5 n/lane 0.47x
+XOVER _eng256p16 c8192 mxfp8: lane 1171.0 native 693.5 n/lane 0.59x
+XOVER _eng256p16 c8192 mxfp4: lane 1183.8 native 459.2 n/lane 0.39x
+XOVER _eng256p16 c8192 mxk8v4: lane 1614.2 native 462.1 n/lane 0.29x
+XOVER _eng256p64 c1024 mxfp8: lane 440.6 native 403.9 n/lane 0.92x
+XOVER _eng256p64 c1024 mxfp4: lane 221.2 native 306.7 n/lane 1.39x
+XOVER _eng256p64 c1024 mxk8v4: lane 479.2 native 325.4 n/lane 0.68x
+XOVER _eng256p64 c2048 mxfp8: lane 531.8 native 800.0 n/lane 1.50x
+XOVER _eng256p64 c2048 mxfp4: lane 343.5 native 609.2 n/lane 1.77x
+XOVER _eng256p64 c2048 mxk8v4: lane 620.1 native 646.5 n/lane 1.04x
+XOVER _eng256p64 c32768 mxfp8: lane 2878.8 native 2879.8 n/lane 1.00x
+XOVER _eng256p64 c32768 mxfp4: lane 4084.1 native 2072.0 n/lane 0.51x
+XOVER _eng256p64 c32768 mxk8v4: lane 4281.6 native 2156.9 n/lane 0.50x
+XOVER _eng256p64 c4096 mxfp8: lane 667.8 native 817.9 n/lane 1.22x
+XOVER _eng256p64 c4096 mxfp4: lane 625.2 native 614.9 n/lane 0.98x
+XOVER _eng256p64 c4096 mxk8v4: lane 877.4 native 651.0 n/lane 0.74x
+XOVER _eng256p64 c8192 mxfp8: lane 1166.0 native 854.9 n/lane 0.73x
+XOVER _eng256p64 c8192 mxfp4: lane 1181.8 native 628.1 n/lane 0.53x
+XOVER _eng256p64 c8192 mxk8v4: lane 1614.7 native 657.0 n/lane 0.41x
+XOVER _reg128p16 c1024 mxfp8: lane 101.8 native 328.3 n/lane 3.23x
+XOVER _reg128p16 c1024 mxfp4: lane 96.4 native 234.1 n/lane 2.43x
+XOVER _reg128p16 c1024 mxk8v4: lane 75.3 native 219.7 n/lane 2.92x
+XOVER _reg128p16 c32768 mxfp8: lane 482.6 native 573.8 n/lane 1.19x
+XOVER _reg128p16 c32768 mxfp4: lane 2528.8 native 349.4 n/lane 0.14x
+XOVER _reg128p16 c32768 mxk8v4: lane 457.1 native 448.6 n/lane 0.98x
+XOVER _reg128p16 c8192 mxfp8: lane 199.3 native 243.7 n/lane 1.22x
+XOVER _reg128p16 c8192 mxfp4: lane 675.0 native 176.5 n/lane 0.26x
+XOVER _reg128p16 c8192 mxk8v4: lane 173.5 native 174.1 n/lane 1.00x
+R212C_GATE_FAIL
+=== [r212c] summary 03:09:31 ===
+-- eng256p64:
+  mxfp4 native_auto: device 1030.3us/call (graph 32x50) canary 9.23e-02
+  mxfp4 native_auto: device 305.3us/call (graph 32x50) canary 7.18e-01
+  mxfp4 native_auto: device 370.4us/call (graph 32x50) canary 1.60e-01
+  mxfp4 native_auto: device 606.9us/call (graph 32x50) canary 3.92e-01
+  mxfp4 native_auto: device 612.8us/call (graph 32x50) canary 2.23e-01
+  mxfp4 native_es: device 2072.0us/call (graph 32x50) canary 8.50e-02
+  mxfp4 native_es: device 306.7us/call (graph 32x50) canary 6.40e-01
+  mxfp4 native_es: device 609.2us/call (graph 32x50) canary 4.67e-01
+  mxfp4 native_es: device 614.9us/call (graph 32x50) canary 2.67e-01
+  mxfp4 native_es: device 628.1us/call (graph 32x50) canary 1.97e-01
+  mxfp4 v2: device 104.9us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 1083.6us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 179.6us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 321.6us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 68.1us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 1181.8us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 221.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 343.5us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 4084.0us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 625.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 1643.5us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 4407.3us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 471.7us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 629.6us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 880.9us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_auto: device 1335.0us/call (graph 32x50) canary 7.48e-02
+  mxfp8 native_auto: device 401.4us/call (graph 32x50) canary 4.48e-01
+  mxfp8 native_auto: device 487.0us/call (graph 32x50) canary 1.76e-01
+  mxfp8 native_auto: device 796.1us/call (graph 32x50) canary 3.69e-01
+  mxfp8 native_auto: device 799.7us/call (graph 32x50) canary 2.19e-01
+  mxfp8 native_es: device 2879.8us/call (graph 32x50) canary 8.98e-02
+  mxfp8 native_es: device 403.9us/call (graph 32x50) canary 6.47e-01
+  mxfp8 native_es: device 800.0us/call (graph 32x50) canary 3.97e-01
+  mxfp8 native_es: device 817.9us/call (graph 32x50) canary 2.78e-01
+  mxfp8 native_es: device 854.9us/call (graph 32x50) canary 1.90e-01
+  mxfp8 v2: device 123.5us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 1673.9us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 230.2us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 469.3us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 68.6us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 1541.2us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 234.7us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 399.6us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 5560.9us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 770.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 1166.0us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 2878.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 440.6us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 531.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 667.7us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_auto: device 1074.6us/call (graph 32x50) canary 6.62e-02
+  mxk8v4 native_auto: device 324.3us/call (graph 32x50) canary 6.77e-01
+  mxk8v4 native_auto: device 393.0us/call (graph 32x50) canary 1.90e-01
+  mxk8v4 native_auto: device 644.7us/call (graph 32x50) canary 3.25e-01
+  mxk8v4 native_auto: device 647.1us/call (graph 32x50) canary 2.75e-01
+  mxk8v4 native_es: device 2156.9us/call (graph 32x50) canary 1.01e-01
+  mxk8v4 native_es: device 325.4us/call (graph 32x50) canary 6.44e-01
+  mxk8v4 native_es: device 646.5us/call (graph 32x50) canary 3.78e-01
+  mxk8v4 native_es: device 651.0us/call (graph 32x50) canary 2.67e-01
+  mxk8v4 native_es: device 657.0us/call (graph 32x50) canary 1.68e-01
+  mxk8v4 v2: device 132.4us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 1508.0us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 229.9us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 439.1us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 75.5us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 1610.0us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 242.6us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 415.9us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 5722.7us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 823.8us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 1614.7us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 4281.6us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 479.2us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 620.1us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 877.4us/call (graph 32x50) canary 0.00e+00
+-- eng256p16:
+  mxfp4 native_auto: device 1045.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_auto: device 387.1us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_auto: device 422.8us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_auto: device 598.6us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_es: device 1270.6us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_es: device 411.3us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_es: device 459.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_es: device 598.7us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 1085.7us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 178.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 322.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 68.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 1183.8us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 221.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 4102.3us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 627.0us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 1642.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 4396.1us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 476.8us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 881.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_auto: device 1334.0us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_auto: device 437.4us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_auto: device 535.2us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_auto: device 643.2us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_es: device 1952.9us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_es: device 547.5us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_es: device 644.1us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_es: device 693.5us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 1669.1us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 229.4us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 469.1us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 67.4us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 1540.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 234.2us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 5561.4us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 770.7us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 1171.0us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 2888.6us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 441.6us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 665.8us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_auto: device 1067.9us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_auto: device 390.6us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_auto: device 427.6us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_auto: device 604.1us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_es: device 1454.7us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_es: device 415.5us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_es: device 462.1us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_es: device 605.0us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 1516.4us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 231.3us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 437.8us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 78.7us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 1612.5us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 240.0us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 5722.1us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 821.9us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 1614.2us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 4289.5us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 477.6us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 877.9us/call (graph 32x50) canary 0.00e+00
+-- reg128p16:
+  mxfp4 native_auto: device 172.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_auto: device 233.9us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_auto: device 311.2us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_es: device 176.5us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_es: device 234.1us/call (graph 32x50) canary 0.00e+00
+  mxfp4 native_es: device 349.3us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 182.5us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 46.0us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2: device 648.1us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 2528.8us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 675.0us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v2_es: device 96.4us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 177.6us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 461.8us/call (graph 32x50) canary 0.00e+00
+  mxfp4 v5_es: device 80.5us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_auto: device 228.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_auto: device 328.1us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_auto: device 422.0us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_es: device 243.7us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_es: device 328.3us/call (graph 32x50) canary 0.00e+00
+  mxfp8 native_es: device 573.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 209.0us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 50.7us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2: device 759.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 125.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 2521.7us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v2_es: device 681.6us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 101.8us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 199.3us/call (graph 32x50) canary 0.00e+00
+  mxfp8 v5_es: device 482.6us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_auto: device 163.8us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_auto: device 219.4us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_auto: device 306.6us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_es: device 174.1us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_es: device 219.7us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 native_es: device 448.6us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 1557.5us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 416.7us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2: device 87.2us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 1569.6us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 224.0us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v2_es: device 5941.7us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 173.5us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 457.1us/call (graph 32x50) canary 0.00e+00
+  mxk8v4 v5_es: device 75.3us/call (graph 32x50) canary 0.00e+00
+R212C_DONE rc=1 2026-11-21T03:09:31Z
+W14_RESTORE_FIRED_fullres 2026-11-21T03:09:31Z

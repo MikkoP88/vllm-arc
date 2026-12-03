@@ -1,0 +1,44 @@
+=== r342 controls battery ===
+BASELINE: tool clean at start
+r342 bank-digest verify: clean (240 SUMS files, 8717 lines verified, 156 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 240 manifests pinned / 152 complete)
+--- C1 pin-staleness: tampered results/2026-11-10-p637-reports/gf8/serve.log (pre-sha c009597542b6134265f941833c5f37d556d821405716cf792205ee534fbc667e)
+  RESTORE_OK results/2026-11-10-p637-reports/gf8/serve.log
+HIT   C1 pin-staleness
+--- C2 file-byte-drift: tampered results/2026-12-03-p652-r341-config-constants/VERDICT.md (pre-sha f45303077022bf9e637822ba068741e42f729fce8749b2b0d36f2f08318a9101)
+  check_currency r342 law co-fired at push time (as designed)
+  RESTORE_OK results/2026-12-03-p652-r341-config-constants/VERDICT.md
+HIT   C2 file-byte-drift
+--- C3 listed-digest-drift: flipped a listed digest in results/2026-11-12-p647-decode-perf-research/SHA256SUMS (pre-sha 0d247bcd1cbc7e43bc5f3dbf0e96a38f2384a370e3d696463dc668639ad600da)
+  RESTORE_OK results/2026-11-12-p647-decode-perf-research/SHA256SUMS
+HIT   C3 listed-digest-drift
+--- C4 coverage-gap: deleted results/2026-11-29-p649-r285-code-audit/SHA256SUMS (pre-sha e4acf7cadd4b8def05c5b18fd3444e0e0ccebf5699f20d9c23295cd089b7f6f5)
+  expected signature ABSENT: results/2026-11-29-p649-r285-code-audit :: VERDICT bank dated >= 2026-11-11 has NO SHA256SUMS
+  RESTORE_OK results/2026-11-29-p649-r285-code-audit/SHA256SUMS
+BAD   C4 coverage-gap
+--- C5 manifest-line-drop: dropped the self-listing line from results/2026-11-24-p647-r234-cert28-itl/bank/SHA256SUMS (pre-sha 358d4afde8de6ac4cebc5f977786da59a5977d21458af5b1761cb1d0565a507a)
+  forbidden signature PRESENT: stopped covering
+  check_currency r342 law co-fired at push time (as designed)
+  RESTORE_OK results/2026-11-24-p647-r234-cert28-itl/bank/SHA256SUMS
+BAD   C5 manifest-line-drop
+--- C6 completeness: created unlisted results/2026-11-18-p647-b1-v5flip/r342c6_canary.txt
+HIT   C6 completeness
+--- C7 unpinned-manifest: created fake bank results/2099-12-31-p999-r342c7-unpinned (VERDICT + well-formed SUMS)
+HIT   C7 unpinned-manifest
+--- C8 parent-anchor-resolves: flipped the legA5_wrap.log listed digest in results/2026-11-12-p647-decode-perf-research/legA6/SHA256SUMS (pre-sha 6e7d2e252d7ccfbda0d7d08e9d018e33a6b117bb0552c42b2c2836da4dd30af1)
+  parent anchor resolved (no LISTED FILE GONE)
+  RESTORE_OK results/2026-11-12-p647-decode-perf-research/legA6/SHA256SUMS
+HIT   C8 parent-anchor-resolves
+--- C9 unparsable-line: appended garbage line to results/2026-11-18-p647-b1-v5flip/SHA256SUMS (pre-sha 5146cac480895c7ecaae50297da2bbaa786279facf6bedb262d0ce4cb94826f6)
+  RESTORE_OK results/2026-11-18-p647-b1-v5flip/SHA256SUMS
+HIT   C9 unparsable-line
+--- C10 preconv-vanished: deleted results/2026-10-27-p0-venv-groundtruth/VERDICT.md (pre-sha eb262f4c2070771484bcd48082541e7303369b352d41d1fed5924c1b2378aa81)
+  RESTORE_OK results/2026-10-27-p0-venv-groundtruth/VERDICT.md
+HIT   C10 preconv-vanished
+--- C11 listed-file-gone: appended bogus unresolvable line to results/2026-11-18-p647-b1-v5flip/SHA256SUMS (pre-sha 5146cac480895c7ecaae50297da2bbaa786279facf6bedb262d0ce4cb94826f6)
+  RESTORE_OK results/2026-11-18-p647-b1-v5flip/SHA256SUMS
+HIT   C11 listed-file-gone
+FINAL: tool clean at end
+r342 bank-digest verify: clean (240 SUMS files, 8717 lines verified, 156 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 240 manifests pinned / 152 complete)
+FINAL: check_currency RC 0 (expect 0)
+SUMMARY: HIT=9 MISS=0 BAD=2
+R342_CONTROLS_FAILED

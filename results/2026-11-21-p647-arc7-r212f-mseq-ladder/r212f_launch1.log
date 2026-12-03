@@ -1,0 +1,16 @@
+=== [r212f] W14 quiesce 07:27:36 ===
+=== [r212f:ctx] -e P204_MAXSK=ctx 07:27:52 ===
+=== [r212f:ctx] exit rc=0 07:29:02 ===
+=== [r212f:m9] -e P204_MAXSK=9 07:29:02 ===
+=== [r212f:m9] exit rc=0 07:32:08 ===
+=== [r212f:cap] -e P204_MAXSK=cap 07:32:08 ===
+=== [r212f:cap] exit rc=0 07:33:19 ===
+=== [r212f] gate 07:33:19 ===
+MSEQ ctx: native_es 1269.6 us  canary 0.00e+00
+MSEQ m9: native_es 36326.9 us  canary 0.00e+00
+MSEQ cap: native_es 1265.4 us  canary 0.00e+00
+RATIO m9/ctx = 28.61x
+VERDICT: SPLIT_STARVATION_CONFIRMED (kernel arg causal)
+R212F_GATE_PASS
+R212F_DONE rc=0 2026-11-21T07:33:19Z
+W14_RESTORE_FIRED_fullres 2026-11-21T07:33:19Z

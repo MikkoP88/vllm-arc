@@ -107,6 +107,15 @@ ignore = [
 # if/else is the proven kernel form -- validated bytes are never
 # restyled for lint cosmetics (the r269 byte-identity precedent).
 "vllm_gaudi/xpu/patches/mx_kv/*" = ["SIM108"]
+# vllm-arc (r342, 2026-12-03): the bank-digest verify tool freezes its
+# 173-line expected-exception census as in-module data blocks (every
+# line = bank path | listed rel | sha256 digest | classification) --
+# the 64-hex digests plus repo-relative provenance paths make those
+# DATA lines structurally exceed the 120-col limit; no code line in
+# the file does (all E501 hits live inside the frozen string blocks,
+# verified at landing). Restructuring the pins to fit would only
+# obscure the evidence the block exists to carry.
+"tools/ar/r342_bank_digests.py" = ["E501"]
 
 [tool.mypy]
 plugins = ['pydantic.mypy']

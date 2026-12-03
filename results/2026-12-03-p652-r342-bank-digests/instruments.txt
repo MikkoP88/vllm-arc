@@ -1,0 +1,27 @@
+== r293_truthcheck at the final tree ==
+ok   gemma-4-31b-kv-cache-dtype: config-delta table pinned (11 rows; named cells banked)
+ok   METHODOLOGY: 4 tables pinned (identity + metrics + the two Experience legends; named banks + harness files exist)
+R293_TRUTHCHECK_OK: 16 reports, every traced value re-derives from the banked artifacts
+
+== validate_docs at the final tree ==
+== validate_docs: 0 error(s), 0 advisory(ies) across 29 fork docs
+
+== ruff (new tool, repo face) ==
+All checks passed!
+
+== r342_bank_digests at the final tree (after the redaction re-freeze) ==
+r342 bank-digest verify: clean (241 SUMS files, 8709 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 241 manifests pinned / 153 complete)
+
+== check_currency at the final tree (the r342 law wired) ==
+check_currency: clean (rel/v0.30.0-b70-cert32) — RC 0
+
+== leak_sweep at the final tree (bank time, post-redaction) ==
+leak_sweep: clean (tracked + untracked + staged passes).
+(re-run after the final git add -f staging — the PR gate block)
+
+Notes: the r293/validate_docs/ruff captures ran at the post-re-tell tree;
+none of the post-capture edits touched their scopes (the bank VERDICT is
+not a fork doc / reports page / tool file). The r342 tool clean line and
+the check_currency RC are re-verified at the exact final tree in the PR
+gate block; their quoted values are stable across the bank-SUMS re-cut
+(the listed-line counts do not change: 12 bank files listed throughout).

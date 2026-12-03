@@ -1,0 +1,13 @@
+D=128 gauss   mxfp8  rmse32=0.026545 rmse64=0.026545 ratio=1.000 max_ratio=1.000 coarsened=8.0%
+D=128 gauss   mxfp4  rmse32=0.115503 rmse64=0.119142 ratio=1.032 max_ratio=1.000 coarsened=8.7%
+D=256 gauss   mxfp8  rmse32=0.026527 rmse64=0.026527 ratio=1.000 max_ratio=1.000 coarsened=7.8%
+D=256 gauss   mxfp4  rmse32=0.115409 rmse64=0.119022 ratio=1.031 max_ratio=1.000 coarsened=8.5%
+D=128 heavy   mxfp8  rmse32=0.105605 rmse64=0.105605 ratio=1.000 max_ratio=1.000 coarsened=46.2%
+D=128 heavy   mxfp4  rmse32=0.464067 rmse64=0.495058 ratio=1.067 max_ratio=1.000 coarsened=46.0%
+D=256 heavy   mxfp8  rmse32=0.105301 rmse64=0.105301 ratio=1.000 max_ratio=1.000 coarsened=46.4%
+D=256 heavy   mxfp4  rmse32=0.460509 rmse64=0.488388 ratio=1.061 max_ratio=1.000 coarsened=46.4%
+D=128 adverse mxfp8  rmse32=0.077034 rmse64=0.077034 ratio=1.000 max_ratio=1.000 coarsened=50.0%
+D=128 adverse mxfp4  rmse32=0.335720 rmse64=0.397269 ratio=1.183 max_ratio=1.000 coarsened=50.0%
+D=256 adverse mxfp8  rmse32=0.077451 rmse64=0.077451 ratio=1.000 max_ratio=1.000 coarsened=50.0%
+D=256 adverse mxfp4  rmse32=0.336476 rmse64=0.397389 ratio=1.181 max_ratio=1.000 coarsened=50.0%
+P251_ORACLE_DONE

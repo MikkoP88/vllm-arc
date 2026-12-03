@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure (r308–r341) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer (r308–r342) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -456,6 +456,50 @@ own PR, bank, and VERDICT:
   `CLIFF_POOL_FACTS`). Zero corpus bytes (one tool + records;
   docs/reports byte-identical to the r340 landing).
   `results/2026-12-03-p652-r341-config-constants/`
+- **r342** — the bank-digest layer: the deep-truth sweep extended to the
+  banks themselves. The SHA256SUMS layer held ZERO standing coverage (a
+  grep across every gate and instrument returns nothing), and the
+  discovery census found 224 SUMS files / 8,044 verified lines beside
+  **156 digest mismatches**, **22 unresolvable lines**, and **118 of the
+  293 VERDICT banks with no SUMS at all** (102 lawful pre-convention +
+  16 post-convention gaps). Every mismatch classified by git-history
+  walk (every line hashed against every historical blob): 143
+  BORN-REDACTED (133 tracked + 10 untracked — the lawful host-address
+  redaction pass, proven per line by zero drift since first commit +
+  the in-file REDACTED markers), 5 EDITED-POST-SUMS (all collateral of
+  ONE documented language-sweep commit), 3 SUPERSEDED-BY-RERUN,
+  2 PRE-FINAL-VERDICT-CUT, 3 SELF-LISTING-PRE-APPEND; every
+  unresolvable line classified (5 rig-homed absolutes per the 100 MB
+  law, 6 never-shipped dumps, 5 excerpt-only full logs, 1 stale
+  cut-time temp, 5 parent-dir cross-refs the instrument's anchor set
+  resolves and verifies). The tree restored — 16 standard-form SUMS cut
+  for the post-convention gap banks (668 lines, all verifying
+  first-run) + 96 already-listed evidence files force-added (10
+  born-redacted missed adds + 86 listed-and-verifying), zero banked
+  bytes modified, disclosed as the sanctioned restoration class. The
+  standing instrument `tools/ar/r342_bank_digests.py` enforces five
+  rules: every listed line resolves under the first-existing-anchor-
+  wins set and digests true OR carries a frozen pin held to the
+  CURRENT bytes (further drift = STALE pin); every unresolved line
+  pinned classified; every post-convention VERDICT bank carries a
+  SUMS; the pre-convention set is exactly the pinned 102, both
+  directions; and the manifest layer — every SUMS file's own bytes
+  pinned (a dropped, added, or edited LISTED line is drift even when
+  every survivor verifies), no unpinned manifest exists, and complete
+  manifests must still cover their banks (completeness derived
+  mechanically, never hand-asserted). The bootstrap re-freeze
+  exercised the registry's growth path live (240 → 241 pins). Wired
+  into `check_currency` as the r342 law (~15 s over the corpus).
+  Eleven negative controls green rev-2 — the C1 pin-staleness and C8
+  anchor-resolution discriminators, C5 manifest-line-drop isolated
+  from completeness, C6 the completeness rule proven against a real
+  unlisted file (the rev-1 scaffolding's own in-tree backup fired it,
+  the incident recorded honestly), C7 the unpinned-manifest
+  bootstrap — every tamper verified on disk before its run, every
+  restore sha-identical, clean-state re-proof RC 0,
+  R342_CONTROLS_OK; the tool's five first-run defects and both rev-1
+  capture defects recorded honestly in the VERDICT.
+  `results/2026-12-03-p652-r342-bank-digests/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -477,7 +521,12 @@ pages included via the per-preset/Condition/closure mirrors
 (r340), and the config/constants class included via the cliff
 bank-ward derivations + the pinned config bytes with METHODOLOGY
 joining the walk (r341 — 260/260 tables on every walked page,
-zero residue, the table-coverage dimension CLOSED).
+zero residue, the table-coverage dimension CLOSED), and the banks
+themselves verifying digest-for-digest through the standing r342
+instrument (every listed line digesting true or carrying a frozen,
+drift-guarded classified exception; every manifest byte-pinned with
+mechanical completeness enforcement; every post-convention bank
+covered).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

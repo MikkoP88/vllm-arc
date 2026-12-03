@@ -1,0 +1,16 @@
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_GPU_MEM_BEFORE_BOOT dev0=43MiB dev1=43MiB
+W14_SERVE_LAUNCHED 2026-11-28T01:10:40Z log=/root/build/logs/w14_restore_20261128_011033/w14_serve_only.out
+W14_RESTORE_FAIL 2026-11-28T01:24:41Z (no health after 840 s)
+drwxr-xr-x 2 root root 4096 2026-11-26 17:23:01.071831598 +0000 /tmp/iexp_host_view_1153
+drwxr-xr-x 2 root root 4096 2026-11-26 17:23:01.392839097 +0000 /tmp/iexp_host_view_1154
+drwxr-xr-x 2 root root 4096 2026-11-27 23:21:17.218494084 +0000 /tmp/iexp_host_view_567
+drwxr-xr-x 2 root root 4096 2026-11-27 23:21:17.217494060 +0000 /tmp/iexp_host_view_568
+drwxr-xr-x 2 root root 4096 2026-11-27 12:52:24.441516970 +0000 /tmp/iexp_host_view_569
+drwxr-xr-x 2 root root 4096 2026-11-27 12:52:24.503518596 +0000 /tmp/iexp_host_view_570
+drwxr-xr-x 2 root root 4096 2026-11-27 07:50:21.923458035 +0000 /tmp/iexp_host_view_581
+drwxr-xr-x 2 root root 4096 2026-11-27 07:50:22.027460655 +0000 /tmp/iexp_host_view_582
+(Worker_TP0 pid=567) INFO 11-28 01:12:29 [unquantized.py:401] Using XPUExperts MoE backend
+(Worker_TP0 pid=567) INFO 11-28 01:12:30 [model_runner.py:428] Model loading took 24.74 GiB memory and 53.923831 seconds
+(Worker_TP0 pid=567) INFO 11-28 01:12:30 [interface.py:933] Setting attention block size to 1664 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP0 pid=567) INFO 11-28 01:12:30 [interface.py:957] Padding mamba page size by 0.48% to ensure that mamba page size and attention page size are exactly equal.
