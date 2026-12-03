@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer (r308–r342) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin (r308–r343) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -500,6 +500,46 @@ own PR, bank, and VERDICT:
   R342_CONTROLS_OK; the tool's five first-run defects and both rev-1
   capture defects recorded honestly in the VERDICT.
   `results/2026-12-03-p652-r342-bank-digests/`
+- **r343** — the lane-prose closure + the structural-skeleton pin:
+  the deep-truth sweep extended beyond tables. The 403-line prose
+  census (every non-table, non-fence, decimal-carrying line on the
+  13 walked pages + the root README) isolated the genuinely
+  untraced measured class to exactly 27 sentences (3 per lane page:
+  the solo speed span, the band interpretation, the TTFT
+  interpretation) — all 27 re-derived bank-ward in r293's new
+  `check_lane_prose` with the generator's own derivations (the
+  `_ctx_edge`/`_solo_fill_edge` band edges, both R287 branch
+  variants — the degenerate single-request forms ship on the two
+  gemma fp8/mxfp8 lanes, the loaded forms on the other seven —
+  first-run green: coverage, not corruption, the fifth consecutive
+  leg) and the 27 static generator sentences pinned
+  (`STATIC_PROSE_PINS`: the pool note + the two Notes bullets per
+  page). And the live-proven silent-SKIP blind spot gated: a
+  one-byte heading edit made the r342-landed instrument print
+  "SKIP … no ITL section" and stay GREEN — every section-regex
+  check quietly zeroed — so the 9 lane pages' heading/caption
+  skeletons (620 lines, both image-caption forms, fences excluded)
+  are digest-pinned per page (count + sha256, `PAGE_SKELETON`) and
+  wired to run BEFORE the section checks. Prose coverage goes
+  29 → 334 of 403 with the 69-line residue classified mechanically
+  as the r344 candidate (38 hand-annotated banked-fact narrative
+  lines on the kv pages + READMEs, 27 config/identity prose lines,
+  3 gemma prompt-budget blockquotes, 1 provenance bullet). Eight
+  negative controls live (C1 the discriminating pair: the SAME
+  heading tamper GREEN + silent-SKIP on the HEAD instrument, then
+  FIRED with the order-proof skeleton-FAIL-before-SKIP on the tree
+  instrument; C2 a caption edit; C3 the count arm 63-vs-64 on a
+  deleted heading; C4 a solo-span measured cell with the skeleton
+  still pinned; C5 the band %; C6 the TTFT %; C7 a static-pin byte
+  with the skeleton still pinned), every tamper verified on disk
+  before its run, every restore sha-identical, clean-state
+  re-proof RC 0, R343_CONTROLS_OK, the battery script's rev-1
+  vacuous-guard defect (an empty replacement byte string is
+  "present" in any file) recorded honestly — the tamper-verify
+  gate skipped the run, no vacuous firing. Banked
+  `results/2026-12-03-p652-r343-lane-prose/`, zero corpus bytes,
+  both evidence-count claim sites re-told (324 dirs / 295
+  VERDICTs).
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -526,7 +566,12 @@ themselves verifying digest-for-digest through the standing r342
 instrument (every listed line digesting true or carrying a frozen,
 drift-guarded classified exception; every manifest byte-pinned with
 mechanical completeness enforcement; every post-convention bank
-covered).
+covered), and the prose outside the tables held too — every
+face-derived lane sentence re-derived bank-ward with the static
+generator prose pinned and the heading/caption skeletons
+digest-pinned so no section check can silently skip (r343 — 334 of
+403 censused prose lines covered, the 69-line hand-annotated
+residue scoped for r344).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 
