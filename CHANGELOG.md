@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure (r308–r337) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace (r308–r338) (2026-12-01…12-03)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -286,6 +286,45 @@ own PR, bank, and VERDICT:
   rung), all tracing first-run, the instrument now **12 reports**,
   the bank → table → chart chain closed at both links on the index
   page too. `results/2026-12-03-p652-r337-readme-carrier/`
+- **r338** — the README summary-table bank-ward trace (the r337
+  self-audit): the landing claim "every table cell traces bank-ward
+  through r293" was audited mechanically and found OVERREACHED — the
+  two per-config summary tables (the leaderboards whose c8 columns
+  carry the @ c8 bars) held ZERO bank-ward trace (r293's README
+  coverage was the four r337 ladders only); the census counted 93
+  cells (60 qwen + 33 gemma) at 0 traced pre-r338. Fixed with the
+  ladders' sibling `check_readme_summary()`: peak decode (max over
+  the lane's rungs under the solo_face precedence), Per-user/Agg/
+  Tokens-hr/TTFT-max @ c8 (the first footer bank's c8 n8 face; the
+  Tokens/hr cell derived from the RAW agg_tps_wall, not the rounded
+  Agg cell), Outcome (the banked outcome.txt records), and the 128K
+  annex column (the annex conc-1 face + the standing kv_pool cap,
+  all banks agreeing on the gm4x pool 288,972 → cap 2); Chat
+  capacity stays untraced BY DESIGN (the uc_verdict recommendation —
+  interpolated prose whose own carrier is each lane page's capacity
+  tables), stated in the instrument's own ok() lines. Both tables
+  trace first-run (no drift in the shipped bytes; the defect was
+  coverage, not corruption) and the instrument covers 13 reports.
+  The check_currency r338 law (g) pins the two summary header rows
+  byte-exact — with the law's own collision defect caught pre-run
+  and recorded honestly: a plain substring grep would stay green on
+  a qwen-only header loss because the gemma header line CONTAINS the
+  qwen form as a prefix (the r337 C2 class); `grep -x -F` whole-line
+  matching fixes it and the C2 control runs exactly that trap
+  scenario. Seven negative controls all firing (C1 the measured
+  cell, C2 the -x collision trap + the r293 byte-exact-header
+  co-fire, C3 the gemma form, C4 the derived cell, **C4b the
+  DISCRIMINATING control — 490K → 489K, the exact value a WRONG
+  rounded-cell derivation would print; only the raw agg distinguishes
+  them — proving the raw-value derivation, not assuming it**, C5
+  the annex cell, C6 the outcome record), every restore
+  sha-identical, clean-state re-proof of BOTH tools RC 0,
+  R338_CONTROLS_OK. Zero corpus bytes touched (two tools + records
+  only — no oracle legs needed; docs/reports byte-identical to the
+  r337 landing). The r337 errata recorded honestly here (its bank
+  immutable): the r337 VERDICT §10 heading "Files changed (11 + this
+  bank)" overcounts by one (the list it heads names 10 tracked files
+  + the bank). `results/2026-12-03-p652-r338-summary-bankward/`
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -298,7 +337,9 @@ release as THE information (r328) — the reports corpus included
 sweep-coverage dimension closed with the release-notes index gated
 (r335), and every chart marker inside its plot with every chart
 label tracing to a same-page table cell (r336), the index page's
-leaderboard charts included (r337).
+leaderboard charts included (r337), and every summary/ladder
+table cell on the walked pages re-deriving bank-ward through
+the truth instrument (r338).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

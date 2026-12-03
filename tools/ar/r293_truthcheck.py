@@ -2244,6 +2244,169 @@ def check_readme_ladders():
     return bad
 
 
+# the README summary tables' pinned header (byte-exact; the gemma form
+# is the qwen form + " 128K annex |") and lane facts (the generator's
+# CONFIGS order and strings)
+SUMMARY_HDR = ("| Report | Precision | MTP | Peak decode (solo) | "
+               "Per-user @ c8, 8K | Agg @ c8, 8K | Tokens/hr @ c8 | "
+               "TTFT max @ c8 (s) | Chat capacity (8K) | Outcome |")
+SUMMARY_ANNEX_OVERHEAD = 600 + 64   # max_tokens + scheduler slack; the
+#                                    generator's OVERHEAD (r139 gate)
+SUMMARY_LANES = [
+    ("qwen3.8-27b", LADDER_QCTX, [
+        ("qwen3.8-27b-fp8-k3", "FP8 (fp8 checkpoint, compressed-tensors)",
+         "MTP k3", "qf3"),
+        ("qwen3.8-27b-fp8-k0", "FP8 (fp8 checkpoint, compressed-tensors)",
+         "no MTP", "qf0"),
+        ("qwen3.8-27b-mxfp8-k3", "MXFP8 (online, bf16 base checkpoint)",
+         "MTP k3", "q83"),
+        ("qwen3.8-27b-mxfp8-k0", "MXFP8 (online, bf16 base checkpoint)",
+         "no MTP", "q80"),
+        ("qwen3.8-27b-mxfp4-k3", "MXFP4 W4A16 (online, bf16 base checkpoint)",
+         "MTP k3", "q43"),
+        ("qwen3.8-27b-mxfp4-k0", "MXFP4 W4A16 (online, bf16 base checkpoint)",
+         "no MTP", "q40")]),
+    ("gemma-4-31b", LADDER_GCTX, [
+        ("gemma-4-31b-fp8", "FP8 (online, bf16 base checkpoint)",
+         "no MTP", "gf8"),
+        ("gemma-4-31b-mxfp8", "MXFP8 (online, bf16 base checkpoint)",
+         "no MTP", "gm8"),
+        ("gemma-4-31b-mxfp4", "MXFP4 W4A16 (online, bf16 base checkpoint)",
+         "no MTP", "gm4")]),
+]
+
+
+def _summary_rows(text, hdr):
+    """Rows of the summary table whose header line is hdr byte-exact
+    (the r336 full-header parse-key law: the qwen header is a strict
+    prefix of the gemma header, so prefix matching would mis-grab)."""
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        if ln == hdr:
+            rows = []
+            for ln2 in lines[i + 2:]:        # skip header + separator
+                if not ln2.startswith("|"):
+                    break
+                rows.append([c.strip() for c in ln2.strip("|").split("|")])
+            return rows
+    return None
+
+
+def _solo_decode(banks, cell, ctx):
+    """decode_tps + the generator's solo_face precedence at one rung:
+    the completion bank's r138 face, else the first footer conc bank's
+    valid c-ctx n1 face. None when neither banks a face."""
+    f = r138_face(banks[:1], cell, ctx)
+    if f and f.get("ttft_s", 0) > 0 and f.get("total_s", 0) > 0:
+        return f["max_tokens"] / (f["total_s"] - f["ttft_s"])
+    for b in banks[1:]:
+        p = os.path.join(ROOT, b, cell,
+                         "p139_conc_{}_c{}_n1.json".format(cell, ctx))
+        if os.path.isfile(p):
+            d = load_json(p)
+            if cok(d):
+                return d["per_user_mean_tps"]
+    return None
+
+
+def _conc_n_face(banks, cell, ctx, n):
+    """The first footer bank's c{ctx} n{n} conc face (the generator's
+    load_conc argv-order precedence)."""
+    for b in banks[1:]:
+        p = os.path.join(ROOT, b, cell,
+                         "p139_conc_{}_c{}_n{}.json".format(cell, ctx, n))
+        if os.path.isfile(p):
+            return load_json(p)
+    return None
+
+
+def _outcome_txt(banks, cell):
+    """The generator's outcome(): first footer bank holding the cell's
+    outcome.txt."""
+    for b in banks:
+        p = os.path.join(ROOT, b, cell, "outcome.txt")
+        if os.path.isfile(p):
+            with open(p, encoding="utf8", errors="replace") as fh:
+                return fh.read().strip()
+    return "MISSING"
+
+
+def _hr_cell(tps):
+    """The generator's _hr_col."""
+    v = tps * 3600
+    return "{:.2f}M".format(v / 1e6) if v >= 1e6 else "{:d}K".format(
+        int(v / 1e3))
+
+
+def check_readme_summary():
+    """The r338 README summary tables re-derived cell-by-cell: the two
+    leaderboard tables' measured and artifact cells trace to the same
+    banked faces/records the generator reads -- the bank -> table link
+    for the last untraced table class on the index page (the table ->
+    chart link is the check_currency r336/r337 carrier law; the bar
+    labels draw these columns). Chat capacity stays untraced BY
+    DESIGN: it is the uc_verdict recommendation (interpolated prose
+    whose own carrier is each lane page's capacity tables), not a
+    banked measurement. Returns a defect count."""
+    with open(os.path.join(ROOT, REPORTS, "README.md"),
+              encoding="utf8") as fh:
+        text = fh.read()
+    with open(os.path.join(ROOT, REPORTS, "qwen3.8-27b-fp8-k3.md"),
+              encoding="utf8") as fh:
+        banks = parse_banks_footer(fh.read())
+    bad = 0
+    for fam, rungs, lanes in SUMMARY_LANES:
+        hdr = SUMMARY_HDR + (" 128K annex |" if fam == "gemma-4-31b" else "")
+        rows = _summary_rows(text, hdr)
+        if rows is None:
+            bad += fail("README: {} summary table header absent".format(fam))
+            continue
+        if len(rows) != len(lanes):
+            bad += fail("README: {} summary table shows {} rows, "
+                        "expected {}".format(fam, len(rows), len(lanes)))
+            continue
+        for row, (slug, quant, mtp, cell) in zip(rows, lanes):
+            d8 = _conc_n_face(banks, cell, 8192, 8)
+            ok8 = cok(d8)
+            # the peak cell: max decode over the lane's configured rungs
+            pk = None
+            for r in rungs:
+                v = _solo_decode(banks, cell, r)
+                if v is not None and (pk is None or v > pk[0]):
+                    pk = (v, r)
+            exp = ["[{}]({}.md)".format(slug, slug), quant, mtp,
+                   ("{:.1f} tok/s @ {}K".format(pk[0], pk[1] // 1024)
+                    if pk else "-"),
+                   "{:.1f}".format(d8["per_user_mean_tps"]) if ok8 else "-",
+                   "{:.0f}".format(d8["agg_tps_wall"]) if ok8 else "-",
+                   _hr_cell(d8["agg_tps_wall"]) if ok8 else "-",
+                   ttft_str(d8["ttft_max_s"]) if ok8 else "-",
+                   None,                      # Chat capacity: by design
+                   _outcome_txt(banks, cell)]
+            if fam == "gemma-4-31b":
+                acell = README_ANNEX[cell]
+                d1 = _conc_n_face(banks, acell, 131072, 1)
+                if cok(d1):
+                    pool = kv_pool(banks, acell)
+                    cap = pool // (131072 + SUMMARY_ANNEX_OVERHEAD) \
+                        if pool else None
+                    exp.append("{:.1f} tok/s solo · cap {}".format(
+                        d1["per_user_mean_tps"], cap if cap else "?"))
+                else:
+                    exp.append(_outcome_txt(banks, acell))
+            for k, (g, e) in enumerate(zip(row, exp)):
+                if e is None:
+                    continue
+                if g != e:
+                    bad += fail("README {} summary row {}: col {} "
+                                "shows {!r}, artifacts say {!r}".format(
+                                    fam, slug, k, g, e))
+        ok("README {} summary table traces ({} rows; Chat capacity "
+           "is the by-design untraced recommendation col)".format(
+               fam, len(lanes)))
+    return bad
+
+
 def main():
     global REPORTS
     args = [a for a in sys.argv[1:]]
@@ -2269,6 +2432,10 @@ def main():
                               "qwen3.8-27b-fp8-kv-cache-dtype")
     # the r337 README leaderboard ladders (the index page's own tables)
     bad += check_readme_ladders()
+    checked += 1
+    # the r338 README summary tables (the index leaderboard's
+    # measured/artifact cells; the bar labels' carrier columns)
+    bad += check_readme_summary()
     checked += 1
     if bad:
         print("R293_TRUTHCHECK_FAIL: {} failure(s) across {} "
