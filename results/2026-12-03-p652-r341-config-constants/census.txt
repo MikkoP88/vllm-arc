@@ -1,0 +1,36 @@
+walked pages: 13 (11 data + README + METHODOLOGY)
+total tables on the walked pages: 260
+
+== PRE (r340-landed instrument): traced 232 / untraced 28
+-- the untraced residue --
+  qwen3.8-27b-fp8-k3  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-fp8-k3  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-fp8-k0  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-fp8-k0  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-mxfp8-k3  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-mxfp8-k3  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-mxfp8-k0  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-mxfp8-k0  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-mxfp4-k3  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-mxfp4-k3  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-mxfp4-k0  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  qwen3.8-27b-mxfp4-k0  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  gemma-4-31b-fp8  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  gemma-4-31b-fp8  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  gemma-4-31b-mxfp8  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  gemma-4-31b-mxfp8  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  gemma-4-31b-mxfp4  [| Speed | User experience |] rows=4  hint='How fast is this?'
+  gemma-4-31b-mxfp4  [| TTFT | User experience |] rows=5  hint='How responsive is this?'
+  qwen3.8-27b-fp8-kv-cache-dtype  [| Category | dtypes | What it is | Serves on qwen (this image) |] rows=4  hint='The dtype menu by category'
+  qwen3.8-27b-fp8-kv-cache-dtype  [| dtype (cell) | Pool (tok) | @1K | @8K | @32K | @64K | @128K | pool source |] rows=10  hint='Capacity cliffs (the whole point of the dtype menu)'
+  qwen3.8-27b-fp8-kv-cache-dtype  [| dtype | cell | delta | max_model_len |] rows=9  hint='Configuration (copyable deltas on the certified posture)'
+  gemma-4-31b-kv-cache-dtype  [| Category | dtypes | What it is | Serves on gemma (this image) |] rows=4  hint='The KV menu by category (gemma)'
+  gemma-4-31b-kv-cache-dtype  [| dtype (cell) | Pool (tok) | @1K | @8K | @32K | @64K | @128K | pool source |] rows=8  hint='Capacity (gemma pools)'
+  gemma-4-31b-kv-cache-dtype  [| dtype | cell | delta |] rows=11  hint='Configuration (copyable deltas on the certified gemma posture)'
+  METHODOLOGY  [| Field | Value |] rows=5  hint='Benchmark methodology — the performance reports'
+  METHODOLOGY  [| Metric | Definition |] rows=8  hint='Metrics'
+  METHODOLOGY  [| Speed | Experience |] rows=4  hint='Streaming speed'
+  METHODOLOGY  [| TTFT | Experience |] rows=5  hint='Time to first token'
+
+== POST (r341): traced 260 / untraced 0
+-- NO residue: every table on every walked page traces --

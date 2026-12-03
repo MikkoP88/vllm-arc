@@ -2444,6 +2444,398 @@ def ladder_cell(banks, cell, ctx, annex_cell, met):
     return "{:.1f}".format(f["ttft_s"])
 
 
+# --------------------------------------- r341: the config/constants class
+# The r340 census residue (24 data-page tables) + the METHODOLOGY page
+# (a walked page holding 4 more with zero r293 coverage before r341).
+# One class is DERIVABLE bank-ward: the capacity cliffs (pool from the
+# banked chain via pool_of_src, caps pool // (ctx + OVERHEAD)). The
+# rest are config facts pinned against independent bytes (the r338
+# pinned-lane-list convention): the UX-band legends (the generator's
+# SPEED_BANDS/TTFT_BANDS constants, 18 duplicate sites), the two dtype
+# Category menus, the two config-delta tables, and METHODOLOGY's four
+# tables -- their provenance is the banked cells and harness files
+# they name, existence-checked where the tree holds the artifact.
+SPEED_BANDS = [
+    ("< 15 tok/s", "Slow - may be slower than reading speed"),
+    ("15-25 tok/s", "Acceptable - keeps pace with reading"),
+    ("25-50 tok/s", "Fast - exceeds reading speed"),
+    (">= 50 tok/s", "Very fast - text appears nearly instantly")]
+TTFT_BANDS = [
+    ("< 0.5 s", "Feels instant"),
+    ("0.5-2 s", "Feels responsive"),
+    ("2-5 s", "Noticeable but still acceptable"),
+    ("5-10 s", "Feels slow; acceptable at higher context"),
+    ("> 10 s", "Can be frustrating; users may retry or abandon")]
+
+CLIFF_OVERHEAD = 600 + 64    # the generator's OVERHEAD (max_tokens +
+#                              scheduler slack; the r139 gate)
+
+# the generator's POOL_FACTS terminal fallback (pool_of's last resort:
+# era-fixed halves and refusal facts; unexercised on the shipped
+# cliffs -- every shipped row's pool comes from the chain -- disclosed)
+CLIFF_POOL_FACTS = {
+    "kvauto131": (198735,
+                  "P6.37 G: exactly half the fp8 pool (fp16 law)"),
+    "kvfp8": (397470,
+              "P6.37 G: ~= fp8_e4m3 (boot-day free-memory variance)"),
+    "kvauto": (None, "refusal: needs 8.73 GiB vs 6.78 GiB available"),
+    "kve5m2": (None,
+               "refusal: no e5m2 KV dequant path in esimd FA2 on Xe2"),
+    "gkv_auto": (None,
+                 "refusal expected at maxlen 40960 (needs ~28K-token pool)"),
+}
+
+CLIFF_CAP_CVS = (1024, 8192, 32768, 65536, 131072)
+CLIFF_Q = [("fp8_e4m3", "qf3"),
+           ("turboquant_k8v4", "tq_k8v4"),
+           ("turboquant_4bit_nc", "tq_4bit"),
+           ("turboquant_k3v4_nc", "tq_k3v4"),
+           ("turboquant_3bit_nc", "tq_3bit"),
+           ("fp8", "kvfp8"), ("auto@131072", "kvauto131"),
+           ("mxfp4 (MX KV)", "kvm4"), ("mxfp8 (MX KV)", "kvm8"),
+           ("mxk8v4 (MX KV)", "kvmk")]
+CLIFF_G = [("fp8_e4m3", "gf8"), ("auto@16384", "gkv_auto16"),
+           ("mxfp4 (MX KV)", "gkv_m4"), ("mxfp8 (MX KV)", "gkv_m8"),
+           ("mxk8v4 (MX KV)", "gkv_mk"),
+           ("mxfp4@128K (annex)", "gkv_m4x"),
+           ("mxk8v4@128K (annex)", "gkv_mkx"),
+           ("mxfp8@64K (annex)", "gkv_m8x64")]
+
+
+def _cliff_rows(banks, entries):
+    """The generator's capacity-cliff rows: pool + source label from
+    the banked chain (pool_of), the POOL_FACTS terminal fallback, the
+    no-pool dash row with the POOL_FACTS fact string (the gemma
+    auto@16384 special case), caps pool // (ctx + OVERHEAD)."""
+    exp = []
+    for dt, cell in entries:
+        pool, pool_src = pool_of_src(banks, cell)
+        if not pool and cell in CLIFF_POOL_FACTS:
+            pool, pool_src = CLIFF_POOL_FACTS[cell]
+        if not pool:
+            src = pool_src
+            if cell == "gkv_auto16" and not src:
+                src = ("banked BOOT_FAIL at both postures (r240b "
+                       "gkv_auto/gkv_auto16: 8.23/6.9 GiB needed vs "
+                       "5.63 available)")
+            exp.append([dt] + ["-"] * 6 + [src])
+            continue
+        exp.append([dt, "{:,.0f}".format(pool)]
+                   + [str(pool // (cv + CLIFF_OVERHEAD))
+                      for cv in CLIFF_CAP_CVS]
+                   + [pool_src])
+    return exp
+
+
+def check_kvdt_cliffs():
+    """The two capacity-cliff tables re-derived bank-ward: pool from
+    the banked posture/serve chain, caps whole-pool arithmetic."""
+    bad = 0
+    for slug, entries in (("qwen3.8-27b-fp8-kv-cache-dtype", CLIFF_Q),
+                          ("gemma-4-31b-kv-cache-dtype", CLIFF_G)):
+        path = os.path.join(ROOT, REPORTS, slug + ".md")
+        with open(path, encoding="utf8") as fh:
+            text = fh.read()
+        rows = parse_md_table(text, "| dtype (cell) | Pool (tok) |")
+        if rows is None:
+            bad += fail("{}: capacity-cliff table missing".format(slug))
+            continue
+        exp = _cliff_rows(parse_banks_footer(text), entries)
+        if rows != exp:
+            i = next((i for i, (g, e) in enumerate(zip(rows, exp))
+                      if g != e), None)
+            got = rows[i] if i is not None and i < len(rows) else None
+            want = exp[i] if i is not None else None
+            bad += fail("{}: capacity-cliff row {} shows {!r}, artifacts "
+                        "say {!r}".format(slug, i, got, want))
+        else:
+            ok("{}: capacity-cliff table traces bank-ward ({} rows; "
+               "pool from the banked chain, caps pool // (ctx + {}))"
+               .format(slug, len(exp), CLIFF_OVERHEAD))
+    return bad
+
+
+MENU_Q = [
+    ["Byte-exact FP8 family", "fp8_e4m3 (incumbent), fp8, auto (fp16 KV)",
+     "1- or 2-byte/elem KV with no lossy step; `auto` is fp16 KV "
+     "and pays the 2-byte law — exactly half the pool",
+     "fp8_e4m3, fp8; `auto` refuses at maxlen 262144 "
+     "(8.73 > 6.78 GiB), serves at 131072"],
+    ["MX microscaling KV", "mxfp4, mxfp8, mxk8v4",
+     "OCP-MX format KV — e2m1/e4m3 data + E8M0 group scales, "
+     "decoded by the native `mx_paged_decode` path "
+     "(`ARC_MXKV_NATIVE=1`); trades a slice of decode speed for "
+     "KV-token capacity per byte",
+     "all three, native-certified (LMC-off posture)"],
+    ["TurboQuant presets",
+     "turboquant_k8v4, turboquant_4bit_nc, turboquant_k3v4_nc, "
+     "turboquant_3bit_nc",
+     "Wheel-side lossy KV presets on the same knob "
+     "(`VLLM_ARC_TQ_SPEC_FIX=1` posture)",
+     "all four"],
+    ["Hard refusal", "fp8_e5m2",
+     "No e5m2 KV dequant path in esimd FA2 on Xe2 — an "
+     "engine-level kernel boundary, not a capacity one",
+     "refuses at boot"]]
+MENU_G = [
+    ["Byte-exact FP8 family", "fp8_e4m3 (incumbent), auto (fp16 KV)",
+     "1- or 2-byte/elem KV; `auto` pays the fp16 2-byte law on the 31B "
+     "geometry — the pool cannot cover one 40K session",
+     "fp8_e4m3 only; `auto` is a banked BOOT refusal at maxlen 40960 "
+     "and at 16384 too (needs 6.9 GiB vs 5.63 GiB available — cells "
+     "`gkv_auto`/`gkv_auto16`)"],
+    ["MX microscaling KV", "mxfp4, mxfp8, mxk8v4",
+     "OCP-MX KV (e2m1/e4m3 + E8M0 scales) via the native "
+     "`mx_paged_decode` path; the pools prove the capacity thesis "
+     "(mxfp4@131072 banks 238,497 tokens)",
+     "**yes — serving on this image**: the r278 windowed-Triton "
+     "reroute (PR #217) closed the r240b hd512 first-decode refusal; "
+     "every lane measured at every banked rung below"],
+    ["Weights-quant capacity lane", "mxfp4 W4A16 + fp8_e4m3 KV (`gm4x`)",
+     "4-bit weights free the memory the KV pool needs — 5.15x the "
+     "certified fp8 pool and the maxlen raise to 131072 in one posture",
+     "**yes — the only lane that serves 128K** (26/26 faces, "
+     "28.3 tok/s n1 @128K)"],
+    ["Hard refusal", "fp8_e5m2",
+     "No e5m2 KV dequant path in esimd FA2 on Xe2 — engine-level, "
+     "same law as qwen",
+     "refuses at boot"]]
+MENU_Q_CELLS = ("qf3", "kvfp8", "kvauto", "kvauto131", "kvm4", "kvm8",
+                "kvmk", "kve5m2", "tq_*")
+MENU_G_CELLS = ("gf8", "gkv_auto", "gkv_auto16", "gkv_m4", "gkv_m8",
+                "gkv_mk", "gkv_m4x", "gm4x", "gkv_e5m2")
+
+DELTA_Q = [
+    ["fp8_e4m3", "qf3", "(none — incumbent)", "262144"],
+    ["fp8", "kvfp8", "ARC_KVDTYPE=fp8", "262144"],
+    ["auto", "kvauto131", "ARC_KVDTYPE=auto", "131072"],
+    ["auto", "kvauto", "ARC_KVDTYPE=auto — refuses", "262144"],
+    ["mxfp4", "kvm4", "ARC_KVDTYPE=mxfp4 ARC_MXKV_NATIVE=1", "262144"],
+    ["mxfp8", "kvm8", "ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1", "262144"],
+    ["mxk8v4", "kvmk", "ARC_KVDTYPE=mxk8v4 ARC_MXKV_NATIVE=1", "262144"],
+    ["turboquant_*", "tq_*", "ARC_KVDTYPE=turboquant_<preset>", "262144"],
+    ["fp8_e5m2", "kve5m2", "ARC_KVDTYPE=fp8_e5m2 — refuses (no kernel)",
+     "-"]]
+DELTA_G = [
+    ["fp8_e4m3", "gf8", "(none — incumbent)"],
+    ["auto", "gkv_auto16",
+     "ARC_KVDTYPE=auto ARC_MAXLEN=16384 — banked BOOT_FAIL "
+     "(refuses at 40960 too: 8.23 GiB needed)"],
+    ["auto", "gkv_auto", "ARC_KVDTYPE=auto — refuses at 40960"],
+    ["mxfp4", "gkv_m4",
+     "ARC_QUANT=fp8 ARC_KVDTYPE=mxfp4 ARC_MXKV_NATIVE=1"],
+    ["mxfp8", "gkv_m8",
+     "ARC_QUANT=fp8 ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1"],
+    ["mxk8v4", "gkv_mk",
+     "ARC_QUANT=fp8 ARC_KVDTYPE=mxk8v4 ARC_MXKV_NATIVE=1"],
+    ["mxfp4@128K", "gkv_m4x",
+     "ARC_QUANT=fp8 ARC_KVDTYPE=mxfp4 ARC_MXKV_NATIVE=1 "
+     "ARC_MAXLEN=131072"],
+    ["mxk8v4@128K", "gkv_mkx",
+     "ARC_QUANT=fp8 ARC_KVDTYPE=mxk8v4 ARC_MXKV_NATIVE=1 "
+     "ARC_MAXLEN=131072"],
+    ["mxfp8@64K", "gkv_m8x64",
+     "ARC_QUANT=fp8 ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1 "
+     "ARC_MAXLEN=65536 — the 64K closure"],
+    ["mxfp8@128K", "gkv_m8x131",
+     "ARC_QUANT=fp8 ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1 "
+     "ARC_MAXLEN=131072 — refusal probe"],
+    ["fp8_e5m2", "gkv_e5m2", "ARC_KVDTYPE=fp8_e5m2 — refusal probe"]]
+
+
+def _banked_cells():
+    """Every cell dir that exists under any results/ bank (the
+    existence derivation for config-fact cell names)."""
+    cells = set()
+    for bank in os.listdir(os.path.join(ROOT, "results")):
+        bp = os.path.join(ROOT, "results", bank)
+        if not os.path.isdir(bp):
+            continue
+        for cell in os.listdir(bp):
+            if os.path.isdir(os.path.join(bp, cell)):
+                cells.add(cell)
+    return cells
+
+
+def _cells_banked(cells, want, label):
+    """Every named cell must exist under some bank; wildcard names
+    (the tq_*/turboquant_* menu-delta rows) expand per prefix."""
+    bad = 0
+    for c in want:
+        if "*" in c:
+            pre = c.split("*")[0]
+            if not any(x.startswith(pre) for x in cells):
+                bad += fail("{}: no banked cell matches {!r}".format(
+                    label, c))
+        elif c not in cells:
+            bad += fail("{}: cell {!r} is not banked".format(label, c))
+    return bad
+
+
+def _pinned_table(slug, text, hdr, exp, name):
+    """Byte-compare one pinned table; returns bad-count."""
+    rows = parse_md_table(text, hdr)
+    if rows is None:
+        return fail("{}: {} table missing (header {!r} not found)"
+                    .format(slug, name, hdr))
+    if rows != exp:
+        i = next((i for i, (g, e) in enumerate(zip(rows or [], exp))
+                  if g != e), None)
+        got = rows[i] if i is not None and rows and i < len(rows) else None
+        want = exp[i] if i is not None else None
+        return fail("{}: {} row {} shows {!r}, pinned bytes say {!r}"
+                    .format(slug, name, i, got, want))
+    return 0
+
+
+def check_config_pins():
+    """The pinned config-facts class: the 18 data-page UX-band legends,
+    the two dtype Category menus, and the two config-delta tables --
+    independent bytes (the r338 pinned-lane-list convention), with the
+    named banked cells existence-checked."""
+    bad = 0
+    cells = _banked_cells()
+    lanes = [s for s in sorted(CONFIG_CELLS)
+             if "kv-cache-dtype" not in s]
+    nleg = 0
+    for slug in lanes:
+        path = os.path.join(ROOT, REPORTS, slug + ".md")
+        with open(path, encoding="utf8") as fh:
+            text = fh.read()
+        for hdr, pairs, name in (
+                ("| Speed | User experience |", SPEED_BANDS,
+                 "UX speed-band legend"),
+                ("| TTFT | User experience |", TTFT_BANDS,
+                 "UX TTFT-band legend")):
+            exp = [list(r) for r in pairs]
+            b = _pinned_table(slug, text, hdr, exp, name)
+            if b:
+                bad += b
+            else:
+                nleg += 1
+    if not bad:
+        ok("UX band legends pinned at every lane site ({} tables)"
+           .format(nleg))
+    for slug, menu, menu_cells in (
+            ("qwen3.8-27b-fp8-kv-cache-dtype", MENU_Q,
+             MENU_Q_CELLS),
+            ("gemma-4-31b-kv-cache-dtype", MENU_G, MENU_G_CELLS)):
+        path = os.path.join(ROOT, REPORTS, slug + ".md")
+        with open(path, encoding="utf8") as fh:
+            text = fh.read()
+        b = _pinned_table(slug, text, "| Category | dtypes |", menu,
+                          "dtype category menu")
+        b += _cells_banked(cells, menu_cells, slug + " menu cells")
+        if b:
+            bad += b
+        else:
+            ok("{}: dtype category menu pinned ({} rows; named cells "
+               "banked)".format(slug, len(menu)))
+    for slug, delta in (
+            ("qwen3.8-27b-fp8-kv-cache-dtype", DELTA_Q),
+            ("gemma-4-31b-kv-cache-dtype", DELTA_G)):
+        path = os.path.join(ROOT, REPORTS, slug + ".md")
+        with open(path, encoding="utf8") as fh:
+            text = fh.read()
+        dcells = [r[1] for r in delta]
+        b = _pinned_table(slug, text, "| dtype | cell | delta |",
+                          delta, "config-delta table")
+        b += _cells_banked(cells, dcells, slug + " delta cells")
+        if b:
+            bad += b
+        else:
+            ok("{}: config-delta table pinned ({} rows; named cells "
+               "banked)".format(slug, len(delta)))
+    return bad
+
+
+METH_IDENTITY = [
+    ["Harnesses", "`tools/ar/p138/p138_face.py` (solo), "
+     "`tools/ar/p139/p139_conc.py` (concurrency)"],
+    ["Banks",
+     "`results/2026-11-29-p649-r287-complete/` (r287, the completion "
+     "bank), `results/2026-11-24-p647-r240-reports/` (r240), "
+     "`results/2026-11-30-p649-r288-conc-gemma/`, "
+     "`results/2026-11-30-p649-r290-conc-qwen/` (the conc-completion "
+     "battery: the conc grids, gemma half r288 + qwen half r290), "
+     "`results/2026-11-25-p647-r241-mxkv-lmcfree/` (r241, superseded "
+     "by the conc-completion re-measurement), "
+     "`results/2026-11-24-p647-r240b-conc/` (r240b, superseded), "
+     "`results/2026-11-24-p647-r240c-gemma128k/` (gemma 128K annex + "
+     "64K closure; the gm8x control rows stay this bank's)"],
+    ["Engine", "vLLM v0.30.0 — vllm-arc fork, current certified image "
+     "`vllm-arc:v0.30.0-b70-cert32` (the reports' measurement legs "
+     "ran on its byte-identical default posture; per-report banks "
+     "cited below), XPU graphs, TP2"],
+    ["Hardware", "2x Intel Arc Pro B70 (BMG-G31, 32 GB each), host "
+     "64 GB RAM, close-out F defaults"],
+    ["Date", "2026-11-30"]]
+METH_METRICS = [
+    ["TTFT", "Request submission (common barrier) to the first "
+     "streamed token, client-side on the rig loopback. At concurrency "
+     "1 this is pure prefill (queue ~0)."],
+    ["Per-user speed", "600 output tokens / decode window "
+     "(`total - ttft`) per request — spec-aware: with MTP one stream "
+     "chunk carries multiple accepted tokens, and the numerator is "
+     "the true token count, not the chunk count."],
+    ["Aggregate throughput", "n x 600 tokens / wall clock, where wall "
+     "is the slowest request's total. Includes the staggered-start "
+     "and slowest-user tail: the honest saturated-burst number."],
+    ["Prefill rate", "Context length / TTFT at concurrency 1 "
+     "(client-observed; includes chunk drain and the "
+     "decode-transition tail — the engine-side device rate is "
+     "higher)."],
+    ["ITL p50/p90/p99", "Gaps between consecutive streamed chunks, "
+     "per request; aggregated as median-of-p50s and max-of-p90/p99 "
+     "(worst user)."],
+    ["Added wait (n)", "ttft_mean(n) - ttft_mean(1): derived "
+     "queue+prefill-share stagger under the barrier burst."],
+    ["Scaling efficiency", "aggregate(n) / (n x aggregate(1)); "
+     "100% = ideal linear scaling."],
+    ["KV pool", "Parsed from the booted engine log "
+     "(`KV cache size: N tokens`) and banked per cell in "
+     "`posture.txt`."]]
+
+
+def check_methodology():
+    """The METHODOLOGY page -- a walked page that held four tables
+    with zero r293 coverage before r341: the identity table (pinned,
+    its banks + harness files existence-checked), the metric
+    definitions (pinned), and the two Experience-header band legends
+    (the same generator constants)."""
+    path = os.path.join(ROOT, REPORTS, "METHODOLOGY.md")
+    with open(path, encoding="utf8") as fh:
+        text = fh.read()
+    bad = 0
+    b = _pinned_table("METHODOLOGY", text, "| Field | Value |",
+                      METH_IDENTITY, "identity table")
+    if not b:
+        # existence derivation: every results/ bank named in the Banks
+        # row + the two harness files must be real
+        for m in re.findall(r"`(results/[^`]+/?)`", text):
+            if not os.path.isdir(os.path.join(ROOT, m.rstrip("/"))):
+                b += fail("METHODOLOGY: named bank {} is not in the "
+                          "tree".format(m))
+        for f in ("tools/ar/p138/p138_face.py",
+                  "tools/ar/p139/p139_conc.py"):
+            if not os.path.isfile(os.path.join(ROOT, f)):
+                b += fail("METHODOLOGY: named harness {} absent"
+                          .format(f))
+    bad += b
+    bad += _pinned_table("METHODOLOGY", text, "| Metric | Definition |",
+                         METH_METRICS, "metric definitions")
+    bad += _pinned_table("METHODOLOGY", text, "| Speed | Experience |",
+                         [list(r) for r in SPEED_BANDS],
+                         "UX speed-band legend")
+    bad += _pinned_table("METHODOLOGY", text, "| TTFT | Experience |",
+                         [list(r) for r in TTFT_BANDS],
+                         "UX TTFT-band legend")
+    if not bad:
+        ok("METHODOLOGY: 4 tables pinned (identity + metrics + the two "
+           "Experience legends; named banks + harness files exist)")
+    return bad
+
+
 def check_readme_ladders():
     """The r337 README leaderboard ladder tables re-derived
     cell-by-cell: every ladder cell on the reports index page traces
@@ -2732,6 +3124,15 @@ def main():
     # the r338 README summary tables (the index leaderboard's
     # measured/artifact cells; the bar labels' carrier columns)
     bad += check_readme_summary()
+    checked += 1
+    # the r341 config/constants class: the two capacity cliffs
+    # (bank-ward re-derivation), the pinned legends/menus/deltas,
+    # and the METHODOLOGY page's four tables
+    bad += check_kvdt_cliffs()
+    checked += 1
+    bad += check_config_pins()
+    checked += 1
+    bad += check_methodology()
     checked += 1
     if bad:
         print("R293_TRUTHCHECK_FAIL: {} failure(s) across {} "
