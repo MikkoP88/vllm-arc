@@ -612,14 +612,32 @@ if [ "$r336_nsvg" -ne 200 ]; then
   echo "HIT [currency] r336: chart corpus is $r336_nsvg SVGs, expected 200"
   fail=1
 fi
+# --- r337: the README index page displays 8 leaderboard charts the
+# r336 walk never reached (it walked the data pages only; the census
+# found 59 unc carried labels there -- solo decode/TTFT ladders whose
+# values no same-page table held). Fixed generator-side (the ladder
+# tables); the walk now includes the README and its absence is LOUD.
+r336_rdme=docs/reports/README.md
+if [ ! -f "$r336_rdme" ]; then
+  echo "HIT [currency] r337: $r336_rdme missing -- the leaderboard carrier walk is vacuous (r314 family)"
+  fail=1
+fi
+for h in "| Config | 1K | 8K | 32K | 64K | 128K |" \
+         "| Config | 1K | 8K | 32K | 128K |"; do
+  if ! grep -qF "$h" "$r336_rdme" 2>/dev/null; then
+    echo "HIT [currency] r337: $r336_rdme: leaderboard ladder-table header absent: $h"
+    fail=1
+  fi
+done
+r337_walk=$(printf '%s\n%s\n' "$r336_pages" "$r336_rdme")
 while IFS= read -r m; do
   while IFS= read -r h; do
     echo "HIT [currency] $m: malformed signed table cell ('+-' bytes):"
     echo "    $h"
     fail=1
-  done < <(grep -n -- '+-' "$m" || true)
-done <<< "$r336_pages"
-if ! python - "$r336_pages" <<'PYR336'
+  done < <(grep -n -- '+-' "$m" 2>/dev/null || true)
+done <<< "$r337_walk"
+if ! python - "$r337_walk" <<'PYR336'
 import glob
 import os
 import re
@@ -657,6 +675,10 @@ for q in sorted(glob.glob("docs/reports/charts/*.svg")):
             fail.append(q + ": polygon marker below the bottom axis line")
 
 for pg in pages:
+    if not os.path.isfile(pg):
+        fail.append(pg + ": page missing from the carrier walk "
+                    "(vacuous -- r314 family)")
+        continue
     md = open(pg, encoding="utf8").read()
     # (c) every chart label traces to a same-page table cell
     uni = set()

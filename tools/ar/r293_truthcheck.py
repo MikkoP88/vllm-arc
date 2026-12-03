@@ -2124,6 +2124,126 @@ def check_report(slug, cell):
     return bad
 
 
+# the README leaderboard ladder's configured rungs and annex cells
+# (the generator's CONFIGS: QCTX/GCTX + the annex wiring -- pinned
+# config facts, same standing as CONFIG_CELLS)
+LADDER_QCTX = [1024, 8192, 32768, 65536, 131072]
+LADDER_GCTX = [1024, 8192, 32768]
+README_ANNEX = {"gf8": "gf8x64", "gm8": "gm8x64", "gm4": "gm4x"}
+
+
+def readme_ladder_tables(text, rungs):
+    """Every leaderboard ladder-table instance in document order:
+    (line_no, rows). The exact pinned header for the family's rungs
+    (the r336 full-header parse-key law: a prefix key would grab a
+    same-prefix table)."""
+    lines = text.splitlines()
+    hdr = "| Config | " + " | ".join(
+        "{}K".format(r // 1024) for r in rungs) + " |"
+    out = []
+    for i, ln in enumerate(lines):
+        if ln == hdr:
+            rows = []
+            for ln2 in lines[i + 2:]:        # skip header + separator
+                if not ln2.startswith("|"):
+                    break
+                rows.append([c.strip() for c in ln2.strip("|").split("|")])
+            out.append((i, rows))
+    return out
+
+
+def ladder_cell(banks, cell, ctx, annex_cell, met):
+    """One README ladder cell re-derived: the same face the chart's
+    marker draws, in the chart's own yfmt ('{:.0f}' decode / '{:.1f}'
+    TTFT). Main rungs take the completion bank's r138 solo face (the
+    generator's solo_face banks[0] path) with its conc-1 fallback;
+    the 131072 rung takes the annex boot's conc-1 face. '-' when no
+    face -- the generator's cells.get default."""
+    if ctx == 131072 and annex_cell:
+        d1 = conc_grid(banks[1:], annex_cell).get(131072, {}).get(1)
+        if not cok(d1):
+            return "-"
+        if met == "decode_tps":
+            return "{:.0f}".format(d1["per_user_mean_tps"])
+        return "{:.1f}".format(d1["ttft_mean_s"])
+    f = r138_face(banks[:1], cell, ctx)
+    if f is None or f.get("ttft_s", 0) <= 0 or f.get("total_s", 0) <= 0:
+        d1 = conc_grid(banks[1:], cell).get(ctx, {}).get(1)
+        if not cok(d1):
+            return "-"
+        if met == "decode_tps":
+            return "{:.0f}".format(d1["per_user_mean_tps"])
+        return "{:.1f}".format(d1["ttft_mean_s"])
+    if met == "decode_tps":
+        return "{:.0f}".format(
+            f["max_tokens"] / (f["total_s"] - f["ttft_s"]))
+    return "{:.1f}".format(f["ttft_s"])
+
+
+def check_readme_ladders():
+    """The r337 README leaderboard ladder tables re-derived
+    cell-by-cell: every ladder cell on the reports index page traces
+    to the same banked face its chart's label draws -- the bank ->
+    table link (the table -> chart link is the check_currency r336/
+    r337 carrier law). Returns a defect count."""
+    with open(os.path.join(ROOT, REPORTS, "README.md"),
+              encoding="utf8") as fh:
+        text = fh.read()
+    # the corpus footer is uniform: any lane page's Banks: line is the
+    # full derivation-bank list (the standing footer law)
+    with open(os.path.join(ROOT, REPORTS, "qwen3.8-27b-fp8-k3.md"),
+              encoding="utf8") as fh:
+        banks = parse_banks_footer(fh.read())
+    bad = 0
+    for tag, rungs, lanes in [
+            ("qwen3.8-27b", LADDER_QCTX,
+             [("FP8 MTP k3", "qf3"), ("FP8 no MTP", "qf0"),
+              ("MXFP8 MTP k3", "q83"), ("MXFP8 no MTP", "q80"),
+              ("MXFP4 W4A16 MTP k3", "q43"),
+              ("MXFP4 W4A16 no MTP", "q40")]),
+            ("gemma-4-31b", LADDER_GCTX,
+             [("FP8 no MTP", "gf8"), ("MXFP8 no MTP", "gm8"),
+              ("MXFP4 W4A16 no MTP", "gm4")])]:
+        # the 131072 rung joins the ladder only when an annex face
+        # banks it (the generator's lctxs union)
+        rungs_full = list(rungs)
+        for _, cell in lanes:
+            acell = README_ANNEX.get(cell)
+            if acell and cok(conc_grid(banks[1:], acell)
+                             .get(131072, {}).get(1)):
+                rungs_full = rungs + [131072]
+                break
+        inst = readme_ladder_tables(text, rungs_full)
+        if len(inst) != 2:
+            bad += fail("README: expected 2 {} ladder tables, "
+                        "found {}".format(tag, len(inst)))
+            continue
+        for (i, rows), met in zip(inst, ["decode_tps", "ttft_s"]):
+            # document order is the emission order: the decode chart
+            # and its table precede the TTFT pair
+            exp = []
+            for lab, cell in lanes:
+                row = [lab]
+                for r in rungs_full:
+                    row.append(ladder_cell(banks, cell, r,
+                                           README_ANNEX.get(cell), met))
+                exp.append(row)
+            if rows != exp:
+                first = next((k for k, (g, e) in
+                              enumerate(zip(rows, exp)) if g != e), None)
+                bad += fail("README {} {} ladder (line {}): row {} "
+                            "shows {!r}, artifacts say {!r}".format(
+                                tag, met, i + 1, first,
+                                rows[first] if first is not None else rows,
+                                exp[first] if first is not None else exp))
+            else:
+                ok("README {} {} ladder traces ({} rows x {} "
+                   "rungs)".format(
+                       tag, "decode" if met == "decode_tps" else "ttft",
+                       len(exp), len(rungs_full)))
+    return bad
+
+
 def main():
     global REPORTS
     args = [a for a in sys.argv[1:]]
@@ -2147,6 +2267,9 @@ def main():
     with open(qk, encoding="utf-8") as fh:
         bad += check_tq_table(parse_banks_footer(fh.read()),
                               "qwen3.8-27b-fp8-kv-cache-dtype")
+    # the r337 README leaderboard ladders (the index page's own tables)
+    bad += check_readme_ladders()
+    checked += 1
     if bad:
         print("R293_TRUTHCHECK_FAIL: {} failure(s) across {} "
               "reports".format(bad, checked))

@@ -35,17 +35,57 @@ Metric definitions, UX bands and thresholds: [METHODOLOGY.md](METHODOLOGY.md).
 
 <i>Qwen: solo decode speed vs context (all configs)</i>
 
+The chart's own per-rung values (every labeled point on every line — the same solo faces):
+
+| Config | 1K | 8K | 32K | 64K | 128K |
+|---|---|---|---|---|---|
+| FP8 MTP k3 | 94 | 93 | 91 | 85 | 74 |
+| FP8 no MTP | 34 | 33 | 31 | 29 | 25 |
+| MXFP8 MTP k3 | 72 | 80 | 81 | 75 | 69 |
+| MXFP8 no MTP | 29 | 29 | 27 | 25 | 22 |
+| MXFP4 W4A16 MTP k3 | 77 | 103 | 99 | 90 | 80 |
+| MXFP4 W4A16 no MTP | 37 | 37 | 34 | 31 | 27 |
+
 ![Qwen: TTFT vs context (all configs)](charts/qwen3.8-27b_all_ttft.svg)
 
 <i>Qwen: TTFT vs context (all configs)</i>
+
+The chart's own per-rung values (every labeled point on every line — the same solo faces):
+
+| Config | 1K | 8K | 32K | 64K | 128K |
+|---|---|---|---|---|---|
+| FP8 MTP k3 | 8.1 | 4.3 | 16.3 | 39.0 | 105.7 |
+| FP8 no MTP | 7.3 | 4.2 | 15.8 | 38.2 | 101.5 |
+| MXFP8 MTP k3 | 8.3 | 4.1 | 17.6 | 41.5 | 110.6 |
+| MXFP8 no MTP | 6.6 | 4.3 | 17.3 | 40.8 | 106.4 |
+| MXFP4 W4A16 MTP k3 | 16.1 | 3.9 | 18.1 | 41.6 | 110.9 |
+| MXFP4 W4A16 no MTP | 6.7 | 4.3 | 17.6 | 40.7 | 106.6 |
 
 ![Gemma: solo decode speed vs context (all configs)](charts/gemma-4-31b_all_decode.svg)
 
 <i>Gemma: solo decode speed vs context (all configs)</i>
 
+The chart's own per-rung values (every labeled point on every line — the same solo faces):
+
+| Config | 1K | 8K | 32K | 128K |
+|---|---|---|---|---|
+| FP8 no MTP | 27 | 27 | 25 | - |
+| MXFP8 no MTP | 26 | 26 | 25 | - |
+| MXFP4 W4A16 no MTP | 38 | 37 | 35 | 28 |
+
 ![Gemma: TTFT vs context (all configs)](charts/gemma-4-31b_all_ttft.svg)
 
 <i>Gemma: TTFT vs context (all configs)</i>
+
+The chart's own per-rung values (every labeled point on every line — the same solo faces):
+
+| Config | 1K | 8K | 32K | 128K |
+|---|---|---|---|---|
+| FP8 no MTP | 5.2 | 4.0 | 21.7 | - |
+| MXFP8 no MTP | 5.4 | 4.0 | 21.9 | - |
+| MXFP4 W4A16 no MTP | 5.0 | 4.1 | 22.2 | 176.0 |
+
+The @ c8 bars below draw the summary tables' own **Per-user @ c8, 8K** and **Agg @ c8, 8K** columns — the same concurrency-8 faces, one bar per config.
 
 ![Qwen: per-user speed @ c8 (8K ctx)](charts/qwen3.8-27b_all_c8user.svg)
 
