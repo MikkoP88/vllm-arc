@@ -1,0 +1,35 @@
+r348 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M pyproject.toml
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/check_currency.sh
+?? results/2026-12-04-p652-r348-gate-wiring/
+?? tools/ar/r348_gate_wiring.py
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 79 ++++++++++++++++++++++++++++++++++++++-
+ README.md                         |  2 +-
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  2 +-
+ docs/history/STATUS_HISTORY.md    |  2 +-
+ docs/history/TESTING_HISTORY.md   |  2 +-
+ pyproject.toml                    |  5 +++
+ tools/ar/r342_bank_digests.py     |  1 +
+ tools/ar/r347_history_digests.py  |  9 +++--
+ tools/check_currency.sh           | 19 ++++++++++
+ 10 files changed, 112 insertions(+), 11 deletions(-)
+
+-- bank contents (names + sizes):
+       399  SHA256SUMS
+     12448  VERDICT.md
+      6357  census.txt
+      1137  changed_files.txt
+      6163  controls.txt
+     22880  instruments.txt

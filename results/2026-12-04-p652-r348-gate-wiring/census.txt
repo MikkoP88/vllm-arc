@@ -1,0 +1,122 @@
+r348 discovery census -- who watches the law tools themselves?
+
+Target: the r347 close-out asked the always-loop question -- what holds
+the GATE's own wiring and the STANDING tool bytes? The census (all
+captures below, run at the r347-landed tree 2026-12-04) split the answer
+into three classes:
+
+  (1) THE GATE WIRING. tools/check_currency.sh invoked exactly three law
+      tools (r342/r346/r347) via `if ! python ...` blocks. NO standing
+      watch held the invocation set: a dropped or commented-out `if !`
+      block is a SILENT GREEN -- dropping one call defeats that entire
+      law forever, and nothing anywhere would notice. That is the
+      keystone silent-defeat scenario of the whole r308-r347 edifice.
+
+  (2) THE STANDING TOOL BYTES. The gate trio (check_currency.sh itself,
+      validate_docs.py, leak_sweep.sh + leak_sweep.allow), the three
+      gate-invoked digest laws (r342/r346/r347), and the three standing
+      instruments (r293/r318/r319) carried NO digest watch -- a weakened
+      check (an edited anchor, a loosened verifier) lands through every
+      gate: the r318 ungated-drift class, on the most load-bearing bytes
+      in the system.
+
+  (3) THE ONE-SHOT HISTORICAL CORPUS. 116 tool files at discovery (the
+      .py/.sh ls net below, captured 117 at the r348-wired tree = + the
+      new law tool itself). Exactly 10 files are STANDING (the set
+      below; 9 fall inside the ls net -- leak_sweep.allow is neither
+      .py nor .sh), so the one-shot corpus is exactly 107 (the r/p leg
+      scripts and one-shot probes, never invoked by anything standing) --
+      git-watched provenance only, OUT OF SCOPE by design (the C6
+      scoping control proves the boundary live).
+
+The boundary decisions, named:
+  - r348's OWN bytes are NOT in the sha set -- a file cannot embed its
+    own sha (the fixpoint impossibility, the r342 precedent); the watch
+    on r348's bytes is git itself, the one surface whose tamper model
+    requires a commit (the C9 control).
+  - pyproject.toml is NOT in the set -- upstream-shared infra; its
+    per-file E501 ignores are law-10 lint scope.
+  - the corpus grew to 116 tool files at r348 discovery; exactly 10 are
+    STANDING (the census list below derives the set mechanically from
+    what the gate invokes + what the gate trio reads + the standing
+    instruments named in every bank's instruments capture).
+
+The law: tools/ar/r348_gate_wiring.py -- the sha256 freeze over the 10
+standing files (the detection arm: any byte change in any law-carrier
+fires) + the mechanical wiring parse of check_currency's invocation set
+with argv pins (the diagnostic arm: a dropped law call is NAMED, not
+just sha-fired). The legitimate-move set is named in the module
+docstring (r342's sha moves at every bank landing -- the chained
+re-freeze; r347's at every records re-tell; check_currency's at every
+new law wiring; the wiring list grows +1 per law landing; an edited
+instrument's sha moves when consciously extended) and --diff proves the
+delta == that set at every re-freeze.
+
+The captured discovery evidence follows.
+
+== the gate invocation census (at the r347-landed tree) ==
+$ grep -n "python tools/" tools/check_currency.sh
+861:if ! python tools/ar/r342_bank_digests.py; then
+881:if ! python tools/ar/r346_guide_digests.py; then
+904:if ! python tools/ar/r347_history_digests.py; then
+923:if ! python tools/ar/r348_gate_wiring.py; then
+
+== no standing sha watch anywhere on tool bytes ==
+$ grep -rn "sha256\|SHA256" tools/check_currency.sh | grep -v "^\s*#" | wc -l
+5
+(the count includes comment lines -- shown next)
+$ grep -n "sha256\|SHA256" tools/check_currency.sh
+846:# evidence chain "results/ banks + SHA256SUMS + rig artifacts" -- but at
+848:# (no gate or instrument touched SHA256SUMS; the census found 156
+857:# convention carries a SHA256SUMS (the 16 coverage gaps r342 closed).
+874:# prose paragraph (anchor + sha256 + count; the per-file BLOCK COUNT and
+896:# (anchor + sha256 + count; per-file block count and the pinned file
+
+== the tool corpus (the one-shot vs standing split) ==
+$ ls tools/ar/*.py tools/*.py tools/*.sh 2>/dev/null | wc -l
+117
+
+== the standing set (the 10 pinned files) ==
+r348 gate-wiring verify: clean (4 wiring entries pinned, 10 tool files sha-frozen)
+
+== the freeze emission + fixed point (the initial landing) ==
+(FIXED_POINT_IDENTICAL -- the full emission is the spliced block)
+
+== the boundary proof: the three-class split live ==
+(C6 the one-shot silence / C9 the self-exclusion -- see controls.txt)
+
+== the r348 close-out living-set --diff (captured) ==
+$ python tools/ar/r347_history_digests.py --diff
+CHANGELOG.md:
+  - block 5 (prose, 'Standing state: the arc rests — the impr') pin changed: sha
+docs\history\MIGRATION_HISTORY.md:
+  - block 0 (table, '| Phase | Evidence (under `results/`) | ') pin changed: sha
+docs\history\STATUS_HISTORY.md:
+  - block 1 (table, '| Phase | Closed | One-line outcome | Ev') pin changed: sha
+docs\history\TESTING_HISTORY.md:
+  - block 0 (table, '| Gate | Status | Evidence |') pin changed: sha
+r347 diff done
+
+== the resplice + the replay proof ==
+
+The close-out re-freeze exercised the living-set path at this landing
+(r347_resplice_r348.py + the replay, both in session Temp, never
+in-tree): the --diff above named EXACTLY the four living pins -- the
+CHANGELOG Standing-state block + the three ledger table blocks -- no
+added, no gone, no other pin moved. The r348 bullet itself is
+figure-free (integer counts only, outside the DEC/INT_UNIT census net,
+the r347 landing's own case), so it enters the corpus watched only by
+the outer arms and adds no pin.
+
+One honest harness defect at the resplice (the r347 rev-1 class in a
+new form): the classifier keyed the --diff sections by forward-slash
+literals while the r347 tool prints corpus keys with OS separators
+(docs\history\X.md on Windows), so the per-file checks FAILed on key
+form while the printed section list named exactly the four living
+files. The splice had already landed when the defect was read (a
+re-run would show an empty diff), so the corrected classifier re-proved
+the CAPTURED transcript bytes plus the live tree state: R347_RESPICE_OK
+(the four-file shape, the Standing-state anchor, the three table
+blocks, zero added/gone, --diff clean at the re-spliced tree, the
+spliced block == the current --freeze emission at the fixed point).
+

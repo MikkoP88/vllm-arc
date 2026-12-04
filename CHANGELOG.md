@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze (r308–r347) (2026-12-01…12-04)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law (r308–r348) (2026-12-01…12-04)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -774,6 +774,72 @@ own PR, bank, and VERDICT:
   pins; the growth path proven: MISMATCH/MISSING/PRE byte-identical,
   FROZEN_SUMS +1 exactly).
 
+- **r348** — the tool-bytes freeze + the gate-wiring law: the
+  always-loop question after r347 — who watches the law tools
+  themselves? — answered by a three-class census: (1) the GATE WIRING —
+  check_currency invoked exactly three law tools (r342/r346/r347)
+  with no standing watch on the invocation set, so a dropped or
+  commented-out `if !` block was a SILENT GREEN: dropping one call
+  defeats that entire law forever (the keystone silent-defeat
+  scenario of the whole r308-r347 edifice); (2) the STANDING TOOL
+  BYTES — the gate trio (check_currency.sh itself, validate_docs.py,
+  leak_sweep.sh + leak_sweep.allow), the three gate-invoked digest
+  laws, and the three standing instruments (r293/r318/r319) carried no
+  digest watch: a weakened check lands through every gate (the r318
+  ungated-drift class on the most load-bearing bytes in the system);
+  (3) the 107 one-shot historical scripts — never invoked by anything
+  standing, git-watched provenance only, out of scope by design. The
+  law: tools/ar/r348_gate_wiring.py — the sha256 freeze over the 10
+  standing files (the detection arm: any byte change in any
+  law-carrier fires, named per file) + the mechanical wiring parse of
+  check_currency's invocation set with argv pins (the diagnostic arm:
+  a dropped law call is NAMED, not just sha-fired; a sneaked argv
+  fires missing + unpinned naming the argv), the legitimate-move set
+  named in the module docstring (r342's sha at every bank landing —
+  the chained re-freeze; r347's at every records re-tell;
+  check_currency's at every new law wiring; the wiring list grows one
+  entry per law landing; r348's OWN bytes self-excluded — a file
+  cannot embed its own sha, the watch on them is git itself, the one
+  surface whose tamper model requires a commit), wired into
+  check_currency as the r348 law (the wiring list grew one entry at
+  this landing — the law's own call, frozen in the same increment);
+  10 negative controls = 11 runs live and machine-captured (C1 a
+  gate-invoked law tool's bytes drift; C2 a standing instrument's
+  bytes drift — r293, a file the gate never invokes, only r348
+  catches it; C3 a wiring block DELETED — the dropped-law
+  silent-green kill, the wiring arm NAMES the tool while the
+  check_currency sha co-fires; C4 a wiring block commented out; C5
+  the allowlist bytes drift; C6 the one-shot scoping silence — the
+  full gate GREEN, r348 absent; C7 an argv sneaked onto a law
+  invocation — missing + unpinned naming the argv while the r347 law
+  itself still runs green; C8 r342's bytes drift with --diff naming
+  exactly the one legitimate move; C9 r348's own bytes tampered —
+  the self-exclusion boundary, the full gate GREEN, r348 absent;
+  C10 the growth-discipline pair — an unpinned standing entry fires,
+  a stale pin fires), every tamper verified on disk before its gate
+  run, every restore sha-identical, clean-state re-proof RC 0,
+  R348_CONTROLS_OK (11 runs / 0 miss / 0 restore-bad); the honest
+  defect records (the battery's rev-1 verdict predicate hard-coded
+  10 hits where the design is 10 controls = 11 runs, the C10 a/b
+  pair — every control fired, the FAIL line was the mis-counted
+  constant, the r345 rev-1 bookkeeping class found by its own
+  first-run LOUD fail, fixed to the derived count and the battery
+  re-run clean; the controls harness's first draft carried dead
+  scaffolding, rewritten to do_simple/do_block before any gate ran,
+  with report() taking the computed ok and the rc checks entering
+  both verdict paths); the bankchain with the NEW CHAINED STEP (after
+  the r342 re-freeze the chain re-freezes r348 itself, because r342's
+  and r347's shas — pinned inside FROZEN_TOOLS — just moved:
+  246 -> 247 manifest pins, +1 exactly, the only added r342 line the
+  manifest pin; the r348 --diff at the final tree names exactly the
+  two legitimate moves and nothing else; the verifier clean at 247);
+  banked results/2026-12-04-p652-r348-gate-wiring/ (VERDICT + the
+  three-class census + the controls transcript + instruments + the
+  fixed-point changed-files census + SHA256SUMS), the P6.52 ledger
+  row extended and all follower records re-told at r348 — with r348
+  the laws digest the lawgivers: no byte of the standing enforcement
+  edifice can weaken silently.
+
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
@@ -835,7 +901,16 @@ one class the r346 census had carved out as history records — censused
 with its LIVING sites named: the per-increment re-tells of the newest
 bullet, the standing state, and the ledger rows re-freeze consciously
 through --diff, which must show exactly the named living set (r347;
-everything else in the corpus is pinned UNTOUCHED).
+everything else in the corpus is pinned UNTOUCHED). And the watchers
+themselves watched — the gate's own invocation set and the bytes of
+the 10 standing law tools frozen and drift-guarded (r348: a dropped
+or commented-out law wiring is NAMED, any byte drift of a gate, a
+digest law, or an instrument fires, the legitimate moves per bank
+landing / records re-tell / new-law wiring named in the law's
+docstring and proven by --diff at every re-freeze, and r348's own
+bytes the one deliberate exception — self-excluded, because a file
+cannot embed its own sha; the watch on them is git itself, the one
+surface whose tamper model requires a commit).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 
