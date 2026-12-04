@@ -98,16 +98,16 @@ STANDING_FILES = [
 # the sha256 pins over those files' bytes, frozen at the r348 landing and
 # re-frozen consciously at every legitimate move (see the docstring).
 FROZEN_TOOLS = {
-    'tools/check_currency.sh': '7d781888671940b3086829add309b144ca6d867a827629b28510917e4933de10',
+    'tools/check_currency.sh': '1914b99077cc6d504c7210d509c4a5aa94a2f07e2dc9cb9fc00a356b67935f0f',
     'tools/validate_docs.py': 'e8725935d40b3eeaa4319cedbd47abd3456acc110d686d5f6bc44b188ab77f61',
     'tools/leak_sweep.sh': '3d132036688d4d9f05086e24d12f44af05c65098ed99b1adffdd1536ded30f42',
     'tools/leak_sweep.allow': '8c8c8e4cc7c0fb5d2df158121cacc0aa3ece66fc8732c85a9c519a6c76e6fe7f',
     'tools/ar/r293_truthcheck.py': '3dfe000f1e2bc847cba56acfaceee515ff8d4bf7fd89603f2fa4b7c82ec54ef0',
     'tools/ar/r318_reverify.py': '92d01bea0a1ddf820ecee1a08e92eb22c0d1c4817da3e58249e4267a75a7107e',
     'tools/ar/r319_form_census.py': '9f05c839888bc2c7880077310f295fc668361d961ec305f8e3b616746bbbc149',
-    'tools/ar/r342_bank_digests.py': 'f82b24d8987b6533f53622ce7a21859e8d63dcdf9deac378c2c96630063809ee',
-    'tools/ar/r346_guide_digests.py': 'f52728588941283af40e48fbe02215679d703f29064d22a2e700d62c8723da97',
-    'tools/ar/r347_history_digests.py': 'd0e2758fdd57b183925ef206749cc4f74fbff1eafb16d18eac3f8b8dc8dd4678',
+    'tools/ar/r342_bank_digests.py': '4109835d1913caad73d0e294d47af84a8e86c37b27195ea7b58e002a6f3f07e7',
+    'tools/ar/r346_guide_digests.py': '3c04aecc1dc53e6492982ac366cfa1c96b87be09df1a5d32e2a54541a9bc79da',
+    'tools/ar/r347_history_digests.py': 'e0a0fc9ec7a9f6f3bd76291105680bfb9e0c4997ab443db6b0168666a2ae77d9',
 }
 
 # the wiring decomposition: (invoked tool path, argv tokens) parsed

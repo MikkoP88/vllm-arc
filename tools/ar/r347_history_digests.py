@@ -181,7 +181,7 @@ FROZEN_HISTORY = {
         ('prose', '- **r344** — the residue closure + the skeleton ', 'e2a7bab889064e0aeba218e74b3d5de7cec265b4ddab97f3b8459a933a228791', 54),
         ('prose', '- **r345** — the r325 duplicate-site registry ex', '50ff99453025cb198eb259fccfde0f5ae6406c596b46c987aab40251d5b5a39d', 42),
         ('prose', '- **r346** — the guide-corpus value-block freeze', 'bf75ac6f39d8477ec01aff5deb329f3bbb295693c8e006fa634577ec294c0d96', 57),
-        ('prose', 'Standing state: the arc rests — the improvement ', '8bb0e0706520b2d8aa53c10de3d28bcf7f3f21a235229feff164eaad0be212d1', 79),
+        ('prose', 'Standing state: the arc rests — the improvement ', '15162ebca6b2e0aab0e99274fbef1bf334802ffb83d0d52b556717a99389d42c', 89),
         ('prose', '- **Phase 4 (the MTP-acceptance × KV-K precision', 'b64561f2714a9e9efa04e76a19a077def1a717ef1356be59c9cfd48df27e548a', 14),
         ('prose', '- **r286 the qwen record-face leg** (PR #228) — ', 'd6f7eb77c3cf7d429702ec1fe1ae791b725327a07893369631d3b4d3a7b83579', 61),
         ('prose', '  `tools/ar/r300_build_cert32.sh`, `cert32_built', '9d29dd1ef6f5200f5ee5ebac099ea9813a927625aba579748b41007b2d61b36a', 61),
@@ -245,7 +245,7 @@ FROZEN_HISTORY = {
         ('prose', '- Header (superseded): "Generated at P5 hardenin', '4850300c9dde94d7eebc142f97e58c2194db61d84bb21d1c73997c833c40be5a', 25),
     ],
     'docs\\history\\MIGRATION_HISTORY.md': [
-        ('table', '| Phase | Evidence (under `results/`) | One-line', 'bc82dab26ee29e83fcb2f31758be6ff545ff8f8485f1fda068fbedddddac53a4', 33),
+        ('table', '| Phase | Evidence (under `results/`) | One-line', '420521f062c6b10f20ff7d5a2e39f25472215cf3732f91ea851553234e4a5c09', 33),
     ],
     'docs\\history\\PERFORMANCE_HISTORY.md': [
         ('prose', '**Depth-selection faces (cert-era images — the k', 'dd77bb7853cb698939b7b75f3efb97f6243b017a0f3d7d010c7bf837bcc47879', 6),
@@ -266,10 +266,10 @@ FROZEN_HISTORY = {
     ],
     'docs\\history\\STATUS_HISTORY.md': [
         ('table', '| Cert | Phase | Content (one line) | Evidence |', '700a859d8dfcc18e024066086853409902cb51c1b5236bd4c0afc0def71a59d0', 23),
-        ('table', '| Phase | Closed | One-line outcome | Evidence |', '4bc6de6c5cf3a3f286fe43492ee569a1d69f23f051b6b074a6ae18ab293d0203', 29),
+        ('table', '| Phase | Closed | One-line outcome | Evidence |', '249e573616f2d2982066dad50a42870c8fcfa60df6000c4656650b3a2e3cb802', 29),
     ],
     'docs\\history\\TESTING_HISTORY.md': [
-        ('table', '| Gate | Status | Evidence |', 'e55fda7dd3936a7e1cc192c4e9a99f350000df3256509f1e3f4d3cceb0a53a98', 44),
+        ('table', '| Gate | Status | Evidence |', '52c53a6a1ec57311fd52a3e7032f11a7d7695436ec2ff16d546bdd7e1161fb9f', 44),
     ],
 }
 
@@ -285,7 +285,7 @@ FROZEN_HISTORY = {
 # r349 controls). Legitimate moves: only at a new law wiring (a
 # check_currency edit), taken through --freeze.
 FROZEN_GATE = """
-7d781888671940b3086829add309b144ca6d867a827629b28510917e4933de10
+1914b99077cc6d504c7210d509c4a5aa94a2f07e2dc9cb9fc00a356b67935f0f
 """
 
 
