@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension (r308–r345) (2026-12-01…12-04)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze (r308–r346) (2026-12-01…12-04)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -639,6 +639,64 @@ own PR, bank, and VERDICT:
   pins; the growth path proven: MISMATCH/MISSING/PRE byte-identical,
   FROZEN_SUMS +1 exactly).
 
+- **r346** — the guide-corpus value-block freeze: the one docs surface
+  never coverage-censused — the 41 fork-owned markdown docs OUTSIDE the
+  r293-walked corpus (eight arc-guides + envs + release_notes, seven
+  external_patches READMEs, 24 patches/ per-patch docs, tools/pcie) —
+  censused mechanically (every figure token on every non-fenced line:
+  2017 occurrences, ZERO unanchored — REGISTRY 53 / DUP 1213 / LAW 185
+  / BANKED 566; every guide figure traces to a walked page, a law byte,
+  or a banked artifact), and the open class diagnosed honestly: TRUTH
+  was never open on this corpus — DRIFT was (no law pinned a single
+  guide-doc value site, the r318 defect class: any digit in any of the
+  50 figure-bearing tables or 214 figure-bearing prose blocks could rot
+  silently). The closure is a FREEZE, not a derivation — the guide docs
+  are hand-told, there is no generator to invert (unlike docs/reports),
+  so the proportionate standard is the r343 count+sha pattern applied to
+  whole VALUE BLOCKS: tools/ar/r346_guide_digests.py pins every
+  figure-bearing block (kind, 48-char anchor, sha256, line count), the
+  per-file block COUNT as the outer pin (the r345 lesson: counts are
+  the pins) and the pinned FILE SET with empty lists for the 8
+  zero-block docs (a first figure anywhere fires) — wired into
+  check_currency as the r346 law; the fixed point proven (--freeze
+  regenerated at the landed tree byte-identical to the spliced block).
+  The boundary drawn honestly: headings are never blocks (guide
+  headings carry only version/tag identity — the currency-law domain);
+  bare-integer-only prose lines are the r343 config/identity class; and
+  blocks carrying r325/r345 registry forms are frozen whole — the
+  registries are FORM-level relation watches, this is the BLOCK-level
+  freeze, both fire on the same tamper each on its own bytes (C7/C8
+  prove the co-fire live). Nine negative controls machine-captured (C1
+  dtype-matrix cell drift, C2 posture-prose drift, C3 whole-table
+  delete, C4 first figure in a zero-block doc, C5 rewritten header, C6
+  the scoping discriminator — a non-figure prose edit stays GREEN, C7
+  the registry co-fire on the multi-site "+4.2 s" where the two
+  survivors are the r345 count arm's live 3→2, C8 the 571-char
+  single-line row co-fire, C9 the long-tail patch-README evidence
+  figure), every tamper verified on disk before its gate run, every
+  restore sha-identical, clean-state re-proof RC 0, R346_CONTROLS_OK.
+  Seven honest defect records: the walker's first-cut infinite loop
+  (heading treated as a run start, killed at the 120 s timeout), the
+  stdout encoding pair (cp1252 crash on U+2264 + the CRLF fixed-point
+  false-FAIL, both fixed by reconfigure utf-8/newline="\n"), the
+  census's three revisions (VERDICT-only bank check 93 UNHELD →
+  all-bank-text 1 UNHELD → comma-form + DUP-priority 0; the "853,220"
+  false-unanchored diagnosed by grep to its comma-form bank byte), the
+  battery rev-1 in-memory abort (newline-count assert on a 10-line
+  slice), the rev-2 stranded-tamper incident (capture bug after the
+  write, restore moved into finally — no future capture bug can strand
+  tampered bytes), the rev-3 tamper-verify defect (the on-disk
+  predicate demanded global absence of the old byte at the three-site
+  "+4.2 s" form; corrected to write-landed + new-byte-present), and the
+  instruments first-run LOUD fail (RC 126 — bare-name legs resolved
+  through MSYS PATH to non-executables, fixed to the r345
+  Windows-python form). Banked
+  `results/2026-12-04-p652-r346-guide-blocks/`, zero docs/reports and
+  zero guide-corpus bytes (the freeze exists to pin them UNTOUCHED), both
+  evidence-count claim sites re-told (327 dirs / 298 VERDICTs), the r342
+  registry consciously re-frozen (245 manifest pins; the growth path
+  proven: MISMATCH/MISSING/PRE byte-identical, FROZEN_SUMS +1 exactly).
+
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
@@ -686,7 +744,14 @@ every shipped byte form pinned at its own sites, the FP8-AR band
 held to its member derivation, and the no-duplicate boundary held
 (the reports corpus's coincident values stay with their own r293
 traces; the registry never watches the reports corpus) — r345, the
-last named boundary class from the r344 census.
+last named boundary class from the r344 census. And the last unswept
+docs surface — the 41 fork-owned guides, patch READMEs and
+external-patch READMEs outside the walked corpus — censused (2017
+figure occurrences, zero unanchored) and frozen block-by-block: every
+figure-bearing block pinned anchor+sha+count, the per-file counts and
+the file set as the outer arms, so no guide value site can rot
+silently either (r346; the freeze pins the corpus untouched — the
+form-level registries still watch their own bytes on the same lines).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

@@ -1,0 +1,88 @@
+========================================================================
+C1 PERF dtype-matrix cell drift (sha arm)
+  gate RC=1  expect=r346,drift forbid=- -> FIRED-OK
+  sig r346   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified; restore sha OK
+  | r346 guide-block verify: FAIL (1)
+  | HIT [currency] r346: guide-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C2 CONFIG conc-posture prose figure drift (sha arm)
+  gate RC=1  expect=r346,drift forbid=- -> FIRED-OK
+  sig r346   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified; restore sha OK
+  | r346 guide-block verify: FAIL (1)
+  | HIT [currency] r346: guide-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C3 whole table deleted (count arm)
+  gate RC=1  expect=r346,cnt forbid=- -> FIRED-OK
+  sig r346   PRESENT
+  sig cnt    PRESENT
+  tamper-on-disk verified; restore sha OK
+  | r346 guide-block verify: FAIL (1)
+  | HIT [currency] r346: guide-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C4 first figure block added to a zero-block doc (count arm)
+  gate RC=1  expect=r346,cnt forbid=- -> FIRED-OK
+  sig r346   PRESENT
+  sig cnt    PRESENT
+  tamper-on-disk verified; restore sha OK
+  | r346 guide-block verify: FAIL (1)
+  | HIT [currency] r346: guide-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C5 table header rewritten (anchor arm)
+  gate RC=1  expect=r346,anch forbid=- -> FIRED-OK
+  sig r346   PRESENT
+  sig anch   PRESENT
+  tamper-on-disk verified; restore sha OK
+  | r346 guide-block verify: FAIL (1)
+  | HIT [currency] r346: guide-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C6 non-figure prose paragraph edit (scoping: SILENT)
+  gate RC=0  expect=clean forbid=r346 -> FIRED-OK
+  sig clean  PRESENT
+  sig r346   absent
+  tamper-on-disk verified; restore sha OK
+  | r346 guide-block verify: clean (41 fork-owned docs pinned, 264 figure-bearing blocks frozen)
+  | check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+========================================================================
+C7 registry form inside a pinned block (co-fire: r345 + r346)
+  gate RC=1  expect=r346,drift,r345 forbid=- -> FIRED-OK
+  sig r346   PRESENT
+  sig drift  PRESENT
+  sig r345   PRESENT
+  tamper-on-disk verified; restore sha OK
+  | HIT [currency] docs/CONFIGURATION-arc.md: r345 registry form '+4.2 s' line-count 2 != pinned 3 (duplicate-site drift on a multi-site figure)
+  | r346 guide-block verify: FAIL (1)
+  | HIT [currency] r346: guide-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C8 the 571-char single-line row (co-fire: r345 + r346)
+  gate RC=1  expect=r346,drift,r345 forbid=- -> FIRED-OK
+  sig r346   PRESENT
+  sig drift  PRESENT
+  sig r345   PRESENT
+  tamper-on-disk verified; restore sha OK
+  | HIT [currency] docs/CONFIGURATION-arc.md: r345 registry form '51.16' line-count 1 != pinned 2 (duplicate-site drift on a multi-site figure)
+  | r346 guide-block verify: FAIL (1)
+  | HIT [currency] r346: guide-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C9 patch-README evidence figure (the long tail)
+  gate RC=1  expect=r346,drift forbid=- -> FIRED-OK
+  sig r346   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified; restore sha OK
+  | r346 guide-block verify: FAIL (1)
+  | HIT [currency] r346: guide-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+clean-state re-proof: RC=0 clean=True
+hits=9 miss=0 restore_bad=0
+R346_CONTROLS_OK

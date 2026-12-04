@@ -1,0 +1,21 @@
+r346 changed files (git status at bank time):
+
+ M pyproject.toml
+ M tools/ar/r342_bank_digests.py
+ M tools/check_currency.sh
+?? results/2026-12-04-p652-r346-guide-blocks/
+?? tools/ar/r346_guide_digests.py
+
+-- diffstat vs HEAD:
+ pyproject.toml                |  8 ++++++++
+ tools/ar/r342_bank_digests.py |  1 +
+ tools/check_currency.sh       | 20 ++++++++++++++++++++
+ 3 files changed, 29 insertions(+)
+
+-- bank contents (names + sizes):
+       399  SHA256SUMS
+     11913  VERDICT.md
+    408605  census.txt
+       589  changed_files.txt
+      4915  controls.txt
+     22032  instruments.txt
