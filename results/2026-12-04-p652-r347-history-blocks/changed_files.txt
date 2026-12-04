@@ -1,0 +1,33 @@
+r347 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M pyproject.toml
+ M tools/ar/r342_bank_digests.py
+ M tools/check_currency.sh
+?? results/2026-12-04-p652-r347-history-blocks/
+?? tools/ar/r347_history_digests.py
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 86 ++++++++++++++++++++++++++++++++++++++-
+ README.md                         |  2 +-
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  2 +-
+ docs/history/STATUS_HISTORY.md    |  2 +-
+ docs/history/TESTING_HISTORY.md   |  2 +-
+ pyproject.toml                    |  7 ++++
+ tools/ar/r342_bank_digests.py     |  1 +
+ tools/check_currency.sh           | 23 +++++++++++
+ 9 files changed, 121 insertions(+), 6 deletions(-)
+
+-- bank contents (names + sizes):
+       399  SHA256SUMS
+     11571  VERDICT.md
+    218745  census.txt
+      1062  changed_files.txt
+      6738  controls.txt
+     22191  instruments.txt

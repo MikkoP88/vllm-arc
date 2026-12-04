@@ -1,0 +1,97 @@
+========================================================================
+C1 CHANGELOG bullet figure drift (sha arm)
+  gate RC=1  expect=r347,drift forbid=- -> FIRED-OK
+  sig r347   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified; restore OK
+  | r347 history-block verify: FAIL (1)
+  |   - CHANGELOG.md: block 4 (prose, anchor '- **r346** — the guide-corpus value-block freeze') DRIFT -- sha 5ef8fdf6510bc1bf24296fbea1a07c09e377305dfa9476ab4d79edd83465a791 != pinned bf75ac6f39d8477ec01aff5deb329f3bbb295693c8e006fa634577ec294c0d96
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C2 CONFIGURATION_HISTORY evidence figure drift (sha arm)
+  gate RC=1  expect=r347,drift forbid=- -> FIRED-OK
+  sig r347   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified; restore OK
+  | r347 history-block verify: FAIL (1)
+  |   - docs\history\CONFIGURATION_HISTORY.md: block 2 (prose, anchor '- Header (superseded): "Generated at P5 hardenin') DRIFT -- sha f5375b8e4c1b10a4700132a95d1a54e1815f25512d4e91e23092a29159c3b0a4 != pinned 4850300c9dde94d7eebc142f97e58c2194db61d84bb21d1c73997c833c40be5a
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C3 PERFORMANCE_HISTORY whole table deleted (count arm)
+  gate RC=1  expect=r347,cnt forbid=- -> FIRED-OK
+  sig r347   PRESENT
+  sig cnt    PRESENT
+  tamper-on-disk verified; restore OK
+  | r347 history-block verify: FAIL (1)
+  |   - docs\history\PERFORMANCE_HISTORY.md: figure-bearing block count 14 != pinned 15 (a block was added or deleted -- conscious re-freeze)
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C4 PERFORMANCE_HISTORY block first line rewritten (anchor arm)
+  gate RC=1  expect=r347,anch forbid=- -> FIRED-OK
+  sig r347   PRESENT
+  sig anch   PRESENT
+  tamper-on-disk verified; restore OK
+  | r347 history-block verify: FAIL (1)
+  |   - docs\history\PERFORMANCE_HISTORY.md: block 0 anchor differs (pinned '**Depth-selection faces (cert-era images — the k', found '**Depth-selection faces (cert-ERA images — the k') -- rewritten header, or a block inserted/reordered above
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C5 TESTING_HISTORY ledger row byte drift (sha arm)
+  gate RC=1  expect=r347,drift forbid=- -> FIRED-OK
+  sig r347   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified; restore OK
+  | r347 history-block verify: FAIL (1)
+  |   - docs\history\TESTING_HISTORY.md: block 0 (table, anchor '| Gate | Status | Evidence |') DRIFT -- sha 9a69a378d89040d36b81ccb3f6081e4c6529ffa5d15e61f7a3398cae9393848b != pinned 53d3615a98dcb81cae995e2d5aaeb9877c028cfce60a5c0c66fdf754fa26ef1e
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C6 non-figure header prose edit (scoping: SILENT)
+  gate RC=0  expect=clean forbid=r347 -> FIRED-OK
+  sig clean  PRESENT
+  sig r347   absent
+  tamper-on-disk verified; restore OK
+  | r347 history-block verify: clean (6 history docs pinned, 84 figure-bearing blocks frozen)
+  | check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+========================================================================
+C7 STATUS_HISTORY cert-table row cell tampered (co-fire: r311 + r347)
+  gate RC=1  expect=r347,drift,r311 forbid=- -> FIRED-OK
+  sig r347   PRESENT
+  sig drift  PRESENT
+  sig r311   PRESENT
+  tamper-on-disk verified; restore OK
+  | HIT [currency] docs/history/STATUS_HISTORY.md: missing superseded-cert row (STATUS_HISTORY)
+  | r347 history-block verify: FAIL (1)
+  |   - docs\history\STATUS_HISTORY.md: block 0 (table, anchor '| Cert | Phase | Content (one line) | Evidence |') DRIFT -- sha 13b9c1d8ea6e09779156eabeb317350a2d72abc66899658e3d26cd5c4bc5b2cd != pinned 700a859d8dfcc18e024066086853409902cb51c1b5236bd4c0afc0def71a59d0
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+C8 Standing-state living-block byte drift (sha + --diff names it)
+  gate RC=1  expect=r347,drift,diff1 forbid=- -> FIRED-OK
+  sig r347   PRESENT
+  sig drift  PRESENT
+  sig diff1  PRESENT (the --diff living-set discriminator)
+  tamper-on-disk verified; restore OK
+  | r347 history-block verify: FAIL (1)
+  |   - CHANGELOG.md: block 5 (prose, anchor 'Standing state: the arc rests — the improvement ') DRIFT -- sha dbafdbf9d873982bb4fc5ada7745720361ee0b396a3a5e2d097b0debc0668a13 != pinned 57704dc8758cd4c41bb09ff20885a20addc56c0e3495309537076f779702938c
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - block 5 (prose, 'Standing state: the arc rests — the impr') pin changed: sha
+  | r347 diff done
+========================================================================
+C9 a NEW history doc carrying a figure (unpinned-doc arm)
+  gate RC=1  expect=r347,unpin forbid=- -> FIRED-OK
+  sig r347   PRESENT
+  sig unpin  PRESENT
+  tamper-on-disk verified; restore OK
+  | r347 history-block verify: FAIL (1)
+  |   - unpinned history doc carries figure-bearing blocks: docs\history\zz-r347-canary.md (new doc -- conscious re-freeze)
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+========================================================================
+clean-state re-proof: RC=0 clean=True
+hits=9 miss=0 restore_bad=0
+R347_CONTROLS_OK

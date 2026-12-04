@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze (r308–r346) (2026-12-01…12-04)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze (r308–r347) (2026-12-01…12-04)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -697,6 +697,83 @@ own PR, bank, and VERDICT:
   registry consciously re-frozen (245 manifest pins; the growth path
   proven: MISMATCH/MISSING/PRE byte-identical, FROZEN_SUMS +1 exactly).
 
+- **r347** — the history-corpus value-block freeze, the living set +
+  the --diff discriminator: the ONE fork-owned tracked-markdown class
+  still never value-censused after r346 — CHANGELOG.md +
+  docs/history/*.md, carved out of the r346 census as "history records
+  (the r325 convention)" — and that convention honestly re-examined: it
+  holds only the CLAIMS direction (a history mention is not a
+  duplicate-site claim); it never held DRIFT, and the standing laws on
+  these files are presence/consistency watches only (phase-ledger rows,
+  superseded-cert row, entry headings, ledger-vs-claim — the
+  r311/r313/r322/r323/r324 family) pinning not a single VALUE site.
+  Discovery-censused mechanically (every figure token on every
+  non-fenced line: 6 files, 1056 occurrences, ZERO unanchored — DUP
+  649 / BANKED 292 / LAW 115 / REGISTRY 0 — the census machinery
+  transferred clean from the corrected r346 rev-3 script, zero
+  revisions). But this corpus is LIVING BY DESIGN — the newest
+  CHANGELOG bullet, the Standing-state paragraph, and the P6.52 rows of
+  the three history ledgers are legitimately re-told at every
+  close-out — so a plain freeze would fire on its own convention: the
+  law names the LIVING SET in its module docstring and ships `--diff`,
+  which must show the pin delta at every conscious re-freeze is EXACTLY
+  the living set (CHANGELOG: +1 bullet block when the new bullet itself
+  carries a figure — a figure-free bullet adds no pin — + the
+  standing-state pin; the three ledger table pins; the cert-table pin
+  only on a cert cut) — anything else is a drift to disposition before
+  the push. The law
+  itself: tools/ar/r347_history_digests.py pins all 84 figure-bearing
+  blocks (62 CHANGELOG prose bullets, PERFORMANCE_HISTORY's 15 incl.
+  its 3 tables, CONFIGURATION_HISTORY's 3, the three ledgers as single
+  contiguous table blocks) with the r343 count+sha pattern (kind,
+  48-char anchor, sha256, line count; the walker INLINED — a law
+  tool's bytes govern its own law, no cross-tool coupling), per-file
+  block COUNT and the pinned FILE SET as the outer arms (a new
+  docs/history/*.md carrying a figure fires), wired into
+  check_currency as the r347 law; the --freeze fixed point proven
+  byte-identical. Nine negative controls machine-captured (C1/C2/C5
+  the sha arm on three different files, C3 the whole-table delete,
+  C4 the rewritten block first line, C6 the scoping silence — a
+  non-figure header-prose edit keeps the full gate GREEN, C7 the
+  co-fire — the STATUS cert-table cell tamper fires BOTH the r311
+  superseded-cert row law AND the r347 table sha, each on its own
+  bytes, C8 the --diff living-set discriminator — a one-byte
+  standing-state edit makes the gate FAIL while --diff names EXACTLY
+  the one changed living pin, C9 the unpinned-doc arm — a new
+  history doc carrying a figure fires), every tamper verified on disk
+  before its gate run, every restore sha-identical, clean-state
+  re-proof RC 0, R347_CONTROLS_OK. Three honest defect records (the
+  cmd_diff insertion-cascade defect found at DESIGN time, before any
+  living-set green was claimed — the first-cut --diff was index-aligned
+  so this increment's own bullet insertion mid-list would have cascaded
+  all ~57 later CHANGELOG pins as changed/gone instead of naming the
+  one added block + the one re-told pin; fixed to the anchor-aligned
+  prefix/suffix form before the close-out and re-proven in a
+  four-scenario battery — the C8 byte-form preserved, the
+  pure-insertion no-cascade proof, the composite close-out shape, the
+  --freeze fixed point + the standalone gate, R347_DIFF_REPROOF_OK; the
+  reproof script's own two first-run matcher defects — the S1
+  expected-string hyphen where the shipped anchor carries the em-dash,
+  and the S4 two-byte embedded-slice tail artifact, both reproof-harness
+  bugs not tool bugs, fixed and re-run clean; and the
+  gate-during-battery operational note — a manual full-gate run while
+  the control battery was live read the battery's own C2 tamper window
+  and reported a false DRIFT on a CONFIGURATION_HISTORY block, not a
+  tool defect: no gate runs while a battery is live). The close-out
+  re-freeze exercised the living-set path at landing: this increment's
+  own records re-tells moved exactly the set that legitimately moves
+  (--diff captured: the standing-state pin + the three ledger pins;
+  the r347 bullet itself is FIGURE-FREE — its numbers are integer
+  counts, outside the DEC/INT_UNIT census net, the corpus-wide
+  bare-integer identity convention — so it enters the corpus watched
+  by the outer arms but adds no pin), the re-splice proven at the
+  fixed point, the full gate clean at the re-frozen tree. Banked
+  `results/2026-12-04-p652-r347-history-blocks/`, zero docs/reports
+  bytes, both evidence-count claim sites re-told (328 dirs / 299
+  VERDICTs), the r342 registry consciously re-frozen (246 manifest
+  pins; the growth path proven: MISMATCH/MISSING/PRE byte-identical,
+  FROZEN_SUMS +1 exactly).
+
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
@@ -752,6 +829,13 @@ figure-bearing block pinned anchor+sha+count, the per-file counts and
 the file set as the outer arms, so no guide value site can rot
 silently either (r346; the freeze pins the corpus untouched — the
 form-level registries still watch their own bytes on the same lines).
+And the history corpus — CHANGELOG and the five archived ledgers, the
+one class the r346 census had carved out as history records — censused
+(1056 figure occurrences, zero unanchored) and frozen the same way,
+with its LIVING sites named: the per-increment re-tells of the newest
+bullet, the standing state, and the ledger rows re-freeze consciously
+through --diff, which must show exactly the named living set (r347;
+everything else in the corpus is pinned UNTOUCHED).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 
