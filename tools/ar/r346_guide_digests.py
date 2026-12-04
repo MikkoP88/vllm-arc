@@ -54,6 +54,9 @@ section checks co-fire, order-proven), not a duplicate watch.
 Modes: default = gate verify (RC 0 clean / RC 1 with the defect list);
 --freeze = emit the frozen blocks as of the current tree (the conscious
 re-freeze path; splice the emitted block over FROZEN_BLOCKS below).
+
+r349: this law also cross-pins the GATE's own bytes (FROZEN_GATE below)
+- the r348 invocation catch-22 closed (see the FROZEN_GATE comment).
 """
 
 import hashlib
@@ -146,6 +149,15 @@ def block_pin(lines, a, b):
     return (lines[a][:48],
             hashlib.sha256(body.encode("utf-8")).hexdigest(),
             b - a)
+
+
+def file_sha(path):
+    """The r349 cross-pin helper: sha256 over a standing file's bytes."""
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def read_lines(rel):
@@ -517,6 +529,20 @@ FROZEN_BLOCKS = {
     ],
 }
 
+# r349 cross-pin: the gate's own bytes frozen inside every OTHER
+# gate-invoked law. r348 proved a dropped law call is a silent green --
+# but r348's own invocation is the one call it cannot watch: its
+# check_currency sha pin is only evaluated when r348 runs, so removing
+# that single call silences the whole tool-bytes law (proven live at the
+# r348-landed tree: full gate RC 0 with the r348 block commented out).
+# With every gate-invoked law holding the gate's bytes, removing ANY
+# subset of the four invocations short of all four leaves a survivor
+# that fires on the changed gate bytes (the survivor enumeration, the
+# r349 controls). Legitimate moves: only at a new law wiring (a
+# check_currency edit), taken through --freeze.
+FROZEN_GATE = """
+7d781888671940b3086829add309b144ca6d867a827629b28510917e4933de10
+"""
 
 
 def gate():
@@ -554,6 +580,15 @@ def gate():
             fails.append(
                 "unpinned fork-owned doc carries figure-bearing blocks: {} "
                 "(new doc or first figure -- conscious re-freeze)".format(rel))
+    # r349 cross-pin: the gate's own bytes (the survivor that fires when
+    # the r348 invocation itself is the tamper)
+    gsha = file_sha(os.path.join(ROOT, "tools", "check_currency.sh"))
+    if gsha != FROZEN_GATE.strip():
+        fails.append("cross-pin (r349): check_currency.sh bytes drifted "
+                     "(pin {}, current {}) - a gate edit not re-frozen "
+                     "here; legitimate moves only at a new law wiring, "
+                     "taken through --freeze"
+                     .format(FROZEN_GATE.strip()[:12], gsha[:12]))
     if fails:
         print("r346 guide-block verify: FAIL ({})".format(len(fails)))
         for f in fails:
@@ -576,6 +611,10 @@ def cmd_freeze():
                   .format(kind, anchor, sha, nl))
         print("    ],")
     print("}")
+    print()
+    print("FROZEN_GATE = \"\"\"")
+    print(file_sha(os.path.join(ROOT, "tools", "check_currency.sh")))
+    print('"""')
     return 0
 
 

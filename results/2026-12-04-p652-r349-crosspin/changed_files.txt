@@ -1,0 +1,34 @@
+r349 changed files (git status at bank time):
+
+M  CHANGELOG.md
+M  README.md
+M  docs/TESTING-arc.md
+M  docs/history/MIGRATION_HISTORY.md
+M  docs/history/STATUS_HISTORY.md
+M  docs/history/TESTING_HISTORY.md
+AM results/2026-12-04-p652-r349-crosspin/SHA256SUMS
+AM results/2026-12-04-p652-r349-crosspin/VERDICT.md
+A  results/2026-12-04-p652-r349-crosspin/census.txt
+AM results/2026-12-04-p652-r349-crosspin/changed_files.txt
+A  results/2026-12-04-p652-r349-crosspin/controls.txt
+A  results/2026-12-04-p652-r349-crosspin/instruments.txt
+MM tools/ar/r342_bank_digests.py
+M  tools/ar/r346_guide_digests.py
+M  tools/ar/r347_history_digests.py
+MM tools/ar/r348_gate_wiring.py
+
+-- diffstat vs HEAD:
+ results/2026-12-04-p652-r349-crosspin/SHA256SUMS   |  4 +-
+ results/2026-12-04-p652-r349-crosspin/VERDICT.md   | 16 ++++++--
+ .../changed_files.txt                              | 48 +++++++++++-----------
+ tools/ar/r342_bank_digests.py                      |  2 +-
+ tools/ar/r348_gate_wiring.py                       |  2 +-
+ 5 files changed, 41 insertions(+), 31 deletions(-)
+
+-- bank contents (names + sizes):
+       399  SHA256SUMS
+     10281  VERDICT.md
+      4529  census.txt
+      1253  changed_files.txt
+      1615  controls.txt
+      3181  instruments.txt

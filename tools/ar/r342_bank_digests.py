@@ -64,6 +64,9 @@ digests remain in git history.
 Modes: default = gate (exit 1 on any failure); --census = full report;
 --freeze = emit the frozen blocks as of the current tree (conscious
 re-freeze only, with the change recorded in the r342 bank).
+
+r349: this law also cross-pins the GATE's own bytes (FROZEN_GATE below)
+- the r348 invocation catch-22 closed (see the FROZEN_GATE comment).
 """
 
 import hashlib
@@ -531,6 +534,7 @@ results/2026-12-04-p652-r345-registry-ext|e565d2ff819570124c46368c1fc7ef92c59ee0
 results/2026-12-04-p652-r346-guide-blocks|bcf5ec0e726ec678ac8f86d2f599179d1e083c6f52403fda163206c91b0570c1|1
 results/2026-12-04-p652-r347-history-blocks|c1758b4f6a3a03c2943071de7230e699f6c4eea3d3aa47dfe23195217721de9b|1
 results/2026-12-04-p652-r348-gate-wiring|6bfe34b17fb2c5b23c71732d92a66075c96d07325b9aaf06015bfc7aee2298cc|1
+results/2026-12-04-p652-r349-crosspin|548a9daa3e2a103737ed15528b6ba03d9e742240525511b48394b159ff714240|1
 """
 
 PRE_CONVENTION = """
@@ -636,6 +640,21 @@ PRE_CONVENTION = """
 2026-11-03-p618-cert7
 2026-11-04-p619-tqverify
 2026-11-05-p624-fp8-ar
+"""
+
+# r349 cross-pin: the gate's own bytes frozen inside every OTHER
+# gate-invoked law. r348 proved a dropped law call is a silent green --
+# but r348's own invocation is the one call it cannot watch: its
+# check_currency sha pin is only evaluated when r348 runs, so removing
+# that single call silences the whole tool-bytes law (proven live at the
+# r348-landed tree: full gate RC 0 with the r348 block commented out).
+# With every gate-invoked law holding the gate's bytes, removing ANY
+# subset of the four invocations short of all four leaves a survivor
+# that fires on the changed gate bytes (the survivor enumeration, the
+# r349 controls). Legitimate moves: only at a new law wiring (a
+# check_currency edit), taken through --freeze.
+FROZEN_GATE = """
+7d781888671940b3086829add309b144ca6d867a827629b28510917e4933de10
 """
 
 # Classes for lines the marker test cannot self-identify (no REDACTED bytes
@@ -901,6 +920,10 @@ def cmd_freeze():
     for name in c["pre"]:
         print(name)
     print('"""')
+    print()
+    print("FROZEN_GATE = \"\"\"")
+    print(_sha(os.path.join(REPO, "tools", "check_currency.sh")))
+    print('"""')
 
 
 def cmd_census():
@@ -996,6 +1019,16 @@ def gate():
         elif flag == "1" and not walked <= listed:
             fails.append("{} :: complete manifest stopped covering its bank, "
                          "unlisted: {}".format(d, sorted(walked - listed)[:5]))
+
+    # r349 cross-pin: the gate's own bytes (the survivor that fires when
+    # the r348 invocation itself is the tamper)
+    gsha = _sha(os.path.join(REPO, "tools", "check_currency.sh"))
+    if gsha != FROZEN_GATE.strip():
+        fails.append("cross-pin (r349): check_currency.sh bytes drifted "
+                     "(pin {}, current {}) - a gate edit not re-frozen "
+                     "here; legitimate moves only at a new law wiring, "
+                     "taken through --freeze"
+                     .format(FROZEN_GATE.strip()[:12], gsha[:12]))
 
     if fails:
         print("r342 bank-digest verify: FAIL ({})".format(len(fails)))

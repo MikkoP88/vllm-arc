@@ -52,6 +52,9 @@ Modes: default = gate verify (RC 0 clean / RC 1 with the defect list);
 --freeze = emit the frozen blocks as of the current tree (the conscious
 re-freeze path); --diff = print the pin deltas vs the frozen block (the
 living-set proof at every re-freeze).
+
+r349: this law also cross-pins the GATE's own bytes (FROZEN_GATE below)
+- the r348 invocation catch-22 closed (see the FROZEN_GATE comment).
 """
 
 import hashlib
@@ -142,6 +145,15 @@ def block_pin(lines, a, b):
             b - a)
 
 
+def file_sha(path):
+    """The r349 cross-pin helper: sha256 over a standing file's bytes."""
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def read_lines(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8",
               errors="replace") as fh:
@@ -169,7 +181,7 @@ FROZEN_HISTORY = {
         ('prose', '- **r344** — the residue closure + the skeleton ', 'e2a7bab889064e0aeba218e74b3d5de7cec265b4ddab97f3b8459a933a228791', 54),
         ('prose', '- **r345** — the r325 duplicate-site registry ex', '50ff99453025cb198eb259fccfde0f5ae6406c596b46c987aab40251d5b5a39d', 42),
         ('prose', '- **r346** — the guide-corpus value-block freeze', 'bf75ac6f39d8477ec01aff5deb329f3bbb295693c8e006fa634577ec294c0d96', 57),
-        ('prose', 'Standing state: the arc rests — the improvement ', 'dbed0c092da2a3204854050a0fc44f96b61d88b322a682d10e907f02f043d165', 71),
+        ('prose', 'Standing state: the arc rests — the improvement ', '8bb0e0706520b2d8aa53c10de3d28bcf7f3f21a235229feff164eaad0be212d1', 79),
         ('prose', '- **Phase 4 (the MTP-acceptance × KV-K precision', 'b64561f2714a9e9efa04e76a19a077def1a717ef1356be59c9cfd48df27e548a', 14),
         ('prose', '- **r286 the qwen record-face leg** (PR #228) — ', 'd6f7eb77c3cf7d429702ec1fe1ae791b725327a07893369631d3b4d3a7b83579', 61),
         ('prose', '  `tools/ar/r300_build_cert32.sh`, `cert32_built', '9d29dd1ef6f5200f5ee5ebac099ea9813a927625aba579748b41007b2d61b36a', 61),
@@ -233,7 +245,7 @@ FROZEN_HISTORY = {
         ('prose', '- Header (superseded): "Generated at P5 hardenin', '4850300c9dde94d7eebc142f97e58c2194db61d84bb21d1c73997c833c40be5a', 25),
     ],
     'docs\\history\\MIGRATION_HISTORY.md': [
-        ('table', '| Phase | Evidence (under `results/`) | One-line', '9b962de381c20339903cd09c41aedecb7200ea107fc9204269ab208d6e103827', 33),
+        ('table', '| Phase | Evidence (under `results/`) | One-line', 'bc82dab26ee29e83fcb2f31758be6ff545ff8f8485f1fda068fbedddddac53a4', 33),
     ],
     'docs\\history\\PERFORMANCE_HISTORY.md': [
         ('prose', '**Depth-selection faces (cert-era images — the k', 'dd77bb7853cb698939b7b75f3efb97f6243b017a0f3d7d010c7bf837bcc47879', 6),
@@ -254,13 +266,27 @@ FROZEN_HISTORY = {
     ],
     'docs\\history\\STATUS_HISTORY.md': [
         ('table', '| Cert | Phase | Content (one line) | Evidence |', '700a859d8dfcc18e024066086853409902cb51c1b5236bd4c0afc0def71a59d0', 23),
-        ('table', '| Phase | Closed | One-line outcome | Evidence |', '2330ad840c3300cad71c82fdfd3928460e04e70a5f1ad209b0db7b44e53f5346', 29),
+        ('table', '| Phase | Closed | One-line outcome | Evidence |', '4bc6de6c5cf3a3f286fe43492ee569a1d69f23f051b6b074a6ae18ab293d0203', 29),
     ],
     'docs\\history\\TESTING_HISTORY.md': [
-        ('table', '| Gate | Status | Evidence |', '1976b6ebb4e49182242cdd777840783c5e49911ed1973051773e3efe1f99f560', 44),
+        ('table', '| Gate | Status | Evidence |', 'e55fda7dd3936a7e1cc192c4e9a99f350000df3256509f1e3f4d3cceb0a53a98', 44),
     ],
 }
 
+# r349 cross-pin: the gate's own bytes frozen inside every OTHER
+# gate-invoked law. r348 proved a dropped law call is a silent green --
+# but r348's own invocation is the one call it cannot watch: its
+# check_currency sha pin is only evaluated when r348 runs, so removing
+# that single call silences the whole tool-bytes law (proven live at the
+# r348-landed tree: full gate RC 0 with the r348 block commented out).
+# With every gate-invoked law holding the gate's bytes, removing ANY
+# subset of the four invocations short of all four leaves a survivor
+# that fires on the changed gate bytes (the survivor enumeration, the
+# r349 controls). Legitimate moves: only at a new law wiring (a
+# check_currency edit), taken through --freeze.
+FROZEN_GATE = """
+7d781888671940b3086829add309b144ca6d867a827629b28510917e4933de10
+"""
 
 
 def gate():
@@ -298,6 +324,15 @@ def gate():
             fails.append(
                 "unpinned history doc carries figure-bearing blocks: {} "
                 "(new doc -- conscious re-freeze)".format(rel))
+    # r349 cross-pin: the gate's own bytes (the survivor that fires when
+    # the r348 invocation itself is the tamper)
+    gsha = file_sha(os.path.join(ROOT, "tools", "check_currency.sh"))
+    if gsha != FROZEN_GATE.strip():
+        fails.append("cross-pin (r349): check_currency.sh bytes drifted "
+                     "(pin {}, current {}) - a gate edit not re-frozen "
+                     "here; legitimate moves only at a new law wiring, "
+                     "taken through --freeze"
+                     .format(FROZEN_GATE.strip()[:12], gsha[:12]))
     if fails:
         print("r347 history-block verify: FAIL ({})".format(len(fails)))
         for f in fails:
@@ -372,6 +407,10 @@ def cmd_freeze():
                   .format(kind, anchor, sha, nl))
         print("    ],")
     print("}")
+    print()
+    print("FROZEN_GATE = \"\"\"")
+    print(file_sha(os.path.join(ROOT, "tools", "check_currency.sh")))
+    print('"""')
     return 0
 
 
