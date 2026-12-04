@@ -1,0 +1,85 @@
+== the r349 census: the discovery probe + the close-out living-set --diff
+(machine-captured, byte-faithful) ==
+
+PART 1 — the discovery probe (the r348 invocation catch-22, captured at
+the r348-landed tree, byte-restored immediately after):
+
+The probe (run at the r348-landed tree, 2026-12-04, byte-restored
+immediately after): the r348 wiring block in tools/check_currency.sh
+commented out -- the exact C3/C4 tamper class, applied to r348's own
+invocation instead of a sibling's:
+
+$ sed -n '923,926p' tools/check_currency.sh        # the tampered state
+#if ! python tools/ar/r348_gate_wiring.py; then
+#  echo "HIT [currency] r348: gate-wiring verify FAILED (details above)"
+#  fail=1
+#fi
+
+$ bash tools/check_currency.sh
+r342 bank-digest verify: clean (247 SUMS files, 8739 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 247 manifests pinned / 159 complete)
+r346 guide-block verify: clean (41 fork-owned docs pinned, 264 figure-bearing blocks frozen)
+r347 history-block verify: clean (6 history docs pinned, 84 figure-bearing blocks frozen)
+check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+GATE RC=0
+
+THE HOLE IS REAL: the full gate stays GREEN with the entire r348 law
+silenced. r348 pins check_currency's sha -- but that pin is only
+evaluated when r348 runs, and the tamper removes the run. The three
+surviving laws pin their own corpora, none pins the gate's bytes, so
+the changed check_currency (four commented lines) goes unnoticed: the
+keystone silent-defeat scenario r348 was built to kill, alive for
+exactly one invocation -- its own. A watcher invoked by the gate cannot
+catch its own invocation's removal; the only possible watchers are the
+OTHER gate-invoked laws. [Restore verified: sha256(tools/check_currency.sh)
+== sha256(HEAD copy) = 7d781888671940b3086829add309b144ca6d867a827629b28510917e4933de10;
+tree clean; gate RC 0 at the restored tree.]
+
+== the fix: the cross-pin ==
+
+Every gate-invoked law holds the gate's bytes. r342/r346/r347 each gain
+FROZEN_GATE = sha256(tools/check_currency.sh), verified in their own
+verify paths alongside their corpus laws. The survivor enumeration:
+removing any proper subset of the four invocations leaves at least one
+live law, and every live law now pins check_currency (r348 via
+FROZEN_TOOLS; r342/r346/r347 via FROZEN_GATE) -- each removal case
+fires on the changed gate bytes. The one silent state left is removing
+ALL FOUR invocations (or the whole gate file): the absolute floor, the
+same tamper model as r348's self-exclusion -- a change that size is a
+git-visible rewrite of the gate itself, disclosed as the boundary.
+
+The seven-control battery (controls.txt) proves the enumeration live:
+C1/C2 (comment/delete of r348's call) go full-gate FAIL on the tree
+WITH the cross-pins; C3 is the pin-tamper false-positive direction;
+C4 the scoping silence; C5 the all-four disclosed floor; C6a/C6b the
+partial-refreeze discriminator (per-law independence + live-bytes
+tracking); C7 the unchanged r348 self-exclusion.
+
+PART 2 — the close-out living-set --diff (the r347 law exercised at
+this landing; captured BEFORE the re-splice, the pre-splice state is
+the proof):
+
+$ python tools/ar/r347_history_digests.py --diff
+CHANGELOG.md:
+  - block 5 (prose, 'Standing state: the arc rests — the impr') pin changed: sha
+docs\history\MIGRATION_HISTORY.md:
+  - block 0 (table, '| Phase | Evidence (under `results/`) | ') pin changed: sha
+docs\history\STATUS_HISTORY.md:
+  - block 1 (table, '| Phase | Closed | One-line outcome | Ev') pin changed: sha
+docs\history\TESTING_HISTORY.md:
+  - block 0 (table, '| Gate | Status | Evidence |') pin changed: sha
+r347 diff done
+
+Exactly the four living files named in the r347 law's docstring, one
+pin changed each, ZERO added, ZERO gone -- mechanically proving the
+r349 bullet itself is figure-free (integer counts only, outside the
+DEC/INT_UNIT census net, the r347/r348 landings' own case: a
+figure-free bullet adds no pin) and that no other history-corpus block
+moved at this close-out. After this capture the re-splice landed (the
+FROZEN_HISTORY dict only; FROZEN_GATE untouched -- the gate's bytes
+did not move at this close-out), the --freeze fixed point proved
+byte-stable, and the --diff ran clean at the re-spliced tree.
+
+NOTE (the byte-faithful display): the captured --diff above is the
+tool's own utf-8 stdout; the em-dash inside the CHANGELOG anchor and
+the backslash path forms in the section headers are the tool's
+byte-true output forms.

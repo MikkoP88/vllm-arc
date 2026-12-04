@@ -1,0 +1,15 @@
+== r349 controls battery (7 controls / 8 gate runs, the rev-1 transcript of this script) ==
+
+ok   C1 the r348 call commented out -> the three cross-pins co-fire, r348 absent (the silent green is dead) (gate RC 1) XPIN x3
+ok   C2 the r348 call deleted -> the same triple co-fire (gate RC 1) XPIN x3
+ok   C3 r342's own FROZEN_GATE tampered -> exactly ONE cross-pin (the false-positive direction) + r348's tool-bytes drift co-fires, each on its own bytes (gate RC 1) XPIN x1
+ok   C4 a different standing tool edited -> r348's sha arm fires, the cross-pins SILENT (each law on its own bytes) (gate RC 1) XPIN x0
+ok   C5 ALL FOUR invocations commented out -> the full gate stays GREEN with every law line absent: the one silent state (the disclosed floor; only git watches a full-gate silencing) (gate RC 0) all four law lines absent: True
+ok   C6a only r342 re-frozen at the tampered gate -> r342 clean, r346+r347 cross-pins still fire (per-law independence) (gate RC 1) XPIN x2
+ok   C6b the gate restored under a tampered-state pin -> r342's cross-pin fires AGAIN (the pin tracks LIVE bytes, not freeze-time state) + r348's drift co-fires (gate RC 1) XPIN x1
+ok   C7 r348's own bytes tampered (wiring intact) -> full gate GREEN: the self-exclusion boundary unchanged at the r349 tree (gate RC 0) 
+clean-state re-proof: gate RC 0 (check_currency: clean), all four law lines present: True
+
+hits=8 miss=0 restore_bad=0 (every tamper verified on disk before its gate run, every restore sha-verified byte-exact against the battery-entry snapshot; the final state check re-verifies all six tampered files)
+
+R349_CONTROLS_OK

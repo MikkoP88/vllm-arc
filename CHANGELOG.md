@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law (r308–r348) (2026-12-01…12-04)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law + the invocation cross-pin (r308–r349) (2026-12-01…12-04)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -839,6 +839,66 @@ own PR, bank, and VERDICT:
   row extended and all follower records re-told at r348 — with r348
   the laws digest the lawgivers: no byte of the standing enforcement
   edifice can weaken silently.
+- **r349** — the invocation cross-pin: the always-loop question after
+  r348 — who watches the WATCHER's own invocation? — probed live and
+  the hole found REAL: with the r348 wiring block commented out of
+  check_currency the full gate stayed GREEN — r348 pins
+  check_currency's sha, but that pin is only evaluated when r348 runs,
+  so removing the one call silences the whole tool-bytes law: the
+  keystone silent-defeat scenario alive for exactly one invocation,
+  its own (a watcher invoked by the gate cannot catch its own
+  invocation's removal; the only possible watchers are the other
+  gate-invoked laws). The fix: every OTHER gate-invoked law now holds
+  the gate's bytes — r342/r346/r347 each gained FROZEN_GATE (the sha
+  of tools/check_currency.sh, verified in their own gate paths,
+  re-frozen through their own --freeze), so removing ANY subset of the
+  four invocations short of all four leaves a survivor that fires on
+  the changed gate bytes (the survivor enumeration); the one silent
+  state left is silencing ALL FOUR calls — the absolute floor, the
+  same tamper model as r348's self-exclusion, only git watches
+  (disclosed, proven live by C5). r348 re-frozen over the moved
+  r342/r346/r347 shas (--diff names exactly the three, proven at the
+  pre-splice state; fixed point byte-identical; --diff clean) and its
+  legitimate-move docstring extended with the cross-pin class (at
+  every new law wiring all three cross-pinned laws re-freeze, then
+  r348). 7 controls = 8 gate runs live and machine-captured, ALL
+  FIRST-RUN (C1 the r348 call commented out — the discovery probe
+  itself, now a full-gate FAIL with the three cross-pins co-firing and
+  r348 absent; C2 the call deleted; C3 a FROZEN_GATE pin itself
+  tampered — exactly ONE cross-pin fires, the false-positive direction,
+  with r348's tool-bytes drift co-firing on its own bytes; C4 the
+  scoping silence — a different standing tool edited, the cross-pins
+  silent; C5 the disclosed floor — all four calls commented, the gate
+  GREEN with every law line absent; C6 the partial-refreeze
+  discriminator — with only r342 re-frozen at the tampered gate, r342
+  goes clean while r346/r347 still fire, and the restored gate under
+  the tampered-state pin fires r342 AGAIN: the pin tracks LIVE bytes,
+  not freeze-time state; C7 the r348 self-exclusion re-proven at the
+  r349 tree), every tamper verified on disk before its gate run, every
+  restore sha-identical (try/finally), clean-state re-proof RC 0,
+  R349_CONTROLS_OK (8 runs / 0 miss / 0 restore-bad, zero battery
+  revisions). The honest harness-defect records (all in the Temp
+  harnesses, never in the landed tools — the three tools and the r348
+  re-freeze all ran first-run: the fixed-point script's missing
+  --freeze argv, found by its own first-run LOUD fail; the CRLF
+  normalization — r342's piped emission carries CRLF where the repo is
+  LF, the r346 encoding-pair class in a new form; the splice boundary
+  defect — the re-freeze script's first cut left the closing brace in
+  the tail slice and doubled the delimiters, caught by the SyntaxError
+  LOUD on the same run, repaired byte-exact, the arithmetic fixed and
+  re-proven idempotent; plus the bank-time identity scrub — the first
+  instruments.txt capture carried the Windows user path, caught by the
+  bank-time leak_sweep at RC 1, scrubbed byte-exactly at the one line,
+  the re-frozen tools restored from their pre-chain snapshots and the
+  full bankchain re-run first-run at the scrubbed bank). Zero
+  docs/reports bytes, no law-10 oracle legs
+  (no generator touched), both evidence-count claim sites re-told in
+  the same PR, banked results/2026-12-04-p652-r349-crosspin/ (VERDICT
+  + the discovery probe census + the controls transcript + instruments
+  + changed-files + SHA256SUMS), the P6.52 ledger row extended and
+  all follower records re-told at r349 — with r349 the last one-call
+  kill is dead: no single edit can silence any law of the standing
+  edifice.
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -910,7 +970,15 @@ landing / records re-tell / new-law wiring named in the law's
 docstring and proven by --diff at every re-freeze, and r348's own
 bytes the one deliberate exception — self-excluded, because a file
 cannot embed its own sha; the watch on them is git itself, the one
-surface whose tamper model requires a commit).
+surface whose tamper model requires a commit). And the one-call kill
+closed with it — the invocation cross-pin: the r349 discovery probe
+found the full gate GREEN with the r348 wiring block commented out (a
+watcher invoked by the gate cannot catch its own invocation's
+removal), so every other gate-invoked law now also holds the gate's
+own bytes (r342/r346/r347 each freeze check_currency's sha in
+FROZEN_GATE), and removing any subset of the four invocations short of
+all four leaves a survivor that fires on the changed gate bytes (r349;
+the all-four floor stays git-watched, the disclosed boundary).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

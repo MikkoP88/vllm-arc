@@ -38,6 +38,14 @@ fights its own close-out convention is a defect):
 - the wiring list grows +1 entry per law landing.
 - an edited instrument's sha moves when that instrument is consciously
   extended (r293's own r337/r339/r340/r341 history).
+- the r349 cross-pins: r342/r346/r347 each also freeze the gate's own
+  bytes (their FROZEN_GATE), so at every new law wiring ALL THREE of
+  their shas move (their --freeze re-emits FROZEN_GATE) and r348
+  re-freezes to carry the moved pins -- the survivor set that closes
+  this law's own invocation catch-22 (the one call r348 cannot watch is
+  its own: with every gate-invoked law holding the gate's bytes, removing
+  any subset of the four invocations short of all four leaves a survivor
+  that fires on the changed gate bytes).
 Anything else is a drift to disposition before the push.
 
 Self-exclusion, disclosed: r348's OWN bytes are not in the sha set -- a
@@ -97,9 +105,9 @@ FROZEN_TOOLS = {
     'tools/ar/r293_truthcheck.py': '3dfe000f1e2bc847cba56acfaceee515ff8d4bf7fd89603f2fa4b7c82ec54ef0',
     'tools/ar/r318_reverify.py': '92d01bea0a1ddf820ecee1a08e92eb22c0d1c4817da3e58249e4267a75a7107e',
     'tools/ar/r319_form_census.py': '9f05c839888bc2c7880077310f295fc668361d961ec305f8e3b616746bbbc149',
-    'tools/ar/r342_bank_digests.py': 'd988dd57cf7fcb05c67b2fb9620572c63b09c470563fc4880c25b2866f1dfe44',
-    'tools/ar/r346_guide_digests.py': '9f81708aa41482af1a7b03d0999fa3d4e23a2a37522b0cf594f45d30aa6b9bb2',
-    'tools/ar/r347_history_digests.py': '98fc69bf24af4cc3edb63cb51161f65a90546978054761117b98155f87288b7f',
+    'tools/ar/r342_bank_digests.py': 'f82b24d8987b6533f53622ce7a21859e8d63dcdf9deac378c2c96630063809ee',
+    'tools/ar/r346_guide_digests.py': 'f52728588941283af40e48fbe02215679d703f29064d22a2e700d62c8723da97',
+    'tools/ar/r347_history_digests.py': 'd0e2758fdd57b183925ef206749cc4f74fbff1eafb16d18eac3f8b8dc8dd4678',
 }
 
 # the wiring decomposition: (invoked tool path, argv tokens) parsed

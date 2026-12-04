@@ -1,0 +1,69 @@
+== r349 instruments at the r349-landed tree (pre-records-re-tell) ==
+== every standing law reads a corpus this increment has not yet re-told; the
+== chained re-freezes move pins inside r348 after this capture; the final-tree
+== proof is the full gate, which runs every law's final bytes ==
+$ r293 truthcheck (standing instrument) :: tools\ar\r293_truthcheck.py
+ok   qwen3.8-27b-fp8-kv-cache-dtype: prose pins hold (3 lines)
+ok   qwen3.8-27b-mxfp4-k0: prose pins hold (6 lines)
+ok   qwen3.8-27b-mxfp4-k3: prose pins hold (7 lines)
+ok   qwen3.8-27b-mxfp8-k0: prose pins hold (6 lines)
+ok   qwen3.8-27b-mxfp8-k3: prose pins hold (7 lines)
+R293_TRUTHCHECK_OK: 16 reports, every traced value re-derives from the banked artifacts
+[RC 0]
+
+$ r318 fix-reverify (standing instrument) :: tools\ar\r318_reverify.py
+ok   F1 1 old contradictory header gone
+ok   F1 1 the store pair still documented in that zone
+ok   F1 2 pass-1 VERDICT records the 51->52 self-catch
+ok   F1 2 census_findings records the corrected count
+
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts
+[RC 0]
+
+$ r319 form census (standing instrument) :: tools\ar\r319_form_census.py
+  double-space             108 hits
+  doubled-word             2 hits
+      CHANGELOG.md                               1291: "that reproduced the 'Paris our our' corruption byte-exactly now runs 5/5"
+      CHANGELOG.md                               1344: "'Paris our our' byte-class) � eliminate every single-axis law (sampling,"
+
+TOTAL_KINDS=3
+[RC 0]
+
+$ r342 bank-digest verify (gate law, now cross-pinned) :: tools\ar\r342_bank_digests.py
+r342 bank-digest verify: clean (247 SUMS files, 8739 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 247 manifests pinned / 159 complete)
+[RC 0]
+
+$ r346 guide-block verify (gate law, now cross-pinned) :: tools\ar\r346_guide_digests.py
+r346 guide-block verify: clean (41 fork-owned docs pinned, 264 figure-bearing blocks frozen)
+[RC 0]
+
+$ r347 history-block verify (gate law, now cross-pinned) :: tools\ar\r347_history_digests.py
+r347 history-block verify: clean (6 history docs pinned, 84 figure-bearing blocks frozen)
+[RC 0]
+
+$ r348 gate-wiring verify (gate law, re-frozen over the cross-pins) :: tools\ar\r348_gate_wiring.py
+r348 gate-wiring verify: clean (4 wiring entries pinned, 10 tool files sha-frozen)
+[RC 0]
+
+$ r348 --diff (the cross-pin moves already re-frozen: clean) :: tools\ar\r348_gate_wiring.py --diff
+r348 diff done
+[RC 0]
+
+$ the three cross-pin fixed points (r349_fixedpoint.py) :: Temp\r349_fixedpoint.py (Windows user dir scrubbed at bank time; leak_sweep RC 1 pre-scrub, 0 post)
+ok   r347 FROZEN_GATE block fixed point 
+ok   r347 FROZEN_GATE block present in the emission 
+ok   r347 FROZEN_HISTORY dict fixed point 
+ok   r347 FROZEN_GATE == sha(current check_currency.sh) 7d781888671940b3
+
+R349_FIXEDPOINT_OK
+[RC 0]
+
+$ bash -n on the gate :: -n tools\check_currency.sh
+
+[RC 0]
+
+$ ruff on the four touched tools :: -m ruff check tools\ar\r342_bank_digests.py tools\ar\r346_guide_digests.py tools\ar\r347_history_digests.py tools\ar\r348_gate_wiring.py
+All checks passed!
+[RC 0]
+
+R349_INSTRUMENTS_OK
