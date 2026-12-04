@@ -863,6 +863,26 @@ if ! python tools/ar/r342_bank_digests.py; then
   fail=1
 fi
 
+# 2026-12-04 (r346): the guide-corpus value-block freeze. The r346 discovery
+# census walked every figure token across the 41 fork-owned md docs OUTSIDE
+# the r293-walked corpus (2017 occurrences): every one anchors to a walked
+# page, a banked artifact byte, or a law byte -- the guide corpus is fully
+# evidence-anchored. But NOTHING standing watched a single guide-doc value
+# site: docs/reports is generator-backed (r293 re-derives each run), the
+# guides are hand-told -- a digit could rot silently (the r318 defect
+# class). The standing law freezes every figure-bearing table block and
+# prose paragraph (anchor + sha256 + count; the per-file BLOCK COUNT and
+# the pinned file set are the outer arms): any edit inside a block, any
+# block added/removed, any rewritten header, any new fork-owned doc
+# carrying figures fires. Re-tellings re-freeze consciously (r342
+# convention). Deliberate overlap with the r325/r345 registries (form-level
+# relation watches) and the anchor laws: both fire on the same tamper, each
+# on its own bytes (the r343 co-fire precedent).
+if ! python tools/ar/r346_guide_digests.py; then
+  echo "HIT [currency] r346: guide-block verify FAILED (details above)"
+  fail=1
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}

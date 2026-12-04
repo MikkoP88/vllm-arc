@@ -116,6 +116,14 @@ ignore = [
 # verified at landing). Restructuring the pins to fit would only
 # obscure the evidence the block exists to carry.
 "tools/ar/r342_bank_digests.py" = ["E501"]
+# vllm-arc (r346, 2026-12-04): the guide-corpus value-block freeze tool
+# pins 264 figure-bearing blocks (41 fork-owned docs outside the walked
+# corpus) as in-module data tuples -- the 48-char anchor plus the 64-hex
+# sha256 make those DATA lines structurally exceed the 120-col limit; no
+# code line in the file does (all E501 hits live inside the frozen pin
+# block, verified at landing). Restructuring the pins to fit would only
+# obscure the evidence the block exists to carry (the r342 precedent).
+"tools/ar/r346_guide_digests.py" = ["E501"]
 
 [tool.mypy]
 plugins = ['pydantic.mypy']
