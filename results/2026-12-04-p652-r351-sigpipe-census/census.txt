@@ -1,0 +1,1054 @@
+== r351 census: the pipefail/SIGPIPE early-exit-consumer
+== class across every tracked .sh byte ==
+==
+== Five revisions, each defect found by its own first-run
+== LOUD fail or by the battery's MISS; the classification
+== row set is frozen at v4 == v5 (byte-identical, proven
+== below); v5 carries the completed mechanism law in its
+== header. The full final census (v5) is appended below;
+== each revision's complete class table is quoted here so
+== every count the VERDICT cites is traceable from this
+== bank file alone. ==
+
+-- revision history --
+
+### v1 (r351_census.txt): the per-line classification, three
+### classes, no producer-size or errexit dimension
+
+Defects (honest record): dead scaffolding on the first run --
+a re.search missing its string argument (TypeError) plus a
+docstring backslash SyntaxWarning -- both caught by the
+first-run LOUD fail, removed before any census output was
+trusted. The v1 lens: consumed-status / value-capture /
+pipefail-absent / manual, with no notion of how big the
+producer is or whether errexit consumes a capture's status:
+
+== r351 census: the pipefail/SIGPIPE early-exit-consumer class ==
+== universe: 670 tracked .sh files ==
+== class: pipeline with consumed status + early-exit consumer on the pipe ==
+
+pipefail-header files: 586
+piped early-exit-consumer lines (all classes): 1274
+  CONSUMED-STATUS (the hazard class): 495
+  VALUE-CAPTURE (safe -- status not consumed): 129
+  PIPEFAIL-ABSENT (safe -- status is the consumer's own): 37
+  manual (eyeball): 613
+
+### v2 (r351_census2.txt): the producer-size + errexit
+### dimensions -- the six final classes born
+
+HAZARD-STREAM / HAZARD-VAR / FORM-BOUNDED by producer class;
+SAFE-VALUE (no errexit: a discarded 141 cannot corrupt the
+captured value); SAFE-NOPF; MANUAL. No fork/upstream split
+yet:
+
+== r351 census v2: the pipefail/SIGPIPE early-exit-consumer class ==
+== universe: 670 tracked .sh files; producer-size + errexit refined ==
+
+HAZARD-STREAM  35
+HAZARD-VAR     43
+FORM-BOUNDED   466
+SAFE-VALUE     127
+SAFE-NOPF      37
+MANUAL         566
+
+### v3 (r351_census3.txt): the fork/upstream split (the r346
+### boundary in-universe) + the single-file control mode
+
+Defect (honest record): the universe header counted ALL
+upstream files (538) where the class universe is upstream
+.sh only (38) -- the header display bug, fixed at v4.
+
+== r351 census: the pipefail/SIGPIPE early-exit-consumer class ==
+== universe: 670 tracked .sh (632 fork-owned, 38 upstream at base bd1a278 -- the r346 boundary) ==
+== live-fire needs ALL THREE: pipefail-effective shell + consumed status + a match before the producer's
+== final 64KiB (the r350 mechanism, refined at this census) ==
+
+class                                          fork   upstream
+HAZARD-STREAM                                    22          1
+HAZARD-VAR                                       42          0
+FORM-BOUNDED                                    466          0
+SAFE-VALUE                                      117          0
+SAFE-NOPF                                        68          7
+MANUAL                                          550          1
+TOTAL                                          1265          9
+
+### v4 (r351_census4.txt): the continuation-join +
+### inner-shell single-quote parity -- the row set frozen
+
+Defect class closed (the v3 mis-classification): the cert-
+build forms `VAR=$(docker run ... -c \` continued on the
+next physical line opening a quoted inner program -- a
+line-level scanner cannot see the join, so v3 classed them
+HAZARD-STREAM. v4 joins backslash continuations into one
+logical line (reported at the first physical line) and
+tests single-quote parity at the consumer position with
+double-quoted spans stripped: a pipeline inside
+`bash -c '...'` / `docker run ... -c '...'` runs in the
+INNER default-options shell -- outer pipefail does not
+cross the quote boundary (SAFE-NOPF). The join also
+PROMOTED continuation-gated consumers to their true classes
+(HAZARD-VAR 42 -> 68, MANUAL 550 -> 477):
+
+== r351 census: the pipefail/SIGPIPE early-exit-consumer class ==
+== universe: 670 tracked .sh (632 fork-owned, 38 upstream at base bd1a278 -- the r346 boundary) ==
+== live-fire needs ALL THREE: pipefail-effective shell + consumed status + a match before the producer's
+== final 64KiB (the r350 mechanism, refined at this census) ==
+
+class                                          fork   upstream
+HAZARD-STREAM                                    23          1
+HAZARD-VAR                                       68          0
+FORM-BOUNDED                                    467          0
+SAFE-VALUE                                      158          0
+SAFE-NOPF                                        69          7
+MANUAL                                          477          1
+TOTAL                                          1262          9
+
+### v5 (r351_census5.txt): the completed mechanism law in the
+### header -- prose only, rows byte-identical to v4
+
+Found by the controls battery's own first-run MISS (C4):
+the single-line synthetic value could not fire at ANY size
+(45-cell matrix, all RC=0) because grep can only early-exit
+on a COMPLETE LINE -- a single-line mega-value holds its
+match open until EOF, the producer finishes clean. The
+firing shape is a MULTILINE value with the needle in an
+early line (the canonical r350 CHANGELOG form: needle in
+the heading, line 1 of ~700). v5 re-states the class law in
+the printed header; every row byte-identical to v4:
+
+row-identity proof (md5 of the row region, anchored at the
+class table, both revisions):
+  v4: c25bd58cbbc0d4ea657c2ac88453ed55
+  v5: c25bd58cbbc0d4ea657c2ac88453ed55
+
+-- the v4 -> v5 full diff (the header block only) --
+
+- == live-fire needs ALL THREE: pipefail-effective shell + consumed status + a match before the producer's
+- == final 64KiB (the r350 mechanism, refined at this census) ==
++ == live-fire needs ALL FOUR: pipefail-effective shell + consumed status + a match that
++ == COMPLETES A LINE before the producer's final 64KiB (the r350 mechanism completed at r351: a
++ == single-line mega-value and a tail-position DONE marker are immune at any size) ==
+
+-- the FINAL census (v5, complete) --
+
+== r351 census: the pipefail/SIGPIPE early-exit-consumer class ==
+== universe: 670 tracked .sh (632 fork-owned, 38 upstream at base bd1a278 -- the r346 boundary) ==
+== live-fire needs ALL FOUR: pipefail-effective shell + consumed status + a match that
+== COMPLETES A LINE before the producer's final 64KiB (the r350 mechanism completed at r351: a
+== single-line mega-value and a tail-position DONE marker are immune at any size) ==
+
+class                                          fork   upstream
+HAZARD-STREAM                                    23          1
+HAZARD-VAR                                       68          0
+FORM-BOUNDED                                    467          0
+SAFE-VALUE                                      158          0
+SAFE-NOPF                                        69          7
+MANUAL                                          477          1
+TOTAL                                          1262          9
+
+-- HAZARD-STREAM (first 24 shown) --
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1.sh:52: grep -o "compilation_config={'mode': <CompilationMode.VLLM_COMPILE[^,]*" "$CT/serve_pw.log" | head -1 || echo "WARN: PIECEWISE mod
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:66: grep -o "compilation_config={'mode': <CompilationMode.VLLM_COMPILE[^,]*" "$CT/serve_pwd.log" | head -1 || echo "WARN: VLLM_COMPILE
+  results/2026-11-05-p624-fp8-ar/r98/r98_quality.sh:282: docker exec arc-test md5sum /opt/venv/lib/libccl.so.1 /opt/venv/lib/libccl.so.1.0   | awk '{print $1}' | grep -v "$STAGE_MD5" | gr
+  results/2026-11-06-p628-gemma4/phaseC/r108l_cert12_validate.sh:263: grep -c "NUMERIC\[.*allclose(1e-2)=True" $LEG/patched_points.txt   | grep -q "^3$" || { echo "FATAL: numeric compare failed"; exit
+  tools/ar/r102_mxfp4_recon2.sh:9: grep -rln "quark" $SP/vllm --include=*.py -i | head -8 || echo "no hits"
+  tools/ar/r175_build_cert25za.sh:23: grep -A3 "^_V5_TUNE = {" "$SP/triton_mx_decode.py" |   grep -q '"mxfp8": (32, 4, 2, False)'   || { echo "R175_STALE_TREE (BN=64 pr
+  tools/ar/r256_pull.sh:52: grep -h "Engine reset" r256/*/dmesg_final.txt 2>/dev/null | head -8 || true
+  tools/ar/r263_build_cert29.sh:252: docker run --rm --entrypoint /bin/bash "$IMG" -c   'cat /etc/vllm-arc/IMAGE_MANIFEST' | grep -q "^cert29_fork_sha=$FORK_SHA\$"   |
+  tools/ar/r264_cert29_gate.sh:240: docker run --rm --entrypoint /bin/bash "$IMG" -c   'grep -o "cert29_rebuilt=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null   | grep
+  tools/ar/r267_pull.sh:78: grep -E "^\[p267\]" out/r267_summary.txt | head -8 || true
+  tools/ar/r267_pull.sh:80: grep -E "^  ok |^  FAIL" out/r267_summary.txt | head -30 || true
+  tools/ar/r270_build_cert30.sh:167: docker run --rm --entrypoint /bin/bash "$IMG" -c   'cat /etc/vllm-arc/IMAGE_MANIFEST' | grep -q "^cert30_fork_sha=$FORK_SHA\$"   |
+  tools/ar/r270_build_cert30.sh:170: docker run --rm --entrypoint /bin/bash "$IMG" -c   'md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mx_kv/tri
+  tools/ar/r271_cert30_gate.sh:264: docker run --rm --entrypoint /bin/bash "$IMG" -c   'grep -o "cert29_fork_sha=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null   | gre
+  tools/ar/r271_cert30_gate.sh:268: docker run --rm --entrypoint /bin/bash "$IMG" -c   'grep -o "cert29_rebuilt=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null   | grep
+  tools/ar/r279_build_cert31.sh:204: docker run --rm --entrypoint /bin/bash "$IMG" -c   'cat /etc/vllm-arc/IMAGE_MANIFEST' | grep -q "^cert31_fork_sha=$FORK_SHA\$"   |
+  tools/ar/r280_cert31_gate.sh:285: docker run --rm --entrypoint /bin/bash "$IMG" -c   'grep -o "cert30_fork_sha=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null   | gre
+  tools/ar/r280_cert31_gate.sh:289: docker run --rm --entrypoint /bin/bash "$IMG" -c   'grep -o "cert31_built_by=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null   | gre
+  tools/ar/r283_amended_verdict.sh:65: S=$(grep -n "python3 - \"\$P\" \"\$R281_BANK\" > \"\$P/gemma_compare.txt\" 2>&1 << 'PYEOF'" "$GATE" | head -1 | cut -d: -f1)
+  tools/ar/r300_build_cert32.sh:206: docker run --rm --entrypoint /bin/bash "$IMG" -c   'cat /etc/vllm-arc/IMAGE_MANIFEST' | grep -q "^cert32_fork_sha=$FORK_SHA\$"   |
+  tools/ar/r301_cert32_gate.sh:295: docker run --rm --entrypoint /bin/bash "$IMG" -c   'grep -o "cert31_fork_sha=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null   | gre
+  tools/ar/r301_cert32_gate.sh:299: docker run --rm --entrypoint /bin/bash "$IMG" -c   'grep -o "cert32_built_by=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null   | gre
+  tools/ar/r98_quality.sh:294: docker exec arc-test md5sum /opt/venv/lib/libccl.so.1 /opt/venv/lib/libccl.so.1.0   | awk '{print $1}' | grep -v "$STAGE_MD5" | gr
+  tools/update-dockerfile-graph.sh:59: DOCKERFILE_PNG=$(find . -name "Dockerfile.png" -type f | head -1)
+
+-- HAZARD-VAR (first 68 shown) --
+  results/2026-11-04-p619-tqverify/rig/p619e_gate.sh:186: echo "$FIX_LS" | grep -q "tq_spec_fix.py" || { echo "FIX CODE: tq_spec_fix.py missing"; exit 1; }
+  results/2026-11-04-p619-tqverify/rig/p619e_gate.sh:187: echo "$FIX_LS" | grep -q "tq_mq_aos.py" || { echo "FIX CODE: tq_mq_aos.py missing"; exit 1; }
+  results/2026-11-04-p620-prefill-opt/rig/r84/r84_cert9_gate.sh:190: echo "$FIX_LS" | grep -q "step_trace.py" || { echo "P620 CODE: step_trace.py missing"; exit 1; }
+  results/2026-11-04-p620-prefill-opt/rig/r84/r84_cert9_gate.sh:191: echo "$FIX_LS" | grep -q "lmcint" || { echo "P620 CODE: lmcint/ missing"; exit 1; }
+  results/2026-11-04-p620-prefill-opt/rig/r84_cert9_gate.sh:190: echo "$FIX_LS" | grep -q "step_trace.py" || { echo "P620 CODE: step_trace.py missing"; exit 1; }
+  results/2026-11-04-p620-prefill-opt/rig/r84_cert9_gate.sh:191: echo "$FIX_LS" | grep -q "lmcint" || { echo "P620 CODE: lmcint/ missing"; exit 1; }
+  tools/ar/r161_cert25y_gate.sh:71: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R161_STALE_IMAGE (missing s_eff floor / engine casts still present) IMG=$IM
+  tools/ar/r168_lmc_disc.sh:52: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R168_STALE_IMAGE IMG=$IMG"; exit 1; }
+  tools/ar/r170_cert25z_gate.sh:58: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R170_STALE_IMAGE (missing cert25z decode line) IMG=$IMG"; exit 1; }
+  tools/ar/r184_cert25zb_gate.sh:56: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R184_STALE_IMAGE (missing cert25zb decode line) IMG=$IMG"; exit 1; }
+  tools/ar/r190_quietwait.sh:38: echo "$names" | grep -qx 'arc-test' && return 1
+  tools/ar/r190_quietwait.sh:39: echo "$names" | grep -qx 'litellm-proxy' && return 1
+  tools/ar/r190_quietwait.sh:40: echo "$names" | grep -q '^arc-r' && return 1
+  tools/ar/r197_cert25zc_gate.sh:65: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R197_STALE_IMAGE (missing cert25zc decode line) IMG=$IMG"; exit 1; }
+  tools/ar/r197_cert25zc_gate.sh:71: echo "$MF_SHA" | grep -q "cert25zc_fork_sha=dd74715079dc6c23fd4ad2feb1a700294515d423"   || { echo "R197_FORK_SHA_MISMATCH ($MF_SHA
+  tools/ar/r223_cert26_gate.sh:87: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R223_STALE_IMAGE (missing cert26 native line) IMG=$IMG"; exit 1; }
+  tools/ar/r223_cert26_gate.sh:93: echo "$MF_SHA" | grep -q "cert26_fork_sha=$FORK_SHA"   || { echo "R223_FORK_SHA_MISMATCH ($MF_SHA vs $FORK_SHA)"; exit 1; }
+  tools/ar/r228_cert27_gate.sh:88: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R228_STALE_IMAGE (missing cert27 fixed-wheel line) IMG=$IMG"; exit 1; }
+  tools/ar/r228_cert27_gate.sh:94: echo "$MF_SHA" | grep -q "cert27_fork_sha=$FORK_SHA"   || { echo "R228_FORK_SHA_MISMATCH ($MF_SHA vs $FORK_SHA)"; exit 1; }
+  tools/ar/r233_cert28_gate.sh:84: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R233_STALE_IMAGE (missing cert28 clamped-wheel line) IMG=$IMG"; exit 1; }
+  tools/ar/r233_cert28_gate.sh:90: echo "$MF_SHA" | grep -q "cert28_fork_sha=$FORK_SHA"   || { echo "R233_FORK_SHA_MISMATCH ($MF_SHA vs $FORK_SHA)"; exit 1; }
+  tools/ar/r255_cert29_gate.sh:132: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R255_STALE_IMAGE (missing cert29 content line) IMG=$IMG"; exit 1; }
+  tools/ar/r255_cert29_gate.sh:138: echo "$MF_SHA" | grep -q "cert29_fork_sha=$FORK_SHA"   || { echo "R255_FORK_SHA_MISMATCH ($MF_SHA vs $FORK_SHA)"; exit 1; }
+  tools/ar/r264_cert29_gate.sh:228: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R255_STALE_IMAGE (missing cert29 content line) IMG=$IMG"; exit 1; }
+  tools/ar/r264_cert29_gate.sh:235: echo "$MF_SHA" | grep -q "cert29_fork_sha=$FORK_SHA"   || { echo "R255_FORK_SHA_MISMATCH ($MF_SHA vs $FORK_SHA)"; exit 1; }
+  tools/ar/r264_pull.sh:49: echo "$STATE" | grep -q "^P647_CERT29_GATE_COMPLETE"   || { echo "R264_GATE_STILL_RUNNING (no COMPLETE line yet) -- wait"; exit 2;
+  tools/ar/r264_pull.sh:51: echo "$STATE" | grep -q "^W14_RESTORE rc="   || { echo "R264_RESTORE_PENDING (gate done, its W14 restore trap is still running) --
+  tools/ar/r266_pull.sh:36: echo "$STATE" | grep -q "^R266_END"   || { echo "R266_MATRIX_STILL_RUNNING (no END line yet) -- wait"; exit 2; }
+  tools/ar/r266_pull.sh:38: echo "$STATE" | grep -q "^W14_RESTORE rc="   || { echo "R266_RESTORE_PENDING (matrix done, W14 restore still running) -- wait"; ex
+  tools/ar/r266b_pull.sh:41: echo "$STATE" | grep -q "^R266_END"   || { echo "R266_BATCH2_STILL_RUNNING (no END line yet) -- wait"; exit 2; }
+  tools/ar/r266b_pull.sh:43: echo "$STATE" | grep -q "^W14_RESTORE rc="   || { echo "R266_RESTORE_PENDING (matrix done, W14 restore still running) -- wait"; ex
+  tools/ar/r267_pull.sh:34: echo "$STATE" | grep -q "^R267_DONE"   || { echo "R267_CANARY_STILL_RUNNING (no DONE line yet) -- wait"; exit 2; }
+  tools/ar/r267_pull.sh:36: echo "$STATE" | grep -q "^W14_RESTORE rc="   || { echo "R267_RESTORE_PENDING (canary done, W14 restore still running) -- wait"; ex
+  tools/ar/r268b_pull.sh:35: echo "$STATE" | grep -q "^R268B_DONE"   || { echo "R268B_STILL_RUNNING (no DONE line yet) -- wait"; exit 2; }
+  tools/ar/r268b_pull.sh:37: echo "$STATE" | grep -q "^W14_RESTORE rc="   || { echo "R268B_RESTORE_PENDING (leg done, W14 restore still running) -- wait"; exit
+  tools/ar/r268c_pull.sh:37: echo "$STATE" | grep -q "^R268C_DONE"   || { echo "R268C_STILL_RUNNING (no DONE line yet) -- wait"; exit 2; }
+  tools/ar/r268c_pull.sh:39: echo "$STATE" | grep -q "^W14_RESTORE rc="   || { echo "R268C_RESTORE_PENDING (leg done, W14 restore still running) -- wait"; exit
+  tools/ar/r269_fix_gate.sh:131: if printf '%s' "$MODELS" | grep -q "gemma4-31b"; then return 0; fi
+  tools/ar/r269_pull.sh:34: echo "$STATE" | grep -q "^R269_DONE"   || { echo "R269_STILL_RUNNING (no DONE line yet) -- wait"; exit 2; }
+  tools/ar/r269_pull.sh:36: echo "$STATE" | grep -q "^W14_RESTORE rc="   || { echo "R269_RESTORE_PENDING (leg done, W14 restore still running) -- wait"; exit 
+  tools/ar/r271_cert30_gate.sh:251: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R271_STALE_IMAGE (missing cert30 content line) IMG=$IMG"; exit 1; }
+  tools/ar/r271_cert30_gate.sh:258: echo "$MF_SHA" | grep -q "cert30_fork_sha=$FORK_SHA"   || { echo "R271_FORK_SHA_MISMATCH ($MF_SHA vs $FORK_SHA)"; exit 1; }
+  tools/ar/r271_pull.sh:40: echo "$STATE" | grep -q "^R271_DONE"   || { echo "R271_GATE_STILL_RUNNING (no DONE line yet) -- wait"; exit 2; }
+  tools/ar/r271_pull.sh:42: echo "$STATE" | grep -q "^W14_RESTORE rc="   || { echo "R271_RESTORE_PENDING (gate done, W14 restore still running) -- wait"; exit
+  tools/ar/r272_ship.sh:51: echo "$STATE" | grep -q "^R271_DONE"   || { echo "R272_SHIP_REFUSED (r271 battery still live)"; exit 2; }
+  tools/ar/r272_ship.sh:53: echo "$STATE" | grep -q "^W14_RESTORE rc=0"   || { echo "R272_SHIP_REFUSED (W14 restore not confirmed rc=0)"; exit 3; }
+  tools/ar/r272_ship.sh:68: echo "$OUT" | grep -q "R272_SKIN_SELFTEST pass=8 fail=0"   || { echo "R272_RIG_SELFTEST_FAIL"; exit 1; }
+  tools/ar/r272_skin_selftest.sh:42: if echo "$OUT" | grep -q "FATAL"; then
+  tools/ar/r272_skin_selftest.sh:78: echo "$GOT" | grep -q "FATAL|.*qwen chat template"   && { echo "PASS T4a_gemma_qwen_template_refused"; PASS=$((PASS+1)); }   || { 
+  tools/ar/r272_skin_selftest.sh:85: echo "$GOT" | grep -q "FATAL|.*ARC_TEMPLATE=__qwen_default__"   && { echo "PASS T4b_gemma_qwen_default_refused"; PASS=$((PASS+1));
+  tools/ar/r272_skin_selftest.sh:91: echo "$GOT" | grep -q "FATAL|.*qwen reasoning parser"   && { echo "PASS T4c_gemma_qwen_rparser_refused"; PASS=$((PASS+1)); }   || 
+  tools/ar/r272_skin_selftest.sh:97: echo "$GOT" | grep -q "FATAL|.*qwen tool parser"   && { echo "PASS T4d_gemma_qwen_tparser_refused"; PASS=$((PASS+1)); }   || { ech
+  tools/ar/r274_ship.sh:44: echo "$W14" | grep -q "rc=0" || { echo "R274_SHIP_REFUSED (no W14_RESTORE rc=0 -- battery close-out incomplete)"; exit 2; }
+  tools/ar/r274_trace.sh:130: echo "$BUILDOUT" | grep -q '^R274_OVERLAY_BUILD_OK' || {
+  tools/ar/r275_ship.sh:41: echo "$W14" | grep -q "rc=0" || { echo "R275_SHIP_REFUSED (no W14_RESTORE rc=0 -- battery close-out incomplete)"; exit 2; }
+  tools/ar/r276_ship.sh:42: echo "$W14" | grep -q "rc=0" || { echo "R276_SHIP_REFUSED (no W14_RESTORE rc=0 -- r275 close-out incomplete)"; exit 2; }
+  tools/ar/r276_trace.sh:120: echo "$BUILDOUT" | grep -q '^R276_OVERLAY_BUILD_OK' || {
+  tools/ar/r277_ship.sh:43: echo "$W14" | grep -q "rc=0" || { echo "R277_SHIP_REFUSED (no W14_RESTORE rc=0 -- r276 close-out incomplete)"; exit 2; }
+  tools/ar/r277_trace.sh:142: echo "$BUILDOUT" | grep -q '^R277_OVERLAY_BUILD_OK' || {
+  tools/ar/r278_ship.sh:49: echo "$W14" | grep -q "rc=0" || { echo "R278_SHIP_REFUSED (no W14_RESTORE rc=0 -- r277 close-out incomplete)"; exit 2; }
+  tools/ar/r278_trace.sh:137: echo "$BUILDOUT" | grep -q '^P278_FIX_BUILD_OK' || {
+  tools/ar/r280_cert31_gate.sh:273: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R280_STALE_IMAGE (missing cert31 content line) IMG=$IMG"; exit 1; }
+  tools/ar/r280_cert31_gate.sh:280: echo "$MF_SHA" | grep -q "cert31_fork_sha=$FORK_SHA"   || { echo "R280_FORK_SHA_MISMATCH ($MF_SHA vs $FORK_SHA)"; exit 1; }
+  tools/ar/r301_cert32_gate.sh:283: echo "$IMG_OK" | grep -q "IMG_CONTENT_OK"   || { echo "R301_STALE_IMAGE (missing cert32 content line) IMG=$IMG"; exit 1; }
+  tools/ar/r301_cert32_gate.sh:290: echo "$MF_SHA" | grep -q "cert32_fork_sha=$FORK_SHA"   || { echo "R301_FORK_SHA_MISMATCH ($MF_SHA vs $FORK_SHA)"; exit 1; }
+  tools/arc_matrix.sh:81: echo "$RES" | grep -q "PLATFORM=vllm_gaudi.xpu.platform.ArcXpuPlatform" || fail "ArcXpuPlatform not resolved: $RES"
+  tools/arc_matrix.sh:82: echo "$RES" | grep -q "XE2=True" || fail "is_xe2_arch returned non-True: $RES"
+  tools/arc_matrix.sh:83: echo "$RES" | grep -q "MEMINFO.*nonzero=True" || fail "mem-info patch not live (free==0)"
+
+-- FORM-BOUNDED (first 467 shown) --
+  results/2026-11-27-p647-r262-expandview-ab/r262/r262_expandview_leg.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  results/2026-11-27-p647-r262-expandview-ab/r262/r262_expandview_leg.sh:67: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/p147_mxkv/r199_ablation.sh:25: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r199_ablation.sh:28: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r199_ablation.sh:29: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r199_ablation.sh:40: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r200c_probe.sh:25: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r200c_probe.sh:28: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r200c_probe.sh:29: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r200c_probe.sh:40: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r200h_splitbench.sh:22: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r200h_splitbench.sh:23: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r200h_splitbench.sh:34: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r206_splitbench_r204.sh:20: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r206_splitbench_r204.sh:23: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r206_splitbench_r204.sh:24: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r206_splitbench_r204.sh:35: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r207_splitbench.sh:20: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r207_splitbench.sh:23: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r207_splitbench.sh:24: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r207_splitbench.sh:35: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r210_1kbench.sh:21: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r210_1kbench.sh:24: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r210_1kbench.sh:25: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r210_1kbench.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r210_sweep.sh:20: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r210_sweep.sh:23: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r210_sweep.sh:24: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r210_sweep.sh:35: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r211_e1.sh:24: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r211_e1.sh:27: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r211_e1.sh:28: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r211_e1.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r211_e2.sh:24: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r211_e2.sh:27: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r211_e2.sh:28: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r211_e2.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r211_e3.sh:21: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r211_e3.sh:24: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r211_e3.sh:25: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r211_e3.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r211_e4.sh:19: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r211_e4.sh:22: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r211_e4.sh:23: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r211_e4.sh:34: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212_e5.sh:26: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212_e5.sh:29: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212_e5.sh:30: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212_e5.sh:41: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212_e5b.sh:24: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212_e5b.sh:27: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212_e5b.sh:28: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212_e5b.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:41: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:44: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:45: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:62: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212aa_tsplit.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212aa_tsplit.sh:39: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212aa_tsplit.sh:40: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212aa_tsplit.sh:51: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212ab_peel.sh:35: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212ab_peel.sh:38: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212ab_peel.sh:39: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212ab_peel.sh:50: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212b_ab.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212b_ab.sh:39: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212b_ab.sh:40: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212b_ab.sh:51: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212c2_valid.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212c2_valid.sh:35: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212c2_valid.sh:36: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212c2_valid.sh:47: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212c_min.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212c_min.sh:39: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212c_min.sh:40: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212c_min.sh:51: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212c_recal.sh:41: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212c_recal.sh:44: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212c_recal.sh:45: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212c_recal.sh:56: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212d_diag.sh:34: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212d_diag.sh:37: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212d_diag.sh:38: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212d_diag.sh:49: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212e_prof.sh:42: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212e_prof.sh:45: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212e_prof.sh:46: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212e_prof.sh:57: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212f_mseq.sh:34: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212f_mseq.sh:37: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212f_mseq.sh:38: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212f_mseq.sh:49: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212g_e2e.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212g_e2e.sh:32: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212g_e2e.sh:33: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212g_e2e.sh:44: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212h_e2e.sh:30: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212h_e2e.sh:33: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212h_e2e.sh:34: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212h_e2e.sh:45: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212i2_mkcurve.sh:38: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212i2_mkcurve.sh:41: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212i2_mkcurve.sh:42: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212i2_mkcurve.sh:53: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212i3_poison.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212i3_poison.sh:35: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212i3_poison.sh:36: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212i3_poison.sh:47: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212i_splitcurve.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212i_splitcurve.sh:32: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212i_splitcurve.sh:33: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212i_splitcurve.sh:44: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212j2_realplan.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212j2_realplan.sh:35: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212j2_realplan.sh:36: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212j2_realplan.sh:47: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212j_tileunit.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212j_tileunit.sh:32: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212j_tileunit.sh:33: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212j_tileunit.sh:44: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212k_probedecomp.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212k_probedecomp.sh:32: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212k_probedecomp.sh:33: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212k_probedecomp.sh:44: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212l_val.sh:25: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212l_val.sh:28: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212l_val.sh:29: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212l_val.sh:40: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212m3_val.sh:31: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212m3_val.sh:34: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212m3_val.sh:35: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212m3_val.sh:46: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212m4_e2e.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212m4_e2e.sh:39: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212m4_e2e.sh:40: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212m4_e2e.sh:51: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212m_probedec.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212m_probedec.sh:32: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212m_probedec.sh:33: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212m_probedec.sh:44: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212m_val.sh:25: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212m_val.sh:28: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212m_val.sh:29: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212m_val.sh:40: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212n_probedec.sh:35: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212n_probedec.sh:38: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212n_probedec.sh:39: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212n_probedec.sh:50: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212o_val.sh:35: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212o_val.sh:38: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212o_val.sh:39: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212o_val.sh:50: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212p_light.sh:31: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212p_light.sh:34: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212p_light.sh:35: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212p_light.sh:46: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212q_u32.sh:30: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212q_u32.sh:33: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212q_u32.sh:34: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212q_u32.sh:45: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212r_nounroll.sh:27: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212r_nounroll.sh:30: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212r_nounroll.sh:31: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212r_nounroll.sh:42: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212s_ladder.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212s_ladder.sh:35: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212s_ladder.sh:36: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212s_ladder.sh:47: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212t_shapes.sh:31: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212t_shapes.sh:34: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212t_shapes.sh:35: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212t_shapes.sh:46: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212u_verbatim.sh:33: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212u_verbatim.sh:36: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212u_verbatim.sh:37: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212u_verbatim.sh:48: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212v_krestore.sh:30: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212v_krestore.sh:33: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212v_krestore.sh:34: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212v_krestore.sh:45: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212w_kdecomp.sh:30: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212w_kdecomp.sh:33: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212w_kdecomp.sh:34: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212w_kdecomp.sh:45: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212x_kreorder_del.sh:28: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212x_kreorder_del.sh:31: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212x_kreorder_del.sh:32: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212x_kreorder_del.sh:43: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212y_reroll.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212y_reroll.sh:35: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212y_reroll.sh:36: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212y_reroll.sh:47: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212z_kpipeline.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r212z_kpipeline.sh:35: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r212z_kpipeline.sh:36: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r212z_kpipeline.sh:47: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r213_e2e.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r213_e2e.sh:42: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r213_e2e.sh:43: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r213_e2e.sh:54: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r213b_e2e.sh:33: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r213b_e2e.sh:36: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r213b_e2e.sh:37: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r213b_e2e.sh:48: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r214_k8v4.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r214_k8v4.sh:42: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r214_k8v4.sh:43: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r214_k8v4.sh:54: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r215_engine_decomp.sh:43: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r215_engine_decomp.sh:46: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r215_engine_decomp.sh:47: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r215_engine_decomp.sh:58: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r216_nsplit.sh:42: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r216_nsplit.sh:45: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r216_nsplit.sh:46: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r216_nsplit.sh:57: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r216b_nsplit.sh:38: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r216b_nsplit.sh:41: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r216b_nsplit.sh:42: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r216b_nsplit.sh:53: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r217_e2e.sh:40: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r217_e2e.sh:43: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r217_e2e.sh:44: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r217_e2e.sh:55: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r217b_e2e.sh:33: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r217b_e2e.sh:36: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r217b_e2e.sh:37: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r217b_e2e.sh:48: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r218_engine_decomp_ns128.sh:42: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r218_engine_decomp_ns128.sh:45: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r218_engine_decomp_ns128.sh:46: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r218_engine_decomp_ns128.sh:57: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r219_auto_e2e.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r219_auto_e2e.sh:42: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r219_auto_e2e.sh:43: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r219_auto_e2e.sh:54: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r219b_auto_confirm.sh:37: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r219b_auto_confirm.sh:40: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r219b_auto_confirm.sh:41: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r219b_auto_confirm.sh:52: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r220a_val.sh:45: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r220a_val.sh:48: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r220a_val.sh:49: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r220a_val.sh:60: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r220b_e2e.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r220b_e2e.sh:39: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r220b_e2e.sh:40: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r220b_e2e.sh:51: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r220c_val.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r220c_val.sh:42: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r220c_val.sh:43: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r220c_val.sh:54: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r220d_bracket.sh:44: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r220d_bracket.sh:47: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r220d_bracket.sh:48: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r220d_bracket.sh:59: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r221a_val.sh:44: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r221a_val.sh:47: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r221a_val.sh:48: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r221a_val.sh:59: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r221b_val.sh:46: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r221b_val.sh:49: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r221b_val.sh:50: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r221b_val.sh:61: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r221d_knobs.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/p147_mxkv/r221d_knobs.sh:39: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/p147_mxkv/r221d_knobs.sh:40: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/p147_mxkv/r221d_knobs.sh:51: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r137b_p136b.sh:37: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r174_kbench.sh:38: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r176_devcost_lmc0.sh:44: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r177_k2stage.sh:27: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r178_k2ab.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r179_k3ab.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r180_k2tune.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r182_kdiag.sh:28: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r183_shiftab.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r185_acceptknee.sh:35: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r185b_mkq_rerun.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r186_ctrlcell.sh:28: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r187_resumewait.sh:24: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'arc-test'; then
+  tools/ar/r187_resumewait.sh:30: if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'arc-test'; then
+  tools/ar/r187_resumewait.sh:37: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r187_resumewait.sh:48: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r188_mv5flip.sh:30: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r188_mv5flip.sh:33: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r188_mv5flip.sh:40: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r189_deqv2ab.sh:25: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r189_deqv2ab.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r190_quietwait.sh:51: if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'arc-test'; then
+  tools/ar/r190_quietwait.sh:81: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r190_quietwait.sh:94: if ss -tln 2>/dev/null | grep -q ':8000 '    && ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r191_t1probe.sh:26: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r191_t1probe.sh:29: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r191_t1probe.sh:30: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r191_t1probe.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r192_v7ab.sh:31: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r192_v7ab.sh:34: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r192_v7ab.sh:35: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r192_v7ab.sh:43: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r193_tfloor.sh:34: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r193_tfloor.sh:37: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r193_tfloor.sh:38: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r193_tfloor.sh:46: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r194_bnsweep.sh:38: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r194_bnsweep.sh:41: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r194_bnsweep.sh:42: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r194_bnsweep.sh:50: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r195_tfe2e.sh:31: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r195_tfe2e.sh:34: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r195_tfe2e.sh:35: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r195_tfe2e.sh:43: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r196b_fastcycle.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r196b_fastcycle.sh:32: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r196b_fastcycle.sh:33: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r196b_fastcycle.sh:41: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r198_native_offline.sh:31: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r198_native_offline.sh:34: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r198_native_offline.sh:35: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r198_native_offline.sh:46: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r230_cert27_itl.sh:46: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r230_cert27_itl.sh:55: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231a_timing.sh:43: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231a_timing.sh:52: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231b_offline.sh:69: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231b_offline.sh:81: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231c_e2egeom.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231c_e2egeom.sh:42: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231c_fixedterm.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231c_fixedterm.sh:43: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231d_e2e.sh:50: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231d_e2e.sh:62: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231d_offline.sh:88: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r231d_offline.sh:100: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r234_cert28_itl.sh:45: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r234_cert28_itl.sh:55: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r235_ctrl_shallow.sh:35: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r235_ctrl_shallow.sh:45: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r237_n8ss_cert28.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r237_n8ss_cert28.sh:49: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r239_record_lanes_cert28.sh:43: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r239_record_lanes_cert28.sh:53: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r239b_gemma_rhmxfp4_fix.sh:44: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r239b_gemma_rhmxfp4_fix.sh:54: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r240_reports_cert28.sh:40: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r240b_conc_cert28.sh:53: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r240c_gemma128k_cert28.sh:52: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r241_mxkv_lmcfree_cert28.sh:72: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r242_d512_offline.sh:53: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r242_d512_offline.sh:56: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r242_d512_offline.sh:57: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r242_d512_offline.sh:68: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r243_window_offline.sh:49: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r243_window_offline.sh:52: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r243_window_offline.sh:53: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r243_window_offline.sh:64: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r244_varlen_window.sh:27: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r244_varlen_window.sh:30: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r244_varlen_window.sh:31: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r244_varlen_window.sh:42: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r245_gemma_pc_e2e.sh:84: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r245_gemma_pc_e2e.sh:95: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r245a_p128_offline.sh:62: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r245a_p128_offline.sh:65: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r245a_p128_offline.sh:66: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r245a_p128_offline.sh:77: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r246_lmc_gate_offline.sh:62: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r246_lmc_gate_offline.sh:65: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r246_lmc_gate_offline.sh:66: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r246_lmc_gate_offline.sh:77: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r246b_lmc_gate_e2e.sh:76: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r246b_lmc_gate_e2e.sh:79: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r246b_lmc_gate_e2e.sh:80: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r246b_lmc_gate_e2e.sh:92: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r247_mx_surface.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r248_lmc_mx_triage.sh:79: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r248_lmc_mx_triage.sh:82: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r248_lmc_mx_triage.sh:83: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r248_lmc_mx_triage.sh:95: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r249_lmc_mx_interop_e2e.sh:88: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r249_lmc_mx_interop_e2e.sh:91: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r249_lmc_mx_interop_e2e.sh:92: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r249_lmc_mx_interop_e2e.sh:104: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r252_w4a8_ab.sh:37: md5sum "$R/serve_arc_b70.sh" | grep -q 93ac8477545352886f43fce92e84ac16   || { echo "R252_REFUSE_SERVE_MD5 (rig serve script drift
+  tools/ar/r252_w4a8_ab.sh:45: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r253_ph4_gate_flip_offline.sh:56: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r253_ph4_gate_flip_offline.sh:59: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r253_ph4_gate_flip_offline.sh:60: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r253_ph4_gate_flip_offline.sh:67: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r255_cert29_gate.sh:47: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r255_cert29_gate.sh:144: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r256_devicelost_repro.sh:34: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r256_devicelost_repro.sh:54: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r257_faithful_replay.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r257_faithful_replay.sh:62: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r258b_frag_leg.sh:29: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r258b_frag_leg.sh:42: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r259_eager_leg.sh:28: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r259_eager_leg.sh:47: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r260_bisect_leg.sh:30: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r260_bisect_leg.sh:49: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r261_realwalk_leg.sh:32: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r261_realwalk_leg.sh:45: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r262_expandview_leg.sh:36: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r262_expandview_leg.sh:67: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r262_w14_restore.sh:31: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r264_cert29_gate.sh:131: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r264_cert29_gate.sh:248: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r267_nan_canary.sh:54: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r267_nan_canary.sh:57: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r267_nan_canary.sh:58: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r267_nan_canary.sh:69: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r268_trace.sh:33: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r268_trace.sh:36: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r268_trace.sh:37: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r268_trace.sh:47: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r268b_bisect.sh:46: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r268b_bisect.sh:49: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r268b_bisect.sh:50: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r268b_bisect.sh:61: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r268c_trace.sh:41: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r268c_trace.sh:44: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r268c_trace.sh:45: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r268c_trace.sh:56: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-r'; then
+  tools/ar/r269_fix_gate.sh:51: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r269_fix_gate.sh:54: if ss -tln 2>/dev/null | grep -q ':8000 '; then
+  tools/ar/r269_fix_gate.sh:55: if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test'; then
+  tools/ar/r269_fix_gate.sh:78: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r271_cert30_gate.sh:146: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r271_cert30_gate.sh:276: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r274_trace.sh:77: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r274_trace.sh:96: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r275_capture.sh:65: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r275_capture.sh:82: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r276_trace.sh:75: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r276_trace.sh:93: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r277_trace.sh:97: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r277_trace.sh:115: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r278_trace.sh:88: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r278_trace.sh:106: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^radiance-test$'; then
+  tools/ar/r278_trace.sh:110: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r280_cert31_gate.sh:148: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r280_cert31_gate.sh:297: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r281_capture.sh:39: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r281_capture.sh:50: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r286_qwen_record.sh:43: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r286_qwen_record.sh:58: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r287_battery.sh:63: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r287_battery.sh:101: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r287_ship.sh:38: if ssh "$RIG" "docker ps --format '{{.Names}}' | grep -q '^arc-'" < /dev/null; then
+  tools/ar/r288_conc_battery.sh:65: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r288_conc_battery.sh:82: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r288_ship.sh:34: if ssh "$RIG" "docker ps --format '{{.Names}}' | grep -q '^arc-'" < /dev/null; then
+  tools/ar/r290_conc_battery.sh:63: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r290_conc_battery.sh:79: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r290_ship.sh:37: if ssh "$RIG" "docker ps --format '{{.Names}}' | grep -q '^arc-'" < /dev/null; then
+  tools/ar/r291_probe_battery.sh:56: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r291_probe_battery.sh:69: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r291_ship.sh:34: if ssh "$RIG" "docker ps --format '{{.Names}}' | grep -q '^arc-'" < /dev/null; then
+  tools/ar/r299_fastcycle.sh:82: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r299_fastcycle.sh:101: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r299_ship.sh:35: if ssh "$RIG" "docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'" < /dev/null; then
+  tools/ar/r301_cert32_gate.sh:130: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r301_cert32_gate.sh:307: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r303_census.sh:38: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r303_census.sh:50: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+
+-- SAFE-VALUE (first 158 shown) --
+  results/2026-10-31-p65-cert4/cert4tag/p65_cert4_tag.sh:61: echo "DEFER_ENV_ABSENT=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep -c L
+  results/2026-10-31-p65-cert4/cert4tag/p65_cert4_tag.sh:72: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep LMC_DEFER')
+  results/2026-10-31-p65-cert4/p65_cert4_gate.sh:54: echo "DEFER_ENV_ABSENT=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep -c L
+  results/2026-10-31-p65-cert4/p65_cert4_gate.sh:77: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep LMC_DEFER')
+  results/2026-10-31-p66-r66a-prefill-capture/p66_gate1.sh:48: echo "LMC_OFF_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep -c LMCA
+  results/2026-11-01-p65-cert5/p73_cert5_gate.sh:79: echo "SLICE_ENV_ABSENT=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep -cE 
+  results/2026-11-01-p65-cert5/p73_cert5_gate.sh:125: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep -E "LMC_DEF
+  results/2026-11-02-p614-l1v1/rig/p614_l1_tq4.sh:133: AGG2=$(grep -oE "agg4x256#2 wall=[0-9.]+s aggregate=[0-9.]+" "$CT/tq4_t0_run7n.out" | grep -oE "[0-9.]+$" | head -1)
+  results/2026-11-02-p614-l1v1/rig/p614_l1_tq4.sh:134: SOLO=$(grep -oE "tps=[0-9.]+" "$CT/tq4_t0_run7n.out" | grep -oE "[0-9.]+" | head -1)
+  results/2026-11-02-p614-l1v2/rig/p614_tq_leg.sh:136: AGG2=$(grep -oE "agg4x256#2 wall=[0-9.]+s aggregate=[0-9.]+" "$CT/tq_t0_run7n.out" | grep -oE "[0-9.]+$" | head -1)
+  results/2026-11-02-p614-l1v2/rig/p614_tq_leg.sh:137: SOLO=$(grep -oE "tps=[0-9.]+" "$CT/tq_t0_run7n.out" | grep -oE "[0-9.]+" | head -1)
+  results/2026-11-02-p614-l2/rig/p614_l2_default.sh:60: echo "SLICE_ENV_ABSENT=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep -cE 
+  results/2026-11-02-p614-l2/rig/p614_l2_default.sh:104: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep -E "LMC_DEF
+  results/2026-11-02-p614-l2/rig/p614_l2_slice.sh:57: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep -E "LMC_DEF
+  results/2026-11-06-p627-mxfp8/r106b_mxfp8_phaseB.sh:83: P=$(docker exec arc-test curl -s http://127.0.0.1:8000/v1/chat/completions     -H "Content-Type: application/json"     -d "{\"mode
+  results/2026-11-19-p647-cert25zc-battery/verdict_recompute.sh:17: mx=$(grep -o 'mx_backend_lines=[0-9]*' "$CD/markers.txt" 2>/dev/null | head -1 | cut -d= -f2 || true)
+  results/2026-11-19-p647-cert25zc-battery/verdict_recompute.sh:18: lm=$(grep -o 'lmcache_lines=[0-9]*' "$CD/markers.txt" 2>/dev/null | head -1 | cut -d= -f2 || true)
+  results/2026-11-19-p647-cert25zc-battery/verdict_recompute.sh:19: tb=$(grep -o 'tracebacks=[0-9]*' "$CD/markers.txt" 2>/dev/null | head -1 | cut -d= -f2 || true)
+  results/2026-11-19-p647-cert25zc-battery/verdict_recompute.sh:69: echo "[$L] longreturn: $(grep -o 'LONGRETURN: [A-Z]*' "$CD/longreturn_summary.txt" | head -1) $(grep -o 'T1_SEED: [A-Z]*' "$CD/lon
+  results/2026-11-27-p647-r262-expandview-ab/r262/r262_expandview_leg.sh:298: DL=$(grep -o "DEVICE_LOST=[0-9]*" "$CD/erraudit.txt" 2>/dev/null | head -1 | cut -d= -f2)
+  tools/ar/p147_mxkv/r199_ablation.sh:20: WHEEL=$(ls $R/wheels-arc-vxk/vllm_xpu_kernels-0.1.14.1+arc7mx-*.whl 2>/dev/null | head -1)
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:105: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r102_mxfp4_recon2.sh:23: K=$(grep -rln "class XPUMxFp4LinearKernel" $SP/vllm --include=*.py | head -1)
+  tools/ar/r102_mxfp4_recon3.sh:20: QC=$(find $Q/quark -maxdepth 1 -name "*.py" ! -name "__init__*" | head -1)
+  tools/ar/r102_mxfp4_recon4.sh:13: sed -n "$(grep -n 'def get_scheme' $Q/quark.py | head -1 | cut -d: -f1),+80p" $Q/quark.py
+  tools/ar/r102_mxfp4_recon5.sh:10: sed -n "$(grep -n '_get_scheme_cls_from_config' $Q/quark.py | head -2 | tail -1 | cut -d: -f1),+70p" $Q/quark.py
+  tools/ar/r102_mxfp4_recon6.sh:18: G=$(find / -maxdepth 6 -path "*vllm_gaudi/xpu/platform.py" 2>/dev/null | head -1)
+  tools/ar/r102_mxfp4_recon7.sh:13: sed -n "$(grep -n '_POSSIBLE_MXFP4_KERNELS' $L | head -1 | cut -d: -f1),+30p" $L
+  tools/ar/r102_mxfp4_recon7.sh:14: sed -n "$(grep -n 'def init_mxfp4_linear_kernel' $L | head -1 | cut -d: -f1),+40p" $L
+  tools/ar/r102_mxfp4_recon8.sh:12: F=$(grep -rln "quantization is currently not supported" $SP/vllm --include=*.py | head -1)
+  tools/ar/r106b_mxfp8_phaseB.sh:83: P=$(docker exec arc-test curl -s http://127.0.0.1:8000/v1/chat/completions     -H "Content-Type: application/json"     -d "{\"mode
+  tools/ar/r139_conc.sh:80: v=$(docker exec arc-r139 grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r140_gemma128k.sh:73: v=$(docker exec arc-r140 grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r140b_gm4x131k.sh:71: v=$(docker exec "$CN" grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r140c_gm4x131k.sh:70: v=$(docker exec "$CN" grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r155_mxkv_perf.sh:75: v=$(docker exec arc-r155 grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r162_telemetry_ladder.sh:72: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r172_deepcapture.sh:87: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r185_acceptknee.sh:79: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r185b_mkq_rerun.sh:79: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r186_ctrlcell.sh:78: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r188_mv5flip.sh:85: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r195_tfe2e.sh:88: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r196b_fastcycle.sh:86: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r198_native_offline.sh:26: WHEEL=$(ls $R/wheels-arc-vxk/vllm_xpu_kernels-0.1.14.1+arc7mx-*.whl 2>/dev/null | head -1)
+  tools/ar/r224a_mkq_ab.sh:56: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r224a_mkq_ab.sh:168: MPID=$(grep -o "pid=[0-9]*" "$BANK/proc_capture.txt" | head -1 | cut -d= -f2)
+  tools/ar/r225a_replay.sh:54: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r225d_gate.sh:61: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r225d_gate.sh:66: WHEEL=$(ls -t "$WHEELS"/vllm_xpu_kernels-0.1.14.1+arc7mx*.whl 2>/dev/null | head -1)
+  tools/ar/r225i_synth.sh:25: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r225i_synth.sh:30: WHEEL=$(ls -t "$WHEELS"/vllm_xpu_kernels-0.1.14.1+arc7mx*.whl 2>/dev/null | head -1)
+  tools/ar/r225j_iso.sh:26: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r225j_iso.sh:31: WHEEL=$(ls -t "$WHEELS"/vllm_xpu_kernels-0.1.14.1+arc7mx*.whl 2>/dev/null | head -1)
+  tools/ar/r225l_splitprobe.sh:26: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r225l_splitprobe.sh:31: WHEEL=$(ls -t "$WHEELS"/vllm_xpu_kernels-0.1.14.1+arc7mx*.whl 2>/dev/null | head -1)
+  tools/ar/r225o_pageprobe.sh:25: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r225o_pageprobe.sh:30: WHEEL=$(ls -t "$WHEELS"/vllm_xpu_kernels-0.1.14.1+arc7mx*.whl 2>/dev/null | head -1)
+  tools/ar/r225p_orderprobe.sh:25: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r225p_orderprobe.sh:30: WHEEL=$(ls -t "$WHEELS"/vllm_xpu_kernels-0.1.14.1+arc7mx*.whl 2>/dev/null | head -1)
+  tools/ar/r225q_orderbisect.sh:27: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r225q_orderbisect.sh:32: WHEEL=$(ls -t "$WHEELS"/vllm_xpu_kernels-0.1.14.1+arc7mx*.whl 2>/dev/null | head -1)
+  tools/ar/r225t_gate.sh:29: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r225t_gate.sh:34: WHEEL=$(ls -t "$WHEELS"/vllm_xpu_kernels-0.1.14.1+arc7mx*.whl 2>/dev/null | head -1)
+  tools/ar/r226a_mkq_ab25.sh:67: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert26_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r226a_mkq_ab25.sh:77: WHEEL=$(ls -t "$WHEELS"/vllm_xpu_kernels-0.1.14.1+arc7mx*.whl 2>/dev/null | grep -v r210keeper | head -1)
+  tools/ar/r226a_mkq_ab25.sh:179: MPID=$(grep -o "pid=[0-9]*" "$BANK/proc_capture.txt" | head -1 | cut -d= -f2)
+  tools/ar/r226a_mkq_ab25.sh:282: for f in $(grep " COVERED$" "$BANK/payload_classes.txt" | awk '{print $2}' | head -8); do
+  tools/ar/r229a_fmt_replay.sh:44: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert27_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r229a_fmt_replay.sh:164: for f in $(grep " COVERED$" "$BANK/payload_classes.txt" | awk '{print $2}' | head -8); do
+  tools/ar/r229s_fmt_sweep.sh:32: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert27_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r230_cert27_itl.sh:39: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert27_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r231a_timing.sh:30: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert27_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r231a_timing.sh:39: f=$(ls "$R/p647/$bank"/mxkv_ab.*.pt 2>/dev/null | head -1)
+  tools/ar/r231b_offline.sh:47: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert27_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r231b_offline.sh:132: f=$(ls "$R/p647/$bank"/mxkv_ab.*.pt 2>/dev/null | head -1)
+  tools/ar/r231c_e2egeom.sh:19: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert27_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r231c_e2egeom.sh:28: f=$(ls "$R/p647/$bank"/mxkv_ab.*.pt 2>/dev/null | head -1)
+  tools/ar/r231c_fixedterm.sh:19: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert27_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r231c_fixedterm.sh:28: f=$(ls "$R/p647/$bank"/mxkv_ab.*.pt 2>/dev/null | head -1)
+  tools/ar/r231d_e2e.sh:40: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert27_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r231d_offline.sh:56: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert27_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r231d_offline.sh:155: f=$(ls "$R/p647/$bank"/mxkv_ab.*.pt 2>/dev/null | head -1)
+  tools/ar/r231d_offline.sh:169: C_VALS=$(grep "R231D_INFO" "$P/slinfo.log" | head -12   | sed 's/.* C=//;s/ .*//' | sort -u)
+  tools/ar/r234_cert28_itl.sh:37: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert28_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r235_ctrl_shallow.sh:27: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert28_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r237_n8ss_cert28.sh:31: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert28_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r239_record_lanes_cert28.sh:31: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert28_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r239b_gemma_rhmxfp4_fix.sh:32: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert28_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r240_reports_cert28.sh:31: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert28_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r240b_conc_cert28.sh:45: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert28_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r240b_conc_cert28.sh:107: v=$(docker exec arc-r240b grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r240c_gemma128k_cert28.sh:43: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert28_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r240c_gemma128k_cert28.sh:106: v=$(docker exec arc-r240c grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r241_mxkv_lmcfree_cert28.sh:63: MF_SHA=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   "grep -o 'cert28_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | he
+  tools/ar/r241_mxkv_lmcfree_cert28.sh:127: v=$(docker exec arc-r241 grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r242_d512_offline.sh:43: WHEEL=$(ls $R/wheels-arc-vxk/vllm_xpu_kernels-0.1.14.1+arc7mx-cp312-cp312-linux_x86_64.whl 2>/dev/null | head -1)
+  tools/ar/r243_window_offline.sh:39: WHEEL=$(ls $R/wheels-arc-vxk/vllm_xpu_kernels-0.1.14.1+arc7mx-cp312-cp312-linux_x86_64.whl 2>/dev/null | head -1)
+  tools/ar/r245_gemma_pc_e2e.sh:141: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r245a_p128_offline.sh:52: WHEEL=$(ls $R/wheels-arc-vxk/vllm_xpu_kernels-0.1.14.1+arc7mx-cp312-cp312-linux_x86_64.whl 2>/dev/null | head -1)
+  tools/ar/r252_w4a8_ab.sh:89: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r257_faithful_replay.sh:216: DL=$(grep -o "DEVICE_LOST=[0-9]*" "$CD/erraudit.txt" 2>/dev/null | head -1 | cut -d= -f2)
+  tools/ar/r259_eager_leg.sh:185: DL=$(grep -o "DEVICE_LOST=[0-9]*" "$P/erraudit.txt" 2>/dev/null | head -1 | cut -d= -f2)
+  tools/ar/r260_bisect_leg.sh:188: DL=$(grep -o "DEVICE_LOST=[0-9]*" "$CD/erraudit.txt" 2>/dev/null | head -1 | cut -d= -f2)
+  tools/ar/r262_expandview_leg.sh:298: DL=$(grep -o "DEVICE_LOST=[0-9]*" "$CD/erraudit.txt" 2>/dev/null | head -1 | cut -d= -f2)
+  tools/ar/r262_w14_restore.sh:52: for p in $(pgrep -f 'VLLM::'); do echo "=== py-spy dump hostpid=$p"; timeout 40 py-spy dump --pid "$p" 2>&1 | head -45; done   > "
+  tools/ar/r262_w14_restore.sh:90: for p in $(pgrep -f 'VLLM::'); do echo "=== py-spy dump hostpid=$p"; timeout 40 py-spy dump --pid "$p" 2>&1 | head -45; done     >
+  tools/ar/r264_cert29_gate.sh:1029: LR=$(grep -o "LONGRETURN: [A-Z]*" "$P/$1/longreturn_summary.txt" 2>/dev/null | head -1)
+  tools/ar/r264_cert29_gate.sh:1030: TS=$(grep -o "T1_SEED: [A-Z]*" "$P/$1/longreturn_summary.txt" 2>/dev/null | head -1)
+  tools/ar/r268_trace.sh:123: echo "gen1: $(python3 -c "import json;print(json.load(open('$P/out/gen1.json'))['choices'][0]['text'])" 2>/dev/null || head -c 200
+  tools/ar/r268_trace.sh:124: echo "gen2: $(python3 -c "import json;print(json.load(open('$P/out/gen2.json'))['choices'][0]['text'])" 2>/dev/null || head -c 200
+  tools/ar/r271_cert30_gate.sh:1057: echo "SKIN_G3[$(basename "$CD")]: $(grep -h 'skin_template_lines_post=' "$CD/markers.txt" 2>/dev/null || echo 'skin_template_lines
+  tools/ar/r271_cert30_gate.sh:1116: LR=$(grep -o "LONGRETURN: [A-Z]*" "$P/$1/longreturn_summary.txt" 2>/dev/null | head -1)
+  tools/ar/r271_cert30_gate.sh:1117: TS=$(grep -o "T1_SEED: [A-Z]*" "$P/$1/longreturn_summary.txt" 2>/dev/null | head -1)
+  tools/ar/r272_skin_selftest.sh:43: echo "FATAL|$(echo "$OUT" | grep FATAL | head -1 | cut -c1-90)"
+  tools/ar/r280_cert31_gate.sh:1197: echo "SKIN_G3[$(basename "$CD")]: $(grep -h 'skin_template_lines_post=' "$CD/markers.txt" 2>/dev/null || echo 'skin_template_lines
+  tools/ar/r280_cert31_gate.sh:1259: LR=$(grep -o "LONGRETURN: [A-Z]*" "$P/$1/longreturn_summary.txt" 2>/dev/null | head -1)
+  tools/ar/r280_cert31_gate.sh:1260: TS=$(grep -o "T1_SEED: [A-Z]*" "$P/$1/longreturn_summary.txt" 2>/dev/null | head -1)
+  tools/ar/r281_capture.sh:139: GOT=$(grep -oE "sha=[0-9a-f]{12}" "$CD/capture.out" | head -1 | cut -d= -f2)
+  tools/ar/r281_capture.sh:141: DET=$(grep -oE "deterministic=[A-Za-z]+" "$CD/capture.out" | head -1 | cut -d= -f2)
+  tools/ar/r286_qwen_record.sh:156: ECPID=$(docker exec $CNAME pgrep -f EngineCore 2>/dev/null | head -1)
+  tools/ar/r286_qwen_record.sh:157: [ -z "$ECPID" ] && ECPID=$(docker exec $CNAME pgrep -f "vllm serve" 2>/dev/null | head -1)
+  tools/ar/r287_battery.sh:245: ECPID=$(docker exec $CNAME pgrep -x vllm 2>/dev/null | head -1)
+  tools/ar/r287_battery.sh:247: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f "vllm serve" 2>/dev/null | head -1); CSRC=master-cmdline; }
+  tools/ar/r287_battery.sh:248: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f EngineCore 2>/dev/null | head -1); CSRC=enginecore-scrubbed; }
+  tools/ar/r288_conc_battery.sh:129: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r288_conc_battery.sh:258: ECPID=$(docker exec $CNAME pgrep -x vllm 2>/dev/null | head -1)
+  tools/ar/r288_conc_battery.sh:260: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f "vllm serve" 2>/dev/null | head -1); CSRC=master-cmdline; }
+  tools/ar/r288_conc_battery.sh:261: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f EngineCore 2>/dev/null | head -1); CSRC=enginecore-scrubbed; }
+  tools/ar/r290_conc_battery.sh:126: v=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r290_conc_battery.sh:257: ECPID=$(docker exec $CNAME pgrep -x vllm 2>/dev/null | head -1)
+  tools/ar/r290_conc_battery.sh:259: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f "vllm serve" 2>/dev/null | head -1); CSRC=master-cmdline; }
+  tools/ar/r290_conc_battery.sh:260: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f EngineCore 2>/dev/null | head -1); CSRC=enginecore-scrubbed; }
+  tools/ar/r291_probe_battery.sh:210: ECPID=$(docker exec $CNAME pgrep -x vllm 2>/dev/null | head -1)
+  tools/ar/r291_probe_battery.sh:212: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f "vllm serve" 2>/dev/null | head -1); CSRC=master-cmdline; }
+  tools/ar/r291_probe_battery.sh:213: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f EngineCore 2>/dev/null | head -1); CSRC=enginecore-scrubbed; }
+  tools/ar/r291_probe_battery.sh:225: POOL=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r299_fastcycle.sh:187: POOL=$(docker exec $CNAME grep -o "KV cache size: [0-9,]* tokens" /root/serve_full.log 2>/dev/null | head -1)
+  tools/ar/r299_fastcycle.sh:203: ECPID=$(docker exec $CNAME pgrep -x vllm 2>/dev/null | head -1)
+  tools/ar/r299_fastcycle.sh:205: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f "vllm serve" 2>/dev/null | head -1); CSRC=master-cmdline; }
+  tools/ar/r299_fastcycle.sh:206: [ -z "$ECPID" ] && { ECPID=$(docker exec $CNAME pgrep -f EngineCore 2>/dev/null | head -1); CSRC=enginecore-scrubbed; }
+  tools/ar/r299_fastcycle.sh:253: TTFT=$(grep -o '"ttft_mean_s": [0-9.]*' "$P/out/p139_conc_$TAG.json" 2>/dev/null | head -1 | grep -o '[0-9.]*$')
+  tools/ar/r299_fastcycle.sh:254: NOK=$(grep -o '"n_ok": [0-9]*' "$P/out/p139_conc_$TAG.json" 2>/dev/null | head -1 | grep -o '[0-9]*$')
+  tools/ar/r299_fastcycle.sh:270: T131=$(grep -o '"ttft_mean_s": [0-9.]*' "$P/out/p139_conc_r299f_c131072_n1.json" 2>/dev/null | head -1 | grep -o '[0-9.]*$')
+  tools/ar/r301_cert32_gate.sh:1392: echo "SKIN_G3[$(basename "$CD")]: $(grep -h 'skin_template_lines_post=' "$CD/markers.txt" 2>/dev/null || echo 'skin_template_lines
+  tools/ar/r301_cert32_gate.sh:1454: LR=$(grep -o "LONGRETURN: [A-Z]*" "$P/$1/longreturn_summary.txt" 2>/dev/null | head -1)
+  tools/ar/r301_cert32_gate.sh:1455: TS=$(grep -o "T1_SEED: [A-Z]*" "$P/$1/longreturn_summary.txt" 2>/dev/null | head -1)
+  tools/ar/r303_census.sh:152: PF=$(grep -oE "fails=[0-9]+" "$CD/census.out" | head -1 | cut -d= -f2)
+  tools/ar/r304_amended_verdict.sh:105: L=$(grep -n 'python3 - "\$1" > longreturn_summary.txt' "$GATE" | head -1 | cut -d: -f1)
+  tools/check_currency.sh:69: prev=$(git tag -l 'rel/v0.30.0-b70-*' | sort -V | tail -2 | head -1)
+  tools/check_currency.sh:113: ph=$(grep -oE 'P0 through P[0-9]+\.[0-9]+' README.md | grep -oE 'P[0-9]+\.[0-9]+' | head -1)
+  tools/check_currency.sh:276: tq_min=$(printf '%s\n' "$tq_sorted" | head -1); tq_min=${tq_min%%.*}
+  tools/check_currency.sh:279: tq_band_min=$(printf '%s\n' "$tq_band_ints" | head -1)
+  tools/check_currency.sh:354: ar_min=$(printf '%s\n' "$ar_sorted" | head -1)
+  tools/check_currency.sh:356: ar_line=$(grep -F 'every face' README.md | head -1)
+  tools/check_currency.sh:367: ar_band_min=$(printf '%s' "$ar_seg" | grep -oE '[0-9.]+' | head -1)
+  tools/check_currency.sh:403: cl_head=$(grep -nE "^## .*${ph_re2}([^0-9]|$)" CHANGELOG.md | head -1 | cut -d: -f1)
+  tools/check_currency.sh:627: r335_first=$(grep '^## rel/' "$r335_rn" | head -1)
+
+-- SAFE-NOPF (first 76 shown) --
+  .jenkins/lm-eval-harness/run-tests.sh:61: RANDOM_SUFFIX=$(tr -dc A-Za-z0-9 </dev/urandom | head -c 4; echo)
+  results/2026-10-28-p2-async-ab-r22a/legs_pull/r22a_boot.sh:48: docker exec "$NAME" bash -c 'grep -a -i "prefix cach" /root/serve_full.log | head -3 || true'
+  results/2026-10-28-p2-compile-ab-r24/legs_pull/r24_boot.sh:30: docker exec "$NAME" bash -c 'grep -ao "CompilationMode\.[A-Z_]*" /root/serve_full.log | sort | uniq -c | head; grep -ac "coerced" 
+  results/2026-10-28-p2-graph-p12b-r18-p2gates/legs_pull/r18_boot.sh:38: docker exec "$NAME" bash -c 'grep -c first_request_warmup /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/first_requ
+  results/2026-10-28-p2-graph-p12b-r18-p2gates/legs_pull/r18_survival.sh:32: docker exec "$NAME" bash -c 'grep -a "Xe2 posture active\|cudagraph\|speculative" /root/serve_full.log | head -6' || true
+  results/2026-10-28-p2-p10-gdn-fastpath-r23/legs_pull/p23_boot.sh:36: docker exec "$NAME" bash -c 'grep -a "p10" /root/serve_full.log | head -8; grep -ac "align" /root/serve_full.log || true; grep -a 
+  results/2026-10-28-p2-p14-prefill-r29/scripts/r29_boot.sh:36: docker exec "$NAME" bash -c 'grep -a "fastpath installed" /root/serve_full.log | head -2; grep -a "warmup interlock" /root/serve_f
+  results/2026-10-28-p2-p33-draft-structure-r26/scripts/p33_boot.sh:38: docker exec "$NAME" bash -c 'grep -a "arc-p33" /root/serve_full.log | head -12; grep -a "fastpath installed" /root/serve_full.log 
+  results/2026-10-28-p2-phase-split-r25/legs_pull/scripts/p25_boot.sh:33: docker exec "$NAME" bash -c 'grep -a "fastpath installed" /root/serve_full.log | head -2; grep -a "\[r25\]" /root/serve_full.log |
+  results/2026-10-28-p2-r27-draft-ar-attribution/scripts/r27_boot.sh:41: docker exec "$NAME" bash -c 'grep -a "OK (pid" /root/serve_full.log | head -2; grep -a "fastpath installed" /root/serve_full.log |
+  results/2026-10-28-p2-r28-local-argmax-ab/scripts/r28_boot.sh:38: docker exec "$NAME" bash -c 'grep -a "arc-r28" /root/serve_full.log | head -12; grep -a "fastpath installed" /root/serve_full.log 
+  results/2026-10-28-p2-s1-compile-posture-p32/legs_pull/scripts/p32_leg.sh:50: docker exec "$NAME" bash -c 'grep -ao "CompilationMode\.[A-Z_]*" /root/serve_full.log | sort | uniq -c; grep -ac "coerced" /root/s
+  results/2026-10-28-p3-r30-lmcache-first-leg/scripts/r30_boot.sh:62: docker exec "$NAME" bash -c 'grep -a "fastpath installed" /root/serve_full.log | head -2; grep -a "warmup interlock" /root/serve_f
+  results/2026-10-31-p65-cert4/cert4tag/p65_cert4_tag.sh:76: docker exec arc-test sh -c 'grep -o "Stored [0-9]* out of total" /root/serve_full.log | sort | uniq -c | sort -rn | head -6'
+  results/2026-10-31-p65-cert4/p65_cert4_gate.sh:84: docker exec arc-test sh -c 'grep -o "Stored [0-9]* out of total" /root/serve_full.log | sort | uniq -c | sort -rn | head -6'
+  results/2026-10-31-p65-r48a-stall-capture/r48i/p65_gate8.sh:57: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep LMC_DEFER')
+  results/2026-10-31-p65-r48a-stall-capture/r48iv2/p65_gate9.sh:69: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep LMC_DEFER')
+  results/2026-10-31-p65-r48a-stall-capture/r48j/p65_gate10.sh:59: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep LMC_DEFER')
+  results/2026-10-31-p65-r48a-stall-capture/r48j/p65_gate10.sh:67: docker exec arc-test grep 'ARC_P65_ROW' /root/serve_full.log | head -40
+  results/2026-10-31-p65-r48a-stall-capture/r48k/p65_gate11.sh:65: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep LMC_DEFER')
+  results/2026-10-31-p65-r48a-stall-capture/r48k/p65_gate11.sh:74: docker exec arc-test grep 'ARC_P65_DEFER' /root/serve_full.log | head -5
+  results/2026-10-31-p65-r48a-stall-capture/r48l/p65_gate12.sh:67: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep LMC_DEFER')
+  results/2026-11-01-p65-cert5/p73_cert5_gate.sh:131: docker exec arc-test sh -c 'grep -o "Stored [0-9]* out of total" /root/serve_full.log | sort | uniq -c | sort -rn | head -6'
+  results/2026-11-01-p65-rung3-slice/p65_gate13.sh:74: echo "ENV_CHECK=$(docker exec arc-test bash -c 'tr "\0" "\n" < /proc/$(pgrep -f "vllm serve" | head -1)/environ | grep -E "LMC_DEF
+  results/2026-11-02-p614-l1v1/rig/p614_l1_tq4.sh:73: docker exec arc-test sh -c 'grep -E "KV cache size|memory pool|Available KV|TurboQuant|kv_cache_dtype|mamba" /root/serve_full.log 
+  results/2026-11-02-p614-l1v2/rig/p614_tq_leg.sh:76: docker exec arc-test sh -c 'grep -E "KV cache size|memory pool|Available KV|TurboQuant|kv_cache_dtype|mamba" /root/serve_full.log 
+  results/2026-11-02-p614-l2/rig/p614_l2_default.sh:110: docker exec arc-test sh -c 'grep -o "Stored [0-9]* out of total" /root/serve_full.log | sort | uniq -c | sort -rn | head -6'
+  results/2026-11-02-p614-l2/rig/p614_l2_slice.sh:63: docker exec arc-test sh -c 'grep -o "Stored [0-9]* out of total" /root/serve_full.log | sort | uniq -c | sort -rn | head -6'
+  results/2026-11-02-p65-tq4-ab/rig/tq4_leg.sh:54: docker exec arc-test sh -c 'grep -E "KV cache size|memory pool|Available KV|TurboQuant|kv_cache_dtype|mamba" /root/serve_full.log 
+  results/2026-11-03-p615c-t10collapse/p615c_collapse_probe.sh:61: docker exec arc-test sh -c 'grep -E "KV cache size" /root/serve_full.log | head -1' > "$CT/posture.txt" || true
+  results/2026-11-03-p616a-probsmoke/p616a_boot_smoke.sh:69: docker exec arc-test sh -c 'grep -E "KV cache size" /root/serve_full.log | head -1' > "$CT/posture.txt" || true
+  results/2026-11-03-p616b-probmatrix/p616b_matrix.sh:87: docker exec arc-test sh -c 'grep -E "KV cache size" /root/serve_full.log | head -1' > "$CT/posture.txt" || true
+  results/2026-11-03-p616c-spechook/rig/p616c_hook_validate.sh:147: docker exec arc-test sh -c 'grep -E "KV cache size" /root/serve_full.log | head -1' > "$CT/bootA_posture.txt" || true
+  results/2026-11-03-p617a-probcert/p617b_validate.sh:93: grep -ao -- "--speculative-config '[^']*'" /tmp/stub/docker.log | head -1 || true
+  results/2026-11-03-p617a-probcert/p617b_validate.sh:175: log "greedy opt-out audit: bytes=$(cat "$D/e/ps_spec_bytes.txt" 2>/dev/null | head -1) draft_key_count=$(cat "$D/e/ps_draft_key_co
+  results/2026-11-03-p618-cert7/rig/perf/p618e_perf.sh:59: docker exec arc-test sh -c 'grep -E "KV cache size" /root/serve_full.log | head -1' > "posture_$TAG.txt" || true
+  results/2026-11-04-p619-tqverify/rig/p619e_annex.sh:117: docker exec arc-test sh -c 'grep -E "KV cache size" /root/serve_full.log | head -1' > $C/repchar/posture.txt || true
+  results/2026-11-04-p619-tqverify/rig/p619e_annex.sh:124: grep -E '"cls"' $C/repchar/repchar.out | head -20
+  results/2026-11-04-p619-tqverify/rig/p619e_annex.sh:144: docker exec arc-test sh -c "grep -m1 'P619 tq_spec_fix' /root/serve_full.log; grep -E 'KV cache size' /root/serve_full.log | head 
+  results/2026-11-04-p619-tqverify/rig/p619e_annex.sh:167: gen=$(curl -sf -m 240 http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json'   -d '{"model":"qwen3.8-flashn
+  results/2026-11-04-p619-tqverify/rig/p619e_gate.sh:216: docker exec arc-test sh -c 'grep -E "KV cache size" /root/serve_full.log | head -1' > fp8_posture.txt || true
+  results/2026-11-04-p620-prefill-opt/rig/r82_l3_gate.sh:140: docker exec arc-test sh -c 'grep -E "KV cache size" /root/serve_full.log | head -1' > kvpool.txt || true
+  results/2026-11-04-p620-prefill-opt/rig/r83_l6_gate.sh:140: docker exec arc-test sh -c 'grep -E "KV cache size" /root/serve_full.log | head -1' > kvpool.txt || true
+  results/2026-11-04-p620-prefill-opt/rig/r84/r84b_annex.sh:173: docker exec arc-test sh -c "grep -m1 'v6 installed' /root/serve_full.log; grep -E 'KV cache size' /root/serve_full.log | head -1" 
+  results/2026-11-04-p620-prefill-opt/rig/r84/r84b_annex.sh:197: gen=$(curl -sf -m 240 http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json'   -d '{"model":"qwen3.8-flashn
+  results/2026-11-04-p620-prefill-opt/rig/r84b_annex.sh:173: docker exec arc-test sh -c "grep -m1 'v6 installed' /root/serve_full.log; grep -E 'KV cache size' /root/serve_full.log | head -1" 
+  results/2026-11-04-p620-prefill-opt/rig/r84b_annex.sh:197: gen=$(curl -sf -m 240 http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json'   -d '{"model":"qwen3.8-flashn
+  tests/calibration_tests/test_calibrate_model_arg_parsing.sh:32: if echo "$err" | grep -q "option requires an argument -- ${flag}"; then
+  tests/calibration_tests/test_calibrate_model_arg_parsing.sh:50: if echo "$err" | grep -q "option requires an argument -- ${flag}"; then
+  tests/calibration_tests/test_calibrate_model_arg_parsing.sh:67: getopts_str=$(grep -oP '(?<=getopts ")[^"]+' "$script" | head -1)
+  tests/calibration_tests/test_calibrate_model_arg_parsing.sh:70: if echo "$getopts_str" | grep -qP "${flag}:"; then
+  tests/calibration_tests/test_calibrate_model_arg_parsing.sh:85: getopts_str=$(grep -oP '(?<=getopts ")[^"]+' "$script" | head -1)
+  tests/calibration_tests/test_calibrate_model_arg_parsing.sh:87: if echo "$getopts_str" | grep -qP "${flag}:"; then
+  tools/ar/p147_mxkv/r205_dump_preflight.sh:8: ' | grep -A2 -B2 'DumpT' | head -60
+  tools/ar/r232_build_cert28.sh:34: MF27=$(docker run --rm --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert27 -c   'grep -o "cert27_fork_sha=[0-9a-f]*" /etc/vllm-arc/
+  tools/ar/r254_build_cert29.sh:61: MF28=$(docker run --rm --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c   'grep -o "cert28_fork_sha=[0-9a-f]*" /etc/vllm-arc/
+  tools/ar/r263_build_cert29.sh:60: MF28=$(docker run --rm --entrypoint /bin/bash vllm-arc:v0.30.0-b70-cert28 -c   'grep -o "cert28_fork_sha=[0-9a-f]*" /etc/vllm-arc/
+  tools/ar/r263_build_cert29.sh:94: MFOLD=$(docker run --rm --entrypoint /bin/bash "$IMG" -c     'grep -o "cert29_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | h
+  tools/ar/r266_gemma_skin.sh:109: echo "${c:-0}" | head -1
+  tools/ar/r266_gemma_skin.sh:117: if printf '%s' "$MODELS" | grep -q "\"$2\""; then ok=1; break; fi
+  tools/ar/r266_gemma_skin.sh:165: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r266_gemma_skin.sh:201: cut -c1-400 "$1/engine_config.txt" | head -24
+  tools/ar/r266_gemma_skin.sh:205: if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+  tools/ar/r270_build_cert30.sh:54: MFB=$(docker run --rm --entrypoint /bin/bash "$BASE" -c   'grep -o "cert29_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | head
+  tools/ar/r270_build_cert30.sh:59: MFOLD=$(docker run --rm --entrypoint /bin/bash "$IMG" -c     'grep -o "cert30_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | h
+  tools/ar/r279_build_cert31.sh:68: MFB=$(docker run --rm --entrypoint /bin/bash "$BASE" -c   'grep -o "cert30_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | head
+  tools/ar/r279_build_cert31.sh:73: MFOLD=$(docker run --rm --entrypoint /bin/bash "$IMG" -c     'grep -o "cert31_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | h
+  tools/ar/r298_wheel_read.sh:11: grep -n "kv_cache_dtype" "$V/v1/attention/selector.py" | head -20
+  tools/ar/r298_wheel_read.sh:13: grep -n "turboquant\|fp8" "$V/v1/attention/selector.py" | head -20
+  tools/ar/r298_wheel_read.sh:15: grep -n "fp8_e4m3\|TURBOQUANT\|kv_cache_dtype" "$V/platforms/xpu.py" 2>/dev/null | head -20
+  tools/ar/r298_wheel_read.sh:17: ls "$V/v1/attention/backends/" 2>/dev/null | head -30
+  tools/ar/r298_wheel_read2.sh:10: grep -n "fp8\|e4m3\|descale\|k_scale\|v_scale" "$V/v1/attention/backends/flash_attn.py" | head -30
+  tools/ar/r298_wheel_read2.sh:12: grep -n "^class \|^    def " "$V/v1/attention/backends/flash_attn.py" | head -40
+  tools/ar/r300_build_cert32.sh:73: MFB=$(docker run --rm --entrypoint /bin/bash "$BASE" -c   'grep -o "cert31_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | head
+  tools/ar/r300_build_cert32.sh:78: MFOLD=$(docker run --rm --entrypoint /bin/bash "$IMG" -c     'grep -o "cert32_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | h
+  tools/ar/r301_ship_cert32.sh:64: MF=$(docker run --rm --entrypoint /bin/bash "$IMG" -c   'grep -o "cert32_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | head -
+
+-- MANUAL (first 100 shown) --
+  external_patches/lmcache/lmc_arc1_inner.sh:27: icpx --version | head -1
+  external_patches/vllm-xpu-kernels/arc6_skinny_v017bp/vxk_arc6_inner.sh:31: icpx --version | head -1
+  external_patches/vllm-xpu-kernels/arc7_jm_gemm/vxk_arc7_inner.sh:28: icpx --version | head -1
+  external_patches/vllm-xpu-kernels/arc7_mx_attn/vxk_arc7mx_inner.sh:30: icpx --version | head -1
+  external_patches/vllm-xpu-kernels/vxk_arc2_inner.sh:40: $SYCL_HOME/bin/icpx -v 2>&1 | head -8
+  external_patches/vllm-xpu-kernels/vxk_arc2_inner.sh:43: cmake --version | head -1
+  external_patches/vllm-xpu-kernels/vxk_arc3_inner.sh:47: icpx --version | head -1
+  external_patches/vllm-xpu-kernels/vxk_arc4_inner.sh:31: icpx --version | head -1
+  results/2026-10-28-p1-vxk-wheel-provenance/vxk_arc3_inner.sh:47: icpx --version | head -1
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1.sh:61: grep -h 'aggregate=\|solo200\|pos1\|acceptance' "$CT/p67_pw_run7n_t0.out" | head -10
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1.sh:74: grep -h 'aggregate=\|solo200\|pos1\|acceptance' "$CT/p67_ref_run7n_t0.out" | head -10
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:36: grep -m3 "RuntimeError\|Error" "$CT/serve_pw_dead.log" | head -3
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:67: grep -o "'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE[^,]*" "$CT/serve_pwd.log" | head -1 || true
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:68: grep -o "'max_cudagraph_capture_size': [0-9]*" "$CT/serve_pwd.log" | head -1 || true
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:78: grep -h 'aggregate=\|solo200\|pos1\|acceptance' "$CT/p67_pwd_run7n_t0.out" | head -10
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:91: grep -h 'aggregate=\|solo200\|pos1\|acceptance' "$CT/p67_refd_run7n_t0.out" | head -10
+  results/2026-11-02-p614-dbg/rig/p614_dbg_boot.sh:56: docker exec arc-test sh -c "grep -E 'p614dbg|r43kvfmt|r43xfer|ValueError: unsupported' /root/serve_full.log | head -40" > "$CT/dbg
+  results/2026-11-02-p614-l1v1/rig/p614_l1_tq4.sh:61: diff <(grep -oE "\-\-[a-z-]+ [^\\\\]+|export [A-Z_]+=" $R/serve_arc_b70.sh | head -80)      <(grep -oE "\-\-[a-z-]+ [^\\\\]+|expor
+  results/2026-11-02-p614-l1v2/rig/p614_tq_leg.sh:64: diff <(grep -oE "\-\-[a-z-]+ [^\\\\]+|export [A-Z_]+=" $R/serve_arc_b70.sh | head -80)      <(grep -oE "\-\-[a-z-]+ [^\\\\]+|expor
+  results/2026-11-02-p65-tq4-ab/rig/tq4_leg.sh:42: diff <(grep -oE "\-\-[a-z-]+ [^\\\\]+|export [A-Z_]+=" $R/serve_arc_b70.sh | head -80)      <(grep -oE "\-\-[a-z-]+ [^\\\\]+|expor
+  results/2026-11-03-p616a-probsmoke/p616a_boot_smoke.sh:61: grep -n 'SPEC_FLAG=' $R/serve_p616a.sh | grep -v '^.*SPEC_FLAG=""' | head -2
+  results/2026-11-03-p616b-probmatrix/p616b_matrix.sh:144: grep -i "ttft\|U32k\|U64k" "$CT/ttft_solo.out" | head -8
+  results/2026-11-03-p616c-spechook/rig/p616c_hook_validate.sh:127: grep -i "ttft\|U32k\|U64k" "$CT/${1}_ttft_solo.out" | head -8
+  results/2026-11-04-p619-tqverify/p619d/p619d_t8.sh:73: docker exec arc-test sh -c "grep -m1 'P619 tq_spec_fix v5 installed' /root/serve_full.log; grep -E 'KV cache size|GPU KV cache' /r
+  results/2026-11-04-p619-tqverify/p619d/p619d_t8f.sh:55: docker ps --format '{{.Names}}' | grep -q '^radiance-test$' && { echo "FATAL: radiance-test still up"; exit 1; }
+  results/2026-11-04-p619-tqverify/p619d/p619d_t8f.sh:95: docker exec arc-test sh -c "grep -E 'P619F mqdiff' /root/serve_full.log | head -8" > "$CT/t8f/mqdiff.txt" || true
+  results/2026-11-04-p619-tqverify/p619d/p619d_t8g.sh:73: docker exec arc-test sh -c "grep -m1 'P619 tq_spec_fix v6 installed' /root/serve_full.log; grep -E 'KV cache size|GPU KV cache' /r
+  results/2026-11-04-p619-tqverify/p619d/p619d_t9.sh:85: docker exec arc-test sh -c "grep -m1 'P619 tq_spec_fix' /root/serve_full.log; grep -E 'KV cache size|GPU KV cache' /root/serve_ful
+  results/2026-11-04-p619-tqverify/rig/p619e_gate.sh:173: docker exec arc-test sh -c "grep -m1 'P619 tq_spec_fix' /root/serve_full.log; grep -E 'KV cache size' /root/serve_full.log | head 
+  results/2026-11-04-p620-prefill-opt/rig/r84/r84_cert9_gate.sh:177: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > "$CT/posture.txt" || true
+  results/2026-11-04-p620-prefill-opt/rig/r84_cert9_gate.sh:177: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > "$CT/posture.txt" || true
+  results/2026-11-05-p624-fp8-ar/r98/r98_quality.sh:242: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > posture.txt || true
+  results/2026-11-06-p627-mxfp8/r106_mxfp8_boot.sh:72: grep -n "Using .* for MXFP8 GEMM\|MXFP8\|mxfp8\|compressed_tensors\|CompressedTensors\|Mxfp8\|ValueError\|not supported\|quantizat
+  results/2026-11-06-p627-mxfp8/r106_mxfp8_boot.sh:76: docker exec arc-test curl -s http://127.0.0.1:8000/v1/chat/completions     -H "Content-Type: application/json"     -d "{\"model\":
+  results/2026-11-06-p627-mxfp8/r106b_mxfp8_phaseB.sh:78: grep -n "Using .* for MXFP8 GEMM\|Selected .* for CompressedTensors\|graph posture\|Available KV cache\|quantization=\|Simulated\|
+  results/2026-11-06-p627-mxfp8/r106b_mxfp8_phaseB.sh:87: echo "$P" | grep -q '"content"' && { echo "WARM_PROBE_OK"; break; }
+  results/2026-11-08-p631-mxfp8-w8a16/rig_raw/window_logs/r124_window.sh:51: echo "${c:-0}" | head -1
+  results/2026-11-08-p631-mxfp8-w8a16/rig_raw/window_logs/r124b_gemma_window.sh:60: echo "${c:-0}" | head -1
+  results/2026-11-27-p647-r262-expandview-ab/r262/r262_expandview_leg.sh:129: echo "${c:-0}" | head -1
+  results/2026-11-27-p647-r262-expandview-ab/r262/r262_expandview_leg.sh:301: if [ "$DL" -gt 0 ] || grep -q "R260_DONE crashed=True" "$CD/probe.out" 2>/dev/null      || ! curl -sf -m 4 http://127.0.0.1:8000/h
+  tools/ar/p135/p635_gate3.sh:41: echo "${c:-0}" | head -1
+  tools/ar/p147_mxkv/r199_ablation.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r199_ablation.sh:58: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R199_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r199_ablation.sh:77: grep -E "^  |P199_DONE|Error|error" $P/logs/r199.out | head -20 || true
+  tools/ar/p147_mxkv/r199b_preflight_inner.sh:21: icpx --version | head -1
+  tools/ar/p147_mxkv/r200c_probe.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r200c_probe.sh:58: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R200C_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r200c_probe.sh:79: grep -hE "ctx=32768" $P/logs/r200c_probe_*.log | sort -t_ -k3 -n | head -60 || true
+  tools/ar/p147_mxkv/r200h_splitbench.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r200h_splitbench.sh:52: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R200H_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r206_splitbench_r204.sh:48: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r206_splitbench_r204.sh:51: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R206SB_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r207_splitbench.sh:48: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r207_splitbench.sh:51: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R207SB_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r210_1kbench.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r210_1kbench.sh:52: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R210SB_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r210_sweep.sh:48: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r210_sweep.sh:51: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R207SB_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r211_e1.sh:54: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r211_e1.sh:57: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R211_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r211_e2.sh:54: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r211_e2.sh:57: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R211_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r211_e3.sh:51: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r211_e3.sh:54: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R211_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r211_e4.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r211_e4.sh:52: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R211_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r212_e5.sh:56: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212_e5.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R212_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r212_e5b.sh:54: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212_e5b.sh:57: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R212_WARN_PORT8000_STILL_HELD"
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:83: echo "${c:-0}" | head -1
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:166: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD/markers.t
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:192: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212aa_tsplit.sh:66: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212ab_peel.sh:65: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212b_ab.sh:162: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212b_ab.sh:193: cat "$P/B_native/telemetry.txt" 2>/dev/null | head -8
+  tools/ar/p147_mxkv/r212c2_valid.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212c_min.sh:162: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212c_min.sh:193: cat "$P/B_native/telemetry.txt" 2>/dev/null | head -8
+  tools/ar/p147_mxkv/r212c_recal.sh:71: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212d_diag.sh:64: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212e_prof.sh:150: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212e_prof.sh:184: curl -s -m 30 -X POST http://127.0.0.1:8000/start_profile | head -c 200
+  tools/ar/p147_mxkv/r212e_prof.sh:188: curl -s -m 60 -X POST http://127.0.0.1:8000/stop_profile | head -c 200
+  tools/ar/p147_mxkv/r212f_mseq.sh:64: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212g_e2e.sh:110: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212h_e2e.sh:153: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212i2_mkcurve.sh:68: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212i3_poison.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212i_splitcurve.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212j2_realplan.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212j_tileunit.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212k_probedecomp.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212l_val.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212m3_val.sh:61: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212m4_e2e.sh:159: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212m_probedec.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212m_val.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+  tools/ar/p147_mxkv/r212n_probedec.sh:65: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+

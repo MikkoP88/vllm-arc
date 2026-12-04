@@ -1,0 +1,94 @@
+== r351 controls: the census-instrument battery ==
+== No gate tampering: this increment lands NO tool bytes, so every ==
+== control proves the CENSUS INSTRUMENT and the CLASS MECHANISM.  ==
+== Three battery revisions, every rev-1 defect found by its own    ==
+== LOUD fail or MISS -- the battery never greened a wrong          ==
+== mechanism.                                                     ==
+
+-- rev 1 (the MISS battery -- the recorded misses, verbatim) --
+
+The first run missed on C4/C5/C6/C7. The C4 MISS is the one that
+completed the law:
+
+  $ C4 the match-position mechanism pair (70,000-byte value, both
+    needle positions)
+  EARLY_MATCH_RC=0
+  TAIL_MATCH_RC=1
+  early_bytes=70006
+    => C4 MISS the same ~70KB value: early needle -> 141 ...
+       -- early=0 tail=1 bytes=70006
+
+EARLY returned 0 where 141 was asserted; TAIL returned 1 (the
+"$BIGneedle" variable-name trap: bash parsed $BIGneedle, unset ->
+empty -> grep no-match), and the whole 45-cell follow-up matrix ran
+single-line values at 40KB-400KB and got RC=0 at every cell. The
+battery refused to green it; the boundary experiment then proved the
+missing dimension -- grep can only early-exit on a COMPLETE LINE, so
+a single-line mega-value is immune at ANY size -- and C4 was rebuilt
+as the three-shape battery (the r351 refinement).
+
+The other rev-1 misses (fixed in place, no re-classification):
+  C5 MISS r272_ship.sh STATE ... missing=['|| true")'] -- the
+    property needle was over-specified byte-form (r272 carries
+    '|| true" < /dev/null)'; the honest property is the guard's
+    presence.
+  C6 MISS both standing shell files carry ZERO early-exit-consumer
+    sites -- factually wrong: the FIXED gate carries 9 consumer
+    rows, all SAFE-VALUE captures; re-scoped to the true claim (zero
+    HAZARD rows + the r350 arms 2 here-strings / 0 piped).
+  C7 TypeError: 'CompletedProcess' object is not subscriptable (the
+    rc1 tuple confusion) -- one line.
+
+-- rev 2 (C5 needle re-scoped) -- 11/12, the r272 property fixed.
+-- rev 3 (C4 rebuilt as the three-shape battery; C6 re-scoped; C7
+   fixed) -- ALL GREEN, the full transcript follows --
+
+== r351 controls: the census-instrument battery (no gate
+== tampering -- no tool bytes land at this increment) ==
+
+$ C1 scanner sensitivity: the exact r350 form
+pipefail=True errexit=False
+HAZARD-VAR     4:if ! printf '%s' "$cl_span" | grep -qF "r350"; then
+  => C1 FIRED-OK the r350 form classifies HAZARD-VAR (pipefail + consumed + var producer)
+
+$ C2 producer-class discrimination (four forms, one file)
+pipefail=True errexit=True
+FORM-BOUNDED   3:if docker ps --format '{{.Names}}' | grep -q '^arc-'; then :; fi
+HAZARD-VAR     4:if echo "$STATE" | grep -q DONE; then :; fi
+HAZARD-STREAM  5:if cat "$LOG" | grep -q FATAL; then :; fi
+SAFE-NOPF      6:bash -c 'cat f | head -1'
+  => C2 FIRED-OK all four forms discriminate: bounded / var / stream / inner -- ['FORM-BOUNDED', 'HAZARD-VAR', 'HAZARD-STREAM', 'SAFE-NOPF']
+
+$ C3 the continuation-join (the v3->v4 defect class: the cert- build two-line form)
+pipefail=True errexit=True
+SAFE-NOPF      3:MF27=$(docker run --rm --entrypoint /bin/bash img:tag -c   'grep -o "cert27_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | hea
+  => C3 FIRED-OK the joined logical line classifies inner (SAFE-NOPF) -- the pipeline runs in the container's default-option shell
+
+$ C4 the three-shape mechanism battery (~70,000-byte values, all three needle shapes)
+EARLYLINE_RC=141 bytes=70738
+  => C4 FIRED-OK multiline value, needle in the first line -> 141 SIGPIPE surfaced (the canonical r350 firing case) -- rc=141 want=141
+TAILLINE_RC=0 bytes=70739
+  => C4 FIRED-OK multiline value, needle in the final line -> 0 grep consumed everything (the DONE-marker immunity case) -- rc=0 want=0
+SINGLELINE_RC=0
+  => C4 FIRED-OK single-line 70,006-byte value, needle at the head -> 0 (grep cannot match a line that never completes until EOF; immune at ANY size -- the r351 refinement) -- rc=0
+
+$ C5 the live pull/ship/trace captures: every consumed-status var immune by its own bytes -- the grep|cut pipes sit INSIDE the double-quoted remote command (remote shell default options + the || true guard -- the local $( ) carries no pipe at all), and the builder report is a single-command capture
+  tools/ar/r267_pull.sh:STATE: STATE=$(ssh "$RIG" "grep -E '^(R267_DONE|W14_RESTORE rc=)' $LOG 2>/dev/null | cut -c1-200 || true")
+  => C5 FIRED-OK tools/ar/r267_pull.sh STATE -- the W14-restore poll capture -- remote-guarded, filtered+cut, consumer-pipe-free locally -- missing=[] local_consumer=False
+  tools/ar/r264_pull.sh:STATE: STATE=$(ssh "$RIG" "grep -E '^(P647_CERT29_GATE_COMPLETE|W14_RESTORE rc=)' $LOG 2>/dev/null | cut -c1-200 || true")
+  => C5 FIRED-OK tools/ar/r264_pull.sh STATE -- the cert29-gate poll capture -- remote-guarded, filtered+cut, consumer-pipe-free locally -- missing=[] local_consumer=False
+  tools/ar/r272_ship.sh:STATE: STATE=$(ssh "$RIG" "grep -E '^(R271_DONE|W14_RESTORE rc=)' $LOG 2>/dev/null | cut -c1-120 || true" < /dev/null)
+  => C5 FIRED-OK tools/ar/r272_ship.sh STATE -- the ship-state poll capture -- remote-guarded, filtered+cut, consumer-pipe-free locally -- missing=[] local_consumer=False
+  tools/ar/r274_trace.sh:BUILDOUT: BUILDOUT=$(python3 $S/p274_overlay_build.py $OV 2>&1) || {
+  => C5 FIRED-OK tools/ar/r274_trace.sh BUILDOUT -- the overlay-build report -- remote-guarded, filtered+cut, consumer-pipe-free locally -- missing=[] local_consumer=False
+
+$ C6 the standing-shell disposition: every class row in both standing shell files is a SAFE-VALUE capture -- zero hazard rows
+check_currency.sh: 9 consumer-class rows (classes: SAFE-VALUE)
+leak_sweep.sh: 0 consumer-class rows
+the r350 span arms: 2 here-string form, 0 piped form
+  => C6 FIRED-OK both standing shell files: zero HAZARD/FORM-BOUNDED/MANUAL rows (all 9 gate rows SAFE-VALUE -- the discarded 141 cannot corrupt a captured value without errexit; leak_sweep 0 rows) and the r350 fix complete: 2 here-string arms, 0 piped arms
+
+$ C7 idempotence: the full-tree census re-run byte-identical
+  => C7 FIRED-OK census re-run byte-identical (the instrument's own fixed point)
+
+R351_CONTROLS_OK
