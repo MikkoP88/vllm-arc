@@ -283,6 +283,95 @@ if [ "$tq_band_min" != "$tq_min" ] || [ "$tq_band_max" != "$tq_max" ]; then
   fail=1
 fi
 
+# 2026-12-04 (r345): the r325 registry extension -- the six unregistered
+# root-README duplicate-site figures (the r344 residue census's
+# BOUNDARY class), re-censused FULL-TOKEN before registration (the
+# curated-net gap law: the walk-era carrier lists MISSED
+# release_notes.md:298, external_patches/oneccl/README.md:47,
+# PERFORMANCE-arc.md:879/882, CONFIGURATION-arc.md:610/:806 and
+# envs.md:113, and named a STATUS-arc 51.16 carrier that holds no
+# 51.16 -- the registry is built from the mechanical census, not the
+# narrative). Six figures, fourteen byte-stable forms, pinned PER-FILE
+# LINE-COUNT, not mere presence: CONFIGURATION carries the defer
+# regression at three sites and the MNBT band at three, so a
+# presence-only row is blind to intra-file single-site drift (the
+# carrier-collision law); the census counts are the pins, and a
+# legitimate re-telling that adds or moves a site re-freezes the
+# counts consciously. Registered figures: the fp8-default TTFT pair
+# (17.25/39.77 s, 6 sites / 3 files); the FP8-AR posture faces (the
+# shipped forms differ per site -- "-13 %" at README:294 +
+# CONFIGURATION:272/:899 + release_notes:298, "-13.0 %" at the
+# oneccl patch README + PERFORMANCE:510 -- so each form is pinned at
+# its own censused files) plus the README:108 band, which must still
+# DERIVE from the face members (min/max, the r325 TQ derivation
+# precedent); the MNBT figures (+8-13 % TTFT / +6.8 % KV); the
+# long-context defer figure (51.16 s + 1580/1599 ms); the defer
+# regression (+4.2 s -- the reports-corpus "+4.2 s" at mxfp8-k0:226 is
+# a DIFFERENT measured figure with a coincident value, bank-ward
+# traced by r293's decomposition check, never a registry site); and
+# the boot-day-free pool concept (README:132-133, CONFIG:69/:610 --
+# the third site, the kv guide's pinned sentence, is held by r293's
+# PROSE_PINS and is NOT re-pinned here: the no-duplicate law; the
+# relation is held across all three files by r293 + this registry
+# together). CHANGELOG narrative mentions are history records, not
+# claim sites (the r325 convention); docs/history/* era notes
+# likewise.
+dc_registry2='17.25|README.md:1 docs/CONFIGURATION-arc.md:2 docs/PERFORMANCE-arc.md:3
+39.77|README.md:1 docs/CONFIGURATION-arc.md:2 docs/PERFORMANCE-arc.md:3
+−13 %|README.md:2 docs/CONFIGURATION-arc.md:2 docs/release_notes.md:1
+−8.2 %|README.md:1 docs/CONFIGURATION-arc.md:2 docs/release_notes.md:1 external_patches/oneccl/README.md:1 docs/PERFORMANCE-arc.md:1
+−3.8 %|README.md:1 docs/CONFIGURATION-arc.md:2 external_patches/oneccl/README.md:1 docs/PERFORMANCE-arc.md:1
+−4.6 %|README.md:1 docs/CONFIGURATION-arc.md:1 external_patches/oneccl/README.md:1 docs/PERFORMANCE-arc.md:1
+−13.0 %|external_patches/oneccl/README.md:1 docs/PERFORMANCE-arc.md:1
+−3.8…−13 %|README.md:1
++8–13 %|README.md:1 docs/CONFIGURATION-arc.md:3 docs/PERFORMANCE-arc.md:1
++6.8 %|README.md:1 docs/CONFIGURATION-arc.md:3 docs/PERFORMANCE-arc.md:2
+51.16|README.md:1 docs/CONFIGURATION-arc.md:2 docs/PERFORMANCE-arc.md:1
+1580/1599|README.md:1 docs/CONFIGURATION-arc.md:2
++4.2 s|README.md:1 docs/CONFIGURATION-arc.md:3 docs/envs.md:1
+boot-day free|README.md:1 docs/CONFIGURATION-arc.md:2'
+while IFS='|' read -r dc2_form dc2_specs; do
+  [ -z "$dc2_form" ] && continue
+  for dc2_spec in $dc2_specs; do
+    dc2_f=${dc2_spec%:*}
+    dc2_want=${dc2_spec##*:}
+    dc2_have=$(grep -cF -- "$dc2_form" "$dc2_f" || true)
+    if [ "$dc2_have" != "$dc2_want" ]; then
+      echo "HIT [currency] $dc2_f: r345 registry form '$dc2_form' line-count $dc2_have != pinned $dc2_want (duplicate-site drift on a multi-site figure)"
+      fail=1
+    fi
+  done
+done <<EOF
+$dc_registry2
+EOF
+# the README FP8-AR band must still derive from the face members
+# (min/max over the four shipped faces; a member re-telling that
+# forgets the band -- the exact r318 defect class -- fails here).
+# The extraction anchors on the stable prose around the band and
+# FAILS LOUD on an empty extraction (never a silent equal).
+ar_members='13 8.2 3.8 4.6'
+ar_sorted=$(printf '%s\n' $ar_members | sort -n)
+ar_min=$(printf '%s\n' "$ar_sorted" | head -1)
+ar_max=$(printf '%s\n' "$ar_sorted" | tail -1)
+ar_line=$(grep -F 'every face' README.md | head -1)
+# the band form is "min…−max" -- a U+2212 rides between the ellipsis
+# and the max, so the first-cut pattern '[0-9.]+…[0-9.]+' (digits
+# demanded adjacent to the ellipsis) could never match; strip the
+# segment after the anchor, then take its number tokens
+ar_seg=$(printf '%s' "$ar_line" | sed -n 's/^.*every face //; s/).*$//p')
+ar_count=$(printf '%s' "$ar_seg" | grep -oE '[0-9.]+' | wc -l)
+if [ -z "$ar_line" ] || [ -z "$ar_seg" ] || [ "$ar_count" -ne 2 ]; then
+  echo "HIT [currency] README.md: the FP8-AR band extraction came up empty or malformed (the 'every face' anchor or the band form was edited)"
+  fail=1
+else
+  ar_band_min=$(printf '%s' "$ar_seg" | grep -oE '[0-9.]+' | head -1)
+  ar_band_max=$(printf '%s' "$ar_seg" | grep -oE '[0-9.]+' | tail -1)
+  if [ "$ar_band_min" != "$ar_min" ] || [ "$ar_band_max" != "$ar_max" ]; then
+    echo "HIT [currency] README.md: the FP8-AR band ($ar_band_min…$ar_band_max) no longer derives from the face members (min=$ar_min, max=$ar_max)"
+    fail=1
+  fi
+fi
+
 # 2026-12-02 (r329): the record-span sync. The three follower records
 # froze behind the canonical ledger: r322-r328 extended the
 # STATUS_HISTORY row seven times while the CHANGELOG P6.52 entry kept

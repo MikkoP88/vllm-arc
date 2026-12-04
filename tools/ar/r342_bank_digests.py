@@ -527,6 +527,7 @@ results/2026-12-03-p652-r341-config-constants|f6a8b2fb82e7aa4f67ebc3f84a1c338b0b
 results/2026-12-03-p652-r342-bank-digests|821c54be6f564a35b4f4b81788eac0af781c2c571474b2c9f58325c7a25c5adf|1
 results/2026-12-03-p652-r343-lane-prose|adb0cad46ba167bd91d19aa3b896973316aad06589f2a42f7b58b0cc09ca9137|1
 results/2026-12-03-p652-r344-residue-prose|fa7c685473ffb7bd0669fcab7f3efeb19d11198e48f62a727cf269d66a6cf1c2|1
+results/2026-12-04-p652-r345-registry-ext|e565d2ff819570124c46368c1fc7ef92c59ee033237441cc6e7980eddaaa3333|1
 """
 
 PRE_CONVENTION = """

@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide (r308–r344) (2026-12-01…12-03)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension (r308–r345) (2026-12-01…12-04)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -596,6 +596,49 @@ own PR, bank, and VERDICT:
   growth path proven: MISMATCH/MISSING/PRE byte-identical,
   FROZEN_SUMS +1 exactly).
 
+- **r345** — the r325 duplicate-site registry extension: the last named
+  boundary class from the r344 residue census (the 6 root-README
+  duplicate-site lines) closed in the gate — every multi-site figure
+  that ships in the root README now carries a per-file LINE-COUNT pin
+  (14 byte-stable forms, 41 file-level pins), so neither cross-file
+  site deletion nor intra-file single-site drift can pass — the
+  carrier-collision blind spot caught by design: CONFIGURATION ships
+  the defer regression at three sites and the MNBT band at three, so a
+  presence-only row stays green while one silently drifts; the census
+  counts are the pins. The registry is built from a MECHANICAL
+  full-token census across all 124 tracked markdown docs, not the
+  narrative carrier list — which MISSED real sites (the release-notes
+  posture line, the oneccl patch README — a file no walk ever
+  covered, PERFORMANCE:879/882, CONFIGURATION:610/806, envs.md:113)
+  and named a phantom (STATUS-arc holds no 51.16 anywhere). The
+  FP8-AR faces ship in two byte forms ("−13 %" at five sites,
+  "−13.0 %" at the patch README + the PERFORMANCE A/B table) — each
+  form pinned at its own censused files, and the README:108 band must
+  still DERIVE from the four face members (min/max, the r325 TQ
+  precedent; C4 proves the double fire). The no-duplicate boundary
+  held honestly: the kv guide's third "boot-day free" site stays with
+  r293's PROSE_PINS, the reports-corpus "+4.2 s" (mxfp8-k0) is a
+  DIFFERENT measured figure with a coincident value held by its own
+  r293 trace, and CHANGELOG mentions are history records. Nine
+  negative controls live (C2 the DISCRIMINATING intra-file drift: one
+  of CONFIGURATION's three sites drifts, the count arm fires 3→2
+  where presence stays green; C8 the no-over-watch discriminator: the
+  registry stays silent on the coincident reports value while the
+  r336 chart law and r293 fire on their own bytes), every tamper
+  verified on disk, every restore sha-identical, clean-state re-proof
+  RC 0, R345_CONTROLS_OK. Three honest defect records: the
+  band-extraction first-run LOUD fire (the could-never-match
+  ellipsis-adjacency regex vs the shipped "−3.8…−13" form), the rev-1
+  battery pristine-sha bookkeeping defect (9 false RESTORE_BAD, tree
+  actually pristine), and the rev-1 C8 capture-expectation defect
+  (full-gate-clean expected, the r336 chart law correctly co-fires —
+  registry silence is the discriminator). Banked
+  `results/2026-12-04-p652-r345-registry-ext/`, zero docs/reports
+  bytes, both evidence-count claim sites re-told (326 dirs / 297
+  VERDICTs), the r342 registry consciously re-frozen (244 manifest
+  pins; the growth path proven: MISMATCH/MISSING/PRE byte-identical,
+  FROZEN_SUMS +1 exactly).
+
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
@@ -634,7 +677,16 @@ pre-held, 10 structural, 7 currency/registry-held, 6 root-README
 duplicate-site boundary lines carrier-named as the r345 candidate)
 with the structural-skeleton pin extended to all 13 walked pages so
 no section check anywhere can silently skip (r344 — zero untraced
-prose in docs/reports, the prose dimension closed corpus-wide).
+prose in docs/reports, the prose dimension closed corpus-wide). And
+the duplicate-site boundary itself closed in the gate: the six
+root-README multi-site figures registered with per-file line-count
+pins — the registry rebuilt from a mechanical full-token census (the
+narrative list had missed real sites and named a phantom carrier),
+every shipped byte form pinned at its own sites, the FP8-AR band
+held to its member derivation, and the no-duplicate boundary held
+(the reports corpus's coincident values stay with their own r293
+traces; the registry never watches the reports corpus) — r345, the
+last named boundary class from the r344 census.
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 
