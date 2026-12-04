@@ -883,6 +883,29 @@ if ! python tools/ar/r346_guide_digests.py; then
   fail=1
 fi
 
+# 2026-12-04 (r347): the history-corpus value-block freeze. The one
+# fork-owned tracked-markdown class still never value-censused after
+# r346: CHANGELOG.md + docs/history/*.md, carved out of r346 as history
+# records. The r325 convention holds only the CLAIMS direction (a
+# history mention is not a duplicate-site claim); the standing laws on
+# these files are presence/consistency watches (phase-ledger rows,
+# entry headings, ledger-vs-claim -- the r313/r322/r323/r324 family)
+# and pin no VALUE site: a digit in any CHANGELOG bullet or ledger row
+# could rot silently (the r318 defect class). The r347 census anchored
+# every occurrence; the law freezes every figure-bearing block
+# (anchor + sha256 + count; per-file block count and the pinned file
+# set as the outer arms). Unlike r346 this corpus is LIVING: the
+# newest CHANGELOG bullet, the Standing-state paragraph, and the
+# P6.52 rows of the three ledgers are legitimately re-told at every
+# close-out -- those re-tells go through the conscious --freeze
+# re-splice (the r342 per-bank convention), and --diff proves the pin
+# delta is exactly the named living set (the tool's module docstring);
+# anything else is a drift to disposition before the push.
+if ! python tools/ar/r347_history_digests.py; then
+  echo "HIT [currency] r347: history-block verify FAILED (details above)"
+  fail=1
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}
