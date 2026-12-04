@@ -1,0 +1,201 @@
+== r350 controls: the rev-1 battery (honest defect capture) + the rev-2
+== battery (ALL GREEN). Nine controls, nine gate runs at rev-2. Every
+== tamper verified ON DISK before its gate run; full gate output captured
+== per run; every restore sha-verified byte-exact (try/finally); the
+== battery baseline (git status --porcelain) re-checked after every
+== control; no other gate runs while the battery was live ==
+
+-- rev 1 (7/9 PASS; two harness-side defects, disclosed in the
+-- VERDICT; C4 refused by the tamper-verify law before any gate
+-- ran; C6's expectation was the co-fire capture-expectation class,
+-- the tool fired both laws correctly): --
+
+pre-battery git status (the restore baseline):
+ M tools/ar/r342_bank_digests.py
+
+picks: C1=results/2026-11-12-p647-cert24-gate/VERDICT.md C2=results/REDACTION-2026-10-31.md C3=results/2026-11-10-p635-telemetry/cert23/SHA256SUMS.redacted C6/C8-dir=2026-10-28-defect-b-deep-analysis C7=results/2026-12-04-p652-r349-crosspin/VERDICT.md
+======================================================================
+C1: residue VERDICT-of-record tamper -> RESIDUE DRIFT
+  tamper verified on disk: True
+  gate RC=1 (1 fails)
+    - results/2026-11-12-p647-cert24-gate/VERDICT.md :: RESIDUE DRIFT (r350) (pin 58fbcd8d58f1, current 54034e468b65) - banked bytes drifted with no classified exception; re-freeze consciously and record the change
+  PASS
+======================================================================
+C2: D-class REDACTION root-note tamper -> RESIDUE DRIFT
+  tamper verified on disk: True
+  gate RC=1 (1 fails)
+    - results/REDACTION-2026-10-31.md :: RESIDUE DRIFT (r350) (pin 33b935305c66, current 24c9f9c12f2e) - banked bytes drifted with no classified exception; re-freeze consciously and record the change
+  PASS
+======================================================================
+C3: residue file deleted -> vanished arm
+  tamper verified on disk: True
+  gate RC=1 (1 fails)
+    - results/2026-11-10-p635-telemetry/cert23/SHA256SUMS.redacted :: pinned residue file vanished (r350)
+  PASS
+======================================================================
+C4: new uncovered tracked byte (index-staged) -> no-growth
+  tamper verified on disk: False
+======================================================================
+C5: new pre-convention working dir -> grown + no-growth
+  tamper verified on disk: True
+  gate RC=1 (2 fails)
+    - r350: non-verdict working-dir set grew ['2026-11-01-r350-c5-fake'] - a new pre-convention working dir must join the frozen set by a conscious re-freeze
+    - results/2026-11-01-r350-c5-fake/scratch.txt :: NEW UNCOVERED TRACKED BYTE (r350) - not listed by any manifest, not a pinned residue file: a bank must be born complete (every file under it listed in its SHA256SUMS) or the byte consciously re-frozen into FROZEN_RESIDUE
+  PASS
+======================================================================
+C6: VERDICT planted under a frozen working dir -> gone arm
+  tamper verified on disk: True
+  gate RC=1 (2 fails)
+    - pre-convention set grew: ['2026-10-28-defect-b-deep-analysis']
+    - r350: frozen working dir vanished ['2026-10-28-defect-b-deep-analysis'] - or a VERDICT.md was planted under one (the dir leaves the derivation when it gains a verdict)
+  FAIL: expected exactly 1 fail, got 2
+======================================================================
+C7: LISTED covered file tamper -> law 1 fires, r350 silent
+  tamper verified on disk: True
+  gate RC=1 (1 fails)
+    - results/2026-12-04-p652-r349-crosspin :: VERDICT.md NEW DIGEST MISMATCH (listed 1931baae7adcb8b75f972ce9139a1698c1c366e16bdfc27bbf4b381cb99bb9c5, current aad50946194d4bbddf02ea066a57f76826db45c2b3097ccdc154ce78255f4ca3) - bank bytes drifted with no classified exception
+  PASS
+======================================================================
+C8: new tracked byte under a frozen C dir -> gate GREEN (disclosed membership boundary)
+  tamper verified on disk: True
+  gate RC=0 (0 fails)
+  PASS
+======================================================================
+C9: clean-state re-proof -> RC 0
+  tamper verified on disk: True
+  gate RC=0 (0 fails)
+  PASS
+======================================================================
+  C1: PASS
+  C2: PASS
+  C3: PASS
+  C4: TAMPER-VERIFY-BAD
+  C5: PASS
+  C6: FAIL: expected exactly 1 fail, got 2
+  C7: PASS
+  C8: PASS
+  C9: PASS
+R350_CONTROLS_BAD (7/9)
+
+-- rev 2 (9/9 PASS, R350_CONTROLS_OK; the seven controls that ran at
+-- rev-1 fired identically; C4 ran green; C6's corrected expectation
+-- requires BOTH the r350 gone arm and the law-4 co-fire): --
+
+pre-battery git status (the restore baseline):
+ M tools/ar/r342_bank_digests.py
+
+picks: C1=results/2026-11-12-p647-cert24-gate/VERDICT.md C2=results/REDACTION-2026-10-31.md C3=results/2026-11-10-p635-telemetry/cert23/SHA256SUMS.redacted C6/C8-dir=2026-10-28-defect-b-deep-analysis C7=results/2026-12-04-p652-r349-crosspin/VERDICT.md
+======================================================================
+C1: residue VERDICT-of-record tamper -> RESIDUE DRIFT
+  tamper verified on disk: True
+  gate RC=1 (1 fails)
+    - results/2026-11-12-p647-cert24-gate/VERDICT.md :: RESIDUE DRIFT (r350) (pin 58fbcd8d58f1, current 54034e468b65) - banked bytes drifted with no classified exception; re-freeze consciously and record the change
+  PASS
+======================================================================
+C2: D-class REDACTION root-note tamper -> RESIDUE DRIFT
+  tamper verified on disk: True
+  gate RC=1 (1 fails)
+    - results/REDACTION-2026-10-31.md :: RESIDUE DRIFT (r350) (pin 33b935305c66, current 24c9f9c12f2e) - banked bytes drifted with no classified exception; re-freeze consciously and record the change
+  PASS
+======================================================================
+C3: residue file deleted -> vanished arm
+  tamper verified on disk: True
+  gate RC=1 (1 fails)
+    - results/2026-11-10-p635-telemetry/cert23/SHA256SUMS.redacted :: pinned residue file vanished (r350)
+  PASS
+======================================================================
+C4: new uncovered tracked byte (index-staged) -> no-growth
+  tamper verified on disk: True
+  gate RC=1 (1 fails)
+    - results/r350-c4-scratch.txt :: NEW UNCOVERED TRACKED BYTE (r350) - not listed by any manifest, not a pinned residue file: a bank must be born complete (every file under it listed in its SHA256SUMS) or the byte consciously re-frozen into FROZEN_RESIDUE
+  PASS
+======================================================================
+C5: new pre-convention working dir -> grown + no-growth
+  tamper verified on disk: True
+  gate RC=1 (2 fails)
+    - r350: non-verdict working-dir set grew ['2026-11-01-r350-c5-fake'] - a new pre-convention working dir must join the frozen set by a conscious re-freeze
+    - results/2026-11-01-r350-c5-fake/scratch.txt :: NEW UNCOVERED TRACKED BYTE (r350) - not listed by any manifest, not a pinned residue file: a bank must be born complete (every file under it listed in its SHA256SUMS) or the byte consciously re-frozen into FROZEN_RESIDUE
+  PASS
+======================================================================
+C6: VERDICT planted under a frozen working dir -> gone arm + the law-4 co-fire
+  tamper verified on disk: True
+  gate RC=1 (2 fails)
+    - pre-convention set grew: ['2026-10-28-defect-b-deep-analysis']
+    - r350: frozen working dir vanished ['2026-10-28-defect-b-deep-analysis'] - or a VERDICT.md was planted under one (the dir leaves the derivation when it gains a verdict)
+  PASS
+======================================================================
+C7: LISTED covered file tamper -> law 1 fires, r350 silent
+  tamper verified on disk: True
+  gate RC=1 (1 fails)
+    - results/2026-12-04-p652-r349-crosspin :: VERDICT.md NEW DIGEST MISMATCH (listed 1931baae7adcb8b75f972ce9139a1698c1c366e16bdfc27bbf4b381cb99bb9c5, current aad50946194d4bbddf02ea066a57f76826db45c2b3097ccdc154ce78255f4ca3) - bank bytes drifted with no classified exception
+  PASS
+======================================================================
+C8: new tracked byte under a frozen C dir -> gate GREEN (disclosed membership boundary)
+  tamper verified on disk: True
+  gate RC=0 (0 fails)
+  PASS
+======================================================================
+C9: clean-state re-proof -> RC 0
+  tamper verified on disk: True
+  gate RC=0 (0 fails)
+  PASS
+======================================================================
+  C1: PASS
+  C2: PASS
+  C3: PASS
+  C4: PASS
+  C5: PASS
+  C6: PASS
+  C7: PASS
+  C8: PASS
+  C9: PASS
+R350_CONTROLS_OK (9 runs / 9 pass / 0 bad)
+
+======================================================================
+== r350 rev-3: the span-form gate-defect controls (the r329
+== pipefail/SIGPIPE class found by its own LOUD fail at the
+== close-out; every run at the re-frozen tree) ==
+
+$ C10a the mechanism pair (the same section bytes, both forms)
+OLD_FORM_RC=141
+NEW_FORM_RC=0
+span_bytes=68860
+  => C10a FIRED-OK the old piped form returns 141 (SIGPIPE surfaced by pipefail) while the here-string returns 0 on the same bytes, span over the 64KiB pipe buffer
+
+$ C10b the pre-fix gate bytes at the FIXED tree (the Temp snapshot)
+  snapshot sha 7d781888671940b3 == the landed FROZEN_GATE pin
+[pre-fix gate RC 1]
+  | HIT [currency] CHANGELOG.md: phase P6.52 entry does not carry the ledger's max increment r350 (the changelog span froze behind the canonical ledger)
+  tail: check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  => C10b FIRED-OK the pre-fix gate fires EXACTLY the span HIT at the tree the fixed gate passes clean
+
+$ C11 the CHANGELOG-arm drift-catch (every r350 -> r351 in the P6.52 section)
+  tamper on disk: 7 replacements, section r350 absent=True, r351 present=True
+[gate RC 1]
+  | HIT [currency] CHANGELOG.md: phase P6.52 entry does not carry the ledger's max increment r350 (the changelog span froze behind the canonical ledger)
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  d| - CHANGELOG.md: block 5 (prose, anchor 'Standing state: the arc rests — the improvement ') DRIFT -- sha e2d477aa565e439eece4be541ce07dc1ae9cce3acd40bbcc3d05be68ad105274 != pinned 15162ebca6b2e0aab0e99274fbef1bf334802ffb83d0d52b556717a99389d42c
+  tail: check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  => C11 FIRED-OK the fixed form fires the CHANGELOG span HIT (the follower frozen behind the canonical ledger), r347 standing-state co-fire disclosed
+  restored sha-identical
+
+$ C12 the archive-arm drift-catch (the TESTING_HISTORY row's r350 tokens -> r351)
+  tamper on disk: row 52 carries 3 replacements, r350 absent=True
+[gate RC 1]
+  | HIT [currency] docs/history/TESTING_HISTORY.md: phase P6.52 row does not carry the ledger's max increment r350 (the evidence index froze behind the canonical ledger)
+  | HIT [currency] r347: history-block verify FAILED (details above)
+  d| - docs\history\TESTING_HISTORY.md: block 0 (table, anchor '| Gate | Status | Evidence |') DRIFT -- sha 4f07d14deacc301576734dcb1c4949ace6bc18c0c3a259d8a3827430bc1ac34d != pinned 52c53a6a1ec57311fd52a3e7032f11a7d7695436ec2ff16d546bdd7e1161fb9f
+  tail: check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  => C12 FIRED-OK the fixed form fires the TESTING_HISTORY archive HIT, r347 table co-fire disclosed
+  restored sha-identical
+
+$ C13 the clean-state re-proof
+[gate RC 0]
+  tail: check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+  => C13 FIRED-OK the full gate clean RC 0 at the restored tree
+
+R350_SPANFIX_CONTROLS_OK
+
+(rev-3 of the r350 battery: 5 controls, 5 hit / 0 miss / 0 restore-bad)
+
+CONTROLS_RECORD_COMPLETE

@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law + the invocation cross-pin (r308–r349) (2026-12-01…12-04)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law + the invocation cross-pin + the results-corpus residue freeze (r308–r350) (2026-12-01…12-04)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -899,6 +899,78 @@ own PR, bank, and VERDICT:
   all follower records re-told at r349 — with r349 the last one-call
   kill is dead: no single edit can silence any law of the standing
   edifice.
+- **r350** — the results-corpus residue freeze: the always-loop
+  question after r349 — the watchers are watched and the invocation
+  set is cross-pinned, but every law of that edifice watches CLAIMS
+  (docs, ledgers, registries) and TOOLS: who watches the BANKED CORPUS
+  ITSELF, the evidence layer every one of those laws derives from? —
+  censused through five revisions, each defect found by its own
+  first-run LOUD fail (the v2 union coverage first run VACUOUS —
+  pin-dir keys built with os.sep backslashes against forward-slash
+  rel paths, the r348 OS-separator class in a new form; the v3
+  C-class prefix matching stealing files under pinned sub-banks of
+  unpinned parents, the p635-telemetry lesson; the v4 raw-name
+  coverage matcher over-counting the residue by 81 files across 8
+  banks — the early-cut bare-name manifest forms the gate resolves
+  through anchor candidates every run — so the law derives coverage
+  through the tool's own census(), the only form whose coverage claim
+  equals what law 1 actually verifies: uncovered 4452 -> 4371, residue
+  pins 647 -> 566). The measured answer: 4371 tracked bytes under
+  results/ rode the evidence currency unverified, four classes — B
+  2600 under the 102 pre-convention VERDICT banks (set-pinned,
+  digest-less BY DESIGN, the disclosed class), C 1205 under 24
+  unpinned pre-convention non-VERDICT working dirs, D 64 the
+  results/-root REDACTION notes, E 502 the open class: uncovered
+  bytes under pinned-manifest banks including 40 VERDICTs of record
+  and 31 companion manifests — the manifest layer proved every LISTED
+  line and the manifest's own bytes, but nothing demanded the SUMS be
+  the WHOLE bank, and a tampered verdict of record rode silently. The
+  closure lands INSIDE r342 (no new gate wiring — check_currency's
+  bytes do not move, the cross-pins hold): FROZEN_RESIDUE pins every
+  D+E file by digest (566 per-file pins, derived from the tree through
+  the tool's own --freeze, never spliced from a discovery scratch),
+  FROZEN_NONVERDICT_PRE pins the 24-dir working set B-parity
+  (membership without digests, equality-checked both directions
+  against the mechanical derivation), and the no-growth arm demands
+  every uncovered non-exempt tracked byte be a pinned residue file — a
+  new bank must be born complete (the banking chain already cuts
+  flag-1 manifests) or the byte consciously re-frozen. 9 controls = 9
+  gate runs, rev-2 ALL GREEN (C1 the residue VERDICT-of-record tamper
+  -> RESIDUE DRIFT named per file; C2 the REDACTION root-note tamper;
+  C3 the residue companion deleted -> vanished; C4 the new uncovered
+  tracked byte index-staged, the realistic landing-time scenario; C5
+  the new pre-convention working dir -> set-grown AND no-growth
+  co-firing on the same tamper; C6 the VERDICT planted under a frozen
+  working dir -> the gone arm PLUS the law-4 pre-convention co-fire,
+  two laws one tamper each on its own derivation; C7 the scoping
+  silence — a LISTED covered file tampered fires the manifest layer
+  while EVERY r350 arm stays silent; C8 the disclosed membership
+  boundary — a new tracked byte under a frozen working dir keeps the
+  full gate GREEN, the B-parity design live; C9 the clean-state
+  re-proof), every tamper verified on disk before its gate run, every
+  restore sha-identical (try/finally), the battery baseline re-checked
+  after every control. Two honest rev-1 harness defects disclosed
+  (C4's tamper closure omitted its git-add — the tamper-verify law
+  refused the control before any gate ran, no false green possible;
+  C6's expectation demanded 1 fail where the co-fire legitimately
+  fires 2 — the tool fired both correctly, the r345-C8
+  capture-expectation class). The fixed point proven over all seven
+  r342 blocks (FROZEN_GATE byte-identical — no gate edit); the
+  two-stage r348 re-freeze at this close-out disclosed in the VERDICT
+  (the pre-bankchain stage absorbing the r342 extension + the r347
+  re-splice so the instruments capture runs green at its tree; the
+  bankchain's chained step absorbing the r342 manifest-pin move); the
+  bank BORN COMPLETE so it adds NO residue pin — the no-growth law's
+  own discipline exercised live at its own landing. Zero docs/reports
+  bytes, no law-10 oracle legs (no generator touched), both
+  evidence-count claim sites re-told in the same PR, banked
+  results/2026-12-04-p652-r350-residue-freeze/ (VERDICT + the
+  five-revision census + both battery revisions + instruments +
+  changed-files + SHA256SUMS), the P6.52 ledger row extended and all
+  follower records re-told at r350 — with r350 every tracked byte
+  under results/ is watched: the evidence layer itself, the thing
+  every other law derives from, held digest-for-digest or named
+  inside its disclosed boundary.
 
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
@@ -978,7 +1050,17 @@ removal), so every other gate-invoked law now also holds the gate's
 own bytes (r342/r346/r347 each freeze check_currency's sha in
 FROZEN_GATE), and removing any subset of the four invocations short of
 all four leaves a survivor that fires on the changed gate bytes (r349;
-the all-four floor stays git-watched, the disclosed boundary).
+the all-four floor stays git-watched, the disclosed boundary). And the banked corpus itself held — the results-corpus
+residue freeze: the one surface no law watched was the evidence layer
+every other law derives from; its uncovered tracked bytes censused at
+4371 across four classes (the pre-convention VERDICT-bank bytes
+already set-pinned; the pre-convention working dirs; the REDACTION
+root notes; the open residue under pinned-manifest banks, 40 VERDICTs
+of record included) and closed inside r342 — every digest-bearing
+residue file pinned (566), the working dirs a frozen membership set
+B-parity, and no new uncovered byte can land (a bank must be born
+complete or the byte consciously re-frozen) — r350, the evidence
+layer watched on its own bytes.
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

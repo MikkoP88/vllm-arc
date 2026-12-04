@@ -67,11 +67,39 @@ re-freeze only, with the change recorded in the r342 bank).
 
 r349: this law also cross-pins the GATE's own bytes (FROZEN_GATE below)
 - the r348 invocation catch-22 closed (see the FROZEN_GATE comment).
+
+r350: the results-corpus residue freeze - the always-loop question after
+r349 (is every tracked byte under results/ watched?) censused the whole
+tracked universe against the manifest layer and found 4371 uncovered
+bytes in four classes: B (2600, under the 102 pre-convention VERDICT
+banks - set-pinned, digest-less BY DESIGN, the disclosed class), C
+(1205, under the 24 unpinned pre-convention non-VERDICT working dirs -
+pinned below as a frozen DIR SET, B-parity: membership without digests,
+the working-dir class ranks below the VERDICT class it mirrors), D
+(64, the results/-root REDACTION-*.md notes) and E (502, uncovered
+bytes under pinned-manifest banks - including 40 VERDICTs of record
+and 31 companion manifests: the manifest layer proved every LISTED
+line and the manifest's own bytes, but nothing demanded the SUMS be
+the WHOLE bank for flag-0 manifests, and these banks predate the
+born-complete discipline; a tampered verdict of record or a tampered
+companion rode silently). D+E are pinned per-file by digest in
+FROZEN_RESIDUE below; the no-growth arm demands every uncovered
+non-exempt tracked byte be a pinned residue file (a new bank must be
+born complete - the banking chain already cuts flag-1 manifests - or
+consciously re-frozen); the C dir set is equality-checked both
+directions. Banks are immutable: every pin lives in this tool, no bank
+byte was edited to make anything verify. (The discovery census ran
+five revisions; its raw-name coverage matcher over-counted the residue
+by 81 files - the early-cut bare-name manifest forms, listed and
+digest-verified every gate run through the anchor resolution - and the
+law derives coverage through this tool's own resolution semantics, the
+only form whose coverage claim equals what law 1 actually verifies.)
 """
 
 import hashlib
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -535,6 +563,7 @@ results/2026-12-04-p652-r346-guide-blocks|bcf5ec0e726ec678ac8f86d2f599179d1e083c
 results/2026-12-04-p652-r347-history-blocks|c1758b4f6a3a03c2943071de7230e699f6c4eea3d3aa47dfe23195217721de9b|1
 results/2026-12-04-p652-r348-gate-wiring|6bfe34b17fb2c5b23c71732d92a66075c96d07325b9aaf06015bfc7aee2298cc|1
 results/2026-12-04-p652-r349-crosspin|548a9daa3e2a103737ed15528b6ba03d9e742240525511b48394b159ff714240|1
+results/2026-12-04-p652-r350-residue-freeze|824b69eeae4506fc68c3148a4c1baf4fe9f8c672b296942156fbc10127a13603|1
 """
 
 PRE_CONVENTION = """
@@ -642,6 +671,615 @@ PRE_CONVENTION = """
 2026-11-05-p624-fp8-ar
 """
 
+# r350 residue freeze: every tracked byte under results/ not covered by
+# any manifest listing, not itself a pinned manifest, and not under a
+# disclosed exemption (the 102 pre-convention VERDICT banks above; the
+# C-class working dirs below) - pinned here by digest. Includes the
+# VERDICTs of record and companion manifests of flag-0 banks whose SUMS
+# predates the born-complete discipline. Legitimate moves: a new
+# uncovered byte NEVER (banks are born complete); a pin's sha move only
+# by conscious re-freeze recorded in the bank.
+FROZEN_RESIDUE = """
+results/2026-11-10-p635-telemetry/cert23/SHA256SUMS.redacted|464981d3f735d7c023c789aa1c885f15e47dd30ce6941017214862a46fa922ec
+results/2026-11-10-p635-telemetry/cert23/dboff/battery.txt|d665fa5811cd40afb09e73c9a6600195e4f8b13d15709a63cdf21e782d4f766e
+results/2026-11-10-p635-telemetry/cert23/dboff/boot.txt|75ded0b9b43bde7b60f437889b6ddabe5376cc1ebffa876d50c41d1b2845e08c
+results/2026-11-10-p635-telemetry/cert23/dboff/db_markers.txt|fd02f6c7642d27fc686459d1690e84b64abdc08d814a7f7f53d626588237128c
+results/2026-11-10-p635-telemetry/cert23/dboff/metrics.txt|4c5f83d7c038e2fd9fb74411599acea8f9434b1497ace2b1f76a4db1e8f95eb7
+results/2026-11-10-p635-telemetry/cert23/dboff/serve.log|dd07fda418b95f8184f9319265e62809bfe2fa654b21383ab82926f4a26860e3
+results/2026-11-10-p635-telemetry/cert23/dboff2/battery.txt|ed6703cc77c66de675de0203fd93ed578e33dfd0c7a1b4ae80f3a0bfce2ff4b1
+results/2026-11-10-p635-telemetry/cert23/dboff2/boot.txt|d9ab9c789c4af9cf31049cc686c3f52bf6a6a6ebda002db868190e1094dad1f4
+results/2026-11-10-p635-telemetry/cert23/dboff2/db_markers.txt|072dde7e5f269c9e92039ca2d41e60a7969d3c4b68085ef9d73b217996b3c9be
+results/2026-11-10-p635-telemetry/cert23/dboff2/metrics.txt|d3fadb848dd709cde4f74c6a6d93c7037aff0d08926bc46d746f74c4f5eeb07e
+results/2026-11-10-p635-telemetry/cert23/dboff2/serve.log|b371996c46bb701b6b555501779664070e83ae11554d99c902c71d538a712e97
+results/2026-11-10-p635-telemetry/cert23/dbon/battery.txt|2394d3639de42e185627bf56159c33f932844e458c8ea0eb345b17401b87e3ae
+results/2026-11-10-p635-telemetry/cert23/dbon/boot.txt|727c9111c97238589d6239aaa573d1a01314038940956f8f5dca5b5c5b87097e
+results/2026-11-10-p635-telemetry/cert23/dbon/db_markers.txt|08174705a886a31d41ea0f9e1fe8bc1b8e5a66e540b7b506908d4e4dfae91e23
+results/2026-11-10-p635-telemetry/cert23/dbon/metrics.txt|1d4d9de7f93fcf2a99ffee72c1fc1377e0265265285c453f80906428d08c6533
+results/2026-11-10-p635-telemetry/cert23/dbon/serve.log|a852b5f29384170eecc8f4a88283fec1d23f0e30f0b7729b3318b007be129b4d
+results/2026-11-10-p635-telemetry/cert23/gemmam8/battery.txt|ab3d4450b34687285417a25336a3f83ed3ee3dce3010194daa5e98b55eeca3a2
+results/2026-11-10-p635-telemetry/cert23/gemmam8/boot.txt|8ca217db59d9aef4fa1cd6cf5d2d741b62ea5b3d590dd11329adbd56e877fa4c
+results/2026-11-10-p635-telemetry/cert23/gemmam8/db_markers.txt|b01fda52c4f7a36f4f6af13fed495e919623c2fcc30743f4fa8c8b838885ca68
+results/2026-11-10-p635-telemetry/cert23/gemmam8/metrics.txt|74585623bb1109fea0562324dc1b77179450b229cab71ddc03ec1d85c5e038e5
+results/2026-11-10-p635-telemetry/cert23/gemmam8/serve.log|e56474ed446b1e12170b8ebf98bb25e56acd7b58883b74fffc8de2bf046c5cc4
+results/2026-11-10-p635-telemetry/cert23/mx4k5db/battery.txt|fc0e30fbcdffdbab3edd33c9368db96078199a9ec9acc7a37db4b578fe962a8e
+results/2026-11-10-p635-telemetry/cert23/mx4k5db/boot.txt|256b841ef8577860c8fa9961300f9018d72c315a30862b0304c0789b79f13d1e
+results/2026-11-10-p635-telemetry/cert23/mx4k5db/db_markers.txt|435abdc95168661b65ae5615764e450bbe69645cf9eae4af02271076afb4c83e
+results/2026-11-10-p635-telemetry/cert23/mx4k5db/metrics.txt|641e7468b87991b63f24adf434ae4909c7099544296d624ac605750246f0569e
+results/2026-11-10-p635-telemetry/cert23/mx4k5db/serve.log|f736475171843480e8b65de3a6af5d30c0eec9fdf6bd1381ed6d8fc05c4e1124
+results/2026-11-10-p635-telemetry/legF/metrics_spec0.txt|cc619ad87d269da24a9655f7cbbaffeafa0a545f94b7327b46d80c0aad94e11c
+results/2026-11-10-p635-telemetry/legF/metrics_spec3.txt|abd6d76b15961b509f5053a3cf9e226f627c3df822946dd5c2408a3b9089e518
+results/2026-11-10-p635-telemetry/legF/patch.txt|18de0821787abac1908339a0348338d7e606840aada9746c3eb0fcdcddd80de1
+results/2026-11-10-p635-telemetry/legF/tok.txt|9f5bd632dfb9b621c744f2e91022ca97cdb3b99a39611dc1b54a8d3d49cdcc08
+results/2026-11-10-p635-telemetry/legK/boot_busy.txt|27ca4753fb21992a3b9133327342b3451d5425fe2134c4f344f6a5989ad96d29
+results/2026-11-10-p635-telemetry/legK/boot_stream.txt|e5419ac83cd37ccf40fe8c4e91b459fbdb875ccd0945c96d65c6c68ea3de80b5
+results/2026-11-10-p635-telemetry/legK/metrics_busy.txt|3893d0379972714905bd82cf21ec20ade8e4a55af9d02e090be9b692806b8b93
+results/2026-11-10-p635-telemetry/legK/metrics_stream.txt|b33a13216392bbcae5d5735ec5b42903380a1296374ca4744aaf9e10f8564414
+results/2026-11-10-p635-telemetry/legK/patch_busy.txt|85fa1dcf6c544fb66ce97b0bd431076c625abd647cb4248068bf339fc9463146
+results/2026-11-10-p635-telemetry/legK/patch_stream.txt|89677387970d23503d61d8dd496b5fcd3239959701f9764d97aa77f334bdc5bd
+results/2026-11-10-p635-telemetry/sweep/SHA256SUMS.redacted|228f708297c74dba206b202cb98a45e11351143fa26c0c4d1138492fff624e79
+results/2026-11-10-p635-telemetry/sweep/fp8k4/boot.txt|a8d0cdcd06685d828d00f15946ce40efdca696a8517146e4dc49f146e6c8f2b1
+results/2026-11-10-p635-telemetry/sweep/fp8k4/cell_config.txt|c6d49e03f27acf326e32d691b7019727171f18b986ff9d7f85b800a48423cc7f
+results/2026-11-10-p635-telemetry/sweep/fp8k4/dispatch.txt|ec513c0ed9e089de552e60776ebfb25d8cc08af6f73f656c5bf9a53d4ee186a0
+results/2026-11-10-p635-telemetry/sweep/fp8k4/metrics.txt|6b7d024efc9635e5cf60fc1e48278e1b449c2717e1537eaa05e27e5a1398cd3a
+results/2026-11-10-p635-telemetry/sweep/fp8k4/serve.log|4fbbcaca311b7c2f614023b5333f1d625a7486ef1eed944b6f33cf6e52678ddf
+results/2026-11-10-p635-telemetry/sweep/fp8k5/boot.txt|02d411273318f3a81b96da2e36190d2bea2629fdc7c7d4b459b73752e6244ad9
+results/2026-11-10-p635-telemetry/sweep/fp8k5/cell_config.txt|d5d2a33ecb46d5f4747c3bdcf172dd7107a6f5dc5ff75c3350414d240c85571a
+results/2026-11-10-p635-telemetry/sweep/fp8k5/dispatch.txt|f5df5f8238540eb13db10a58ff9893263d8121b68c5e06fb31bb06d1a2bb6053
+results/2026-11-10-p635-telemetry/sweep/fp8k5/metrics.txt|1631dc0aa5b5f66f2d66fec8a26a239b58174ddb7edefdbf6cac7b4a14af457a
+results/2026-11-10-p635-telemetry/sweep/fp8k5/serve.log|15da7b3e95f8bc1c7b36ab2e9480c36f69b9010faf35a672f59f3956e88e0232
+results/2026-11-10-p635-telemetry/sweep/mx4k3/boot.txt|e3b99c8912759d3a1aaf91d4ad30fb04450af7352a494e113dc4c1ec06552780
+results/2026-11-10-p635-telemetry/sweep/mx4k3/cell_config.txt|a39e7c0e1860b2f07156c4f8ad24a8e1866cfba421f2a7cb4b6bacc273af9867
+results/2026-11-10-p635-telemetry/sweep/mx4k3/dispatch.txt|eed621be591910d1f73e23e1b75c28bc311278409ac09f15e6bdcd6a7f672971
+results/2026-11-10-p635-telemetry/sweep/mx4k3/metrics.txt|3452848e985e0fbc66a5392347bbb7867ead6de19d9b4719e3193ec7107df61e
+results/2026-11-10-p635-telemetry/sweep/mx4k3/serve.log|6b65bc33f2b74c214c24c0f106446bae29624767141a662b6cc31d85425cde0e
+results/2026-11-10-p635-telemetry/sweep/mx4k4/boot.txt|efe094a1bee2b1409f25d1f559fdd0ef3e627d3f043125de90fdfce74c252003
+results/2026-11-10-p635-telemetry/sweep/mx4k4/cell_config.txt|fccebed5c5a6f950f9b6799a4181329706431c5b345d004630c5aa62559fc3ec
+results/2026-11-10-p635-telemetry/sweep/mx4k4/dispatch.txt|12c6c41f40f0acc82132e29ff690e10890170c02e53c236abf66ccad8f353aab
+results/2026-11-10-p635-telemetry/sweep/mx4k4/metrics.txt|28ec51ccecdf262477aa6b45bbff27705ffd18fcc89daf51c73b7a032d12c3d3
+results/2026-11-10-p635-telemetry/sweep/mx4k4/serve.log|76a4d98795e63169a44a5955acb48a8dabd966619be33565a44a31d233cb636f
+results/2026-11-10-p635-telemetry/sweep/mx4k5/boot.txt|b4b7dc222036ee1f4483324995959d16ef71a062f811a51b63e5cdea570e1005
+results/2026-11-10-p635-telemetry/sweep/mx4k5/cell_config.txt|4f1532f7b5d45dc67233c193c9d15b6029b53eea719e09588e01b77535ed6c98
+results/2026-11-10-p635-telemetry/sweep/mx4k5/dispatch.txt|b538d94128019af1381a475ca5ee5c0d1526d808e38f80e47ee0d768613e064f
+results/2026-11-10-p635-telemetry/sweep/mx4k5/metrics.txt|d4fe3565db0b510408533c18d84595d6671a8e7e6a558eb018edf2e22a0679d4
+results/2026-11-10-p635-telemetry/sweep/mx4k5/serve.log|735b59f4bb820d357b11b0d2e05b778917d4e7c7cba4d930b28d9c9fd9847f5c
+results/2026-11-10-p635-telemetry/sweep/mx8k3/boot.txt|d995c593089a8c27dc0928832626d771186570575702beb0bc85107ba511cfbb
+results/2026-11-10-p635-telemetry/sweep/mx8k3/cell_config.txt|5396bc00aeded151857b25f1d9456bfd66d066e84b95e5f5b6263b4f2ee5316b
+results/2026-11-10-p635-telemetry/sweep/mx8k3/dispatch.txt|ce5a4c267288e890c957670c0c81b07567315e96a8027628cb3bb4a2a8c9012b
+results/2026-11-10-p635-telemetry/sweep/mx8k3/metrics.txt|a9a5dc8cf3706b3ab4794e58280f9de36eca2aedb7218803d180ade17cf4099c
+results/2026-11-10-p635-telemetry/sweep/mx8k3/serve.log|91c9400d95b7a624eb7f602e94927cfd749f3cc1896a168837898c72e60b5b65
+results/2026-11-10-p635-telemetry/vmatrix/README.md|2aa1d094ea4f0688c07724cc502f8ddf726d58fc3f77572fd5bf9e86f4fbbd56
+results/2026-11-10-p635-telemetry/vmatrix/SHA256SUMS.redacted|3da8e9f3c95eff0e90b8a51886ddd7dcacb4bf18a177509f74e452d36d2c9ee4
+results/2026-11-10-p635-telemetry/vmatrix/gf8/battery.txt|56976b5043f9190bf657c4dbbf06dce090f869c6f9e823bd9c9956f57c003d19
+results/2026-11-10-p635-telemetry/vmatrix/gf8/boot.txt|26c3a055a02f389a146552f055e4afa38bf48418f891ec1bf4900503610bdae6
+results/2026-11-10-p635-telemetry/vmatrix/gf8/db_markers.txt|51980a2a34c63e79bd9782dfbc53ffe2efeb213ea518c96f724e35b44105d46f
+results/2026-11-10-p635-telemetry/vmatrix/gf8/metrics.txt|9fe507b5e53131b9bc0a1ad6ba74d35bd28a97504afc5f11be7cc53298e0a006
+results/2026-11-10-p635-telemetry/vmatrix/gf8/posture.txt|1b0bae683f4f52f1159201800186f240353026a1970ccd743123387efa3f3397
+results/2026-11-10-p635-telemetry/vmatrix/gm4/battery.txt|5b63843378c30c2b70bb7096b7630e3f5694049c2775dd1951a3d110f33c353f
+results/2026-11-10-p635-telemetry/vmatrix/gm4/boot.txt|19cc698cfb754185a78a948ae2e5abd354619b570d579c6e6a4075cf67d40798
+results/2026-11-10-p635-telemetry/vmatrix/gm4/db_markers.txt|51980a2a34c63e79bd9782dfbc53ffe2efeb213ea518c96f724e35b44105d46f
+results/2026-11-10-p635-telemetry/vmatrix/gm4/metrics.txt|8ab7861bb3d437e6f3a86cefcd97ee359d5474752b613c8376f7d84a97e33bd1
+results/2026-11-10-p635-telemetry/vmatrix/gm4/posture.txt|a7e097f6696d6389df0eb9532a02e68a3806f501c76898a0bc7c9d24c8bb24ed
+results/2026-11-10-p635-telemetry/vmatrix/gm8/battery.txt|5f6a3fc5405fe84692df3a29cfa8ec85f961b24bfa871ab9391e76501806001c
+results/2026-11-10-p635-telemetry/vmatrix/gm8/boot.txt|941fe3226577bebde32d29195643d70696de2075e4a3b606f7f934d5bdfe6900
+results/2026-11-10-p635-telemetry/vmatrix/gm8/db_markers.txt|51980a2a34c63e79bd9782dfbc53ffe2efeb213ea518c96f724e35b44105d46f
+results/2026-11-10-p635-telemetry/vmatrix/gm8/metrics.txt|6011262ad721c35f948df884d09deb8d7eee3fb4aab6e563bace17cbfd5a81b7
+results/2026-11-10-p635-telemetry/vmatrix/gm8/p135_face_gm8.json|f26fcd85f532b346c79aed2d6ee3f15f3d08d74170319a313e660e3851f22dcd
+results/2026-11-10-p635-telemetry/vmatrix/gm8/posture.txt|5abb77acb53de376a1639d03e3ed883ceca34c48f96fea39a1b4e2962b9f42c0
+results/2026-11-10-p635-telemetry/vmatrix/q4_0/battery.txt|f7db869991641ff4d062c5d22ef6628ecccb0ef2c4ff9612d116b865b360fb4a
+results/2026-11-10-p635-telemetry/vmatrix/q4_0/boot.txt|c8697c7555733558a5621bf78c67ecfca9e8725169641c01447fbdfeb2911d82
+results/2026-11-10-p635-telemetry/vmatrix/q4_0/db_markers.txt|29f3dfccfe1abb063cdf1ee833310950d3c11678c8fa785e323469cbe4773f55
+results/2026-11-10-p635-telemetry/vmatrix/q4_0/metrics.txt|5581a299c6d22aba4041ef742c856f788b4f9e303557600bb56c440b652e1119
+results/2026-11-10-p635-telemetry/vmatrix/q4_0/p135_face_q4_0.json|89b3400f01bb448331353e035635f522b3d33b7f10c7890f8c53f904702ab8ac
+results/2026-11-10-p635-telemetry/vmatrix/q4_0/posture.txt|312135279c0ca7f36ed91308f84204d25e2f3fa694355bc86cd2dcc215c0a406
+results/2026-11-10-p635-telemetry/vmatrix/q4_3/battery.txt|a5a8a2a552ee00e611974b2fdf334a35a51eb2bbdfc1837d9e9aee864308553a
+results/2026-11-10-p635-telemetry/vmatrix/q4_3/boot.txt|f8a664dc133d425bdfe7c9ab9d0484fbd952ad59d582031bba21705fffce22d6
+results/2026-11-10-p635-telemetry/vmatrix/q4_3/db_markers.txt|bdc308f01dba1d111ef5fba2431cfb5cd69e3b69ba49d6be0f223d9066678cea
+results/2026-11-10-p635-telemetry/vmatrix/q4_3/metrics.txt|5821eff64a18028ab9eab880d646ff9b788bfe53589bac8ecf451958a3dac31c
+results/2026-11-10-p635-telemetry/vmatrix/q4_3/posture.txt|e0566316c4e482fa935f515fd998b02c750167a5a10524473a2b2c0ed870f232
+results/2026-11-10-p635-telemetry/vmatrix/q4_5/battery.txt|d01949729783bae06d965068c562a6146c80faa4a1a3d6c0582f35c59a0269fd
+results/2026-11-10-p635-telemetry/vmatrix/q4_5/boot.txt|40aba0f50e68efde3ae263c7c7d23f5b018e80c8d87f73a61b6d0b685f321fd1
+results/2026-11-10-p635-telemetry/vmatrix/q4_5/db_markers.txt|bdc308f01dba1d111ef5fba2431cfb5cd69e3b69ba49d6be0f223d9066678cea
+results/2026-11-10-p635-telemetry/vmatrix/q4_5/metrics.txt|92d4c829bed07a6d5765fe773824e956c6378dc654a7a244a68a184913307793
+results/2026-11-10-p635-telemetry/vmatrix/q4_5/posture.txt|06d4eb626f0ebbd3c586043681ba1d71d776fc7e01de96878fa2c45937e7c547
+results/2026-11-10-p635-telemetry/vmatrix/q8_0/battery.txt|d3959c4ac69162000e54fe908e321b80a4a18d85bd253df2d7567ce1f255b9de
+results/2026-11-10-p635-telemetry/vmatrix/q8_0/boot.txt|10aaa20859b0baaf1a886558208fdac830ddadf95941ebb2d42af0865b07ed42
+results/2026-11-10-p635-telemetry/vmatrix/q8_0/db_markers.txt|29f3dfccfe1abb063cdf1ee833310950d3c11678c8fa785e323469cbe4773f55
+results/2026-11-10-p635-telemetry/vmatrix/q8_0/metrics.txt|9deb804bf1ed34fca351cd1608b146f311617dac11d9fc47d59ab3d13d6e7fdf
+results/2026-11-10-p635-telemetry/vmatrix/q8_0/posture.txt|c27dc828fd02b01625dd791330fd0842f1ad2e1fec38fab2ce2d25e98a5056a0
+results/2026-11-10-p635-telemetry/vmatrix/q8_3/battery.txt|529ef8a2ae791dd5b797d7a53c0a97883cbfdd4758decd4a84e5cfaaa96ae198
+results/2026-11-10-p635-telemetry/vmatrix/q8_3/boot.txt|259ff95a1aae24170da0cd75e482089cac3362e34580ede1ae34ecf340e51a6d
+results/2026-11-10-p635-telemetry/vmatrix/q8_3/db_markers.txt|e1d9f9e496ee3e17ba49305b5d7529cdee9ad5e035aeaa2f9a9e28b6b492ebc0
+results/2026-11-10-p635-telemetry/vmatrix/q8_3/metrics.txt|23d855d77f266ea5d65f79911f9c55295efbcfcc2f9b16369bc93b7e657cc364
+results/2026-11-10-p635-telemetry/vmatrix/q8_3/p135_face_q8_3.json|2a843457f660200a4f2a38b237f82f6d74901cdd45f2dbf1ceec5ff916c87708
+results/2026-11-10-p635-telemetry/vmatrix/q8_3/posture.txt|5836c752a6750f7f3b422461738204ce87b9cf52b67bf2c4dfb67fce2639c305
+results/2026-11-10-p635-telemetry/vmatrix/q8_5/battery.txt|0564aa3b04eb1304862bcdd7e8879eaf90d970d9a9af416d48712ca97caab4e9
+results/2026-11-10-p635-telemetry/vmatrix/q8_5/boot.txt|f0de31a93313965c887de887987ffdc514e275e7309aa172d056e9e10a1c7344
+results/2026-11-10-p635-telemetry/vmatrix/q8_5/db_markers.txt|e1d9f9e496ee3e17ba49305b5d7529cdee9ad5e035aeaa2f9a9e28b6b492ebc0
+results/2026-11-10-p635-telemetry/vmatrix/q8_5/metrics.txt|f21871c3bf8aa07792d14714b139327ca187d549136d77c64d96a7fa8a05faec
+results/2026-11-10-p635-telemetry/vmatrix/q8_5/posture.txt|d7d61a62193d4e28228df8ba3e2e1f15a838ec81d67113a98a42b1083bc4cc7c
+results/2026-11-10-p635-telemetry/vmatrix/qf0/battery.txt|ca3257b2f2fa9735e639d2c02b3de7e32e1da1b108862a49312622ffc813298e
+results/2026-11-10-p635-telemetry/vmatrix/qf0/boot.txt|222e5b31b5407b55ccf2b3452a18ca2fff0b38232abec6d5e7e0ebd7e7d3d2bd
+results/2026-11-10-p635-telemetry/vmatrix/qf0/db_markers.txt|51980a2a34c63e79bd9782dfbc53ffe2efeb213ea518c96f724e35b44105d46f
+results/2026-11-10-p635-telemetry/vmatrix/qf0/metrics.txt|949bd99e84b24583b1d5257917e0681e340cc68a3995c5ba5a4fad734d06d42b
+results/2026-11-10-p635-telemetry/vmatrix/qf0/posture.txt|065e989fc30cc1b2364e7032ea3aad1faebcd9591491574fb845679171614926
+results/2026-11-10-p635-telemetry/vmatrix/qf5/battery.txt|01efc18152743a98983d09c96f13d8cef8de34537d63a83955cc7f728c5f077b
+results/2026-11-10-p635-telemetry/vmatrix/qf5/boot.txt|ed0b6c69f653dbdfb69d9b4cb821a55ad656f679669b0419f2069d72193094e5
+results/2026-11-10-p635-telemetry/vmatrix/qf5/db_markers.txt|805462bb62602661ef78b7b3dbdaac8de8c711a4c9c85dc651c7341f149a15f4
+results/2026-11-10-p635-telemetry/vmatrix/qf5/metrics.txt|0bf20629b19a3eeb1c148eacd7f80c6bd6be5fb0d66796518525633c3ce4621f
+results/2026-11-10-p635-telemetry/vmatrix/qf5/posture.txt|c780b63e786100bc7763cb792f4f753ce17c7b0f4ce5bdaa335a59236f062126
+results/2026-11-10-p636-legA/SHA256SUMS.redacted|c0843cc19b2c5cbff791af485bb006712aa7c88a243db27ae4c5ad74ffe489ec
+results/2026-11-10-p637-reports/README.md|adbb592cad8622695691a6355b79218a831f3578eeb95186e3897bdac4243b97
+results/2026-11-10-p637-reports/SHA256SUMS.b|ef5abaf35cf4c36ccb0cc1938d206f34d8a15de50d57e9379e02942e2ce36262
+results/2026-11-10-p637-reports/SHA256SUMS.redacted|c3116e3a9a4767441e1cf3239787bf9f62cfe3416177dce1f83575201d5b3a22
+results/2026-11-10-p637-reports/gf8/boot.txt|5aad216b8b20da2af4342610d079b477d668ff9779f54b782f6f7a0849f46af0
+results/2026-11-10-p637-reports/gf8/faces.log|891b0a0b00769acb67ede86de2f81b3e95287af7afef49d51f7aa668c60c5cfe
+results/2026-11-10-p637-reports/gf8/metrics.txt|87e86af616ed868291c06673b533c0d5bf77fed976bf83bcb01a02da9259f809
+results/2026-11-10-p637-reports/gf8/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/gf8/posture.txt|35fe2171400199e8a0e4f9da1fc98403befb7bb7d116b0bb4d2a8cd412a7c85c
+results/2026-11-10-p637-reports/gm4/boot.txt|2046aafe36d12a9b842facf1f268bc51013013c5aab5ec6f9f4624327308db11
+results/2026-11-10-p637-reports/gm4/faces.log|738efd8186fd50f371c5d325deaf5194a309b61b95691eabf4adf2b41b037033
+results/2026-11-10-p637-reports/gm4/metrics.txt|3dbbaddd4fc61b1574acfc5b1b3a1020c8fda68e04f9c25fa75f4533b1690040
+results/2026-11-10-p637-reports/gm4/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/gm4/posture.txt|84a4119cbefca91e24d2c3414df793590b3b75c94e4c2b890d0e9300daec79e0
+results/2026-11-10-p637-reports/gm8/boot.txt|4770a9b439ca267893abb09f3f591f95ea51a66433e3143416a4f24e958a51a1
+results/2026-11-10-p637-reports/gm8/faces.log|f6ac8f54379bf1a5d5fcfeb6dcbc504bf6dba5eceaf1d35767750605965439ba
+results/2026-11-10-p637-reports/gm8/metrics.txt|382e0c6de25e5bac15b1fdebf6494f022841c36433e4ec464e4d893165cd4032
+results/2026-11-10-p637-reports/gm8/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/gm8/posture.txt|c7f5d94c2a4b1a5eab3de76978bfa2baa56396e610caa1c2c34808124efc4744
+results/2026-11-10-p637-reports/kvauto/boot.txt|57ff5adae5f929abc9c791d7f4aa244f9d4667a9103f2104e92c097e6e616a24
+results/2026-11-10-p637-reports/kvauto/outcome.txt|7af720d2987c1a4eb2c745d909026edc2778cfd85d4f80b523beecc9d7d9b28d
+results/2026-11-10-p637-reports/kvauto131/boot.txt|3962a21a0e9b1544602198c509d8503fb65fc0399fe7e94c55aa4d54b8c80bfd
+results/2026-11-10-p637-reports/kvauto131/faces.log|9a7b95b95796a1d7f4236c785e981b09d0db863480fc341d27da05339734a138
+results/2026-11-10-p637-reports/kvauto131/metrics.txt|93a2a1fed05edb176dafa5738179e722755dc28a5dbeb07f033499b985fa4d0e
+results/2026-11-10-p637-reports/kvauto131/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/kvauto131/p138_face_kvauto131_c32768_t0.0.json|83b4bbd01da294749fe17cb93fd40781b0550db5b654f7e29d344d5600425d12
+results/2026-11-10-p637-reports/kvauto131/p138_face_kvauto131_c8192_t0.0.json|675575fc7af03eeb3d8e0d5b0701076512ae716b3d29b11ef36b2ddc08260566
+results/2026-11-10-p637-reports/kvauto131/posture.txt|fee535fd54f6a055eb92d260511e426e9004646accc0dba62e97b168437b9b78
+results/2026-11-10-p637-reports/kvauto131/serve.log|ae65a0769aa48074d3c55497efb5aeb2479e20892391e7c3a8025831b44384ab
+results/2026-11-10-p637-reports/kve5m2/boot.txt|772282051c8c93f618f7316164f5f63e6269bed8eccafecd20e8b5cc337f7cc6
+results/2026-11-10-p637-reports/kve5m2/outcome.txt|7af720d2987c1a4eb2c745d909026edc2778cfd85d4f80b523beecc9d7d9b28d
+results/2026-11-10-p637-reports/kvfp8/boot.txt|d29b388f9e9658c4158a54cdb245120d3cb74dc2906771c65fe50e8ddadfbebe
+results/2026-11-10-p637-reports/kvfp8/faces.log|5f323220c45d1d140029ff60685127faa6665482ff7534e2d3efd345eca4e68a
+results/2026-11-10-p637-reports/kvfp8/metrics.txt|75c8c2b325117910a42ae4d7fcd7cb840bf94296e9900132b3815d1e6686239b
+results/2026-11-10-p637-reports/kvfp8/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/kvfp8/posture.txt|e64de29fc7aa703a0d8bde15e3d6c53f6c0470c2efbf0ef6eacfc96f91c37e09
+results/2026-11-10-p637-reports/p138_face.py|7129b81339b173bf8d29b829b1cbc9209d65960422e7216e540e2c044f36efad
+results/2026-11-10-p637-reports/q40/boot.txt|50da9e5b7f5ef362da01a21962a258821b765c06b5b2844a211e92a1db1488b4
+results/2026-11-10-p637-reports/q40/faces.log|20e8bac694e7f6f47f1e8a69dd2e27f4dc3bc42e555932372b7cc71c92e64d78
+results/2026-11-10-p637-reports/q40/metrics.txt|9c4d0ab7e893bf9dca689197075de052f7fbe1e165c4b7f7315b7da35348a657
+results/2026-11-10-p637-reports/q40/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/q40/posture.txt|71b2bee7722089fd2f845eba0f9fed9bdf1e6bb391a494e160f0b7d7972a3d62
+results/2026-11-10-p637-reports/q43/boot.txt|6983e54253a1fdc5c6980499aa9bb64a200b4db1f889fb4777f5eac4932c65e9
+results/2026-11-10-p637-reports/q43/faces.log|a194fcbcf3efa436e897db56839e9963fa3e0b2b586cf3979b76f2009fcf6cef
+results/2026-11-10-p637-reports/q43/metrics.txt|2207ced3f2b0c8290709be2c51832fd112985fe0e591db73e40061abf97c2fd1
+results/2026-11-10-p637-reports/q43/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/q43/posture.txt|c32b4932b8551844b42cac181de2cc338ad5e390080eb82cdfce3fe568a99cba
+results/2026-11-10-p637-reports/q80/boot.txt|571c7633236c664cad8275069071cc9c941470163aceb521fd9cb56c037da0ff
+results/2026-11-10-p637-reports/q80/faces.log|4a7f87115a0ae8e338251bcce8f7c6994ae063f2fa51fff2fbcb450b593f8fbe
+results/2026-11-10-p637-reports/q80/metrics.txt|8eb6cceaf22ee49f6ae54183c416f273694ef09a890c9f2eccffca0855e29f04
+results/2026-11-10-p637-reports/q80/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/q80/posture.txt|a966c117279c07d67d597b47e313a3142ce3cd7d99bd940ec808377c15f5c0e5
+results/2026-11-10-p637-reports/q83/boot.txt|9d8edd685f3902d0819a96e9b627d529bf656a5d35d4fc0878c0bdbea966055c
+results/2026-11-10-p637-reports/q83/faces.log|b5708dc4d34aea4e9828f5bbf14f02312dc65685f794cea24eebba7f714d25bb
+results/2026-11-10-p637-reports/q83/metrics.txt|f49cc20a575fbe2af32edd2591b4dd4e7e8b4ac8e80b0400111f2114abb1db69
+results/2026-11-10-p637-reports/q83/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/q83/posture.txt|54b19bc7f032956ecfef2038d1c68f348bd74d14c69b835a1c6a0f310309ac7e
+results/2026-11-10-p637-reports/qf0/boot.txt|6f2ee1c886d8dee7e6365cc4f4bed81636a0aa711480798b7d1fb89901adb8fb
+results/2026-11-10-p637-reports/qf0/faces.log|64f6f82c4237a5a0c7c559ca9909587186250bffee4233719d41c845554c0375
+results/2026-11-10-p637-reports/qf0/metrics.txt|e5e8a4e193342a496c2e540730cdefe68c5938d2e4fe915f919b2fa93a6ef68f
+results/2026-11-10-p637-reports/qf0/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/qf0/posture.txt|084845926ac1c5b3145010c32bb15c5b52801e6d8c9eeab9ca6531f06884fdfd
+results/2026-11-10-p637-reports/qf3/boot.txt|d8a18c03299bb95af8a4372ff6332f2624177b28614e4291c152cbcdaa24a88f
+results/2026-11-10-p637-reports/qf3/faces.log|4423152018452c4e4465cf62d60b659d98561798e26c671c07b9ae484d615db4
+results/2026-11-10-p637-reports/qf3/metrics.txt|50c5de17752d011e6c8e27f63391fae3c488ccb05c214dcba6eab63e9d688745
+results/2026-11-10-p637-reports/qf3/outcome.txt|88ccaf266c4b42563fccdb52ebcadde8228046f143368247faa35484ae7a6260
+results/2026-11-10-p637-reports/qf3/posture.txt|4e31ef001aeacab0764231cf7097a7b019ea14f161040192740e3ac03324c1c9
+results/2026-11-11-p637b-conc/README.md|ffb8c1c0bb8125339517a898ab07eaa5e890e5c406cd04802d3a996ef8db6f8e
+results/2026-11-11-p637b-conc/SHA256SUMS.redacted|5ef439b7f5f71e3bdb8454414efad91915f5489eda35819a645b1d0e07e49129
+results/2026-11-11-p637b-conc/gf8/boot.txt|f7688230b20b21ae5712d437afa8a2500dd69fdf47cb31cf19dbc6f55f10d506
+results/2026-11-11-p637b-conc/gf8/conc.log|405247e1840e4d1f96fd8c8ebffe871bf3cdf406b8ca8304404aecca9ee418a6
+results/2026-11-11-p637b-conc/gf8/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/gf8/posture.txt|9d32f55c13401ed6b5c5d9a8ef3613f1b11548dc8f57b9c9bedf8e624f0ee8f9
+results/2026-11-11-p637b-conc/gkv_auto/boot.txt|e4691c3110a1926aebd6301677a21004bf1cba2d294ab72873f7cd5c3492c7b3
+results/2026-11-11-p637b-conc/gkv_auto/outcome.txt|7af720d2987c1a4eb2c745d909026edc2778cfd85d4f80b523beecc9d7d9b28d
+results/2026-11-11-p637b-conc/gkv_auto16/boot.txt|99c377e0daf4cea7ecbf3feab95ce388cc62e589c82fd7cf85b3ea8db17f5f4c
+results/2026-11-11-p637b-conc/gkv_auto16/outcome.txt|7af720d2987c1a4eb2c745d909026edc2778cfd85d4f80b523beecc9d7d9b28d
+results/2026-11-11-p637b-conc/gm4/boot.txt|2b81df4a4bce2f9722c7f75c1ff4cebab28a19f58ffbad81a803585fea79a848
+results/2026-11-11-p637b-conc/gm4/conc.log|1ce0cabe231879a6e6bb3f0ba7f6105ec6f9947f789bff3c1f66ddeea478e328
+results/2026-11-11-p637b-conc/gm4/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/gm4/posture.txt|fe03b3ce0bf092144afc0aad6a8f765d24016128067beaba1c936dab6aec1c47
+results/2026-11-11-p637b-conc/gm8/boot.txt|f4e7fc74e573867864de507bec92dca4659b342198b8dcec7cf301a117bd7315
+results/2026-11-11-p637b-conc/gm8/conc.log|f812723c265db6f62680cd86320005d3738d84ebcfe010955e0daa39ec708306
+results/2026-11-11-p637b-conc/gm8/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/gm8/posture.txt|8e44f1f5c1925318d467ca1c3ac230191f4a764165b10e4b930494c558c4c113
+results/2026-11-11-p637b-conc/p139_conc.py|79039a778e031396a3f46f20bc4fd233082ca25e2fd7c7d2d3223e8c9d7a17b8
+results/2026-11-11-p637b-conc/q40/boot.txt|6aee6290a22158bd6d27f079f045eb9f8830049fc5d595a252052a47a143e1aa
+results/2026-11-11-p637b-conc/q40/conc.log|0b5dc64177df273a7204ca39d696fbded5c266e1fe22966b662d01336ebc195d
+results/2026-11-11-p637b-conc/q40/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/q40/posture.txt|776b7f98b39961459ee953a2b102cfbea864621f7c32ce4ced53ddd79b498656
+results/2026-11-11-p637b-conc/q43/boot.txt|e16f0835e3c5968922788a3ce3552cda229bbc9feb18b3bafbc8fc53b440f464
+results/2026-11-11-p637b-conc/q43/conc.log|6733ec8fcf6f8bae2ebec0eb2cef18b05e902d359ae2e5ffd9fe7a4556df6003
+results/2026-11-11-p637b-conc/q43/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/q43/posture.txt|b5939eef5a74a4a9140511dbd5644d53df5d94de9bea9989c26e459fcecca06e
+results/2026-11-11-p637b-conc/q80/boot.txt|b7a31140f32c3b4a595966059b17bde2ae0c3ec31c6f048cdc9ebede7cf8a729
+results/2026-11-11-p637b-conc/q80/conc.log|79be67e204eecb89948feaf4aad93969f3654cd8f50625d8ed05891f3a42165b
+results/2026-11-11-p637b-conc/q80/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/q80/posture.txt|0c36b160de793880104b80ce816b10818782c7ff9df6c063be4f519c1563c755
+results/2026-11-11-p637b-conc/q83/boot.txt|f630ea9c51cdf835d7252218e7e921ac94565d2fed8e416a27bb4c374f05e176
+results/2026-11-11-p637b-conc/q83/conc.log|fee5a9c06693d7344f8f660d9be584605149def64cf269dfe3e2ba54d693d76a
+results/2026-11-11-p637b-conc/q83/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/q83/posture.txt|9e09d2ca1d4195a818d6d641b308836cde41e84fb8bb4a6c4baf4cab8def554e
+results/2026-11-11-p637b-conc/qf0/boot.txt|12471b02bc6536a004ead0c259cfb30933787a607e63fe40cd8d27e262cccdce
+results/2026-11-11-p637b-conc/qf0/conc.log|2f461ae38e1acc5a8c5323945753f240dd871ca7d223a38ed9b78b9b68e1f24b
+results/2026-11-11-p637b-conc/qf0/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/qf0/posture.txt|c6f4d9e19141bf38a97c6f258bf83c1e5ce5c422ad471e916d23befb5aab8e3a
+results/2026-11-11-p637b-conc/qf3/boot.txt|d640e33c6212e46de51eb6ee9fb27dd42f9f5658db3ea7d56d803d9a4c7f3de8
+results/2026-11-11-p637b-conc/qf3/conc.log|425f4ff35a964df0eac86b91a3c4ccf646c32eec36acd932dc7949b559d9a8a7
+results/2026-11-11-p637b-conc/qf3/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/qf3/posture.txt|cb4df0d1b026bbd2f0c5e68502bb4edc1764677fb4666b86094f249dcb67ddfa
+results/2026-11-11-p637b-conc/tq_3bit/boot.txt|4bedc2d8f23134fc6b59e2688fadb1595f2a8bdff68790ae8f55c66afb30b8c2
+results/2026-11-11-p637b-conc/tq_3bit/conc.log|aafc847d0f96732f4fa11d58b9f8cd35a00e78b6f2045fac9a77e956480edd7b
+results/2026-11-11-p637b-conc/tq_3bit/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/tq_3bit/posture.txt|4414ccc9f85c82b7860b60b17b84f88a017babbe1e55af70dca26308472211d8
+results/2026-11-11-p637b-conc/tq_4bit/boot.txt|e9de68f1f1f2baf78a2621c8798690f86eb85967cf38862ea97501880b20f500
+results/2026-11-11-p637b-conc/tq_4bit/conc.log|61bcc9fd707d1902ac35921fb904425abf5588a90d1783201c863d9f9b23cbad
+results/2026-11-11-p637b-conc/tq_4bit/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/tq_4bit/posture.txt|c8cdbf066b058506e7510eed542eaa755b458965439f0ae07a1f5d3dde5205b1
+results/2026-11-11-p637b-conc/tq_k3v4/boot.txt|80c87adb14063587a71639a6c76ab80012030a402b701aed8cc9972d289f61ef
+results/2026-11-11-p637b-conc/tq_k3v4/conc.log|44ed2488d9fb0a731b77d9db40b31477cb25aaf66f43d2eb88cbcac176dbba0a
+results/2026-11-11-p637b-conc/tq_k3v4/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/tq_k3v4/posture.txt|069f3f362c6d901fdd2856f76e002d1d2c85a7fc470c668176be9deda24da2e3
+results/2026-11-11-p637b-conc/tq_k8v4/boot.txt|18383513ee8fa24de9a9e1bd06df6e602a242e49afe3e58c47bbb29bf0e4382a
+results/2026-11-11-p637b-conc/tq_k8v4/conc.log|ca503e20cccd2f46be2a80cabd7f2b8618c1114ded27dee44b017eba27f8d563
+results/2026-11-11-p637b-conc/tq_k8v4/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-p637b-conc/tq_k8v4/posture.txt|d877069d86ba67b8b8b8ce2b0f489b204ea1a49b4e3a592b3714418a5732153c
+results/2026-11-11-p647-r148-mxkv-admission/VLLM-ARC-MASTER-PLAN.md|6ab402820befad5bed778355e088d6a1a2ecd1f5a69b93c5c56874bb2df03c19
+results/2026-11-11-r140-gemma128k/README.md|52797d4a59c508d1e2f14e3f61e52e51455efaba81eba6c25f0d83c12b8f2cee
+results/2026-11-11-r140-gemma128k/SHA256SUMS.r140c|b46f50cd2bd8bf23b75b1238995337c525ef00dba0e81b9b77ffb435cd9ba2bb
+results/2026-11-11-r140-gemma128k/SHA256SUMS.redacted|e1248c57a8aed1406ff465b5f96134f1f4c7feb3654234a3acbc54cf1ef921f0
+results/2026-11-11-r140-gemma128k/gm4x/boot.txt|da04a678a929aa06c86d4643aead051c308fec31ccb26ff9bf92c14959464c8b
+results/2026-11-11-r140-gemma128k/gm4x/boot_r140c.txt|a569abf5865204492247e257d2e220ebb059d20dfd5db77eb53e72bccd2c1684
+results/2026-11-11-r140-gemma128k/gm4x/outcome.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-r140-gemma128k/gm4x/outcome_r140c.txt|cc722fe867564367fdf78c895a5dbf36d9e4fd1c118eca4c7f707935949e80bc
+results/2026-11-11-r140-gemma128k/gm4x/p140_probe_gm4x_probe_b130300.json|95d943728d2bbc4bb9895e59fc77ff4fba295602a2c334cb0486bdbfcd240678
+results/2026-11-11-r140-gemma128k/gm4x/p140_probe_gm4x_probe_b131000.json|ea90084687337c2e9dc01256b3113057fa1ec0bb9c2403ac273be9dedfa1e8fa
+results/2026-11-11-r140-gemma128k/gm4x/posture.txt|00570e9ee18e97f6dc66f139de9cc89a112a1f674c7cc01c425deca3be8dd26b
+results/2026-11-11-r140-gemma128k/gm4x/posture_r140c.txt|fc05e1858418fee8a70725ccdcbac7e392fd41db541691175787e5f703f6f2f9
+results/2026-11-11-r140-gemma128k/gm8x/boot.txt|46663d024e27f22bfa087e85361c4d9a5c1b0f063a9948fc4ba175467170894b
+results/2026-11-11-r140-gemma128k/gm8x/outcome.txt|7af720d2987c1a4eb2c745d909026edc2778cfd85d4f80b523beecc9d7d9b28d
+results/2026-11-11-r140-gemma128k/p139_conc.py|79039a778e031396a3f46f20bc4fd233082ca25e2fd7c7d2d3223e8c9d7a17b8
+results/2026-11-12-p647-cert24-gate/VERDICT.md|58fbcd8d58f1d1472cd8d6d4cd15d4cecbd59eaf4bcd433b912dd718a3dff9b4
+results/2026-11-14-p647-s1-acceptknee/ANALYSIS.md|cade2f0ebb65f179671192e32687a162b173dcd0890189170a4a9a4c7565cf28
+results/2026-11-14-p647-s1-acceptknee/INTERFERENCE-TIMELINE.md|7cc62bf2b6b4796e424fb9b30a2ed648e2f21b7d5e19d062155a4d9c38c24a93
+results/2026-11-14-p647-s1-acceptknee/acceptA23/m4q/conc.log|a0c3059a2fc343ee8a4f6a593b503336427b7e0ccb364c2ead8104007215c53a
+results/2026-11-14-p647-s1-acceptknee/acceptA23/m8q/conc.log|a0c3059a2fc343ee8a4f6a593b503336427b7e0ccb364c2ead8104007215c53a
+results/2026-11-14-p647-s1-acceptknee/acceptA23/mkq/conc.log|a0c3059a2fc343ee8a4f6a593b503336427b7e0ccb364c2ead8104007215c53a
+results/2026-11-14-p647-s1-acceptknee/acceptA23/mkq/outcome.txt|7af720d2987c1a4eb2c745d909026edc2778cfd85d4f80b523beecc9d7d9b28d
+results/2026-11-14-p647-s1-acceptknee/acceptA23/mkq_interfered/conc.log|4613b769b997d0023989dc8fd2109fc0391a35b0d1216554a828673841ec0cba
+results/2026-11-14-p647-s1-acceptknee/chain-logs/r185b.log|7bb63e36ebb97fc2e865f971e4b0251c6478e95fdd215b81b14e291ac11754ec
+results/2026-11-14-p647-s1-acceptknee/chain-logs/r186.log|13570ed5755c8d38edf0f9ae1bf103a4e5e28d30d50e181b54511e05b6dc2120
+results/2026-11-14-p647-s1-acceptknee/chain-logs/r190_quietwait.log|e8a22a16b1bc6208a173595e5ade10cb1f71bc4ac95d5443f2d3512003e053ef
+results/2026-11-14-p647-s1-acceptknee/ctrlA24/ctrlq/conc.log|a0c3059a2fc343ee8a4f6a593b503336427b7e0ccb364c2ead8104007215c53a
+results/2026-11-14-p647-s1-acceptknee/deqv2A26/deqv2_run1_nanartifact.txt|1d6b8c3c40c9c13cfd4230349785fdca3c31004a2e5bf81792030988cdea6e3a
+results/2026-11-18-p647-t1-attribution/ANALYSIS.md|69756111a1247028098df3e60c655225113b16e107a32ea96bd5741de6c38010
+results/2026-11-18-p647-t1-attribution/t1A26/kbench_diag/bench_kernel.txt|b7580867ee3b48e48b42cccf11934c2f01e5c3abb10705b501a452e10f549380
+results/2026-11-19-p647-cert25zc-battery/VERDICT.md|2c60115ec329ca4b206faa1b11a5922591b76deb30e1e81a67a8d8e5bf5ba463
+results/2026-11-19-p647-cert25zc-battery/verdict_recompute.out|47380575e9aba92a1d9928a99b5cde83aab335fd6b3cb409dcf92c54ef6bb839
+results/2026-11-19-p647-cert25zc-battery/verdict_recompute.sh|0c3a7ccfc98911ca84d5abe2fc2487bcea07e1076dc2dd9954a9530a3565a1a1
+results/2026-11-20-p647-arc7-r203b-permuted-vframe/r203b_faces_summary.txt|762e9d44508020258cc13768cb46a405eb49ad67475d1f91e878c4abff695dbc
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/fail1/EVIDENCE.md|317047a8a6f074d3acd4d0587b60e1cdc7120daac90690919a81e48723945ac8
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/fail2/EVIDENCE.md|48346ebcafd2b44b298d1823037dc430e3e6126d26922be54e78027980323571
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/boot.txt|7c9afe17777594b2d94b6b0840e8a444ba3b97b87c46c01ad78a3c1889a43102
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c1024_n1/metrics_after.txt|dfd4300dd89e3bc0f17d5792e4aebe99dcc9be07bb1147aa9f6040dea53ce2f6
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c1024_n1/metrics_before.txt|39931ce7bce7e6f45c34e362481d71e2e5dbbb7a572c205fa46158f1bccb2a49
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c16384_n1/metrics_after.txt|53346937f0c3d98973a8c2af1139f8e346841774d2324e2f91e8d158913c274f
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c16384_n1/metrics_before.txt|f6c49561f918e6d8958345aec2abbf6e57b70700cfb4f20f9d1a6c61430c1fd5
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c16384_n8/metrics_after.txt|9b5f11e60041ee5dedf328198ff6a5767d8dbc02353f0aeb0add6b8536fc1633
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c16384_n8/metrics_before.txt|385e25a4d94a78ff80312c5ec823126340dcff41c2660ed4cfc235cc58c4c329
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c32768_n1/metrics_after.txt|29c1a30d449d8ca4b84d426e8df9eb7dfb5dd4307be001efd985b606211a8f5e
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c32768_n1/metrics_before.txt|51a9575ded4049ecd4726a5d5755a67e8dd5a3e06242af026bf370d0064fddf9
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c32768_n8/metrics_after.txt|ed31f1b18491375fb9ddc6fd5cde77e4088d00c9205911214de23e1ee9acf9d8
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c32768_n8/metrics_before.txt|c01ece09019173e937f515f755e8ff33b8d1b9b54ef9fe1f5598c5f4b5293b66
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c4096_n1/metrics_after.txt|789e3ffc8bdff3ef68dbefcbed06dbf16c9a2b101f9571dd01575d3b0e18e92f
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c4096_n1/metrics_before.txt|0fc2aaff2d79498df4ec8eb32fd2222364b7fcb688952df60f7649452de71363
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c4096_n8/metrics_after.txt|7075d9bb95a11239b357f3acbd8675c0d4d8e9b69b76c91056ab2572f359352b
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c4096_n8/metrics_before.txt|7d8475fc240e0871f0f1ad0b51d53d78ad66b358eb39fee74b1bf6e519ccd879
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c8192_n1/metrics_after.txt|e9713b7c7edb382b9eead784fbcfdc7e6358ebece296a1cf84351376795e202d
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c8192_n1/metrics_before.txt|238b6361d7780e56db92d9d14341544b16fd4cd1f0dea80791a4792aada0ab9a
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c8192_n8/metrics_after.txt|0f35aebbafb9e334a4439629e9ddb49ecb857d93870d088d99949a38d98badb2
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/c8192_n8/metrics_before.txt|f0e5ad82ff75e3cc0851cb020623a92846122fbd289d6f99ff85722b1623e0fd
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/decoder.txt|85e3db5c27a0f1d39a5a44e6a1e1b5f82d44be2ff8ed596c740de78e2c03390c
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/dispatch.txt|1d51a97bf39becb2400204f1f58098206a641bb6f6ba06d82a63c80493ae23c5
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/erraudit.txt|bd0be98380f7324f22ca949df80f0ae58415c7c61ead4308d9189dbba658c533
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/markers.txt|37b74d154fbb6bcb6546a9f5c1ef7eafd888b506c2ad2655d2659daa55c4fd2f
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m4qa/outcome.txt|7af720d2987c1a4eb2c745d909026edc2778cfd85d4f80b523beecc9d7d9b28d
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/boot.txt|b0ceed4ae2486ba70693c46ea947eff0325b9172ad0cd7947d9b85e6bb5243ac
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c1024_n1/metrics_after.txt|479d705e4818ad77b0229b8af2c639096087af997711e13db27815ed0d0dc7f8
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c1024_n1/metrics_before.txt|9ac910c1aa4378e534a9af28de769410cd6b585a2b85e5f40a8042085de5e6a5
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c16384_n1/metrics_after.txt|ecfd502e395ba9f36ec40eaec129f8a2d7932bbde960f9f999fb50c5f8c501fd
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c16384_n1/metrics_before.txt|eef5497be1a931f3e14c045f2e293285fdc7da9b1f933501fec6f5883e5f0dc8
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c16384_n8/metrics_after.txt|094ce3b8cf8b5910fccf942081f5e222e4406b153333cfce365bba9573c5cd79
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c16384_n8/metrics_before.txt|885c4b753dce3235cb4dd8986dc3f964ca91478bd1b58a5750132aebd7cf8678
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c32768_n1/metrics_after.txt|98edaf8c27332f1c050401846d5d54c2c6a230801fe134020bbc51a741539f20
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c32768_n1/metrics_before.txt|d637889e0a86ebb6d0291329ad3c62f41d617c9225f6ef3de5b969af4439b1a9
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c32768_n8/metrics_after.txt|60f58c51948160dc5128dcf17b570675290f0c5209e6753c34b66ffa9029649d
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c32768_n8/metrics_before.txt|b488959d2d592489cbaa82d82397ce16214a16dea3d4027f27f72de7c7f8162c
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c4096_n1/metrics_after.txt|c406a5bb110977cec0b3ac3fdf46701d204d0a47043b471e467915e7fd740eb9
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c4096_n1/metrics_before.txt|ea61dbfb9b56ac9d6a23858ec665d8210b4fb52434df309e6544e89edc5e2333
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c4096_n8/metrics_after.txt|def931ebea9bdd6572a3122e0388baa9df1d0e1b44b87394a909618c1e5c11ec
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c4096_n8/metrics_before.txt|80fff4f24341f7f4139a6be615f8896da6f886141739d5df25d0154d9ff943d5
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c8192_n1/metrics_after.txt|bbd2b7a0b005583fcc3e1d1b36fa018075b02e97a4329ab424c9e5feef9ceadf
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c8192_n1/metrics_before.txt|4a9aebc511d547c76042e0e4e60814572a15a14329f9ac563860756e855e3033
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c8192_n8/metrics_after.txt|1f51c3945eb716bb046d61354d286ae91df8fd21496eadf6f1498b4899f62c94
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/c8192_n8/metrics_before.txt|89b7c7ba47b629d91ec78d639ad51614306828d2aaa153209dba42e5ee9e7339
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/decoder.txt|93c9c6595c43dfa0dcd54bb2b0ffe19d58ed3c372eca2291fd99d79a6265e024
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/dispatch.txt|1444f2bdca6b5b30c0f9e437473b1b30f34b6dae3bf10ce2f4234ae8dfed0e97
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/erraudit.txt|bd0be98380f7324f22ca949df80f0ae58415c7c61ead4308d9189dbba658c533
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/markers.txt|2c8f4d606e9a61fd625b14b8db139e73b1c1ca6b996a0710b68ac2680f9a0d10
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/m8qa/outcome.txt|7af720d2987c1a4eb2c745d909026edc2778cfd85d4f80b523beecc9d7d9b28d
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/boot.txt|64a5d1208b9c86fcb10f31d88c91a180f04d7516d0b02f95ba9bc0a86ed32e79
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c1024_n1/metrics_after.txt|537cd9f9665ff5cb9d4789828006ac334b828ee87d9e8b2f94ce4fba1c28df10
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c1024_n1/metrics_before.txt|cfee85380f6f1f72ecc9ee8f481e711a319226d7503fb4732427fb6ac9ecd981
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c16384_n1/metrics_after.txt|b317c7c481fd6b048166cdff81be691ecb691fefba38f3d2533398a9df5a1e4b
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c16384_n1/metrics_before.txt|b97f5c6b1f8970ffd674665574d82c35186e02f52fb69de95774750b25d5b3f7
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c16384_n8/metrics_after.txt|7f129edd927108c7e7c07f463697c24017bb9c157ae8a2c911f554197f32df65
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c16384_n8/metrics_before.txt|0b2e4e7017b3c730b6692896220a9768b66e55a189df9748441467c4e2d17393
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c32768_n1/metrics_after.txt|3e85c28c5afd438f7266a007b273388b1a543a82cb02e75e64298f4cea9882c6
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c32768_n1/metrics_before.txt|53edda556336c22cb5c153dbf746e2281ecb7bd933e01ac220998514e7f72909
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c32768_n8/metrics_after.txt|931883e6e55126d36233080b585dc0b2847d01c0cbe7ef8406e1617f04c7ec5a
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c32768_n8/metrics_before.txt|93d621c2c0ab3f42746763f0685ffdbfd1492c3994ada62b70aef5a73a9adbed
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c4096_n1/metrics_after.txt|19d24240971cb434b55b03b3401eb348f6bca60a971b6fc90863ec1a2e71abe0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c4096_n1/metrics_before.txt|7dab0b5e5ccb9ca6693a1ad4dc5e3abf2e0151c2d4b7946f664a3368fbc40c78
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c4096_n8/metrics_after.txt|2c72bb8342222ba894a5029ecbd340eb4734ed7286fc08cf8d2f7900b1bf5c26
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c4096_n8/metrics_before.txt|ab28526cd9f01e9d95dc7ba50f1d8b7cfa24e1c94068e0dc815c79b27585fd27
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c8192_n1/metrics_after.txt|e2b33d23f65f0f8fe86b24ebebc36dad107d516d8a56e23304badd378d5d42d0
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c8192_n1/metrics_before.txt|a7efc9ee4359ba22de919909a5ccaa07d6125c3552e3de8c9461fa534049b6be
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c8192_n8/metrics_after.txt|645ddf38984893d62461c7ad914f5a979d9e2a38a8577b59d552fa4b8f26881d
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/c8192_n8/metrics_before.txt|ef5470d18fd6608dc8fc665c00f3354eaffb7c8d6efdb89e3968a5ba6717eb2b
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/decoder.txt|772dea3a08ac9971999a9138d00ca65e0329e771bb4678d6b1db0ffca028ddba
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/dispatch.txt|4832ad17dcbac27360cffd01561685154d24bcfbf18f26d73361e248e14fa5f4
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/erraudit.txt|bd0be98380f7324f22ca949df80f0ae58415c7c61ead4308d9189dbba658c533
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/markers.txt|359b91f90c63ad06e40893bbaf0fd29137257c90838e486cb5375f35808df732
+results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4/mkqa/outcome.txt|7af720d2987c1a4eb2c745d909026edc2778cfd85d4f80b523beecc9d7d9b28d
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/boot.txt|d5dfa5d5b6014b6c423b4be490d264917957758f2cba4cb4c6f5b9d9cf609362
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/c16384_n1/metrics_after.txt|b9bf64f608d6fd2a5663324771e0aeab9a71ae7c8190ff9be219dfefba85b461
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/c16384_n1/metrics_before.txt|5a143435e5e75bf21f7a145a28e09b6fefba17fc4fe332e9eae508bfa04e83fd
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/c16384_n8/metrics_after.txt|640c5abc4e5595b0ec4d244a9386df8db2917bebd0f4f89129c7751bacac5239
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/c16384_n8/metrics_before.txt|5de1001e9e131683a1cf53b2694b2086c557066588b7143b703e29fca0c97096
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/c32768_n1/metrics_after.txt|2208f5dc0be7b06695bb577d9ab5f63f17c737003de6a5f935db42adbcd2fdd3
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/c32768_n1/metrics_before.txt|d1be30c9e5a36cd44e408de80f5bb8ea8efe6cba996f89992b856111db46f9aa
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/decoder.txt|938018d09f03192b632863ea07d3ff1b23fb1e776078c76c60b0b91ab9064fb3
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/dispatch.txt|980eb439fbb47ea4944d4145b2d32875bffa668ec02ea621535eea037e48b541
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/erraudit.txt|bd0be98380f7324f22ca949df80f0ae58415c7c61ead4308d9189dbba658c533
+results/2026-11-21-p647-arc7-r212b-lane-isolator/A_triton/telemetry.txt|e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/boot.txt|965df82a9a8b2791d7b2e3cfa78510d90e24bf885142ef7180b527f599545599
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/c16384_n1/metrics_after.txt|b41da5dccf076152e1a3fb70791b36cf0c6bfb23b4e1e163b20b22db8495f7f1
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/c16384_n1/metrics_before.txt|0b2ed5abab54e386c27515fddd4be47dc85909568a2dfe2f3ef415683bf91659
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/c16384_n8/metrics_after.txt|6f36e664733113dfd54edeb49a70f49bd74d6c8ff565a8274dac84ded4a53694
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/c16384_n8/metrics_before.txt|8c0934e509088e59e35eb064cd0917868c383239a1fbbd445523018d9f1be85c
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/c32768_n1/metrics_after.txt|90e4104545810d75e39344c6c7adad31a323db974a12f95ebb78f27966eedb84
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/c32768_n1/metrics_before.txt|44042cd292be3d03514b73844a9590ef35ed43e14433c1b3b1f982b8eae08045
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/decoder.txt|3f1b8c363b9bbcb4de0d7b6441f455d1fe0e5e5088b99f139efd63189216a14b
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/dispatch.txt|727c1369c24422c83604ea9e12664cd21b58bb8de2be00dc510b1c3280522760
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/erraudit.txt|bd0be98380f7324f22ca949df80f0ae58415c7c61ead4308d9189dbba658c533
+results/2026-11-21-p647-arc7-r212b-lane-isolator/B_native/telemetry.txt|6288c792a469cb155db8062cd0c3fec558d4bf55fbeac0ef932b336d9fe75cd7
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/boot.txt|7b15d148003417cd62f7e88e05f8a6c7221aeae8eb2c304b7ee77043a2a5c954
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/c16384_n1/metrics_after.txt|5e36e5401969c8cbbf7b0ef865dbbe078d3dc13ca7ec81e2dbf61c740722295c
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/c16384_n1/metrics_before.txt|d3dcf1d0c9ce947cfdf127e7a6e9db8b8dfe85a8eb167b868982b9f603228b8a
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/c16384_n8/metrics_after.txt|68616102856523d9cfb6aaea25df26e5004ff932ade458a80b81d16e1bb5ac0f
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/c16384_n8/metrics_before.txt|6058fcc81edee3135d57f953804963dcc5e371a30240fac7c93a7d8f9886ce0b
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/c32768_n1/metrics_after.txt|1b6e0589ebe861a5f70dfe102b327014851357cc8fa3771aa6144de522191173
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/c32768_n1/metrics_before.txt|45e6f4f20aaa7823f29159acf32b513a86bb7a7e11c0299b8c8388117adce0f4
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/decoder.txt|8b2bc3e5ecffeeba6a0c225d743a443252e7eaf4561ef7947368bc521d85aed6
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/dispatch.txt|e6cce85f818b6eb7ae61f034811d0e8e3790869bd2af56d4928096136f498545
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/erraudit.txt|bd0be98380f7324f22ca949df80f0ae58415c7c61ead4308d9189dbba658c533
+results/2026-11-21-p647-arc7-r212b-lane-isolator/r212c_falsified/B_native/telemetry.txt|f223b2a9fa616719906ddc9aa592ba0568514a250e7ddceb45259051a17529b0
+results/2026-11-21-p647-arc7-r212d-knob-neutrality/VERDICT.md|16e33582c119e817622b8b21fc095583dd76ecac9dbe1f7c09a6c52edd0b5515
+results/2026-11-21-p647-arc7-r212e-insitu-trace/VERDICT.md|75f9b0de55a4ed1fd34bce4aac9b173981c7c4b4a6d2fe9a887430bbd61996b4
+results/2026-11-21-p647-arc7-r212f-mseq-ladder/VERDICT.md|374dfff31d863750cbed6e1cd6e7c346a949c50ab9b3c6bdb6665d6efcdeca46
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/c16384_n1/metrics_after.txt|86dc33bbe546cda1674a06c68eeb97c1ad5c8fca6c2f65245574118f83930f97
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/c16384_n1/metrics_before.txt|32de28bcbfef4895b66e5da20b192fe396924f8aafa5bdfb8ed22bc04ed9c602
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/c16384_n1/serve_snapshot.log|73cd53963538eb02373749c413449b9d803120edc963a6766b20620201bca856
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/c16384_n8/metrics_after.txt|4b5bc52145125a23e61cf65b4eff521e4431d4e3159c116ada257c74f8b7b8bd
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/c16384_n8/metrics_before.txt|feb827ac6b4536d9666193f9344ae35d92484cd5b336abedac947db79d1bd21f
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/c16384_n8/serve_snapshot.log|018896739570fe9a252125998efa0d2bdb85f400feb871072823569906d73a7d
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/c32768_n1/metrics_after.txt|ed2932842dcf677c58c7d9e142106ce69765b69deee01bfb584c90602aa49dc1
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/c32768_n1/metrics_before.txt|aa13408baa9ba301c03a39a945a4cdba0bb936a0d9effcdee5e6b2ca818b2130
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/c32768_n1/serve_snapshot.log|522005435da3fd995c69ae8788506dd28a31a7d06119ca14cc2efc1de4e862d7
+results/2026-11-21-p647-arc7-r212g-fix-e2e/B_native_fixed/serve.log|28708fb20550bee177530fce41c3f77050cd736910a0c4a21ec074da7ce6cfa2
+results/2026-11-21-p647-arc7-r212g-fix-e2e/VERDICT.md|fdf7df176996e189aac6b26a159b75be377ceba35934ee21d75c9558fc4482c4
+results/2026-11-21-p647-arc7-r212h-formats-e2e/VERDICT.md|20f4ccf7224b2e48a9b8c0397d06ce0b746af30482d4aea393018cc83d4d4238
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/c16384_n1/metrics_after.txt|c802c15f615172752f64edb90423c6c625b81840a89d0d5404d2baa589410ec4
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/c16384_n1/metrics_before.txt|a471d07935bea7d92e61c7c25d9921f90c4a1fbb28e5a1b8cc0e3db02a2a300d
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/c16384_n1/serve_snapshot.log|f35157566695c79eb1224d3dc81037109baffc3092ecc09a849338612ef701a5
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/c32768_n1/metrics_after.txt|a4e9e3993ce47ebef8a5dd1263aa9148afe3730ba980d7832d4c8e1756f05778
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/c32768_n1/metrics_before.txt|5da83e0bfbcc7794a47b0f286450942001b41956a978938e9a39f19255c52efe
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/c32768_n1/serve_snapshot.log|66e3c8e9a18eec515aab135945698a77b7c61039fc1451cdb671add266fd828a
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/c8192_n1/metrics_after.txt|72d99d1087dcc5fd3f356bce296e65accc4eca1ce9352dca002956bd03f3505c
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/c8192_n1/metrics_before.txt|b0198a48494e2760e4f57bfbc09c95259b486df18608609971cc5efae6130d65
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/c8192_n1/serve_snapshot.log|02698504eea55663b002fd2c5a653e221b975e42ec6da8494bd214b74b4f037a
+results/2026-11-21-p647-arc7-r212h-formats-e2e/m8qa/serve.log|8bd5bd2edc99bd209dbf1c44386e300f95e899be965e7fb1050e660a0a8700ca
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/c16384_n1/metrics_after.txt|04db99e55e4cf87efbfcfccb160060558079a4e9d747c290489e57155972300a
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/c16384_n1/metrics_before.txt|d25da05f53f1c83d10d645a2c3c12c7d8f6a9c55e6422ffee9230b36dd907e2c
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/c16384_n1/serve_snapshot.log|6306ceb8ed0958d480bd301b1834df79b36d3e0bda7f54fb820ff00b3d648810
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/c32768_n1/metrics_after.txt|04e89908d8d88dfbe9ff38c41a550661b3b15d42c7c3362032862b75f7ba4670
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/c32768_n1/metrics_before.txt|e54acaf456cfbcc0c72f35b89eb7ddf851078bb94f2366e3410c1c6307ffe0ab
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/c32768_n1/serve_snapshot.log|3014b64c0f2811e03d65d5026e3696e92ebcf9a56a31fd140172d3767fe1be93
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/c8192_n1/metrics_after.txt|8da79ee9c73861ac0ea9bf396901ec4fa247b0c36f8bb1151500c3bbff9b85f6
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/c8192_n1/metrics_before.txt|ad51ba5c417d740d7214298c582ecb7ce2cce75c0a706497565ce45817d55675
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/c8192_n1/serve_snapshot.log|18b46ff119c8164a528c7654eb81256c8e0454bf946312956d3af458dfcbf7e3
+results/2026-11-21-p647-arc7-r212h-formats-e2e/mkqa/serve.log|0e1f91a3cbf261a869d75c4287d4b180883934df67464eb2abc5c94d76600d28
+results/2026-11-22-p647-cert26-battery/VERDICT.md|b1200f49250975d600f70ef7b9eb5d4a1c41f46e6670484a1a73e7f489e10808
+results/2026-11-23-p647-r229-format-replay/VERDICT.md|a3042844124e5b74fba57e88b96d36af60725ba761a2c77379539e395366f7a2
+results/2026-11-24-p647-r239-record-lanes/VERDICT.md|17d7bb6d4ba48afdbdba12b02b5e38067f39ebc2e70e86547f1cac2b22a2a680
+results/2026-11-24-p647-r239-record-lanes/reval_agg8.py|1528d71fdd460ec82221bcff548e262a9f48a12ba102d543f55a78e5089cf2ba
+results/2026-11-24-p647-r240-reports/VERDICT.md|b14309b8628159b3ca333d9a1190362c49ec5be145118b651c04df06ce49276c
+results/2026-11-24-p647-r240b-conc/VERDICT.md|57d6607a6db2505a13f159438d254b60a2272f7d7ae95c901dccc56eaaa46f6f
+results/2026-11-24-p647-r240c-gemma128k/VERDICT.md|9b241fd28983b4488903d79e0d00133f2636ef6b367371d1fb8312bca1871398
+results/2026-11-25-p647-r241-mxkv-lmcfree/VERDICT.md|2e31b994a852964235bb932dc860f083ee967360e64774929bd6be2ad13caf43
+results/2026-11-26-p647-cert29-gate/VERDICT.md|3e98bbce7852750b0dc50a41da0187d4d19631e7c86e4f68fb6ed9cdcdc737dc
+results/2026-11-26-p647-pd-lmc-mx-boot-gate/VERDICT.md|ffaf30967f0a8177269aaf060e66c2cdebd601ad9716ff49defde7ed356cc810
+results/2026-11-26-p647-ph2-r249-lmc-mx-interop/SHA256SUMS.rig|692caa0376663a8dd1c97ac929ba1fbb9f7c528a3e7c356dc6d44f46f027fb6d
+results/2026-11-26-p647-r245-page128/e2e/VERDICT.md|e21d206120a77f7eba759fd82ed6a818a77709c574b73fff443eb2d4d07783af
+results/2026-11-26-p647-r247-mx-surface/VERDICT.md|88f10d7f1a772b1f45af693c5a2ab8a90e9816bc5ebe9b8b678a9ee881f9ac19
+results/2026-11-27-p647-cert29-gate-r264/SHA256SUMS.rig|b2c997b8094726324f89bc50fbc19b2b4868bf457be7a60f82fb2d35a8c84980
+results/2026-11-27-p647-cert29-gate-r264/VERDICT.md|47e2aad9160a45dd797079983d122de9f3747596e1b6ccb8cbc7f394224b4110
+results/2026-11-27-p647-r256-devicelost-repro/VERDICT.md|c7bdeb31b3efb1eb92f3715d3c4951c61d405a7ccc9c660fa480f46dcf85a85e
+results/2026-11-27-p647-r257-faithful-replay/VERDICT.md|a2e233e0806d7b8876212bb515c4552cb73e91628d3e06727041ac1c5ba1d113
+results/2026-11-27-p647-r258b-frag-replay/VERDICT.md|5f6365f09ff7487191d9c9e9938364faf8929f59ff7fbb2b871b678e605753cb
+results/2026-11-27-p647-r259-eager-suite/VERDICT.md|2623d8f6325da3128c8f19f74c3f62df26e9eab3aee5a55d208f96c95a450bee
+results/2026-11-27-p647-r260-face-bisect/VERDICT.md|96c922ef6058d4becfeed08fa021a331d101e042c4559c1db85ed8f3e2c8a0e0
+results/2026-11-27-p647-r261-realwalk-replay/VERDICT.md|06e560408432780cf6ccbd608d821b07a97a3e4122fd50ff60f4d32c3272d6f0
+results/2026-11-27-p647-r262-expandview-ab/VERDICT.md|e1fe13d9acc8f6f7df8afbb1a3bd4d57618acf77df3cca0ad8b9f53937c8292a
+results/2026-11-27-p647-r263-cert29-rebuild/VERDICT.md|020aecb9f73a6c6ad77b6fb60a16de998f021b52e938a152c951ddac9d885061
+results/2026-11-28-p647-cert30-gate-r271/SHA256SUMS.leg|1fbb70236948e8ad2b3fab853ada169c35cec88c89c9f94c9e71434bb0e2ccea
+results/2026-11-28-p647-cert30-gate-r271/SHA256SUMS.rig|87d3fb7ee15ba8406155636550c322ad1019d778675e2a0ef75b1233c166ad03
+results/2026-11-28-p647-cert30-gate-r271/VERDICT.md|e4a0d2c23becc8d7a9b34b0494ac66a9501465620ff4e5440b3b5b3aef8c9068
+results/2026-11-28-p647-r266-gemma-analysis/SHA256SUMS.rig|7024266261c1845a8495295aee73bc94b02eda6dc98d7adeab14fc02a24ef950
+results/2026-11-28-p647-r266-gemma-analysis/VERDICT.md|b50d5a55962d34ba86c4aa458ce263f023420671bed2872a406e6689c4a93f84
+results/2026-11-28-p647-r266-gemma-analysis/VLLM-ARC-MASTER-PLAN.md|b5e6e66540026cc42cd1b815f1451100200455263e17350f49be98bec378b383
+results/2026-11-28-p647-r266-gemma-analysis/facts.md|ddf5ba00ebf74ea2e67f1190b6e946ba17cedfb7697a73d2948990171ab67e06
+results/2026-11-28-p647-r266b-gemma-batch2/SHA256SUMS.rig|80b9d0c30246307bb6777afd4141487c56c69c89e1edd9afcbd8ad41c051f3f8
+results/2026-11-28-p647-r266b-gemma-batch2/VERDICT.md|281388ffdd4a6cf563965a618cd0eda4d0eb32e33f61ade276db343f72e5a434
+results/2026-11-28-p647-r266b-gemma-batch2/facts.md|740c202d0ff765c308d8f007cb03ceb02e545e3cafc15441930f274354b230f2
+results/2026-11-28-p647-r266b-gemma-batch2/skin_audit.md|c6fd4bb953a23d3eebdd76de3739a5d245b6ac1e264da94434b24696c1e9bfd7
+results/2026-11-28-p647-r267-nan-canary/SHA256SUMS.rig|2190311a14f3b9212a4bcd07a97361cd97c86c9b783bbfb1346bcadfa2b89700
+results/2026-11-28-p647-r267-nan-canary/VERDICT.md|0820e6f8bc6d29a516267e2f8fe58c03912de737d1ee7b28d0d88553069d2ab9
+results/2026-11-28-p647-r268-trace-nonrepro/SHA256SUMS.rig|7f9dd05ca786736d0a801c92dcd4dac7711e64db6acd78fece1a234e2de56453
+results/2026-11-28-p647-r268-trace-nonrepro/VERDICT.md|0733777f94a08dadd69b52e7f22f0041acd256d63d27a0df6a692884f4c4d66c
+results/2026-11-28-p647-r268b-bisect/SHA256SUMS.rig|441e885425531dee49ac86c770ce3cf414e6a00f2db8561f13821a57810abe12
+results/2026-11-28-p647-r268b-bisect/VERDICT.md|4266046b51f1fddf0d93ea95e11cf6b6c66b416e1c8d38b986b86db1a56b374e
+results/2026-11-28-p647-r268c-trace/SHA256SUMS.rig|87e9b2b84781c2961ff3bc34ad15cbc1ac05c8f5a6c4b235a6e0a4675abf91f2
+results/2026-11-28-p647-r268c-trace/VERDICT.md|1a28f6a413427bcbbf689e078461aceaee4fb078690634770433d80953d1c98d
+results/2026-11-28-p647-r269-fixgate/SHA256SUMS.rig|9ca482583653a94c637c4a91ba4a06e8cd45e334ae16cecd4c6e939e1976d377
+results/2026-11-28-p647-r269-fixgate/VERDICT.md|40ce161e81eb955d00b6fed0fe68c959cf5a18c0a65aa15b627a539638692c2e
+results/2026-11-28-p647-r273-voracle/SHA256SUMS.rig|9b034c28705a8b4249b0494f79dc669dc24f9c5ed48bfce6b050fcf8c626aad5
+results/2026-11-28-p647-r273-voracle/VERDICT.md|48e0604436f77fe17bbf9daeacff6cdbd2f48059a4bd57e6e4cd6750bc652d01
+results/2026-11-29-p647-cert31-battery-r280/SHA256SUMS.rig|54ea6b2abf2d7c3063400c094f51ba900b0b3eaf83dd1e1dc0f328ccdb278d40
+results/2026-11-29-p647-cert31-battery-r280/VERDICT.md|4052cf5861ce06195f6b1de990cd6f66ce4d1982e86b6a01edcce2fea789a29c
+results/2026-11-29-p647-cert31-battery-r280/lmc/aa1.text|319b98633fa77b206ce099c297c1e20091f90ffcfb805b94e9e4723acc6899cc
+results/2026-11-29-p647-cert31-battery-r280/lmc/aa2.text|319b98633fa77b206ce099c297c1e20091f90ffcfb805b94e9e4723acc6899cc
+results/2026-11-29-p647-cert31-battery-r280/logs/launch.log|87b0d7c144ad0534b0e3f510895cb3ef97bc9396b1444e2460d27cee93c80e6d
+results/2026-11-29-p647-r281-ramble/SHA256SUMS.rig|47bbcd724d2919dffa6ad8ea398df8b27c7899a7bb23ed555b84545fc9715c34
+results/2026-11-29-p647-r281-ramble/VERDICT.md|a52773aa03908965530928d8d9d56932315e27a90fdbcc7dc8570df3bd193cf5
+results/2026-11-29-p647-r281-ramble/logs/launch.log|56990608ee337a4a857e81086f3d3c4dfc416ef04c2b5dc7f34f60d25557e159
+results/2026-11-29-p647-r283-amended/VERDICT.md|8377b01f947a51dd9a4b5e92b73b148160245f98c7152a456cf895b45ab1f27e
+results/2026-11-29-p647-r283-amended/launch.log|41eb15f0fc076d17c9e28df6f70f1d549c74b2621d31fa6bc2a89ddaf33872e5
+results/2026-11-29-p649-r286-qwen-record/SHA256SUMS.rig|98bb5fcca29bf434cdef23468ee23acf15b6dee956e269e48cb6c6c59b6a7c66
+results/2026-11-29-p649-r286-qwen-record/VERDICT.md|e77995ea32c4865ac6343680d74143666be64b61897c5be9e96e5e378de2708f
+results/2026-11-29-p649-r287-complete/SHA256SUMS.rig|ddc5877ea299ea00a2dbbd9dd79c963f6cdd7fb4b0ab2018a78f5eec8aae8a0c
+results/2026-11-29-p649-r287-complete/SHA256SUMS.serve-post|a9dba12b51d12583c5326f5c91145b20224481f42f4cfb456f729b38d213db0b
+results/2026-11-30-p649-r288-conc-gemma/SHA256SUMS.rig|a87d0ad2b4799fe58f27d6f26345d0613150ab9af30b273f19a04e441d0dc0d9
+results/2026-11-30-p649-r288-conc-gemma/SHA256SUMS.serve-post|fd4d0c2a17b27eabde5552acd510a67ff777f25dd27ae26e7afb381296e55996
+results/2026-11-30-p649-r290-conc-qwen/SHA256SUMS.rig|227df8517d590cf05c918d318885afbdcd89b487d9e8edf35d3d15688b6806e0
+results/2026-11-30-p649-r290-conc-qwen/SHA256SUMS.serve-post|c3dadb15e12bfcea33e819678a9f6e6d949e1f4fda70aa5412d3e0f81b59ee30
+results/2026-11-30-p650-r291-accept-probe/SHA256SUMS.rig|7a29177020ff65ac01c0c4ceb758780c7e52a024781a0a8194b5e74111085ff0
+results/2026-11-30-p650-r291-accept-probe/SHA256SUMS.serve-post|121806a5de1dec42054bd57f8b40dc990282423dd2f37e537d2b6599b31c0288
+results/2026-12-01-p649-cert32-battery-r301/SHA256SUMS.rig|bea047ecc7de538569fdc9fa136bfab60de4cefafdfbac8dd334a73a965414bc
+results/2026-12-01-p649-cert32-battery-r301/lmc/aa1.text|319b98633fa77b206ce099c297c1e20091f90ffcfb805b94e9e4723acc6899cc
+results/2026-12-01-p649-cert32-battery-r301/lmc/aa2.text|319b98633fa77b206ce099c297c1e20091f90ffcfb805b94e9e4723acc6899cc
+results/2026-12-01-p649-cert32-battery-r301/logs/launch.log|8ee2af780358575484cf691eb3a243bf64f248fd5cf200b12580cd1511a7c95b
+results/2026-12-01-p649-r299-fp8cont/SHA256SUMS.rig|6c3003445cb17bd611a438892b11d705570a1ac98d1b6f12ca5403623817e1b0
+results/2026-12-01-p649-r299-fp8cont/SHA256SUMS.serve-post|2332d19ac67ec5401bb64d68df7c4df3a72c5e8d9bbd3f8fede629c52a598ed7
+results/2026-12-01-p649-r303-t1census/SHA256SUMS.rig|160e615f356ce065b4c651c8e2ee3942db90e49531da6c4dd0b3c2a786ad8927
+results/REDACTION-2026-10-31.md|33b935305c662cd29d6a7c09777d30385e92ad26a6e697f158144e6b419ea227
+results/REDACTION-2026-11-01.md|e756f2e2de05bdb2717487e506de08432ad4207427812650a8957d3601393007
+results/REDACTION-2026-11-02-p614.md|a25f64d72971a2228de4655926b458ce758fb77908eae1681eac03d0ee312182
+results/REDACTION-2026-11-02-p615.md|64d0b17ac48a0194e0c6581a4ceef0042549c079ceaa1bb78224bb55f20e6c47
+results/REDACTION-2026-11-02.md|0061c6db8f193e299752949e106d8293483da6b4cf35d1a1bcfeab7a67386779
+results/REDACTION-2026-11-03-p615c.md|b7d2cf584c533c51742f1777d60b8027e7f7651b219c0c41cf8d6f336b8cbac5
+results/REDACTION-2026-11-03-p616a.md|446fe2a59422cb53719b49e660f75a89a2930f131808df79cf6819edcb5c010c
+results/REDACTION-2026-11-03-p616b.md|c9fdf9cc49a640d3150b286e965a5138e3bbe9289ab282b06cc9aebb8cab775d
+results/REDACTION-2026-11-03-p616c.md|4020346a4308fdd57d9d1593972f7eff01411b6e017359b55f1e85e5cb2fec51
+results/REDACTION-2026-11-03-p618b.md|d9839eb6701be4ea28f2875aaf200a9c64e7350644bbd6f821f01b01e6f07867
+results/REDACTION-2026-11-04-p618-cert7.md|005420d91275523158913a21df5b6999316c7546816ee17ccc53a5be7b3c1f2d
+results/REDACTION-2026-11-04-p619-tqverify.md|90bc95727ee4b062609f2f398a01a74accf4e2a79a22dac6b15b502e4f55b369
+results/REDACTION-2026-11-04-p620-prefill-opt.md|97c66fb8dd020292ac7f8a49e60d1b372e3ae289a3a0e6db276b5837648e9102
+results/REDACTION-2026-11-05-p621-arquant.md|cf1f1c969811745a3efc52f2e830bbbaa4307698beca1c497c0cd0c39579b022
+results/REDACTION-2026-11-05-p622.md|4f4cb99a3d141d4da68a34912795a54b96be3ac82c793721582a049f9178cd3f
+results/REDACTION-2026-11-06-p626.md|54f519ada9a8f8a22d16c8a59fd8ba3a88976692e2eef5c13e657dde18593a4c
+results/REDACTION-2026-11-06-p627.md|f46e884e25b4437c5d580a1921611e8cebf92679783c321b2a14a451bba7db07
+results/REDACTION-2026-11-07-p628.md|e64ba12b3058a25ae7e9d367617cd380365de4a76d3087d48922f32c938ce872
+results/REDACTION-2026-11-08-p630.md|d0b114a12800014e5eac7bbff33cf6079ba1594f45daf196ca4327757ec7f9c8
+results/REDACTION-2026-11-08-p631.md|336ce61118d6fa81bde25339dda2b977102e653de7545314e862d3650a517b91
+results/REDACTION-2026-11-09-p633.md|83000c1482efb863ddbbd69a71d00280f483417987c0643990f4682749a8376e
+results/REDACTION-2026-11-10-p635.md|f2495963b9e04533306e6c2e325e9f570eb4d480116447332ed476f7d159d763
+results/REDACTION-2026-11-11-p637b-conc.md|1783c0cf6f1ef45be6c8dcbf1f6d350fa5e8051898ae442e4fa614e0da49ffbb
+results/REDACTION-2026-11-11-r140-gemma128k.md|703c19354a95a0e16726b1da5ef12b4d31d88e846ee8b646ed55d6237968dc17
+results/REDACTION-2026-11-13-p647-cert25zb.md|4ab260fc03edb12ef6009613fc17956f630931ec5d9e22b6ff6288ebb93c0117
+results/REDACTION-2026-11-14-p647-s1.md|91d7abb998d58232fdc0c0bb2694a88aa9b489e49a74fd3742bbad5b0ae12f24
+results/REDACTION-2026-11-18-p647-b1.md|179702fc0bbadf35b5ce5850cdacd380e84b71c6e1b1de09ea3bcc09807ffaf7
+results/REDACTION-2026-11-19-p647-cert25zc-battery.md|84a0e4e6ddf83d5c6772d9c044fcb0cb26bb5340b0009f0d7cb672784b48eb0f
+results/REDACTION-2026-11-19-p647-tfe2.md|2548ced8c01b0fd94de67c8422162d4486974fce72ba589637323c96fc3aff49
+results/REDACTION-2026-11-19-p647-zc.md|9496ba30d6770830eaad9df9bafa1e2069a0bf87addf79fdccaff66267c69f38
+results/REDACTION-2026-11-21-p647-r212i.md|20e8c78b6971b917092049ff8dcf55f9c90fe29cee3929f18338ed01bc6f7954
+results/REDACTION-2026-11-21-p647-r212m4.md|b5df5da125eaed7d484c485c349abb27e7ec56d07f0dec10a0da2d854d34bec7
+results/REDACTION-2026-11-22-p647-cert26-battery.md|400ede316545a521931574787042c01b72255007b383184bb17ae7fe056c6ed0
+results/REDACTION-2026-11-22-p647-r213.md|ee2a1cd490b254b3e63a91d8912e2606c9aaabb8ea51c8e31f2c4b8b9472aad8
+results/REDACTION-2026-11-22-p647-r214.md|10d9f490a599e15055dc48ee0823b9240beaeb23a78bf87e88ee40d8a21890de
+results/REDACTION-2026-11-22-p647-r215.md|73135b7c32e0f2a78d319ba64d7e609d827d6234331293d723723ee19126af9d
+results/REDACTION-2026-11-22-p647-r216.md|b4d54a443324755b826c9e8243c67e42eeded47c1b514ae330e0a9a7a842a7bd
+results/REDACTION-2026-11-22-p647-r216b.md|750c6a478c318c3fda4134deabc42427f8919cd7acd827f28ea3c45c9b98ebad
+results/REDACTION-2026-11-22-p647-r217.md|f2ccdfeb37123965301108cc5c5ecefc716ab59e557b63f4a7c54e8f88c0f13c
+results/REDACTION-2026-11-22-p647-r217b.md|863709d7ee147ab651cdc05288898de747b4368126be9cf11a00d0a26be32e84
+results/REDACTION-2026-11-22-p647-r218.md|c73ab0282fe4f8cc441e7137e28b8a36a8e83e3d0f165fcdcd762a5837b6cb50
+results/REDACTION-2026-11-22-p647-r219.md|f7e726a9448dc60cb54860134d53b21ad016bd749ea09e4dc525ac6067f22fb4
+results/REDACTION-2026-11-22-p647-r219b.md|cd31c11e882cab997cb7f71ae5b3c2d346c968efed908bc09dcfb4fb07ad80e7
+results/REDACTION-2026-11-22-p647-r220b.md|64673c841fd9ea3bae2f5ceb43644758805f1a7d5132884124f524aac21992bf
+results/REDACTION-2026-11-24-r240a.md|a7fb10dcbe0d8b99b61dc06307c161a762efb2b25dc9658bc7ec7d513cadc155
+results/REDACTION-2026-11-24.md|9d05eea04bccade70221862b2ed8ecf07b1fefac5c33ae1139b74145ea985d86
+results/REDACTION-2026-11-25-p647-r241.md|e58d056535efb932c0125c9b17839809735c880b62643e658d43d56c1eff8bd1
+results/REDACTION-2026-11-26-r248-r249.md|b3ca24cfa4d835c8cc63f15f47d06847acaf9f00153e2942b5b92696236f44b0
+results/REDACTION-2026-11-27-p647-cert29-gate-r264.md|6c26bddbe3df29be1a7f8dc2be4690f827ac5bbe5d81b0d244d0c656e4708729
+results/REDACTION-2026-11-29-owner-notes.md|39c997a8639db43c9f31f272d1fa1136c902c972c91024d5357b91b4ae7c1038
+results/REDACTION-2026-11-29-r274.md|2e5eafe665269ce0352e6e71fc1039438b09b36b4118fe48fa973fea7cf16c9f
+results/REDACTION-2026-11-29-r277.md|d7f77606868b365cdd1a2fc6e0c8ae9eda21d7b631a9f5851396ce09d37fdb71
+results/REDACTION-2026-11-29-r278.md|0f5e9cc64e10b800737de0cdfdad865140a809bf5e94459e7cec98ac6c2a471b
+results/REDACTION-2026-11-29-r280-battery.md|fabb6380a6670e11f029fda85fdb21e8c619301c5858f63070e2f087e15a76a2
+results/REDACTION-2026-11-29-r281-ramble.md|5dad9a03a8a62a9782020a88fd8e49b4cce8e31579d3f978f9c2daef0652075c
+results/REDACTION-2026-11-29-r286-qwen-record.md|e4a5e5d5e99bc8adc80679c2af9172135e2e822f27914a462a939d2fe0041253
+results/REDACTION-2026-11-29-r287-complete.md|8a90d48f4f1dd20e34f34c1543e44d8f183a4965614cb190030c44e2ad2c3033
+results/REDACTION-2026-11-30-r288-conc-gemma.md|fffd64939b968b996709b482e8fe1a90604fb0593e7822a0dceaa66c16ff387e
+results/REDACTION-2026-11-30-r290-conc-qwen.md|c4bc8098d4c58b2d5b1eeb793465bf86d80c44f7dfb9c84112b37d0194d192e6
+results/REDACTION-2026-11-30-r291-accept-probe.md|d35a16d64b1037222feddaf03b25bc9d55738389f0d0283ccf026f84a96d0d54
+results/REDACTION-2026-12-01-r299-fp8cont.md|550bbb4e24d5f68c9b19dabcfe394e0b7da488bd887edf10ac84abe2a88d44d9
+results/REDACTION-2026-12-01-r301-battery.md|27f320171dbd878514c514f197c9148d9f02ed423fce651c97676cad09545938
+results/REDACTION-2026-12-01-r303-census.md|2bcf136b0ea3b37646a6ba3542c147262cb0a2242d0fa0af41dce66986f37043
+results/REDACTION-2026-12-03-r342.md|0986020636c5391b92ca1a9d53a015d4629ca6b52da0fac7f6a8577f77320331
+"""
+
+# r350: the unpinned pre-convention non-VERDICT working dirs (the C
+# class) - membership-pinned as a set, digest-less by the same design
+# decision as the 102 PRE_CONVENTION VERDICT banks (working scratch
+# ranks below verdicts). Equality-checked both directions: a new dir,
+# a vanished dir, or a VERDICT planted under one all fire.
+FROZEN_NONVERDICT_PRE = """
+2026-10-28-defect-b-deep-analysis
+2026-10-28-p2-step-decomposition-r22b
+2026-10-28-p3-r30-lmcache-first-leg
+2026-10-30-p6-r47a-ext-hitrate
+2026-11-01-p65-end-stall-analysis
+2026-11-03-p618b-repro
+2026-11-03-p618c-roundtest
+2026-11-04-p620-prefill-opt
+2026-11-05-p621-arquant
+2026-11-05-p621b-fa-headroom
+2026-11-05-p621c-fa-esimd-v2
+2026-11-05-p622-ar-lane
+2026-11-05-p623-docs-audit
+2026-11-06-p625-overlap-door
+2026-11-06-p626-mxfp4
+2026-11-06-p627-mxfp8
+2026-11-06-p628-gemma4
+2026-11-07-p629
+2026-11-08-p630-mxfp4-perf
+2026-11-08-p631-mxfp8-w8a16
+2026-11-08-p633-skinny-m
+2026-11-09-p632-v017-probe
+2026-11-09-p634-jm-ladder
+2026-11-10-p635-telemetry
+"""
+
 # r349 cross-pin: the gate's own bytes frozen inside every OTHER
 # gate-invoked law. r348 proved a dropped law call is a silent green --
 # but r348's own invocation is the one call it cannot watch: its
@@ -654,7 +1292,7 @@ PRE_CONVENTION = """
 # r349 controls). Legitimate moves: only at a new law wiring (a
 # check_currency edit), taken through --freeze.
 FROZEN_GATE = """
-7d781888671940b3086829add309b144ca6d867a827629b28510917e4933de10
+1914b99077cc6d504c7210d509c4a5aa94a2f07e2dc9cb9fc00a356b67935f0f
 """
 
 # Classes for lines the marker test cannot self-identify (no REDACTED bytes
@@ -815,6 +1453,92 @@ def _load_sums_pins():
     return out
 
 
+def _load_residue_pins():
+    """The FROZEN_RESIDUE block is file-keyed: results/-rel | digest."""
+    out = {}
+    for ln in FROZEN_RESIDUE.strip().splitlines():
+        if not ln.strip():
+            continue
+        parts = ln.split("|")
+        if len(parts) != 2 or len(parts[1]) != 64:
+            raise SystemExit(
+                "r342: malformed residue pin: {!r}".format(ln))
+        out[parts[0]] = parts[1]
+    return out
+
+
+def _tracked():
+    """The tracked universe under results/ -- the pushable-evidence law:
+    only tracked bytes can ride a bank path (untracked scratch is not
+    evidence and never lands)."""
+    out = subprocess.run(["git", "ls-files", "results/"], cwd=REPO,
+                          capture_output=True)
+    if out.returncode != 0:
+        sys.exit("r342: git ls-files failed:\n"
+                 + out.stderr.decode("utf-8", "replace"))
+    return [ln.replace("\\", "/").strip()
+            for ln in out.stdout.decode("utf-8").splitlines() if ln.strip()]
+
+
+def _c_dir_candidates(c, pre_set, tracked):
+    """The C-class working dirs, derived mechanically from the tracked
+    universe (a working dir with zero tracked bytes is scratch, not
+    evidence): a top-level results/ dir holding tracked files, itself
+    carrying no SHA256SUMS at the top, not pinned as a pre-convention
+    VERDICT bank, dated before the convention, holding no VERDICT.md
+    anywhere under it. The frozen set is equality-checked against this
+    derivation at verify time."""
+    cand = set()
+    for rel in tracked:
+        cand.add(rel.split("/")[1])
+    out = []
+    for name in sorted(cand):
+        top = _p(REPO, "results", name)
+        if not os.path.isdir(top) or "REDACTION" in name:
+            continue  # root files are the D class, never working dirs
+        if "results/" + name in c["sums_meta"] or name in pre_set:
+            continue  # own manifest at top / disclosed B class
+        if name >= CONVENTION_DATE:
+            continue
+        has_v = any(f == "VERDICT.md"
+                    for _r, _ds, fs in os.walk(top) for f in fs)
+        if not has_v:
+            out.append(name)
+    return out
+
+
+def _residue_census(c, pre_dirs, c_dirs):
+    """The uncovered tracked universe, classified. Covered = listed by
+    some on-disk manifest resolution, or itself a manifest file (its
+    bytes belong to the manifest layer: an unpinned manifest fires law
+    5, so no silent hole). Exempt = under a pre-convention VERDICT bank
+    (B) or under a frozen C working dir. Pinned-ancestry takes
+    precedence over the C exemption: a file under a manifest-bearing
+    sub-bank of an unpinned parent is residue, not C-covered (the
+    p635-telemetry lesson). Returns (residue, c_covered)."""
+    covered = set()
+    for _sha_v, listed, _walked in c["sums_meta"].values():
+        covered |= listed
+    covered |= {d + "/SHA256SUMS" for d in c["sums_meta"]}
+    b_pref = sorted("results/" + p for p in pre_dirs)
+    c_pref = sorted("results/" + p for p in c_dirs)
+    residue = []
+    c_cov = 0
+    for rel in _tracked():
+        if rel in covered:
+            continue
+        if any(rel.startswith(p + "/") for p in b_pref):
+            continue
+        if any(rel.startswith(d + "/") for d in c["sums_meta"]):
+            residue.append(rel)
+            continue
+        if any(rel.startswith(p + "/") for p in c_pref):
+            c_cov += 1
+            continue
+        residue.append(rel)
+    return residue, c_cov
+
+
 def census():
     """Walk every SUMS; return per-line outcomes + the coverage census."""
     ok, mism, miss, badlines = [], [], [], []
@@ -921,6 +1645,21 @@ def cmd_freeze():
         print(name)
     print('"""')
     print()
+    tracked = _tracked()
+    pre_set = {k[0] for k in _load_frozen(PRE_CONVENTION, 1)}
+    c_dirs = _c_dir_candidates(c, pre_set, tracked)
+    residue, _ccov = _residue_census(c, pre_set, c_dirs)
+    print("FROZEN_RESIDUE = \"\"\"")
+    for rel in residue:
+        print("{}|{}".format(rel, _sha(os.path.join(
+            REPO, rel.replace("/", os.sep)))))
+    print('"""')
+    print()
+    print("FROZEN_NONVERDICT_PRE = \"\"\"")
+    for name in c_dirs:
+        print(name)
+    print('"""')
+    print()
     print("FROZEN_GATE = \"\"\"")
     print(_sha(os.path.join(REPO, "tools", "check_currency.sh")))
     print('"""')
@@ -954,6 +1693,21 @@ def cmd_census():
           .format(len(fsums), ncomp, len(unpinned)))
     for d in unpinned:
         print("   [UNPINNED SUMS] {}".format(d))
+    # r350 residue census
+    fres = _load_residue_pins()
+    fnv = {k[0] for k in _load_frozen(FROZEN_NONVERDICT_PRE, 1)}
+    tracked = _tracked()
+    pre_set = {k[0] for k in _load_frozen(PRE_CONVENTION, 1)}
+    c_dirs = _c_dir_candidates(c, pre_set, tracked)
+    res, ccov = _residue_census(c, pre_set, c_dirs)
+    print("  residue (r350): {} pins frozen / {} derived / {} working-dir "
+          "bytes / {} frozen working dirs ({} derived)"
+          .format(len(fres), len(res), ccov, len(fnv), len(c_dirs)))
+    for rel in res:
+        if rel not in fres:
+            print("   [UNPINNED RESIDUE] {}".format(rel))
+    for name in sorted(set(c_dirs) ^ fnv):
+        print("   [WORKING-DIR SET DRIFT] {}".format(name))
 
 
 def gate():
@@ -1020,6 +1774,50 @@ def gate():
             fails.append("{} :: complete manifest stopped covering its bank, "
                          "unlisted: {}".format(d, sorted(walked - listed)[:5]))
 
+    # r350 residue freeze: every tracked byte under results/ is watched.
+    # The C working-dir set is equality-checked both directions against
+    # the frozen pin; every uncovered non-exempt tracked byte must be a
+    # pinned residue file (no-growth: a new bank is born complete); every
+    # pinned residue file must still exist and digest to its pin.
+    fres = _load_residue_pins()
+    fnv = {k[0] for k in _load_frozen(FROZEN_NONVERDICT_PRE, 1)}
+    tracked = _tracked()
+    c_now = set(_c_dir_candidates(c, pre_set, tracked))
+    if c_now != fnv:
+        grown = sorted(c_now - fnv)
+        gone = sorted(fnv - c_now)
+        if grown:
+            fails.append("r350: non-verdict working-dir set grew {} - a new "
+                         "pre-convention working dir must join the frozen "
+                         "set by a conscious re-freeze".format(grown))
+        if gone:
+            fails.append("r350: frozen working dir vanished {} - or a "
+                         "VERDICT.md was planted under one (the dir leaves "
+                         "the derivation when it gains a verdict)"
+                         .format(gone))
+    res_now, _ccov = _residue_census(c, pre_set, fnv)
+    for rel in res_now:
+        if rel not in fres:
+            fails.append("{} :: NEW UNCOVERED TRACKED BYTE (r350) - not "
+                         "listed by any manifest, not a pinned residue "
+                         "file: a bank must be born complete (every file "
+                         "under it listed in its SHA256SUMS) or the byte "
+                         "consciously re-frozen into FROZEN_RESIDUE"
+                         .format(rel))
+    for rel in sorted(fres):
+        rp = os.path.join(REPO, rel.replace("/", os.sep))
+        if not os.path.isfile(rp):
+            fails.append("{} :: pinned residue file vanished (r350)"
+                         .format(rel))
+        else:
+            cur = _sha(rp)
+            if cur != fres[rel]:
+                fails.append("{} :: RESIDUE DRIFT (r350) (pin {}, current "
+                             "{}) - banked bytes drifted with no classified "
+                             "exception; re-freeze consciously and record "
+                             "the change".format(rel, fres[rel][:12],
+                                                 cur[:12]))
+
     # r349 cross-pin: the gate's own bytes (the survivor that fires when
     # the r348 invocation itself is the tamper)
     gsha = _sha(os.path.join(REPO, "tools", "check_currency.sh"))
@@ -1038,9 +1836,10 @@ def gate():
     ncomp = sum(1 for v in fsums.values() if v[1] == "1")
     print("r342 bank-digest verify: clean ({} SUMS files, {} lines verified, "
           "{} classified exceptions, {} rig-homed/stale lines, {} "
-          "pre-convention banks pinned, {} manifests pinned / {} complete)"
+          "pre-convention banks pinned, {} manifests pinned / {} complete, "
+          "{} residue files pinned / {} working dirs)"
           .format(len(c["sums"]), len(c["ok"]), len(fm), len(fmiss), len(pre),
-                  len(fsums), ncomp))
+                  len(fsums), ncomp, len(fres), len(fnv)))
     return 0
 
 

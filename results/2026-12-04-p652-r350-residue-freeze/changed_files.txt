@@ -1,0 +1,36 @@
+r350 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+ M tools/check_currency.sh
+?? results/2026-12-04-p652-r350-residue-freeze/
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      |  86 +++-
+ README.md                         |   2 +-
+ docs/TESTING-arc.md               |   2 +-
+ docs/history/MIGRATION_HISTORY.md |   2 +-
+ docs/history/STATUS_HISTORY.md    |   2 +-
+ docs/history/TESTING_HISTORY.md   |   2 +-
+ tools/ar/r342_bank_digests.py     | 805 +++++++++++++++++++++++++++++++++++++-
+ tools/ar/r346_guide_digests.py    |   2 +-
+ tools/ar/r347_history_digests.py  |  10 +-
+ tools/ar/r348_gate_wiring.py      |   8 +-
+ tools/check_currency.sh           |  13 +-
+ 11 files changed, 912 insertions(+), 22 deletions(-)
+
+-- bank contents (names + sizes):
+       399  SHA256SUMS
+     17353  VERDICT.md
+     76106  census.txt
+      1200  changed_files.txt
+     11838  controls.txt
+     22552  instruments.txt

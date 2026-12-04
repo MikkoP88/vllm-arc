@@ -1,0 +1,2330 @@
+== r350 discovery census: five revisions, each defect found by its own
+== first-run LOUD fail; every transcript captured at the bank-time tree
+== (c9723c98 + the r342 extension; v2/v3/v4 byte-identical to their
+== pre-splice captures, proving determinism; the v1 pre-splice capture
+== had been SIGPIPE-truncated mid-line and is superseded by the
+== complete capture below) ==
+
+-- revision 1 (r350_census.py): the flag-0 enumeration -- every flag-0
+-- bank and its unlisted files; the first cut of the question, scoped to
+-- the manifests the completeness law does not cover (88 convention-era
+-- flag-0 banks named): --
+
+manifest pins: 248 (flag1 160 / flag0 88)
+flag0: 88 convention-era / 0 pre-convention
+
+== flag-0 banks with UNLISTED files under them ==
+[CONVENTION-ERA] results/2026-11-10-p635-telemetry/cert23
+    + SHA256SUMS
+    + SHA256SUMS.redacted
+    + dboff/battery.txt
+    + dboff/boot.txt
+    + dboff/db_markers.txt
+    + dboff/metrics.txt
+    + dboff/p135_face_dboff.json
+    + dboff/serve.log
+    + dboff2/battery.txt
+    + dboff2/boot.txt
+    + dboff2/db_markers.txt
+    + dboff2/metrics.txt
+    ... 20 more
+[CONVENTION-ERA] results/2026-11-10-p635-telemetry/legF
+    + SHA256SUMS
+    + metrics_spec0.txt
+    + metrics_spec3.txt
+    + patch.txt
+    + tok.txt
+[CONVENTION-ERA] results/2026-11-10-p635-telemetry/legK
+    + SHA256SUMS
+    + boot_busy.txt
+    + boot_stream.txt
+    + metrics_busy.txt
+    + metrics_stream.txt
+    + patch_busy.txt
+    + patch_stream.txt
+[CONVENTION-ERA] results/2026-11-10-p635-telemetry/sweep
+    + SHA256SUMS
+    + SHA256SUMS.redacted
+    + fp8k4/boot.txt
+    + fp8k4/cell_config.txt
+    + fp8k4/dispatch.txt
+    + fp8k4/metrics.txt
+    + fp8k4/p135_face_fp8k4.json
+    + fp8k4/serve.log
+    + fp8k5/boot.txt
+    + fp8k5/cell_config.txt
+    + fp8k5/dispatch.txt
+    + fp8k5/metrics.txt
+    ... 26 more
+[CONVENTION-ERA] results/2026-11-10-p635-telemetry/vmatrix
+    + README.md
+    + SHA256SUMS
+    + SHA256SUMS.redacted
+    + gf8/battery.txt
+    + gf8/boot.txt
+    + gf8/db_markers.txt
+    + gf8/metrics.txt
+    + gf8/p135_face_gf8.json
+    + gf8/posture.txt
+    + gf8/serve.log
+    + gm4/battery.txt
+    + gm4/boot.txt
+    ... 68 more
+[CONVENTION-ERA] results/2026-11-10-p636-legA
+    + ANALYSIS.md
+    + SHA256SUMS
+    + SHA256SUMS.redacted
+    + b1m16/boot.txt
+    + b1m16/face_u32k.json
+    + b1m16/face_u8k.json
+    + b1m16/metrics_u32k.txt
+    + b1m16/metrics_u8k.txt
+    + b1m16/metrics_warm.txt
+    + b1m16/prefill_u32k.log
+    + b1m16/prefill_u8k.log
+    + b1m16/serve.log
+    ... 35 more
+[CONVENTION-ERA] results/2026-11-10-p637-reports
+    + README.md
+    + SHA256SUMS
+    + SHA256SUMS.b
+    + SHA256SUMS.redacted
+    + gf8/boot.txt
+    + gf8/faces.log
+    + gf8/metrics.txt
+    + gf8/outcome.txt
+    + gf8/p138_face_gf8_c1024_t0.0.json
+    + gf8/p138_face_gf8_c32768_t0.0.json
+    + gf8/p138_face_gf8_c8192_t0.0.json
+    + gf8/posture.txt
+    ... 126 more
+[CONVENTION-ERA] results/2026-11-11-p637b-conc
+    + README.md
+    + SHA256SUMS
+    + SHA256SUMS.redacted
+    + gf8/boot.txt
+    + gf8/conc.log
+    + gf8/outcome.txt
+    + gf8/p139_conc_gf8_c1024_n1.json
+    + gf8/p139_conc_gf8_c1024_n1_t1.0.json
+    + gf8/p139_conc_gf8_c1024_n2.json
+    + gf8/p139_conc_gf8_c1024_n3.json
+    + gf8/p139_conc_gf8_c1024_n4.json
+    + gf8/p139_conc_gf8_c1024_n8.json
+    ... 335 more
+[CONVENTION-ERA] results/2026-11-11-p647-r147-mxkv-lega/rig
+    + SHA256SUMS
+    + logs/gate.log
+    + logs/gate2.log
+    + logs/gate3.log
+    + logs/gate4.log
+    + logs/gate5.log
+    + logs/gate6.log
+    + logs/legA.out
+[CONVENTION-ERA] results/2026-11-11-p647-r148-mxkv-admission
+    + SHA256SUMS
+    + VLLM-ARC-MASTER-PLAN.md
+[CONVENTION-ERA] results/2026-11-11-r140-gemma128k
+    + README.md
+    + SHA256SUMS
+    + SHA256SUMS.r140c
+    + SHA256SUMS.redacted
+    + gm4x/boot.txt
+    + gm4x/boot_r140c.txt
+    + gm4x/conc.log
+    + gm4x/conc_r140c.log
+    + gm4x/outcome.txt
+    + gm4x/outcome_r140c.txt
+    + gm4x/p139_conc_gm4x_c1024_n1.json
+    + gm4x/p139_conc_gm4x_c1024_n1_t1.0.json
+    ... 30 more
+[CONVENTION-ERA] results/2026-11-12-p647-cert24-gate
+    + SHA256SUMS
+    + VERDICT.md
+[CONVENTION-ERA] results/2026-11-12-p647-decode-perf-research/legA10
+    + REPORT.md
+    + SHA256SUMS
+    + m4/boot.txt
+    + m4/conc.log
+    + m4/markers.txt
+    + m4/p139_conc_c1024_n1.json
+    + m4/p139_conc_c1024_n8.json
+    + m4/p139_conc_c32768_n1.json
+    + m4/p139_conc_c32768_n8.json
+    + m4/p139_conc_c8192_n1.json
+    + m4/posture.txt
+    + m8/boot.txt
+    ... 17 more
+[CONVENTION-ERA] results/2026-11-12-p647-mxkv-vstride-fix/raw/trace24spec
+    + SHA256SUMS
+    + p619i_head.txt
+    + xcheck3_snr_excerpt.txt
+[CONVENTION-ERA] results/2026-11-12-p647-mxkv-vstride-fix/raw/trace25fix
+    + SHA256SUMS
+    + p619i_head.txt
+    + xcheck3_snr_excerpt.txt
+[CONVENTION-ERA] results/2026-11-12-p647-mxkv-vstride-fix/raw/trace26fixeager
+    + SHA256SUMS
+    + p619i_head.txt
+    + xcheck3_snr_excerpt.txt
+[CONVENTION-ERA] results/2026-11-12-p647-mxkv-vstride-fix/raw/trace27fp4spec
+    + SHA256SUMS
+    + p619i_head.txt
+    + xcheck3_snr_excerpt.txt
+[CONVENTION-ERA] results/2026-11-12-p647-mxkv-vstride-fix/raw/trace28fp4eager
+    + SHA256SUMS
+    + p619i_head.txt
+    + xcheck3_snr_excerpt.txt
+[CONVENTION-ERA] results/2026-11-13-p647-cert25zb-certification
+    + SHA256SUMS
+    + VERDICT.md
+    + raw/cert25zb/SHA256SUMS
+    + raw/cert25zb/ctrl/battery.txt
+    + raw/cert25zb/ctrl/boot.txt
+    + raw/cert25zb/ctrl/erraudit.txt
+    + raw/cert25zb/ctrl/markers.txt
+    + raw/cert25zb/ctrl/metrics.txt
+    + raw/cert25zb/ctrl/probe.out
+    + raw/cert25zb/ctrl/probe.sha256
+    + raw/cert25zb/ctrl/serve.log
+    + raw/cert25zb/ctrl/xcheck3_count.txt
+    ... 185 more
+[CONVENTION-ERA] results/2026-11-13-p647-cert25zb-certification/raw/cert25zb
+    + SHA256SUMS
+    + ctrl/battery.txt
+    + ctrl/boot.txt
+    + ctrl/erraudit.txt
+    + ctrl/markers.txt
+    + ctrl/metrics.txt
+    + ctrl/probe.out
+    + ctrl/probe.sha256
+    + ctrl/serve.log
+    + ctrl/xcheck3_count.txt
+    + g0/battery.txt
+    + g0/boot.txt
+    ... 184 more
+[CONVENTION-ERA] results/2026-11-14-p647-s1-acceptknee/acceptA23
+    + SHA256SUMS
+    + acceptknee.txt
+    + m4q/boot.txt
+    + m4q/c16384_n1/metrics_after.txt
+    + m4q/c16384_n1/metrics_before.txt
+    + m4q/c16384_n1/p139_conc_c16384_n1.json
+    + m4q/c16384_n8/metrics_after.txt
+    + m4q/c16384_n8/metrics_before.txt
+    + m4q/c16384_n8/p139_conc_c16384_n8.json
+    + m4q/c32768_n1/metrics_after.txt
+    + m4q/c32768_n1/metrics_before.txt
+    + m4q/c32768_n1/p139_conc_c32768_n1.json
+    ... 117 more
+[CONVENTION-ERA] results/2026-11-14-p647-s1-acceptknee/ctrlA24
+    + SHA256SUMS
+    + ctrlcurve.txt
+    + ctrlq/boot.txt
+    + ctrlq/c16384_n1/metrics_after.txt
+    + ctrlq/c16384_n1/metrics_before.txt
+    + ctrlq/c16384_n1/p139_conc_c16384_n1.json
+    + ctrlq/c16384_n1/serve_snapshot.log
+    + ctrlq/c16384_n8/metrics_after.txt
+    + ctrlq/c16384_n8/metrics_before.txt
+    + ctrlq/c16384_n8/p139_conc_c16384_n8.json
+    + ctrlq/c16384_n8/serve_snapshot.log
+    + ctrlq/c32768_n1/metrics_after.txt
+    ... 27 more
+[CONVENTION-ERA] results/2026-11-14-p647-s1-acceptknee/deqv2A26
+    + SHA256SUMS
+    + deqv2_run1_nanartifact.txt
+[CONVENTION-ERA] results/2026-11-18-p647-b1-v5flip/flipA25
+    + SHA256SUMS
+    + flipv5.txt
+    + m4qv5/boot.txt
+    + m4qv5/c16384_n1/metrics_after.txt
+    + m4qv5/c16384_n1/metrics_before.txt
+    + m4qv5/c16384_n1/p139_conc_c16384_n1.json
+    + m4qv5/c16384_n1/serve_snapshot.log
+    + m4qv5/c16384_n8/metrics_after.txt
+    + m4qv5/c16384_n8/metrics_before.txt
+    + m4qv5/c16384_n8/p139_conc_c16384_n8.json
+    + m4qv5/c16384_n8/serve_snapshot.log
+    + m4qv5/c32768_n1/metrics_after.txt
+    ... 27 more
+[CONVENTION-ERA] results/2026-11-18-p647-t1-attribution/t1A26
+    + SHA256SUMS
+    + kbench/bench_kernel.txt
+    + kbench_diag/bench_kernel.txt
+[CONVENTION-ERA] results/2026-11-19-p647-cert25zc-battery
+    + SHA256SUMS
+    + VERDICT.md
+    + ctrl/battery.txt
+    + ctrl/boot.txt
+    + ctrl/erraudit.txt
+    + ctrl/markers.txt
+    + ctrl/metrics.txt
+    + ctrl/probe.out
+    + ctrl/probe.sha256
+    + ctrl/serve.log
+    + ctrl/xcheck3_count.txt
+    + g0/battery.txt
+    ... 184 more
+[CONVENTION-ERA] results/2026-11-19-p647-tf2-e2e/tfe2A26
+    + SHA256SUMS
+    + m4qtf2/boot.txt
+    + m4qtf2/c16384_n1/metrics_after.txt
+    + m4qtf2/c16384_n1/metrics_before.txt
+    + m4qtf2/c16384_n1/p139_conc_c16384_n1.json
+    + m4qtf2/c16384_n1/serve_snapshot.log
+    + m4qtf2/c16384_n8/metrics_after.txt
+    + m4qtf2/c16384_n8/metrics_before.txt
+    + m4qtf2/c16384_n8/p139_conc_c16384_n8.json
+    + m4qtf2/c16384_n8/serve_snapshot.log
+    + m4qtf2/c32768_n1/metrics_after.txt
+    + m4qtf2/c32768_n1/metrics_before.txt
+    ... 101 more
+[CONVENTION-ERA] results/2026-11-19-p647-zc-fastcycle/zcA27
+    + SHA256SUMS
+    + m4qzc/boot.txt
+    + m4qzc/c16384_n1/metrics_after.txt
+    + m4qzc/c16384_n1/metrics_before.txt
+    + m4qzc/c16384_n1/p139_conc_c16384_n1.json
+    + m4qzc/c16384_n1/serve_snapshot.log
+    + m4qzc/c16384_n8/metrics_after.txt
+    + m4qzc/c16384_n8/metrics_before.txt
+    + m4qzc/c16384_n8/p139_conc_c16384_n8.json
+    + m4qzc/c16384_n8/serve_snapshot.log
+    + m4qzc/c32768_n1/metrics_after.txt
+    + m4qzc/c32768_n1/metrics_before.txt
+    ... 104 more
+[CONVENTION-ERA] results/2026-11-20-p647-arc7-r203b-permuted-vframe
+    + SHA256SUMS
+    + r203b_faces_summary.txt
+[CONVENTION-ERA] results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl
+    + SHA256SUMS
+    + m4qa/boot.txt
+    + m4qa/c1024_n1/metrics_after.txt
+    + m4qa/c1024_n1/metrics_before.txt
+    + m4qa/c1024_n1/p139_conc_c1024_n1.json
+    + m4qa/c1024_n1/serve_snapshot.log
+    + m4qa/c32768_n1/metrics_after.txt
+    + m4qa/c32768_n1/metrics_before.txt
+    + m4qa/c32768_n1/p139_conc_c32768_n1.json
+    + m4qa/c32768_n1/serve_snapshot.log
+    + m4qa/c4096_n1/metrics_after.txt
+    + m4qa/c4096_n1/metrics_before.txt
+    ... 61 more
+[CONVENTION-ERA] results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4
+    + SHA256SUMS
+    + m4qa/boot.txt
+    + m4qa/c1024_n1/metrics_after.txt
+    + m4qa/c1024_n1/metrics_before.txt
+    + m4qa/c1024_n1/serve_snapshot.log
+    + m4qa/c16384_n1/metrics_after.txt
+    + m4qa/c16384_n1/metrics_before.txt
+    + m4qa/c16384_n1/serve_snapshot.log
+    + m4qa/c16384_n8/metrics_after.txt
+    + m4qa/c16384_n8/metrics_before.txt
+    + m4qa/c16384_n8/serve_snapshot.log
+    + m4qa/c32768_n1/metrics_after.txt
+    ... 94 more
+[CONVENTION-ERA] results/2026-11-21-p647-arc7-r212b-lane-isolator
+    + A_triton/boot.txt
+    + A_triton/c16384_n1/metrics_after.txt
+    + A_triton/c16384_n1/metrics_before.txt
+    + A_triton/c16384_n1/serve_snapshot.log
+    + A_triton/c16384_n8/metrics_after.txt
+    + A_triton/c16384_n8/metrics_before.txt
+    + A_triton/c16384_n8/serve_snapshot.log
+    + A_triton/c32768_n1/metrics_after.txt
+    + A_triton/c32768_n1/metrics_before.txt
+    + A_triton/c32768_n1/serve_snapshot.log
+    + A_triton/decoder.txt
+    + A_triton/dispatch.txt
+    ... 34 more
+[CONVENTION-ERA] results/2026-11-21-p647-arc7-r212d-knob-neutrality
+    + SHA256SUMS
+    + VERDICT.md
+[CONVENTION-ERA] results/2026-11-21-p647-arc7-r212e-insitu-trace
+    + SHA256SUMS
+    + VERDICT.md
+[CONVENTION-ERA] results/2026-11-21-p647-arc7-r212f-mseq-ladder
+    + SHA256SUMS
+    + VERDICT.md
+[CONVENTION-ERA] results/2026-11-21-p647-arc7-r212g-fix-e2e
+    + B_native_fixed/c16384_n1/metrics_after.txt
+    + B_native_fixed/c16384_n1/metrics_before.txt
+    + B_native_fixed/c16384_n1/serve_snapshot.log
+    + B_native_fixed/c16384_n8/metrics_after.txt
+    + B_native_fixed/c16384_n8/metrics_before.txt
+    + B_native_fixed/c16384_n8/serve_snapshot.log
+    + B_native_fixed/c32768_n1/metrics_after.txt
+    + B_native_fixed/c32768_n1/metrics_before.txt
+    + B_native_fixed/c32768_n1/serve_snapshot.log
+    + B_native_fixed/serve.log
+    + SHA256SUMS
+    + VERDICT.md
+[CONVENTION-ERA] results/2026-11-21-p647-arc7-r212h-formats-e2e
+    + SHA256SUMS
+    + VERDICT.md
+    + m8qa/c16384_n1/metrics_after.txt
+    + m8qa/c16384_n1/metrics_before.txt
+    + m8qa/c16384_n1/serve_snapshot.log
+    + m8qa/c32768_n1/metrics_after.txt
+    + m8qa/c32768_n1/metrics_before.txt
+    + m8qa/c32768_n1/serve_snapshot.log
+    + m8qa/c8192_n1/metrics_after.txt
+    + m8qa/c8192_n1/metrics_before.txt
+    + m8qa/c8192_n1/serve_snapshot.log
+    + m8qa/serve.log
+    ... 10 more
+[CONVENTION-ERA] results/2026-11-22-p647-cert26-battery
+    + SHA256SUMS
+    + VERDICT.md
+    + ctrl/battery.txt
+    + ctrl/boot.txt
+    + ctrl/erraudit.txt
+    + ctrl/markers.txt
+    + ctrl/metrics.txt
+    + ctrl/probe.out
+    + ctrl/probe.sha256
+    + ctrl/serve.log
+    + ctrl/xcheck3_count.txt
+    + g0/battery.txt
+    ... 208 more
+[CONVENTION-ERA] results/2026-11-23-p647-r229-format-replay
+    + SHA256SUMS
+    + VERDICT.md
+    + mxfp4/ab_lines.txt
+    + mxfp4/boot.txt
+    + mxfp4/markers.txt
+    + mxfp4/payload_classes.txt
+    + mxfp4/payload_inventory.txt
+    + mxfp4/r224b_report.txt
+    + mxfp4/r229_score.log
+    + mxfp8/ab_lines.txt
+    + mxfp8/boot.txt
+    + mxfp8/markers.txt
+    ... 11 more
+[CONVENTION-ERA] results/2026-11-24-p647-r239-record-lanes
+    + SHA256SUMS
+    + VERDICT.md
+    + __pycache__/reval_agg8.cpython-312.pyc
+    + r239/aur/boot.txt
+    + r239/aur/erraudit.txt
+    + r239/aur/g1_probes.txt
+    + r239/aur/outcome.txt
+    + r239/aur/serve.log
+    + r239/aur/spec_gate.txt
+    + r239/aur/timeline.json
+    + r239/aur/timeline_stdout.txt
+    + r239/gemma/boot.txt
+    ... 29 more
+[CONVENTION-ERA] results/2026-11-24-p647-r240-reports
+    + SHA256SUMS
+    + VERDICT.md
+    + gf8/boot.txt
+    + gf8/faces.log
+    + gf8/metrics.txt
+    + gf8/outcome.txt
+    + gf8/p138_face_gf8_c1024_t0.0.json
+    + gf8/p138_face_gf8_c32768_t0.0.json
+    + gf8/p138_face_gf8_c8192_t0.0.json
+    + gf8/posture.txt
+    + gf8/serve.log
+    + gm4/boot.txt
+    ... 149 more
+[CONVENTION-ERA] results/2026-11-24-p647-r240b-conc
+    + SHA256SUMS
+    + VERDICT.md
+    + gf8/boot.txt
+    + gf8/conc.log
+    + gf8/outcome.txt
+    + gf8/p139_conc_gf8_c1024_n1.json
+    + gf8/p139_conc_gf8_c1024_n1_t1.0.json
+    + gf8/p139_conc_gf8_c1024_n2.json
+    + gf8/p139_conc_gf8_c1024_n3.json
+    + gf8/p139_conc_gf8_c1024_n4.json
+    + gf8/p139_conc_gf8_c1024_n8.json
+    + gf8/p139_conc_gf8_c32768_n1.json
+    ... 532 more
+[CONVENTION-ERA] results/2026-11-24-p647-r240c-gemma128k
+    + SHA256SUMS
+    + VERDICT.md
+    + gf8x64/boot.txt
+    + gf8x64/conc.log
+    + gf8x64/outcome.txt
+    + gf8x64/p139_conc_gf8x64_c65536_n1.json
+    + gf8x64/p139_conc_gf8x64_c65536_n1_t1.0.json
+    + gf8x64/posture.txt
+    + gf8x64/serve.log
+    + gkv_m4x/boot.txt
+    + gkv_m4x/conc.log
+    + gkv_m4x/outcome.txt
+    ... 115 more
+[CONVENTION-ERA] results/2026-11-25-p647-r241-mxkv-lmcfree
+    + SHA256SUMS
+    + VERDICT.md
+    + kvm4/boot.txt
+    + kvm4/conc.log
+    + kvm4/outcome.txt
+    + kvm4/p139_conc_kvm4_c1024_n1.json
+    + kvm4/p139_conc_kvm4_c1024_n1_t1.0.json
+    + kvm4/p139_conc_kvm4_c1024_n2.json
+    + kvm4/p139_conc_kvm4_c1024_n4.json
+    + kvm4/p139_conc_kvm4_c1024_n8.json
+    + kvm4/p139_conc_kvm4_c131072_n1.json
+    + kvm4/p139_conc_kvm4_c131072_n1_t1.0.json
+    ... 75 more
+[CONVENTION-ERA] results/2026-11-26-p647-cert29-gate
+    + SHA256SUMS
+    + VERDICT.md
+    + ctrl/battery.txt
+    + ctrl/boot.txt
+    + ctrl/erraudit.txt
+    + ctrl/markers.txt
+    + ctrl/metrics.txt
+    + ctrl/native_telemetry.txt
+    + ctrl/probe.out
+    + ctrl/probe.sha256
+    + ctrl/serve.log
+    + ctrl/xcheck3_count.txt
+    ... 214 more
+[CONVENTION-ERA] results/2026-11-26-p647-pd-lmc-mx-boot-gate
+    + SHA256SUMS
+    + VERDICT.md
+    + e2e/pd_clean/boot.txt
+    + e2e/pd_clean/outcome.txt
+    + e2e/pd_clean/p139_conc_pd_clean.json
+    + e2e/pd_clean/posture.txt
+    + e2e/pd_clean/serve.log
+    + e2e/pd_clean/warmup.code
+    + e2e/pd_clean/warmup.json
+    + e2e/pd_refuse/boot.txt
+    + e2e/pd_refuse/outcome.txt
+    + e2e/pd_refuse/posture.txt
+    ... 19 more
+[CONVENTION-ERA] results/2026-11-26-p647-ph2-r249-lmc-mx-interop
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + run1/SHA256SUMS
+    + run1/aa1.json
+    + run1/aa1.text
+    + run1/aa2.json
+    + run1/aa2.text
+    + run1/aa_times.txt
+    + run1/aaprompt.json
+    + run1/boot.txt
+    + run1/failed.txt
+    + run1/g1.txt
+    ... 15 more
+[CONVENTION-ERA] results/2026-11-26-p647-r243-window/pre-r243a-failrun
+    + SHA256SUMS
+    + r243.out
+[CONVENTION-ERA] results/2026-11-26-p647-r245-page128
+    + SHA256SUMS
+    + VERDICT.md
+    + build-launchers/r243a_build.sh
+    + build-launchers/r245a_build.sh
+    + e2e/SHA256SUMS
+    + e2e/VERDICT.md
+    + e2e/gkv_m4/boot.txt
+    + e2e/gkv_m4/conc.log
+    + e2e/gkv_m4/native_telemetry.txt
+    + e2e/gkv_m4/outcome.txt
+    + e2e/gkv_m4/p139_conc_gkv_m4_c1024_n1.json
+    + e2e/gkv_m4/p139_conc_gkv_m4_c1024_n1_t1.0.json
+    ... 76 more
+[CONVENTION-ERA] results/2026-11-26-p647-r245-page128/e2e
+    + SHA256SUMS
+    + VERDICT.md
+    + gkv_m4/boot.txt
+    + gkv_m4/conc.log
+    + gkv_m4/native_telemetry.txt
+    + gkv_m4/outcome.txt
+    + gkv_m4/p139_conc_gkv_m4_c1024_n1.json
+    + gkv_m4/p139_conc_gkv_m4_c1024_n1_t1.0.json
+    + gkv_m4/p139_conc_gkv_m4_c1024_n2.json
+    + gkv_m4/p139_conc_gkv_m4_c1024_n4.json
+    + gkv_m4/p139_conc_gkv_m4_c1024_n8.json
+    + gkv_m4/p139_conc_gkv_m4_c32768_n1.json
+    ... 50 more
+[CONVENTION-ERA] results/2026-11-26-p647-r247-mx-surface
+    + SHA256SUMS
+    + VERDICT.md
+[CONVENTION-ERA] results/2026-11-27-p647-cert29-gate-r264
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + _battery/kernel_faults.txt
+    + _battery/leg_verdicts.txt
+    + _battery/markers.txt
+    + ctrl/battery.txt
+    + ctrl/boot.txt
+    + ctrl/erraudit.txt
+    + ctrl/kernel_faults.txt
+    + ctrl/markers.txt
+    + ctrl/metrics.txt
+    ... 229 more
+[CONVENTION-ERA] results/2026-11-27-p647-r256-devicelost-repro
+    + SHA256SUMS
+    + VERDICT.md
+    + launch.log
+    + r256/SHA256SUMS
+    + r256/control/boot.txt
+    + r256/control/devicelost_context.txt
+    + r256/control/dmesg_final.txt
+    + r256/control/erraudit.txt
+    + r256/control/markers.txt
+    + r256/control/probe.txt
+    + r256/control/req_lines.txt
+    + r256/control/serve.log
+    ... 27 more
+[CONVENTION-ERA] results/2026-11-27-p647-r256-devicelost-repro/r256
+    + SHA256SUMS
+    + control/boot.txt
+    + control/devicelost_context.txt
+    + control/dmesg_final.txt
+    + control/erraudit.txt
+    + control/markers.txt
+    + control/probe.txt
+    + control/req_lines.txt
+    + control/serve.log
+    + devcores/watch.log
+    + ladder/devicelost_context.txt
+    + ladder/dmesg_final.txt
+    ... 14 more
+[CONVENTION-ERA] results/2026-11-27-p647-r257-faithful-replay
+    + SHA256SUMS
+    + VERDICT.md
+    + launch.log
+    + r257/SHA256SUMS
+    + r257/devcores/card1_024618.devcore
+    + r257/devcores/card1_024618_dmesg.txt
+    + r257/devcores/card2_024618.devcore
+    + r257/devcores/card2_024618_dmesg.txt
+    + r257/devcores/watch.log
+    + r257/faithful/boot.txt
+    + r257/faithful/devicelost_context.txt
+    + r257/faithful/dmesg_final.txt
+    ... 17 more
+[CONVENTION-ERA] results/2026-11-27-p647-r257-faithful-replay/r257
+    + SHA256SUMS
+    + devcores/card1_024618.devcore
+    + devcores/card1_024618_dmesg.txt
+    + devcores/card2_024618.devcore
+    + devcores/card2_024618_dmesg.txt
+    + devcores/watch.log
+    + faithful/boot.txt
+    + faithful/devicelost_context.txt
+    + faithful/dmesg_final.txt
+    + faithful/erraudit.txt
+    + faithful/markers.txt
+    + faithful/probe.txt
+    ... 14 more
+[CONVENTION-ERA] results/2026-11-27-p647-r258b-frag-replay
+    + SHA256SUMS
+    + VERDICT.md
+    + launch.log
+    + run1/SHA256SUMS
+    + run1/devcores/watch.log
+    + run1/dmesg_final.txt
+    + run1/matrix.out
+    + run1/r258b_frag_replay.py
+    + run1/results.json
+    + run2/SHA256SUMS
+    + run2/devcores/watch.log
+    + run2/dmesg_final.txt
+    ... 3 more
+[CONVENTION-ERA] results/2026-11-27-p647-r258b-frag-replay/run1
+    + SHA256SUMS
+    + devcores/watch.log
+    + dmesg_final.txt
+    + matrix.out
+    + r258b_frag_replay.py
+    + results.json
+[CONVENTION-ERA] results/2026-11-27-p647-r258b-frag-replay/run2
+    + SHA256SUMS
+    + devcores/watch.log
+    + dmesg_final.txt
+    + matrix.out
+    + r258b_frag_replay.py
+    + results.json
+[CONVENTION-ERA] results/2026-11-27-p647-r259-eager-suite
+    + SHA256SUMS
+    + VERDICT.md
+    + launch.log
+    + r259/SHA256SUMS
+    + r259/boot.txt
+    + r259/devcores/card1_042147.devcore
+    + r259/devcores/card1_042147_dmesg.txt
+    + r259/devcores/card2_042147.devcore
+    + r259/devcores/card2_042147_dmesg.txt
+    + r259/devcores/watch.log
+    + r259/devicelost_context.txt
+    + r259/dmesg_final.txt
+    ... 7 more
+[CONVENTION-ERA] results/2026-11-27-p647-r259-eager-suite/r259
+    + SHA256SUMS
+    + boot.txt
+    + devcores/card1_042147.devcore
+    + devcores/card1_042147_dmesg.txt
+    + devcores/card2_042147.devcore
+    + devcores/card2_042147_dmesg.txt
+    + devcores/watch.log
+    + devicelost_context.txt
+    + dmesg_final.txt
+    + erraudit.txt
+    + longprobe_full.out
+    + longprobe_p47r259_full.json
+    ... 4 more
+[CONVENTION-ERA] results/2026-11-27-p647-r260-face-bisect
+    + SHA256SUMS
+    + VERDICT.md
+    + launch.log
+    + r260/SHA256SUMS
+    + r260/devcores/card1_045402.devcore
+    + r260/devcores/card1_045402_dmesg.txt
+    + r260/devcores/card1_051222.devcore
+    + r260/devcores/card1_051222_dmesg.txt
+    + r260/devcores/card1_052119.devcore
+    + r260/devcores/card1_052119_dmesg.txt
+    + r260/devcores/card1_053942.devcore
+    + r260/devcores/card1_053942_dmesg.txt
+    ... 50 more
+[CONVENTION-ERA] results/2026-11-27-p647-r260-face-bisect/r260
+    + SHA256SUMS
+    + devcores/card1_045402.devcore
+    + devcores/card1_045402_dmesg.txt
+    + devcores/card1_051222.devcore
+    + devcores/card1_051222_dmesg.txt
+    + devcores/card1_052119.devcore
+    + devcores/card1_052119_dmesg.txt
+    + devcores/card1_053942.devcore
+    + devcores/card1_053942_dmesg.txt
+    + devcores/card2_045402.devcore
+    + devcores/card2_045402_dmesg.txt
+    + devcores/card2_051222.devcore
+    ... 47 more
+[CONVENTION-ERA] results/2026-11-27-p647-r261-realwalk-replay
+    + SHA256SUMS
+    + VERDICT.md
+    + launch.log
+    + r261/SHA256SUMS
+    + r261/devcores/watch.log
+    + r261/dmesg_final.txt
+    + r261/matrix.out
+    + r261/r261_realwalk_replay.py
+    + r261/results.json
+    + w14_hang/dmesg.txt
+    + w14_hang/serve_posture.log
+    + w14_hang/threads.txt
+[CONVENTION-ERA] results/2026-11-27-p647-r261-realwalk-replay/r261
+    + SHA256SUMS
+    + devcores/watch.log
+    + dmesg_final.txt
+    + matrix.out
+    + r261_realwalk_replay.py
+    + results.json
+[CONVENTION-ERA] results/2026-11-27-p647-r262-expandview-ab
+    + SHA256SUMS
+    + VERDICT.md
+    + launch.log
+    + r262/SHA256SUMS
+    + r262/a_probe_fixon/boot.txt
+    + r262/a_probe_fixon/btprobe.txt
+    + r262/a_probe_fixon/ctr_sha.txt
+    + r262/a_probe_fixon/devicelost_context.txt
+    + r262/a_probe_fixon/dmesg_final.txt
+    + r262/a_probe_fixon/erraudit.txt
+    + r262/a_probe_fixon/gen_summary.txt
+    + r262/a_probe_fixon/longprobe_seq_p47r262a.json
+    ... 60 more
+[CONVENTION-ERA] results/2026-11-27-p647-r262-expandview-ab/r262
+    + SHA256SUMS
+    + a_probe_fixon/boot.txt
+    + a_probe_fixon/btprobe.txt
+    + a_probe_fixon/ctr_sha.txt
+    + a_probe_fixon/devicelost_context.txt
+    + a_probe_fixon/dmesg_final.txt
+    + a_probe_fixon/erraudit.txt
+    + a_probe_fixon/gen_summary.txt
+    + a_probe_fixon/longprobe_seq_p47r262a.json
+    + a_probe_fixon/longprobe_seq_p47r262a.txt
+    + a_probe_fixon/markers.txt
+    + a_probe_fixon/ov_sha.txt
+    ... 48 more
+[CONVENTION-ERA] results/2026-11-27-p647-r263-cert29-rebuild
+    + IMAGE_MANIFEST
+    + SHA256SUMS
+    + VERDICT.md
+    + build.log
+    + build_run1.log
+    + images.txt
+    + manifest_tail.txt
+    + script_md5.txt
+    + stage_md5.txt
+[CONVENTION-ERA] results/2026-11-28-p647-cert30-gate-r271
+    + SHA256SUMS
+    + SHA256SUMS.leg
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + _battery/kernel_faults.txt
+    + _battery/leg_verdicts.txt
+    + _battery/markers.txt
+    + ctrl/battery.txt
+    + ctrl/boot.txt
+    + ctrl/erraudit.txt
+    + ctrl/kernel_faults.txt
+    + ctrl/leg_env.txt
+    ... 237 more
+[CONVENTION-ERA] results/2026-11-28-p647-r266-gemma-analysis
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + VLLM-ARC-MASTER-PLAN.md
+    + b2_g3_29/boot.txt
+    + b2_g3_29/engine_config.txt
+    + b2_g3_29/erraudit.txt
+    + b2_g3_29/g1_probes.txt
+    + b2_g3_29/kernel_faults.txt
+    + b2_g3_29/leg_env.txt
+    + b2_g3_29/markers.txt
+    + b2_g3_29/matrix.out
+    ... 64 more
+[CONVENTION-ERA] results/2026-11-28-p647-r266b-gemma-batch2
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + b3_g4_29/boot.txt
+    + b3_g4_29/engine_config.txt
+    + b3_g4_29/erraudit.txt
+    + b3_g4_29/g1_probes.txt
+    + b3_g4_29/kernel_faults.txt
+    + b3_g4_29/leg_env.txt
+    + b3_g4_29/markers.txt
+    + b3_g4_29/matrix.out
+    + b3_g4_29/matrix_b3_g4_29.json
+    ... 70 more
+[CONVENTION-ERA] results/2026-11-28-p647-r267-nan-canary
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + logs/launch.log
+    + logs/launch_v4_rc1.log
+    + logs/r267.out
+    + logs/r267_v4.out
+    + logs/w14_restore_r267.log
+    + out/p267_canary.json
+    + out/r267_summary.txt
+[CONVENTION-ERA] results/2026-11-28-p647-r268-trace-nonrepro
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + logs/boot.out
+    + logs/launch.log
+    + logs/w14_restore_r268.log
+    + out/gen1.json
+    + out/gen2.json
+    + out/gen3_nanprobe.json
+    + out/serve.log
+    + out/trace_count.txt
+    + out/trace_extract.txt
+[CONVENTION-ERA] results/2026-11-28-p647-r268b-bisect
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + logs/boot.out
+    + logs/launch.log
+    + logs/w14_restore_r268b.log
+    + out/ladder.json
+    + out/ladder.out
+    + out/matrix.out
+    + out/matrix_r268b_bisect.json
+    + out/serve.log
+[CONVENTION-ERA] results/2026-11-28-p647-r268c-trace
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + logs/boot.out
+    + logs/launch.log
+    + logs/w14_restore_r268c.log
+    + out/analysis_evolution.txt
+    + out/analysis_focus_t1.txt
+    + out/analysis_focus_t3.txt
+    + out/analysis_join.txt
+    + out/analysis_windows.txt
+    + out/disc.json
+    ... 3 more
+[CONVENTION-ERA] results/2026-11-28-p647-r269-fixgate
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + f3_fixm8g_29/boot.txt
+    + f3_fixm8g_29/engine_config.txt
+    + f3_fixm8g_29/erraudit.txt
+    + f3_fixm8g_29/g1_probes.txt
+    + f3_fixm8g_29/kernel_faults.txt
+    + f3_fixm8g_29/leg_env.txt
+    + f3_fixm8g_29/markers.txt
+    + f3_fixm8g_29/matrix.out
+    + f3_fixm8g_29/matrix_f3_fixm8g_29.json
+    ... 4 more
+[CONVENTION-ERA] results/2026-11-28-p647-r273-voracle
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[CONVENTION-ERA] results/2026-11-29-p647-cert31-battery-r280
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + _battery/kernel_faults.txt
+    + _battery/leg_verdicts.txt
+    + _battery/markers.txt
+    + ctrl/battery.txt
+    + ctrl/boot.txt
+    + ctrl/erraudit.txt
+    + ctrl/kernel_faults.txt
+    + ctrl/leg_env.txt
+    + ctrl/markers.txt
+    ... 242 more
+[CONVENTION-ERA] results/2026-11-29-p647-r281-ramble
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + g0/boot.txt
+    + g0/capture.out
+    + g0/g0.json
+    + g0/g0.raw
+    + g0/leg_env.txt
+    + g0/markers.txt
+    + g0/serve.log
+    + logs/launch.log
+    + m4g/boot.txt
+    ... 20 more
+[CONVENTION-ERA] results/2026-11-29-p647-r283-amended
+    + SHA256SUMS
+    + VERDICT.md
+    + compare_amended.py
+    + gemma_compare_amended.txt
+    + launch.log
+[CONVENTION-ERA] results/2026-11-29-p649-r286-qwen-record
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[CONVENTION-ERA] results/2026-11-29-p649-r287-complete
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[CONVENTION-ERA] results/2026-11-30-p649-r288-conc-gemma
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[CONVENTION-ERA] results/2026-11-30-p649-r290-conc-qwen
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+    + VERDICT.md
+    + kvm4/boot.txt
+    + kvm4/conc.log
+    + kvm4/engine_environ.txt
+    + kvm4/leg_env.txt
+    + kvm4/models.json
+    + kvm4/outcome.txt
+    + kvm4/p139_conc_kvm4_c1024_n1.json
+    + kvm4/p139_conc_kvm4_c1024_n1_t1.0.json
+    ... 453 more
+[CONVENTION-ERA] results/2026-11-30-p650-r291-accept-probe
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[CONVENTION-ERA] results/2026-12-01-p649-cert32-battery-r301
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + _battery/kernel_faults.txt
+    + _battery/leg_verdicts.txt
+    + _battery/markers.txt
+    + ctrl/battery.txt
+    + ctrl/boot.txt
+    + ctrl/erraudit.txt
+    + ctrl/kernel_faults.txt
+    + ctrl/leg_env.txt
+    + ctrl/markers.txt
+    ... 273 more
+[CONVENTION-ERA] results/2026-12-01-p649-r299-fp8cont
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+    + VERDICT.md
+    + launch3/boot.txt
+    + launch3/engine_environ.txt
+    + launch3/logs/launch.log
+    + launch3/models.json
+    + launch3/out/codeword.out
+    + launch3/out/p139_conc_r299f_c131072_n1.json
+    + launch3/out/p139_conc_r299f_c32768_n1.json
+    + launch3/out/p139_conc_r299f_c65536_n1.json
+    ... 28 more
+[CONVENTION-ERA] results/2026-12-01-p649-r303-t1census
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + ctrl/boot.txt
+    + ctrl/census.out
+    + ctrl/census_ctrl.json
+    + ctrl/leg_env.txt
+    + ctrl/markers.txt
+    + ctrl/serve.log
+    + ctrl/t0_code.raw
+    + ctrl/t0_essay.raw
+    + ctrl/t0_multi.raw
+    ... 42 more
+
+== convention-era flag-0 banks (named for classification) ==
+  results/2026-11-10-p635-telemetry/cert23 (32 files)
+  results/2026-11-10-p635-telemetry/legF (10 files)
+  results/2026-11-10-p635-telemetry/legK (11 files)
+  results/2026-11-10-p635-telemetry/sweep (38 files)
+  results/2026-11-10-p635-telemetry/vmatrix (80 files)
+  results/2026-11-10-p636-legA (47 files)
+  results/2026-11-10-p637-reports (138 files)
+  results/2026-11-11-p637b-conc (347 files)
+  results/2026-11-11-p647-r147-mxkv-lega/rig (10 files)
+  results/2026-11-11-p647-r148-mxkv-admission (8 files)
+  results/2026-11-11-r140-gemma128k (42 files)
+  results/2026-11-12-p647-cert24-gate (120 files)
+  results/2026-11-12-p647-decode-perf-research/legA10 (29 files)
+  results/2026-11-12-p647-mxkv-vstride-fix/raw/trace24spec (6 files)
+  results/2026-11-12-p647-mxkv-vstride-fix/raw/trace25fix (6 files)
+  results/2026-11-12-p647-mxkv-vstride-fix/raw/trace26fixeager (6 files)
+  results/2026-11-12-p647-mxkv-vstride-fix/raw/trace27fp4spec (6 files)
+  results/2026-11-12-p647-mxkv-vstride-fix/raw/trace28fp4eager (6 files)
+  results/2026-11-13-p647-cert25zb-certification (198 files)
+  results/2026-11-13-p647-cert25zb-certification/raw/cert25zb (196 files)
+  results/2026-11-14-p647-s1-acceptknee/acceptA23 (129 files)
+  results/2026-11-14-p647-s1-acceptknee/ctrlA24 (39 files)
+  results/2026-11-14-p647-s1-acceptknee/deqv2A26 (3 files)
+  results/2026-11-18-p647-b1-v5flip/flipA25 (39 files)
+  results/2026-11-18-p647-t1-attribution/t1A26 (3 files)
+  results/2026-11-19-p647-cert25zc-battery (196 files)
+  results/2026-11-19-p647-tf2-e2e/tfe2A26 (113 files)
+  results/2026-11-19-p647-zc-fastcycle/zcA27 (116 files)
+  results/2026-11-20-p647-arc7-r203b-permuted-vframe (16 files)
+  results/2026-11-21-p647-arc7-r212a-dispatch-e2e/ctl (73 files)
+  results/2026-11-21-p647-arc7-r212a-dispatch-e2e/launch4 (138 files)
+  results/2026-11-21-p647-arc7-r212b-lane-isolator (60 files)
+  results/2026-11-21-p647-arc7-r212d-knob-neutrality (15 files)
+  results/2026-11-21-p647-arc7-r212e-insitu-trace (13 files)
+  results/2026-11-21-p647-arc7-r212f-mseq-ladder (9 files)
+  results/2026-11-21-p647-arc7-r212g-fix-e2e (23 files)
+  results/2026-11-21-p647-arc7-r212h-formats-e2e (39 files)
+  results/2026-11-22-p647-cert26-battery (220 files)
+  results/2026-11-23-p647-r229-format-replay (23 files)
+  results/2026-11-24-p647-r239-record-lanes (41 files)
+  results/2026-11-24-p647-r240-reports (161 files)
+  results/2026-11-24-p647-r240b-conc (544 files)
+  results/2026-11-24-p647-r240c-gemma128k (127 files)
+  results/2026-11-25-p647-r241-mxkv-lmcfree (87 files)
+  results/2026-11-26-p647-cert29-gate (226 files)
+  results/2026-11-26-p647-pd-lmc-mx-boot-gate (31 files)
+  results/2026-11-26-p647-ph2-r249-lmc-mx-interop (53 files)
+  results/2026-11-26-p647-r243-window/pre-r243a-failrun (3 files)
+  results/2026-11-26-p647-r245-page128 (88 files)
+  results/2026-11-26-p647-r245-page128/e2e (62 files)
+  results/2026-11-26-p647-r247-mx-surface (3 files)
+  results/2026-11-27-p647-cert29-gate-r264 (241 files)
+  results/2026-11-27-p647-r256-devicelost-repro (39 files)
+  results/2026-11-27-p647-r256-devicelost-repro/r256 (26 files)
+  results/2026-11-27-p647-r257-faithful-replay (29 files)
+  results/2026-11-27-p647-r257-faithful-replay/r257 (26 files)
+  results/2026-11-27-p647-r258b-frag-replay (15 files)
+  results/2026-11-27-p647-r258b-frag-replay/run1 (6 files)
+  results/2026-11-27-p647-r258b-frag-replay/run2 (6 files)
+  results/2026-11-27-p647-r259-eager-suite (19 files)
+  results/2026-11-27-p647-r259-eager-suite/r259 (16 files)
+  results/2026-11-27-p647-r260-face-bisect (62 files)
+  results/2026-11-27-p647-r260-face-bisect/r260 (59 files)
+  results/2026-11-27-p647-r261-realwalk-replay (12 files)
+  results/2026-11-27-p647-r261-realwalk-replay/r261 (6 files)
+  results/2026-11-27-p647-r262-expandview-ab (72 files)
+  results/2026-11-27-p647-r262-expandview-ab/r262 (60 files)
+  results/2026-11-27-p647-r263-cert29-rebuild (9 files)
+  results/2026-11-28-p647-cert30-gate-r271 (249 files)
+  results/2026-11-28-p647-r266-gemma-analysis (76 files)
+  results/2026-11-28-p647-r266b-gemma-batch2 (82 files)
+  results/2026-11-28-p647-r267-nan-canary (10 files)
+  results/2026-11-28-p647-r268-trace-nonrepro (12 files)
+  results/2026-11-28-p647-r268b-bisect (11 files)
+  results/2026-11-28-p647-r268c-trace (15 files)
+  results/2026-11-28-p647-r269-fixgate (16 files)
+  results/2026-11-28-p647-r273-voracle (6 files)
+  results/2026-11-29-p647-cert31-battery-r280 (254 files)
+  results/2026-11-29-p647-r281-ramble (32 files)
+  results/2026-11-29-p647-r283-amended (5 files)
+  results/2026-11-29-p649-r286-qwen-record (31 files)
+  results/2026-11-29-p649-r287-complete (295 files)
+  results/2026-11-30-p649-r288-conc-gemma (186 files)
+  results/2026-11-30-p649-r290-conc-qwen (465 files)
+  results/2026-11-30-p650-r291-accept-probe (39 files)
+  results/2026-12-01-p649-cert32-battery-r301 (285 files)
+  results/2026-12-01-p649-r299-fp8cont (40 files)
+  results/2026-12-01-p649-r303-t1census (54 files)
+
+CENSUS_DONE flag0_conv=88 with_unlisted=88
+
+-- revision 2 (r350_census2.py): the union coverage -- covered iff
+-- SOME pinned SUMS lists the file. The first run was VACUOUS
+-- (12844 of 12844 uncovered, zero covered): pin-dir keys built with
+-- os.sep backslashes while rel paths were forward slashes -- the r348
+-- OS-separator class in a new form; fixed with the replace and
+-- re-run green. This capture is the fixed run: --
+
+total files under results/: 12552
+uncovered anywhere: 4698
+  .redacted companions : 7
+  pre-convention banks  : 2600
+  THE HOLE CLASS        : 2091
+
+== the hole class, by bank ==
+[results] 64 files
+    + REDACTION-2026-10-31.md
+    + REDACTION-2026-11-01.md
+    + REDACTION-2026-11-02-p614.md
+    + REDACTION-2026-11-02-p615.md
+    + REDACTION-2026-11-02.md
+    + REDACTION-2026-11-03-p615c.md
+    + REDACTION-2026-11-03-p616a.md
+    + REDACTION-2026-11-03-p616b.md
+    ... 56 more
+[results/2026-10-28-defect-b-deep-analysis] 1 files
+    + DEEP_ANALYSIS.md
+[results/2026-10-28-p2-step-decomposition-r22b] 1 files
+    + summary.txt
+[results/2026-10-28-p3-r30-lmcache-first-leg] 24 files
+    + SUMMARY.md
+    + legs/arc-p3-r30/golden_compare.txt
+    + legs/arc-p3-r30/golden_run.json
+    + legs/arc-p3-r30/golden_run.txt
+    + legs/arc-p3-r30/lmc_log_counters.txt
+    + legs/arc-p3-r30/lmc_log_counts.txt
+    + legs/arc-p3-r30/lmc_statsmon.txt
+    + legs/arc-p3-r30/onset_count.txt
+    ... 16 more
+[results/2026-10-30-p6-r47a-ext-hitrate] 8 files
+    + README.md
+    + evict_probe.log
+    + hitrate_log_lines.txt
+    + lmc_evict_probe.py
+    + metrics_external.txt
+    + retrieved_line_count.txt
+    + serve_retrieved_keylines.txt
+    + serve_warn_error_full.txt
+[results/2026-11-01-p65-end-stall-analysis] 1 files
+    + ANALYSIS.md
+[results/2026-11-03-p618b-repro] 156 files
+    + PROBE-NOTES.md
+    + rig/3bit/boot.out
+    + rig/3bit/churn.out
+    + rig/3bit/erraudit.txt
+    + rig/3bit/flip_first.out
+    + rig/3bit/health.txt
+    + rig/3bit/integrity.out
+    + rig/3bit/longprobe_3bit_full.json
+    ... 148 more
+[results/2026-11-03-p618c-roundtest] 3 files
+    + BEST-PRACTICES-AUDIT.md
+    + RESULTS.md
+    + p618c_tq_roundtrip.py
+[results/2026-11-04-p620-prefill-opt] 240 files
+    + README.md
+    + rig/r80/a/boot.out
+    + rig/r80/a/health.txt
+    + rig/r80/a/posture.txt
+    + rig/r80/a/timeline.json
+    + rig/r80/a/timeline_stdout.txt
+    + rig/r80/a/trace_ls.txt
+    + rig/r80/b/boot.out
+    ... 232 more
+[results/2026-11-05-p621-arquant] 85 files
+    + README.md
+    + donor/ar_quant.py
+    + donor/hpu_row_parallel_linear_hook.py
+    + donor/patch_ar_quant_xpu_installer.py
+    + rig/files/ar_quant.py
+    + rig/files/envs.py
+    + rig/files/platform.py
+    + rig/r86.out
+    ... 77 more
+[results/2026-11-05-p621b-fa-headroom] 28 files
+    + README.md
+    + rig/p621b_evidence.tar.gz
+    + rig/r87.out
+    + rig/r87_bench.out
+    + rig/r87_fa_headroom.json
+    + rig/r87_fa_headroom.py
+    + rig/r87_run.sh
+    + rig/r88.out
+    ... 20 more
+[results/2026-11-05-p621c-fa-esimd-v2] 10 files
+    + README.md
+    + rig/abl_v22b.out
+    + rig/abl_v23.out
+    + rig/abl_v23b.out
+    + rig/bench_v21.json
+    + rig/numerics_v21.json
+    + rig/numerics_v21.out
+    + rig/perf_v21.json
+    ... 2 more
+[results/2026-11-05-p622-ar-lane] 29 files
+    + README.md
+    + rig/all_ranks.jsonl
+    + rig/ar_trace_install_count.txt
+    + rig/ar_trace_installed_after.txt
+    + rig/boot_r94.out
+    + rig/collect_listing.txt
+    + rig/model_config.json
+    + rig/r94_u32k.json
+    ... 21 more
+[results/2026-11-05-p623-docs-audit] 1 files
+    + README.md
+[results/2026-11-06-p625-overlap-door] 13 files
+    + README.md
+    + r101_fp8_ar.json
+    + r101_fp8_async.json
+    + r101_fp8_coten.json
+    + r101_fp8_leg.log
+    + r101_fp8_mock.json
+    + r101_stock_ar.json
+    + r101_stock_async.json
+    ... 5 more
+[results/2026-11-06-p626-mxfp4] 131 files
+    + README.md
+    + phaseA/qurk_phaseA.log
+    + phaseA/qurk_phaseA_retry.log
+    + phaseA/qurk_retry_driver.log
+    + phaseA/rhmxfp4_phaseA.log
+    + phaseA/rhmxfp4_phaseA_driver.log
+    + phaseB/qurk/g1_probes.txt
+    + phaseB/qurk/serve.log
+    ... 123 more
+[results/2026-11-06-p627-mxfp8] 16 files
+    + README.md
+    + p627/host_load.txt
+    + p627/mxfp8_phaseA.log
+    + p627/phaseB/host_load.txt
+    + p627/phaseB/mxfp8/erraudit.txt
+    + p627/phaseB/mxfp8/g1_probes.txt
+    + p627/phaseB/mxfp8/serve.log
+    + p627/phaseB/mxfp8/serve_end.log
+    ... 8 more
+[results/2026-11-06-p628-gemma4] 130 files
+    + REDACTION-2026-11-07-phaseC-boot-logs.md
+    + REDACTION-2026-11-07-phaseC-cert15.md
+    + phaseB/tile_sweep/hook_install.txt
+    + phaseB/tile_sweep/host_load.txt
+    + phaseB/tile_sweep/r108k_tile_sweep2.sh
+    + phaseB/tile_sweep/sweep_results.txt
+    + phaseC/cert12_manifest.txt
+    + phaseC/cert14_boot/cert14_manifest.txt
+    ... 122 more
+[results/2026-11-07-p629] 27 files
+    + cert19_l1/erraudit.txt
+    + cert19_l1/g1_probes.txt
+    + cert19_l1/g2_faces.txt
+    + cert19_l1/jit_warn_count.txt
+    + cert19_l1/l1_decode.txt
+    + cert19_l1/manifest.txt
+    + cert19_l1/ngram_crash_excerpt.txt
+    + cert19_l1/ngram_decode.txt
+    ... 19 more
+[results/2026-11-08-p630-mxfp4-perf] 102 files
+    + README.md
+    + rig_raw/arc4build/smoke.out
+    + rig_raw/cert20_l1/leg_fp8_disc/decode.txt
+    + rig_raw/cert20_l1/leg_fp8_disc/erraudit.txt
+    + rig_raw/cert20_l1/leg_fp8_disc/faces.json
+    + rig_raw/cert20_l1/leg_fp8_disc/faces.txt
+    + rig_raw/cert20_l1/leg_fp8_disc/g1_probes.txt
+    + rig_raw/cert20_l1/leg_fp8_disc/kv_lines.txt
+    ... 94 more
+[results/2026-11-08-p631-mxfp8-w8a16] 93 files
+    + README.md
+    + rig_raw/cert21_l1/leg_fp8_disc/decode.txt
+    + rig_raw/cert21_l1/leg_fp8_disc/erraudit.txt
+    + rig_raw/cert21_l1/leg_fp8_disc/faces.json
+    + rig_raw/cert21_l1/leg_fp8_disc/faces.txt
+    + rig_raw/cert21_l1/leg_fp8_disc/g1_probes.txt
+    + rig_raw/cert21_l1/leg_fp8_disc/kv_lines.txt
+    + rig_raw/cert21_l1/leg_fp8_disc/leg_config.txt
+    ... 85 more
+[results/2026-11-08-p633-skinny-m] 82 files
+    + README.md
+    + rig_raw/r126_kbench.out
+    + rig_raw/r126_kbench_ri.out
+    + rig_raw/r126_kbench_ri_v251.out
+    + rig_raw/r126_kbench_ri_v26.out
+    + rig_raw/r126_kbench_ri_v27.out
+    + rig_raw/r126_kbench_v22.out
+    + rig_raw/r126_kbench_v25.out
+    ... 74 more
+[results/2026-11-09-p632-v017-probe] 1 files
+    + README.md
+[results/2026-11-09-p634-jm-ladder] 9 files
+    + README.md
+    + arc9_wheel.sha256
+    + ladder_runs.log
+    + r128b_cut10.log
+    + r128b_cut10_rows.json
+    + r128p_cut9_report.txt
+    + r129a_jit.log
+    + r129a_run.log
+    ... 1 more
+[results/2026-11-10-p635-telemetry] 144 files
+    + README.md
+    + cert23/SHA256SUMS
+    + cert23/dboff/battery.txt
+    + cert23/dboff/boot.txt
+    + cert23/dboff/db_markers.txt
+    + cert23/dboff/metrics.txt
+    + cert23/dboff/serve.log
+    + cert23/dboff2/battery.txt
+    ... 136 more
+[results/2026-11-10-p636-legA] 1 files
+    + SHA256SUMS
+[results/2026-11-10-p637-reports] 66 files
+    + README.md
+    + SHA256SUMS
+    + SHA256SUMS.b
+    + gf8/boot.txt
+    + gf8/faces.log
+    + gf8/metrics.txt
+    + gf8/outcome.txt
+    + gf8/posture.txt
+    ... 58 more
+[results/2026-11-11-p637b-conc] 59 files
+    + README.md
+    + SHA256SUMS
+    + gf8/boot.txt
+    + gf8/conc.log
+    + gf8/outcome.txt
+    + gf8/posture.txt
+    + gkv_auto/boot.txt
+    + gkv_auto/outcome.txt
+    ... 51 more
+[results/2026-11-11-p647-mxkv-research] 1 files
+    + SHA256SUMS
+[results/2026-11-11-p647-r147-mxkv-lega] 2 files
+    + SHA256SUMS
+    + rig/SHA256SUMS
+[results/2026-11-11-p647-r148-mxkv-admission] 2 files
+    + SHA256SUMS
+    + VLLM-ARC-MASTER-PLAN.md
+[results/2026-11-11-r140-gemma128k] 14 files
+    + README.md
+    + SHA256SUMS
+    + SHA256SUMS.r140c
+    + gm4x/boot.txt
+    + gm4x/boot_r140c.txt
+    + gm4x/outcome.txt
+    + gm4x/outcome_r140c.txt
+    + gm4x/p140_probe_gm4x_probe_b130300.json
+    ... 6 more
+[results/2026-11-12-p647-cert24-gate] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-12-p647-decode-perf-research] 4 files
+    + SHA256SUMS
+    + legA10/SHA256SUMS
+    + legA6/SHA256SUMS
+    + legA8/SHA256SUMS
+[results/2026-11-12-p647-mxkv-vstride-fix] 6 files
+    + SHA256SUMS
+    + raw/trace24spec/SHA256SUMS
+    + raw/trace25fix/SHA256SUMS
+    + raw/trace26fixeager/SHA256SUMS
+    + raw/trace27fp4spec/SHA256SUMS
+    + raw/trace28fp4eager/SHA256SUMS
+[results/2026-11-13-p647-cert25zb-certification] 2 files
+    + SHA256SUMS
+    + raw/cert25zb/SHA256SUMS
+[results/2026-11-14-p647-s1-acceptknee] 15 files
+    + ANALYSIS.md
+    + INTERFERENCE-TIMELINE.md
+    + acceptA23/SHA256SUMS
+    + acceptA23/m4q/conc.log
+    + acceptA23/m8q/conc.log
+    + acceptA23/mkq/conc.log
+    + acceptA23/mkq/outcome.txt
+    + acceptA23/mkq_interfered/conc.log
+    ... 7 more
+[results/2026-11-18-p647-b1-v5flip] 2 files
+    + SHA256SUMS
+    + flipA25/SHA256SUMS
+[results/2026-11-18-p647-t1-attribution] 2 files
+    + ANALYSIS.md
+    + t1A26/kbench_diag/bench_kernel.txt
+[results/2026-11-19-p647-cert25zc-battery] 4 files
+    + SHA256SUMS
+    + VERDICT.md
+    + verdict_recompute.out
+    + verdict_recompute.sh
+[results/2026-11-19-p647-tf2-e2e] 2 files
+    + SHA256SUMS
+    + tfe2A26/SHA256SUMS
+[results/2026-11-19-p647-v7a-attempt1] 2 files
+    + SHA256SUMS
+    + v7A26/SHA256SUMS
+[results/2026-11-19-p647-v7a-attempt2-tfloor] 2 files
+    + SHA256SUMS
+    + tflA26/SHA256SUMS
+[results/2026-11-19-p647-v7a-attempt3-bnsweep] 2 files
+    + SHA256SUMS
+    + bnsA26/SHA256SUMS
+[results/2026-11-19-p647-zc-fastcycle] 2 files
+    + SHA256SUMS
+    + zcA27/SHA256SUMS
+[results/2026-11-20-p647-arc7-r200f-synth2-faces-pass] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r200g-scalevector] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r200h-floor-decomposition] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r201b-scale-vector] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r202-vwalk-law] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r203b-permuted-vframe] 2 files
+    + SHA256SUMS
+    + r203b_faces_summary.txt
+[results/2026-11-20-p647-arc7-r204-lean-e2m1] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r205-copyform-law] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r206-splitbench-r204] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r207-splits-artifact] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r208-fork-reduce-splits64] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r209-auto-heuristic-tune] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-arc7-r210-auto-heuristic-calibrated] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-r198-arc7mx-offline] 1 files
+    + SHA256SUMS
+[results/2026-11-20-p647-r199b-loadpath] 9 files
+    + SHA256SUMS
+    + logs/build_r199b.log
+    + logs/p198_native.json
+    + logs/p199_ablation.json
+    + logs/preflight_r199b_v2.log
+    + logs/r198_summary.txt
+    + logs/r199b_ablation_run.log
+    + logs/r199b_faces_run.log
+    ... 1 more
+[results/2026-11-21-p647-arc7-r211-e1-timeline] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r211-e2-hostab] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r211-e3-graphtime] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r211-e4-graphfloors] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212-e5-crossover] 13 files
+    + SHA256SUMS
+    + VERDICT.md
+    + p204_graphtime_c1024.json
+    + p204_graphtime_c2048.json
+    + p204_graphtime_c32768.json
+    + p204_graphtime_c4096.json
+    + p204_graphtime_c8192.json
+    + r212_e5_c1024.log
+    ... 5 more
+[results/2026-11-21-p647-arc7-r212-e5b-eshape] 14 files
+    + SHA256SUMS
+    + VERDICT.md
+    + p204_graphtime_es_c1024.json
+    + p204_graphtime_es_c2048.json
+    + p204_graphtime_es_c32768.json
+    + p204_graphtime_es_c4096.json
+    + p204_graphtime_es_c8192.json
+    + r212_e5b_c1024.log
+    ... 6 more
+[results/2026-11-21-p647-arc7-r212a-dispatch-e2e] 76 files
+    + ctl/SHA256SUMS
+    + fail1/EVIDENCE.md
+    + fail2/EVIDENCE.md
+    + launch4/SHA256SUMS
+    + launch4/m4qa/boot.txt
+    + launch4/m4qa/c1024_n1/metrics_after.txt
+    + launch4/m4qa/c1024_n1/metrics_before.txt
+    + launch4/m4qa/c16384_n1/metrics_after.txt
+    ... 68 more
+[results/2026-11-21-p647-arc7-r212b-lane-isolator] 34 files
+    + A_triton/boot.txt
+    + A_triton/c16384_n1/metrics_after.txt
+    + A_triton/c16384_n1/metrics_before.txt
+    + A_triton/c16384_n8/metrics_after.txt
+    + A_triton/c16384_n8/metrics_before.txt
+    + A_triton/c32768_n1/metrics_after.txt
+    + A_triton/c32768_n1/metrics_before.txt
+    + A_triton/decoder.txt
+    ... 26 more
+[results/2026-11-21-p647-arc7-r212c-geometry-recal] 2 files
+    + SHA256SUMS
+    + r212c2_run2/SHA256SUMS
+[results/2026-11-21-p647-arc7-r212d-knob-neutrality] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-21-p647-arc7-r212e-insitu-trace] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-21-p647-arc7-r212f-mseq-ladder] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-21-p647-arc7-r212g-fix-e2e] 12 files
+    + B_native_fixed/c16384_n1/metrics_after.txt
+    + B_native_fixed/c16384_n1/metrics_before.txt
+    + B_native_fixed/c16384_n1/serve_snapshot.log
+    + B_native_fixed/c16384_n8/metrics_after.txt
+    + B_native_fixed/c16384_n8/metrics_before.txt
+    + B_native_fixed/c16384_n8/serve_snapshot.log
+    + B_native_fixed/c32768_n1/metrics_after.txt
+    + B_native_fixed/c32768_n1/metrics_before.txt
+    ... 4 more
+[results/2026-11-21-p647-arc7-r212h-formats-e2e] 22 files
+    + SHA256SUMS
+    + VERDICT.md
+    + m8qa/c16384_n1/metrics_after.txt
+    + m8qa/c16384_n1/metrics_before.txt
+    + m8qa/c16384_n1/serve_snapshot.log
+    + m8qa/c32768_n1/metrics_after.txt
+    + m8qa/c32768_n1/metrics_before.txt
+    + m8qa/c32768_n1/serve_snapshot.log
+    ... 14 more
+[results/2026-11-21-p647-arc7-r212i-splitcurve] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212j-plan-abi] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212l-invarhoist] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212m-directbf16] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212m3-e2m1gate] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212m4-e2e-faces] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212n-decomp] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212o-loopsplit] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212p-lightprobe] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212q-u32domain] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212r-nounroll] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212s-ladder] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212t-shapes] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212u-verbatim] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212v-krestore] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212w-kdecomp] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212x-kreorder-del] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212y-attractor-reroll] 1 files
+    + SHA256SUMS
+[results/2026-11-21-p647-arc7-r212z-kpipeline] 7 files
+    + SHA256SUMS
+    + VERDICT.md
+    + offline/p212z_m0_32768.json
+    + offline/p212z_m11_32768.json
+    + offline/p212z_m17_32768.json
+    + r212z_build1.log
+    + r212z_leg1.log
+[results/2026-11-22-p647-arc7-r212aa-tsplit] 8 files
+    + SHA256SUMS
+    + VERDICT.md
+    + offline/p212aa_m0_32768.json
+    + offline/p212aa_m11_32768.json
+    + offline/p212aa_m17_32768.json
+    + r212aa_build1.log
+    + r212aa_leg1.log
+    + r212aa_tu.log
+[results/2026-11-22-p647-arc7-r212ab-peel] 8 files
+    + SHA256SUMS
+    + VERDICT.md
+    + offline/p212ab_m0_32768.json
+    + offline/p212ab_m11_32768.json
+    + offline/p212ab_m17_32768.json
+    + r212ab_build1.log
+    + r212ab_leg1.log
+    + r212ab_tu2.log
+[results/2026-11-22-p647-arc7-r213-e2e-faces] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-arc7-r214-k8v4-lane-split] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-arc7-r215-engine-decomp] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-arc7-r216-nsplit-sweep] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-arc7-r216b-nsplit-aa] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-arc7-r217-nsplit-ceiling-lift] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-arc7-r217b-ns128-aa] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-arc7-r218-decomp-ns128] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-arc7-r219-auto-tail] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-arc7-r219b-auto-confirmed] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-cert26-battery] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-22-p647-r220a-offline-tile] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-r220b-e2e-AA] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-r220c-value-gate] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-r220d-split-bracket] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-r221a-engshape-probe] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-r221b-cold-graph] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-r221d-knob-isolation] 1 files
+    + SHA256SUMS
+[results/2026-11-22-p647-r224a-mkq-ab] 1 files
+    + SHA256SUMS
+[results/2026-11-23-p647-cert27-battery] 1 files
+    + SHA256SUMS
+[results/2026-11-23-p647-r225a-replay-bisect] 1 files
+    + SHA256SUMS
+[results/2026-11-23-p647-r226a-e2e-reentry] 1 files
+    + SHA256SUMS
+[results/2026-11-23-p647-r229-format-replay] 23 files
+    + SHA256SUMS
+    + VERDICT.md
+    + mxfp4/ab_lines.txt
+    + mxfp4/boot.txt
+    + mxfp4/markers.txt
+    + mxfp4/payload_classes.txt
+    + mxfp4/payload_inventory.txt
+    + mxfp4/r224b_report.txt
+    ... 15 more
+[results/2026-11-23-p647-r230-itl-redisc] 1 files
+    + SHA256SUMS
+[results/2026-11-23-p647-r231a-splitladder] 1 files
+    + SHA256SUMS
+[results/2026-11-23-p647-r231b-qprestage] 1 files
+    + SHA256SUMS
+[results/2026-11-23-p647-r231c-fixedterm] 1 files
+    + SHA256SUMS
+[results/2026-11-23-p647-r231d-splitclamp] 1 files
+    + SHA256SUMS
+[results/2026-11-24-p647-cert28-battery] 2 files
+    + SHA256SUMS
+    + bank/SHA256SUMS
+[results/2026-11-24-p647-r231de-e2e-faces] 1 files
+    + SHA256SUMS
+[results/2026-11-24-p647-r234-cert28-itl] 1 files
+    + SHA256SUMS
+[results/2026-11-24-p647-r235-ctrl-shallow] 2 files
+    + SHA256SUMS
+    + bank/SHA256SUMS
+[results/2026-11-24-p647-r236-agg8-mining] 1 files
+    + SHA256SUMS
+[results/2026-11-24-p647-r237-n8ss-cert28] 2 files
+    + SHA256SUMS
+    + bank/SHA256SUMS
+[results/2026-11-24-p647-r238-n8-accept-mining] 1 files
+    + SHA256SUMS
+[results/2026-11-24-p647-r239-record-lanes] 3 files
+    + SHA256SUMS
+    + VERDICT.md
+    + reval_agg8.py
+[results/2026-11-24-p647-r240-reports] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-24-p647-r240b-conc] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-24-p647-r240c-gemma128k] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-25-p647-r241-mxkv-lmcfree] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-26-p647-cert29-build] 1 files
+    + SHA256SUMS
+[results/2026-11-26-p647-cert29-gate] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-26-p647-pd-lmc-mx-boot-gate] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-26-p647-ph1-r248-lmc-mx-triage] 1 files
+    + SHA256SUMS
+[results/2026-11-26-p647-ph2-r249-lmc-mx-interop] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + run1/SHA256SUMS
+[results/2026-11-26-p647-ph4-r253-gate-flip] 1 files
+    + SHA256SUMS
+[results/2026-11-26-p647-pi-r250-k4v8-disposition] 1 files
+    + SHA256SUMS
+[results/2026-11-26-p647-pi-r251-group64-band] 1 files
+    + SHA256SUMS
+[results/2026-11-26-p647-pi-r252-w4a8-ab] 1 files
+    + SHA256SUMS
+[results/2026-11-26-p647-r242-hd512] 2 files
+    + SHA256SUMS
+    + out/SHA256SUMS
+[results/2026-11-26-p647-r243-window] 3 files
+    + SHA256SUMS
+    + out/SHA256SUMS
+    + pre-r243a-failrun/SHA256SUMS
+[results/2026-11-26-p647-r244-tq-window] 2 files
+    + SHA256SUMS
+    + out/SHA256SUMS
+[results/2026-11-26-p647-r245-page128] 3 files
+    + SHA256SUMS
+    + e2e/SHA256SUMS
+    + e2e/VERDICT.md
+[results/2026-11-26-p647-r247-mx-surface] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-27-p647-cert29-gate-r264] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-27-p647-r256-devicelost-repro] 3 files
+    + SHA256SUMS
+    + VERDICT.md
+    + r256/SHA256SUMS
+[results/2026-11-27-p647-r257-faithful-replay] 3 files
+    + SHA256SUMS
+    + VERDICT.md
+    + r257/SHA256SUMS
+[results/2026-11-27-p647-r258b-frag-replay] 4 files
+    + SHA256SUMS
+    + VERDICT.md
+    + run1/SHA256SUMS
+    + run2/SHA256SUMS
+[results/2026-11-27-p647-r259-eager-suite] 3 files
+    + SHA256SUMS
+    + VERDICT.md
+    + r259/SHA256SUMS
+[results/2026-11-27-p647-r260-face-bisect] 3 files
+    + SHA256SUMS
+    + VERDICT.md
+    + r260/SHA256SUMS
+[results/2026-11-27-p647-r261-realwalk-replay] 3 files
+    + SHA256SUMS
+    + VERDICT.md
+    + r261/SHA256SUMS
+[results/2026-11-27-p647-r262-expandview-ab] 3 files
+    + SHA256SUMS
+    + VERDICT.md
+    + r262/SHA256SUMS
+[results/2026-11-27-p647-r263-cert29-rebuild] 2 files
+    + SHA256SUMS
+    + VERDICT.md
+[results/2026-11-28-p647-cert30-gate-r271] 4 files
+    + SHA256SUMS
+    + SHA256SUMS.leg
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r266-gemma-analysis] 5 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + VLLM-ARC-MASTER-PLAN.md
+    + facts.md
+[results/2026-11-28-p647-r266b-gemma-batch2] 5 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + facts.md
+    + skin_audit.md
+[results/2026-11-28-p647-r267-nan-canary] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r268-trace-nonrepro] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r268b-bisect] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r268c-trace] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r269-fixgate] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r273-voracle] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r274-mkg-trace] 1 files
+    + SHA256SUMS
+[results/2026-11-29-p647-cert31-battery-r280] 6 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + lmc/aa1.text
+    + lmc/aa2.text
+    + logs/launch.log
+[results/2026-11-29-p647-r275-e2m1v] 1 files
+    + SHA256SUMS
+[results/2026-11-29-p647-r276-decxchk] 1 files
+    + SHA256SUMS
+[results/2026-11-29-p647-r277-prefill] 1 files
+    + SHA256SUMS
+[results/2026-11-29-p647-r278-fix] 1 files
+    + SHA256SUMS
+[results/2026-11-29-p647-r281-ramble] 4 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + logs/launch.log
+[results/2026-11-29-p647-r283-amended] 3 files
+    + SHA256SUMS
+    + VERDICT.md
+    + launch.log
+[results/2026-11-29-p649-r285-code-audit] 1 files
+    + SHA256SUMS
+[results/2026-11-29-p649-r285b-p138-lint-oracle] 1 files
+    + SHA256SUMS
+[results/2026-11-29-p649-r286-qwen-record] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-29-p649-r287-complete] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-11-30-p649-r288-conc-gemma] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-11-30-p649-r290-conc-qwen] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-11-30-p649-r295-truthsweep] 1 files
+    + SHA256SUMS
+[results/2026-11-30-p649-r296-burst-analysis] 1 files
+    + SHA256SUMS
+[results/2026-11-30-p649-r297-prefill-path-read] 1 files
+    + SHA256SUMS
+[results/2026-11-30-p649-r298-kernel-probe] 1 files
+    + SHA256SUMS
+[results/2026-11-30-p650-r289-accept-analysis] 1 files
+    + SHA256SUMS
+[results/2026-11-30-p650-r291-accept-probe] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-11-30-p650-r292-w4a8-analysis] 1 files
+    + SHA256SUMS
+[results/2026-12-01-p649-cert32-battery-r301] 5 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + lmc/aa1.text
+    + lmc/aa2.text
+    + logs/launch.log
+[results/2026-12-01-p649-r299-fp8cont] 3 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-12-01-p649-r303-t1census] 2 files
+    + SHA256SUMS
+    + SHA256SUMS.rig
+[results/2026-12-01-p649-r304-amended-replay] 1 files
+    + SHA256SUMS
+[results/2026-12-01-p649-r308-truthfix] 1 files
+    + SHA256SUMS
+[results/2026-12-01-p652-r312-docsweep] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r315-kvladders] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r316-tutorial-deps] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r317-docsweep-pass1] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r318-docsweep-pass2] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r319-docsweep-pass3] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r320-holding-instruments] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r321-instruments-doc] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r322-changelog-unfreeze] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r323-status-unfreeze] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r324-gate-family] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r325-duplicate-claims] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r326-gate-corpus-controls] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r327-instrument-controls] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r328-current-state-sweep] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r329-record-span-sync] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r330-count-correction] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r331-era-residue-sweep] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r332-patches-era-residue] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r333-reports-current-state] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r334-nine-doc-full-net] 1 files
+    + SHA256SUMS
+[results/2026-12-02-p652-r335-release-notes-laws] 1 files
+    + SHA256SUMS
+[results/2026-12-03-p652-r336-chart-table-audit] 8 files
+    + SHA256SUMS
+    + VERDICT.md
+    + census_postfix.txt
+    + census_prefix.txt
+    + changed_files.txt
+    + controls.txt
+    + instruments_at_head.txt
+    + oracle.txt
+[results/2026-12-03-p652-r337-readme-carrier] 1 files
+    + SHA256SUMS
+[results/2026-12-03-p652-r338-summary-bankward] 1 files
+    + SHA256SUMS
+[results/2026-12-03-p652-r339-capacity-mirror] 1 files
+    + SHA256SUMS
+[results/2026-12-03-p652-r340-page-tables] 1 files
+    + SHA256SUMS
+[results/2026-12-03-p652-r341-config-constants] 1 files
+    + SHA256SUMS
+[results/2026-12-03-p652-r342-bank-digests] 1 files
+    + SHA256SUMS
+[results/2026-12-03-p652-r343-lane-prose] 1 files
+    + SHA256SUMS
+[results/2026-12-03-p652-r344-residue-prose] 1 files
+    + SHA256SUMS
+[results/2026-12-04-p652-r345-registry-ext] 1 files
+    + SHA256SUMS
+[results/2026-12-04-p652-r346-guide-blocks] 1 files
+    + SHA256SUMS
+[results/2026-12-04-p652-r347-history-blocks] 1 files
+    + SHA256SUMS
+[results/2026-12-04-p652-r348-gate-wiring] 1 files
+    + SHA256SUMS
+[results/2026-12-04-p652-r349-crosspin] 1 files
+    + SHA256SUMS
+
+CENSUS2_DONE total=12552 uncovered=4698 redacted=7 preconv=2600 hole=2091
+
+-- revision 3 (r350_census3.py): the three-mechanism coverage --
+-- covered = listed OR itself a pinned manifest; the class split with
+-- the C prefix-matching defect still present (C=1393 over-counted: it
+-- stole files under pinned sub-banks of unpinned parents): --
+
+class A: 9 files
+class B: 2600 files
+class C: 1393 files
+class D: 64 files
+class E: 386 files
+
+== class E (the open class), by bank ==
+[results/2026-11-11-p637b-conc] 58 files
+    + README.md
+    + gf8/boot.txt
+    + gf8/conc.log
+    + gf8/outcome.txt
+    + gf8/posture.txt
+    + gkv_auto/boot.txt
+    ... 52 more
+[results/2026-11-11-p647-r148-mxkv-admission] 1 files
+    + VLLM-ARC-MASTER-PLAN.md
+[results/2026-11-11-r140-gemma128k] 12 files
+    + README.md
+    + gm4x/boot.txt
+    + gm4x/boot_r140c.txt
+    + gm4x/outcome.txt
+    + gm4x/outcome_r140c.txt
+    + gm4x/p140_probe_gm4x_probe_b130300.json
+    ... 6 more
+[results/2026-11-12-p647-cert24-gate] 1 files
+    + VERDICT.md
+[results/2026-11-14-p647-s1-acceptknee] 12 files
+    + ANALYSIS.md
+    + INTERFERENCE-TIMELINE.md
+    + acceptA23/m4q/conc.log
+    + acceptA23/m8q/conc.log
+    + acceptA23/mkq/conc.log
+    + acceptA23/mkq/outcome.txt
+    ... 6 more
+[results/2026-11-18-p647-t1-attribution] 2 files
+    + ANALYSIS.md
+    + t1A26/kbench_diag/bench_kernel.txt
+[results/2026-11-19-p647-cert25zc-battery] 3 files
+    + VERDICT.md
+    + verdict_recompute.out
+    + verdict_recompute.sh
+[results/2026-11-20-p647-arc7-r203b-permuted-vframe] 1 files
+    + r203b_faces_summary.txt
+[results/2026-11-20-p647-r199b-loadpath] 8 files
+    + logs/build_r199b.log
+    + logs/p198_native.json
+    + logs/p199_ablation.json
+    + logs/preflight_r199b_v2.log
+    + logs/r198_summary.txt
+    + logs/r199b_ablation_run.log
+    ... 2 more
+[results/2026-11-21-p647-arc7-r212-e5-crossover] 12 files
+    + VERDICT.md
+    + p204_graphtime_c1024.json
+    + p204_graphtime_c2048.json
+    + p204_graphtime_c32768.json
+    + p204_graphtime_c4096.json
+    + p204_graphtime_c8192.json
+    ... 6 more
+[results/2026-11-21-p647-arc7-r212-e5b-eshape] 13 files
+    + VERDICT.md
+    + p204_graphtime_es_c1024.json
+    + p204_graphtime_es_c2048.json
+    + p204_graphtime_es_c32768.json
+    + p204_graphtime_es_c4096.json
+    + p204_graphtime_es_c8192.json
+    ... 7 more
+[results/2026-11-21-p647-arc7-r212a-dispatch-e2e] 74 files
+    + fail1/EVIDENCE.md
+    + fail2/EVIDENCE.md
+    + launch4/m4qa/boot.txt
+    + launch4/m4qa/c1024_n1/metrics_after.txt
+    + launch4/m4qa/c1024_n1/metrics_before.txt
+    + launch4/m4qa/c16384_n1/metrics_after.txt
+    ... 68 more
+[results/2026-11-21-p647-arc7-r212b-lane-isolator] 33 files
+    + A_triton/boot.txt
+    + A_triton/c16384_n1/metrics_after.txt
+    + A_triton/c16384_n1/metrics_before.txt
+    + A_triton/c16384_n8/metrics_after.txt
+    + A_triton/c16384_n8/metrics_before.txt
+    + A_triton/c32768_n1/metrics_after.txt
+    ... 27 more
+[results/2026-11-21-p647-arc7-r212d-knob-neutrality] 1 files
+    + VERDICT.md
+[results/2026-11-21-p647-arc7-r212e-insitu-trace] 1 files
+    + VERDICT.md
+[results/2026-11-21-p647-arc7-r212f-mseq-ladder] 1 files
+    + VERDICT.md
+[results/2026-11-21-p647-arc7-r212g-fix-e2e] 11 files
+    + B_native_fixed/c16384_n1/metrics_after.txt
+    + B_native_fixed/c16384_n1/metrics_before.txt
+    + B_native_fixed/c16384_n1/serve_snapshot.log
+    + B_native_fixed/c16384_n8/metrics_after.txt
+    + B_native_fixed/c16384_n8/metrics_before.txt
+    + B_native_fixed/c16384_n8/serve_snapshot.log
+    ... 5 more
+[results/2026-11-21-p647-arc7-r212h-formats-e2e] 21 files
+    + VERDICT.md
+    + m8qa/c16384_n1/metrics_after.txt
+    + m8qa/c16384_n1/metrics_before.txt
+    + m8qa/c16384_n1/serve_snapshot.log
+    + m8qa/c32768_n1/metrics_after.txt
+    + m8qa/c32768_n1/metrics_before.txt
+    ... 15 more
+[results/2026-11-21-p647-arc7-r212z-kpipeline] 6 files
+    + VERDICT.md
+    + offline/p212z_m0_32768.json
+    + offline/p212z_m11_32768.json
+    + offline/p212z_m17_32768.json
+    + r212z_build1.log
+    + r212z_leg1.log
+[results/2026-11-22-p647-arc7-r212aa-tsplit] 7 files
+    + VERDICT.md
+    + offline/p212aa_m0_32768.json
+    + offline/p212aa_m11_32768.json
+    + offline/p212aa_m17_32768.json
+    + r212aa_build1.log
+    + r212aa_leg1.log
+    ... 1 more
+[results/2026-11-22-p647-arc7-r212ab-peel] 7 files
+    + VERDICT.md
+    + offline/p212ab_m0_32768.json
+    + offline/p212ab_m11_32768.json
+    + offline/p212ab_m17_32768.json
+    + r212ab_build1.log
+    + r212ab_leg1.log
+    ... 1 more
+[results/2026-11-22-p647-cert26-battery] 1 files
+    + VERDICT.md
+[results/2026-11-23-p647-r229-format-replay] 22 files
+    + VERDICT.md
+    + mxfp4/ab_lines.txt
+    + mxfp4/boot.txt
+    + mxfp4/markers.txt
+    + mxfp4/payload_classes.txt
+    + mxfp4/payload_inventory.txt
+    ... 16 more
+[results/2026-11-24-p647-r239-record-lanes] 2 files
+    + VERDICT.md
+    + reval_agg8.py
+[results/2026-11-24-p647-r240-reports] 1 files
+    + VERDICT.md
+[results/2026-11-24-p647-r240b-conc] 1 files
+    + VERDICT.md
+[results/2026-11-24-p647-r240c-gemma128k] 1 files
+    + VERDICT.md
+[results/2026-11-25-p647-r241-mxkv-lmcfree] 1 files
+    + VERDICT.md
+[results/2026-11-26-p647-cert29-gate] 1 files
+    + VERDICT.md
+[results/2026-11-26-p647-pd-lmc-mx-boot-gate] 1 files
+    + VERDICT.md
+[results/2026-11-26-p647-ph2-r249-lmc-mx-interop] 1 files
+    + SHA256SUMS.rig
+[results/2026-11-26-p647-r245-page128] 1 files
+    + e2e/VERDICT.md
+[results/2026-11-26-p647-r247-mx-surface] 1 files
+    + VERDICT.md
+[results/2026-11-27-p647-cert29-gate-r264] 2 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-27-p647-r256-devicelost-repro] 1 files
+    + VERDICT.md
+[results/2026-11-27-p647-r257-faithful-replay] 1 files
+    + VERDICT.md
+[results/2026-11-27-p647-r258b-frag-replay] 1 files
+    + VERDICT.md
+[results/2026-11-27-p647-r259-eager-suite] 1 files
+    + VERDICT.md
+[results/2026-11-27-p647-r260-face-bisect] 1 files
+    + VERDICT.md
+[results/2026-11-27-p647-r261-realwalk-replay] 1 files
+    + VERDICT.md
+[results/2026-11-27-p647-r262-expandview-ab] 1 files
+    + VERDICT.md
+[results/2026-11-27-p647-r263-cert29-rebuild] 1 files
+    + VERDICT.md
+[results/2026-11-28-p647-cert30-gate-r271] 3 files
+    + SHA256SUMS.leg
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r266-gemma-analysis] 4 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + VLLM-ARC-MASTER-PLAN.md
+    + facts.md
+[results/2026-11-28-p647-r266b-gemma-batch2] 4 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + facts.md
+    + skin_audit.md
+[results/2026-11-28-p647-r267-nan-canary] 2 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r268-trace-nonrepro] 2 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r268b-bisect] 2 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r268c-trace] 2 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r269-fixgate] 2 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-28-p647-r273-voracle] 2 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-29-p647-cert31-battery-r280] 5 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + lmc/aa1.text
+    + lmc/aa2.text
+    + logs/launch.log
+[results/2026-11-29-p647-r281-ramble] 3 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+    + logs/launch.log
+[results/2026-11-29-p647-r283-amended] 2 files
+    + VERDICT.md
+    + launch.log
+[results/2026-11-29-p649-r286-qwen-record] 2 files
+    + SHA256SUMS.rig
+    + VERDICT.md
+[results/2026-11-29-p649-r287-complete] 2 files
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-11-30-p649-r288-conc-gemma] 2 files
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-11-30-p649-r290-conc-qwen] 2 files
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-11-30-p650-r291-accept-probe] 2 files
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-12-01-p649-cert32-battery-r301] 4 files
+    + SHA256SUMS.rig
+    + lmc/aa1.text
+    + lmc/aa2.text
+    + logs/launch.log
+[results/2026-12-01-p649-r299-fp8cont] 2 files
+    + SHA256SUMS.rig
+    + SHA256SUMS.serve-post
+[results/2026-12-01-p649-r303-t1census] 1 files
+    + SHA256SUMS.rig
+[results/2026-12-03-p652-r336-chart-table-audit] 7 files
+    + VERDICT.md
+    + census_postfix.txt
+    + census_prefix.txt
+    + changed_files.txt
+    + controls.txt
+    + instruments_at_head.txt
+    ... 1 more
+
+== class C dirs (pre-conv non-VERDICT, no pin) ==
+  results/2026-10-28-defect-b-deep-analysis (1 files)
+  results/2026-10-28-p2-step-decomposition-r22b (1 files)
+  results/2026-10-28-p3-r30-lmcache-first-leg (24 files)
+  results/2026-10-30-p6-r47a-ext-hitrate (8 files)
+  results/2026-11-01-p65-end-stall-analysis (1 files)
+  results/2026-11-03-p618b-repro (156 files)
+  results/2026-11-03-p618c-roundtest (3 files)
+  results/2026-11-04-p620-prefill-opt (240 files)
+  results/2026-11-05-p621-arquant (85 files)
+  results/2026-11-05-p621b-fa-headroom (28 files)
+  results/2026-11-05-p621c-fa-esimd-v2 (10 files)
+  results/2026-11-05-p622-ar-lane (29 files)
+  results/2026-11-05-p623-docs-audit (1 files)
+  results/2026-11-06-p625-overlap-door (13 files)
+  results/2026-11-06-p626-mxfp4 (131 files)
+  results/2026-11-06-p627-mxfp8 (16 files)
+  results/2026-11-06-p628-gemma4 (130 files)
+  results/2026-11-07-p629 (27 files)
+  results/2026-11-08-p630-mxfp4-perf (102 files)
+  results/2026-11-08-p631-mxfp8-w8a16 (93 files)
+  results/2026-11-08-p633-skinny-m (82 files)
+  results/2026-11-09-p632-v017-probe (1 files)
+  results/2026-11-09-p634-jm-ladder (9 files)
+  results/2026-11-10-p635-telemetry (138 files)
+  results/2026-11-10-p637-reports (64 files)
+
+CENSUS3_DONE total=12552 A=9 B=2600 C=1393 D=64 E=386
+
+-- revision 4 (r350_census4.py): the B/C/D/E law form -- the
+-- ancestry-ordered classification (pinned-ancestry precedence over C),
+-- the four-class taxonomy with the B-parity design decision, still
+-- carrying the raw-name coverage matcher (the 647 over-count, found by
+-- revision 5; the '8 files with NO pinned ancestry' residual is
+-- benign -- they sit under unpinned post-convention dirs and classify
+-- residue, over-pinning never under-pinning): --
+
+tracked=12552 uncovered=4452
+  class B: 2600
+  class C: 1205
+  class D: 64
+  class E: 583
+  C dir set: 24 dirs
+residue pins (D+E): 647
+  of which VERDICT.md: 46  companion manifests: 32
+E files with NO pinned ancestry (should be 0): 8
+   ? results/2026-11-14-p647-s1-acceptknee/ANALYSIS.md
+   ? results/2026-11-14-p647-s1-acceptknee/INTERFERENCE-TIMELINE.md
+   ? results/2026-11-14-p647-s1-acceptknee/chain-logs/r185b.log
+   ? results/2026-11-14-p647-s1-acceptknee/chain-logs/r186.log
+   ? results/2026-11-14-p647-s1-acceptknee/chain-logs/r190_quietwait.log
+   ? results/2026-11-18-p647-t1-attribution/ANALYSIS.md
+   ? results/2026-11-21-p647-arc7-r212a-dispatch-e2e/fail1/EVIDENCE.md
+   ? results/2026-11-21-p647-arc7-r212a-dispatch-e2e/fail2/EVIDENCE.md
+CENSUS4_DONE
+
+-- revision 5 (r350_census5.py): the law's own resolution semantics --
+-- the discovery scripts compare RAW SUMS names; the gate resolves
+-- every line through the anchor candidates (the early-cut bare-name
+-- forms are listed and digest-verified every gate run). The law derives
+-- coverage through the tool's own census(), the only form whose
+-- coverage claim equals what law 1 actually verifies. THE numbers: --
+
+tracked: 12552
+uncovered: 4371 (census4 said 4452)
+  class B: 2600 (census4 said 2600)
+  class C: 1205 (census4 said 1205)
+  class D: 64 (census4 said 64)
+  class E: 502 (census4 said 583)
+  C dir set: 24 dirs (census4 said 24)
+residue pins (D+E): 566 (census4 said 647)
+  VERDICT.md: 40 (census4 said 46)  companions: 31 (census4 said 32)
+residue files across 123 banks; top:
+  [127] results/2026-11-10-p635-telemetry
+  [74] results/2026-11-21-p647-arc7-r212a-dispatch-e2e
+  [66] results/2026-11-10-p637-reports
+  [59] results/2026-11-11-p637b-conc
+  [33] results/2026-11-21-p647-arc7-r212b-lane-isolator
+  [21] results/2026-11-21-p647-arc7-r212h-formats-e2e
+  [14] results/2026-11-11-r140-gemma128k
+  [12] results/2026-11-14-p647-s1-acceptknee
+  [11] results/2026-11-21-p647-arc7-r212g-fix-e2e
+  [5] results/2026-11-29-p647-cert31-battery-r280
+census4 over-count (law-covered, raw-name matcher missed): 81
+  [8] results/2026-11-20-p647-r199b-loadpath
+  [12] results/2026-11-21-p647-arc7-r212-e5-crossover
+  [13] results/2026-11-21-p647-arc7-r212-e5b-eshape
+  [6] results/2026-11-21-p647-arc7-r212z-kpipeline
+  [7] results/2026-11-22-p647-arc7-r212aa-tsplit
+  [7] results/2026-11-22-p647-arc7-r212ab-peel
+  [21] results/2026-11-23-p647-r229-format-replay
+  [7] results/2026-12-03-p652-r336-chart-table-audit
+census4 under-count (law-residue, census4 missed): 0
+CENSUS5_DONE
+
+-- the close-out living-set re-splice (the r347 law exercised at
+-- landing): the captured --diff at the RE-TOLD tree, before the
+-- re-freeze -- exactly the named living set moved (the
+-- Standing-state prose block + the three ledger table blocks),
+-- one 'pin changed: sha' each, zero added, zero gone; the r350
+-- bullet itself is figure-free (integer counts only, outside the
+-- DEC/INT_UNIT census net, the r347/r348/r349 landings' own
+-- case), so it enters the corpus watched by the outer arms but
+-- adds no pin: --
+
+CHANGELOG.md:
+  - block 5 (prose, 'Standing state: the arc rests — the impr') pin changed: sha
+docs\history\MIGRATION_HISTORY.md:
+  - block 0 (table, '| Phase | Evidence (under `results/`) | ') pin changed: sha
+docs\history\STATUS_HISTORY.md:
+  - block 1 (table, '| Phase | Closed | One-line outcome | Ev') pin changed: sha
+docs\history\TESTING_HISTORY.md:
+  - block 0 (table, '| Gate | Status | Evidence |') pin changed: sha
+r347 diff done
+
+-- the re-splice proofs at the spliced tree: FROZEN_GATE
+-- byte-identical (check_currency untouched at r350 -- no new
+-- wiring, the law lives inside r342), the --freeze fixed point
+-- byte-identical, --diff clean, the r347 gate clean at the same
+-- corpus shape: --
+
+FROZEN_GATE byte-identical (check_currency untouched)
+--freeze fixed point byte-identical
+--diff clean at the spliced tree
+r347 gate clean: r347 history-block verify: clean (6 history docs pinned, 84 figure-bearing blocks frozen)
+R350_R347_RESPlice_OK
+
+CENSUS_RECORD_COMPLETE

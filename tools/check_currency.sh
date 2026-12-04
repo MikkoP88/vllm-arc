@@ -403,13 +403,22 @@ if [ -n "$ph" ]; then
     cl_head=$(grep -nE "^## .*${ph_re2}([^0-9]|$)" CHANGELOG.md | head -1 | cut -d: -f1)
     cl_span=""
     [ -n "$cl_head" ] && cl_span=$(tail -n +"$cl_head" CHANGELOG.md | awk 'NR > 1 && /^## / {exit} {print}')
-    if ! printf '%s' "$cl_span" | grep -qF "r$span_max"; then
+    # here-string, NOT a pipe: grep -q exits at the first match and a
+    # piped printf then takes SIGPIPE on the unread remainder, which
+    # pipefail surfaces as 141 -- a false HIT the r350 close-out
+    # caught live once the section outgrew the 64KiB pipe buffer
+    # (68,860 bytes; ~63.6KiB at r349). The here-string hands grep a
+    # fully-written temp file: no pipe, no SIGPIPE, grep's own status.
+    if ! grep -qF "r$span_max" <<< "$cl_span"; then
       echo "HIT [currency] CHANGELOG.md: phase $ph entry does not carry the ledger's max increment r$span_max (the changelog span froze behind the canonical ledger)"
       fail=1
     fi
     for arc in docs/history/TESTING_HISTORY.md docs/history/MIGRATION_HISTORY.md; do
       arc_row=$(grep -Fe "| $ph |" -e "| $ph " -e "| $ph/" -e "/$ph |" -e "/$ph " "$arc" || true)
-      if ! printf '%s' "$arc_row" | grep -qF "r$span_max"; then
+      # the same here-string form (the rows grow every increment; the
+      # r350 SIGPIPE law applies to both arms before they outgrow the
+      # pipe buffer too -- the STATUS row is already at ~55KiB)
+      if ! grep -qF "r$span_max" <<< "$arc_row"; then
         echo "HIT [currency] $arc: phase $ph row does not carry the ledger's max increment r$span_max (the evidence index froze behind the canonical ledger)"
         fail=1
       fi

@@ -541,7 +541,7 @@ FROZEN_BLOCKS = {
 # r349 controls). Legitimate moves: only at a new law wiring (a
 # check_currency edit), taken through --freeze.
 FROZEN_GATE = """
-7d781888671940b3086829add309b144ca6d867a827629b28510917e4933de10
+1914b99077cc6d504c7210d509c4a5aa94a2f07e2dc9cb9fc00a356b67935f0f
 """
 
 
