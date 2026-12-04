@@ -1,0 +1,145 @@
+r345 discovery census — the full-token site lists for the six root-README
+multi-site figures (the mechanical census the registry is built from).
+Net: git ls-files *.md minus results/ banks, vllm_gaudi/ sources and
+docs/reports/charts — 124 tracked markdown docs. Probe tokens bind to the
+figure, not to common numbers; ascii() escapes preserve the exact byte
+forms (U+2212 minus sign, U+2013 en dash, U+2026 ellipsis).
+Notes: a line prints once per probe hit; the +6.8 %-at-PERFORMANCE:879
+site appears only in the member-count audit (the F4 probe set printed :882)
+— every registry count was preflighted with the gate's own grep -cF
+semantics before the block was written (r345_preflight.py).
+
+tracked md docs: 124
+
+=== F1 pool-moves/kvauto ===
+README.md:133: 'tracks boot-day free memory; TTFT/t1.0-agg columns are the dtype'
+docs/reports/qwen3.8-27b-fp8-kv-cache-dtype.md:26: "`auto` (fp16 KV \u2014 2 bytes/elem) refuses at the certified `max_model_len 262144`: one max-len request needs 8.73 GiB of KV against 6.78 GiB available at GMU 0.8 / TP2, so the engine raises at boo
+
+=== F2 fp8-default-TTFT 17.25/39.77 ===
+CHANGELOG.md:578: '(17.25/39.77 \u2192 CONFIGURATION:330; the FP8-AR/MNBT/defer figures \u2192'
+README.md:147: 'true-default fp8 TTFT is 17.25/39.77 s \u2014 the honest TQ TTFT edge is'
+docs/CONFIGURATION-arc.md:330: '| TTFT U32k / U64k | 17.25 / 39.77 s | 19.49 / 42.83 s | 22.88\u201323.15 / 51.16 s |'
+docs/CONFIGURATION-arc.md:605: '23.16/50.77); true-default fp8 TTFT is 17.25/39.77 s \u2014 the honest'
+docs/PERFORMANCE-arc.md:713: 're-measurement: TTFT 17.25/39.77 s, gaps p95 **3986/5295 ms \u2014 the'
+docs/PERFORMANCE-arc.md:868: '| fp8 default (certified) | 7488 | 17.25 / 39.77 s | 3986 / 5295 ms | 405,491 (1.53\xd7) |'
+docs/PERFORMANCE-arc.md:940: '| fp8 default (certified) | 1877 / 1623 | 17.34 / 40.24 | 17.25 / 39.77 | **3986 / 5295 (worst)** | 405,491 (1.55\xd7) |'
+
+=== F3 FP8-AR posture ===
+CHANGELOG.md:1954: '`CCL_SYCL_ALLREDUCE_FP8=1` 3.27 s); the spec-decoding row reads'
+CHANGELOG.md:2695: '`CCL_SYCL_ALLREDUCE_FP8=1` opts in.'
+CHANGELOG.md:2699: 'face (U8k \u221213 %, U64k \u22128.2 %, U32k \u22123.8 %, C32k \u22124.6 %); r100 closed'
+README.md:49: '| Comm (image overlay) | **e4m3-wire allreduce** for the TP2 fp16 large ring (oneCCL 2022.0.0 same-version rebuild + patch, default-OFF env `CCL_SYCL_ALLREDUCE_FP8`; ships as a two-file lib overlay \
+README.md:92: '| TTFT (qwen fp8 \xb7 MTP k3) | 3.76 s @ 8K | fresh-context, no caching; best-TTFT opt-in `CCL_SYCL_ALLREDUCE_FP8=1`: 3.27 s |'
+README.md:108: '| TTFT solo 8k / 16k / 32k / 64k | **3.76 / 7.90 / 16.93 / 38.93 s** default posture; **opt-in `CCL_SYCL_ALLREDUCE_FP8=1`: 3.27 / \u2014 / 16.29 / 35.73 s** (every face \u22123.8\u2026\u221213 %) |'
+README.md:218: '#    (Best-TTFT opt-in: add export CCL_SYCL_ALLREDUCE_FP8=1 to'
+README.md:294: '- **Best TTFT / prefill \u2014 the recommended perf opt-in** \u2014 one env line in the serve block: `export CCL_SYCL_ALLREDUCE_FP8=1` (e4m3-wire allreduce on the dominant prefill ARs \u2014 every lo
+docs/CONFIGURATION-arc.md:272: '| **Best TTFT / prefill \u2014 the recommended perf opt-in** | add `export CCL_SYCL_ALLREDUCE_FP8=1` to the serve env block (the overlay ships in every current image) | e4m3-wire allreduce on the dom
+docs/CONFIGURATION-arc.md:285: 'export CCL_SYCL_ALLREDUCE_FP8=1'
+docs/CONFIGURATION-arc.md:899: '| `CCL_SYCL_ALLREDUCE_FP8` | unset (`0` = **OFF \u2014 the certified default**; oneCCL overlay env, not a vllm var) | `=1` opts into the **e4m3-wire allreduce** for the TP2 fp16 large ring: dominant 
+docs/CONFIGURATION-arc.md:900: '| `CCL_SYCL_ALLREDUCE_FP8_MIN_COUNT` | unset (`2097152` elements) | only messages \u2265 this count use the fp8 wire (measured crossover: fp8 is slower below ~2M elements \u2014 0.353 vs 0.327 ms at 
+docs/CONFIGURATION-arc.md:901: '| `CCL_SYCL_ALLREDUCE_FP8_STATS` | unset (`0` = silent-off) | `=1` per-stage telemetry to stderr (k1 amax / k2 quant / barriers / k3 res-scale / k4 reduce / k5 dequant) \u2014 diagnostic; declared pe
+docs/CONFIGURATION-arc.md:931: 'e4m3-wire overlay opt-in \u2014 appends `export CCL_SYCL_ALLREDUCE_FP8=1`'
+docs/MIGRATION-arc.md:23: '| canonical serve script | rig `/root/build/serve_arc_b70.sh` (the uniform boot interface; carries the **25-var chain** incl. `LMCACHE_TRACK_USAGE=false`; run with `ARC_IMAGE=vllm-arc:v0.30.0-b70-cer
+docs/PATCHES-arc.md:530: 'min-count 2M elems; `CCL_SYCL_ALLREDUCE_FP8=1` opt-in env). 1.65\xd7 at'
+docs/PERFORMANCE-arc.md:505: '**`CCL_SYCL_ALLREDUCE_FP8=1` (e4m3-wire allreduce) \u2014 the BEST prefill'
+docs/PERFORMANCE-arc.md:535: '(`CCL_SYCL_ALLREDUCE_FP8=1`) \u2014 knob table in'
+docs/envs.md:164: '| `CCL_SYCL_ALLREDUCE_FP8` | `0` = OFF (**the certified default** \u2014 proven env-absent at the gate, FP8_ENV_SET=0) | `=1` opts the TP2 fp16 large ring into the e4m3-wire allreduce (1.65\xd7 at th
+docs/envs.md:165: '| `CCL_SYCL_ALLREDUCE_FP8_MIN_COUNT` | `2097152` elements/rank | only messages \u2265 this count use the fp8 wire (measured crossover \u2014 fp8 is slower below ~2M elements: 0.353 vs 0.327 ms at 2.6
+docs/envs.md:166: '| `CCL_SYCL_ALLREDUCE_FP8_STATS` | `0` = silent-off | `=1` per-stage kernel telemetry to stderr \u2014 diagnostic only, declared perturbation (drains the pipeline between stages; numbers attribute co
+docs/envs.md:215: '`CCL_SYCL_ALLREDUCE_FP8`/'
+docs/release_notes.md:296: 'Patched-`libccl` overlay: `CCL_SYCL_ALLREDUCE_FP8=1` moves dominant'
+docs/release_notes.md:298: '(U8k \u221213 %, U64k \u22128.2 % TTFT), decode/spec neutral, quality parity'
+docs/reports/qwen3.8-27b-fp8-k0.md:373: 'export CCL_SYCL_ALLREDUCE_FP8=1                    # the quantized-AR layer'
+docs/reports/qwen3.8-27b-fp8-k3.md:392: 'export CCL_SYCL_ALLREDUCE_FP8=1                    # the quantized-AR layer'
+external_patches/oneccl/README.md:38: "| `arc-fp8-allreduce.patch` | 5 files, ~600 lines: NEW `allreduce_large_sycl_ring_fp8.hpp` (e4m3 wire for the BMG TP2 fp16 SUM large-ring: K1 amax \u2192 per-chunk [K2 quantize \u2192 p2p barrier \u2
+external_patches/oneccl/README.md:47: 'U8k \u221213.0 % / U64k \u22128.2 % / U32k \u22123.8 % / C32k \u22124.6 %); r100 bottleneck'
+external_patches/oneccl/README.md:96: '| `arc-fp8-probe.patch` | **Diagnostic only \u2014 NEVER enters a cert image.** 4 files: the one-shot IPC wire-rate probe (`CCL_SYCL_ALLREDUCE_FP8_PROBE=1`) inside `allreduce_large_fp8_ring` before t
+external_patches/oneccl/README.md:101: 'CCL_SYCL_ALLREDUCE_FP8=1          # enable (0 default)'
+external_patches/oneccl/README.md:102: 'CCL_SYCL_ALLREDUCE_FP8_MIN_COUNT=2097152  # per-rank elems below -> stock'
+external_patches/oneccl/README.md:103: 'CCL_SYCL_ALLREDUCE_FP8_STATS=1    # per-call diagnostics (PERTURBS: syncs)'
+external_patches/oneccl/README.md:143: '2. patch \u2014 `CCL_SYCL_ALLREDUCE_FP8_STATS=1`: per-call line (count, chunks,'
+
+=== F4 MNBT figures ===
+CHANGELOG.md:578: '(17.25/39.77 \u2192 CONFIGURATION:330; the FP8-AR/MNBT/defer figures \u2192'
+CHANGELOG.md:3034: 'bystander-stall taxonomy + MNBT Pareto; the t1.0-xhigh'
+CHANGELOG.md:3045: 'anatomy (device-bound, MNBT-16384 not adopted), p67 compile REVAL'
+README.md:153: 'choice: `ARC_MNBT=4096` or the p65 long-context profile \u2014 see "Optional'
+README.md:300: '- **Bystander-stall tuning \u2014 first choice** \u2014 `ARC_MNBT=4096`'
+README.md:302: '+8\u201313 %, KV +6.8 %, decode-neutral;'
+README.md:310: '`ARC_MNBT=4096` unless the absolute stall floor is the binding'
+docs/CONFIGURATION-arc.md:69: 'at MNBT 8192 is **400,739 tokens** (KV capacity tracks boot-day free'
+docs/CONFIGURATION-arc.md:71: 'state). At MNBT 16384: 332,629 tokens. Host RAM is not'
+docs/CONFIGURATION-arc.md:274: '| Lowest bystander stalls (balanced) | `ARC_MNBT=4096` | stalls \u221249/\u221251 % at TTFT +8\u201313 %, KV +6.8 %, decode-neutral \u2014 "fp8 stall levers" below |'
+docs/CONFIGURATION-arc.md:315: '### fp8 stall levers \u2014 `ARC_MNBT=4096` (preferred) and the long-context profile'
+docs/CONFIGURATION-arc.md:321: 'decode-neutral. **Preferred: `ARC_MNBT=4096`** \u2014 one knob, the milder'
+docs/CONFIGURATION-arc.md:326: '| fp8 dtype | certified default | `ARC_MNBT=4096` (preferred) | long-context profile |'
+docs/CONFIGURATION-arc.md:328: '| Configure | \u2014 (MNBT 8192) | `ARC_MNBT=4096` | thr2048 + defer pair (below) |'
+docs/CONFIGURATION-arc.md:337: 'default TTFT 18.27/39.91 s + gaps p95 4001/5273 ms; MNBT 4096 TTFT'
+docs/CONFIGURATION-arc.md:342: '**Enable MNBT 4096** \u2014 one knob; the serve script maps the host var to'
+docs/CONFIGURATION-arc.md:346: 'ARC_MNBT=4096 bash tools/serve_arc_b70.sh    # -> --max-num-batched-tokens 4096'
+docs/CONFIGURATION-arc.md:727: 'The generalization holds on every preset: **`ARC_MNBT=4096`'
+docs/CONFIGURATION-arc.md:793: 'chunk granularity, tuned by `ARC_MNBT` (`--max-num-batched-tokens`)'
+docs/CONFIGURATION-arc.md:805: '| **Balanced \u2014 first choice** | `fp8_e4m3` + `ARC_MNBT=4096` | stalls \u221249/\u221251 % (bystander p95 2030/2587 ms vs 3986/5295 default), KV +6.8 %, TTFT +8\u201313 %, decode-neutral |'
+docs/CONFIGURATION-arc.md:810: 'generalizes the balanced row across every preset (**MNBT 4096 halves'
+docs/CONFIGURATION-arc.md:818: '`ARC_MNBT=2048` under fp8 floors to 1664-token chunks \u2014 the'
+docs/CONFIGURATION-arc.md:821: '**First choice for stall-sensitive fp8 fleets: `ARC_MNBT=4096`** \u2014'
+docs/CONFIGURATION-arc.md:822: 'one knob, stalls \u221249/\u221251 % (p95 2030/2587 ms), TTFT +8\u201313 % (U64k'
+docs/CONFIGURATION-arc.md:823: '42.83 s), KV +6.8 %, decode-neutral. The head-to-head with the long-context'
+docs/CONFIGURATION-arc.md:923: 'LMCache), `ARC_GMU` (0.8), `ARC_MNBT` (8192 \u2014 the certified default;'
+docs/PATCHES-arc.md:549: 'hosts), the 25-var env chain, and the vLLM serve line (TP2, MNBT 8192,'
+docs/PERFORMANCE-arc.md:39: '| Serve line | the certified 25-var env chain + CLI ([`CONFIGURATION-arc.md`](CONFIGURATION-arc.md)): MTP k3 **+ probabilistic drafting (the certified default)**, `mode:none`, FULL_DECODE_ONLY graphs
+docs/PERFORMANCE-arc.md:624: '- **MNBT stays 8192** \u2014 16384 A/B: U32k \u22129.7 % but U8k +9.9 % and KV'
+docs/PERFORMANCE-arc.md:673: 'anatomy history (thr sweep, step decomposition, MNBT A/B, compile'
+docs/PERFORMANCE-arc.md:788: 'For bystander-stall relief use the fp8 levers (`ARC_MNBT=4096` first'
+docs/PERFORMANCE-arc.md:869: '| fp8 + `ARC_MNBT=4096` | 3328 | 19.49 / 42.83 s | 2030 / 2587 ms | 433,210 (1.65\xd7) |'
+docs/PERFORMANCE-arc.md:871: '| TQ4 + `ARC_MNBT=4096` | 3328 | 17.59 / 37.03 s | 2003 / 2049 ms | 809,161 (3.09\xd7) |'
+docs/PERFORMANCE-arc.md:872: '| TQ4 + `ARC_MNBT=2048` | 1664 | 22.14 / 45.38 s | 1325 / 1286 ms | 821,283 (3.13\xd7) |'
+docs/PERFORMANCE-arc.md:874: '| k8v4 (`turboquant_k8v4`) + `ARC_MNBT=4096` | 3456 | 17.41 / 37.58 s | 1936 / 2225 ms | 562,045 (2.14\xd7) |'
+docs/PERFORMANCE-arc.md:875: '| k3v4_nc (`turboquant_k3v4_nc`) + `ARC_MNBT=4096` | 3712 | **16.99 / 36.90 s** | 2011 / 2309 ms | 911,660 (3.48\xd7) |'
+docs/PERFORMANCE-arc.md:876: '| 3bit_nc (`turboquant_3bit_nc`) + `ARC_MNBT=4096` | 2176 | 19.41 / 42.09 s | 1932 / 1637 ms | **1,042,793 (3.98\xd7)** |'
+docs/PERFORMANCE-arc.md:878: 'Guidance: stall-sensitive mixed fleets \u2192 **TQ4 + MNBT 4096** (stalls'
+docs/PERFORMANCE-arc.md:880: 'TQ4 + MNBT 2048 (largest TQ4 pool; dominates the equivalent thr2048'
+docs/PERFORMANCE-arc.md:881: 'face) at +14\u201340 % TTFT; fp8-fixed fleets \u2192 MNBT 4096 (stalls halved,'
+docs/PERFORMANCE-arc.md:882: '+6.8 % capacity, +8\u201313 % TTFT \u2014 the first-choice fp8 lever; the deeper'
+docs/PERFORMANCE-arc.md:887: 'the balanced face: **MNBT 4096 halves stalls on'
+docs/PERFORMANCE-arc.md:889: 'both bars), with per-preset chunk = KV page \xd7 n; 3bit_nc + MNBT 4096 is'
+docs/PERFORMANCE-arc.md:919: '| fp8 + MNBT 4096 | 3328 | 84.47 / 84.47 | 296.88 | = dtype default (knob decode-neutral at t0; not separately measured) | \u2014 |'
+docs/PERFORMANCE-arc.md:921: '| TQ4 + MNBT 4096 | 3328 | 83.06 / 83.23 | 290.94 | = dtype default (as above) | \u2014 |'
+docs/PERFORMANCE-arc.md:922: '| TQ4 + MNBT 2048 | 1664 | 86.19 / 85.75 | 299.34 | = dtype default (as above) | \u2014 |'
+docs/PERFORMANCE-arc.md:925: '| k8v4 + MNBT 4096 | 3456 | 88.47 / 88.27 | **302.38** | = dtype default (as above) | \u2014 |'
+docs/PERFORMANCE-arc.md:927: '| k3v4_nc + MNBT 4096 | 3712 | 83.29 / 83.05 | 293.98 | = dtype default (as above) | \u2014 |'
+docs/PERFORMANCE-arc.md:929: '| 3bit_nc + MNBT 4096 | 2176 | 83.45 / 83.11 | 294.33 | = dtype default (as above) | \u2014 |'
+docs/PERFORMANCE-arc.md:941: '| fp8 + MNBT 4096 | 1729 / 1516 | 18.83 / 43.07 | 19.49 / 42.83 | 2030 / 2587 | 433,210 (1.65\xd7) |'
+docs/PERFORMANCE-arc.md:943: '| TQ4 + MNBT 4096 | 1888 / 1791 | 17.24 / 36.47 | 17.59 / 37.03 | 2003 / 2049 | 809,161 (3.09\xd7) |'
+docs/PERFORMANCE-arc.md:944: '| TQ4 + MNBT 2048 | 1589 / 1459 | 20.48 / 44.76 | 22.14 / 45.38 | 1325 / **1286** | 821,283 (3.13\xd7) |'
+docs/PERFORMANCE-arc.md:947: '| k8v4 + MNBT 4096 | 1885 / 1716 | 17.27 / 38.06 | 17.41 / 37.58 | 1936 / 2225 | 562,045 (2.14\xd7) |'
+docs/PERFORMANCE-arc.md:949: '| k3v4_nc + MNBT 4096 | 1930 / 1760 | **16.86** / 37.10 | **16.99** / 36.90 | 2011 / 2309 | 911,660 (3.48\xd7) |'
+docs/PERFORMANCE-arc.md:951: '| 3bit_nc + MNBT 4096 | 1696 / 1549 | 19.19 / 42.15 | 19.41 / 42.09 | 1932 / 1637 | **1,042,793 (3.98\xd7)** |'
+docs/PERFORMANCE-arc.md:956: "MNBT 2048 / 4096) move solo decode <1.5 % vs the same dtype's default"
+docs/PERFORMANCE-arc.md:982: '(\u22128.5 %), and the quality-safest preset; its MNBT-4096 face keeps'
+docs/history/CONFIGURATION_HISTORY.md:10: '> Era note: the default and `MNBT 4096` columns are the cert6 P6.15'
+docs/history/CONFIGURATION_HISTORY.md:16: '> gaps p95 4001/5273 ms; MNBT 4096 TTFT 19.51/42.34 s + gaps p95'
+docs/history/PERFORMANCE_HISTORY.md:146: 'thr=none \u2261 thr8192 at MNBT 8192; thr2048 costs more chunk boundaries'
+docs/history/PERFORMANCE_HISTORY.md:153: 'MNBT 16384 A/B (r66c): U32k \u22129.7 % / U64k \u22124.1 % but U8k +9.9 % and'
+
+=== F5 defer figure ===
+README.md:307: '`LMC_DEFER_MIN_TOKENS=40960` (U64k TTFT 51.16 s, bystander p95/max'
+docs/CONFIGURATION-arc.md:275: '| Deeper stall floor (\u226548k prompts) | long-context profile: `--long-prefill-token-threshold 2048` + `LMC_DEFER_CHUNK_STORE=1` + `LMC_DEFER_MIN_TOKENS=40960` | U64k bystander p95/max 1580/1599 ms
+docs/CONFIGURATION-arc.md:330: '| TTFT U32k / U64k | 17.25 / 39.77 s | 19.49 / 42.83 s | 22.88\u201323.15 / 51.16 s |'
+docs/CONFIGURATION-arc.md:361: 'export LMC_DEFER_MIN_TOKENS=40960'
+docs/CONFIGURATION-arc.md:386: 'span in **one** event. `LMC_DEFER_MIN_TOKENS` gates by prompt length \u2014'
+docs/CONFIGURATION-arc.md:403: '`LMC_DEFER_MIN_TOKENS` below 40960 for mixed fleets \u2014 the measured'
+docs/CONFIGURATION-arc.md:806: '| Long-context stall floor (long-context profile) | fp8 + `--long-prefill-token-threshold 2048` + `LMC_DEFER_CHUNK_STORE=1` + `LMC_DEFER_MIN_TOKENS=40960` | U64k TTFT 51.16 s, bystander p95/max 1580/
+docs/CONFIGURATION-arc.md:908: '| `LMC_DEFER_MIN_TOKENS` | unset (`0` = defer every chunked prefill) | certified profile value **40960**; lowering it below ~40960 regresses 32k-class prompts (+4.2 s) |'
+docs/MIGRATION-arc.md:24: '| long-context profile | rig `/root/build/serve_arc_b70_defer2.sh` (the canonical chain + `--long-prefill-token-threshold 2048` + `LMC_DEFER_CHUNK_STORE=1` + `LMC_DEFER_MIN_TOKENS=40960` \u2014 opt-i
+docs/PERFORMANCE-arc.md:886: 'at U64k TTFT 51.16 s). The all-presets completion set generalizes'
+docs/envs.md:112: '| `LMC_DEFER_CHUNK_STORE` | `"0"` = OFF | chunk-set store deferral \u2014 under `--long-prefill-token-threshold`, intermediate prefill-chunk rows carry `can_save=False` and leave `num_saved_tokens` u
+docs/envs.md:113: '| `LMC_DEFER_MIN_TOKENS` | `"0"` = defer every chunked prefill | length gate: defer only prompts with `prompt_len >= N`. Certified value **40960** \u2014 per-chunk events are free at 32k (LMC \u2261 
+
+=== F6 defer regression ===
+README.md:309: 'below 40960 (32k-class prompts regress +4.2 s). Prefer'
+docs/CONFIGURATION-arc.md:388: 'one-shot store would *regress* that face by +4.2 s: the ~0.5 GB'
+docs/CONFIGURATION-arc.md:806: '| Long-context stall floor (long-context profile) | fp8 + `--long-prefill-token-threshold 2048` + `LMC_DEFER_CHUNK_STORE=1` + `LMC_DEFER_MIN_TOKENS=40960` | U64k TTFT 51.16 s, bystander p95/max 1580/
+docs/CONFIGURATION-arc.md:908: '| `LMC_DEFER_MIN_TOKENS` | unset (`0` = defer every chunked prefill) | certified profile value **40960**; lowering it below ~40960 regresses 32k-class prompts (+4.2 s) |'
+docs/envs.md:113: '| `LMC_DEFER_MIN_TOKENS` | `"0"` = defer every chunked prefill | length gate: defer only prompts with `prompt_len >= N`. Certified value **40960** \u2014 per-chunk events are free at 32k (LMC \u2261 
+docs/reports/qwen3.8-27b-mxfp8-k0.md:226: '| 8192 (8K) | +1.7 s | +4.2 s | +6.3 s | +13.4 s |'

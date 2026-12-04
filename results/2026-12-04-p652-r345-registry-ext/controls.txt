@@ -1,0 +1,101 @@
+r345 controls battery — rev-2 transcript (machine-captured).
+Battery: C:\Users\...\Temp\r345_controls.py; every tamper verified on
+disk before its gate run, FULL gate output per control, every restore
+sha-verified byte-identical, clean-state re-proof after the battery.
+rev-1 defects fixed before rev-2: (a) tamper() returned the post-write
+sha so restore() compared pristine files against tampered shas (9 false
+RESTORE_BAD, tree actually pristine); (b) C8 expected full-gate-clean but
+the r336 chart-label law correctly co-fires — the discriminator is
+registry silence (see VERDICT honest defect records 2 and 3).
+
+========================================================================
+C1: +6.8 % -> +6.9 %
+gate RC=1 (sha pre 8bdd465405bb)
+--- full gate output:
+HIT [currency] README.md: r345 registry form '+6.8 %' line-count 0 != pinned 1 (duplicate-site drift on a multi-site figure)
+r342 bank-digest verify: clean (243 SUMS files, 8719 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 243 manifests pinned / 155 complete)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+--- C1 verdict: FIRED
+C1: restored sha-identical
+========================================================================
+C2: regresses 32k-class prompts (+4.2 s) -> regresses 32k-class prompts (+4.3 s)
+gate RC=1 (sha pre 16e4e508b85d)
+--- full gate output:
+HIT [currency] docs/CONFIGURATION-arc.md: r345 registry form '+4.2 s' line-count 2 != pinned 3 (duplicate-site drift on a multi-site figure)
+r342 bank-digest verify: clean (243 SUMS files, 8719 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 243 manifests pinned / 155 complete)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+--- C2 verdict: FIRED
+C2: restored sha-identical
+========================================================================
+C3: U64k −8.2 % TTFT -> U64k −8.1 % TTFT
+gate RC=1 (sha pre a83d9ab12495)
+--- full gate output:
+HIT [currency] docs/release_notes.md: r345 registry form '−8.2 %' line-count 0 != pinned 1 (duplicate-site drift on a multi-site figure)
+r342 bank-digest verify: clean (243 SUMS files, 8719 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 243 manifests pinned / 155 complete)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+--- C3 verdict: FIRED
+C3: restored sha-identical
+========================================================================
+C4: every face −3.8…−13 % -> every face −3.9…−13 %
+gate RC=1 (sha pre 8bdd465405bb)
+--- full gate output:
+HIT [currency] README.md: r345 registry form '−3.8…−13 %' line-count 0 != pinned 1 (duplicate-site drift on a multi-site figure)
+HIT [currency] README.md: the FP8-AR band (3.9…13) no longer derives from the face members (min=3.8, max=13)
+r342 bank-digest verify: clean (243 SUMS files, 8719 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 243 manifests pinned / 155 complete)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+--- C4 verdict: FIRED
+C4: restored sha-identical
+========================================================================
+C5: 22.88–23.15 / 51.16 s -> 22.88–23.15 / 51.17 s
+gate RC=1 (sha pre 16e4e508b85d)
+--- full gate output:
+HIT [currency] docs/CONFIGURATION-arc.md: r345 registry form '51.16' line-count 1 != pinned 2 (duplicate-site drift on a multi-site figure)
+r342 bank-digest verify: clean (243 SUMS files, 8719 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 243 manifests pinned / 155 complete)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+--- C5 verdict: FIRED
+C5: restored sha-identical
+========================================================================
+C6: KV capacity tracks boot-day free -> KV capacity tracks boot-day available
+gate RC=1 (sha pre 16e4e508b85d)
+--- full gate output:
+HIT [currency] docs/CONFIGURATION-arc.md: r345 registry form 'boot-day free' line-count 1 != pinned 2 (duplicate-site drift on a multi-site figure)
+r342 bank-digest verify: clean (243 SUMS files, 8719 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 243 manifests pinned / 155 complete)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+--- C6 verdict: FIRED
+C6: restored sha-identical
+========================================================================
+C7: true-default fp8 TTFT is 17.25/39.77 s -> true-default fp8 TTFT is 17.25/39.78 s
+gate RC=1 (sha pre 8bdd465405bb)
+--- full gate output:
+HIT [currency] README.md: r345 registry form '39.77' line-count 0 != pinned 1 (duplicate-site drift on a multi-site figure)
+r342 bank-digest verify: clean (243 SUMS files, 8719 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 243 manifests pinned / 155 complete)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+--- C7 verdict: FIRED
+C7: restored sha-identical
+========================================================================
+C8: | 8192 (8K) | +1.7 s | +4.2 s | -> | 8192 (8K) | +1.7 s | +4.3 s |
+gate RC=1 (sha pre a0153f8d8a02)
+--- full gate output:
+HIT [currency] docs/reports/qwen3.8-27b-mxfp8-k0.md: chart qwen3.8-27b-mxfp8-k0_queue_ctx.svg: label 4.2 absent from every table on the page
+r342 bank-digest verify: clean (243 SUMS files, 8719 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 243 manifests pinned / 155 complete)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+--- C8 verdict: REGISTRY-SILENT-OK (registry silent on the reports corpus; any non-r345 HIT is an unrelated standing law firing correctly on its own bytes)
+--- r293 on the same tamper: RC=1
+    FAIL qwen3.8-27b-mxfp8-k0: queue table row 1 shows ['8192 (8K)', '+1.7 s', '+4.3 s', '+6.3 s', '+13.4 s'], artifacts say ['8192 (8K)', '+1.7 s', '+4.2 s', '+6.3 s', '+13.4 s']
+    R293_TRUTHCHECK_FAIL: 1 failure(s) across 16 reports
+--- r293 fired: True (the coincident value held by its OWN trace, not the registry)
+C8: restored sha-identical
+========================================================================
+C9: U8k −13.0 % -> U8k −13.1 %
+gate RC=1 (sha pre 0f8d217da176)
+--- full gate output:
+HIT [currency] external_patches/oneccl/README.md: r345 registry form '−13.0 %' line-count 0 != pinned 1 (duplicate-site drift on a multi-site figure)
+r342 bank-digest verify: clean (243 SUMS files, 8719 lines verified, 176 classified exceptions, 17 rig-homed/stale lines, 102 pre-convention banks pinned, 243 manifests pinned / 155 complete)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+--- C9 verdict: FIRED
+C9: restored sha-identical
+========================================================================
+clean-state re-proof: gate RC=0
+clean-state r293: RC=0 R293_TRUTHCHECK_OK: 16 reports, every traced value re-derives from the banked artifacts
+
+hits=9 miss=0 restore_bad=0 -> R345_CONTROLS_OK
