@@ -1,0 +1,99 @@
+========================================================================
+C1 a gate-invoked law tool's bytes drift (sha arm)
+  gate RC=1  expect=r348,drift forbid=- -> FIRED-OK
+  sig r348   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified: True
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - tool bytes drifted: tools/ar/r346_guide_digests.py (conscious re-freeze via --freeze; anything else is drift to disposition before the push)
+========================================================================
+C2 a standing instrument's bytes drift (sha arm, r293)
+  gate RC=1  expect=r348,drift forbid=- -> FIRED-OK
+  sig r348   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified: True
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - tool bytes drifted: tools/ar/r293_truthcheck.py (conscious re-freeze via --freeze; anything else is drift to disposition before the push)
+========================================================================
+C3 a wiring block deleted from check_currency
+  gate RC=1  expect=r348,wmiss,drift forbid=- -> FIRED-OK
+  sig r348   PRESENT
+  sig wmiss  PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified: True
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - tool bytes drifted: tools/check_currency.sh (conscious re-freeze via --freeze; anything else is drift to disposition before the push)
+  |   - wiring missing: tools/ar/r346_guide_digests.py -- a standing law is no longer invoked by check_currency
+========================================================================
+C4 a wiring block commented out (the # silencing)
+  gate RC=1  expect=r348,wmiss,drift forbid=- -> FIRED-OK
+  sig r348   PRESENT
+  sig wmiss  PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified: True
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - tool bytes drifted: tools/check_currency.sh (conscious re-freeze via --freeze; anything else is drift to disposition before the push)
+  |   - wiring missing: tools/ar/r347_history_digests.py -- a standing law is no longer invoked by check_currency
+========================================================================
+C5 the allowlist bytes drift (sha arm)
+  gate RC=1  expect=r348,drift forbid=- -> FIRED-OK
+  sig r348   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified: True
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - tool bytes drifted: tools/leak_sweep.allow (conscious re-freeze via --freeze; anything else is drift to disposition before the push)
+========================================================================
+C6 a one-shot historical script tampered (SCOPING SILENCE)
+  gate RC=0  expect=clean forbid=r348 -> FIRED-OK
+  sig clean  PRESENT
+  sig r348   absent
+  tamper-on-disk verified: True
+  | check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+========================================================================
+C7 an argv sneaked onto a law invocation (wiring arms)
+  gate RC=1  expect=r348,wmiss,wunpin,drift forbid=- -> FIRED-OK
+  sig r348   PRESENT
+  sig wmiss  PRESENT
+  sig wunpin PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified: True
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - tool bytes drifted: tools/check_currency.sh (conscious re-freeze via --freeze; anything else is drift to disposition before the push)
+  |   - wiring missing: tools/ar/r347_history_digests.py -- a standing law is no longer invoked by check_currency
+  |   - unpinned wiring: tools/ar/r347_history_digests.py argv='--bogus' -- a new law call must land with the conscious --freeze
+========================================================================
+C8 r342's bytes drift (--diff names the legitimate move)
+  --diff: RC=0 moved=['  - sha moved: tools/ar/r342_bank_digests.py']
+  gate RC=1  expect=r348,drift forbid=- -> FIRED-OK
+  sig r348   PRESENT
+  sig drift  PRESENT
+  tamper-on-disk verified: True
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - tool bytes drifted: tools/ar/r342_bank_digests.py (conscious re-freeze via --freeze; anything else is drift to disposition before the push)
+========================================================================
+C9 r348's own bytes tampered (SELF-EXCLUSION, git watches)
+  gate RC=0  expect=clean forbid=r348 -> FIRED-OK
+  sig clean  PRESENT
+  sig r348   absent
+  tamper-on-disk verified: True
+  | check_currency: clean (rel/v0.30.0-b70-cert32 / vllm-arc:v0.30.0-b70-cert32).
+========================================================================
+C10a a STANDING_FILES entry without a pin (growth arm a)
+  gate RC=1  expect=r348,tunpin forbid=- -> FIRED-OK
+  sig r348   PRESENT
+  sig tunpin PRESENT
+  tamper-on-disk verified: True
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - unpinned standing tool: tools/ar/r292_arith.py (a new standing law joins STANDING_FILES only with the conscious --freeze)
+========================================================================
+C10b a FROZEN_TOOLS pin without the entry (growth arm b)
+  gate RC=1  expect=r348,stale forbid=- -> FIRED-OK
+  sig r348   PRESENT
+  sig stale  PRESENT
+  tamper-on-disk verified: True
+  | check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  |   - stale sha pin: tools/ar/r292_arith.py (not in STANDING_FILES)
+========================================================================
+clean-state re-proof: RC=0 clean=True
+hits=11 miss=0 restore_bad=0
+R348_CONTROLS_OK

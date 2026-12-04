@@ -131,6 +131,11 @@ ignore = [
 # code line in the file does (all E501 hits live inside the frozen pin
 # block, verified at landing; the r342/r346 precedent).
 "tools/ar/r347_history_digests.py" = ["E501"]
+# vllm-arc (r348, 2026-12-04): the tool-bytes freeze + gate-wiring tool
+# embeds the sha256 pins + the wiring tuples as in-module data -- long
+# single-line tuples by design (the frozen bytes are the law's payload,
+# the r342/r346/r347 precedent).
+"tools/ar/r348_gate_wiring.py" = ["E501"]
 
 [tool.mypy]
 plugins = ['pydantic.mypy']

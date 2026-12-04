@@ -906,6 +906,25 @@ if ! python tools/ar/r347_history_digests.py; then
   fail=1
 fi
 
+# 2026-12-04 (r348): the tool-bytes freeze + the gate-wiring
+# decomposition. The r347 close-out census found the last unwatched
+# byte surfaces: the gate's own invocation set (a dropped `if !` law
+# block is a silent green -- dropping one call defeats that entire law
+# forever) and the standing tool bytes themselves (check_currency's
+# inline ck() laws, the trio files, the allowlist, the standing
+# instruments, the gate-invoked digest tools -- all weakeanable in a
+# landed PR with no firing check, the r318 ungated-drift class on the
+# most load-bearing bytes in the system). The r348 law sha-freezes the
+# standing set and mechanically derives the wiring from check_currency's
+# own bytes; legitimate re-freezes go through --freeze with --diff
+# naming exactly the docstring's legitimate-move set (r342's sha moves
+# at every bank landing -- the chained re-freeze; r347's at every
+# records re-tell; check_currency's at every new law wiring).
+if ! python tools/ar/r348_gate_wiring.py; then
+  echo "HIT [currency] r348: gate-wiring verify FAILED (details above)"
+  fail=1
+fi
+
 # No doc may present an older tag AS THE certified release:
 while IFS= read -r line; do
   f=${line%%:*}
