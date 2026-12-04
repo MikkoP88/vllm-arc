@@ -1,0 +1,96 @@
+== r352 dead-side audit: DEAD-ONESHOT rows that would be
+== LIVE-UNBOUNDED if their file were live ==
+
+DEAD-ONESHOT rows: 421
+would-be-LIVE-UNBOUNDED rows: 53 across 37 files
+
+  tools/ar/p147_mxkv/r212b_ab.sh (1 rows)
+    193 [no bound rule matched] cat "$P/B_native/telemetry.txt" 2>/dev/null | head -8
+  tools/ar/p147_mxkv/r212c_min.sh (1 rows)
+    193 [no bound rule matched] cat "$P/B_native/telemetry.txt" 2>/dev/null | head -8
+  tools/ar/r100_probe_bench.sh (1 rows)
+    61 [no bound rule matched] grep -E "FP8AR_PROBE|PASS|FAIL|ARC-FP8" $CT/r100_legP.out | sort | uniq -c | sor
+  tools/ar/r102_mxfp4_recon.sh (4 rows)
+    45 [no bound rule matched] grep -n "_is_mxfp4\|W4A4Mxfp4" $CT | head -12
+    50 [no bound rule matched] grep -n "activation_quant_key\|kMxfp4\|init_mxfp4_linear_kernel" $S 2>/dev/null 
+    57 [no bound rule matched] grep -n "Qwen3_5\|qwen3_5" $SP/vllm/model_executor/models/registry.py | head -8
+    60 [no bound rule matched] grep -n "fp8_per_block\|block" $SP/vllm/platforms/xpu.py | head -5
+  tools/ar/r102_mxfp4_recon2.sh (2 rows)
+    29 [no bound rule matched] grep -rn "def get_quantization_config\|quant_method = quant_config.get(\|not in 
+    30 [no bound rule matched] grep -rn "get_quantization_config" $SP/vllm/model_executor/models/utils.py | hea
+  tools/ar/r102_mxfp4_recon3.sh (3 rows)
+    13 [no bound rule matched] grep -n "\"quark\"\|'quark'" $SP/vllm/model_executor/layers/quantization/__init_
+    14 [no bound rule matched] grep -n "QUANTIZATION_METHODS" -A 3 $SP/vllm/model_executor/layers/quantization/
+    17 [no bound rule matched] grep -n "supported_quantization" -A 20 $SP/vllm/platforms/xpu.py | head -30
+  tools/ar/r102_mxfp4_recon4.sh (4 rows)
+    17 [no bound rule matched] grep -n "import\|class \|def \|aiter\|triton\|init_mxfp4\|current_platform\|is_r
+    21 [no bound rule matched] grep -n "import\|class \|def \|aiter\|triton\|init_mxfp4\|current_platform\|is_r
+    24 [no bound rule matched] grep -rn "supported_quantization" $SP/vllm/config/model.py | head -6
+    25 [no bound rule matched] grep -rn "not supported on\|get_supported_quantization" $SP/vllm/config/model.py
+  tools/ar/r102_mxfp4_recon5.sh (2 rows)
+    19 [no bound rule matched] grep -n "supports_mx\|device_capability\|_get_device_capability" $SP/vllm/platfo
+    31 [no bound rule matched] grep -rn "supported_quantization" $SP/vllm/config/*.py $SP/vllm/platforms/interf
+  tools/ar/r102_mxfp4_recon6.sh (4 rows)
+    15 [no bound rule matched] grep -rn "supports_mx" $SP/vllm/platforms/xpu.py | head -4
+    17 [no bound rule matched] find / -maxdepth 6 -path "*vllm_gaudi/xpu/platform.py" 2>/dev/null | head -2
+    22 [no bound rule matched] grep -rn "supported_quantization" $SP/vllm --include=*.py -l | head -8
+    23 [no bound rule matched] grep -rn "supported_quantization" $SP/vllm/config/quantization.py 2>/dev/null | 
+  tools/ar/r102_mxfp4_recon7.sh (3 rows)
+    17 [no bound rule matched] grep -n "supported_quantization" -B4 -A14 $SP/vllm/config/model.py | head -40
+    20 [no bound rule matched] grep -n "emulation\|Emulation" $L | head -8
+    24 [no bound rule matched] ls /models/qwen3.8-27b-mxfp4xfp8 2>/dev/null | head -12
+  tools/ar/r103_mxfp4_boot.sh (1 rows)
+    63 [no bound rule matched] grep -n "Using .* for MXFP4 GEMM\|MXFP4\|mxfp4\|quark\|compressed_tensors\|Compr
+  tools/ar/r103b_qurk_retry.sh (1 rows)
+    50 [no bound rule matched] grep -n "Using .* for MXFP4 GEMM\|MXFP4\|quark\|Quark\|supports_mx\|Simulated\|V
+  tools/ar/r104_mxfp4_phaseB.sh (1 rows)
+    69 [no bound rule matched] grep -n "Using .* for MXFP4 GEMM\|Selected .* for CompressedTensors\|graph postu
+  tools/ar/r105t_cert10_today.sh (1 rows)
+    111 [no bound rule matched] grep -hE 'aggregate=|solo200' warm_run7n.out | head -4
+  tools/ar/r106_mxfp8_boot.sh (1 rows)
+    72 [no bound rule matched] grep -n "Using .* for MXFP8 GEMM\|MXFP8\|mxfp8\|compressed_tensors\|CompressedTe
+  tools/ar/r106b_mxfp8_phaseB.sh (2 rows)
+    78 [no bound rule matched] grep -n "Using .* for MXFP8 GEMM\|Selected .* for CompressedTensors\|graph postu
+    87 [echo-var multiline capture] echo "$P" | grep -q '"content"' && { echo "WARM_PROBE_OK"; break; }
+  tools/ar/r153_mxkv_diag.sh (1 rows)
+    28 [no bound rule matched] cat $P/diag_count.txt $P/diag_head.txt 2>/dev/null | head -40
+  tools/ar/r156_mxkv_legA3.sh (1 rows)
+    71 [no bound rule matched] diff /tmp/oracle_keep.txt /tmp/a3_keep.txt | head -20
+  tools/ar/r176_devcost_lmc0.sh (1 rows)
+    77 [no bound rule matched] grep -E "^\[|A15_" "$P/devcost.txt" | head -40
+  tools/ar/r177_k2stage.sh (1 rows)
+    59 [no bound rule matched] grep -E "^\[|K2_" "$P/k2stage.txt" | head -60
+  tools/ar/r178_k2ab.sh (1 rows)
+    65 [no bound rule matched] grep -E "^\[|K2_" "$P/k2ab.txt" | head -50
+  tools/ar/r179_k3ab.sh (1 rows)
+    65 [no bound rule matched] grep -E "^\[|K3_" "$P/k3ab.txt" | head -50
+  tools/ar/r180_k2tune.sh (1 rows)
+    65 [no bound rule matched] grep -E "^\[|K2_TUNE_" "$P/k2tune.txt" | head -50
+  tools/ar/r182_kdiag.sh (1 rows)
+    60 [no bound rule matched] grep -E "^\[|KDIAG_" "$P/kdiag.txt" | head -40
+  tools/ar/r183_shiftab.sh (1 rows)
+    61 [no bound rule matched] grep -E "^\[|SHIFT_AB_" "$P/shiftab.txt" | head -40
+  tools/ar/r187_resumewait.sh (1 rows)
+    58 [no bound rule matched] if [ -d "$P/mkq" ] && [ ! -f "$P/mkq/outcome.txt" ]    || grep -q BOOT_FAIL "$P/
+  tools/ar/r190_quietwait.sh (1 rows)
+    105 [no bound rule matched] if [ -d "$P/mkq" ] && [ ! -f "$P/mkq/outcome.txt" ]    || grep -q BOOT_FAIL "$P/
+  tools/ar/r249_lmc_mx_interop_e2e.sh (1 rows)
+    126 [echo-var multiline capture] echo "${c:-0}" | head -1
+  tools/ar/r252_w4a8_ab.sh (1 rows)
+    155 [no bound rule matched] docker exec $CNAME grep -E "mxfp4 .*(${MODE} reroute|${MODE} probe) (ACTIVE|SKIP
+  tools/ar/r262_expandview_leg.sh (1 rows)
+    301 [no bound rule matched] if [ "$DL" -gt 0 ] || grep -q "R260_DONE crashed=True" "$CD/probe.out" 2>/dev/nu
+  tools/ar/r264_cert29_gate.sh (1 rows)
+    237 [echo-var multiline capture] echo "$MF_SHA" | grep -q "$CRASH_SHA"   && { echo "R264_CRASH_IMAGE_REFUSED ($MF
+  tools/ar/r268_trace.sh (1 rows)
+    98 [no bound rule matched] grep -E "ARC_SERVE_LAUNCHED" $P/logs/boot.out | head -1 | cut -c1-220
+  tools/ar/r268b_bisect.sh (1 rows)
+    109 [no bound rule matched] grep -E "ARC_SERVE_LAUNCHED" $P/logs/boot.out | head -1 | cut -c1-220
+  tools/ar/r268c_trace.sh (1 rows)
+    106 [no bound rule matched] grep -E "ARC_SERVE_LAUNCHED" $P/logs/boot.out | head -1 | cut -c1-220
+  tools/ar/r269_fix_gate.sh (1 rows)
+    70 [no bound rule matched] [ "$N" = "0" ] || head -6 "$1/kernel_faults.txt" | cut -c1-160
+  tools/ar/r97_gate.sh (1 rows)
+    67 [no bound rule matched] run_leg arc-fp8-stats /work/r97_stats.json "CCL_SYCL_ALLREDUCE_FP8=1 CCL_SYCL_AL
+  tools/ar/r99_cert10_gate.sh (1 rows)
+    263 [no bound rule matched] grep -E "^oneccl=" build_cert10.out | head -4

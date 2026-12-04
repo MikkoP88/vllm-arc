@@ -1,0 +1,33 @@
+r352 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+?? results/2026-12-04-p652-r352-manual-triage/
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 55 +++++++++++++++++++++++++++++++++++++--
+ README.md                         |  2 +-
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  2 +-
+ docs/history/STATUS_HISTORY.md    |  2 +-
+ docs/history/TESTING_HISTORY.md   |  2 +-
+ tools/ar/r342_bank_digests.py     |  1 +
+ tools/ar/r347_history_digests.py  |  8 +++---
+ tools/ar/r348_gate_wiring.py      |  4 +--
+ 9 files changed, 65 insertions(+), 13 deletions(-)
+
+-- bank contents (names + sizes):
+       484  SHA256SUMS
+     13566  VERDICT.md
+     69950  census.txt
+      1073  changed_files.txt
+      4120  controls.txt
+      6885  deadside_audit.txt
+     22492  instruments.txt
