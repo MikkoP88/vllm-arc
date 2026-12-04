@@ -1,0 +1,52 @@
+A single n=40000 pos=0 PROVEN want=0 rc=0 bytes=40000 :: no newline anywhere: grep waits for EOF
+A single n=40000 pos=9998 PROVEN want=0 rc=0 bytes=40000 :: no newline anywhere: grep waits for EOF
+A single n=40000 pos=19997 PROVEN want=0 rc=0 bytes=40000 :: no newline anywhere: grep waits for EOF
+A single n=40000 pos=35994 PROVEN want=0 rc=0 bytes=40000 :: no newline anywhere: grep waits for EOF
+A single n=40000 pos=39994 PROVEN want=0 rc=0 bytes=40000 :: no newline anywhere: grep waits for EOF
+A single n=65535 pos=0 PROVEN want=0 rc=0 bytes=65535 :: no newline anywhere: grep waits for EOF
+A single n=65535 pos=16382 PROVEN want=0 rc=0 bytes=65535 :: no newline anywhere: grep waits for EOF
+A single n=65535 pos=32764 PROVEN want=0 rc=0 bytes=65535 :: no newline anywhere: grep waits for EOF
+A single n=65535 pos=58976 PROVEN want=0 rc=0 bytes=65535 :: no newline anywhere: grep waits for EOF
+A single n=65535 pos=65529 PROVEN want=0 rc=0 bytes=65535 :: no newline anywhere: grep waits for EOF
+A single n=66000 pos=0 PROVEN want=0 rc=0 bytes=66000 :: no newline anywhere: grep waits for EOF
+A single n=66000 pos=16498 PROVEN want=0 rc=0 bytes=66000 :: no newline anywhere: grep waits for EOF
+A single n=66000 pos=32997 PROVEN want=0 rc=0 bytes=66000 :: no newline anywhere: grep waits for EOF
+A single n=66000 pos=59394 PROVEN want=0 rc=0 bytes=66000 :: no newline anywhere: grep waits for EOF
+A single n=66000 pos=65994 PROVEN want=0 rc=0 bytes=66000 :: no newline anywhere: grep waits for EOF
+A single n=68860 pos=0 PROVEN want=0 rc=0 bytes=68860 :: no newline anywhere: grep waits for EOF
+A single n=68860 pos=17213 PROVEN want=0 rc=0 bytes=68860 :: no newline anywhere: grep waits for EOF
+A single n=68860 pos=34427 PROVEN want=0 rc=0 bytes=68860 :: no newline anywhere: grep waits for EOF
+A single n=68860 pos=61968 PROVEN want=0 rc=0 bytes=68860 :: no newline anywhere: grep waits for EOF
+A single n=68860 pos=68854 PROVEN want=0 rc=0 bytes=68860 :: no newline anywhere: grep waits for EOF
+A single n=70000 pos=0 PROVEN want=0 rc=0 bytes=70000 :: no newline anywhere: grep waits for EOF
+A single n=70000 pos=17498 PROVEN want=0 rc=0 bytes=70000 :: no newline anywhere: grep waits for EOF
+A single n=70000 pos=34997 PROVEN want=0 rc=0 bytes=70000 :: no newline anywhere: grep waits for EOF
+A single n=70000 pos=62994 PROVEN want=0 rc=0 bytes=70000 :: no newline anywhere: grep waits for EOF
+A single n=70000 pos=69994 PROVEN want=0 rc=0 bytes=70000 :: no newline anywhere: grep waits for EOF
+A single n=100000 pos=0 PROVEN want=0 rc=0 bytes=100000 :: no newline anywhere: grep waits for EOF
+A single n=100000 pos=24998 PROVEN want=0 rc=0 bytes=100000 :: no newline anywhere: grep waits for EOF
+A single n=100000 pos=49997 PROVEN want=0 rc=0 bytes=100000 :: no newline anywhere: grep waits for EOF
+A single n=100000 pos=89994 PROVEN want=0 rc=0 bytes=100000 :: no newline anywhere: grep waits for EOF
+A single n=100000 pos=99994 PROVEN want=0 rc=0 bytes=100000 :: no newline anywhere: grep waits for EOF
+A single n=150000 pos=0 PROVEN want=0 rc=0 bytes=150000 :: no newline anywhere: grep waits for EOF
+A single n=150000 pos=37498 PROVEN want=0 rc=0 bytes=150000 :: no newline anywhere: grep waits for EOF
+A single n=150000 pos=74997 PROVEN want=0 rc=0 bytes=150000 :: no newline anywhere: grep waits for EOF
+A single n=150000 pos=134994 PROVEN want=0 rc=0 bytes=150000 :: no newline anywhere: grep waits for EOF
+A single n=150000 pos=149994 PROVEN want=0 rc=0 bytes=150000 :: no newline anywhere: grep waits for EOF
+A single n=200000 pos=0 PROVEN want=0 rc=0 bytes=200000 :: no newline anywhere: grep waits for EOF
+A single n=200000 pos=49998 PROVEN want=0 rc=0 bytes=200000 :: no newline anywhere: grep waits for EOF
+A single n=200000 pos=99997 PROVEN want=0 rc=0 bytes=200000 :: no newline anywhere: grep waits for EOF
+A single n=200000 pos=179994 PROVEN want=0 rc=0 bytes=200000 :: no newline anywhere: grep waits for EOF
+A single n=200000 pos=199994 PROVEN want=0 rc=0 bytes=200000 :: no newline anywhere: grep waits for EOF
+A single n=400000 pos=0 PROVEN want=0 rc=0 bytes=400000 :: no newline anywhere: grep waits for EOF
+A single n=400000 pos=99998 PROVEN want=0 rc=0 bytes=400000 :: no newline anywhere: grep waits for EOF
+A single n=400000 pos=199997 PROVEN want=0 rc=0 bytes=400000 :: no newline anywhere: grep waits for EOF
+A single n=400000 pos=359994 PROVEN want=0 rc=0 bytes=400000 :: no newline anywhere: grep waits for EOF
+A single n=400000 pos=399994 PROVEN want=0 rc=0 bytes=400000 :: no newline anywhere: grep waits for EOF
+B multiline-first n=68860 PROVEN want=141 rc=141 bytes=69584 :: the canonical r350 CHANGELOG shape
+B multiline-first n=100000 PROVEN want=141 rc=141 bytes=101052 :: the canonical r350 CHANGELOG shape
+B multiline-first n=200000 PROVEN want=141 rc=141 bytes=202105 :: the canonical r350 CHANGELOG shape
+B multiline-first n=400000 PROVEN want=141 rc=141 bytes=404210 :: the canonical r350 CHANGELOG shape
+C multiline-last n=68860 PROVEN want=0 rc=0 bytes=69584 :: tail-position DONE marker: grep consumes everything
+C multiline-last n=200000 PROVEN want=0 rc=0 bytes=202105 :: tail-position DONE marker: grep consumes everything
+BOUNDARY_EXPERIMENT_OK all cells proven as predicted

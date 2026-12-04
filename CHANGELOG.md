@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law + the invocation cross-pin + the results-corpus residue freeze (r308–r350) (2026-12-01…12-04)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law + the invocation cross-pin + the results-corpus residue freeze + the SIGPIPE class census (r308–r351) (2026-12-01…12-04)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -972,6 +972,68 @@ own PR, bank, and VERDICT:
   every other law derives from, held digest-for-digest or named
   inside its disclosed boundary.
 
+- **r351** — the pipefail/SIGPIPE class census corpus-wide: the
+  always-loop question after r350 (the SIGPIPE law was fixed and
+  censused IN THE GATE ONLY — who else in the tracked shell universe
+  carries the class?) answered by measurement: the universe 670
+  tracked .sh (632 fork-owned, 38 upstream at base bd1a278 — the r346
+  boundary), 586 with pipefail headers, 1274 lines carrying a piped
+  early-exit consumer (grep -q / grep -m / head / sed q), every one
+  classified through five census revisions (each defect its own
+  first-run LOUD fail: the v1 dead scaffolding; the v2 producer-size
+  + errexit dimensions that split the 495 raw consumed-status rows
+  into hazard vs bounded; the v3 fork/upstream split with the
+  universe-header display bug; the v4 continuation-join + inner-shell
+  single-quote parity — the cert-build two-line forms a line-level
+  scanner mis-classed HAZARD-STREAM, the join promoting HAZARD-VAR
+  42 → 68 and MANUAL 550 → 477, the row set frozen; v5 prose-only,
+  the completed law in the header, rows byte-identical at
+  c25bd58cbbc0d4ea657c2ac88453ed55) into the six-class taxonomy
+  (HAZARD-STREAM 23+1 upstream / HAZARD-VAR 68 / FORM-BOUNDED 467 /
+  SAFE-VALUE 158 / SAFE-NOPF 69+7 / MANUAL 477+1), with the mechanism
+  COMPLETED BY THE BATTERY'S OWN FIRST-RUN MISS: the synthetic
+  single-line value could not fire at ANY size (a 45-cell matrix, all
+  RC=0) because grep can only early-exit on a COMPLETE LINE —
+  single-line mega-values and tail-position DONE markers immune at
+  any size, the fire needing a MULTILINE value with the needle in an
+  early line (the canonical r350 form: needle in the heading, line 1
+  of ~700), every one of the 51 consolidated experiment cells
+  deterministic (141 / 0 / 0 as predicted per shape); and the
+  disposition ZERO LIVE-FIREABLE SITES: the r350 gate fix the only
+  live instance ever (proven complete by C6: 2 here-string arms,
+  0 piped arms), every live pull/ship/trace capture remote-guarded
+  (the grep|cut pipes inside the double-quoted remote command, remote
+  shell default options + the || true guard, the local $( ) carrying
+  no pipe at all — C5), the cert-build/gate IMAGE_MANIFEST family
+  TRUE outer form but firing-shaped never firing-sized — bounded by
+  its own fixed <1KB producer with the watch condition named (if the
+  manifest format ever grows past the pipe buffer the gates
+  false-HIT), the true-form remainder confined to immutable banks,
+  dead one-shots, and the upstream boundary — no fix lands, no new
+  wiring (the one-shot corpus stays the r348 disclosed class; the
+  standing bytes stay r348-digest-watched; a standing re-census law
+  would duplicate that watch at the cost of a gate edit and a
+  670-file walk per push), 12 controls green at rev 3 (C1-C7: the
+  r350-form sensitivity, the four-form producer discrimination, the
+  continuation-join, the three-shape mechanism battery, the
+  live-capture immunity, the standing-shell disposition + the r350
+  arms, idempotence), six honest harness-defect records disclosed
+  (the $BIGneedle variable-name trap, the C7 tuple TypeError, the C5
+  needle over-specification, the wrong C6 zero-consumers assertion,
+  the broken first-matrix multiline block, the census assembler's
+  index-aligned diff — the r347 insertion-cascade class re-committed
+  at bank time and caught the same way, 343KB → 117KB), zero
+  docs/reports corpus bytes, no law-10 oracle legs (no generator
+  touched), both evidence-count claim sites re-told in the same PR,
+  banked results/2026-12-04-p652-r351-sigpipe-census/ (VERDICT + the
+  five-revision census with the completed-law header + the 51-cell
+  boundary experiment + the rev-3 controls + instruments +
+  changed-files + SHA256SUMS), the P6.52 ledger row extended and all
+  follower records re-told at r351 — with r351 the r350 class is
+  closed at corpus scope: every tracked shell byte that carries a
+  piped early-exit consumer is classified, the mechanism measured to
+  its boundary, and the one live-fireable instance already fixed.
+
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
@@ -1060,7 +1122,7 @@ of record included) and closed inside r342 — every digest-bearing
 residue file pinned (566), the working dirs a frozen membership set
 B-parity, and no new uncovered byte can land (a bank must be born
 complete or the byte consciously re-frozen) — r350, the evidence
-layer watched on its own bytes.
+layer watched on its own bytes. And the class itself swept corpus-wide — the r350 SIGPIPE law had been fixed in the gate alone; the early-exit-consumer class censused across every tracked .sh (670 files, 586 pipefail headers, 1274 consumer lines, the six-class taxonomy through five revisions) with the mechanism completed by the battery's own first-run MISS (grep early-exits only on a COMPLETE line: single-line mega-values and tail-position DONE markers immune at any size — the fire needs a multiline value with the needle in an early line) and zero live-fireable sites: the standing pair clean (leak_sweep zero consumer rows; every check_currency capture SAFE-VALUE, the two r350 arms the here-string form), the live pull/ship captures remote-guarded, the cert-gate manifest family bounded by its own fixed producer with the watch condition named (r351, the class measured to its boundary on every tracked byte).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 
