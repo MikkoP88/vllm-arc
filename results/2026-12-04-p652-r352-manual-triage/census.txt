@@ -1,0 +1,986 @@
+== r352 triage: every r351 MANUAL row dispositioned by
+== measurement (the eyeball closed) ==
+
+universe: 478 MANUAL rows (the r351 frozen scanner v5, imported untouched)
+the disposition order: BANKED (results/ -- the r350 immutable class) -> UPSTREAM-BOUND (the r346 boundary) -> DEAD-ONESHOT (the r348 disclosed boundary) -> the live bound rules (GUARDED / BANNER / SOCKET-TABLE / DOCKER-PS / CURL-RESPONSE / SINGLE-LINE-VAR / MATCH-BOUNDED-GREP) -> LIVE-UNBOUNDED.
+the LIVE set (22 files, every member named by a current recipe -- the sources in the VERDICT); the live rows dispositioned below: 24
+
+-- BANKED (32) --
+  results/2026-10-28-p1-vxk-wheel-provenance/vxk_arc3_inner.sh:47: icpx --version | head -1
+       -> the r350 immutable disclosed class
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1.sh:61: grep -h 'aggregate=\|solo200\|pos1\|acceptance' "$CT/p67_pw_run7n_t0.out" | head -10
+       -> the r350 immutable disclosed class
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1.sh:74: grep -h 'aggregate=\|solo200\|pos1\|acceptance' "$CT/p67_ref_run7n_t0.out" | head -10
+       -> the r350 immutable disclosed class
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:36: grep -m3 "RuntimeError\|Error" "$CT/serve_pw_dead.log" | head -3
+       -> the r350 immutable disclosed class
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:67: grep -o "'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE[^,]*" "$CT/serve_pwd.log" | head -1 || true
+       -> the r350 immutable disclosed class
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:68: grep -o "'max_cudagraph_capture_size': [0-9]*" "$CT/serve_pwd.log" | head -1 || true
+       -> the r350 immutable disclosed class
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:78: grep -h 'aggregate=\|solo200\|pos1\|acceptance' "$CT/p67_pwd_run7n_t0.out" | head -10
+       -> the r350 immutable disclosed class
+  results/2026-10-31-p67-r67a-compile-ab/p67_gate1d.sh:91: grep -h 'aggregate=\|solo200\|pos1\|acceptance' "$CT/p67_refd_run7n_t0.out" | head -10
+       -> the r350 immutable disclosed class
+  results/2026-11-02-p614-dbg/rig/p614_dbg_boot.sh:56: docker exec arc-test sh -c "grep -E 'p614dbg|r43kvfmt|r43xfer|ValueError: unsupported' /root/serve_full.log | head -40" 
+       -> the r350 immutable disclosed class
+  results/2026-11-02-p614-l1v1/rig/p614_l1_tq4.sh:61: diff <(grep -oE "\-\-[a-z-]+ [^\\\\]+|export [A-Z_]+=" $R/serve_arc_b70.sh | head -80)      <(grep -oE "\-\-[a-z-]+ [^\\
+       -> the r350 immutable disclosed class
+  results/2026-11-02-p614-l1v2/rig/p614_tq_leg.sh:64: diff <(grep -oE "\-\-[a-z-]+ [^\\\\]+|export [A-Z_]+=" $R/serve_arc_b70.sh | head -80)      <(grep -oE "\-\-[a-z-]+ [^\\
+       -> the r350 immutable disclosed class
+  results/2026-11-02-p65-tq4-ab/rig/tq4_leg.sh:42: diff <(grep -oE "\-\-[a-z-]+ [^\\\\]+|export [A-Z_]+=" $R/serve_arc_b70.sh | head -80)      <(grep -oE "\-\-[a-z-]+ [^\\
+       -> the r350 immutable disclosed class
+  results/2026-11-03-p616a-probsmoke/p616a_boot_smoke.sh:61: grep -n 'SPEC_FLAG=' $R/serve_p616a.sh | grep -v '^.*SPEC_FLAG=""' | head -2
+       -> the r350 immutable disclosed class
+  results/2026-11-03-p616b-probmatrix/p616b_matrix.sh:144: grep -i "ttft\|U32k\|U64k" "$CT/ttft_solo.out" | head -8
+       -> the r350 immutable disclosed class
+  results/2026-11-03-p616c-spechook/rig/p616c_hook_validate.sh:127: grep -i "ttft\|U32k\|U64k" "$CT/${1}_ttft_solo.out" | head -8
+       -> the r350 immutable disclosed class
+  results/2026-11-04-p619-tqverify/p619d/p619d_t8.sh:73: docker exec arc-test sh -c "grep -m1 'P619 tq_spec_fix v5 installed' /root/serve_full.log; grep -E 'KV cache size|GPU KV
+       -> the r350 immutable disclosed class
+  results/2026-11-04-p619-tqverify/p619d/p619d_t8f.sh:55: docker ps --format '{{.Names}}' | grep -q '^radiance-test$' && { echo "FATAL: radiance-test still up"; exit 1; }
+       -> the r350 immutable disclosed class
+  results/2026-11-04-p619-tqverify/p619d/p619d_t8f.sh:95: docker exec arc-test sh -c "grep -E 'P619F mqdiff' /root/serve_full.log | head -8" > "$CT/t8f/mqdiff.txt" || true
+       -> the r350 immutable disclosed class
+  results/2026-11-04-p619-tqverify/p619d/p619d_t8g.sh:73: docker exec arc-test sh -c "grep -m1 'P619 tq_spec_fix v6 installed' /root/serve_full.log; grep -E 'KV cache size|GPU KV
+       -> the r350 immutable disclosed class
+  results/2026-11-04-p619-tqverify/p619d/p619d_t9.sh:85: docker exec arc-test sh -c "grep -m1 'P619 tq_spec_fix' /root/serve_full.log; grep -E 'KV cache size|GPU KV cache' /root
+       -> the r350 immutable disclosed class
+  results/2026-11-04-p619-tqverify/rig/p619e_gate.sh:173: docker exec arc-test sh -c "grep -m1 'P619 tq_spec_fix' /root/serve_full.log; grep -E 'KV cache size' /root/serve_full.l
+       -> the r350 immutable disclosed class
+  results/2026-11-04-p620-prefill-opt/rig/r84/r84_cert9_gate.sh:177: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > "$CT/posture.txt" || 
+       -> the r350 immutable disclosed class
+  results/2026-11-04-p620-prefill-opt/rig/r84_cert9_gate.sh:177: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > "$CT/posture.txt" || 
+       -> the r350 immutable disclosed class
+  results/2026-11-05-p624-fp8-ar/r98/r98_quality.sh:242: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > posture.txt || true
+       -> the r350 immutable disclosed class
+  results/2026-11-06-p627-mxfp8/r106_mxfp8_boot.sh:72: grep -n "Using .* for MXFP8 GEMM\|MXFP8\|mxfp8\|compressed_tensors\|CompressedTensors\|Mxfp8\|ValueError\|not supported\
+       -> the r350 immutable disclosed class
+  results/2026-11-06-p627-mxfp8/r106_mxfp8_boot.sh:76: docker exec arc-test curl -s http://127.0.0.1:8000/v1/chat/completions     -H "Content-Type: application/json"     -d "{
+       -> the r350 immutable disclosed class
+  results/2026-11-06-p627-mxfp8/r106b_mxfp8_phaseB.sh:78: grep -n "Using .* for MXFP8 GEMM\|Selected .* for CompressedTensors\|graph posture\|Available KV cache\|quantization=\|S
+       -> the r350 immutable disclosed class
+  results/2026-11-06-p627-mxfp8/r106b_mxfp8_phaseB.sh:87: echo "$P" | grep -q '"content"' && { echo "WARM_PROBE_OK"; break; }
+       -> the r350 immutable disclosed class
+  results/2026-11-08-p631-mxfp8-w8a16/rig_raw/window_logs/r124_window.sh:51: echo "${c:-0}" | head -1
+       -> the r350 immutable disclosed class
+  results/2026-11-08-p631-mxfp8-w8a16/rig_raw/window_logs/r124b_gemma_window.sh:60: echo "${c:-0}" | head -1
+       -> the r350 immutable disclosed class
+  results/2026-11-27-p647-r262-expandview-ab/r262/r262_expandview_leg.sh:129: echo "${c:-0}" | head -1
+       -> the r350 immutable disclosed class
+  results/2026-11-27-p647-r262-expandview-ab/r262/r262_expandview_leg.sh:301: if [ "$DL" -gt 0 ] || grep -q "R260_DONE crashed=True" "$CD/probe.out" 2>/dev/null      || ! curl -sf -m 4 http://127.0.
+       -> the r350 immutable disclosed class
+
+-- UPSTREAM-BOUND (1) --
+  tools/update-dockerfile-graph.sh:11: if printf '%s\n' "${FILES[@]}" | grep -q "^docker/Dockerfile$"; then
+       -> the r346 boundary (never edited); producer = the hook's argv array (FILES=("$@")), a handful of paths per invocation
+
+-- DEAD-ONESHOT (421) --
+  tools/ar/p135/p635_gate3.sh:41: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r199_ablation.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r199_ablation.sh:58: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R199_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r199_ablation.sh:77: grep -E "^  |P199_DONE|Error|error" $P/logs/r199.out | head -20 || true
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r199b_preflight_inner.sh:21: icpx --version | head -1
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r200c_probe.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r200c_probe.sh:58: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R200C_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r200c_probe.sh:79: grep -hE "ctx=32768" $P/logs/r200c_probe_*.log | sort -t_ -k3 -n | head -60 || true
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r200h_splitbench.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r200h_splitbench.sh:52: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R200H_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r206_splitbench_r204.sh:48: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r206_splitbench_r204.sh:51: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R206SB_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r207_splitbench.sh:48: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r207_splitbench.sh:51: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R207SB_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r210_1kbench.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r210_1kbench.sh:52: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R210SB_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r210_sweep.sh:48: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r210_sweep.sh:51: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R207SB_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r211_e1.sh:54: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r211_e1.sh:57: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R211_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r211_e2.sh:54: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r211_e2.sh:57: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R211_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r211_e3.sh:51: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r211_e3.sh:54: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R211_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r211_e4.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r211_e4.sh:52: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R211_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212_e5.sh:56: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212_e5.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R212_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212_e5b.sh:54: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212_e5b.sh:57: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R212_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:83: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:166: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212a_fastcycle.sh:192: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212aa_tsplit.sh:66: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212ab_peel.sh:65: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212b_ab.sh:162: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212b_ab.sh:193: cat "$P/B_native/telemetry.txt" 2>/dev/null | head -8
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212c2_valid.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212c_min.sh:162: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212c_min.sh:193: cat "$P/B_native/telemetry.txt" 2>/dev/null | head -8
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212c_recal.sh:71: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212d_diag.sh:64: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212e_prof.sh:150: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212e_prof.sh:184: curl -s -m 30 -X POST http://127.0.0.1:8000/start_profile | head -c 200
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212e_prof.sh:188: curl -s -m 60 -X POST http://127.0.0.1:8000/stop_profile | head -c 200
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212f_mseq.sh:64: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212g_e2e.sh:110: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212h_e2e.sh:153: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212i2_mkcurve.sh:68: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212i3_poison.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212i_splitcurve.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212j2_realplan.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212j_tileunit.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212k_probedecomp.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212l_val.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212m3_val.sh:61: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212m4_e2e.sh:159: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212m_probedec.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212m_val.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212n_probedec.sh:65: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212o_val.sh:65: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212p_light.sh:61: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212q_u32.sh:60: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212r_nounroll.sh:57: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212s_ladder.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212t_shapes.sh:61: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212u_verbatim.sh:63: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212v_krestore.sh:60: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212w_kdecomp.sh:60: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212x_kreorder_del.sh:58: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212y_reroll.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r212z_kpipeline.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r213_e2e.sh:162: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r213b_e2e.sh:156: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r214_k8v4.sh:120: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r215_engine_decomp.sh:165: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r216_nsplit.sh:164: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r216b_nsplit.sh:162: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r217_e2e.sh:164: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r217b_e2e.sh:157: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r218_engine_decomp_ns128.sh:169: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r219_auto_e2e.sh:165: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r219b_auto_confirm.sh:163: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r220a_val.sh:75: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r220b_e2e.sh:162: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r220c_val.sh:69: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r220d_bracket.sh:166: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r221a_val.sh:74: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r221b_val.sh:76: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/p147_mxkv/r221d_knobs.sh:66: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r100_probe_bench.sh:61: grep -E "FP8AR_PROBE|PASS|FAIL|ARC-FP8" $CT/r100_legP.out | sort | uniq -c | sort -rn | head -30
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon.sh:34: grep -n "mxfp4\|float4\|e2m1\|e8m0\|fp4" $Q 2>/dev/null | head -20 || true
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon.sh:36: grep -n "def \|int4\|int8\|weight_only\|dtype" $Q 2>/dev/null | head -40
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon.sh:45: grep -n "_is_mxfp4\|W4A4Mxfp4" $CT | head -12
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon.sh:50: grep -n "activation_quant_key\|kMxfp4\|init_mxfp4_linear_kernel" $S 2>/dev/null | head -15
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon.sh:54: grep -n "class \|def can_implement\|kMxfp4Dynamic\|activation_quant_key\|only supports\|ValueError" $K | head -20
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon.sh:57: grep -n "Qwen3_5\|qwen3_5" $SP/vllm/model_executor/models/registry.py | head -8
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon.sh:60: grep -n "fp8_per_block\|block" $SP/vllm/platforms/xpu.py | head -5
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon.sh:61: grep -rn "class CompressedTensorsW8A8" $SP/vllm/model_executor/layers/quantization/compressed_tensors/schemes/*.py | hea
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon2.sh:20: find $SP/vllm -path "*mxfp4*" -name "*.py" | grep -i "linear\|kernels" | head -10
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon2.sh:25: grep -n "def can_implement" -A 20 "$K" 2>/dev/null | head -26
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon2.sh:29: grep -rn "def get_quantization_config\|quant_method = quant_config.get(\|not in the registry\|ValueError" $SP/vllm/confi
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon2.sh:30: grep -rn "get_quantization_config" $SP/vllm/model_executor/models/utils.py | head -3
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon3.sh:13: grep -n "\"quark\"\|'quark'" $SP/vllm/model_executor/layers/quantization/__init__.py | head -5
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon3.sh:14: grep -n "QUANTIZATION_METHODS" -A 3 $SP/vllm/model_executor/layers/quantization/__init__.py | head -12
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon3.sh:17: grep -n "supported_quantization" -A 20 $SP/vllm/platforms/xpu.py | head -30
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon3.sh:22: grep -n "name\|fp4\|float4\|mxfp4\|dtype\|def get_quant_method\|scheme\|rocm\|platform\|device" $QC | head -40
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon3.sh:25: grep -n "def get_scheme\|def _select_scheme\|is_fp4\|is_nvfp4\|is_mx" -A 25 $QC | head -70
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon4.sh:17: grep -n "import\|class \|def \|aiter\|triton\|init_mxfp4\|current_platform\|is_rocm\|is_cuda\|device\|ValueError\|raise"
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon4.sh:21: grep -n "import\|class \|def \|aiter\|triton\|init_mxfp4\|current_platform\|is_rocm\|is_cuda\|device\|ValueError\|raise"
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon4.sh:24: grep -rn "supported_quantization" $SP/vllm/config/model.py | head -6
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon4.sh:25: grep -rn "not supported on\|get_supported_quantization" $SP/vllm/config/model.py $SP/vllm/platforms/interface.py 2>/dev/
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon5.sh:19: grep -n "supports_mx\|device_capability\|_get_device_capability" $SP/vllm/platforms/xpu.py | head -6
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon5.sh:31: grep -rn "supported_quantization" $SP/vllm/config/*.py $SP/vllm/platforms/interface.py 2>/dev/null | grep -v "def \|#\|x
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon6.sh:14: grep -rn "def supports_mx" -A 8 $SP/vllm/platforms/interface.py | head -14
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon6.sh:15: grep -rn "supports_mx" $SP/vllm/platforms/xpu.py | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon6.sh:17: find / -maxdepth 6 -path "*vllm_gaudi/xpu/platform.py" 2>/dev/null | head -2
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon6.sh:19: grep -n "supports_mx\|supported_quantization\|class \|capability" "$G" 2>/dev/null | head -12
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon6.sh:22: grep -rn "supported_quantization" $SP/vllm --include=*.py -l | head -8
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon6.sh:23: grep -rn "supported_quantization" $SP/vllm/config/quantization.py 2>/dev/null | head -6
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon7.sh:17: grep -n "supported_quantization" -B4 -A14 $SP/vllm/config/model.py | head -40
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon7.sh:20: grep -n "emulation\|Emulation" $L | head -8
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon7.sh:24: ls /models/qwen3.8-27b-mxfp4xfp8 2>/dev/null | head -12
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon8.sh:9: grep -rn "is currently not supported in" $SP/vllm --include=*.py | head -5
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon8.sh:13: grep -n "quantization is currently not supported" -B 22 "$F" | head -34
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon8.sh:16: grep -rn "supports_mx()" $SP/vllm --include=*.py | grep -v "def supports_mx" | head -20
+       -> the r348 disclosed boundary
+  tools/ar/r102_mxfp4_recon8.sh:19: grep -rn "def supports_mx" -A 2 $SP/vllm/platforms/*.py | head -20
+       -> the r348 disclosed boundary
+  tools/ar/r103_mxfp4_boot.sh:63: grep -n "Using .* for MXFP4 GEMM\|MXFP4\|mxfp4\|quark\|compressed_tensors\|CompressedTensors\|supports_mx\|Simulated\|Va
+       -> the r348 disclosed boundary
+  tools/ar/r103_mxfp4_boot.sh:67: docker exec arc-test curl -s http://127.0.0.1:8000/v1/chat/completions     -H "Content-Type: application/json"     -d "{
+       -> the r348 disclosed boundary
+  tools/ar/r103b_qurk_retry.sh:50: grep -n "Using .* for MXFP4 GEMM\|MXFP4\|quark\|Quark\|supports_mx\|Simulated\|ValueError\|not supported\|quantization=q
+       -> the r348 disclosed boundary
+  tools/ar/r103b_qurk_retry.sh:54: docker exec arc-test curl -s http://127.0.0.1:8000/v1/chat/completions     -H "Content-Type: application/json"     -d "{
+       -> the r348 disclosed boundary
+  tools/ar/r104_mxfp4_phaseB.sh:69: grep -n "Using .* for MXFP4 GEMM\|Selected .* for CompressedTensors\|graph posture\|Available KV cache\|quantization=\|S
+       -> the r348 disclosed boundary
+  tools/ar/r105_cert11_gate.sh:337: docker exec arc-test sh -c "grep -E 'KV cache size|Xe2 posture active' /root/serve_full.log | head -2" > $LEG/posture.tx
+       -> the r348 disclosed boundary
+  tools/ar/r105_cert11_gate.sh:376: grep -A2 'bystander inter-chunk' $LEG/timeline_stdout.txt | head -3
+       -> the r348 disclosed boundary
+  tools/ar/r105b_cert11_final.sh:126: docker exec arc-test sh -c "grep -E 'KV cache size|Xe2 posture active|graph posture' /root/serve_full.log | head -3" > $
+       -> the r348 disclosed boundary
+  tools/ar/r105t_cert10_today.sh:86: docker exec arc-test sh -c "grep -E 'KV cache size|Xe2 posture active' /root/serve_full.log | head -2" > posture.txt || 
+       -> the r348 disclosed boundary
+  tools/ar/r105t_cert10_today.sh:111: grep -hE 'aggregate=|solo200' warm_run7n.out | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r105t_cert10_today.sh:136: grep -A2 'bystander inter-chunk' timeline_stdout.txt | head -3
+       -> the r348 disclosed boundary
+  tools/ar/r106_mxfp8_boot.sh:72: grep -n "Using .* for MXFP8 GEMM\|MXFP8\|mxfp8\|compressed_tensors\|CompressedTensors\|Mxfp8\|ValueError\|not supported\
+       -> the r348 disclosed boundary
+  tools/ar/r106_mxfp8_boot.sh:76: docker exec arc-test curl -s http://127.0.0.1:8000/v1/chat/completions     -H "Content-Type: application/json"     -d "{
+       -> the r348 disclosed boundary
+  tools/ar/r106b_mxfp8_phaseB.sh:78: grep -n "Using .* for MXFP8 GEMM\|Selected .* for CompressedTensors\|graph posture\|Available KV cache\|quantization=\|S
+       -> the r348 disclosed boundary
+  tools/ar/r106b_mxfp8_phaseB.sh:87: echo "$P" | grep -q '"content"' && { echo "WARM_PROBE_OK"; break; }
+       -> the r348 disclosed boundary
+  tools/ar/r125_cert21_gate.sh:71: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r127_skinny_e2e.sh:51: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r127c_ab.sh:36: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r127c_ab.sh:61: docker exec arc-test grep -h "skinny-M route FIRST" /root/serve_full.log 2>/dev/null | sort -u | head -6
+       -> the r348 disclosed boundary
+  tools/ar/r127d_eager.sh:34: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r127d_eager.sh:80: docker exec arc-test grep -h "skinny-M route FIRST" /root/serve_full.log 2>/dev/null | sort -u | head -8
+       -> the r348 disclosed boundary
+  tools/ar/r127g_certleg.sh:34: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r127g_certleg.sh:80: docker exec arc-test grep -h "skinny-M route FIRST" /root/serve_full.log 2>/dev/null | sort -u | head -8
+       -> the r348 disclosed boundary
+  tools/ar/r128n_jm_e2e.sh:58: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r135_cert23_gate.sh:41: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r135b_dboff.sh:38: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r136_vmatrix.sh:44: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r136b_makeup.sh:32: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r137_p136a.sh:48: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r137b_p136b.sh:39: for i in 1 2 3 4 5 6; do sleep 10; ss -tln 2>/dev/null | grep -q ':8000 ' || break; done
+       -> the r348 disclosed boundary
+  tools/ar/r137b_p136b.sh:70: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r138_reports.sh:50: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r138_reports.sh:160: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r138_reports.sh:163: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R138_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r138b_kvauto131.sh:39: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r138b_kvauto131.sh:83: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r138b_kvauto131.sh:86: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R138B_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r139_conc.sh:58: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r139_conc.sh:197: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r139_conc.sh:200: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R139_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r140_gemma128k.sh:51: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r140_gemma128k.sh:180: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r140_gemma128k.sh:183: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R140_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r140b_gm4x131k.sh:49: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r140b_gm4x131k.sh:119: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r140b_gm4x131k.sh:122: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R140B_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r140c_gm4x131k.sh:48: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r140c_gm4x131k.sh:129: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r140c_gm4x131k.sh:132: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R140C_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r147_mxkv_legA.sh:33: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r147_mxkv_legA.sh:36: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R147_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r148_mxkv_legb1.sh:29: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r148_mxkv_legb1.sh:32: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R148_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r149_mxkv_boot.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r149_mxkv_boot.sh:222: docker exec $CNAME grep "P619I" /root/serve_mx.log | head -400 > $P_OUT/p619i_head.txt 2>&1 || true
+       -> the r348 disclosed boundary
+  tools/ar/r149_mxkv_boot.sh:223: docker exec $CNAME grep "MXKVTRACE" /root/serve_mx.log | head -50000 > $P_OUT/mxkv_trace.txt 2>&1 || true
+       -> the r348 disclosed boundary
+  tools/ar/r149_mxkv_boot.sh:242: docker exec $CNAME sh -c "ls -la /tmp/mxkv_dump* 2>&1 | head -30" > $P_OUT/sentinel_state.txt 2>&1 || true
+       -> the r348 disclosed boundary
+  tools/ar/r150_mxkv_guard.sh:30: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r153_mxkv_diag.sh:25: grep "MXKVDIAG" $L | head -80 > $P/diag_head.txt 2>/dev/null || true
+       -> the r348 disclosed boundary
+  tools/ar/r153_mxkv_diag.sh:26: grep -E "MXKVTRACE (store|path)" $L | grep -E "58[0-9][0-9]|59[0-9][0-9]" | head -60 > $P/store_slots.txt 2>/dev/null ||
+       -> the r348 disclosed boundary
+  tools/ar/r153_mxkv_diag.sh:28: cat $P/diag_count.txt $P/diag_head.txt 2>/dev/null | head -40
+       -> the r348 disclosed boundary
+  tools/ar/r154_cert24_gate.sh:47: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r154_cert24_gate.sh:205: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r155_mxkv_perf.sh:53: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r155_mxkv_perf.sh:133: docker exec arc-r155 grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r155_mxkv_perf.sh:175: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r155_mxkv_perf.sh:178: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R155_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r156_mxkv_legA3.sh:38: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r156_mxkv_legA3.sh:41: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R156_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r156_mxkv_legA3.sh:71: diff /tmp/oracle_keep.txt /tmp/a3_keep.txt | head -20
+       -> the r348 disclosed boundary
+  tools/ar/r157_decode_ab.sh:45: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r157_decode_ab.sh:48: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R157_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r160_probe_shortctx.sh:46: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r160_probe_shortctx.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R160_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r161_cert25y_gate.sh:95: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r161_cert25y_gate.sh:350: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r162_telemetry_ladder.sh:50: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r162_telemetry_ladder.sh:123: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD
+       -> the r348 disclosed boundary
+  tools/ar/r162_telemetry_ladder.sh:151: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r162_telemetry_ladder.sh:154: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R162_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r164_g0_longprobe.sh:50: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r164_g0_longprobe.sh:66: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"   /root/serve_full.log 2>/dev/null | head -3 > "$P/ma
+       -> the r348 disclosed boundary
+  tools/ar/r165_splitsweep.sh:42: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r165_splitsweep.sh:45: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R165_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r166_v4rows.sh:43: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r166_v4rows.sh:46: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R166_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r167_v5dot.sh:44: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r167_v5dot.sh:47: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R167_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r168_lmc_disc.sh:98: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r170_cert25z_gate.sh:82: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r170_cert25z_gate.sh:365: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r171_fastcycle.sh:51: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r171_fastcycle.sh:137: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -2
+       -> the r348 disclosed boundary
+  tools/ar/r171_fastcycle.sh:169: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r172_deepcapture.sh:65: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r172_deepcapture.sh:148: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"       /root/serve_full.log 2>/dev/null | head -3
+       -> the r348 disclosed boundary
+  tools/ar/r172_deepcapture.sh:174: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r172_deepcapture.sh:177: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R172_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r173_v6sweep.sh:53: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r173_v6sweep.sh:56: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R173_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r174_kbench.sh:52: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r174_kbench.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R174_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r176_devcost_lmc0.sh:58: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r176_devcost_lmc0.sh:61: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R176_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r176_devcost_lmc0.sh:77: grep -E "^\[|A15_" "$P/devcost.txt" | head -40
+       -> the r348 disclosed boundary
+  tools/ar/r177_k2stage.sh:41: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r177_k2stage.sh:44: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R177_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r177_k2stage.sh:59: grep -E "^\[|K2_" "$P/k2stage.txt" | head -60
+       -> the r348 disclosed boundary
+  tools/ar/r178_k2ab.sh:46: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r178_k2ab.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R178_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r178_k2ab.sh:65: grep -E "^\[|K2_" "$P/k2ab.txt" | head -50
+       -> the r348 disclosed boundary
+  tools/ar/r179_k3ab.sh:46: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r179_k3ab.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R179_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r179_k3ab.sh:65: grep -E "^\[|K3_" "$P/k3ab.txt" | head -50
+       -> the r348 disclosed boundary
+  tools/ar/r180_k2tune.sh:46: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r180_k2tune.sh:49: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R180_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r180_k2tune.sh:65: grep -E "^\[|K2_TUNE_" "$P/k2tune.txt" | head -50
+       -> the r348 disclosed boundary
+  tools/ar/r182_kdiag.sh:42: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r182_kdiag.sh:45: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R182_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r182_kdiag.sh:60: grep -E "^\[|KDIAG_" "$P/kdiag.txt" | head -40
+       -> the r348 disclosed boundary
+  tools/ar/r183_shiftab.sh:43: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r183_shiftab.sh:46: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R183_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r183_shiftab.sh:61: grep -E "^\[|SHIFT_AB_" "$P/shiftab.txt" | head -40
+       -> the r348 disclosed boundary
+  tools/ar/r184_cert25zb_gate.sh:80: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r184_cert25zb_gate.sh:363: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r185_acceptknee.sh:57: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r185_acceptknee.sh:136: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD
+       -> the r348 disclosed boundary
+  tools/ar/r185_acceptknee.sh:157: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r185_acceptknee.sh:160: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R185_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r185b_mkq_rerun.sh:57: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r185b_mkq_rerun.sh:136: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD
+       -> the r348 disclosed boundary
+  tools/ar/r185b_mkq_rerun.sh:164: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r186_ctrlcell.sh:56: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r186_ctrlcell.sh:135: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD
+       -> the r348 disclosed boundary
+  tools/ar/r186_ctrlcell.sh:156: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r187_resumewait.sh:45: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r187_resumewait.sh:58: if [ -d "$P/mkq" ] && [ ! -f "$P/mkq/outcome.txt" ]    || grep -q BOOT_FAIL "$P/mkq/outcome.txt" 2>/dev/null; then
+       -> the r348 disclosed boundary
+  tools/ar/r188_mv5flip.sh:63: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r188_mv5flip.sh:145: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD
+       -> the r348 disclosed boundary
+  tools/ar/r188_mv5flip.sh:166: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r190_quietwait.sh:90: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r190_quietwait.sh:91: docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'radiance-test' && break
+       -> the r348 disclosed boundary
+  tools/ar/r190_quietwait.sh:105: if [ -d "$P/mkq" ] && [ ! -f "$P/mkq/outcome.txt" ]    || grep -q BOOT_FAIL "$P/mkq/outcome.txt" 2>/dev/null; then
+       -> the r348 disclosed boundary
+  tools/ar/r191_t1probe.sh:52: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r191_t1probe.sh:55: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R191_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r192_v7ab.sh:58: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r192_v7ab.sh:61: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R192_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r193_tfloor.sh:61: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r193_tfloor.sh:64: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R193_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r194_bnsweep.sh:65: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r194_bnsweep.sh:68: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R194_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r195_tfe2e.sh:66: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r195_tfe2e.sh:147: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD
+       -> the r348 disclosed boundary
+  tools/ar/r195_tfe2e.sh:168: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r196b_fastcycle.sh:64: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r196b_fastcycle.sh:145: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD
+       -> the r348 disclosed boundary
+  tools/ar/r196b_fastcycle.sh:168: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r197_cert25zc_gate.sh:95: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r197_cert25zc_gate.sh:378: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r198_native_offline.sh:63: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r198_native_offline.sh:66: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R198_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r223_cert26_gate.sh:117: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r223_cert26_gate.sh:401: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r224a_mkq_ab.sh:109: docker exec $CNAME grep -E "MXKV native (dispatch|call)" /root/serve_full.log | head -6 > "$BANK/native_markers.txt" 2>/
+       -> the r348 disclosed boundary
+  tools/ar/r226a_mkq_ab25.sh:127: docker exec $CNAME grep -E "MXKV native (dispatch|call)" /root/serve_full.log | head -6 > "$BANK/native_markers.txt" 2>/
+       -> the r348 disclosed boundary
+  tools/ar/r228_cert27_gate.sh:118: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r228_cert27_gate.sh:402: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r230_cert27_itl.sh:154: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r231a_timing.sh:72: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r231b_offline.sh:100: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r231c_e2egeom.sh:61: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r231c_fixedterm.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r231d_e2e.sh:179: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r231d_offline.sh:119: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r233_cert28_gate.sh:114: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r233_cert28_gate.sh:398: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r234_cert28_itl.sh:155: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r235_ctrl_shallow.sh:143: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r237_n8ss_cert28.sh:149: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r239_record_lanes_cert28.sh:249: grep -A3 "baseline:" "$CD/timeline_stdout.txt" | head -4 || true
+       -> the r348 disclosed boundary
+  tools/ar/r239_record_lanes_cert28.sh:262: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r239b_gemma_rhmxfp4_fix.sh:252: grep -A3 "baseline:" "$CD/timeline_stdout.txt" | head -4 || true
+       -> the r348 disclosed boundary
+  tools/ar/r239b_gemma_rhmxfp4_fix.sh:265: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r240_reports_cert28.sh:72: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r240_reports_cert28.sh:181: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r240_reports_cert28.sh:184: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R240_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r240b_conc_cert28.sh:85: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r240b_conc_cert28.sh:242: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r240b_conc_cert28.sh:245: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R240B_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r240c_gemma128k_cert28.sh:84: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r240c_gemma128k_cert28.sh:264: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r240c_gemma128k_cert28.sh:267: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R240C_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r241_mxkv_lmcfree_cert28.sh:105: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r241_mxkv_lmcfree_cert28.sh:257: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r241_mxkv_lmcfree_cert28.sh:260: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R241_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r242_d512_offline.sh:85: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r242_d512_offline.sh:88: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R242_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r243_window_offline.sh:81: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r243_window_offline.sh:84: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R243_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r244_varlen_window.sh:59: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r244_varlen_window.sh:62: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R244_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r245_gemma_pc_e2e.sh:119: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r245_gemma_pc_e2e.sh:309: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r245_gemma_pc_e2e.sh:312: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R245_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r245a_p128_offline.sh:94: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r245a_p128_offline.sh:97: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R245A_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r246_lmc_gate_offline.sh:94: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r246_lmc_gate_offline.sh:97: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R246_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r246b_lmc_gate_e2e.sh:114: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r246b_lmc_gate_e2e.sh:138: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r246b_lmc_gate_e2e.sh:141: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R246B_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r248_lmc_mx_triage.sh:117: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r248_lmc_mx_triage.sh:141: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r248_lmc_mx_triage.sh:144: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R248_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r249_lmc_mx_interop_e2e.sh:126: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r249_lmc_mx_interop_e2e.sh:150: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r249_lmc_mx_interop_e2e.sh:153: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R249_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r252_w4a8_ab.sh:67: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r252_w4a8_ab.sh:155: docker exec $CNAME grep -E "mxfp4 .*(${MODE} reroute|${MODE} probe) (ACTIVE|SKIPPED)"     /root/serve_full.log 2>/dev/nu
+       -> the r348 disclosed boundary
+  tools/ar/r252_w4a8_ab.sh:169: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency"     /root/serve_full.log 2>/dev/null | head -3 > "$CD
+       -> the r348 disclosed boundary
+  tools/ar/r252_w4a8_ab.sh:198: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r252_w4a8_ab.sh:201: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R252_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r253_ph4_gate_flip_offline.sh:83: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r253_ph4_gate_flip_offline.sh:86: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R253_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r255_cert29_gate.sh:166: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r255_cert29_gate.sh:432: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r255_cert29_gate.sh:595: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r256_devicelost_repro.sh:76: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r256_devicelost_repro.sh:152: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r257_faithful_replay.sh:84: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r257_faithful_replay.sh:160: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r259_eager_leg.sh:73: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r259_eager_leg.sh:149: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r260_bisect_leg.sh:75: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r262_expandview_leg.sh:129: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r262_expandview_leg.sh:301: if [ "$DL" -gt 0 ] || grep -q "R260_DONE crashed=True" "$CD/probe.out" 2>/dev/null      || ! curl -sf -m 4 http://127.0.
+       -> the r348 disclosed boundary
+  tools/ar/r264_cert29_gate.sh:237: echo "$MF_SHA" | grep -q "$CRASH_SHA"   && { echo "R264_CRASH_IMAGE_REFUSED ($MF_SHA is the first cert29 image)"; exit 1
+       -> the r348 disclosed boundary
+  tools/ar/r264_cert29_gate.sh:277: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r264_cert29_gate.sh:554: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r264_cert29_gate.sh:758: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r267_nan_canary.sh:87: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r267_nan_canary.sh:90: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R267_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r268_trace.sh:64: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r268_trace.sh:67: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R268_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r268_trace.sh:98: grep -E "ARC_SERVE_LAUNCHED" $P/logs/boot.out | head -1 | cut -c1-220
+       -> the r348 disclosed boundary
+  tools/ar/r268_trace.sh:104: echo "$M" | grep -q "gemma4-31b" && { HEALTH="$M"; break; }
+       -> the r348 disclosed boundary
+  tools/ar/r268b_bisect.sh:79: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r268b_bisect.sh:82: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R268B_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r268b_bisect.sh:109: grep -E "ARC_SERVE_LAUNCHED" $P/logs/boot.out | head -1 | cut -c1-220
+       -> the r348 disclosed boundary
+  tools/ar/r268b_bisect.sh:115: echo "$M" | grep -q "gemma4-31b" && { HEALTH="$M"; break; }
+       -> the r348 disclosed boundary
+  tools/ar/r268c_trace.sh:74: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r268c_trace.sh:77: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R268C_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r268c_trace.sh:106: grep -E "ARC_SERVE_LAUNCHED" $P/logs/boot.out | head -1 | cut -c1-220
+       -> the r348 disclosed boundary
+  tools/ar/r268c_trace.sh:112: echo "$M" | grep -q "gemma4-31b" && { HEALTH="$M"; break; }
+       -> the r348 disclosed boundary
+  tools/ar/r269_fix_gate.sh:70: [ "$N" = "0" ] || head -6 "$1/kernel_faults.txt" | cut -c1-160
+       -> the r348 disclosed boundary
+  tools/ar/r269_fix_gate.sh:108: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r269_fix_gate.sh:111: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R269_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r271_cert30_gate.sh:305: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r271_cert30_gate.sh:608: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r271_cert30_gate.sh:819: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r274_trace.sh:139: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r274_trace.sh:142: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R274_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r274_trace.sh:167: grep -E "ARC_SERVE_LAUNCHED|ARC_SERVE_SKIN" $P/logs/boot.out | head -2 | cut -c1-240 || true
+       -> the r348 disclosed boundary
+  tools/ar/r274_trace.sh:176: echo "$M" | grep -q "gemma4-31b" && { HEALTH="$M"; break; }
+       -> the r348 disclosed boundary
+  tools/ar/r275_capture.sh:100: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r275_capture.sh:103: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R275_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r275_capture.sh:131: grep -E "ARC_SERVE_LAUNCHED|ARC_SERVE_SKIN" $P/logs/boot_$LEG.out | head -2 | cut -c1-240 || true
+       -> the r348 disclosed boundary
+  tools/ar/r275_capture.sh:140: echo "$M" | grep -q "gemma4-31b" && { HEALTH="$M"; break; }
+       -> the r348 disclosed boundary
+  tools/ar/r276_trace.sh:129: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r276_trace.sh:132: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R276_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r276_trace.sh:155: grep -E "ARC_SERVE_LAUNCHED|ARC_SERVE_SKIN" $P/logs/boot.out | head -2 | cut -c1-240 || true
+       -> the r348 disclosed boundary
+  tools/ar/r276_trace.sh:164: echo "$M" | grep -q "gemma4-31b" && { HEALTH="$M"; break; }
+       -> the r348 disclosed boundary
+  tools/ar/r277_trace.sh:151: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r277_trace.sh:154: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R277_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r277_trace.sh:177: grep -E "ARC_SERVE_LAUNCHED|ARC_SERVE_SKIN" $P/logs/boot.out | head -2 | cut -c1-240 || true
+       -> the r348 disclosed boundary
+  tools/ar/r277_trace.sh:186: echo "$M" | grep -q "gemma4-31b" && { HEALTH="$M"; break; }
+       -> the r348 disclosed boundary
+  tools/ar/r278_trace.sh:186: ss -tln 2>/dev/null | grep -q ':8000 ' || break
+       -> the r348 disclosed boundary
+  tools/ar/r278_trace.sh:189: ss -tln 2>/dev/null | grep -q ':8000 ' && echo "R278_WARN_PORT8000_STILL_HELD"
+       -> the r348 disclosed boundary
+  tools/ar/r278_trace.sh:212: grep -E "ARC_SERVE_LAUNCHED|ARC_SERVE_SKIN" $P/logs/boot.out | head -2 | cut -c1-240 || true
+       -> the r348 disclosed boundary
+  tools/ar/r278_trace.sh:221: echo "$M" | grep -q "gemma4-31b" && { HEALTH="$M"; break; }
+       -> the r348 disclosed boundary
+  tools/ar/r280_cert31_gate.sh:326: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r280_cert31_gate.sh:707: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r280_cert31_gate.sh:972: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r281_capture.sh:75: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r281_capture.sh:173: grep -E "^P281_RIDE|^  WIN|^  CTX" "$P/$spec/capture.out" 2>/dev/null | head -11
+       -> the r348 disclosed boundary
+  tools/ar/r303_census.sh:75: echo "${c:-0}" | head -1
+       -> the r348 disclosed boundary
+  tools/ar/r303_census.sh:175: grep -E "^P303_(T0 |T1P |WIN |CTX|BASE )" "$P/$spec/census.out" 2>/dev/null | head -46
+       -> the r348 disclosed boundary
+  tools/ar/r304_amended_verdict.sh:56: ps) docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-' ;;
+       -> the r348 disclosed boundary
+  tools/ar/r97_gate.sh:67: run_leg arc-fp8-stats /work/r97_stats.json "CCL_SYCL_ALLREDUCE_FP8=1 CCL_SYCL_ALLREDUCE_FP8_STATS=1" "76677120"   | tee 
+       -> the r348 disclosed boundary
+  tools/ar/r98_quality.sh:254: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > posture.txt || true
+       -> the r348 disclosed boundary
+  tools/ar/r99_cert10_gate.sh:245: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > $LEG/posture.txt || t
+       -> the r348 disclosed boundary
+  tools/ar/r99_cert10_gate.sh:263: grep -E "^oneccl=" build_cert10.out | head -4
+       -> the r348 disclosed boundary
+  tools/ar/r99_cert10_gate.sh:337: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > $LEG/posture.txt || t
+       -> the r348 disclosed boundary
+  tools/ar/r99b_cert10_cont.sh:60: docker exec arc-test sh -c "grep -E 'KV cache size|v6 installed' /root/serve_full.log | head -2" > $LEG/posture.txt || t
+       -> the r348 disclosed boundary
+
+-- GUARDED (1) --
+  tools/ar/r299_fastcycle.sh:147: grep -E "ARC_SERVE_LAUNCHED|ARC_SERVE_SKIN" $P/boot.txt | head -2 | cut -c1-240 || true
+       -> the || true join swallows the status
+
+-- BANNER (12) --
+  external_patches/lmcache/lmc_arc1_inner.sh:27: icpx --version | head -1
+       -> tool version banner, <10 lines
+  external_patches/vllm-xpu-kernels/arc6_skinny_v017bp/vxk_arc6_inner.sh:31: icpx --version | head -1
+       -> tool version banner, <10 lines
+  external_patches/vllm-xpu-kernels/arc7_jm_gemm/vxk_arc7_inner.sh:28: icpx --version | head -1
+       -> tool version banner, <10 lines
+  external_patches/vllm-xpu-kernels/arc7_mx_attn/vxk_arc7mx_inner.sh:30: icpx --version | head -1
+       -> tool version banner, <10 lines
+  external_patches/vllm-xpu-kernels/vxk_arc2_inner.sh:40: $SYCL_HOME/bin/icpx -v 2>&1 | head -8
+       -> tool version banner, <10 lines
+  external_patches/vllm-xpu-kernels/vxk_arc2_inner.sh:43: cmake --version | head -1
+       -> tool version banner, <10 lines
+  external_patches/vllm-xpu-kernels/vxk_arc3_inner.sh:47: icpx --version | head -1
+       -> tool version banner, <10 lines
+  external_patches/vllm-xpu-kernels/vxk_arc4_inner.sh:31: icpx --version | head -1
+       -> tool version banner, <10 lines
+  tools/ar/vxk_arc9_inner.sh:28: icpx --version | head -1
+       -> tool version banner, <10 lines
+  tools/ar/vxk_v017_inner.sh:21: icpx --version | head -1
+       -> tool version banner, <10 lines
+  tools/ar/vxk_v017_probe.sh:67: icpx --version | head -1
+       -> tool version banner, <10 lines
+  tools/build_oneccl_arc.sh:116: /opt/cmake/bin/cmake --version | head -1
+       -> tool version banner, <10 lines
+
+-- SOCKET-TABLE (0) --
+
+-- DOCKER-PS (0) --
+
+-- CURL-RESPONSE (0) --
+
+-- SINGLE-LINE-VAR (7) --
+  tools/ar/r286_qwen_record.sh:83: echo "${c:-0}" | head -1
+       -> single-line value (capture: docker exec $CNAME grep -c "$1" /root/serve_full.log 2>/dev/null) -- shape-A immune at any size
+  tools/ar/r287_battery.sh:126: echo "${c:-0}" | head -1
+       -> single-line value (capture: docker exec $CNAME grep -c "$1" /root/serve_full.log 2>/dev/null) -- shape-A immune at any size
+  tools/ar/r288_conc_battery.sh:107: echo "${c:-0}" | head -1
+       -> single-line value (capture: docker exec $CNAME grep -c "$1" /root/serve_full.log 2>/dev/null) -- shape-A immune at any size
+  tools/ar/r290_conc_battery.sh:104: echo "${c:-0}" | head -1
+       -> single-line value (capture: docker exec $CNAME grep -c "$1" /root/serve_full.log 2>/dev/null) -- shape-A immune at any size
+  tools/ar/r291_probe_battery.sh:94: echo "${c:-0}" | head -1
+       -> single-line value (capture: docker exec $CNAME grep -c "$1" /root/serve_full.log 2>/dev/null) -- shape-A immune at any size
+  tools/ar/r299_fastcycle.sh:156: echo "$M" | grep -q "$SERVED" && { HEALTH="$M"; break; }
+       -> single-line value (capture: curl -s --max-time 3 http://127.0.0.1:8000/v1/models 2>/dev/null || true) -- shape-A immune at any size
+  tools/ar/r301_cert32_gate.sh:336: echo "${c:-0}" | head -1
+       -> single-line value (capture: docker exec $CNAME grep -c "$1" /root/serve_full.log 2>/dev/null) -- shape-A immune at any size
+
+-- MATCH-BOUNDED-GREP (4) --
+  tools/ar/r301_cert32_gate.sh:843: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> marker pattern "GPU KV cache size|Maximum concurrency" -- the match volume is the marker's own emission count
+  tools/ar/r301_cert32_gate.sh:1150: docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/serve_full.log 2>/dev/null | head -4
+       -> marker pattern "GPU KV cache size|Maximum concurrency" -- the match volume is the marker's own emission count
+  tools/ar/vxk_v017_inner.sh:35: grep -n 'torch ==' pyproject.toml | head -3
+       -> marker pattern 'torch ==' -- the match volume is the marker's own emission count
+  tools/ar/vxk_v017_inner.sh:38: grep -n 'torch ==' pyproject.toml | head -3
+       -> marker pattern 'torch ==' -- the match volume is the marker's own emission count
+
+-- LIVE-UNBOUNDED (0) --
+
+p147_mxkv family: 89 rows (the dead MX-KV research lane; both defects fixed in-tree at PR #217)

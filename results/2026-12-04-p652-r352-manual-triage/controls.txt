@@ -1,0 +1,57 @@
+== r352 controls: the triage-instrument battery ==
+== No gate tampering: this increment lands NO tool bytes, so   ==
+== every control proves the DISPOSITION RULES of the r352       ==
+== triage instrument.  The rev-1 record is replayed at C7.     ==
+
+$ C1 terminal-class sensitivity: the canonical unbounded MANUAL form in a LIVE file
+  row: if cat "$LOG" | grep -q FATAL; then :; fi
+  class: LIVE-UNBOUNDED (no bound rule matched)
+  => C1 FIRED-OK the terminal class fires (not vacuous)
+
+$ C2 the rule-discrimination battery (one crafted row per rule, all in one LIVE file)
+  want GUARDED              got GUARDED              cat /root/serve_full.log | grep -q ERROR || true
+  want BANNER               got BANNER               icpx --version 2>&1 | head -1
+  want SOCKET-TABLE         got SOCKET-TABLE         ss -tln | grep -q ':8000 ' || exit 1
+  want DOCKER-PS            got DOCKER-PS            docker ps | grep -q arc-test || exit 1
+  want CURL-RESPONSE        got CURL-RESPONSE        curl -s http://127.0.0.1:8000/v1/models | grep -q qwen || exit 1
+  want SINGLE-LINE-VAR      got SINGLE-LINE-VAR      echo "${c:-0}" | head -1
+  want MATCH-BOUNDED-GREP   got MATCH-BOUNDED-GREP   grep -E "GPU KV cache size" /root/serve_full.log | head -4
+  want LIVE-UNBOUNDED       got LIVE-UNBOUNDED       echo "$v" | grep -q ERROR || exit 1
+  want LIVE-UNBOUNDED       got LIVE-UNBOUNDED       grep -E "^\[" /root/serve_full.log | head -4
+  => C2 FIRED-OK all 9 rows discriminate: the 7 bound rules fire, and both negative discriminators (multiline-capable capture; class-only pattern) stay LIVE-UNBOUNDED
+
+$ C3 scope precedence: the same unbounded row under results/ is BANKED; the real upstream row is UPSTREAM-BOUND
+  results/ row -> BANKED
+  upstream row -> UPSTREAM-BOUND -- if printf '%s\n' "${FILES[@]}" | grep -q "^docker/Dockerfile$"; then
+  => C3 FIRED-OK scope wins over every rule: a banked row can never be a finding; the one upstream row bound (the r346 boundary)
+
+$ C4 the LIVE_SET boundary: the same unbounded row in a file OUTSIDE the LIVE set
+  tools/ar/tmp_r352_dead_scratch.sh -> DEAD-ONESHOT
+  => C4 FIRED-OK the r348 disclosed boundary holds: a dead one-shot's rows cannot fire (git watches the provenance)
+
+$ C5 the r351-bank reconciliation: the self-audit assertions run verbatim
+  universe: 478 MANUAL rows (r351 bank: 477 fork + 1 upstream = 478)
+  banked: 32 | upstream: 1 | dead-oneshot: 421 | live rows: 24
+  p147_mxkv family rows: 89
+  LIVE-UNBOUNDED rows: 0
+  R352_TRIAGE_SELFOK
+  => C5 FIRED-OK universe 478 == the frozen census MANUAL 477 fork + 1 upstream; 32 banked; LIVE-UNBOUNDED 0 -- R352_TRIAGE_SELFOK
+
+$ C6 idempotence: two consecutive full-census emissions byte-identical
+  sha256 run1: ae770bd4cf62a3a67415eadc5fbcbe51bf692aa7c698a9c3ed760817d4a8900e
+  sha256 run2: ae770bd4cf62a3a67415eadc5fbcbe51bf692aa7c698a9c3ed760817d4a8900e
+  => C6 FIRED-OK the census emission is a fixed point
+
+$ C7 the rev-1 MISS replay: the four real rows under the REV-1 rule forms vs the shipped forms
+  row (tools/ar/r301_cert32_gate.sh): docker exec $CNAME grep -E "GPU KV cache size|Maximum concurrency" /root/s
+  row (tools/ar/vxk_v017_inner.sh): grep -n 'torch ==' pyproject.toml | head -3
+  rev-1 producers (naive split at the first pipe) and the defect each:
+    tools/ar/r301_cert32_gate.sh -> 'docker exec $CNAME grep -E "GPU KV cache size'
+       (the naive split truncated at the pipe INSIDE the grep pattern -- producer left with no closing quote, no multiword match)
+    tools/ar/vxk_v017_inner.sh -> 'grep -n 'torch ==' pyproject.toml'
+       (the rev-1 multiword rule demanded word SPACE word -- 'torch ==' has no word char after the space -- no match)
+  rev-1 false LIVE-UNBOUNDED findings: 2 of 2 row forms (each row form appears at 2 sites: 4 rows, the first-run assertion firing)
+  shipped classes: ['MATCH-BOUNDED-GREP', 'MATCH-BOUNDED-GREP']
+  => C7 FIRED-OK the rev-1 defects replay mechanically (the pipe-inside-pattern truncation; the 'torch ==' word-space-word miss) and the shipped rules bound all four rows -- the battery never greened the wrong mechanism
+
+R352_CONTROLS_OK

@@ -12,7 +12,7 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law + the invocation cross-pin + the results-corpus residue freeze + the SIGPIPE class census (r308–r351) (2026-12-01…12-04)
+## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law + the invocation cross-pin + the results-corpus residue freeze + the SIGPIPE class census + the MANUAL-class triage (r308–r352) (2026-12-01…12-04)
 
 The docs/truth arc that followed the cert32 cut — no engine or image
 bytes; every increment is a docs, gate, or tooling landing with its
@@ -1034,6 +1034,57 @@ own PR, bank, and VERDICT:
   piped early-exit consumer is classified, the mechanism measured to
   its boundary, and the one live-fireable instance already fixed.
 
+- **r352** — the MANUAL-class triage: the r351 census's residue class
+  closed by measurement: the always-loop question after r351 (the r351
+  VERDICT dispositioned the MANUAL rows with an eyeball — who checks the
+  eyeball?) answered by re-running the frozen r351 scanner UNTOUCHED
+  over the full universe and dispositioning EVERY one of the 478 MANUAL
+  rows by mechanical rule, the honest erratum first (the r351
+  disposition's conclusion right, its population phrasing wrong: the
+  live-path MANUAL rows are 446 across 225 files, not "57/58 in
+  tools/ar" — the r338→r337 precedent: conclusion right, population
+  corrected, the proof now per-row), the disposition order BANKED (32,
+  results/ — the r350 immutable class) → UPSTREAM-BOUND (1, the r346
+  boundary) → DEAD-ONESHOT (421, the r348 disclosed boundary) → the
+  live-file bound rules (GUARDED 1 / BANNER 12 / SOCKET-TABLE and
+  DOCKER-PS and CURL-RESPONSE — the rules live, zero live rows in those
+  classes, the scanner itself pre-classifying ss -tln / docker ps forms
+  FORM-BOUNDED / SINGLE-LINE-VAR 7 — the grep -c counters and the curl
+  /v1/models capture, shape-A immune at any size / MATCH-BOUNDED-GREP 4
+  — the boot-marker pulls and the 'torch ==' pin probe, the match volume
+  the marker's own emission count) → LIVE-UNBOUNDED ZERO, proven not
+  assumed; the LIVE set conservative by design (22 files, every member
+  named by a current recipe — the mechanical invoker chains for the
+  component build inners, the standing gates, the W14 restore recipe,
+  the owner-directive batteries, the current cert32 build/gate pair),
+  the converse risk measured (the dead-side audit: 53 rows across 37
+  files would classify unbounded if their files were live — every file
+  provably historical, the p147_mxkv family, the cert10-era recon legs,
+  the closed research lanes, the superseded gates — the boundary
+  enumerated file-by-file, deadside_audit.txt); the rev-1 honest record
+  (the triage instrument's own first-run assertion fired 4
+  LIVE-UNBOUNDED rows — the terminal class not vacuous — two rule
+  defects caught by that first-run LOUD fail: the naive split('|')
+  truncating the producer at a pipe INSIDE a grep pattern, and the
+  word-space-word multiword requirement missing 'torch =='; both
+  replayed mechanically at C7); 7 controls ALL FIRST-RUN GREEN (no
+  battery revisions): the terminal-class sensitivity, the 9-row
+  rule-discrimination battery with both negative discriminators, the
+  scope precedence, the LIVE_SET boundary, the r351-bank reconciliation
+  (478 == 477+1), idempotence, and the rev-1 replay; NO tool bytes, NO
+  gate wiring (the r351 standing-guard decision governs — the standing
+  bytes stay r348-digest-watched, a standing re-census would duplicate
+  that watch), zero docs/reports corpus bytes, no law-10 oracle legs (no
+  generator touched), both evidence-count claim sites re-told in the
+  same PR (333 evidence dirs / 304 VERDICTs of record), banked
+  results/2026-12-04-p652-r352-manual-triage/ (VERDICT + the per-row
+  census + the dead-side audit + the controls transcript + instruments +
+  changed-files + SHA256SUMS), the P6.52 ledger row extended and all
+  follower records re-told at r352 — with r352 the r350 class is closed
+  at full mechanical depth: every consumer row in the tracked shell
+  universe classified, and the residue class dispositioned per row
+  rather than trusted.
+
 Standing state: the arc rests — the improvement map is
 measured-exhausted (no remaining lawful lever ≥ 10 %); the corpus is
 held by the standing gates (check_currency's live anchors,
@@ -1122,7 +1173,7 @@ of record included) and closed inside r342 — every digest-bearing
 residue file pinned (566), the working dirs a frozen membership set
 B-parity, and no new uncovered byte can land (a bank must be born
 complete or the byte consciously re-frozen) — r350, the evidence
-layer watched on its own bytes. And the class itself swept corpus-wide — the r350 SIGPIPE law had been fixed in the gate alone; the early-exit-consumer class censused across every tracked .sh (670 files, 586 pipefail headers, 1274 consumer lines, the six-class taxonomy through five revisions) with the mechanism completed by the battery's own first-run MISS (grep early-exits only on a COMPLETE line: single-line mega-values and tail-position DONE markers immune at any size — the fire needs a multiline value with the needle in an early line) and zero live-fireable sites: the standing pair clean (leak_sweep zero consumer rows; every check_currency capture SAFE-VALUE, the two r350 arms the here-string form), the live pull/ship captures remote-guarded, the cert-gate manifest family bounded by its own fixed producer with the watch condition named (r351, the class measured to its boundary on every tracked byte).
+layer watched on its own bytes. And the class itself swept corpus-wide — the r350 SIGPIPE law had been fixed in the gate alone; the early-exit-consumer class censused across every tracked .sh (670 files, 586 pipefail headers, 1274 consumer lines, the six-class taxonomy through five revisions) with the mechanism completed by the battery's own first-run MISS (grep early-exits only on a COMPLETE line: single-line mega-values and tail-position DONE markers immune at any size — the fire needs a multiline value with the needle in an early line) and zero live-fireable sites: the standing pair clean (leak_sweep zero consumer rows; every check_currency capture SAFE-VALUE, the two r350 arms the here-string form), the live pull/ship captures remote-guarded, the cert-gate manifest family bounded by its own fixed producer with the watch condition named (r351, the class measured to its boundary on every tracked byte). And the census's own residue closed by measurement — the MANUAL class the r351 disposition had left to an eyeball re-derived per row with the frozen scanner imported untouched: 478 rows dispositioned by rule (32 banked, 1 upstream, 421 dead one-shot with the would-be-unbounded converse enumerated — 53 rows in 37 provably-historical files — and 24 live rows, every one carrying its own measured bound: a guard join, a tool banner, a single-line value, or a marker pattern), LIVE-UNBOUNDED zero, the r351 eyeball's conclusion standing with its population phrasing corrected (r352, the eyeball closed by measurement).
 
 ## P6.50/P6.51 — phases 4 and 5 of the improvement plan closed: the MTP-acceptance × KV-K hybrid lever measures empty; the W4A8 custom-kernel ceiling rate-free (r289–r292) (2026-11-30)
 

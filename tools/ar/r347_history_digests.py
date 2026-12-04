@@ -181,7 +181,7 @@ FROZEN_HISTORY = {
         ('prose', '- **r344** — the residue closure + the skeleton ', 'e2a7bab889064e0aeba218e74b3d5de7cec265b4ddab97f3b8459a933a228791', 54),
         ('prose', '- **r345** — the r325 duplicate-site registry ex', '50ff99453025cb198eb259fccfde0f5ae6406c596b46c987aab40251d5b5a39d', 42),
         ('prose', '- **r346** — the guide-corpus value-block freeze', 'bf75ac6f39d8477ec01aff5deb329f3bbb295693c8e006fa634577ec294c0d96', 57),
-        ('prose', 'Standing state: the arc rests — the improvement ', '7a73418b22c55a5fa56c490caddabefc11ceab4513259829e03bc459ef607b0b', 89),
+        ('prose', 'Standing state: the arc rests — the improvement ', 'a327eaf5bee45895654e35059d567b95154e3cc2f7f4816e9582bfaf1e4b873b', 89),
         ('prose', '- **Phase 4 (the MTP-acceptance × KV-K precision', 'b64561f2714a9e9efa04e76a19a077def1a717ef1356be59c9cfd48df27e548a', 14),
         ('prose', '- **r286 the qwen record-face leg** (PR #228) — ', 'd6f7eb77c3cf7d429702ec1fe1ae791b725327a07893369631d3b4d3a7b83579', 61),
         ('prose', '  `tools/ar/r300_build_cert32.sh`, `cert32_built', '9d29dd1ef6f5200f5ee5ebac099ea9813a927625aba579748b41007b2d61b36a', 61),
@@ -245,7 +245,7 @@ FROZEN_HISTORY = {
         ('prose', '- Header (superseded): "Generated at P5 hardenin', '4850300c9dde94d7eebc142f97e58c2194db61d84bb21d1c73997c833c40be5a', 25),
     ],
     'docs\\history\\MIGRATION_HISTORY.md': [
-        ('table', '| Phase | Evidence (under `results/`) | One-line', '32482021a68348a10c7ea9655372d4c0803b068662d9c12c5540362b94d6e226', 33),
+        ('table', '| Phase | Evidence (under `results/`) | One-line', 'cbe6fcaabca35420ab8e3c2aed5c6b19b70c42e80d0f500f22c5b47e4e14fb94', 33),
     ],
     'docs\\history\\PERFORMANCE_HISTORY.md': [
         ('prose', '**Depth-selection faces (cert-era images — the k', 'dd77bb7853cb698939b7b75f3efb97f6243b017a0f3d7d010c7bf837bcc47879', 6),
@@ -266,10 +266,10 @@ FROZEN_HISTORY = {
     ],
     'docs\\history\\STATUS_HISTORY.md': [
         ('table', '| Cert | Phase | Content (one line) | Evidence |', '700a859d8dfcc18e024066086853409902cb51c1b5236bd4c0afc0def71a59d0', 23),
-        ('table', '| Phase | Closed | One-line outcome | Evidence |', 'f3268ab245e55a9455cf40b420f419ea107bd951e75b6b016ed804a35d61f085', 29),
+        ('table', '| Phase | Closed | One-line outcome | Evidence |', 'be272fabc2af00115ef6c5af4810b6353cc439ec19cbad825e0bc418734fb954', 29),
     ],
     'docs\\history\\TESTING_HISTORY.md': [
-        ('table', '| Gate | Status | Evidence |', 'ace6f70ca01729b2870b5d24295f8a18002bbf002a33baf6976aaa2128430219', 44),
+        ('table', '| Gate | Status | Evidence |', '907105a6db74b71afb7f4f79f8246acc7489a9232305069513fd243e52245929', 44),
     ],
 }
 
