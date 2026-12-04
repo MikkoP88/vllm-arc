@@ -1,0 +1,37 @@
+r353 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+?? results/2026-12-04-p70-r353-qwen4moe-analysis/
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 49 +++++++++++++++++++++++++++++++++++++++
+ README.md                         |  2 +-
+ docs/STATUS-arc.md                | 18 +++++++++++---
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  1 +
+ docs/history/STATUS_HISTORY.md    |  3 ++-
+ docs/history/TESTING_HISTORY.md   |  1 +
+ tools/ar/r342_bank_digests.py     |  1 +
+ tools/ar/r346_guide_digests.py    |  2 +-
+ tools/ar/r347_history_digests.py  |  7 +++---
+ tools/ar/r348_gate_wiring.py      |  6 ++---
+ 11 files changed, 79 insertions(+), 13 deletions(-)
+
+-- bank contents (names + sizes):
+       493  SHA256SUMS
+      9917  VERDICT.md
+      1241  changed_files.txt
+      4065  config_json.txt
+      2647  donor_inventory.txt
+     22583  instruments.txt
+      6205  recipe_page.txt

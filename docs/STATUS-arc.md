@@ -160,9 +160,21 @@ strictly-positive conversion tax; no kernel built) — and P6.52 closed
 the post-cert32 docs/truth arc (the ungated-drift class closed to
 zero, the owner's three-pass total-document re-sweep COMPLETE with
 per-pass defect totals 12 → 5 → 1, the corpus held by the standing
-gates and the re-runnable instruments). The arc rests: every phase
-dispositioned, no open lane — cert32 remains the certified release
-and the current state of the tree.
+gates and the re-runnable instruments). The qwen3.8-27b arc rests:
+every phase dispositioned; cert32 remains the certified release and
+the current state of the tree. P7.0 opens the second target lane
+(owner directive 2026-12-04): qwen4 support per the
+Qwen4-35B-A3B recipe — the P7.0 deep-analysis bank holds the
+verified ground truth (the recipe page, the model's own config, the
+donor inventory), the same-vllm-commit vehicle decision (no base
+move needed for the lane), and the B70 feasibility budget; the full
+P7 phase set (the reference extraction → the radiance
+shared-machinery port → the qwen4_moe wiring → build + first serve
+→ the PLE host-offload leg → the KV/indexer dtype leg → MTP k=3 →
+the validation battery → certification) is in the plan, and
+implementation proceeds start-to-end under the standing laws
+(fork-model law, the skin-law symmetry, the W14 restore discipline,
+the cert-cut precondition).
 
 ## Improvement-lane status
 

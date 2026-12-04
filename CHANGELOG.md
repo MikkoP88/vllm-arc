@@ -12,6 +12,55 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.0 — the qwen4-35b-a3b lane opens: the deep analysis + research (the verified recipe/config/donor ground truth, the same-vllm-commit vehicle decision, the B70 feasibility budget) (r353) (2026-12-04)
+
+- **r353** — the owner's second-target-model directive (Qwen/
+  Qwen4-35B-A3B per https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)
+  verified against primary sources before any adoption: the recipe
+  page captured (the `vllm/vllm-openai:qwen4` image ONLY — no tagged
+  vllm release carries qwen4_moe; nvfp4 KV + fp8 QSA-indexer cache
+  flags; MTP k=3 with `index_share_for_mtp_iteration`; 39.7 GB FP8
+  weights + 20.5 GB n-gram table host-RAM-offloaded by default; the
+  text-only mode; the GB10 fp8-KV fallback precedent for hardware
+  without NVFP4 support; no Intel GPU on the official hardware list),
+  the model's own `config.json` captured byte-exact and
+  parse-verified (Qwen4MoeForConditionalGeneration, model_type
+  qwen4_moe, 256 experts / 8 active, the PLE n-gram table at layer 2,
+  the native ViT tower, the 3x GDN : 1x QSA micro-block family the
+  fork already serves on qwen3.8-27b-fp8, 1,048,576-token context),
+  and the donor inventory regenerated (radiance's
+  `qwen4_exp/xpu` the only Intel/XPU qwen4-family tree; NO qwen4_moe
+  in ANY local donor — the only implementation anywhere is inside
+  the public qwen4 docker image); THE VEHICLE FACT: our fork and
+  radiance pin the SAME vllm core commit (`VLLM_STABLE_COMMIT`
+  `ced6857afa0e…` byte-identical in both trees), so the core our
+  certified images install already carries the qwen3_5 / qwen3_next
+  / qwen3_vl trees radiance's qwen4_exp composes from — NO vllm
+  bump, no base move, no torch/oneCCL change for the lane; the port
+  = the image's qwen4_moe core-side files (extraction-cited, P7.1)
+  + the radiance XPU override layer (the lawful shared-components
+  lane) + the lazy 3-name registration pattern extended to the
+  qwen4_moe names; the B70 feasibility budget holds at FP8 TP2
+  (weights ~19.9 GB/rank, fp8 KV ~5.1 KB/token/rank — not the
+  binding constraint — GDN state ~30 MB/seq/rank, the 20.5 GB PLE
+  to host RAM per the recipe's own default posture), with perf named
+  a P7.8 measurement, never a promise; the P7 phase set landed in
+  the plan (P7.1 the reference extraction on the rig → P7.2 the
+  shared-machinery port → P7.3 the qwen4_moe wiring → P7.4 build +
+  first serve → P7.5 the PLE host-offload → P7.6 the KV/indexer
+  dtype leg → P7.7 MTP k=3 → P7.8 the validation battery → P7.9
+  certification); law 1 amended (CLAUDE.local 1a: the qwen4_moe
+  MoE/PLE/expert-offload machinery lawful FOR THIS LANE; the
+  dense-lane prohibitions standing unchanged for qwen3.8-27b-fp8);
+  the skin-law symmetry governs every qwen4 boot (its own
+  env/templates/parsers); banked
+  `results/2026-12-04-p70-r353-qwen4moe-analysis/` (VERDICT + the
+  recipe page + the model config + the donor inventory + instruments
+  + changed-files + SHA256SUMS); the evidence-count claim sites
+  re-told in the same PR (334 evidence dirs / 305 VERDICTs of
+  record); certification unchanged — the gemma MX + LMCache
+  cert-cut precondition governs the lane's certificate.
+
 ## P6.52 — the post-cert32 close-out arc + the owner's deep docs phase: the ungated-drift class closed to zero, the KV ladders completed, the three-pass total-document re-sweep COMPLETE, the gates and instruments control-proven, the current-state sweep + the sweep-coverage closure, the reports chart/table deep audit + the index-page carrier closure + the summary bank-ward trace + the Chat-capacity mirror + the data-page measured-table trace + the config/constants closure + the bank-digest layer + the lane-prose closure with the structural-skeleton pin + the residue closure with the skeleton pin corpus-wide + the duplicate-site registry extension + the guide-corpus value-block freeze + the history-corpus value-block freeze + the tool-bytes freeze with the gate-wiring law + the invocation cross-pin + the results-corpus residue freeze + the SIGPIPE class census + the MANUAL-class triage (r308–r352) (2026-12-01…12-04)
 
 The docs/truth arc that followed the cert32 cut — no engine or image

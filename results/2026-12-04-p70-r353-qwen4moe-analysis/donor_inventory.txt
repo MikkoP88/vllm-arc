@@ -1,0 +1,68 @@
+== the donor-tree inventory (relative paths; the two local
+== donors + our base; every P7.0 claim traces to a line here) ==
+
+-- [1] qwen4-family directories in the local trees --
+[radiance (vllm-gaudi-radiance)] 1 qwen4-named entries:
+  vllm_gaudi/models/qwen4_exp
+
+[our fork (vllm-arc)] 1 qwen4-named entries:
+  results/2026-12-04-p70-r353-qwen4moe-analysis
+
+-- [2] radiance vllm_gaudi/models/qwen4_exp/xpu/ (the XPU donor) --
+         3 lines  __init__.py
+       560 lines  draft_quant.py
+      2652 lines  expert_offload.py
+        31 lines  host_view_ext.cpp
+       205 lines  hyperconnection.py
+       337 lines  indexer_qsa.py
+        15 lines  low_latency_gemm.py
+      1216 lines  model.py
+       170 lines  model_state.py
+       497 lines  mtp.py
+      1557 lines  ple_layer.py
+       665 lines  qsa.py
+       778 lines  telemetry.py
+         3 lines  ops/__init__.py
+       456 lines  ops/hc.py
+      1477 lines  ops/qsa.py
+
+-- [3] radiance vllm_gaudi/models/__init__.py -- the lazy 3-name registration (the qwen4 lane's pattern) --
+      # actually served.
+      ModelRegistry.register_model(
+          "Qwen4ExpForCausalLM",
+          "vllm_gaudi.models.qwen4_exp.xpu.model:Qwen4ExpForCausalLM")
+      ModelRegistry.register_model(
+          "Qwen4ExpForConditionalGeneration",
+          "vllm_gaudi.models.qwen4_exp.xpu.model:Qwen4ExpForConditionalGeneration")
+      ModelRegistry.register_model(
+          "Qwen4ExpMTP",
+          "vllm_gaudi.models.qwen4_exp.xpu.mtp:Qwen4ExpMTP")
+  
+
+-- [4] our fork's existing hybrid-GDN machinery (vllm_gaudi/models/qwen3_5.py) --
+  332 lines; HPU/XPU ops wired:
+    2 occurrences: hpu_causal_conv1d_fn
+    2 occurrences: hpu_chunk_gated_delta_rule
+    3 occurrences: hpu_fused_gdn_gating
+    2 occurrences: hpu_fused_recurrent_gated_delta_rule
+    5 occurrences: HPUGatedDeltaNetAttention
+
+-- [5] THE VEHICLE FACT: the vllm core pin --
+  radiance VLLM_STABLE_COMMIT = ced6857afa0ea7b2e3f0846a62e1394e90f15607
+  our fork VLLM_STABLE_COMMIT = ced6857afa0ea7b2e3f0846a62e1394e90f15607
+
+-- [6] the negative claim: qwen4_moe in NO local tree (content search of python/model files) --
+  radiance: 0 files mention qwen4_moe
+  our fork: 2 files mention qwen4_moe
+
+-- [7] radiance qwen4_exp/xpu/model.py -- the composition imports (the port shape: core trees + XPU overrides) --
+  from collections.abc import Iterable
+  from itertools import islice
+  import os
+  import torch
+  from torch import nn
+  from vllm.compilation.decorators import support_torch_compile
+  from vllm.config import VllmConfig
+  from vllm.distributed import get_pp_group
+  from vllm.model_executor.layers.fused_moe.utils import (
+
