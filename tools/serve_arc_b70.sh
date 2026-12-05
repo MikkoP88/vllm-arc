@@ -159,6 +159,24 @@
 # compile lane). The qwen38 incumbent compiles cleanly under the same
 # default -- qwen4 compile support is its own later measured rung.
 # The resolved posture renders on the ARC_SERVE_P7 compile= field.
+# r364 EXTENSION: the QSA SELECTION-path posture joins too -- UNSET on a
+# qwen4 boot exports IEXP_QSA_FUSED_TOPK=0 (the torch.topk chain), the
+# same never-inherit-the-qwen38-engine-default class: the fused kernel's
+# runtime-rank form (r363) is oracle-RED at the qwen4 indexer geometry
+# (block_topk=512 at rows=1088: knockout census short, late-rank -1-
+# block junk surviving past the fill, run-to-run nondeterministic -- the
+# probe17 miscompile signature at scale, evidence
+# /root/build/logs/r363_probe_20261205_173023), while the chain it
+# replaces is correct by construction and shape-agnostic
+# (qsa_top_k_per_row_xpu: masked_fill + torch.topk + copy_; the
+# grid-parallel expand compiled 1-2 s at qwen4 geometry in the r362
+# boot). First-serve runs the known-correct chain; the fused-kernel fix
+# is its own later measured rung (the r360 compile-lane deferral
+# pattern). UNSET on qwen38/gemma = NO export line (the engine default
+# "1" = fused, the qwen38 certified perf backbone, byte-identical). An
+# EXPLICIT ARC_QSA_FUSED value always wins on every family (1 = fused,
+# 0 = chain). The resolved posture renders on the ARC_SERVE_P7 topk=
+# field.
 #
 # Model flags are the D-champion surface for qwen3.8-27b-fp8 (rig
 # /root/serve_lmc_v133.sh, plan Appendix F): TP2, block 64, fp8 quant +
@@ -534,6 +552,37 @@ if [ "$ARC_FAMILY" = qwen4 ]; then
   if [ "$ARC_GRAPH" = 1 ]; then P7_COMPILE=graph; else P7_COMPILE=none; fi
 fi
 
+# r364 (P7.4): the QSA selection-path posture -- the skin-law symmetry
+# extended to the SELECTION path (the fourth application). UNSET on qwen4 =
+# the torch.topk chain (IEXP_QSA_FUSED_TOPK=0): the fused kernel's
+# runtime-rank form is oracle-RED at the qwen4 indexer geometry
+# (block_topk=512 at rows=1088 -- knockout census short, late-rank -1-block
+# junk surviving past the fill, run-to-run nondeterministic, the probe17
+# signature at scale; tools/ar/r363_topk_dynamic_probe.py, evidence
+# /root/build/logs/r363_probe_20261205_173023), while the chain it
+# replaces (W13I: qsa_top_k_per_row_xpu masked_fill+topk + the
+# grid-parallel expand) is correct by construction and shape-agnostic --
+# the expand compiled in 1-2 s at qwen4 geometry in the r362 boot (a
+# request-time lazy specialization is a tolerable one-off spike, unlike
+# the fused topk's minutes-long one that blew the 60 s sample_tokens RPC
+# timeout). UNSET on qwen38/gemma = NO export line: the engine default
+# ("1" = fused) is the qwen38 certified perf backbone and stays
+# byte-identical. An EXPLICIT ARC_QSA_FUSED value always wins on every
+# family (1 = fused -- the fixed-kernel re-leg override; 0 = chain).
+# The export rides the exec block (the ${...:+...;} literal-; law is
+# safe there -- the inner bash -c re-parses it; $FP8_ENV/$GRAPH_ENV
+# precedent).
+QSA_TOPK_EXPORT=""
+if [ "$ARC_FAMILY" = qwen4 ] && [ "${ARC_QSA_FUSED:-0}" != 1 ]; then
+  QSA_TOPK_EXPORT="export IEXP_QSA_FUSED_TOPK=0;"
+elif [ -n "${ARC_QSA_FUSED:-}" ]; then
+  QSA_TOPK_EXPORT="export IEXP_QSA_FUSED_TOPK=${ARC_QSA_FUSED};"
+fi
+P7_TOPK=default
+if [ "$ARC_FAMILY" = qwen4 ]; then
+  if [ "${ARC_QSA_FUSED:-0}" = 1 ]; then P7_TOPK=fused; else P7_TOPK=chain; fi
+fi
+
 XG_FLAG=""
 if [ "${VLLM_ARC_XG_COMPACT:-0}" = 1 ]; then
   XG_FLAG="--structured-outputs-config '{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}'"
@@ -747,6 +796,7 @@ ${ARC_FP8_CONT:+export ARC_FP8_CONT=${ARC_FP8_CONT};}
 ${ARC_PLE_NVME:+export VLLM_PLE_NVME_DIR=/pleoffload;}
 $LMC_ENV
 $GRAPH_ENV
+$QSA_TOPK_EXPORT
 exec /opt/venv/bin/vllm serve --model /models/target \
   --served-model-name $ARC_SERVED \
   --tensor-parallel-size 2 \
@@ -790,4 +840,7 @@ echo "ARC_SERVE_SKIN family=$ARC_FAMILY tmpl=${ARC_TEMPLATE:-<native>} rp=${ARC_
 # lines keep their byte layouts -- pull tools parse them).
 # r360: the resolved COMPILE posture joins as a trailing field (the
 # qwen4 eager boot resolves to none -- see the r360 block above).
-echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY compile=$P7_COMPILE $(date +%H:%M:%S)"
+# r364: the resolved QSA SELECTION posture joins as the trailing field
+# (chain on qwen4-unset -- the fused kernel is oracle-RED at block_topk
+# 512; default = fused on the other lanes).
+echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY compile=$P7_COMPILE topk=$P7_TOPK $(date +%H:%M:%S)"
