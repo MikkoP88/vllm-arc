@@ -20,8 +20,9 @@
 # basenames make flat staging collide; the tar preserves the tree)
 # cut from the COMMITTED bytes via git archive, plus a .md5 sidecar;
 # every remote md5 verified in a SEPARATE ssh call (the ssh-ship-race
-# law).  Refuses dirty bytes and any HEAD other than the pinned r356
-# content commit (ships exactly the landed state).
+# law).  Refuses dirty bytes and any drift of the 21 delta files
+# from the r356 content commit (a CONTENT pin, never a HEAD pin --
+# ships exactly the landed state).
 #
 # Provenance/laws: donor bytes entered per the fork-model law (r355,
 # provenance headers in-file); the overlay follows the r300 cert-build
@@ -66,9 +67,12 @@ FILES=(
 )
 
 echo "== r357 P7.4-candidate ship (the 21-file delta tarball + the build runner)"
-HEAD_SHA=$(git -C "$REPO" rev-parse HEAD)
-[ "$HEAD_SHA" = "$PINNED_SHA" ] \
-  || { echo "R357_SHIP_REFUSED (HEAD $HEAD_SHA != the pinned r356 content commit $PINNED_SHA)"; exit 1; }
+# content-pin, never HEAD-pin (the r300 law: md5/content equality of the
+# shipped files; a HEAD-sha equality would self-deadlock against every
+# later rung's squash -- the tooling PR that lands this very script
+# already moves HEAD past $PINNED_SHA while leaving these bytes intact)
+git -C "$REPO" diff --quiet "$PINNED_SHA" -- "${FILES[@]}" \
+  || { echo "R357_SHIP_REFUSED (the 21 delta files differ from the r356 content commit $PINNED_SHA)"; exit 1; }
 for f in "${FILES[@]}" tools/ar/r357_ship_p74.sh tools/ar/r357_build_p74.sh; do
   [ -f "$REPO/$f" ] || { echo "R357_SHIP_NO_FILE $f"; exit 1; }
   git -C "$REPO" diff --quiet -- "$f" \
