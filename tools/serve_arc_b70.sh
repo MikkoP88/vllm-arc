@@ -146,6 +146,15 @@
 # ARC_QUANT on a qwen4 boot resolves to checkpoint-native (the flag
 # omitted; the recipe's own serve command passes no --quantization),
 # the same never-inherit-the-qwen38-default class.
+# r360 EXTENSION: the COMPILE posture joins too -- a qwen4 EAGER boot
+# (ARC_GRAPH=0) carries mode:none (TRUE eager), because the engine
+# default (VLLM_COMPILE + inductor + aot) wraps the qwen4 text model
+# and dies boot-loud at dynamo ConstraintViolationError
+# "(input_ids.size()[0], positions.size()[1])" (the p74b re-leg proof:
+# weights load GREEN under the r358c fixes, the death purely in the
+# compile lane). The qwen38 incumbent compiles cleanly under the same
+# default -- qwen4 compile support is its own later measured rung.
+# The resolved posture renders on the ARC_SERVE_P7 compile= field.
 #
 # Model flags are the D-champion surface for qwen3.8-27b-fp8 (rig
 # /root/serve_lmc_v133.sh, plan Appendix F): TP2, block 64, fp8 quant +
@@ -473,6 +482,28 @@ if [ "$ARC_GRAPH" = 1 ]; then
   # r46t active_serve3.sh): NO torch.compile — decode-only cudagraphs only.
   COMPILATION_FLAG="--compilation-config '{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,20,25,30,35,40,45,48,50,55,60,64,65,70,75,80,85,90,95,96,100,105,110,112,115,120,125,128,130,135,140,145,150,155,160,165,170,175,180,185,190,192,195,200,205,210,215,220,224,225,230,235,240,245,250,255,256,260,265,270,275,280,285,290,295,300,305,310,315,320]}'"
 fi
+# r360 (P7.4): on a qwen4-family boot with ARC_GRAPH=0 the compilation
+# flag carries mode:none too -- TRUE eager, no torch.compile. The bare
+# ARC_GRAPH=0 posture passes NO flag, so the engine default
+# (VLLM_COMPILE + inductor + the aot path) wraps the qwen4 text model
+# -- and the p74b first-serve re-leg proved boot-loud that the trace
+# dies at torch dynamo ConstraintViolationError "(input_ids.size()[0],
+# positions.size()[1])" inside vllm/compilation/decorators.py:674
+# aot_compile (the weights load itself SUCCEEDED -- the r358c fixes
+# both proven; the death is purely the compile lane). The qwen38
+# incumbent compiles cleanly under the same default; qwen4 compile
+# support is its own later measured rung (P7.8 battery prep). The
+# skin-law symmetry extended: the qwen4 eager posture never inherits
+# the default compile any more than the qwen38 template.
+if [ "$ARC_FAMILY" = qwen4 ] && [ "$ARC_GRAPH" != 1 ]; then
+  COMPILATION_FLAG="--compilation-config '{\"mode\":\"none\"}'"
+fi
+# the resolved compile posture for the P7 posture line (trailing field,
+# prefix-parse-safe: the r358 leg gates grep "ARC_SERVE_P7 textonly=")
+P7_COMPILE=default
+if [ "$ARC_FAMILY" = qwen4 ]; then
+  if [ "$ARC_GRAPH" = 1 ]; then P7_COMPILE=graph; else P7_COMPILE=none; fi
+fi
 
 XG_FLAG=""
 if [ "${VLLM_ARC_XG_COMPACT:-0}" = 1 ]; then
@@ -719,4 +750,6 @@ echo "ARC_SERVE_KNOBS dtype=$ARC_DTYPE kvdtype=${ARC_KVDTYPE:-fp8_e4m3} attn_fa2
 echo "ARC_SERVE_SKIN family=$ARC_FAMILY tmpl=${ARC_TEMPLATE:-<native>} rp=${ARC_RPARSER:-<none>} tp=${ARC_TPARSER:-<none>} $(date +%H:%M:%S)"
 # r358: the P7 text-only posture on its own line (the launch/knobs/skin
 # lines keep their byte layouts -- pull tools parse them).
-echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY $(date +%H:%M:%S)"
+# r360: the resolved COMPILE posture joins as a trailing field (the
+# qwen4 eager boot resolves to none -- see the r360 block above).
+echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY compile=$P7_COMPILE $(date +%H:%M:%S)"

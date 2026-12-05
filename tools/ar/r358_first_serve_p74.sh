@@ -59,8 +59,31 @@
 # The leg gates fixed with it: R358_PLE_ENV now greps the SERVE.LOG
 # envs.py WARNING (the docker-exec env census probed a FRESH shell,
 # not the serve process -- the r358b gate false-fail class), and the
-# bank moves to p74_r359_firstserve_p74b (the r358 dense-RED + r358b
-# paged-RED evidence stays untouched in its own rig homes).
+# r359 re-leg banked at p74_r359_firstserve_p74b (its own RED record:
+# the r358c fixes proven live, the weights load GREEN, the compile
+# death). Each re-leg banks at its own home -- banks immutable: the
+# r358 dense-RED and r358b paged-RED evidence stay untouched at
+# p74_r358_firstserve_dense_red + p74_r358_firstserve; THIS rung
+# banks at p74_r360_firstserve.
+#
+# R360 (the compile-posture fix, serve-script-side -- the p74b image
+# bytes are UNCHANGED): the r359 re-leg proved BOTH r358c fixes live
+# -- the routed-experts weights load SUCCEEDED (the W8A16 rename gone
+# + the checkpoint-driven quant resolution; the engine config printed
+# quantization=fp8 with the CLI flag omitted) -- and then died ONE
+# LAYER DEEPER in the profile run: the bare ARC_GRAPH=0 posture passes
+# NO --compilation-config, so the engine default (VLLM_COMPILE mode 3
+# + inductor + the aot path, decorators.py:674) wrapped OUR ported
+# Qwen4ExpModel and its trace died boot-loud at dynamo
+# ConstraintViolationError "(input_ids.size()[0], positions.size()[1])"
+# (the @support_torch_compile dynamic_arg_dims marking -- the SAME
+# decorator form the official r354 reference carries; the qwen38
+# incumbent compiles cleanly under the same default). serve_arc_b70.sh
+# r360: a qwen4-family EAGER boot carries mode:none (TRUE eager -- the
+# compile lane is its own later measured rung; the certified graph
+# posture already carries mode:none). Gates: R358_COMPILE_OK boots on
+# the ARC_SERVE_P7 compile=none line (pre-launch) AND the engine's own
+# CompilationMode.NONE in serve.log (post-boot, the positive proof).
 #
 # POSTURE (the uniform boot interface, defaults = certified posture
 # unless a leg needs otherwise):
@@ -110,10 +133,11 @@
 # Gates (GATE_FAIL is a count; LEG_VERDICT GREEN = zero):
 #   R358_MANIFEST_OK     p74b_fork_sha=3b51130d + built_by=r359 (the
 #                        r358c content commit, the crutch-free model.py)
-#   R358_SERVESCRIPT_OK  the rig's serve_arc_b70.sh = the r358c build
-#                        dad4707d2182d3b392075ddafcfa5047 (the skin-law
+#   R358_SERVESCRIPT_OK  the rig's serve_arc_b70.sh = the r360 build
+#                        fe7795b89c16eaffd2e8602e183d86a1 (the skin-law
 #                        symmetry + ARC_TEXTONLY + ARC_PLE_NVME knobs
-#                        + the qwen4 checkpoint-native QUANT posture)
+#                        + the qwen4 checkpoint-native QUANT posture
+#                        + the qwen4 eager compile=none posture)
 #   R358_PLE_STORE_OK    the staged int6 store exists at exact sizes
 #                        (preflight refuse -- run the r358b staging first)
 #   R358_PLE_MOUNT/ENV   the container created WITH the /pleoffload
@@ -128,6 +152,10 @@
 #                        ARC_SERVE_LAUNCHED line (the r358c posture:
 #                        the --quantization flag omitted, the
 #                        checkpoint's own fp8 block scheme drives)
+#   R358_COMPILE_OK      boot.txt shows compile=none on the ARC_SERVE_P7
+#                        line (the r360 posture) + serve.log shows the
+#                        engine's own CompilationMode.NONE (TRUE eager,
+#                        no torch.compile wrap of the qwen4 text model)
 #   R358_BOOT_OK         health-200 + EngineCore alive + tracebacks=0
 #   R358_IDENTITY_OK     /v1/models carries the served name (the
 #                        port-8000 corpse law)
@@ -146,12 +174,13 @@
 # the full serve.log docker-cp'd to the bank dir.
 #
 # Launch (ship + launch in SEPARATE ssh calls, md5-verified ship -- the
-# r359 ship step stages this script together with the p74b build):
+# serve script + this runner ship together; the image is the r359 p74b,
+# unchanged by r360):
 #   scp tools/ar/r358_first_serve_p74.sh rig:/root/build/
 #   ssh rig: md5sum /root/build/r358_first_serve_p74.sh   # verify
-#   ssh rig: mkdir -p /root/build/p74_r359_firstserve_p74b
+#   ssh rig: mkdir -p /root/build/p74_r360_firstserve
 #   ssh rig: nohup setsid bash /root/build/r358_first_serve_p74.sh \
-#     > /root/build/p74_r359_firstserve_p74b/leg.log 2>&1 &
+#     > /root/build/p74_r360_firstserve/leg.log 2>&1 &
 # Rig address from the caller's environment (law 8: never in-tree).
 set -uo pipefail
 R=/root/build
@@ -159,9 +188,9 @@ IMG=vllm-arc:v0.30.0-b70-p74b
 CNAME=arc-p74
 MODEL=/models/qwen4-35b-a3b-fp8
 SERVED=qwen4-35b-a3b-fp8
-D=$R/p74_r359_firstserve_p74b
+D=$R/p74_r360_firstserve
 GATE_FAIL=0
-SERVE_MD5=dad4707d2182d3b392075ddafcfa5047   # the r358c build (the qwen4 checkpoint-native QUANT posture)
+SERVE_MD5=fe7795b89c16eaffd2e8602e183d86a1   # the r360 build (the qwen4 eager compile=none posture)
 PLE_DIR=/pleoffload_q4a3b
 mkdir -p "$D"
 
@@ -276,7 +305,7 @@ echo "R358_MANIFEST_OK (p74b @ 3b51130d, r359 build, crutch-free model.py)"
 
 RM=$(md5sum $R/serve_arc_b70.sh 2>/dev/null | cut -d' ' -f1)
 [ "${RM:-x}" = "$SERVE_MD5" ] \
-  || { echo "R358_SERVESCRIPT_REFUSED (rig=$RM want=$SERVE_MD5 -- the r358c skin-law + TEXTONLY + PLE-pager + checkpoint-native-QUANT build)"; exit 1; }
+  || { echo "R358_SERVESCRIPT_REFUSED (rig=$RM want=$SERVE_MD5 -- the r360 skin-law + TEXTONLY + PLE-pager + checkpoint-native-QUANT + eager-compile-none build)"; exit 1; }
 echo "R358_SERVESCRIPT_OK ($SERVE_MD5)"
 
 # ---- the staged PLE store (the r358b paged posture): refuse a missing
@@ -325,6 +354,13 @@ if grep -q "ARC_SERVE_LAUNCHED .*quant=<config-driven>" "$D/boot.txt"; then
 else
   echo "R358_QUANT: FAIL (the launch line does not show quant=<config-driven>)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
+# the r360 compile-posture gate, pre-launch half: the resolved posture
+# renders on the ARC_SERVE_P7 line (TRUE eager -- mode:none)
+if grep -q "ARC_SERVE_P7 textonly=1 compile=none" "$D/boot.txt"; then
+  echo "R358_COMPILE_OK (boot: the qwen4 eager posture, compile=none)"
+else
+  echo "R358_COMPILE: FAIL (the ARC_SERVE_P7 line does not show compile=none -- the engine default would torch.compile the qwen4 text model)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
 
 # ---- boot wait ----
 if boot_wait "firstserve"; then
@@ -339,6 +375,15 @@ if curl -sf -m 10 http://127.0.0.1:8000/v1/models | grep -q "$SERVED"; then
 else
   echo "R358_IDENTITY: FAIL (no served name on /v1/models)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
+
+# ---- the r360 compile-posture gate, post-boot half: the engine's own
+# CompilationMode.NONE in serve.log (the positive proof the mode:none
+# flag took; the r359 RED printed <CompilationMode.VLLM_COMPILE: 3> and
+# died in dynamo aot_compile) ----
+CNONE=$(gcount "CompilationMode.NONE")
+[ "${CNONE:-0}" -ge 1 ] \
+  || { echo "R358_COMPILE: FAIL (no CompilationMode.NONE in serve.log -- the mode:none flag did not take)"; GATE_FAIL=$((GATE_FAIL+1)); }
+[ "${CNONE:-0}" -ge 1 ] && echo "R358_COMPILE_OK (serve.log: CompilationMode.NONE -- TRUE eager, no torch.compile)"
 
 # ---- the IEXP_* census (expect ZERO lines: the tree's own defaults)
 # + the VLLM_PLE_* container-config census (BANKED, no gate -- the
