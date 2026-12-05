@@ -174,7 +174,17 @@ shared-machinery port → the qwen4_moe wiring → build + first serve
 the validation battery → certification) is in the plan, and
 implementation proceeds start-to-end under the standing laws
 (fork-model law, the skin-law symmetry, the W14 restore discipline,
-the cert-cut precondition).
+the cert-cut precondition). P7.1 is COMPLETE (r354): the reference
+extraction bank holds the decisive mechanism — there is no
+qwen4_moe implementation anywhere, the recipe's image serves the
+released model through the qwen4_exp family via a registry alias
+plus a config-loader adapter (both extracted byte-exact with
+provenance), our core already carries the full qwen4_exp package
+missing only those two wiring deltas, the released FP8 checkpoint
+is staged and sha256-verified on the rig (57G, 35/35 LFS + 20/20
+non-LFS), and the core's own Qwen4ExpConfig parses the released
+config completely — no transformers bump. The next rung is P7.2
+(the radiance shared-machinery port).
 
 ## Improvement-lane status
 
