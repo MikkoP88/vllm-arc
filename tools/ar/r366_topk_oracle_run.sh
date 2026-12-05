@@ -63,7 +63,7 @@ docker run --rm --privileged --device /dev/dri -v /dev/dri:/dev/dri \
   "$IMG" -c 'timeout 870 /opt/venv/bin/python3 /probe.py' \
   > "$EV/probe.out" 2>&1
 RC=$?
-grep -E "^R366_(ENV|LOAD|FORM_OK|FORM_FAIL|RUNNER_BEGIN|COMPILE|KNOCKOUT_OK|CELL_OK|DET_OK|DET_DIFF|FRESH_OK|MISMATCH|CTX|UNWRITTEN|GUARD|FAIL|ORACLE_VERDICT)" "$EV/probe.out" || true
+grep -E "^R366_(ENV|LOAD|FORM_OK|FORM_FAIL|RUNNER_BEGIN|COMPILE|KNOCKOUT_OK|CELL_OK|DET_OK|DET_DIFF|FRESH_OK|TIE_CENSUS|TIE_BENIGN|MISMATCH|CTX|UNWRITTEN|GUARD|FAIL|ORACLE_VERDICT)" "$EV/probe.out" || true
 echo "R366_PROBE_RC=$RC evidence=$EV/probe.out"
 if [ "$RC" = "0" ]; then
   echo "R366_RUNNER_VERDICT GREEN (the r366 fix proven at prefill grid scale)"
