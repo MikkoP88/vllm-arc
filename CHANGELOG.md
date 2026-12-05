@@ -12,6 +12,51 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.1 — the qwen4 reference extraction: the naming mechanism resolved, the checkpoint staged + verified, the config parse proven (r354) (2026-12-05)
+
+- **r354** — every P7.1 question closed by measurement on the rig
+  (read-only; the qwen4 image's server never ran — pull-and-extract
+  only): the image (`vllm/vllm-openai:qwen4`, digest
+  `sha256:63a160daa7b2…`) extracted (121 files, 0 of 116 qwen4
+  members missing) revealing **there is NO qwen4_moe implementation
+  anywhere, including the image** — it serves Qwen4-35B-A3B through
+  the **qwen4_exp family** via two upstream mechanisms extracted
+  byte-exact: the registry alias (`registry.py:646-648`,
+  `"Qwen4MoeForConditionalGeneration"` →
+  `("vllm.models.qwen4_exp", "Qwen4ExpForConditionalGeneration")`)
+  and the config-loader adapter (`config.py:444-455`, the
+  `model_type=="qwen4_moe"` branch — "Temporary adapter until
+  Transformers supports qwen4_moe configs" — rewriting model_type →
+  `qwen4_exp` plus the nested text/vision sub-configs); OUR core
+  (ced6857, the W14 install) already carries the full
+  `vllm/models/qwen4_exp` package (amd/, common/, nvidia/, the three
+  registry names, its own configs module) missing only those two
+  wiring deltas; the released FP8 checkpoint staged at
+  `/models/qwen4-35b-a3b-fp8` (57G, 55 files — never tracked; the
+  authoritative HF sha256 manifest banked) and **verified 35/35
+  LFS sha256 + 20/20 non-LFS size, zero mismatches**; and the
+  delta-4 config question CLOSED EARLY — the released config.json
+  piped through the adapter's exact rewrite parses COMPLETELY in the
+  core's own `Qwen4ExpConfig` (all fields present: 40 layers,
+  256/8 experts, `ple_layer_ids [2]`, `indexer_budget` 2048, the
+  mtp block, the nested configs) — **no transformers bump** (the
+  image's 5.24.1 is not needed; the vendor dispatch raises
+  NotImplementedError on XPU, the exact radiance-override surface).
+  The P7.3 port delta list is now exact: the registry alias + the
+  config adapter (importing from the core's own configs module) +
+  the radiance XPU tree (P7.2). Seven honest harness-defect records
+  (all caught by their own LOUD fails: the two-pass tar -T
+  extraction form; the wget -P basename trap; the ~380 KB/s
+  single-stream rate fixed by 8 parallel workers; the
+  double-prefix completeness check; the lfs.oid field name; the
+  plugin-banner path pollution; the md5sum format diff). Banked
+  `results/2026-12-05-p71-r354-qwen4-reference-extraction/`
+  (VERDICT + the findings + the config-parse close + the
+  verification evidence + the preflight + the extraction census +
+  the instruments + the 816K extraction-cited reference tarball);
+  the evidence-count claim sites re-told in the same PR (335
+  evidence dirs / 306 VERDICTs of record).
+
 ## P7.0 — the qwen4-35b-a3b lane opens: the deep analysis + research (the verified recipe/config/donor ground truth, the same-vllm-commit vehicle decision, the B70 feasibility budget) (r353) (2026-12-04)
 
 - **r353** — the owner's second-target-model directive (Qwen/

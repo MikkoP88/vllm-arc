@@ -1,0 +1,106 @@
+# P7.1 decisive findings -- captured 2026-12-04T22:10:24Z
+# source: vllm/vllm-openai:qwen4 (image digest: "vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286")
+
+== 1. THE REGISTRY ALIAS (image vllm/model_executor/models/registry.py) ==
+646:    "Qwen4MoeForConditionalGeneration": (
+647-        "vllm.models.qwen4_exp",
+648-        "Qwen4ExpForConditionalGeneration",
+649-    ),
+
+== 2. THE CONFIG-LOADER qwen4_moe ADAPTER (image vllm/transformers_utils/config.py) ==
+442-            kwargs.setdefault("name_or_path", str(model))
+443-            config = Gemma4TextConfig.from_dict(config_dict, **kwargs)
+444:        elif model_type == "qwen4_moe":
+445-            from transformers import Qwen4ExpConfig
+446-
+447-            # Temporary adapter until Transformers supports qwen4_moe configs.
+448-            for section in ("text", "vision"):
+449-                if f"{section}_config" in config_dict:
+450-                    config_dict[f"{section}_config"]["model_type"] = (
+451-                        f"qwen4_exp_{section}"
+452-                    )
+453-            config_dict["model_type"] = "qwen4_exp"
+454-            kwargs.setdefault("name_or_path", str(model))
+455-            config = Qwen4ExpConfig.from_dict(config_dict, **kwargs)
+456-        elif model_type in _THINKER_MODEL_TYPES and "thinker_config" in config_dict:
+457-            thinker_config = config_dict.pop("thinker_config")
+458-            kwargs.setdefault("name_or_path", str(model))
+
+== 3. THE VENDOR DISPATCH (image vllm/models/qwen4_exp/__init__.py) ==
+        "Qwen4ExpForConditionalGeneration",
+        "Qwen4ExpMTP",
+    }:
+        from vllm.platforms import current_platform
+
+        if current_platform.is_xpu() or current_platform.is_tpu():
+            raise NotImplementedError("Qwen4Exp currently supports CUDA and ROCm only")
+        if current_platform.is_rocm():
+            from .amd.model import (
+                Qwen4ExpForCausalLM,
+                Qwen4ExpForConditionalGeneration,
+            )
+            from .amd.mtp import Qwen4ExpMTP
+        else:
+            from .nvidia.model import (
+                Qwen4ExpForCausalLM,
+                Qwen4ExpForConditionalGeneration,
+            )
+            from .nvidia.mtp import Qwen4ExpMTP
+
+        return {
+
+== 4. THE QAT NVFP4 ARCHITECTURE GATE (image nvidia/qsa.py) ==
+746-                and speculative_config is not None
+747-                and speculative_config.target_model_config is not None
+748-            ):
+749-                architecture = speculative_config.target_model_config.architecture
+750:            if architecture != "Qwen4MoeForConditionalGeneration":
+751-                raise NotImplementedError(
+752:                    "QSA QAT NVFP4 KV cache requires Qwen4MoeForConditionalGeneration"
+753-                )
+754-        if cache_config.cache_dtype not in (
+
+== 5. VERSION PINS (image dist-info METADATA) ==
+vllm-0.1.dev26393+gf247de72b: Version: 0.1.dev26393+gf247de72b
+transformers-5.24.1: Version: 5.24.1
+torch-2.14.0+cu132: Version: 2.14.0+cu132
+triton-3.8.0: Version: 3.8.0
+tokenspeed_triton-3.9.10.post20261028: Version: 3.9.10.post20261028
+
+== 6. CORE-vs-IMAGE qwen4 registry delta (W14 core 0.30.0 = ced6857) ==
+core registry Qwen4 entries (W14 install):
+114:    "Qwen4ExpForCausalLM": (
+116:        "Qwen4ExpForCausalLM",
+602:    "Qwen4ExpForConditionalGeneration": (
+604:        "Qwen4ExpForConditionalGeneration",
+697:    "Qwen4ExpMTP": ("vllm.models.qwen4_exp", "Qwen4ExpMTP"),
+core qwen4_moe string hits (W14 install): ZERO (grep verified)
+core qwen4_exp package (W14 install):
+__init__.py
+__pycache__
+amd
+common
+config.py
+nvidia
+core vllm transformers pin: 5.16.1
+
+== 7. THE P7.3 PORT DELTA LIST (the design outcome) ==
+delta 1: registry alias -- add "Qwen4MoeForConditionalGeneration" -> the
+         fork's XPU class (image registry.py:646-648 provenance)
+delta 2: config-loader adapter -- the model_type=="qwen4_moe" branch
+         (image config.py:442-455) rewriting model_type to qwen4_exp +
+         the nested text/vision sub-config model_types, then
+         Qwen4ExpConfig.from_dict; in OUR vehicle the class import
+         comes from vllm.transformers_utils.configs.qwen4_exp (the
+         core's own registry map at configs/__init__.py:101-103),
+         NOT from transformers (5.16.1 predates qwen4_exp)
+delta 3: the XPU implementation itself -- radiance qwen4_exp/xpu
+         (the P7.2 port), registered over the three Qwen4Exp names
+         per radiance's register_model pattern + the alias from delta 1
+delta 4: version gap -- the image's Qwen4ExpConfig comes from its
+         transformers 5.24.1; our vehicle (transformers 5.16.1) uses
+         the core's own configs module; the config fields the
+         released checkpoint needs (ple/indexer/vision/mtp blocks)
+         must exist in the core's Qwen4ExpConfig -- verified at the
+         P7.4 first boot (config parse against the staged
+         config.json, never assumed)

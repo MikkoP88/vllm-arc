@@ -1,0 +1,28 @@
+# P7.1 rig preflight -- captured 2026-12-05T02:00:24Z
+
+== host RAM (GB) ==
+               total        used        free      shared  buff/cache   available
+Mem:             377          97           8           0         274         279
+
+== disk (/, /models) ==
+/dev/mapper/ubuntu--vg-ubuntu--lv  2.9T  2.5T  289G  90% /
+/dev/mapper/ubuntu--vg-ubuntu--lv  2.9T  2.5T  289G  90% /
+
+== W14 incumbent ==
+radiance-test | Up 3 days | vllm-gaudi-radiance:v0.30.0
+vxk-arc3-builder | Up 2 weeks | intel/omix:0.2.0-devel-ubuntu24.04
+litellm-proxy | Up 2 weeks | litellm-cc:pinned-20260920
+W14 /v1/models: HTTP 200
+{"object":"list","data":[{"id":"qwen3.8-flashnext","object":"model","created":1796436024,"owned_by":"vllm","root":"/models/target","parent":null,"max_model_len":32768,"permission":[{"id":"modelperm-b7
+
+== the qwen4 image on the rig ==
+vllm/vllm-openai:qwen4 35GB
+digest: "vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+== the staged checkpoint ==
+57G	/models/qwen4-35b-a3b-fp8
+files: 55
+
+== HF repo inventory (API, captured 2026-12-04) ==
+repo: Qwen/Qwen4-35B-A3B-FP8 | gated: False | 55 files
+33 shards; PLE n-gram table carried inside the shards
