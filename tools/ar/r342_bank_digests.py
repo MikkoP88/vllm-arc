@@ -571,6 +571,7 @@ results/2026-12-05-p71-r354-qwen4-reference-extraction|0b2a1e836cd924ca57f8ed37d
 results/2026-12-05-p72-r355-qwen4-radiance-port|8e579aded37d72e564e38863487151a092447ac1bc08e753474ff0b034b10d03|1
 results/2026-12-05-p73-r356-qwen4-moe-wiring|2ec4aafdb78a6830e380bf0f608e30df31dafba2e05721880ba244703ab0df7c|1
 results/2026-12-05-p74-r364-firstserve-green|871641b54e993f406d7937e02a76da950c03de8ed6d37b44a5baaa550d33db4b|1
+results/2026-12-06-p74-r367-fusedtopk-green|673428a6a6f1a54b322ac1a6a12d9eecd5d378e81768b7499f01f788dae68886|1
 results/2026-12-06-r366-residue-freeze|0c1a0075b5cd1bdd5441bb47d84efa6a40c0e2e443113d7407e23479bcbf9fab|1
 """
 
@@ -1255,6 +1256,7 @@ results/REDACTION-2026-12-01-r301-battery.md|27f320171dbd878514c514f197c9148d9f0
 results/REDACTION-2026-12-01-r303-census.md|2bcf136b0ea3b37646a6ba3542c147262cb0a2242d0fa0af41dce66986f37043
 results/REDACTION-2026-12-03-r342.md|0986020636c5391b92ca1a9d53a015d4629ca6b52da0fac7f6a8577f77320331
 results/REDACTION-2026-12-05-p74.md|b7540ac5ea30075be8a7f32ba26b1fda2dc1acb4f88762180010958fb19ed755
+results/REDACTION-2026-12-06-p74.md|492dafc3e328ea70f1004fb3a544a7d34e9970c2456fb76691525c8e72318850
 """
 
 # r350: the unpinned pre-convention non-VERDICT working dirs (the C

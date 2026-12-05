@@ -12,6 +12,99 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.4b — the fused-topk kernel rung GREEN: the r365 differential names both defects, the r366 fix restructures the rank axis + adds the knockout barrier, the r366b oracle proves the fixed kernel bit-exact at prefill grid scale (the 3 residual mismatches = the benign tie-order class), and the r367 re-leg takes the FIXED kernel live in the engine — three real generations through the fused path, the perf backbone restored (r365–r367) (2026-12-06)
+
+- **r365** — the fused-kernel scale-differential probe
+  (`tools/ar/r365_topk_scale_differential_probe.py` +
+  `r365_topk_differential_run.sh`) convicted the r363-cized runtime-rank
+  kernel precisely: variant A (the shipped kernel) ran the -inf knockout
+  census SHORT at every rows≥64-class cell (probabilistic,
+  grid-pressure-scaled: rows512 15 short, rows1088 150,
+  bt512/bt128/bt32 138/52/29), variant E (the `tl.debug_barrier()`
+  after each knockout store) turned the census EXACT at every cell and
+  scale — defect 6a is a store-visibility loss, not an algorithm
+  error — and variant B (the pre-r363 static-512 baseline) failed the
+  SAME cells, proving the knockout-in-scratch design itself unsafe at
+  scale (defect 6b needs the restructure, not a rollback; both
+  defects OLDER than the r363 dynamic-rank conversion). The run also
+  exposed the r365 det-leg probe artifact (two DIFFERENT seeds
+  compared — three kernel binaries printed byte-identical tuples),
+  corrected by the r366 oracle's same-input design.
+- **r366** — the fix + the oracle + the honest gate repair. The fix
+  (`vllm_gaudi/xpu/qwen4/ops/qsa.py`): the rank axis restructured
+  into three DISJOINT out regions — selected ranks write real block
+  values, EXHAUSTED ranks keep the -1 marker store (the reference's
+  own `ranks < cb AND ranks < vis` invalid class: final chain bytes at
+  lanes strictly below ec, never touched by tail or fill — skipping
+  them would leave unwritten lanes, the D-variant sentinel defect),
+  only the k ≥ cb lanes skip (covered exactly by the tail + the fill)
+  — every out lane written exactly once, no out-store ordering left to
+  lose (defect 6b); `tl.debug_barrier()` after the knockout store
+  inside the block≥0 scalar guard, uniform per program, legal
+  placement (defect 6a). The oracle
+  (`tools/ar/r366_topk_scale_oracle.py` + `r366_topk_oracle_run.sh`,
+  the FORM gate on indentation-anchored call forms) ran run 1: BOTH
+  r365 convictions CLOSED — census exact at every cell and scale
+  (prefill1088 430977/430977, rows1088 440504/440504, bt512
+  463407/463407), zero unwritten, zero guard violations, the
+  fill-region junk gone, same-input determinism byte-identical,
+  fresh-input green, compile ≤ 13.97 s (the r362 minutes class stays
+  closed), 22/25 cell-checks bit-exact with 3 residuals all one
+  signature: adjacent-rank block swaps. The same increment repaired
+  the r364 close-out's uncovered `results/REDACTION-2026-12-05-p74.md`
+  byte (caught by check_currency) per the r350 residue convention —
+  pinned into `FROZEN_RESIDUE`, the chained r348 re-freezes, the
+  mini-bank `results/2026-12-06-r366-residue-freeze/` born complete,
+  and the honest record written into its VERDICT (the note was created
+  at pull time, untracked when the r342 verify leg ran, staged after
+  the last verify — the bankchain one-shot guard then refused the
+  re-run).
+- **r366b** — the tie triage. The premise proven on the rig
+  (`r366_tie_premise.py`, a CPU-only throwaway container, captured in
+  the bank): the swapped pairs carry BIT-EQUAL scores — bt128 row 172
+  cols 3645/6466 both 3.940089225769043, bt16 row 1002 cols 1535/4389
+  both 3.999725818634033 — and the in-window tie-pair census (bt512
+  64, prefill1088 83, bt128 15, bt16 4, bt32 5) showed the law: the
+  device torch.topk orders in-window ties lowest-index-first at k=512
+  (the qwen4 production geometry FULLY bit-exact) but its small-k sort
+  network flips tied pairs — an implementation-structural order,
+  unmatchable by the kernel's deterministic lowest-index-first scan
+  and semantically benign (set-equal selection, element-wise
+  bit-equal values, unobservable downstream). The oracle gained the
+  TIE TRIAGE (a mismatch is benign ONLY when every differing lane's
+  kernel/ref blocks carry bit-equal pristine scores — proven per-row
+  from the recorded pristine bytes, never assumed; anything else
+  stays a hard failure) + the TIE_CENSUS capture + the tie_benign_rows
+  verdict field; the qsa.py docstring records the law. Oracle run 2:
+  `R366_ORACLE_VERDICT GREEN fail_count=0 tie_benign_rows=8` (24x
+  CELL_OK, census exact everywhere, DET_OK x2, FRESH_OK, compile max
+  13.88 s).
+- **r367** — the p74c re-cut + the fused-topk re-leg GREEN
+  (`R367_FUSEDTOPK_VERDICT GREEN GATE_FAIL=0`, banked
+  `results/2026-12-06-p74-r367-fusedtopk-green/`). ops/qsa.py is
+  baked into p74b and `git diff 3b51130d..0c1d9347 -- vllm_gaudi/`
+  names exactly ONE file, so the candidate re-cut is a 1-file overlay:
+  `vllm-arc:v0.30.0-b70-p74c` = p74b + the qsa.py overlay of the
+  `0c1d9347` content commit (the r367 ship/build pair — content-pin,
+  FORM preflights over the pinned/staged/installed bytes, the
+  in-image assert proving the fix FORM live in the installed kernel +
+  the inherited registration/adapter chain, the manifest parent pin).
+  The re-leg is the r364 leg with the ONE selection knob inverted:
+  `ARC_QSA_FUSED=1` explicit (the UNCHANGED r364 serve build's
+  override), `topk=fused` on the ARC_SERVE_P7 line, and the
+  fused-kernel name count ≥ 1 (the path TAKEN — the r364 gate
+  inverted) — GREEN on every posture gate (skin/quant/compile/dtype/
+  PLE/boot/identity/text/khealth/W14-restore) with THREE coherent
+  PROMPT_OK generations THROUGH the fused path (262/198/291 tok, zero
+  NaN logprobs, Paris answered), the engine's own jit_monitor line
+  proving `_qsa_topk_expand_kernel` compiled ONCE at the first real
+  generation and absorbed by the request (the r362 minutes-long class
+  stays closed), zero kernel faults, the W14 incumbent restored
+  healthy by the trap. The perf backbone the torch chain replaced is
+  restored; the qwen38 certified posture is byte-identical (the fused
+  kernel remains the engine default there). NEXT: P7.5 — the PLE
+  host-offload leg.
+
 ## P7.4 — the build + first serve GREEN: Qwen4-35B-A3B generates on dual Arc Pro B70 TP2 after the five-RED defect chain, first-serve correctness on the torch selection chain with the fused-topk kernel deferred to its own measured rung (r364) (2026-12-05)
 
 - **r364** — the P7.4 first serve is GREEN
