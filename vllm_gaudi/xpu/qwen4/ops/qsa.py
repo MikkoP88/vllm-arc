@@ -156,6 +156,26 @@ def _qsa_topk_expand_kernel(
     torch.topk reference by tools/ar/r366 (the W13I drop-in law, now
     at prefill grid scale: rows 64/256/512/1088, bt 512/128/32/16,
     edge cells, same-input re-runs).
+
+    TIE ORDER (r366b finding, 2026-12-06): the oracle's residual
+    divergence class is BIT-EQUAL scores.  torch.rand draws ~2
+    collision pairs per 8192-column row (24-bit mantissa), and when a
+    tied pair lands inside the top-K window the device torch.topk's
+    small-k sort network can order it HIGHER-index-first (measured:
+    bt128 row 172 cols 3645/6466 both 3.940089225769043, bt16 row 1002
+    cols 1535/4389 both 3.999725818634033) while this kernel's scan is
+    always lowest-index-first (the strict '>' law).  The selection is
+    set-equal either way and the value sequence element-wise
+    bit-equal -- only the tied pair's order differs, unobservable
+    downstream (the consumer gathers the selected block set; the
+    chain's own tie order is implementation-defined and moves with
+    torch builds).  At the qwen4 indexer geometry (block_topk 512) the
+    device topk orders every tie lowest-index-first too -- 64+83
+    in-window tie pairs at bt512/prefill1088 with ZERO divergences --
+    so the production drop-in is fully bit-exact there; the r366b
+    oracle re-proves the small-k cells under the tie triage (every
+    differing lane's kernel/ref blocks must carry bit-equal pristine
+    scores, else a hard failure).
     """
     row = tl.program_id(0)
     visible = tl.load(visible_blocks_ptr + row)

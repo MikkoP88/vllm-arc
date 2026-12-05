@@ -34,7 +34,15 @@
 #             exhaustion-skip -- defect 6b).
 #   ORACLE -- bit-exact vs the pristine-clone torch.topk reference
 #             (the kernel poisons its input scratch in place -- the
-#             r363c pristine-clone law).
+#             r363c pristine-clone law), with the r366b TIE TRIAGE on
+#             mismatch: a differing lane whose kernel/ref blocks carry
+#             BIT-EQUAL pristine scores is a benign tie-order
+#             divergence (the device topk's small-k sort network
+#             sometimes orders tied pairs higher-index-first; the
+#             kernel's scan is always lowest-index-first; the selection
+#             is set-equal either way) -- anything else is a hard
+#             failure.  R366_TIE_CENSUS prints each cell's in-window
+#             tie-pair count for the record.
 #   DET    -- SAME-INPUT re-runs byte-identical: the re-run launches on
 #             a fresh clone of the PRISTINE buffer (the kernel's own
 #             in-place knockout would otherwise feed the re-run a
@@ -73,6 +81,7 @@ INT32 = torch.int32
 SENT = -31337   # unwritten-lane sentinel
 GUARD = -31338  # the row after the out slice
 FAIL = 0
+TIE_ROWS = 0    # rows classified benign tie-order divergence (r366b)
 
 
 def fail(msg):
@@ -224,6 +233,17 @@ def check_pass(name, out, out_big, logits, pristine, vis, qpos, sl, t2r,
              f"(defect 6a regression)")
     else:
         print(f"R366_KNOCKOUT_OK {name} {poison}/{expected}")
+    # the in-window tie census (context for the triage below): adjacent
+    # bit-equal pairs in the top-bt windows of the masked pristine rows
+    # (order-independent -- equal values sit adjacent under any order)
+    masked = pristine.clone()
+    colidx = torch.arange(pristine.shape[1],
+                          device=pristine.device).unsqueeze(0)
+    masked[colidx >= cvis.unsqueeze(1)] = float("-inf")
+    kk = min(ttopk // cr, pristine.shape[1])
+    tvals = torch.topk(masked, kk, dim=1).values
+    npairs = int((tvals[:, :-1] == tvals[:, 1:]).sum().item())
+    print(f"R366_TIE_CENSUS {name} in_window_pairs={npairs}")
     if not bool(out_big[-1].eq(GUARD).all().item()):
         bad = (out_big[-1] != GUARD).nonzero()[0].item()
         fail(f"GUARD {name}: wrote past OUTPUT_WIDTH at {bad}")
@@ -236,15 +256,58 @@ def check_pass(name, out, out_big, logits, pristine, vis, qpos, sl, t2r,
     ref = reference(pristine, vis, qpos, sl, t2r, ttopk, cr)
     ok = torch.equal(out, ref)
     if not ok:
-        badrows = (out != ref).any(dim=1).nonzero()
-        bad = int(badrows[0].item())
-        triples, ndiff = diff_cols(out[bad], ref[bad])
-        print(f"R366_MISMATCH {name} bad_rows={badrows.shape[0]} "
-              f"diff_cols={ndiff} first={triples}")
-        print(f"R366_CTX {name} row={bad} vis={int(cvis[bad])} "
-              f"qp={int(cqp[bad])} cb={int(ccb[bad])} ec={int(cec[bad])} "
-              f"tc={int(ctc[bad])}")
-        fail(f"ORACLE {name}: not bit-exact vs pristine reference")
+        # TIE TRIAGE (r366b): torch.rand draws ~2 bit-equal collision
+        # pairs per 8192-column row (24-bit mantissa), and when a tied
+        # pair lands inside the top-K window the device torch.topk's
+        # small-k sort network can order it HIGHER-index-first (measured
+        # r366 run 1: bt128 row 172 cols 3645/6466 both
+        # 3.940089225769043, bt16 row 1002 cols 1535/4389 both
+        # 3.999725818634033) while the kernel's deterministic scan is
+        # always lowest-index-first -- and at k=512 the device topk
+        # orders every tie lowest-index-first too (64+83 in-window
+        # pairs at bt512/prefill1088, zero divergences), so the
+        # production qwen4 geometry is fully bit-exact.  A mismatch is
+        # a BENIGN tie-order divergence iff every differing lane's
+        # kernel block and the ref's block AT THE SAME LANE carry
+        # BIT-EQUAL pristine scores (set-equal selection, element-wise
+        # bit-equal value sequence -- only the tied pair's order
+        # differs, unobservable downstream where the consumer gathers
+        # the selected block set); anything else is a hard failure.
+        pr = pristine
+        badrows = (out != ref).any(dim=1).nonzero().flatten().tolist()
+        tie_rows, hard_rows = [], []
+        for r in badrows:
+            difcols = (out[r] != ref[r]).nonzero().flatten().tolist()
+            all_tie = True
+            for c in difcols:
+                kv = int(out[r, c])
+                rv = int(ref[r, c])
+                bk, br = kv // cr, rv // cr
+                if (kv < 0 or rv < 0 or bk >= pr.shape[1]
+                        or br >= pr.shape[1]
+                        or not bool(pr[r, bk] == pr[r, br])):
+                    all_tie = False
+                    break
+            (tie_rows if all_tie else hard_rows).append(r)
+        if hard_rows:
+            bad = hard_rows[0]
+            triples, ndiff = diff_cols(out[bad], ref[bad])
+            print(f"R366_MISMATCH {name} bad_rows={len(badrows)} "
+                  f"hard_rows={len(hard_rows)} diff_cols={ndiff} "
+                  f"first={triples}")
+            print(f"R366_CTX {name} row={bad} vis={int(cvis[bad])} "
+                  f"qp={int(cqp[bad])} cb={int(ccb[bad])} "
+                  f"ec={int(cec[bad])} tc={int(ctc[bad])}")
+            fail(f"ORACLE {name}: {len(hard_rows)} rows fail the tie "
+                 f"triage -- a real selection defect, not a tie-order "
+                 f"divergence")
+        else:
+            global TIE_ROWS
+            TIE_ROWS += len(tie_rows)
+            print(f"R366_TIE_BENIGN {name} tie_rows={len(tie_rows)} "
+                  f"(every differing lane's kernel/ref blocks carry "
+                  f"bit-equal pristine scores -- set-equal, "
+                  f"value-sequence-equal, order-of-tied-pair only)")
     else:
         print(f"R366_CELL_OK {name}")
     return ok
@@ -380,7 +443,7 @@ def main() -> int:
             print("R366_FRESH_OK (different inputs -> different outputs)")
 
     print(f"R366_ORACLE_VERDICT {'GREEN' if FAIL == 0 else 'RED'} "
-          f"fail_count={FAIL}")
+          f"fail_count={FAIL} tie_benign_rows={TIE_ROWS}")
     return 0 if FAIL == 0 else 1
 
 
