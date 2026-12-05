@@ -1,0 +1,25 @@
+ok   register_model() defined exactly once
+ok   exactly 4 ModelRegistry.register_model calls in register_model()
+ok   the 4 (name, lazy path) pairs byte-exact as designed
+ok   the alias name is among them
+ok   the adapter apply() called from register_model()
+ok   the patches import present
+    registrations: Qwen4ExpForCausalLM -> vllm_gaudi.xpu.qwen4.model:Qwen4ExpForCausalLM; Qwen4ExpForConditionalGeneration -> vllm_gaudi.xpu.qwen4.model:Qwen4ExpForConditionalGeneration; Qwen4ExpMTP -> vllm_gaudi.xpu.qwen4.mtp:Qwen4ExpMTP; Qwen4MoeForConditionalGeneration -> vllm_gaudi.xpu.qwen4.model:Qwen4ExpForConditionalGeneration
+ok   _register_hpu_overrides() exists for comparison
+ok   the XPU wiring NOT inside _register_hpu_overrides
+ok   zero module-level imports beyond __future__
+ok   apply() defined exactly once
+ok   apply() inserts into the core _CONFIG_REGISTRY
+ok   apply() early-returns when already registered (idempotent)
+ok   from_dict delegates to the core's own Qwen4ExpConfig
+ok   the nested text/vision rewrite byte-exact
+ok   top-level model_type rewrite to "qwen4_exp"
+ok   architectures never touched by the adapter
+ok   adapter class model_type is qwen4_moe
+ok   adapter subclasses the core's Qwen4ExpConfig
+ok   no module-level vllm/vllm_gaudi import (all in apply())
+ok   port model.py defines Qwen4ExpForCausalLM
+ok   port model.py defines Qwen4ExpForConditionalGeneration
+ok   port mtp.py defines Qwen4ExpMTP
+ok   py_compile clean: both files byte-compile
+STATIC_WIRING_CHECK_OK

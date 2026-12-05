@@ -102,8 +102,38 @@ def register_model():
 
     if _HPU_AVAILABLE:
         _register_hpu_overrides()
-    # No XPU model overrides at this layer: the target model
-    # (qwen3.8-27b-fp8, Qwen3_5 hybrid family) is served by core's own
-    # implementation on XPU, radiance-leg-B-proven on the 0.30 stack.
-    # Arc-specific registrations (MTP drafter head, attention wiring) enter
-    # through vllm_gaudi/xpu/ when they land.
+
+    # Qwen4Exp on Intel GPUs (XPU). Core vLLM ships CUDA and ROCm vendor
+    # branches for this family only; its package __getattr__ raises
+    # NotImplementedError on XPU. Override the three architecture names
+    # with this fork's XPU implementations (P7.2, radiance's
+    # register_model pattern; the registrations are lazy "module:class"
+    # paths, so nothing is imported until the architecture is served).
+    ModelRegistry.register_model(
+        "Qwen4ExpForCausalLM",
+        "vllm_gaudi.xpu.qwen4.model:Qwen4ExpForCausalLM")
+    ModelRegistry.register_model(
+        "Qwen4ExpForConditionalGeneration",
+        "vllm_gaudi.xpu.qwen4.model:Qwen4ExpForConditionalGeneration")
+    ModelRegistry.register_model(
+        "Qwen4ExpMTP",
+        "vllm_gaudi.xpu.qwen4.mtp:Qwen4ExpMTP")
+    # The released Qwen4-35B-A3B checkpoint names this architecture; the
+    # recipe image aliases it to the same qwen4_exp implementation
+    # (image registry.py:646-648) -- here it resolves to this fork's XPU
+    # class. The adapter rewrites model_type, never architectures, so the
+    # checkpoint's own name stays the dispatch key.
+    ModelRegistry.register_model(
+        "Qwen4MoeForConditionalGeneration",
+        "vllm_gaudi.xpu.qwen4.model:Qwen4ExpForConditionalGeneration")
+
+    # The qwen4_moe config adapter (P7.3 delta 2): the recipe image
+    # carries it as an elif in its config loader ("Temporary adapter
+    # until Transformers supports qwen4_moe configs"); our core already
+    # ships Qwen4ExpConfig, so this lands the same rewrite as a config
+    # class the core's own _CONFIG_REGISTRY flow picks up. Applies in
+    # every process register_model() reaches, including vLLM's
+    # model-inspection subprocess (the pixtral precedent above).
+    from vllm_gaudi.xpu.patches import qwen4_moe_config  # noqa: F401
+
+    qwen4_moe_config.apply()

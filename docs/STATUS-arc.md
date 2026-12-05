@@ -193,9 +193,24 @@ arms disclosed and proven lazy + locally absent), and the import
 census proved the same-core vehicle fact live on the W14 install —
 every one of the 51 strict `vllm.*` modules / 116 symbols the port
 needs imports on the pinned core (ced6857), zero misses, zero
-module-level `vllm_gaudi` imports anywhere in the port. The next
-rung is P7.3 (the qwen4_moe wiring: the registry alias + the
-config adapter + the lazy registration).
+module-level `vllm_gaudi` imports anywhere in the port. P7.3 is
+COMPLETE (r356): both r354-named wiring deltas are in the tree and
+proven live on the shared core — the lazy XPU registration block
+(the three Qwen4Exp names + the `Qwen4MoeForConditionalGeneration`
+registry alias resolving to the fork's XPU port classes, reached
+through the plugin chain in every process) and the config adapter
+(the image's elif form as `Qwen4MoeConfig(Qwen4ExpConfig)` under
+`"qwen4_moe"` in the core's own `_CONFIG_REGISTRY`, `from_dict`
+applying the byte-exact rewrite and delegating to the core's own
+`Qwen4ExpConfig`); the rig leg ran our real `register_model()` +
+adapter bytes under the XPU-host condition and parsed the released
+config.json end-to-end to `Qwen4ExpConfig` with the dispatch key
+preserved (`R356_P73_WIRING_VERIFIED`, 32 checks green), with the
+one class-form delta disclosed (the parser-level dict stays
+disk-typed — dead state, nothing consumes it). The next
+rung is P7.4 (the build + first serve: our fork's image with the
+ported tree + wiring, qwen4 text-only per the recipe's own mode,
+under the W14 restore discipline).
 
 ## Improvement-lane status
 

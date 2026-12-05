@@ -12,6 +12,92 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.3 — the qwen4_moe wiring: the registry alias + the config adapter + the lazy registration land, proven live on the shared core (r356) (2026-12-05)
+
+- **r356** — the P7.3 wiring landed: the two r354-named deltas enter
+  the tree as fork-owned bytes — **the lazy XPU registration block**
+  in `vllm_gaudi/models/__init__.py` `register_model()` (ungated
+  like radiance's donor pattern: `Qwen4ExpForCausalLM` /
+  `Qwen4ExpForConditionalGeneration` / `Qwen4ExpMTP` →
+  `vllm_gaudi.xpu.qwen4.{model,mtp}` + **the registry alias
+  `Qwen4MoeForConditionalGeneration`** → the fork's XPU class — the
+  image's `registry.py:646-648` alias resolving to OUR port; reached
+  through the plugin chain `vllm.general_plugins`
+  `03.hpu_custom_models` → `register_models` → `register_model`, so
+  it applies in every process including vLLM's model-inspection
+  subprocess — the pixtral precedent documented in the same file) +
+  **the config adapter**
+  `vllm_gaudi/xpu/patches/qwen4_moe_config.py` (the image
+  `config.py:444-455` elif "Temporary adapter until Transformers
+  supports qwen4_moe configs" landing as
+  `Qwen4MoeConfig(Qwen4ExpConfig)` registered under `"qwen4_moe"` in
+  the core's own `_CONFIG_REGISTRY` — the core's registry-hit flow
+  `_CONFIG_REGISTRY[model_type] → _register_config_class →
+  AutoConfig.from_pretrained` constructs it; its `from_dict` applies
+  the byte-exact rewrite — nested `text`/`vision` model_types →
+  `qwen4_exp_{section}`, top-level `model_type` → `qwen4_exp` — and
+  delegates to the core's own `Qwen4ExpConfig.from_dict`, the exact
+  composition P71_CONFIG_PARSE_VERIFIED proved; idempotent
+  early-return; the image's `kwargs.setdefault("name_or_path", …)`
+  line has no class-form counterpart — `AutoConfig.from_pretrained`
+  supplies it on this path); the rig leg proved BOTH live on the W14
+  install (the shared pinned core ced6857): the harness ran OUR REAL
+  `register_model()` + adapter bytes (embedded byte-exact,
+  md5-asserted) under the XPU-host condition (`_HPU_AVAILABLE`
+  False) with the RELEASED `config.json` (md5 e60c338b…,
+  byte-identical to the rig-staged checkpoint; no `/models` mount in
+  the container, so embedded and re-proved disk-untouched after the
+  parse) — **`R356_P73_WIRING_VERIFIED`, all 32 checks green**: the
+  pre-state re-proofs live (the alias ABSENT in the registry — the
+  r354 census finding re-proven; `qwen4_moe` ABSENT in
+  `_CONFIG_REGISTRY`; radiance's install has no `vllm_gaudi.xpu`, the
+  injection boundary real — synthetic `sys.modules` parents stand in
+  for the one thing the container cannot have, OUR package
+  installing at P7.4), the four registrations land in
+  `ModelRegistry.models` with our EXACT lazy path strings (asserted
+  from the `_LazyRegisteredModel` string fields), `apply()` runs
+  from our own function, the end-to-end parse constructs
+  **`Qwen4ExpConfig`** with **architectures preserved** (the
+  dispatch key the adapter never touches — the QAT-NVFP4 gate's key
+  survives), text_config 40 layers / 256 experts / 8 active /
+  `ple_layer_ids [2]` / `indexer_budget 2048` /
+  `full_attention_interval 4` / `vocab_size 248320`, vision_config
+  `Qwen4ExpVisionConfig`, the mtp block at text level, the public
+  `get_config` entry constructing the same class, resolve-machinery
+  both arms (importlib receives OUR path — `ModuleNotFoundError`
+  naming `vllm_gaudi.xpu.qwen4`, the deepest missing parent, the
+  designed P7.4 boundary; the machinery completes for an importable
+  `module:class` path), `register_model()` and `apply()`
+  re-invocation idempotent; **the disclosed class-form delta**
+  (measured, not assumed): the image's elif form rewrote the
+  parser-level `config_dict` in place, our class form rewrites
+  inside the AutoConfig construction path, so the parser's returned
+  dict still names the disk model_types — **dead state**
+  (`get_config` returns only the config object and discards that
+  dict; nothing downstream consumes it) and image-identical
+  everywhere observable (the constructed config carries
+  `model_type qwen4_exp` + the nested rewrites + `cfg.to_dict()`
+  rewritten); no parser monkeypatch for a dead value (law 6); the
+  local static proof 23/23 (ast over both files: exactly the 4
+  (name, lazy path) pairs byte-exact, the `apply()` call + the
+  patches import present and OUTSIDE `_register_hpu_overrides`,
+  zero module-level vllm imports in the adapter, the rewrite byte
+  forms, architectures untouched in every function span, the
+  promised classes exist in the port tree, py_compile clean); five
+  honest harness-defect records (all caught by their own LOUD fails:
+  the static check's architectures probe slicing docstring bytes
+  instead of function spans — the ref-harness bug-audit law; the
+  `get_config` unpack assuming a pair where the core returns the
+  config alone; `get_config_parser("auto")` where `auto` is resolved
+  by `get_config` itself — the direct form is `"hf"`; the mtp probe
+  at cfg level where the block lives at text level; the negative-arm
+  needle over-specifying the full module path where python names the
+  deepest missing parent); the rig leg read-only for the incumbent
+  (process-local state only, W14 health-200 re-verified after);
+  banked `results/2026-12-05-p73-r356-qwen4-moe-wiring/` (VERDICT +
+  wiring_rig + static_wiring_check); the evidence-count claim sites
+  re-told in the same PR (337 evidence dirs / 308 VERDICTs of record).
+
 ## P7.2 — the radiance shared-machinery port: the qwen4_exp tree lands in vllm_gaudi/xpu/qwen4/ with byte-exact provenance; the core surface proven live on the rig (r355) (2026-12-05)
 
 - **r355** — the P7.2 port landed: **18 donor files →

@@ -33,7 +33,7 @@ holds current-cert state only. Per-cert changelog entries:
 | cert5 | P6.13 | sliced final-span store, default OFF (`LMC_STORE_SLICE_TOKENS`) | `results/2026-11-01-p65-cert5/` |
 | cert4–cert | P6.5– | earlier image milestones (cert4 posture image; cert3 tag-built process; cert2/cert pre-date later fixes) | CHANGELOG per-cert entries |
 
-## Phase ledger P0–P7.2
+## Phase ledger P0–P7.3
 
 | Phase | Closed | One-line outcome | Evidence |
 |---|---|---|---|
@@ -67,3 +67,4 @@ holds current-cert state only. Per-cert changelog entries:
 | P7.0 | 2026-12-04 | the qwen4-35b-a3b lane opens (owner directive): the deep analysis + research — the recipe/config/donor claims verified against primary sources, the same-vllm-commit vehicle fact (no base move needed for the lane), the B70 feasibility budget, the P7 phase set in the plan; law 1 amended (CLAUDE.local 1a) | `results/2026-12-04-p70-r353-qwen4moe-analysis/` |
 | P7.1 | 2026-12-05 | the qwen4 reference extraction — the naming mechanism resolved (qwen4_exp + the registry alias + the config adapter; no qwen4_moe anywhere), our core's surface censused (the full package, two wiring deltas missing), the released FP8 checkpoint staged + sha256-verified on the rig, the config parse proven on our vehicle (no transformers bump) | `results/2026-12-05-p71-r354-qwen4-reference-extraction/` |
 | P7.2 | 2026-12-05 | the radiance shared-machinery port — 18 donor files + the new package init into `vllm_gaudi/xpu/qwen4/` (flattened; 11,004 donor LF lines, every byte verbatim beyond the 5 count==1-asserted rewrites + the provenance headers; 2 CRLF files LF-normalized and disclosed per-file; the two inert arms disclosed, both proven lazy in-function + locally absent), and the import census proved the same-core vehicle fact live on the W14 install — 51 strict `vllm.*` modules / 116 symbols, zero misses, zero module-level `vllm_gaudi` imports | `results/2026-12-05-p72-r355-qwen4-radiance-port/` |
+| P7.3 | 2026-12-05 | the qwen4_moe wiring — the lazy XPU registration block (the 3 Qwen4Exp names + the `Qwen4MoeForConditionalGeneration` registry alias → the fork's XPU port classes) + the config adapter (`qwen4_moe_config.py`, the image's elif adapter as a config class over the core's own `Qwen4ExpConfig`), both proven live on the W14 install: our real `register_model()` + adapter bytes under the XPU-host condition, the released config.json parsed end-to-end to `Qwen4ExpConfig` with architectures preserved, `R356_P73_WIRING_VERIFIED` 32 checks green, the class-form parser-dict delta disclosed (dead state, nothing consumes it) | `results/2026-12-05-p73-r356-qwen4-moe-wiring/` |
