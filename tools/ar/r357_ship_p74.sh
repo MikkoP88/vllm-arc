@@ -81,11 +81,12 @@ done
 
 TARBALL="$DST/p74_delta_r357.tar"
 LOCAL_TB=$(mktemp -d)/p74_delta_r357.tar
-git -C "$REPO" archive --format=tar "$PINNED_SHA" \
+# -o BEFORE the -- pathspec separator (a first-run LOUD fail taught this:
+# after --, git parses the output path as a PATHSPEC -> "outside repository")
+git -C "$REPO" archive --format=tar -o "$LOCAL_TB" "$PINNED_SHA" \
   -- vllm_gaudi/models/__init__.py \
      vllm_gaudi/xpu/patches/qwen4_moe_config.py \
-     vllm_gaudi/xpu/qwen4 \
-  -o "$LOCAL_TB"
+     vllm_gaudi/xpu/qwen4
 # the tarball must carry exactly the 21 files (the archive pathspec
 # is repo-prefix; count them in the local tar before shipping)
 NFILES=$(git -C "$REPO" archive --format=tar "$PINNED_SHA" \
