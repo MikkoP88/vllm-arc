@@ -102,6 +102,24 @@
 #               weights load (qwen4 model.py:1039 language_model_only
 #               branch). Unset/0 = no flag, the stock multimodal
 #               posture byte-identical.
+#   ARC_PLE_NVME  host dir holding the staged PLE n-gram int6 store
+#               (r358b, the qwen4 lane's PAGED PLE posture): mounts the
+#               dir read-only at the FIXED in-container path /pleoffload
+#               and exports VLLM_PLE_NVME_DIR=/pleoffload -- the port's
+#               own design for the 20.5 GB qwen4 n-gram table
+#               (ple_layer.py: the full fp16 table can never be dense on
+#               32 GB B70s; the pager serves the int6 store through the
+#               host LRU tier, cache_gb default 8). Unset = no mount, no
+#               env line, the dense posture byte-identical. The store is
+#               STAGED by tools/ar/r358b_stage_ple_qwen4.py from the
+#               checkpoint's fp8 shards + per-tensor scale (128 x
+#               [1,250,028 x 128] = 160,003,584 rows; the r358 first
+#               dense boot died boot-loud: ValueError 'no module or
+#               parameter named ngram_embedding.weight_scale' -- the
+#               core's dense PLEVocabParallelEmbedding allocates weight
+#               only, and the size cannot be dense anyway). The mount is
+#               part of the container identity (the arc_ple label joins
+#               the freshness law): toggling the knob recreates.
 #
 # r358 SKIN-LAW SYMMETRY (P7.4, 2026-12-05): the qwen4 FAMILY joins the
 # gemma law's fully-native default. A qwen4 boot (ARC_SERVED/ARC_MODEL
@@ -253,6 +271,11 @@ HAVE_MODEL_SRC=$(docker inspect "$ARC_NAME" --format '{{range .Mounts}}{{if eq .
 # skin label: template changes with same image+model must also recreate
 # (P6.28 — label-based, mirrors the model-mount freshness law)
 HAVE_SKIN=$(docker inspect "$ARC_NAME" --format '{{index .Config.Labels "arc_skin"}}' 2>/dev/null || true)
+# r358b: the PLE store mount joins the container identity the same way
+# (a container built without the /pleoffload mount would silently miss
+# the paged PLE store; a container built WITH it must not keep serving
+# dense when the knob clears)
+HAVE_PLE=$(docker inspect "$ARC_NAME" --format '{{index .Config.Labels "arc_ple"}}' 2>/dev/null || true)
 # Chat template (OPTIONAL, in-repo copy at assets/chat_template_qwen38_high.jinja):
 # without it the engine uses the checkpoint's own template — default xhigh
 # thinking is identical; only OpenAI-style reasoning_effort high/max/none
@@ -347,11 +370,11 @@ case "$ARC_TEMPLATE" in
         echo "FATAL: ARC_TEMPLATE path not found: $ARC_TEMPLATE"; exit 1
       fi ;;
 esac
-if [ "$HAVE_IMG_ID" != "$WANT_IMG_ID" ] || [ "$HAVE_MODEL_SRC" != "$ARC_MODEL" ] || [ "$HAVE_SKIN" != "$ARC_TEMPLATE" ]; then
+if [ "$HAVE_IMG_ID" != "$WANT_IMG_ID" ] || [ "$HAVE_MODEL_SRC" != "$ARC_MODEL" ] || [ "$HAVE_SKIN" != "$ARC_TEMPLATE" ] || [ "$HAVE_PLE" != "${ARC_PLE_NVME:-}" ]; then
   HAVE_SRC=${HAVE_IMG_ID:7:12}
   [ -n "$HAVE_SRC" ] || HAVE_SRC=none
   docker rm -f "$ARC_NAME" >/dev/null 2>&1 || true
-  echo "ARC_CONTAINER_FRESH image=$ARC_IMAGE id=${WANT_IMG_ID:7:12} model=$ARC_MODEL (recreated from $HAVE_SRC)"
+  echo "ARC_CONTAINER_FRESH image=$ARC_IMAGE id=${WANT_IMG_ID:7:12} model=$ARC_MODEL ple=${ARC_PLE_NVME:-none} (recreated from $HAVE_SRC)"
   # Boot block = the validated bytes (rig r46t_campaign.sh:54-63 /
   # r42/r46_soak.sh:33-42): --privileged --network host --ipc host, 5
   # mounts, and the 2 boot-layer -e vars of the 25-var chain (the other
@@ -360,9 +383,11 @@ if [ "$HAVE_IMG_ID" != "$WANT_IMG_ID" ] || [ "$HAVE_MODEL_SRC" != "$ARC_MODEL" ]
   # hosts (close-out F, 2026-11-10; validated by the r138 report run).
   docker run -d --name "$ARC_NAME" \
     --label arc_skin="$ARC_TEMPLATE" \
+    --label arc_ple="${ARC_PLE_NVME:-}" \
     --privileged --network host --ipc host \
     --shm-size 16g \
     -v "$ARC_MODEL":/models/target:ro \
+    ${ARC_PLE_NVME:+-v "$ARC_PLE_NVME":/pleoffload:ro} \
     ${ARC_MXKV_OVERLAY:+-v "$ARC_MXKV_OVERLAY":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mx_kv:ro} \
     ${ARC_PD_PLATFORM:+-v "$ARC_PD_PLATFORM":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/platform.py:ro} \
     ${ARC_PD_ENVS:+-v "$ARC_PD_ENVS":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/envs.py:ro} \
@@ -616,6 +641,11 @@ ${ARC_ATTN_FA2:+export ARC_ATTN_FA2=${ARC_ATTN_FA2};}
 # vllm_gaudi/xpu/platform.py reads it; 1 = route fp8/fp8_e4m3 KV to the
 # Fp8Cont backend). Unset = no env line, stock routing byte-identical.
 ${ARC_FP8_CONT:+export ARC_FP8_CONT=${ARC_FP8_CONT};}
+# r358b: the PLE NVMe pager dir (the qwen4 lane's paged PLE posture --
+# the header knob doc; the in-container path is FIXED at /pleoffload so
+# the port's pager finds the staged store). Unset = no env line, the
+# dense posture byte-identical.
+${ARC_PLE_NVME:+export VLLM_PLE_NVME_DIR=/pleoffload;}
 $LMC_ENV
 $GRAPH_ENV
 exec /opt/venv/bin/vllm serve --model /models/target \
