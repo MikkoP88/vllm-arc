@@ -58,8 +58,8 @@ def _qsa_topk_expand_kernel(
     stride_out_row,
     num_requests,
     num_tiles,
+    block_topk,
     TILE: tl.constexpr,
-    BLOCK_TOPK: tl.constexpr,
     COMPRESS_RATIO: tl.constexpr,
     OUTPUT_WIDTH: tl.constexpr,
     CR_PAD: tl.constexpr,
@@ -95,6 +95,29 @@ def _qsa_topk_expand_kernel(
     stores unobserved, run-to-run nondeterministic selections; probe17)
     -- and the default specialization keeps 16/32 tiles (8192/8320
     columns, both %16) in ONE specialization class anyway.
+
+    The rank loop is RUNTIME-bounded (``block_topk`` arg, r363) for the
+    same reason as ``num_tiles``: a ``tl.static_range`` unroll pays one
+    argmax tree PER RANK at compile time.  The qwen38 lane's 16-rank
+    unroll was fine, but the qwen4 lane's indexer (budget 2048 /
+    compress 4 -> block_topk 512) made make_ttgir a MULTI-MINUTE
+    compile (the r362 first-serve leg, 2026-12-05: the boot absorbed
+    the first specialization, then the FIRST REAL REQUEST lazily
+    compiled a second one and the minutes-long compile blew the 60s
+    sample_tokens RPC timeout -> EngineDeadError -> HTTP 500 at the
+    first /v1/completions; the jit_monitor flagged only this kernel --
+    the three sibling QSA kernels compile in 1-2 s and merely spiked).
+    A runtime bound compiles ONE argmax body in seconds (the num_tiles
+    strip precedent, the W13K law applied at the rank dimension), and
+    the knockout is observed across iterations because it is a global
+    store to the per-layer logits scratch that every pass re-loads
+    (loop iterations are program-ordered in one thread; the probe17
+    do_not_specialize hazard is NOT taken -- default int specialization
+    retained, so block_topk 512 stays one %16 class and 1/16 buckets
+    only split as serve itself varies num_requests).  Oracle-proven
+    bit-exact vs the torch.topk reference by tools/ar/r363 (the W13I
+    drop-in law re-proven on the qwen4 shapes, including the
+    run-to-run determinism the probe17 miscompile class would break).
     """
     row = tl.program_id(0)
     visible = tl.load(visible_blocks_ptr + row)
@@ -111,7 +134,7 @@ def _qsa_topk_expand_kernel(
             (query_position + 1) // COMPRESS_RATIO,
             sequence_length // COMPRESS_RATIO,
         ),
-        BLOCK_TOPK,
+        block_topk,
     )
     expanded_count = complete_blocks * COMPRESS_RATIO
     tail_start = ((query_position + 1) // COMPRESS_RATIO) * COMPRESS_RATIO
@@ -119,7 +142,13 @@ def _qsa_topk_expand_kernel(
 
     off = tl.arange(0, CR_PAD)
     tcols = tl.arange(0, TILE)
-    for k in tl.static_range(0, BLOCK_TOPK):
+    # r363: RUNTIME rank bound (the num_tiles strip precedent at the
+    # rank dimension) -- see the docstring above.  Each pass is
+    # self-contained; the knockout below is the only cross-rank channel
+    # and it lives in the global logits scratch that every pass
+    # re-loads, so a program-ordered dynamic loop observes it exactly
+    # as the unroll did.
+    for k in range(0, block_topk):
         best = float("-inf")
         idx = -1
         for t in range(0, num_tiles):
@@ -210,8 +239,8 @@ def _qsa_topk_expand_xpu(
         out.stride(0),
         sequence_lengths.shape[0],
         padded_columns // tile,
+        block_topk,
         TILE=tile,
-        BLOCK_TOPK=block_topk,
         COMPRESS_RATIO=compress_ratio,
         OUTPUT_WIDTH=output_width,
         CR_PAD=triton.next_power_of_2(compress_ratio),
