@@ -1,0 +1,54 @@
+The r366 residue-freeze instrument run (all at file-write time, before
+the PR; the pre-fix capture is banked in census.txt):
+
+$ python -m py_compile tools/ar/r366_topk_scale_oracle.py vllm_gaudi/xpu/qwen4/ops/qsa.py
+PYCOMPILE_OK
+
+$ python -m ruff check tools/ar/r366_topk_scale_oracle.py vllm_gaudi/xpu/qwen4/ops/qsa.py
+All checks passed!
+
+$ bash -n tools/ar/r366_topk_oracle_run.sh
+BASHN_OK
+
+$ python tools/ar/r342_bank_digests.py   (post-pin)
+r342 bank-digest verify: clean (256 SUMS files, 8865 lines verified, 176
+classified exceptions, 17 rig-homed/stale lines, 102 pre-convention
+banks pinned, 256 manifests pinned / 168 complete, 567 residue files
+pinned / 24 working dirs)   [RC 0]
+
+$ python tools/ar/r348_gate_wiring.py
+r348 gate-wiring verify: clean (4 wiring entries pinned, 10 tool files
+sha-frozen)   [RC 0]
+
+$ python tools/ar/r346_guide_digests.py
+r346 guide-block verify: clean (41 fork-owned docs pinned, 264
+figure-bearing blocks frozen)
+
+$ python tools/ar/r347_history_digests.py
+r347 history-block verify: clean (6 history docs pinned, 88
+figure-bearing blocks frozen)
+
+$ python tools/ar/r293_truthcheck.py
+R293_TRUTHCHECK_OK: 16 reports, every traced value re-derives from the
+banked artifacts
+
+$ python tools/ar/r318_reverify.py
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their
+artifacts
+
+$ python tools/ar/r319_form_census.py   [RC 0]
+
+$ tools/leak_sweep.sh (tracked + untracked + staged)
+leak_sweep: clean
+
+$ python tools/validate_docs.py
+validate_docs: 0 error(s), 0 advisory(ies) across 29 fork docs
+
+$ tools/check_currency.sh   (post-pin, pre-bank)
+check_currency: clean (rel/v0.30.0-b70-cert32 /
+vllm-arc:v0.30.0-b70-cert32).   [RC 0]
+
+The final pre-PR re-run of the full trio (leak_sweep / validate_docs /
+check_currency) over the staged tree, and the post-bank r342 verify
+(257 SUMS files / 169 complete / 567 residue pins), run after the
+FROZEN_SUMS pin lands; both recorded in the r366 commit narrative.

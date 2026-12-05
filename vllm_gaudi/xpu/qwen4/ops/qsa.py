@@ -108,16 +108,54 @@ def _qsa_topk_expand_kernel(
     first /v1/completions; the jit_monitor flagged only this kernel --
     the three sibling QSA kernels compile in 1-2 s and merely spiked).
     A runtime bound compiles ONE argmax body in seconds (the num_tiles
-    strip precedent, the W13K law applied at the rank dimension), and
-    the knockout is observed across iterations because it is a global
-    store to the per-layer logits scratch that every pass re-loads
-    (loop iterations are program-ordered in one thread; the probe17
-    do_not_specialize hazard is NOT taken -- default int specialization
-    retained, so block_topk 512 stays one %16 class and 1/16 buckets
-    only split as serve itself varies num_requests).  Oracle-proven
-    bit-exact vs the torch.topk reference by tools/ar/r363 (the W13I
-    drop-in law re-proven on the qwen4 shapes, including the
-    run-to-run determinism the probe17 miscompile class would break).
+    strip precedent, the W13K law applied at the rank dimension; the
+    probe17 do_not_specialize hazard is NOT taken -- default int
+    specialization retained, so block_topk 512 stays one %16 class and
+    1/16 buckets only split as serve itself varies num_requests).
+
+    DEFECT 6 (r365/r366, 2026-12-05): the r363 oracle proved bit-exact
+    only at the rows<=9-class cells; the r365 differential probe
+    (/root/build/logs/r365_probe_20261205_220416) found TWO scale
+    defects, both OLDER than the dynamic-rank conversion (the pre-r363
+    static-512 baseline failed the same cells -- 540 bad rows at
+    prefill1088 and a census 2410 short, plus its 251 s first compile
+    re-proving the r362 class): (a) the knockout store was NOT
+    reliably observed by the next rank's strip load -- the compiler
+    pipelines the store against the next iteration's load and the -inf
+    census ran short at every rows>=64-class cell (rows64 1 short,
+    rows512 15, rows1088 150, bt512/bt128/bt32 at rows1088 138/52/29;
+    rows256 passed -- probabilistic, grid-pressure-scaled) -> double
+    selections and wrong out indices at real rows; (b) the invalid-
+    rank "-1 block marker" stores (block*CR + off = -4/-3/-2/-1)
+    relied on the -1 fill overwriting them, and at scale the fill lost
+    the store-order race -> -4/-3/-2 junk survived in the fill region
+    (the 3-of-4 lane pattern, the r363 run-3 junk signature).  THE
+    FIX (r366, disjoint out regions + the E-variant barrier): the rank
+    axis splits into three DISJOINT out regions so no out-store
+    ordering remains at all -- selected ranks [0, min(vis, cb)) write
+    real block values; EXHAUSTED ranks (best == -inf while k < cb --
+    the reference's own ``ranks < cb AND ranks < vis`` invalid class,
+    final chain bytes at lanes strictly below ec, never touched by
+    tail or fill) keep the marker store, so skipping is safe only for
+    the k >= complete_blocks lanes (skipping the exhausted ones would
+    leave unwritten out lanes -- the D-variant sentinel defect); and
+    the tail overlay [ec, ec+tc) plus the -1 fill [fill_after, WIDTH)
+    cover exactly those skipped lanes, so every out lane is written
+    exactly once; and tl.debug_barrier() after the
+    knockout store makes the -inf observable to the next rank's load
+    (r365 variant E: the barrier turned the census EXACT at every
+    cell and scale -- 443612/443612, 423965/423965, 242937/242937,
+    437630/437630 -- while the barrierless shipped kernel ran census-
+    short; the block guard is a scalar branch, uniform per program,
+    so the barrier placement is legal and E proved it live).  The r365
+    "DETERMINISM" failures were a PROBE artifact (its det leg compared
+    two DIFFERENT seeds' outputs -- three different kernel binaries
+    printed byte-identical diff tuples at cells whose individual runs
+    were bit-exact), not kernel behavior; the r366 oracle re-proves
+    real same-input determinism.  Re-proven bit-exact vs the
+    torch.topk reference by tools/ar/r366 (the W13I drop-in law, now
+    at prefill grid scale: rows 64/256/512/1088, bt 512/128/32/16,
+    edge cells, same-input re-runs).
     """
     row = tl.program_id(0)
     visible = tl.load(visible_blocks_ptr + row)
@@ -143,11 +181,11 @@ def _qsa_topk_expand_kernel(
     off = tl.arange(0, CR_PAD)
     tcols = tl.arange(0, TILE)
     # r363: RUNTIME rank bound (the num_tiles strip precedent at the
-    # rank dimension) -- see the docstring above.  Each pass is
-    # self-contained; the knockout below is the only cross-rank channel
-    # and it lives in the global logits scratch that every pass
-    # re-loads, so a program-ordered dynamic loop observes it exactly
-    # as the unroll did.
+    # rank dimension) -- see the docstring above (defect 6: the
+    # knockout needs the debug_barrier below to be observed by the
+    # next pass's load -- the r365 differential proved the barrierless
+    # form census-short at prefill grid scale in BOTH the dynamic form
+    # and the pre-r363 static-512 baseline).
     for k in range(0, block_topk):
         best = float("-inf")
         idx = -1
@@ -166,25 +204,45 @@ def _qsa_topk_expand_kernel(
                 take = tm > best
                 idx = tl.where(take, ti, idx)
                 best = tl.where(take, tm, best)
-        # rank beyond complete_blocks (or an exhausted candidate set) is
-        # invalid: write the -1 block marker like the original expand's
-        # other=-1 load
+        # r366 defect 6b: the old form wrote the "-1 block marker"
+        # (block*CR+off = -4/-3/-2/-1) at EVERY rank and relied on the
+        # -1 fill to overwrite the k >= complete_blocks lanes -- at
+        # prefill grid scale the fill lost the store-order race and the
+        # -4/-3/-2 junk survived in the fill region.  The fix keeps the
+        # out store for every rank below complete_blocks (selected
+        # blocks AND exhausted candidates -- the reference's own
+        # `ranks < cb AND ranks < vis` invalid class, whose marker
+        # lanes sit strictly below ec and are FINAL, never touched by
+        # tail or fill) and skips only the k >= complete_blocks lanes,
+        # which the tail [ec, ec+tc) + fill [fill_after, WIDTH) then
+        # cover exactly -- every out lane written exactly once, no
+        # overlapping out stores, no ordering left to lose.
         block = idx
         if (best == float("-inf")) | (k >= complete_blocks):
             block = -1
-        out_cols = k * COMPRESS_RATIO + off
-        val = block * COMPRESS_RATIO + off
-        tl.store(
-            out_ptr + row * stride_out_row + out_cols,
-            val,
-            mask=out_cols < OUTPUT_WIDTH,
-        )
-        # knock the selected column out for the next rank; logits is the
-        # per-layer select scratch and is fully rewritten by the scorer
-        # before every call, so the store is safe
+        if (block >= 0) | (k < complete_blocks):
+            out_cols = k * COMPRESS_RATIO + off
+            val = block * COMPRESS_RATIO + off
+            tl.store(
+                out_ptr + row * stride_out_row + out_cols,
+                val,
+                mask=out_cols < OUTPUT_WIDTH,
+            )
         if block >= 0:
+            # knock the selected column out for the next rank; logits is
+            # the per-layer select scratch and is fully rewritten by
+            # the scorer before every call, so the store is safe
             tl.store(logits_ptr + row * stride_logits_row + idx,
                      float("-inf"))
+            # r366 defect 6a: the knockout must be VISIBLE to the next
+            # rank's strip load -- without the barrier the compiler
+            # pipelines the store against the next iteration's load and
+            # the knockout is lost (r365 variant E vs A: the barrier made
+            # the -inf census EXACT at every cell and scale while the
+            # barrierless form ran short at every rows>=64-class cell).
+            # The block guard is a scalar branch, uniform per program,
+            # so this barrier placement is legal (E proved it live).
+            tl.debug_barrier()
 
     # tail: the final partial compression group after the expanded blocks
     tail_cols = expanded_count + off
