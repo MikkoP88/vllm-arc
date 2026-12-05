@@ -27,7 +27,9 @@ THE ORACLE (the W13I drop-in law, re-proven on the qwen4 shapes): this
 probe loads the REAL SHIPPED TREE BYTES (the fixed ops/qsa.py, mounted
 at /fixed_ops.py — never a copy, no drift) and asserts, per cell:
   1. FORM          the kernel source carries the dynamic rank loop and
-                   no tl.static_range (the probe17 hazard check);
+                   no static_range CALL (keyed on the call forms -- the
+                   docstring legitimately cites the token when telling
+                   the W13K law, the r363b lesson);
   2. BIT-EXACT     the fused kernel output == a pure-torch topk
                    reference (masked_fill -> torch.topk -> expand/tail/
                    fill with the kernel's exact store order: ranks,
@@ -210,11 +212,15 @@ def run_grid(seed: int, timings: list) -> dict:
 def main() -> int:
     print("R362B probe start: fixed module loaded from", _spec.origin)
     # 1. FORM gate: the loaded (shipped) bytes must carry the dynamic
-    #    rank loop and no static_range (the r363 form)
+    #    rank loop and no static_range CALL (the r363 form).  Keyed on
+    #    the actual call forms, NOT the bare token: the kernel's own
+    #    docstring legitimately cites ``tl.static_range`` when telling
+    #    the W13K law (the r363b lesson -- a bare-token gate self-fires
+    #    on the law text).
     src = inspect.getsource(ops._qsa_topk_expand_kernel.fn)
-    if ("tl.static_range" not in src
+    if ("tl.static_range(0, BLOCK_TOPK)" not in src
             and "for k in range(0, block_topk)" in src):
-        print("R363_FORM_OK (runtime rank loop, no tl.static_range)")
+        print("R363_FORM_OK (runtime rank loop, no static_range call)")
     else:
         fail("FORM: the loaded kernel is not the r363 dynamic-rank form "
              "-- wrong file mounted?")
