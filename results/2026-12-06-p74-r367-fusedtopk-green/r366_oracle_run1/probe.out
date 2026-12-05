@@ -1,0 +1,107 @@
+R366_ENV torch=2.13.0+xpu device=Intel(R) Graphics [0xe223]
+R366_FORM_OK out-store guard present
+R366_FORM_OK barrier call x1
+R366_FORM_OK old unguarded out-store form absent
+INFO 12-05 22:42:26 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-05 22:42:26 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-05 22:42:26 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-05 22:42:26 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-05 22:42:26 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-05 22:42:26 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-05 22:42:26 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-05 22:42:26 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-05 22:42:26 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-05 22:42:26 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-05 22:42:26 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-05 22:42:26 [__init__.py:272] Platform plugin arc is activated
+INFO 12-05 22:42:26 [__init__.py:272] Platform plugin arc is activated
+R366_LOAD r366_qsa_ops <- /r366_ops.py
+R366_COMPILE edge0 first_call_seconds=13.97
+R366_KNOCKOUT_OK edge0 0/0
+R366_CELL_OK edge0
+R366_COMPILE deep1 first_call_seconds=0.02
+R366_KNOCKOUT_OK deep1 512/512
+R366_CELL_OK deep1
+R366_COMPILE deep2 first_call_seconds=0.42
+R366_KNOCKOUT_OK deep2 1024/1024
+R366_CELL_OK deep2
+R366_COMPILE qwen38shape first_call_seconds=0.36
+R366_KNOCKOUT_OK qwen38shape 1/1
+R366_CELL_OK qwen38shape
+R366_COMPILE mid5 first_call_seconds=0.28
+R366_KNOCKOUT_OK mid5 513/513
+R366_CELL_OK mid5
+R366_COMPILE nonpow2 first_call_seconds=0.42
+R366_KNOCKOUT_OK nonpow2 1025/1025
+R366_CELL_OK nonpow2
+R366_COMPILE int64 first_call_seconds=0.02
+R366_KNOCKOUT_OK int64 719/719
+R366_CELL_OK int64
+R366_COMPILE int64_dtype first_call_seconds=0.40
+R366_KNOCKOUT_OK int64_dtype 803/803
+R366_CELL_OK int64_dtype
+R366_COMPILE exh_all first_call_seconds=0.00
+R366_KNOCKOUT_OK exh_all 0/0
+R366_CELL_OK exh_all
+R366_COMPILE exh_5 first_call_seconds=0.00
+R366_KNOCKOUT_OK exh_5 20/20
+R366_CELL_OK exh_5
+R366_COMPILE exh_517 first_call_seconds=0.00
+R366_KNOCKOUT_OK exh_517 2048/2048
+R366_CELL_OK exh_517
+R366_COMPILE exh_narrow first_call_seconds=0.26
+R366_KNOCKOUT_OK exh_narrow 12/12
+R366_CELL_OK exh_narrow
+R366_COMPILE exh_bt16 first_call_seconds=0.37
+R366_KNOCKOUT_OK exh_bt16 12/12
+R366_CELL_OK exh_bt16
+R366_COMPILE prefill1088_r1 first_call_seconds=0.03
+R366_KNOCKOUT_OK prefill1088_r1 227413/227413
+R366_CELL_OK prefill1088_r1
+R366_COMPILE prefill1088 first_call_seconds=0.29
+R366_KNOCKOUT_OK prefill1088 430977/430977
+R366_CELL_OK prefill1088
+R366_DET_OK prefill1088 (same-input re-run byte-identical)
+R366_KNOCKOUT_OK prefill1088 (det re-run) 430977/430977
+R366_CELL_OK prefill1088 (det re-run)
+R366_COMPILE rows64 first_call_seconds=0.01
+R366_KNOCKOUT_OK rows64 28052/28052
+R366_CELL_OK rows64
+R366_COMPILE rows256 first_call_seconds=0.01
+R366_KNOCKOUT_OK rows256 107838/107838
+R366_CELL_OK rows256
+R366_COMPILE rows512 first_call_seconds=0.01
+R366_KNOCKOUT_OK rows512 202987/202987
+R366_CELL_OK rows512
+R366_COMPILE rows1088 first_call_seconds=0.02
+R366_KNOCKOUT_OK rows1088 440504/440504
+R366_CELL_OK rows1088
+R366_COMPILE bt512 first_call_seconds=0.02
+R366_KNOCKOUT_OK bt512 463407/463407
+R366_CELL_OK bt512
+R366_COMPILE bt128 first_call_seconds=0.38
+R366_KNOCKOUT_OK bt128 131517/131517
+R366_MISMATCH bt128 bad_rows=6 diff_cols=8 first=[(180, 14580, 25864), (181, 14581, 25865), (182, 14582, 25866), (183, 14583, 25867), (184, 25864, 14580), (185, 25865, 14581), (186, 25866, 14582), (187, 25867, 14583)]
+R366_CTX bt128 row=172 vis=6847 qp=7324 cb=128 ec=512 tc=1
+R366_FAIL ORACLE bt128: not bit-exact vs pristine reference
+R366_COMPILE bt32 first_call_seconds=0.37
+R366_KNOCKOUT_OK bt32 33416/33416
+R366_CELL_OK bt32
+R366_COMPILE bt16 first_call_seconds=0.26
+R366_KNOCKOUT_OK bt16 17255/17255
+R366_MISMATCH bt16 bad_rows=1 diff_cols=8 first=[(0, 6140, 17556), (1, 6141, 17557), (2, 6142, 17558), (3, 6143, 17559), (4, 17556, 6140), (5, 17557, 6141), (6, 17558, 6142), (7, 17559, 6143)]
+R366_CTX bt16 row=1002 vis=7284 qp=6310 cb=16 ec=64 tc=3
+R366_FAIL ORACLE bt16: not bit-exact vs pristine reference
+R366_DET_OK bt16 (same-input re-run byte-identical)
+R366_KNOCKOUT_OK bt16 (det re-run) 17255/17255
+R366_MISMATCH bt16 (det re-run) bad_rows=1 diff_cols=8 first=[(0, 6140, 17556), (1, 6141, 17557), (2, 6142, 17558), (3, 6143, 17559), (4, 17556, 6140), (5, 17557, 6141), (6, 17558, 6142), (7, 17559, 6143)]
+R366_CTX bt16 (det re-run) row=1002 vis=7284 qp=6310 cb=16 ec=64 tc=3
+R366_FAIL ORACLE bt16 (det re-run): not bit-exact vs pristine reference
+R366_COMPILE fresh_seed20261205 first_call_seconds=0.04
+R366_KNOCKOUT_OK fresh_seed20261205 431314/431314
+R366_CELL_OK fresh_seed20261205
+R366_COMPILE fresh_seed7 first_call_seconds=0.02
+R366_KNOCKOUT_OK fresh_seed7 432740/432740
+R366_CELL_OK fresh_seed7
+R366_FRESH_OK (different inputs -> different outputs)
+R366_ORACLE_VERDICT RED fail_count=3

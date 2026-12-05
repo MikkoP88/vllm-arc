@@ -1,0 +1,234 @@
+INFO 12-05 22:04:30 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-05 22:04:30 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-05 22:04:30 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-05 22:04:30 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-05 22:04:31 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-05 22:04:31 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-05 22:04:31 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-05 22:04:31 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-05 22:04:31 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-05 22:04:31 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-05 22:04:31 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-05 22:04:31 [__init__.py:272] Platform plugin arc is activated
+INFO 12-05 22:04:31 [__init__.py:272] Platform plugin arc is activated
+R365_ENV torch=2.13.0+xpu device=Intel(R) Graphics [0xe223]
+R365_LOAD fixed_qsa_ops <- /fixed_ops.py
+R365_LOAD static512_ops <- /static512_ops.py
+R365_RUNNER_BEGIN variant-A (shipped r363 bytes)
+R365_KNOCKOUT_OK [A] edge0 0/0
+R365_CELL_OK [A] edge0 rows=1 nreq=1 ttopk=2048 seconds=13.71
+R365_KNOCKOUT_OK [A] deep1 512/512
+R365_CELL_OK [A] deep1 rows=1 nreq=1 ttopk=2048 seconds=0.02
+R365_KNOCKOUT_OK [A] deep2 1024/1024
+R365_CELL_OK [A] deep2 rows=2 nreq=2 ttopk=2048 seconds=0.43
+R365_FAIL [A] KNOCKOUT rows64: -inf count 28051 != 28052
+R365_MISMATCH [A] rows64 bad_rows=2 diff_cols=3 first=[(2044, -4, -1), (2045, -3, -1), (2046, -2, -1)]
+R365_CTX [A] rows64 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [A] ORACLE rows64: not bit-exact vs pristine reference
+R365_KNOCKOUT_OK [A] rows256 107838/107838
+R365_CELL_OK [A] rows256 rows=256 nreq=64 ttopk=2048 seconds=0.01
+R365_FAIL [A] KNOCKOUT rows512: -inf count 202972 != 202987
+R365_MISMATCH [A] rows512 bad_rows=20 diff_cols=30 first=[(2008, -4, -1), (2009, -3, -1), (2010, -2, -1), (2012, -4, -1), (2013, -3, -1), (2014, -2, -1), (2016, -4, -1), (2017, -3, -1), (2018, -2, -1), (2020, -4, -1), (2021, -3, -1), (2022, -2, -1)]
+R365_CTX [A] rows512 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [A] ORACLE rows512: not bit-exact vs pristine reference
+R365_FAIL [A] KNOCKOUT rows1088: -inf count 440354 != 440504
+R365_MISMATCH [A] rows1088 bad_rows=125 diff_cols=36 first=[(2000, -4, -1), (2001, -3, -1), (2002, -2, -1), (2004, -4, -1), (2005, -3, -1), (2006, -2, -1), (2008, -4, -1), (2009, -3, -1), (2010, -2, -1), (2012, -4, -1), (2013, -3, -1), (2014, -2, -1)]
+R365_CTX [A] rows1088 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [A] ORACLE rows1088: not bit-exact vs pristine reference
+R365_FAIL [A] KNOCKOUT bt512: -inf count 463269 != 463407
+R365_MISMATCH [A] bt512 bad_rows=130 diff_cols=33 first=[(2004, -4, -1), (2005, -3, -1), (2006, -2, -1), (2008, -4, -1), (2009, -3, -1), (2010, -2, -1), (2012, -4, -1), (2013, -3, -1), (2014, -2, -1), (2016, -4, -1), (2017, -3, -1), (2018, -2, -1)]
+R365_CTX [A] bt512 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [A] ORACLE bt512: not bit-exact vs pristine reference
+R365_FAIL [A] KNOCKOUT bt128: -inf count 131465 != 131517
+R365_MISMATCH [A] bt128 bad_rows=54 diff_cols=6 first=[(504, -4, -1), (505, -3, -1), (506, -2, -1), (508, -4, -1), (509, -3, -1), (510, -2, -1)]
+R365_CTX [A] bt128 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [A] ORACLE bt128: not bit-exact vs pristine reference
+R365_FAIL [A] KNOCKOUT bt32: -inf count 33387 != 33416
+R365_MISMATCH [A] bt32 bad_rows=29 diff_cols=21 first=[(100, -4, -1), (101, -3, -1), (102, -2, -1), (104, -4, -1), (105, -3, -1), (106, -2, -1), (108, -4, -1), (109, -3, -1), (110, -2, -1), (112, -4, -1), (113, -3, -1), (114, -2, -1)]
+R365_CTX [A] bt32 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [A] ORACLE bt32: not bit-exact vs pristine reference
+R365_V_A_VERDICT FAIL (micro+sweeps)
+R365_RUNNER_BEGIN variant-D
+R365_KNOCKOUT_OK [D] edge0 0/0
+R365_FAIL [D] UNWRITTEN edge0: 3 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] edge0 bad_rows=1 diff_cols=1539 first=[(0, -4, 0), (1, -3, -1), (2, -2, -1), (4, -4, -1), (5, -3, -1), (6, -2, -1), (8, -4, -1), (9, -3, -1), (10, -2, -1), (12, -4, -1), (13, -3, -1), (14, -2, -1)]
+R365_CTX [D] edge0 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [D] ORACLE edge0: not bit-exact vs pristine reference
+R365_COMPILE [D] edge0 first_call_seconds=2.34
+R365_KNOCKOUT_OK [D] deep1 512/512
+R365_FAIL [D] UNWRITTEN deep1: 3 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] deep1 bad_rows=1 diff_cols=3 first=[(2048, -31337, -1), (2049, -31337, -1), (2050, -31337, -1)]
+R365_CTX [D] deep1 row=0 vis=8192 qp=16383 cb=512 ec=2048 tc=0
+R365_FAIL [D] ORACLE deep1: not bit-exact vs pristine reference
+R365_COMPILE [D] deep1 first_call_seconds=0.02
+R365_KNOCKOUT_OK [D] mid5 513/513
+R365_FAIL [D] UNWRITTEN mid5: 15 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] mid5 bad_rows=5 diff_cols=1539 first=[(0, -4, 0), (1, -3, -1), (2, -2, -1), (4, -4, -1), (5, -3, -1), (6, -2, -1), (8, -4, -1), (9, -3, -1), (10, -2, -1), (12, -4, -1), (13, -3, -1), (14, -2, -1)]
+R365_CTX [D] mid5 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [D] ORACLE mid5: not bit-exact vs pristine reference
+R365_COMPILE [D] mid5 first_call_seconds=0.75
+R365_FAIL [D] KNOCKOUT prefill1088_r1: -inf count 443602 != 443612
+R365_FAIL [D] UNWRITTEN prefill1088_r1: 3264 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] prefill1088_r1 bad_rows=1088 diff_cols=1539 first=[(0, -4, 0), (1, -3, -1), (2, -2, -1), (4, -4, -1), (5, -3, -1), (6, -2, -1), (8, -4, -1), (9, -3, -1), (10, -2, -1), (12, -4, -1), (13, -3, -1), (14, -2, -1)]
+R365_CTX [D] prefill1088_r1 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [D] ORACLE prefill1088_r1: not bit-exact vs pristine reference
+R365_COMPILE [D] prefill1088_r1 first_call_seconds=0.03
+R365_FAIL [D] KNOCKOUT prefill1088: -inf count 423961 != 423965
+R365_FAIL [D] UNWRITTEN prefill1088: 3264 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] prefill1088 bad_rows=1088 diff_cols=1539 first=[(0, -4, 0), (1, -3, -1), (2, -2, -1), (4, -4, -1), (5, -3, -1), (6, -2, -1), (8, -4, -1), (9, -3, -1), (10, -2, -1), (12, -4, -1), (13, -3, -1), (14, -2, -1)]
+R365_CTX [D] prefill1088 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [D] ORACLE prefill1088: not bit-exact vs pristine reference
+R365_COMPILE [D] prefill1088 first_call_seconds=2.48
+R365_KNOCKOUT_OK [D] edge0 0/0
+R365_FAIL [D] UNWRITTEN edge0: 3 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] edge0 bad_rows=1 diff_cols=1539 first=[(0, -4, 0), (1, -3, -1), (2, -2, -1), (4, -4, -1), (5, -3, -1), (6, -2, -1), (8, -4, -1), (9, -3, -1), (10, -2, -1), (12, -4, -1), (13, -3, -1), (14, -2, -1)]
+R365_CTX [D] edge0 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [D] ORACLE edge0: not bit-exact vs pristine reference
+R365_COMPILE [D] edge0 first_call_seconds=0.00
+R365_KNOCKOUT_OK [D] deep1 512/512
+R365_FAIL [D] UNWRITTEN deep1: 3 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] deep1 bad_rows=1 diff_cols=3 first=[(2048, -31337, -1), (2049, -31337, -1), (2050, -31337, -1)]
+R365_CTX [D] deep1 row=0 vis=8192 qp=16383 cb=512 ec=2048 tc=0
+R365_FAIL [D] ORACLE deep1: not bit-exact vs pristine reference
+R365_COMPILE [D] deep1 first_call_seconds=0.01
+R365_KNOCKOUT_OK [D] mid5 299/299
+R365_FAIL [D] UNWRITTEN mid5: 15 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] mid5 bad_rows=5 diff_cols=1539 first=[(0, -4, 0), (1, -3, -1), (2, -2, -1), (4, -4, -1), (5, -3, -1), (6, -2, -1), (8, -4, -1), (9, -3, -1), (10, -2, -1), (12, -4, -1), (13, -3, -1), (14, -2, -1)]
+R365_CTX [D] mid5 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [D] ORACLE mid5: not bit-exact vs pristine reference
+R365_COMPILE [D] mid5 first_call_seconds=0.00
+R365_FAIL [D] KNOCKOUT prefill1088_r1: -inf count 242926 != 242937
+R365_FAIL [D] UNWRITTEN prefill1088_r1: 3264 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] prefill1088_r1 bad_rows=1088 diff_cols=1539 first=[(0, -4, 0), (1, -3, -1), (2, -2, -1), (4, -4, -1), (5, -3, -1), (6, -2, -1), (8, -4, -1), (9, -3, -1), (10, -2, -1), (12, -4, -1), (13, -3, -1), (14, -2, -1)]
+R365_CTX [D] prefill1088_r1 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [D] ORACLE prefill1088_r1: not bit-exact vs pristine reference
+R365_COMPILE [D] prefill1088_r1 first_call_seconds=0.03
+R365_FAIL [D] KNOCKOUT prefill1088: -inf count 437625 != 437630
+R365_FAIL [D] UNWRITTEN prefill1088: 3264 sentinel lanes at row=0 col=2048
+R365_MISMATCH [D] prefill1088 bad_rows=1088 diff_cols=1539 first=[(0, -4, 0), (1, -3, -1), (2, -2, -1), (4, -4, -1), (5, -3, -1), (6, -2, -1), (8, -4, -1), (9, -3, -1), (10, -2, -1), (12, -4, -1), (13, -3, -1), (14, -2, -1)]
+R365_CTX [D] prefill1088 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [D] ORACLE prefill1088: not bit-exact vs pristine reference
+R365_COMPILE [D] prefill1088 first_call_seconds=0.02
+R365_DET_DIFF [D] deep1 bad_row=0 diff_cols=2048 [(0, 7088, 6348), (1, 7089, 6349), (2, 7090, 6350), (3, 7091, 6351), (4, 100, 14788), (5, 101, 14789), (6, 102, 14790), (7, 103, 14791), (8, 18100, 32372), (9, 18101, 32373), (10, 18102, 32374), (11, 18103, 32375)]
+R365_FAIL [D] DETERMINISM deep1: same-input re-run differs
+R365_DET_DIFF [D] mid5 bad_row=2 diff_cols=2048 [(0, 10128, 10876), (1, 10129, 10877), (2, 10130, 10878), (3, 10131, 10879), (4, 5220, 9956), (5, 5221, 9957), (6, 5222, 9958), (7, 5223, 9959), (8, 11520, 6388), (9, 11521, 6389), (10, 11522, 6390), (11, 11523, 6391)]
+R365_FAIL [D] DETERMINISM mid5: same-input re-run differs
+R365_DET_DIFF [D] prefill1088_r1 bad_row=2 diff_cols=1772 [(0, 27132, 25696), (1, 27133, 25697), (2, 27134, 25698), (3, 27135, 25699), (4, 27164, 29716), (5, 27165, 29717), (6, 27166, 29718), (7, 27167, 29719), (8, 10364, 28848), (9, 10365, 28849), (10, 10366, 28850), (11, 10367, 28851)]
+R365_FAIL [D] DETERMINISM prefill1088_r1: same-input re-run differs
+R365_DET_DIFF [D] prefill1088 bad_row=2 diff_cols=2048 [(0, 9496, 3640), (1, 9497, 3641), (2, 9498, 3642), (3, 9499, 3643), (4, 29164, 7088), (5, 29165, 7089), (6, 29166, 7090), (7, 29167, 7091), (8, 31688, 1736), (9, 31689, 1737), (10, 31690, 1738), (11, 31691, 1739)]
+R365_FAIL [D] DETERMINISM prefill1088: same-input re-run differs
+R365_V_D_VERDICT FAIL
+R365_RUNNER_BEGIN variant-E
+R365_KNOCKOUT_OK [E] edge0 0/0
+R365_CELL_OK [E] edge0 rows=1 nreq=1 ttopk=2048 seconds=0.42
+R365_COMPILE [E] edge0 first_call_seconds=0.42
+R365_KNOCKOUT_OK [E] deep1 512/512
+R365_CELL_OK [E] deep1 rows=1 nreq=1 ttopk=2048 seconds=0.01
+R365_COMPILE [E] deep1 first_call_seconds=0.01
+R365_KNOCKOUT_OK [E] mid5 513/513
+R365_CELL_OK [E] mid5 rows=5 nreq=3 ttopk=2048 seconds=0.42
+R365_COMPILE [E] mid5 first_call_seconds=0.42
+R365_KNOCKOUT_OK [E] prefill1088_r1 443612/443612
+R365_MISMATCH [E] prefill1088_r1 bad_rows=2 diff_cols=30 first=[(2008, -4, -1), (2009, -3, -1), (2010, -2, -1), (2012, -4, -1), (2013, -3, -1), (2014, -2, -1), (2016, -4, -1), (2017, -3, -1), (2018, -2, -1), (2020, -4, -1), (2021, -3, -1), (2022, -2, -1)]
+R365_CTX [E] prefill1088_r1 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [E] ORACLE prefill1088_r1: not bit-exact vs pristine reference
+R365_COMPILE [E] prefill1088_r1 first_call_seconds=0.02
+R365_KNOCKOUT_OK [E] prefill1088 423965/423965
+R365_MISMATCH [E] prefill1088 bad_rows=1 diff_cols=54 first=[(1976, -4, -1), (1977, -3, -1), (1978, -2, -1), (1980, -4, -1), (1981, -3, -1), (1982, -2, -1), (1984, -4, -1), (1985, -3, -1), (1986, -2, -1), (1988, -4, -1), (1989, -3, -1), (1990, -2, -1)]
+R365_CTX [E] prefill1088 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [E] ORACLE prefill1088: not bit-exact vs pristine reference
+R365_COMPILE [E] prefill1088 first_call_seconds=0.32
+R365_KNOCKOUT_OK [E] edge0 0/0
+R365_CELL_OK [E] edge0 rows=1 nreq=1 ttopk=2048 seconds=0.00
+R365_COMPILE [E] edge0 first_call_seconds=0.00
+R365_KNOCKOUT_OK [E] deep1 512/512
+R365_CELL_OK [E] deep1 rows=1 nreq=1 ttopk=2048 seconds=0.01
+R365_COMPILE [E] deep1 first_call_seconds=0.01
+R365_KNOCKOUT_OK [E] mid5 299/299
+R365_CELL_OK [E] mid5 rows=5 nreq=3 ttopk=2048 seconds=0.00
+R365_COMPILE [E] mid5 first_call_seconds=0.00
+R365_KNOCKOUT_OK [E] prefill1088_r1 242937/242937
+R365_MISMATCH [E] prefill1088_r1 bad_rows=3 diff_cols=30 first=[(2008, -4, -1), (2009, -3, -1), (2010, -2, -1), (2012, -4, -1), (2013, -3, -1), (2014, -2, -1), (2016, -4, -1), (2017, -3, -1), (2018, -2, -1), (2020, -4, -1), (2021, -3, -1), (2022, -2, -1)]
+R365_CTX [E] prefill1088_r1 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [E] ORACLE prefill1088_r1: not bit-exact vs pristine reference
+R365_COMPILE [E] prefill1088_r1 first_call_seconds=0.02
+R365_KNOCKOUT_OK [E] prefill1088 437630/437630
+R365_MISMATCH [E] prefill1088 bad_rows=2 diff_cols=45 first=[(1988, -4, -1), (1989, -3, -1), (1990, -2, -1), (1992, -4, -1), (1993, -3, -1), (1994, -2, -1), (1996, -4, -1), (1997, -3, -1), (1998, -2, -1), (2000, -4, -1), (2001, -3, -1), (2002, -2, -1)]
+R365_CTX [E] prefill1088 row=0 vis=0 qp=0 cb=0 ec=0 tc=1
+R365_FAIL [E] ORACLE prefill1088: not bit-exact vs pristine reference
+R365_COMPILE [E] prefill1088 first_call_seconds=0.02
+R365_DET_DIFF [E] deep1 bad_row=0 diff_cols=2048 [(0, 7088, 6348), (1, 7089, 6349), (2, 7090, 6350), (3, 7091, 6351), (4, 100, 14788), (5, 101, 14789), (6, 102, 14790), (7, 103, 14791), (8, 18100, 32372), (9, 18101, 32373), (10, 18102, 32374), (11, 18103, 32375)]
+R365_FAIL [E] DETERMINISM deep1: same-input re-run differs
+R365_DET_DIFF [E] mid5 bad_row=1 diff_cols=3 [(2048, 14472, -1), (2049, 14473, -1), (2050, 14474, -1)]
+R365_FAIL [E] DETERMINISM mid5: same-input re-run differs
+R365_DET_DIFF [E] prefill1088_r1 bad_row=1 diff_cols=627 [(940, -4, -1), (941, -3, -1), (942, -2, -1), (944, -4, -1), (945, -3, -1), (946, -2, -1), (948, -4, -1), (949, -3, -1), (950, -2, -1), (952, -4, -1), (953, -3, -1), (954, -2, -1)]
+R365_FAIL [E] DETERMINISM prefill1088_r1: same-input re-run differs
+R365_DET_DIFF [E] prefill1088 bad_row=0 diff_cols=9 [(1976, -4, -1), (1977, -3, -1), (1978, -2, -1), (1980, -4, -1), (1981, -3, -1), (1982, -2, -1), (1984, -4, -1), (1985, -3, -1), (1986, -2, -1)]
+R365_FAIL [E] DETERMINISM prefill1088: same-input re-run differs
+R365_V_E_VERDICT FAIL
+R365_RUNNER_BEGIN variant-F
+R365_KNOCKOUT_OK [F] edge0 0/0
+R365_CELL_OK [F] edge0 rows=1 nreq=1 ttopk=2048 seconds=0.36
+R365_COMPILE [F] edge0 first_call_seconds=0.36
+R365_KNOCKOUT_OK [F] deep1 512/512
+R365_CELL_OK [F] deep1 rows=1 nreq=1 ttopk=2048 seconds=0.01
+R365_COMPILE [F] deep1 first_call_seconds=0.01
+R365_KNOCKOUT_OK [F] mid5 513/513
+R365_CELL_OK [F] mid5 rows=5 nreq=3 ttopk=2048 seconds=0.37
+R365_COMPILE [F] mid5 first_call_seconds=0.37
+R365_FAIL [F] KNOCKOUT prefill1088_r1: -inf count 443511 != 443612
+R365_MISMATCH [F] prefill1088_r1 bad_rows=83 diff_cols=1760 first=[(12, 960, 2504), (13, 961, 2505), (14, 962, 2506), (15, 963, 2507), (16, 2504, 880), (17, 2505, 881), (18, 2506, 882), (19, 2507, 883), (20, 880, 2324), (21, 881, 2325), (22, 882, 2326), (23, 883, 2327)]
+R365_CTX [F] prefill1088_r1 row=10 vis=684 qp=10895 cb=443 ec=1772 tc=0
+R365_FAIL [F] ORACLE prefill1088_r1: not bit-exact vs pristine reference
+R365_COMPILE [F] prefill1088_r1 first_call_seconds=0.02
+R365_FAIL [F] KNOCKOUT prefill1088: -inf count 423888 != 423965
+R365_MISMATCH [F] prefill1088 bad_rows=91 diff_cols=1628 first=[(420, 1236, 19204), (421, 1237, 19205), (422, 1238, 19206), (423, 1239, 19207), (424, 19204, 28008), (425, 19205, 28009), (426, 19206, 28010), (427, 19207, 28011), (428, 28008, 4928), (429, 28009, 4929), (430, 28010, 4930), (431, 28011, 4931)]
+R365_CTX [F] prefill1088 row=6 vis=7141 qp=13342 cb=512 ec=2048 tc=3
+R365_FAIL [F] ORACLE prefill1088: not bit-exact vs pristine reference
+R365_COMPILE [F] prefill1088 first_call_seconds=0.28
+R365_KNOCKOUT_OK [F] edge0 0/0
+R365_CELL_OK [F] edge0 rows=1 nreq=1 ttopk=2048 seconds=0.00
+R365_COMPILE [F] edge0 first_call_seconds=0.00
+R365_KNOCKOUT_OK [F] deep1 512/512
+R365_CELL_OK [F] deep1 rows=1 nreq=1 ttopk=2048 seconds=0.01
+R365_COMPILE [F] deep1 first_call_seconds=0.01
+R365_KNOCKOUT_OK [F] mid5 299/299
+R365_CELL_OK [F] mid5 rows=5 nreq=3 ttopk=2048 seconds=0.00
+R365_COMPILE [F] mid5 first_call_seconds=0.00
+R365_FAIL [F] KNOCKOUT prefill1088_r1: -inf count 242849 != 242937
+R365_MISMATCH [F] prefill1088_r1 bad_rows=72 diff_cols=316 first=[(624, 1040, 1916), (625, 1041, 1917), (626, 1042, 1918), (627, 1043, 1919), (628, 1916, 5032), (629, 1917, 5033), (630, 1918, 5034), (631, 1919, 5035), (632, 5032, 6476), (633, 5033, 6477), (634, 5034, 6478), (635, 5035, 6479)]
+R365_CTX [F] prefill1088_r1 row=41 vis=1718 qp=12742 cb=235 ec=940 tc=3
+R365_FAIL [F] ORACLE prefill1088_r1: not bit-exact vs pristine reference
+R365_COMPILE [F] prefill1088_r1 first_call_seconds=0.02
+R365_FAIL [F] KNOCKOUT prefill1088: -inf count 437504 != 437630
+R365_MISMATCH [F] prefill1088 bad_rows=119 diff_cols=1048 first=[(8, 1048, 384), (9, 1049, 385), (10, 1050, 386), (11, 1051, 387), (12, 384, 240), (13, 385, 241), (14, 386, 242), (15, 387, 243), (16, 240, 660), (17, 241, 661), (18, 242, 662), (19, 243, 663)]
+R365_CTX [F] prefill1088 row=7 vis=263 qp=1207 cb=302 ec=1208 tc=0
+R365_FAIL [F] ORACLE prefill1088: not bit-exact vs pristine reference
+R365_COMPILE [F] prefill1088 first_call_seconds=0.02
+R365_DET_DIFF [F] deep1 bad_row=0 diff_cols=2048 [(0, 7088, 6348), (1, 7089, 6349), (2, 7090, 6350), (3, 7091, 6351), (4, 100, 14788), (5, 101, 14789), (6, 102, 14790), (7, 103, 14791), (8, 18100, 32372), (9, 18101, 32373), (10, 18102, 32374), (11, 18103, 32375)]
+R365_FAIL [F] DETERMINISM deep1: same-input re-run differs
+R365_DET_DIFF [F] mid5 bad_row=1 diff_cols=3 [(2048, 14472, -1), (2049, 14473, -1), (2050, 14474, -1)]
+R365_FAIL [F] DETERMINISM mid5: same-input re-run differs
+R365_DET_DIFF [F] prefill1088_r1 bad_row=1 diff_cols=627 [(940, -4, -1), (941, -3, -1), (942, -2, -1), (944, -4, -1), (945, -3, -1), (946, -2, -1), (948, -4, -1), (949, -3, -1), (950, -2, -1), (952, -4, -1), (953, -3, -1), (954, -2, -1)]
+R365_FAIL [F] DETERMINISM prefill1088_r1: same-input re-run differs
+R365_DET_DIFF [F] prefill1088 bad_row=1 diff_cols=687 [(1136, 1136, -4), (1137, -1, -3), (1138, -1, -2), (1140, -1, -4), (1141, -1, -3), (1142, -1, -2), (1144, -1, -4), (1145, -1, -3), (1146, -1, -2), (1148, -1, -4), (1149, -1, -3), (1150, -1, -2)]
+R365_FAIL [F] DETERMINISM prefill1088: same-input re-run differs
+R365_V_F_VERDICT FAIL
+R365_RUNNER_BEGIN variant-B (pre-r363 static-512 bytes)
+R365_KNOCKOUT_OK [B] edge0 0/0
+R365_CELL_OK [B] edge0 rows=1 nreq=1 ttopk=2048 seconds=251.52
+R365_COMPILE [B] edge0 first_call_seconds=251.52
+R365_KNOCKOUT_OK [B] deep1 512/512
+R365_CELL_OK [B] deep1 rows=1 nreq=1 ttopk=2048 seconds=0.01
+R365_COMPILE [B] deep1 first_call_seconds=0.01
+R365_FAIL [B] KNOCKOUT prefill1088_r1: -inf count 74292 != 74862
+R365_MISMATCH [B] prefill1088_r1 bad_rows=284 diff_cols=236 first=[(44, 1552, 3912), (45, 1553, 3913), (46, 1554, 3914), (47, 1555, 3915), (48, 3912, 2016), (49, 3913, 2017), (50, 3914, 2018), (51, 3915, 2019), (52, 2016, 2872), (53, 2017, 2873), (54, 2018, 2874), (55, 2019, 2875)]
+R365_CTX [B] prefill1088_r1 row=9 vis=1010 qp=4321 cb=70 ec=280 tc=2
+R365_FAIL [B] ORACLE prefill1088_r1: not bit-exact vs pristine reference
+R365_COMPILE [B] prefill1088_r1 first_call_seconds=0.03
+R365_FAIL [B] KNOCKOUT prefill1088: -inf count 425117 != 427527
+R365_MISMATCH [B] prefill1088 bad_rows=540 diff_cols=916 first=[(1132, 560, 18184), (1133, 561, 18185), (1134, 562, 18186), (1135, 563, 18187), (1136, 18184, 9224), (1137, 18185, 9225), (1138, 18186, 9226), (1139, 18187, 9227), (1140, 9224, 2644), (1141, 9225, 2645), (1142, 9226, 2646), (1143, 9227, 2647)]
+R365_CTX [B] prefill1088 row=3 vis=4924 qp=2350 cb=512 ec=2048 tc=3
+R365_FAIL [B] ORACLE prefill1088: not bit-exact vs pristine reference
+R365_V_B_VERDICT FAIL
+R365_PROBE_VERDICT RED fail_count=64

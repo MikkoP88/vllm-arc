@@ -228,11 +228,35 @@ the runtime-rank fused-kernel compile fix live (minutes → 14 s) while
 characterizing its scale defect bit-exactly (rows 1088 × block_topk
 512 fails on three independent capture points — the knockout census
 short, late-rank fill junk, run-to-run nondeterminism — the probe17
-signature; every rows≤9 cell bit-exact), so the fused kernel is its
-own rung (the r365 differential probe: characterization /
-static-strip / barrier / selection-split / the pre-r363 static-512
-branch decider) and first-serve correctness rides the known-correct
-chain. The next rung is P7.5 (the PLE host-offload leg).
+signature; every rows≤9 cell bit-exact), so first-serve correctness
+rode the known-correct chain while the fused kernel ran as its own
+measured rung — NOW COMPLETE (r365 → r366 → r366b → r367, banked
+`results/2026-12-06-p74-r367-fusedtopk-green/`): the r365
+differential named both defects (variant E: the knockout store lost
+to the next rank's pipelined strip load; variant B: the
+knockout-in-scratch design itself unsafe at scale, both defects
+OLDER than the r363 dynamic-rank conversion), the r366 fix
+restructured the rank axis into three DISJOINT out regions (every
+out lane written exactly once, no store-order left to lose) + the
+`tl.debug_barrier()` after the knockout store inside the block≥0
+scalar guard, the r366b oracle proved it GREEN at prefill grid
+scale (fail_count=0 tie_benign_rows=8 — census exact at every cell,
+zero unwritten, all five exhaustion cells bit-exact, determinism and
+fresh-input green, compile ≤ 13.9 s; the residual mismatches proven
+the benign tie-order class: adjacent-rank swaps of bit-equal scores,
+set-equal selection, the qwen4 production geometry fully bit-exact),
+and the r367 re-leg took the fixed kernel LIVE IN THE ENGINE — image
+`vllm-arc:v0.30.0-b70-p74c` (the 1-file re-cut), the explicit
+`ARC_QSA_FUSED=1` override, `R367_FUSEDTOPK_VERDICT GREEN
+GATE_FAIL=0`: the fused path positively TAKEN (the engine's own
+jit_monitor `_qsa_topk_expand_kernel` line, one request-time
+compile absorbed by the first generation — the r362 minutes-long
+class stays closed) with THREE coherent PROMPT_OK generations
+through it, zero logprob NaNs, zero kernel faults, the W14 incumbent
+restored healthy by the trap. The perf backbone the torch chain
+replaced is restored; the qwen38 lane's certified posture is
+byte-identical (the fused kernel remains the engine default there).
+The next rung is P7.5 (the PLE host-offload leg).
 
 ## Improvement-lane status
 

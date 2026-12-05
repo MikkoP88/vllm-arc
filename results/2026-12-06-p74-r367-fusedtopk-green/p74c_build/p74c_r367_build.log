@@ -1,0 +1,99 @@
+R367_STAGE_OK tarball md5-verified (224d3c4a1e99d94901df1de0946c5b15)
+R367_CONTEXT_OK (1 file extracted, manifest cut, the r366 fix forms present)
+=== [r367] building vllm-arc:v0.30.0-b70-p74c FORK_SHA=0c1d9347b8958f3c8ac2458b44822da20c99e2dd BUILT=2026-12-05T23:11:23Z (docker build only -- W14 undisturbed) ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.40kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/vllm-arc:v0.30.0-b70-p74b
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74b@sha256:1a1530b6c338e702f30b00adf2ef1628470cf3b8948da29608d0e5ebc0a48cc7
+#5 resolve docker.io/library/vllm-arc:v0.30.0-b70-p74b@sha256:1a1530b6c338e702f30b00adf2ef1628470cf3b8948da29608d0e5ebc0a48cc7 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 66.39kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74b@sha256:1a1530b6c338e702f30b00adf2ef1628470cf3b8948da29608d0e5ebc0a48cc7
+#5 DONE 0.5s
+
+#6 [2/4] COPY vllm_gaudi /tmp/p74st/vllm_gaudi
+#6 DONE 0.0s
+
+#7 [3/4] COPY overlay.md5 p74c_image_assert.py /tmp/p74st/
+#7 DONE 0.0s
+
+#8 [4/4] RUN set -euxo pipefail;     SP=/opt/venv/lib/python3.12/site-packages;     cp /tmp/p74st/vllm_gaudi/xpu/qwen4/ops/qsa.py        $SP/vllm_gaudi/xpu/qwen4/ops/qsa.py;     find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true;     export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib;     /opt/venv/bin/python /tmp/p74st/p74c_image_assert.py;     { cat /etc/vllm-arc/IMAGE_MANIFEST;       echo "p74c=P7.4c FUSED-TOPK CANDIDATE -- p74b + the 1-file qsa.py overlay of the 0c1d9347b8958f3c8ac2458b44822da20c99e2dd content commit (the r366 + r366b landings): THE R366 KERNEL FIX in ops/qsa.py (defect 6b: the rank axis restructured into three DISJOINT out regions -- selected [0, min(vis,cb)) write real block values; EXHAUSTED ranks keep the -1 marker store, the reference's own ranks < cb AND ranks < vis invalid class, final chain bytes at lanes strictly below ec never touched by tail or fill; only the k >= cb lanes skip, covered exactly by the tail [ec, ec+tc) + the fill [fill_after, WIDTH) -- every out lane written exactly once, no out-store ordering remains; defect 6a: tl.debug_barrier() after the knockout store inside the block>=0 scalar guard, the knockout VISIBLE to the next rank's strip load) + the r366b TIE-ORDER docstring finding (the residual adjacent-rank swaps are bit-equal-score ties the device topk small-k sort network flips -- set-equal selection, unobservable downstream; the qwen4 production geometry fully bit-exact). Fix PROVEN by the r366 oracle re-run (r366b GREEN fail_count=0 tie_benign_rows=8, evidence /root/build/logs/r366_oracle_20261205_225557). Serve vehicle UNCHANGED (serve_arc_b70.sh r364 e959ac5d, the EXPLICIT ARC_QSA_FUSED=1 override). WORKING CANDIDATE -- NOT a certificate (law 11): the fused-topk re-leg = ARC_QSA_FUSED=1 on the qwen4 candidate posture, W14 restore discipline.";       echo "p74c_fork_sha=0c1d9347b8958f3c8ac2458b44822da20c99e2dd";       echo "p74c_built=2026-12-05T23:11:23Z";       echo "p74c_built_by=r367";       echo "p74c_parent=p74b_fork_sha=3b51130dda2112bbba3ebec3d7d13c2a4f35fe77";     } > /etc/vllm-arc/IMAGE_MANIFEST.p74c;     mv /etc/vllm-arc/IMAGE_MANIFEST.p74c /etc/vllm-arc/IMAGE_MANIFEST;     rm -rf /tmp/p74st;     tail -5 /etc/vllm-arc/IMAGE_MANIFEST
+#8 0.228 + SP=/opt/venv/lib/python3.12/site-packages
+#8 0.228 + cp /tmp/p74st/vllm_gaudi/xpu/qwen4/ops/qsa.py /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/ops/qsa.py
+#8 0.259 + find /opt/venv/lib/python3.12/site-packages/vllm_gaudi -name __pycache__ -type d -exec rm -rf '{}' +
+#8 0.281 + export LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.281 + LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.281 + /opt/venv/bin/python /tmp/p74st/p74c_image_assert.py
+#8 4.086 P74C_BYTES_OK 1 file installed byte-identical (ops/qsa.py)
+#8 4.086 P74C_KERNEL_FORM_OK the r366 fix live in the installed kernel (three-region guard x1, 12-space barrier x1, knockout guard x1, old unguarded adjacency x0)
+#8 4.086 P74C_PYCOMPILE_OK ops/qsa.py + the qwen4 tree 18 .py
+#8 4.086 INFO 12-05 23:11:29 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+#8 4.086 INFO 12-05 23:11:29 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+#8 4.086 INFO 12-05 23:11:29 [__init__.py:54] - hpu -> vllm_gaudi:register
+#8 4.086 INFO 12-05 23:11:29 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+#8 5.153 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 5.153   return _enum_zes_device_infos(visible_mask)
+#8 5.264 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+#8 5.264   count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+#8 13.12 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 13.12   return _enum_zes_device_infos(visible_mask)
+#8 15.98 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 15.98   return _enum_zes_device_infos(visible_mask)
+#8 15.99 INFO 12-05 23:11:40 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+#8 15.99 INFO 12-05 23:11:40 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+#8 17.08 WARNING 12-05 23:11:42 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+#8 18.57 P74C_REGISTRATION_OK 4 lazy paths live in ModelRegistry
+#8 18.57 P74C_ADAPTER_OK qwen4_moe registered
+#8 18.57 P74C_QSA_IMPORT_OK the installed ops.qsa module imports, qsa_top_k_per_row_xpu present
+#8 18.57 P74C_IMAGE_ASSERTS_OK
+#8 20.78 + cat /etc/vllm-arc/IMAGE_MANIFEST
+#8 20.78 + echo 'p74c=P7.4c FUSED-TOPK CANDIDATE -- p74b + the 1-file qsa.py overlay of the 0c1d9347b8958f3c8ac2458b44822da20c99e2dd content commit (the r366 + r366b landings): THE R366 KERNEL FIX in ops/qsa.py (defect 6b: the rank axis restructured into three DISJOINT out regions -- selected [0, min(vis,cb)) write real block values; EXHAUSTED ranks keep the -1 marker store, the reference'\''s own ranks < cb AND ranks < vis invalid class, final chain bytes at lanes strictly below ec never touched by tail or fill; only the k >= cb lanes skip, covered exactly by the tail [ec, ec+tc) + the fill [fill_after, WIDTH) -- every out lane written exactly once, no out-store ordering remains; defect 6a: tl.debug_barrier() after the knockout store inside the block>=0 scalar guard, the knockout VISIBLE to the next rank'\''s strip load) + the r366b TIE-ORDER docstring finding (the residual adjacent-rank swaps are bit-equal-score ties the device topk small-k sort network flips -- set-equal selection, unobservable downstream; the qwen4 production geometry fully bit-exact). Fix PROVEN by the r366 oracle re-run (r366b GREEN fail_count=0 tie_benign_rows=8, evidence /root/build/logs/r366_oracle_20261205_225557). Serve vehicle UNCHANGED (serve_arc_b70.sh r364 e959ac5d, the EXPLICIT ARC_QSA_FUSED=1 override). WORKING CANDIDATE -- NOT a certificate (law 11): the fused-topk re-leg = ARC_QSA_FUSED=1 on the qwen4 candidate posture, W14 restore discipline.'
+#8 20.78 + echo p74c_fork_sha=0c1d9347b8958f3c8ac2458b44822da20c99e2dd
+#8 20.78 + echo p74c_built=2026-12-05T23:11:23Z
+#8 20.78 + echo p74c_built_by=r367
+#8 20.78 + echo p74c_parent=p74b_fork_sha=3b51130dda2112bbba3ebec3d7d13c2a4f35fe77
+#8 20.78 + mv /etc/vllm-arc/IMAGE_MANIFEST.p74c /etc/vllm-arc/IMAGE_MANIFEST
+#8 20.78 + rm -rf /tmp/p74st
+#8 20.79 + tail -5 /etc/vllm-arc/IMAGE_MANIFEST
+#8 20.79 p74c=P7.4c FUSED-TOPK CANDIDATE -- p74b + the 1-file qsa.py overlay of the 0c1d9347b8958f3c8ac2458b44822da20c99e2dd content commit (the r366 + r366b landings): THE R366 KERNEL FIX in ops/qsa.py (defect 6b: the rank axis restructured into three DISJOINT out regions -- selected [0, min(vis,cb)) write real block values; EXHAUSTED ranks keep the -1 marker store, the reference's own ranks < cb AND ranks < vis invalid class, final chain bytes at lanes strictly below ec never touched by tail or fill; only the k >= cb lanes skip, covered exactly by the tail [ec, ec+tc) + the fill [fill_after, WIDTH) -- every out lane written exactly once, no out-store ordering remains; defect 6a: tl.debug_barrier() after the knockout store inside the block>=0 scalar guard, the knockout VISIBLE to the next rank's strip load) + the r366b TIE-ORDER docstring finding (the residual adjacent-rank swaps are bit-equal-score ties the device topk small-k sort network flips -- set-equal selection, unobservable downstream; the qwen4 production geometry fully bit-exact). Fix PROVEN by the r366 oracle re-run (r366b GREEN fail_count=0 tie_benign_rows=8, evidence /root/build/logs/r366_oracle_20261205_225557). Serve vehicle UNCHANGED (serve_arc_b70.sh r364 e959ac5d, the EXPLICIT ARC_QSA_FUSED=1 override). WORKING CANDIDATE -- NOT a certificate (law 11): the fused-topk re-leg = ARC_QSA_FUSED=1 on the qwen4 candidate posture, W14 restore discipline.
+#8 20.79 p74c_fork_sha=0c1d9347b8958f3c8ac2458b44822da20c99e2dd
+#8 20.79 p74c_built=2026-12-05T23:11:23Z
+#8 20.79 p74c_built_by=r367
+#8 20.79 p74c_parent=p74b_fork_sha=3b51130dda2112bbba3ebec3d7d13c2a4f35fe77
+#8 DONE 20.9s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:7730301b9fff2679e53413f7a65bf06da31630bee06b8a5c5af73eb18005df6d done
+#9 exporting config sha256:27f41e669df7d96cc54b94b2a0b1c73b10a0ee746af94abdd5256fcc628e6432 done
+#9 exporting attestation manifest sha256:05692de30e1a7bd22a23bb0b8c65373d80b5ff0b8e7d70cf129f7f589ca89ec6 done
+#9 exporting manifest list sha256:15aeb4a0326521469c3b86d023baf0e50634bd21696f21f701ded3a06c515e55 done
+#9 naming to docker.io/library/vllm-arc:v0.30.0-b70-p74c done
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74c
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74c 0.3s done
+#9 DONE 0.7s
+R367_P74C_BUILT 2026-12-05T23:11:46Z
+p74c_fork_sha=0c1d9347b8958f3c8ac2458b44822da20c99e2dd
+p74c_built=2026-12-05T23:11:23Z
+p74c_built_by=r367
+p74c_parent=p74b_fork_sha=3b51130dda2112bbba3ebec3d7d13c2a4f35fe77
+vllm_gaudi/xpu/qwen4/ops/qsa.py: OK
+R367_IMAGE_OK vllm-arc:v0.30.0-b70-p74c p74c_fork_sha=0c1d9347b8958f3c8ac2458b44822da20c99e2dd (1 file verified installed, the r366 kernel fix live)
+R367_DONE 2026-12-05T23:11:48Z -- P7.4c candidate cut; NEXT: the fused-topk re-leg (ARC_QSA_FUSED=1 on the qwen4 posture: text-only, checkpoint-native quant, paged PLE, TRUE eager, checkpoint-native dtype, the FIXED fused selection; W14 restore discipline)
