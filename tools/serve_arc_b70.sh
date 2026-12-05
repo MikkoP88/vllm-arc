@@ -92,6 +92,28 @@
 #               external_patches/vllm/patch_arc_xpu_fa2_route.py:88 and
 #               patch_arc_xpu_fa2_slide_route.py:40); unset = no env line,
 #               the patches' own default (routes on).
+#   ARC_TEXTONLY 1 = append --language-model-only (r358, the P7.4 qwen4
+#               first serve): the pinned core's NATIVE text-only mode
+#               (engine/arg_utils.py:1367 -> MultiModalConfig.
+#               language_model_only, config/multimodal.py:91) = the
+#               recipe's "enable Text only to skip the vision encoder"
+#               (recipes.vllm.ai Qwen4-35B-A3B serving notes); the model
+#               builds the vision tower as StageMissingLayer and no ViT
+#               weights load (qwen4 model.py:1039 language_model_only
+#               branch). Unset/0 = no flag, the stock multimodal
+#               posture byte-identical.
+#
+# r358 SKIN-LAW SYMMETRY (P7.4, 2026-12-05): the qwen4 FAMILY joins the
+# gemma law's fully-native default. A qwen4 boot (ARC_SERVED/ARC_MODEL
+# matching *qwen4*) NEVER inherits the qwen3.8 skin: UNSET template
+# resolves to the CHECKPOINT-NATIVE posture (no template mount -- the
+# qwen38 default template is ANOTHER MODEL's template), UNSET parsers
+# omit both flags, and explicit qwen3-family template/parser values on
+# a qwen4 boot die boot-loud -- the same "never another model's skin"
+# class as the r272 gemma directive. The qwen4-35b-a3b checkpoint ships
+# its own chat template (tokenizer-compat/chat_template.jinja); the
+# first serve boots template-less (the raw completions face gates the
+# boot; the chat/template surface is its own later increment).
 #
 # Model flags are the D-champion surface for qwen3.8-27b-fp8 (rig
 # /root/serve_lmc_v133.sh, plan Appendix F): TP2, block 64, fp8 quant +
@@ -187,6 +209,10 @@ ARC_QUANT=${ARC_QUANT-fp8}
 ARC_FP8=${ARC_FP8:-0}
 ARC_DTYPE=${ARC_DTYPE:-float16}
 ARC_SPEC_METHOD=${ARC_SPEC_METHOD:-}
+# r358 (P7.4 qwen4 first serve): 1 = append --language-model-only (the
+# pinned core's NATIVE text-only mode -- the header knob doc above).
+# 0/unset emits NO flag: the stock multimodal posture byte-identical.
+ARC_TEXTONLY=${ARC_TEXTONLY:-0}
 RIG=/root/build
 
 # Refusal posture (p30 merge): MTP-on (ARC_SPEC>0) is a P2-candidate
@@ -248,14 +274,24 @@ HAVE_SKIN=$(docker inspect "$ARC_NAME" --format '{{index .Config.Labels "arc_ski
 # template mount, no parser flags, the checkpoint-native posture --
 # never substituted with a foreign one.
 # r272: the skin defaults resolve per model family
+# r358: the qwen4 family joins (the skin-law symmetry -- see the header)
 case "${ARC_SERVED:-x}|${ARC_MODEL:-x}" in
   *gemma*) ARC_FAMILY=gemma ;;
+  *qwen4*|*Qwen4*) ARC_FAMILY=qwen4 ;;  # capital variant: a HF-default-style
+  # "Qwen4-..." mount must not silently fall to family=qwen and inherit the
+  # qwen38 skin -- the skin guards key off the family resolution
   *)       ARC_FAMILY=qwen ;;
 esac
 if [ "$ARC_FAMILY" = gemma ] && [ "${ARC_TEMPLATE+set}" != set ]; then
   # UNSET on gemma = fully removed (never the qwen default template). An
   # EXPLICIT __qwen_default__ or qwen path on a gemma boot is NOT the
   # removed class -- it reaches the FATAL guards in the case block below.
+  ARC_TEMPLATE=""
+fi
+if [ "$ARC_FAMILY" = qwen4 ] && [ "${ARC_TEMPLATE+set}" != set ]; then
+  # r358 skin-law symmetry: UNSET on qwen4 = checkpoint-native (never the
+  # qwen38 default template -- ANOTHER MODEL's). An EXPLICIT
+  # __qwen_default__ or qwen3-family path reaches the FATAL guards below.
   ARC_TEMPLATE=""
 fi
 ARC_TEMPLATE=${ARC_TEMPLATE-__qwen_default__}
@@ -270,6 +306,12 @@ case "$ARC_TEMPLATE" in
       echo "set ARC_TEMPLATE=<gemma template> or leave it unset for the fully-removed skin"
       exit 1
     fi
+    if [ "$ARC_FAMILY" = qwen4 ]; then
+      echo "FATAL: ARC_TEMPLATE=__qwen_default__ on a qwen4 boot -- the qwen3.8 chat"
+      echo "template is ANOTHER MODEL's skin (the r358 skin-law symmetry); leave it"
+      echo "unset for the checkpoint-native qwen4 skin"
+      exit 1
+    fi
     if [ -f "$CT_SRC" ]; then
       CT_MOUNT="-v $CT_SRC:/root/chat_template_qwen38_high.jinja:ro"
       CT_FLAG="--chat-template /root/chat_template_qwen38_high.jinja"
@@ -278,13 +320,22 @@ case "$ARC_TEMPLATE" in
       echo "OpenAI reasoning_effort compat; in-repo copy: assets/chat_template_qwen38_high.jinja)"
     fi ;;
   "") : ;;  # explicitly no template — checkpoint-native skin (also the
-      # gemma-unset resolution: the fully-removed lawful skin)
+      # gemma/qwen4-unset resolution: the fully-removed lawful skin)
   *)  if [ "$ARC_FAMILY" = gemma ]; then
         case "$(basename "$ARC_TEMPLATE")" in
           *qwen*)
             echo "FATAL: qwen chat template '$ARC_TEMPLATE' on a gemma boot --"
             echo "forbidden (skin law, standing directive 2026-11-28); use a gemma"
             echo "template (assets/chat_template_gemma4.jinja) or unset for native"
+            exit 1 ;;
+        esac
+      fi
+      if [ "$ARC_FAMILY" = qwen4 ]; then
+        case "$(basename "$ARC_TEMPLATE")" in
+          *qwen3*)
+            echo "FATAL: qwen3-family chat template '$ARC_TEMPLATE' on a qwen4 boot --"
+            echo "ANOTHER MODEL's skin (the r358 skin-law symmetry); use the qwen4"
+            echo "checkpoint's own template or leave it unset for checkpoint-native"
             exit 1 ;;
         esac
       fi
@@ -373,6 +424,14 @@ if [ "${VLLM_ARC_XG_COMPACT:-0}" = 1 ]; then
   XG_FLAG="--structured-outputs-config '{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}'"
 fi
 
+# r358 text-only flag (P7.4): --language-model-only ONLY when explicitly
+# requested; 0/unset emits NO flag (the stock multimodal posture is
+# byte-identical to the pre-knob script).
+TEXTONLY_FLAG=""
+if [ "$ARC_TEXTONLY" = 1 ]; then
+  TEXTONLY_FLAG="--language-model-only"
+fi
+
 # Quantization flag (P6.26): default emits the incumbent's certified
 # --quantization fp8. ARC_QUANT="" (empty) omits the flag so the
 # checkpoint's quantization_config resolves the method itself — required
@@ -416,6 +475,22 @@ if [ "$ARC_FAMILY" = gemma ]; then
     echo "leave it unset for the fully-removed skin"
     exit 1 ;;
   esac
+  RP_FLAG=""; TP_FLAG=""
+  if [ -n "${ARC_RPARSER-}" ]; then RP_FLAG="--reasoning-parser $ARC_RPARSER"; fi
+  if [ -n "${ARC_TPARSER-}" ]; then TP_FLAG="--tool-call-parser $ARC_TPARSER --enable-auto-tool-choice"; fi
+elif [ "$ARC_FAMILY" = qwen4 ]; then
+  # r358 skin-law symmetry: qwen4's UNSET parser posture = fully removed
+  # (no flags -- the checkpoint-native skin; an explicit parser name
+  # passes through for the CORE's own registry to validate at boot).
+  # qwen3-family parser values are ANOTHER MODEL's parsers -- FATAL.
+  case "${ARC_RPARSER-}" in *qwen3*)
+    echo "FATAL: ARC_RPARSER='$ARC_RPARSER' (a qwen3 reasoning parser) on a qwen4"
+    echo "boot -- ANOTHER MODEL's skin (the r358 skin-law symmetry)"
+    exit 1 ;; esac
+  case "${ARC_TPARSER-}" in *qwen3*)
+    echo "FATAL: ARC_TPARSER='$ARC_TPARSER' (a qwen3 tool parser) on a qwen4 boot --"
+    echo "ANOTHER MODEL's skin (the r358 skin-law symmetry)"
+    exit 1 ;; esac
   RP_FLAG=""; TP_FLAG=""
   if [ -n "${ARC_RPARSER-}" ]; then RP_FLAG="--reasoning-parser $ARC_RPARSER"; fi
   if [ -n "${ARC_TPARSER-}" ]; then TP_FLAG="--tool-call-parser $ARC_TPARSER --enable-auto-tool-choice"; fi
@@ -562,6 +637,7 @@ exec /opt/venv/bin/vllm serve --model /models/target \
   $RP_FLAG \
   $TP_FLAG \
   $CT_FLAG \
+  $TEXTONLY_FLAG \
   --no-disable-hybrid-kv-cache-manager \
   $LMC_FLAG \
   $COMPILATION_FLAG \
@@ -581,3 +657,6 @@ echo "ARC_SERVE_KNOBS dtype=$ARC_DTYPE kvdtype=${ARC_KVDTYPE:-fp8_e4m3} attn_fa2
 # the fully-removed lawful gemma skin; p266_skin_audit.py reads this
 # line as the resolved posture proof.
 echo "ARC_SERVE_SKIN family=$ARC_FAMILY tmpl=${ARC_TEMPLATE:-<native>} rp=${ARC_RPARSER:-<none>} tp=${ARC_TPARSER:-<none>} $(date +%H:%M:%S)"
+# r358: the P7 text-only posture on its own line (the launch/knobs/skin
+# lines keep their byte layouts -- pull tools parse them).
+echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY $(date +%H:%M:%S)"
