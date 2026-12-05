@@ -1,0 +1,243 @@
+--- donor-lf/offload/__init__.py
++++ port/offload/__init__.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/offload/__init__.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: the docs/RADIANCE_PORT.md docstring pointer -> this port bank (1 -> 2 lines, the repo 120-col face).
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Qwen4Exp PLE n-gram NVMe offload.
+@@ -9,7 +13,8 @@
+ PLE layer serves n-gram lookups from NVMe through the paged reader in
+ :mod:`.ple_nvme` instead of allocating the dense weight.
+ 
+-Configuration knobs (see ``docs/RADIANCE_PORT.md``): ``VLLM_PLE_NVME_DIR``,
++Configuration knobs (see the port record
++``results/2026-12-05-p72-r355-qwen4-radiance-port/VERDICT.md``): ``VLLM_PLE_NVME_DIR``,
+ ``VLLM_PLE_CACHE_GB``, ``VLLM_PLE_CACHE_REUSE``, ``VLLM_PLE_PAGE_SIZE``,
+ and ``VLLM_PLE_TABLE_NAME``.
+ """
+
+--- donor-lf/offload/int6_table.py
++++ port/offload/int6_table.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/offload/int6_table.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """int6 layout and dequantization for the PLE n-gram table.
+
+--- donor-lf/offload/ple_nvme.py
++++ port/offload/ple_nvme.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/offload/ple_nvme.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Paged NVMe reader for the PLE n-gram int6 table.
+
+--- donor-lf/xpu/draft_quant.py
++++ port/draft_quant.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/draft_quant.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: the vllm_gaudi.models.qwen4_exp self-path -> vllm_gaudi.xpu.qwen4 (the flattened port path; 1 line).
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """W13: online mxfp4 weight-only quantization of the MTP draft's dense
+@@ -340,7 +344,7 @@
+     # (replay bypasses python) -- zero signal there is itself the
+     # confirmation the step is captured.
+     try:
+-        from vllm_gaudi.models.qwen4_exp.xpu.ops import qsa as _qops
++        from vllm_gaudi.xpu.qwen4.ops import qsa as _qops
+         for _name in ("qsa_mqa_paged", "qsa_select_paged_tokens",
+                       "qsa_sparse_paged_attention", "qsa_store_cache_rows"):
+             _fn = getattr(_qops, _name, None)
+
+--- donor-lf/xpu/expert_offload.py
++++ port/expert_offload.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/expert_offload.py (CRLF->LF normalized; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ """Qwen4Exp MXFP4 expert offload for Intel XPU hosts (radiance W8a).
+ 
+ The checkpoint's routed experts are 29.9 GiB per TP rank -- alone nearly
+
+--- donor-lf/xpu/host_view_ext.cpp
++++ port/host_view_ext.cpp
+@@ -1,3 +1,7 @@
++// PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++// vllm_gaudi/models/qwen4_exp/xpu/host_view_ext.cpp (LF-native bytes kept; donor read-only
++// per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++// Rewrites: none.
+ // host_view_ext.cpp — wrap a PINNED HOST pointer as an XPU tensor.
+ //
+ // The W8b cold tier: non-resident experts stay in pinned host rows and the
+
+--- donor-lf/xpu/hyperconnection.py
++++ port/hyperconnection.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/hyperconnection.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """HyperConnection (Gated Residual) utilities for the Intel XPU model variant.
+
+--- donor-lf/xpu/indexer_qsa.py
++++ port/indexer_qsa.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/indexer_qsa.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Qwen4Exp weight-free QSA indexer."""
+
+--- donor-lf/xpu/low_latency_gemm.py
++++ port/low_latency_gemm.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/low_latency_gemm.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Qwen4Exp low-latency GEMM hook for Intel XPU."""
+
+--- donor-lf/xpu/model.py
++++ port/model.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/model.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Inference-only Qwen4Exp model."""
+
+--- donor-lf/xpu/model_state.py
++++ port/model_state.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/model_state.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Model-runner state for Qwen4Exp PLE inputs."""
+
+--- donor-lf/xpu/mtp.py
++++ port/mtp.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/mtp.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Inference-only Qwen4Exp MTP (Multi-Token Predictor) model.
+
+--- donor-lf/xpu/ops/__init__.py
++++ port/ops/__init__.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/ops/__init__.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Intel XPU Qwen4Exp kernels; import leaf modules directly."""
+
+--- donor-lf/xpu/ops/hc.py
++++ port/ops/hc.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/ops/hc.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Intel XPU HyperConnection kernels for Qwen4Exp.
+
+--- donor-lf/xpu/ops/qsa.py
++++ port/ops/qsa.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/ops/qsa.py (CRLF->LF normalized; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: none.
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Triton kernels for the Qwen4Exp weight-free QSA path."""
+
+--- donor-lf/xpu/ple_layer.py
++++ port/ple_layer.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/ple_layer.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: the vllm_gaudi.models.qwen4_exp self-path -> vllm_gaudi.xpu.qwen4 (the flattened port path; 1 line).
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """GPU-resident Qwen4Exp position-learning enhancement layers."""
+@@ -47,7 +51,7 @@
+ )
+ from vllm.v1.attention.backends.utils import NULL_BLOCK_ID
+ 
+-from vllm_gaudi.models.qwen4_exp.offload import (
++from vllm_gaudi.xpu.qwen4.offload import (
+     DEFAULT_LAYOUT,
+     PleCacheConfig,
+     PleNvmePager,
+
+--- donor-lf/xpu/qsa.py
++++ port/qsa.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/qsa.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: the vllm_gaudi.models.qwen4_exp self-path -> vllm_gaudi.xpu.qwen4 (the flattened port path; 1 line).
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Intel XPU QSA owner with Triton kernels.
+@@ -630,7 +634,7 @@
+     # the W8e-2b boundary).  Passive unless IEXP_W8H_TIMELINE=1.
+     _w8h = None
+     if os.environ.get("IEXP_W8H_TIMELINE", "0") == "1":
+-        from vllm_gaudi.models.qwen4_exp.xpu.expert_offload import state \
++        from vllm_gaudi.xpu.qwen4.expert_offload import state \
+             as _w8h_state
+         _w8h = _w8h_state()
+         _w8h.w8h_mark_a(("qsa", str(layer_name)))
+
+--- donor-lf/xpu/telemetry.py
++++ port/telemetry.py
+@@ -1,3 +1,7 @@
++# PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
++# vllm_gaudi/models/qwen4_exp/xpu/telemetry.py (LF-native bytes kept; donor read-only
++# per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
++# Rewrites: the vllm_gaudi.models.qwen4_exp self-path -> vllm_gaudi.xpu.qwen4 (the flattened port path; 1 line).
+ # SPDX-License-Identifier: Apache-2.0
+ # Radiance XPU telemetry — comprehensive, env-gated capture points for the
+ # Qwen4Exp forward path. Zero overhead when RADIANCE_TEL is unset.
+@@ -245,7 +249,7 @@
+         # (do_kv_cache_update) and the sparse kernel (forward_qsa), plus
+         # the cache-tensor identity check vs the mamba ssm pool.
+         try:
+-            from vllm_gaudi.models.qwen4_exp.xpu.qsa import \
++            from vllm_gaudi.xpu.qwen4.qsa import \
+                 Qwen4ExpQSAFlashAttentionImpl as QI
+ 
+             for m, kv_arg, sm_arg in (("do_kv_cache_update", 4, 5),

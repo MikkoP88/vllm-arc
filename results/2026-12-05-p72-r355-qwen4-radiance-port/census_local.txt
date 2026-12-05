@@ -1,0 +1,14 @@
+# r355 (P7.2) local import census -- static proofs in our tree
+# (ast walk of every Import/ImportFrom node, module level AND in-function lazy)
+inert vllm_gaudi.mxfp4_w4a16: LAZY (in-function) + ABSENT locally (import raises ImportError when the arm fires, by design)
+inert vllm_gaudi.xpu.w12_lru: LAZY (in-function) + ABSENT locally (import raises ImportError when the arm fires, by design)
+guarded vllm_gaudi.v1.spec_decode.hpu_eagle: exists in our tree; LAZY (in-function import; the donor guards host-specific deps by design)
+guarded vllm_gaudi.v1.worker.hpu_model_runner: exists in our tree; LAZY (in-function import; the donor guards host-specific deps by design)
+intra-port vllm_gaudi.xpu.qwen4.expert_offload: module resolves; symbols state all resolved (top-level bindings or submodules)
+intra-port vllm_gaudi.xpu.qwen4.offload: module resolves; symbols DEFAULT_LAYOUT, PleCacheConfig, PleNvmePager, PleScalesFile, dequant_rows all resolved (top-level bindings or submodules)
+intra-port vllm_gaudi.xpu.qwen4.ops imports SUBMODULE qsa
+intra-port vllm_gaudi.xpu.qwen4.ops: module resolves; symbols qsa all resolved (top-level bindings or submodules)
+intra-port vllm_gaudi.xpu.qwen4.qsa: module resolves; symbols Qwen4ExpQSAFlashAttentionImpl all resolved (top-level bindings or submodules)
+files walked: 18
+STRICT vllm.* modules: 51 (116 syms) | try-wrapped vllm.*: 9 modules | guarded vllm_gaudi.*: 2 | intra-port: 4 | inert: 2
+R355_CENSUS_LOCAL_OK (all static proofs green; module-level vllm_gaudi imports: 0)

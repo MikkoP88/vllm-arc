@@ -12,6 +12,62 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.2 — the radiance shared-machinery port: the qwen4_exp tree lands in vllm_gaudi/xpu/qwen4/ with byte-exact provenance; the core surface proven live on the rig (r355) (2026-12-05)
+
+- **r355** — the P7.2 port landed: **18 donor files →
+  `vllm_gaudi/xpu/qwen4/`** (flattened: the donor's
+  `qwen4_exp/xpu/*` + `qwen4_exp/offload/*` → `xpu/qwen4/*` +
+  `xpu/qwen4/offload/*`, the fork's designed home) **+ 1 new package
+  init = 19 files; 11,004 donor LF lines → 11,076 ported** (+72 =
+  18 x 4 provenance-header lines exactly, every other byte
+  verbatim); the fork-model law held exactly (donor read-only
+  throughout, no donor remote, every file carries its donor
+  repo-relative path + source sha256, the manifest records raw /
+  LF-normalized / ported sha256 per file with the 2 CRLF files
+  disclosed per-file — never a blanket claim); **5 named rewrites,
+  each count==1-asserted**: the four self-path rewrites
+  (`vllm_gaudi.models.qwen4_exp.*` → `vllm_gaudi.xpu.qwen4.*`) +
+  the radiance doc-pointer → the port bank; the two donor package
+  inits absorbed into the new init (raw sha256s recorded); **the two
+  inert arms named and disclosed** (the tcclaviger-derived
+  `vllm_gaudi.xpu.w12_lru` — excluded by law 1/1a, arming raises
+  ImportError by design; radiance's `vllm_gaudi.mxfp4_w4a16` path —
+  ours lives at `vllm_gaudi/xpu/patches/mxfp4_w4a16.py`; both are
+  lazy in-function imports behind opt-in flags, decided by
+  measurement at P7.7/P7.8, never assumed); **the import census
+  proved the same-core vehicle fact by measurement** — ast over
+  every Import/ImportFrom node (module level AND in-function lazy):
+  51 strict `vllm.*` modules / 116 symbols censused, **proven live
+  on the W14 install (the pinned core ced6857):
+  `P72_CORE_SURFACE_VERIFIED modules=51 symbols=116`, zero
+  misses**; the 9 try-wrapped arms + the 2 upstream hpu guarded arms
+  attempted informationally (the hpu arms ImportError on
+  habana_frameworks exactly as the donor's lazy guards design — and
+  the ast containment walk proves **zero module-level `vllm_gaudi`
+  imports anywhere in the port**); the intra-port paths statically
+  resolved in the port tree (module files + top-level bindings /
+  submodules); the inert arms proven LAZY + locally ABSENT (never
+  rig-asserted: radiance's own install carries its mxfp4 path — the
+  honest boundary documented in the rig script's docstring). Four
+  honest harness-defect records (all caught before bank bytes
+  froze: the v1 line-anchored regex undercounting 37/52 vs the true
+  51/116 — blind to in-function lazy imports and multi-line paren
+  imports; the v2 emitted-script template reproducing the very
+  `.format` brace collision it was fixing; the v2 inert-arm design
+  rig-asserting absence where radiance's own path legitimately
+  exists — the proofs moved to the local layer where the claim
+  lives; a cosmetic "top-level bindings" wording over a submodule
+  resolution, fixed at the bank). py_compile clean on all 19 files;
+  ruff clean under the new pyproject exclusion (donor bytes
+  verbatim, the lmcint class — a future fork-owned edit re-faces
+  that file under ruff: drop the exclusion, fix the donor idioms
+  inside). Banked
+  `results/2026-12-05-p72-r355-qwen4-radiance-port/` (VERDICT + the
+  port manifest + the full per-file unified diffs against the
+  pre-rewrite base + the local static census + the live rig
+  census); the evidence-count claim sites re-told in the same PR
+  (336 evidence dirs / 307 VERDICTs of record).
+
 ## P7.1 — the qwen4 reference extraction: the naming mechanism resolved, the checkpoint staged + verified, the config parse proven (r354) (2026-12-05)
 
 - **r354** — every P7.1 question closed by measurement on the rig

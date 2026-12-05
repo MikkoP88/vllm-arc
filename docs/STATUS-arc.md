@@ -183,8 +183,19 @@ provenance), our core already carries the full qwen4_exp package
 missing only those two wiring deltas, the released FP8 checkpoint
 is staged and sha256-verified on the rig (57G, 35/35 LFS + 20/20
 non-LFS), and the core's own Qwen4ExpConfig parses the released
-config completely — no transformers bump. The next rung is P7.2
-(the radiance shared-machinery port).
+config completely — no transformers bump. P7.2 is COMPLETE (r355):
+the radiance shared-machinery tree is ported into
+`vllm_gaudi/xpu/qwen4/` as files with byte-exact provenance (18
+donor files + the new package init, every file carrying its donor
+path + source sha256, the manifest recording raw/LF/ported
+sha256s, the 5 named rewrites count==1-asserted, the two inert
+arms disclosed and proven lazy + locally absent), and the import
+census proved the same-core vehicle fact live on the W14 install —
+every one of the 51 strict `vllm.*` modules / 116 symbols the port
+needs imports on the pinned core (ced6857), zero misses, zero
+module-level `vllm_gaudi` imports anywhere in the port. The next
+rung is P7.3 (the qwen4_moe wiring: the registry alias + the
+config adapter + the lazy registration).
 
 ## Improvement-lane status
 

@@ -65,6 +65,14 @@ extend-exclude = [
     "vllm_gaudi/xpu/patches/lmcint/__init__.py",
     "vllm_gaudi/xpu/patches/lmcint/utils.py",
     "vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py",
+    # vllm-arc (r355, P7.2): the radiance qwen4_exp shared-machinery port
+    # (vllm_gaudi/xpu/qwen4/) -- donor bytes verbatim with provenance
+    # headers (sha256 manifest in
+    # results/2026-12-05-p72-r355-qwen4-radiance-port/); donor bytes are
+    # never edited, the lmcint class. A future fork-owned EDIT of a ported
+    # file re-faces that file under ruff (drop it here, fix the donor
+    # idioms inside) -- the exclusion covers verbatim-donor bytes only.
+    "vllm_gaudi/xpu/qwen4/**",
 ]
 line-length = 120
 

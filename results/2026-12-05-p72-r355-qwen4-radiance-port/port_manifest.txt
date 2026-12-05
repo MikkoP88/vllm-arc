@@ -1,0 +1,25 @@
+# r355 (P7.2) port manifest -- the radiance qwen4_exp tree -> vllm_gaudi/xpu/qwen4/
+# donor tree read-only (fork-model law); every file: raw sha256, LF-normalized sha256 (the byte-diff base), ported sha256, line counts, the named rewrites
+vllm_gaudi/models/qwen4_exp/offload/__init__.py | raw 3d001ec619e91c1f | lf 3d001ec619e91c1f | ported 89be872e42b59b5b | lf-native | lines 29 -> 33 | 1 rewrite(s) :: the radiance-doc pointer -> this port ba: 'Configuration knobs (see ``docs/RADIANCE_POR' -> 'Configuration knobs (see the port record\n``r'
+vllm_gaudi/models/qwen4_exp/offload/int6_table.py | raw b645cc184a59e567 | lf b645cc184a59e567 | ported 57c8e553cb72d5d1 | lf-native | lines 125 -> 129 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/offload/ple_nvme.py | raw 9eaeeeb1ee086bf4 | lf 9eaeeeb1ee086bf4 | ported cb1ee7adccf6a97f | lf-native | lines 231 -> 235 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/draft_quant.py | raw 6baa57e36b9e340d | lf 6baa57e36b9e340d | ported b8a61f754558cb8f | lf-native | lines 560 -> 564 | 1 rewrite(s) :: the vllm_gaudi.models.qwen4_exp self-pat: 'from vllm_gaudi.models.qwen4_exp.xpu.ops imp' -> 'from vllm_gaudi.xpu.qwen4.ops import qsa as '
+vllm_gaudi/models/qwen4_exp/xpu/expert_offload.py | raw 6d4fc2027d8dd71c | lf c523b20864f29a7d | ported fbb76a9c0d6ef2a2 | CRLF->LF | lines 2652 -> 2656 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/host_view_ext.cpp | raw 96bfb216cab70492 | lf 96bfb216cab70492 | ported f153d6b6412a3986 | lf-native | lines 31 -> 35 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/hyperconnection.py | raw 3f4f9cca935e1556 | lf 3f4f9cca935e1556 | ported 2338ace3712f5a4a | lf-native | lines 205 -> 209 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/indexer_qsa.py | raw fab078fb88515c2f | lf fab078fb88515c2f | ported f85bf745cd50afd2 | lf-native | lines 337 -> 341 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/low_latency_gemm.py | raw 3d0bd1541ae4e76a | lf 3d0bd1541ae4e76a | ported 50fe6e6ebec12972 | lf-native | lines 15 -> 19 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/model.py | raw 0933868486e87aff | lf 0933868486e87aff | ported c1fd2c56664bbf9e | lf-native | lines 1216 -> 1220 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/model_state.py | raw 8622130b2949d9ca | lf 8622130b2949d9ca | ported 82348c2c6756cc16 | lf-native | lines 170 -> 174 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/mtp.py | raw ba604babb1a1aaf0 | lf ba604babb1a1aaf0 | ported fab683c2368387eb | lf-native | lines 497 -> 501 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/ops/__init__.py | raw dc7642d8bfa1a69d | lf dc7642d8bfa1a69d | ported ef16b1469bf77002 | lf-native | lines 3 -> 7 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/ops/hc.py | raw 1d923c71a6087ade | lf 1d923c71a6087ade | ported bcc159ce14415ae5 | lf-native | lines 456 -> 460 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/ops/qsa.py | raw 0b3d18c36ee4d239 | lf 994ec9d582914f4a | ported 232910dd7fff9c62 | CRLF->LF | lines 1477 -> 1481 | 0 rewrite(s)
+vllm_gaudi/models/qwen4_exp/xpu/ple_layer.py | raw 1fd1791b848e9336 | lf 1fd1791b848e9336 | ported 45d8a88582658dba | lf-native | lines 1557 -> 1561 | 1 rewrite(s) :: the vllm_gaudi.models.qwen4_exp self-pat: 'from vllm_gaudi.models.qwen4_exp.offload imp' -> 'from vllm_gaudi.xpu.qwen4.offload import ('
+vllm_gaudi/models/qwen4_exp/xpu/qsa.py | raw 86aaeecda2c1353e | lf 86aaeecda2c1353e | ported 7a413a3b0e60156f | lf-native | lines 665 -> 669 | 1 rewrite(s) :: the vllm_gaudi.models.qwen4_exp self-pat: 'from vllm_gaudi.models.qwen4_exp.xpu.expert_' -> 'from vllm_gaudi.xpu.qwen4.expert_offload imp'
+vllm_gaudi/models/qwen4_exp/xpu/telemetry.py | raw 6e459575a49faee8 | lf 6e459575a49faee8 | ported ada889399943dd5c | lf-native | lines 778 -> 782 | 1 rewrite(s) :: the vllm_gaudi.models.qwen4_exp self-pat: 'from vllm_gaudi.models.qwen4_exp.xpu.qsa imp' -> 'from vllm_gaudi.xpu.qwen4.qsa import \\'
+ABSORBED vllm_gaudi/models/qwen4_exp/__init__.py | raw 972c22f253ecadd7 | docstrings merged into the new package init vllm_gaudi/xpu/qwen4/__init__.py
+ABSORBED vllm_gaudi/models/qwen4_exp/xpu/__init__.py | raw 5afaad708d585b35 | docstrings merged into the new package init vllm_gaudi/xpu/qwen4/__init__.py
+NEW vllm_gaudi/xpu/qwen4/__init__.py | new bytes | lines 16
+TOTAL donor LF lines ported: 11004 | ported lines 11076 | files 18 (+1 new init)
+INERT ARMS (verbatim, named for the P7.7/P7.8 measurement legs): expert_offload.py st.cfg.w12 -> vllm_gaudi.xpu.w12_lru (the tcclaviger-derived component, EXCLUDED by law 1/1a; arming raises ImportError by design); draft_quant.py IEXP_W13 -> vllm_gaudi.mxfp4_w4a16 (radiance's path; ours lives at vllm_gaudi/xpu/patches/mxfp4_w4a16.py -- decided by measurement at P7.7, never assumed).
