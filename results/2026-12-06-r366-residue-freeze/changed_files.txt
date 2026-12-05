@@ -1,0 +1,7 @@
+tools/ar/r342_bank_digests.py
+  - FROZEN_RESIDUE +1 pin: results/REDACTION-2026-12-05-p74.md|b7540ac5ea30075be8a7f32ba26b1fda2dc1acb4f88762180010958fb19ed755
+  - FROZEN_SUMS +1 pin: results/2026-12-06-r366-residue-freeze|<sha of this bank's SHA256SUMS>|1 (added at landing, after the manifest is cut)
+tools/ar/r348_gate_wiring.py
+  - FROZEN_TOOLS['tools/ar/r342_bank_digests.py'] moved twice (once per r342 edit), final sha in the landed block
+results/2026-12-06-r366-residue-freeze/ (this bank)
+  - census.txt, VERDICT.md, changed_files.txt, instruments.txt, SHA256SUMS

@@ -1,0 +1,44 @@
+r366 residue freeze -- the census and the repair (the r342 r350-arm miss
+at the r364 close-out, caught by the standing check_currency run before
+the next push).
+
+PRE-FIX -- the landed main b5fef1e1 tree (2026-12-06, first gate run of
+this increment):
+
+  $ tools/check_currency.sh
+  r342 bank-digest verify: FAIL (1)
+    - results/REDACTION-2026-12-05-p74.md :: NEW UNCOVERED TRACKED BYTE
+      (r350) - not listed by any manifest, not a pinned residue file: a
+      bank must be born complete (every file under it listed in its
+      SHA256SUMS) or the byte consciously re-frozen into FROZEN_RESIDUE
+  HIT [currency] r342: bank-digest verify FAILED (details above)
+  check_currency: STALE -- latest certified tag is
+  rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the
+  anchors above.
+  (exit 1)
+
+POST-PIN -- the same tree after the residue pin + the chained r348
+re-freeze (the p74 note pinned at its current tracked bytes):
+
+  $ python tools/ar/r342_bank_digests.py
+  r342 bank-digest verify: clean (256 SUMS files, 8865 lines verified,
+  176 classified exceptions, 17 rig-homed/stale lines, 102
+  pre-convention banks pinned, 256 manifests pinned / 168 complete, 567
+  residue files pinned / 24 working dirs)
+  (exit 0 -- 566 -> 567 residue pins, the +1 exactly the p74 note)
+
+  $ python tools/ar/r348_gate_wiring.py
+  r348 gate-wiring verify: clean (4 wiring entries pinned, 10 tool
+  files sha-frozen)
+  (exit 0 -- the moved r342 pin absorbed per the legitimate-move set's
+  first clause: the bankchain re-freezes r342, then re-freezes r348)
+
+  $ tools/check_currency.sh
+  check_currency: clean (rel/v0.30.0-b70-cert32 /
+  vllm-arc:v0.30.0-b70-cert32).
+  (exit 0)
+
+This bank's own manifest joins FROZEN_SUMS at landing (the +1 pin, born
+complete -- every file under this dir listed in its SHA256SUMS), so the
+post-landing verify reads 257 SUMS files / 169 complete / 567 residue
+pins; the r366 commit narrative records the final counts.
