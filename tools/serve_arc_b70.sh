@@ -96,6 +96,10 @@
 #   ARC_DTYPE   --dtype (r266). Default float16 = the certified bytes on
 #               every model. A/B knob: a bfloat16 checkpoint logs "Casting
 #               torch.bfloat16 to torch.float16" on every float16 boot.
+#               qwen4 family (r362): UNSET resolves to checkpoint-native
+#               (flag omitted -- the engine auto reads the checkpoint's
+#               own text_config.dtype='bfloat16'; an explicit value still
+#               wins).
 #   ARC_ATTN_FA2  passed into the serve env when set (r266 A/B knob):
 #               0 restores the pure-triton attention path by disabling
 #               BOTH FA2 dispatch routes (full head-512 + sliding head-256,
@@ -252,6 +256,11 @@ ARC_SERVED=${ARC_SERVED:-qwen3.8-27b-fp8}
 ARC_QUANT_WAS_SET=${ARC_QUANT+set}
 ARC_QUANT=${ARC_QUANT-fp8}
 ARC_FP8=${ARC_FP8:-0}
+# r362: capture caller-unset BEFORE the float16 default (the qwen38 lane's
+# certified bytes, r266) so the qwen4 family resolution below
+# (checkpoint-native) can distinguish "leg did not say" from "leg said
+# float16 explicitly" -- the r358c ARC_QUANT pattern verbatim.
+ARC_DTYPE_WAS_SET=${ARC_DTYPE+set}
 ARC_DTYPE=${ARC_DTYPE:-float16}
 ARC_SPEC_METHOD=${ARC_SPEC_METHOD:-}
 # r358 (P7.4 qwen4 first serve): 1 = append --language-model-only (the
@@ -355,6 +364,26 @@ if [ "$ARC_FAMILY" = qwen4 ] && [ "$ARC_QUANT_WAS_SET" != set ]; then
   # UNSET on qwen4 = checkpoint-native (empty = flag omitted). An EXPLICIT
   # value (any) still wins -- leg-level re-quant overrides stay possible.
   ARC_QUANT=""
+fi
+if [ "$ARC_FAMILY" = qwen4 ] && [ "$ARC_DTYPE_WAS_SET" != set ]; then
+  # r362: the skin-law symmetry extended to the DTYPE posture. The recipe
+  # command passes NO --dtype flag, and the checkpoint declares its native
+  # dtype via the NEW transformers field (text_config.dtype='bfloat16') --
+  # the pinned core's ModelArchConfigConvertorBase.get_torch_dtype reads
+  # exactly that (the r362 live probe in the p74b image:
+  # R362_ENGINE_DTYPE_READ torch.bfloat16), so the engine auto-resolves
+  # bf16. The qwen38 lane's certified float16 default OVERRIDES that to
+  # fp16, and the official nvidia reference hardcodes
+  # params_dtype=torch.bfloat16 for every HyperConnectionConfig (the r354
+  # extraction nvidia/model.py:353/:561 -- our port byte-faithful), so an
+  # fp16 engine meets bf16 HC weights and the FIRST real forward dies:
+  # hyperconnection.py:144 "expected mat1 and mat2 to have the same dtype,
+  # but got: c10::Half != c10::BFloat16" (the r360 re-leg profile-run RED;
+  # the defect hid behind the three earlier deaths -- the profile run had
+  # never executed a real forward before). UNSET on qwen4 =
+  # checkpoint-native (empty = flag omitted). An EXPLICIT value still
+  # wins -- dtype-override legs stay possible.
+  ARC_DTYPE=""
 fi
 ARC_TEMPLATE=${ARC_TEMPLATE-__qwen_default__}
 CT_SRC="$RIG/v127_stage/chat_template_qwen38_high.jinja"
@@ -526,6 +555,15 @@ fi
 QUANT_FLAG="--quantization $ARC_QUANT"
 if [ -z "$ARC_QUANT" ]; then
   QUANT_FLAG=""
+fi
+
+# r362: dtype flag. ARC_DTYPE="" (empty -- the qwen4 checkpoint-native
+# resolution above) omits the flag so the engine's auto resolution reads
+# the checkpoint's own dtype (get_torch_dtype -> text_config.dtype). Every
+# other lane keeps its certified explicit --dtype float16 byte-identical.
+DTYPE_FLAG="--dtype $ARC_DTYPE"
+if [ -z "$ARC_DTYPE" ]; then
+  DTYPE_FLAG=""
 fi
 
 # Online-quant ignore list (P6.30): upstream-native --quantization-config
@@ -717,7 +755,7 @@ exec /opt/venv/bin/vllm serve --model /models/target \
   --max-num-batched-tokens $ARC_MNBT \
   --max-num-seqs $ARC_MAXSEQS \
   --block-size 64 \
-  --dtype $ARC_DTYPE \
+  $DTYPE_FLAG \
   $QUANT_FLAG \
   $QUANTCFG_FLAG \
   --kv-cache-dtype ${ARC_KVDTYPE:-fp8_e4m3} \
@@ -740,7 +778,7 @@ exec /opt/venv/bin/vllm serve --model /models/target \
 echo "ARC_SERVE_LAUNCHED image=$ARC_IMAGE name=$ARC_NAME model=$ARC_MODEL served=$ARC_SERVED quant=${ARC_QUANT:-<config-driven>} qcfg=${ARC_QUANTCFG:-} graph=$ARC_GRAPH spec=$ARC_SPEC gmu=$ARC_GMU maxlen=$ARC_MAXLEN mnbt=$ARC_MNBT seqs=$ARC_MAXSEQS fp8=$ARC_FP8 xgc=${VLLM_ARC_XG_COMPACT:-0} tmpl=${ARC_TEMPLATE-__qwen_default__} rp=${ARC_RPARSER-<qwen3>} tp=${ARC_TPARSER-<qwen3_coder>} port=$ARC_PORT $(date +%H:%M:%S)"
 # r266: the A/B knobs on their own line (the launch line above keeps its
 # byte layout — gates and pull tools parse it).
-echo "ARC_SERVE_KNOBS dtype=$ARC_DTYPE kvdtype=${ARC_KVDTYPE:-fp8_e4m3} attn_fa2=${ARC_ATTN_FA2:-1} $(date +%H:%M:%S)"
+echo "ARC_SERVE_KNOBS dtype=${ARC_DTYPE:-<config-driven>} kvdtype=${ARC_KVDTYPE:-fp8_e4m3} attn_fa2=${ARC_ATTN_FA2:-1} $(date +%H:%M:%S)"
 # r272: the RESOLVED skin on its own line -- the family + the effective
 # template/parser posture AFTER the skin-law resolution (the launch
 # line's tmpl/rp/tp literals are the raw-env renders; on gemma-unset

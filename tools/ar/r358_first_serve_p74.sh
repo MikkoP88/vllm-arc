@@ -61,10 +61,14 @@
 # not the serve process -- the r358b gate false-fail class), and the
 # r359 re-leg banked at p74_r359_firstserve_p74b (its own RED record:
 # the r358c fixes proven live, the weights load GREEN, the compile
-# death). Each re-leg banks at its own home -- banks immutable: the
-# r358 dense-RED and r358b paged-RED evidence stay untouched at
-# p74_r358_firstserve_dense_red + p74_r358_firstserve; THIS rung
-# banks at p74_r360_firstserve.
+# death) and the r360 re-leg banked at p74_r360_firstserve (its own RED
+# record: the compile fix PROVEN live -- the engine config printed
+# CompilationMode.NONE -- and the boot one layer deeper again). Each
+# re-leg banks at its own home -- banks immutable: the r358 dense-RED,
+# r358b paged-RED, r359 compile-RED and r360 dtype-RED evidence stay
+# untouched at p74_r358_firstserve_dense_red + p74_r358_firstserve +
+# p74_r359_firstserve_p74b + p74_r360_firstserve; THIS rung
+# banks at p74_r362_firstserve.
 #
 # R360 (the compile-posture fix, serve-script-side -- the p74b image
 # bytes are UNCHANGED): the r359 re-leg proved BOTH r358c fixes live
@@ -84,6 +88,38 @@
 # posture already carries mode:none). Gates: R358_COMPILE_OK boots on
 # the ARC_SERVE_P7 compile=none line (pre-launch) AND the engine's own
 # CompilationMode.NONE in serve.log (post-boot, the positive proof).
+#
+# R362 (the dtype-posture fix, serve-script-side -- the p74b image bytes
+# UNCHANGED): the r360 re-leg proved the compile fix live (the engine
+# config printed CompilationMode.NONE) and then died ONE LAYER DEEPER
+# again, at the FIRST REAL FORWARD: hyperconnection.py:144
+# "expected mat1 and mat2 to have the same dtype, but got: c10::Half !=
+# c10::BFloat16" (profile_run -> _dummy_run -> model.py:1152 -> :613 ->
+# :380 attn_hc.mix) -- the engine ran dtype=torch.float16 while the
+# hyper-connection linears' weights are bf16. The port is exonerated:
+# the official r354-extracted nvidia/model.py:353/:561 hardcodes
+# params_dtype=torch.bfloat16 in every HyperConnectionConfig (our port
+# byte-faithful), so the official engine must resolve bf16 for this
+# checkpoint -- and it does: the checkpoint declares its dtype via the
+# NEW transformers field text_config.dtype='bfloat16' (no torch_dtype
+# anywhere), the pinned core's ModelArchConfigConvertorBase
+# .get_torch_dtype reads exactly that, and the live r362 probe
+# (tools/ar/r362_dtype_probe.py, run in the p74b image against the
+# released config.json through the REAL adapter wiring) printed
+# R362_ENGINE_DTYPE_READ torch.bfloat16. The fp16 came from
+# serve_arc_b70.sh's own ARC_DTYPE float16 DEFAULT -- the qwen38 lane's
+# certified bytes (r266) leaking into the qwen4 boot, the r358c defect
+# class a third time (the recipe's own command passes NO --dtype; the
+# defect had hidden behind the three earlier deaths -- the profile run
+# had never executed a real forward before r360). serve_arc_b70.sh
+# r362: the skin-law symmetry extended to the DTYPE posture -- UNSET
+# ARC_DTYPE on a qwen4 boot resolves to checkpoint-native (empty = the
+# flag omitted); an EXPLICIT value still wins (dtype-override legs stay
+# possible); the knobs line renders dtype=<config-driven>. Gates:
+# R358_DTYPE_OK boots on the ARC_SERVE_KNOBS dtype=<config-driven> line
+# (pre-launch) AND the engine's own dtype=torch.bfloat16 in serve.log
+# (post-boot, the positive proof -- the r360 RED engine line read
+# dtype=torch.float16).
 #
 # POSTURE (the uniform boot interface, defaults = certified posture
 # unless a leg needs otherwise):
@@ -115,6 +151,14 @@
 #                  other half; config md5 e60c338b9d205870348ee0a3f09a2c6d,
 #                  the released config.json the r359 in-image assert
 #                  parses with its fp8 block scheme asserted).
+#   ARC_DTYPE UNSET (the r362 posture): the qwen4 family resolution in
+#                  serve_arc_b70.sh omits --dtype entirely =
+#                  checkpoint-native bf16 (the engine auto reads the
+#                  checkpoint's own text_config.dtype='bfloat16' -- the
+#                  r362 probe proof R362_ENGINE_DTYPE_READ; the explicit
+#                  fp16 default built a Half engine against the bf16
+#                  hyper-connection weights and the first real forward
+#                  died at hyperconnection.py:144, the r360 RED).
 #   IEXP_* unset -- the qwen4 tree's own defaults: IEXP_EXPERT_OFFLOAD
 #                  OFF (experts resident at TP2), IEXP_W8I_PLE_PREFETCH
 #                  ON (the W8j step-start PLE staging; rig RAM 379G/279G
@@ -133,11 +177,12 @@
 # Gates (GATE_FAIL is a count; LEG_VERDICT GREEN = zero):
 #   R358_MANIFEST_OK     p74b_fork_sha=3b51130d + built_by=r359 (the
 #                        r358c content commit, the crutch-free model.py)
-#   R358_SERVESCRIPT_OK  the rig's serve_arc_b70.sh = the r360 build
-#                        fe7795b89c16eaffd2e8602e183d86a1 (the skin-law
+#   R358_SERVESCRIPT_OK  the rig's serve_arc_b70.sh = the r362 build
+#                        1d7f7dc05e5e5498a9273c4f73ec7dd5 (the skin-law
 #                        symmetry + ARC_TEXTONLY + ARC_PLE_NVME knobs
 #                        + the qwen4 checkpoint-native QUANT posture
-#                        + the qwen4 eager compile=none posture)
+#                        + the qwen4 eager compile=none posture
+#                        + the qwen4 checkpoint-native DTYPE posture)
 #   R358_PLE_STORE_OK    the staged int6 store exists at exact sizes
 #                        (preflight refuse -- run the r358b staging first)
 #   R358_PLE_MOUNT/ENV   the container created WITH the /pleoffload
@@ -156,6 +201,11 @@
 #                        line (the r360 posture) + serve.log shows the
 #                        engine's own CompilationMode.NONE (TRUE eager,
 #                        no torch.compile wrap of the qwen4 text model)
+#   R358_DTYPE_OK        boot.txt shows dtype=<config-driven> on the
+#                        ARC_SERVE_KNOBS line (the r362 posture) +
+#                        serve.log shows the engine's own
+#                        dtype=torch.bfloat16 (the r360 RED engine line
+#                        read dtype=torch.float16)
 #   R358_BOOT_OK         health-200 + EngineCore alive + tracebacks=0
 #   R358_IDENTITY_OK     /v1/models carries the served name (the
 #                        port-8000 corpse law)
@@ -175,12 +225,12 @@
 #
 # Launch (ship + launch in SEPARATE ssh calls, md5-verified ship -- the
 # serve script + this runner ship together; the image is the r359 p74b,
-# unchanged by r360):
+# unchanged by r360/r362):
 #   scp tools/ar/r358_first_serve_p74.sh rig:/root/build/
 #   ssh rig: md5sum /root/build/r358_first_serve_p74.sh   # verify
-#   ssh rig: mkdir -p /root/build/p74_r360_firstserve
+#   ssh rig: mkdir -p /root/build/p74_r362_firstserve
 #   ssh rig: nohup setsid bash /root/build/r358_first_serve_p74.sh \
-#     > /root/build/p74_r360_firstserve/leg.log 2>&1 &
+#     > /root/build/p74_r362_firstserve/leg.log 2>&1 &
 # Rig address from the caller's environment (law 8: never in-tree).
 set -uo pipefail
 R=/root/build
@@ -188,9 +238,9 @@ IMG=vllm-arc:v0.30.0-b70-p74b
 CNAME=arc-p74
 MODEL=/models/qwen4-35b-a3b-fp8
 SERVED=qwen4-35b-a3b-fp8
-D=$R/p74_r360_firstserve
+D=$R/p74_r362_firstserve
 GATE_FAIL=0
-SERVE_MD5=fe7795b89c16eaffd2e8602e183d86a1   # the r360 build (the qwen4 eager compile=none posture)
+SERVE_MD5=1d7f7dc05e5e5498a9273c4f73ec7dd5   # the r362 build (the qwen4 checkpoint-native DTYPE posture)
 PLE_DIR=/pleoffload_q4a3b
 mkdir -p "$D"
 
@@ -305,7 +355,7 @@ echo "R358_MANIFEST_OK (p74b @ 3b51130d, r359 build, crutch-free model.py)"
 
 RM=$(md5sum $R/serve_arc_b70.sh 2>/dev/null | cut -d' ' -f1)
 [ "${RM:-x}" = "$SERVE_MD5" ] \
-  || { echo "R358_SERVESCRIPT_REFUSED (rig=$RM want=$SERVE_MD5 -- the r360 skin-law + TEXTONLY + PLE-pager + checkpoint-native-QUANT + eager-compile-none build)"; exit 1; }
+  || { echo "R358_SERVESCRIPT_REFUSED (rig=$RM want=$SERVE_MD5 -- the r362 skin-law + TEXTONLY + PLE-pager + checkpoint-native-QUANT + eager-compile-none + checkpoint-native-DTYPE build)"; exit 1; }
 echo "R358_SERVESCRIPT_OK ($SERVE_MD5)"
 
 # ---- the staged PLE store (the r358b paged posture): refuse a missing
@@ -361,6 +411,15 @@ if grep -q "ARC_SERVE_P7 textonly=1 compile=none" "$D/boot.txt"; then
 else
   echo "R358_COMPILE: FAIL (the ARC_SERVE_P7 line does not show compile=none -- the engine default would torch.compile the qwen4 text model)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
+# the r362 dtype-posture gate, pre-launch half: the resolved posture
+# renders on the ARC_SERVE_KNOBS line (the --dtype flag omitted =
+# checkpoint-native bf16 -- the engine reads the checkpoint's own
+# text_config.dtype)
+if grep -q "ARC_SERVE_KNOBS dtype=<config-driven>" "$D/boot.txt"; then
+  echo "R358_DTYPE_OK (boot: the qwen4 checkpoint-native dtype posture, --dtype omitted)"
+else
+  echo "R358_DTYPE: FAIL (the ARC_SERVE_KNOBS line does not show dtype=<config-driven> -- the qwen38 float16 default would build a Half engine against the bf16 HC weights)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
 
 # ---- boot wait ----
 if boot_wait "firstserve"; then
@@ -384,6 +443,16 @@ CNONE=$(gcount "CompilationMode.NONE")
 [ "${CNONE:-0}" -ge 1 ] \
   || { echo "R358_COMPILE: FAIL (no CompilationMode.NONE in serve.log -- the mode:none flag did not take)"; GATE_FAIL=$((GATE_FAIL+1)); }
 [ "${CNONE:-0}" -ge 1 ] && echo "R358_COMPILE_OK (serve.log: CompilationMode.NONE -- TRUE eager, no torch.compile)"
+
+# ---- the r362 dtype-posture gate, post-boot half: the engine's own
+# dtype=torch.bfloat16 in serve.log (the positive proof the omitted
+# --dtype let the engine read the checkpoint's own dtype; the r360 RED
+# engine line read dtype=torch.float16 and the first real forward died
+# at hyperconnection.py:144 c10::Half != c10::BFloat16) ----
+DBF=$(gcount "dtype=torch.bfloat16")
+[ "${DBF:-0}" -ge 1 ] \
+  || { echo "R358_DTYPE: FAIL (no dtype=torch.bfloat16 in serve.log -- the engine did not resolve the checkpoint-native dtype)"; GATE_FAIL=$((GATE_FAIL+1)); }
+[ "${DBF:-0}" -ge 1 ] && echo "R358_DTYPE_OK (serve.log: dtype=torch.bfloat16 -- the checkpoint-native engine dtype)"
 
 # ---- the IEXP_* census (expect ZERO lines: the tree's own defaults)
 # + the VLLM_PLE_* container-config census (BANKED, no gate -- the
@@ -419,6 +488,10 @@ grep -m2 -n -i "not used\|unused" "$D/serve.log" >> "$D/wiring_evidence.txt" 2>/
 # positive record -- quantization_config must NOT be None now; the
 # r358b RED printed "quantization=fp8, quantization_config=None")
 grep -m4 -n "quantization" "$D/serve.log" >> "$D/wiring_evidence.txt" 2>/dev/null || echo "quantization_lines_absent" >> "$D/wiring_evidence.txt"
+# the r362 evidence: the engine config's dtype lines (the fix's
+# positive record -- dtype=torch.bfloat16 now; the r360 RED engine line
+# read dtype=torch.float16 and died at the first real forward)
+grep -m3 -n "dtype=torch" "$D/serve.log" >> "$D/wiring_evidence.txt" 2>/dev/null || echo "dtype_lines_absent" >> "$D/wiring_evidence.txt"
 cat "$D/wiring_evidence.txt"
 free -g > "$D/ram_after.txt" 2>/dev/null || true
 
