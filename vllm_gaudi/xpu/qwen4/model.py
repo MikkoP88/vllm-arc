@@ -158,18 +158,20 @@ def _remap_qsa_cache_scale_name(
     return name
 
 
-def _normalize_w8a16_scale_suffix(name: str) -> str:
-    """Restore the load-time spelling of W8A16-FP8 block scales.
-
-    ``CompressedTensorsW8A16Fp8`` registers its block scale as
-    ``weight_scale`` and only renames it to ``weight_scale_inv`` in
-    ``process_weights_after_loading`` (for Marlin).  The checkpoint ships
-    the post-rename DeepSeek-style name; only the W8A16-FP8 projections
-    use that suffix, so a plain rename restores the load-time spelling.
-    """
-    if name.endswith(".weight_scale_inv"):
-        return name[: -len("weight_scale_inv")] + "weight_scale"
-    return name
+# r358c (P7.4): the radiance flash-next lane's ``_normalize_w8a16_scale_
+# suffix`` crutch (rename every checkpoint ``.weight_scale_inv`` to
+# ``.weight_scale`` at load time, because ``CompressedTensorsW8A16Fp8``
+# registers its block scale under the other name) is DROPPED for this
+# lane.  The recipe checkpoint (Qwen4-35B-A3B-FP8) is plain fp8 with
+# ``weight_block_size`` [128, 128]: its scales keep the vLLM-standard
+# DeepSeek-style ``weight_scale_inv`` names, which are ALREADY the
+# load-time param names of the core's Fp8LinearMethod/Fp8MoEMethod --
+# and the official reference load (the r354 extraction,
+# vllm/models/qwen4_exp/nvidia/model.py) applies no such rename.  The
+# r358b paged re-leg proved it boot-loud: the renamed keys met
+# experts built without block-scale params and the load died with
+# routed_experts AttributeError ``w13_weight_scale`` for
+# ``...gate_proj.weight_scale``.
 
 
 _QWEN4_EXP_IGNORED_MISSING_SUFFIXES = [
@@ -678,12 +680,7 @@ class Qwen4ExpModel(nn.Module):
 
     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:
         weights = (
-            (
-                _normalize_w8a16_scale_suffix(
-                    _remap_qsa_cache_scale_name(name, self._qsa_layer_ids)
-                ),
-                weight,
-            )
+            (_remap_qsa_cache_scale_name(name, self._qsa_layer_ids), weight)
             for name, weight in weights
         )
         weights = maybe_fuse_shared_experts(

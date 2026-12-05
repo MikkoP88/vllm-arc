@@ -69,7 +69,17 @@
 #               method). EMPTY STRING = omit the flag entirely so the
 #               checkpoint's own quantization_config drives resolution
 #               (P6.26 mxfp4 legs: compressed-tensors / quark must come
-#               from the checkpoint, not a CLI override).
+#               from the checkpoint, not a CLI override). r358c: on a
+#               qwen4-family boot an UNSET value resolves to the EMPTY
+#               string (the checkpoint-native posture) -- the Qwen4-35B-
+#               A3B-FP8 recipe command passes NO --quantization flag (its
+#               config ships fp8 with weight_block_size [128,128], and a
+#               --quantization fp8 override NULLIFIES the parsed
+#               quantization_config: the r358b paged re-leg printed
+#               quantization=fp8, quantization_config=None and the experts
+#               were built without block-scale params -- the W8A16-rename
+#               death's other half). An EXPLICIT value still wins (leg
+#               overrides stay possible).
 #   ARC_FP8     0 (default) = stock allreduce — the certified posture | 1 =
 #               export CCL_SYCL_ALLREDUCE_FP8=1: the P6.24 cert10 oneCCL
 #               overlay opt-in (e4m3-wire large-ring AR — 1.65x at the
@@ -132,6 +142,10 @@
 # its own chat template (tokenizer-compat/chat_template.jinja); the
 # first serve boots template-less (the raw completions face gates the
 # boot; the chat/template surface is its own later increment).
+# r358c EXTENSION: the QUANT posture joins the symmetry -- UNSET
+# ARC_QUANT on a qwen4 boot resolves to checkpoint-native (the flag
+# omitted; the recipe's own serve command passes no --quantization),
+# the same never-inherit-the-qwen38-default class.
 #
 # Model flags are the D-champion surface for qwen3.8-27b-fp8 (rig
 # /root/serve_lmc_v133.sh, plan Appendix F): TP2, block 64, fp8 quant +
@@ -223,6 +237,10 @@ ARC_MODEL=${ARC_MODEL:-/models/qwen3.8-27b-fp8}
 ARC_SERVED=${ARC_SERVED:-qwen3.8-27b-fp8}
 # NOTE: unset-only default (`-`, not `:-`) — an explicitly EMPTY ARC_QUANT is
 # the config-driven posture (P6.26) and must not collapse to fp8.
+# r358c: capture caller-unset BEFORE the fp8 default so the qwen4 family
+# resolution below (checkpoint-native) can distinguish "leg did not say"
+# from "leg said fp8 explicitly".
+ARC_QUANT_WAS_SET=${ARC_QUANT+set}
 ARC_QUANT=${ARC_QUANT-fp8}
 ARC_FP8=${ARC_FP8:-0}
 ARC_DTYPE=${ARC_DTYPE:-float16}
@@ -316,6 +334,18 @@ if [ "$ARC_FAMILY" = qwen4 ] && [ "${ARC_TEMPLATE+set}" != set ]; then
   # qwen38 default template -- ANOTHER MODEL's). An EXPLICIT
   # __qwen_default__ or qwen3-family path reaches the FATAL guards below.
   ARC_TEMPLATE=""
+fi
+if [ "$ARC_FAMILY" = qwen4 ] && [ "$ARC_QUANT_WAS_SET" != set ]; then
+  # r358c: the skin-law symmetry extended to the QUANT posture. The
+  # Qwen4-35B-A3B-FP8 recipe command passes NO --quantization flag: the
+  # checkpoint's own fp8 block scheme ([128,128], activation dynamic) IS
+  # the serving posture, and a CLI --quantization fp8 override NULLIFIES
+  # the parsed quantization_config (the r358b paged re-leg printed
+  # quantization=fp8, quantization_config=None -- the experts were built
+  # without block-scale params, the other half of the W8A16-rename death).
+  # UNSET on qwen4 = checkpoint-native (empty = flag omitted). An EXPLICIT
+  # value (any) still wins -- leg-level re-quant overrides stay possible.
+  ARC_QUANT=""
 fi
 ARC_TEMPLATE=${ARC_TEMPLATE-__qwen_default__}
 CT_SRC="$RIG/v127_stage/chat_template_qwen38_high.jinja"
