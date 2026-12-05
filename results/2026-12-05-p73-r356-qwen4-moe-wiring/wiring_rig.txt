@@ -1,0 +1,55 @@
+a6b235cadd5e2bfcdaaace563896cdec  /root/build/p73/p73_validate_wiring.py
+INFO 12-05 03:11:27 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-05 03:11:27 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-05 03:11:27 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+pre-state registry wen4 keys: ['Qwen4ExpForCausalLM', 'Qwen4ExpForConditionalGeneration', 'Qwen4ExpMTP']
+ok   pre-state: the 3 Qwen4Exp names present (radiance's)
+ok   pre-state: Qwen4MoeForConditionalGeneration ABSENT (the r354 census finding, live)
+ok   pre-state: qwen4_moe ABSENT in _CONFIG_REGISTRY
+    _CONFIG_REGISTRY qwen4 keys: ['qwen4_exp', 'qwen4_exp_text']
+ok   the injection boundary is real: radiance's install has no vllm_gaudi.xpu
+ok   payload md5 byte-exact: /tmp/p73/qwen4_moe_config.py (9d9757a00a2f25f3911c862cb155cb50)
+ok   payload md5 byte-exact: /tmp/p73/models_init.py (94a4675fd31e73cfedbf944dd6f6a4b8)
+ok   payload md5 byte-exact: /tmp/p73/ckpt/config.json (e60c338b9d205870348ee0a3f09a2c6d)
+ok   embedded config: model_type qwen4_moe
+ok   embedded config: arch Qwen4MoeForConditionalGeneration
+injection: our real adapter module loaded as vllm_gaudi.xpu.patches.qwen4_moe_config
+ok   registered: Qwen4ExpForCausalLM -> vllm_gaudi.xpu.qwen4.model:Qwen4ExpForCausalLM (lazy path stored) :: ['Qwen4ExpForCausalLM', 'vllm_gaudi.xpu.qwen4.model']
+ok   registered: Qwen4ExpForConditionalGeneration -> vllm_gaudi.xpu.qwen4.model:Qwen4ExpForConditionalGeneration (lazy path stored) :: ['Qwen4ExpForConditionalGeneration', 'vllm_gaudi.xpu.qwen4.model']
+ok   registered: Qwen4ExpMTP -> vllm_gaudi.xpu.qwen4.mtp:Qwen4ExpMTP (lazy path stored) :: ['Qwen4ExpMTP', 'vllm_gaudi.xpu.qwen4.mtp']
+ok   registered: Qwen4MoeForConditionalGeneration -> vllm_gaudi.xpu.qwen4.model:Qwen4ExpForConditionalGeneration (lazy path stored) :: ['Qwen4ExpForConditionalGeneration', 'vllm_gaudi.xpu.qwen4.model']
+ok   apply() ran from our register_model: qwen4_moe now in _CONFIG_REGISTRY
+get_config signature: (model: str | pathlib.Path, trust_remote_code: bool, revision: str | None = None, code_revision: str | None = None, config_format: Union[str, Literal['auto', 'hf', 'mistral']] = 'auto', hf_overrides_kw: dict[str, typing.Any] | None = None, hf_overrides_fn: collections.abc.Callable[[transformers.configuration_utils.PreTrainedConfig], transformers.configuration_utils.PreTrainedConfig] | None = None, **kwargs) -> transformers.configuration_utils.PreTrainedConfig
+ok   end-to-end core parse: constructed class Qwen4ExpConfig
+ok   end-to-end: model_type rewritten to qwen4_exp
+ok   end-to-end: architectures preserved (the dispatch key, never touched)
+ok   DISCLOSED class-form delta: the parser-level config_dict still names the disk model_type (the rewrite lands inside the AutoConfig construction path; get_config discards this dict -- dead state, nothing downstream consumes it)
+ok   the rewrite DID apply on the construction path: cfg.model_type qwen4_exp + nested text qwen4_exp_text + vision qwen4_exp_vision
+ok   the config's own serialization carries the rewrite (cfg.to_dict model_type qwen4_exp)
+ok   the disk config UNTOUCHED by the parse (read-only, md5 stable)
+ok   text_config -> Qwen4ExpTextConfig
+ok   text.num_hidden_layers == 40
+ok   text.num_experts == 256 / 8 active
+ok   text.ple_layer_ids == [2]
+ok   text.indexer_budget == 2048
+ok   text.full_attention_interval == 4
+ok   text.vocab_size == 248320
+ok   vision_config -> Qwen4ExpVisionConfig
+ok   the mtp block present at text level (text_config.mtp)
+    text.mtp keys: ['hybrid', 'layer_types', 'mtp_use_hidden_state_from_layer', 'num_hidden_layers', 'rope_theta']
+ok   the public entry get_config constructs the same class + rewrite + preserved arch
+resolve_model_cls signature: (architectures: str | list[str], model_config: vllm.config.model.ModelConfig) -> tuple[type[torch.nn.modules.module.Module], str]
+    resolve_model_cls needs a ModelConfig -- the import-machinery equivalent probe runs instead
+ok   importlib hands OUR module path (ModuleNotFoundError naming our package prefix -- the designed P7.4 boundary) :: No module named 'vllm_gaudi.xpu.qwen4'
+ok   the resolve machinery completes for an importable module:class path (importlib + getattr, nn.Module subclass) :: _ProtocolMeta
+ok   our exact path restored after the probe
+ok   register_model() re-invocation idempotent (same 4 lazy paths)
+ok   adapter.apply() re-invocation idempotent (early return)
+R356_P73_WIRING_VERIFIED
