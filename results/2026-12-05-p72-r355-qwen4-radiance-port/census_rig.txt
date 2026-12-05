@@ -1,0 +1,19 @@
+INFO 12-05 02:32:33 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-05 02:32:33 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-05 02:32:33 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+-- try-wrapped vllm.* arms (informational) --
+  vllm.compilation.breakable_cudagraph: imported, 2/2 syms
+  vllm.models.qwen4_exp.common: imported, 1/1 syms
+  vllm.v1.attention.backends.fa_utils: imported, 1/1 syms
+  vllm.v1.sample.rejection_sampler: imported, 1/1 syms
+  vllm.v1.worker: imported, 1/1 syms
+  vllm.v1.worker.gpu.model_states: imported, 1/1 syms
+  vllm.v1.worker.gpu.spec_decode.autoregressive.speculator: imported, 1/1 syms
+WARNING 12-05 02:32:44 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+  vllm.v1.worker.gpu_model_runner: imported, 1/1 syms
+  vllm.v1.worker.xpu_model_runner: imported, 1/1 syms
+-- guarded vllm_gaudi.* arms (informational) --
+  vllm_gaudi.v1.spec_decode.hpu_eagle: ImportError (ModuleNotFoundError: No module named 'habana_frameworks') -- the donor's guard handles this by design
+  vllm_gaudi.v1.worker.hpu_model_runner: ImportError (ModuleNotFoundError: No module named 'habana_frameworks') -- the donor's guard handles this by design
+STRICT vllm.* modules OK: 51 | symbols OK: 116
+P72_CORE_SURFACE_VERIFIED modules=51 symbols=116

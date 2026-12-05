@@ -1,0 +1,41 @@
+r355 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M pyproject.toml
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+?? results/2026-12-05-p72-r355-qwen4-radiance-port/
+?? vllm_gaudi/xpu/qwen4/
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 56 +++++++++++++++++++++++++++++++++++++++
+ README.md                         |  2 +-
+ docs/STATUS-arc.md                | 15 +++++++++--
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  1 +
+ docs/history/STATUS_HISTORY.md    |  3 ++-
+ docs/history/TESTING_HISTORY.md   |  1 +
+ pyproject.toml                    |  8 ++++++
+ tools/ar/r342_bank_digests.py     |  1 +
+ tools/ar/r346_guide_digests.py    |  2 +-
+ tools/ar/r347_history_digests.py  |  7 ++---
+ tools/ar/r348_gate_wiring.py      |  6 ++---
+ 12 files changed, 92 insertions(+), 12 deletions(-)
+
+-- bank contents (names + sizes):
+       571  SHA256SUMS
+      7566  VERDICT.md
+      1518  census_local.txt
+      1432  census_rig.txt
+      1353  changed_files.txt
+     22583  instruments.txt
+     11851  port_diff.txt
+      4710  port_manifest.txt
