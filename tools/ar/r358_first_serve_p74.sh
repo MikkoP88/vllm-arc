@@ -121,6 +121,39 @@
 # (post-boot, the positive proof -- the r360 RED engine line read
 # dtype=torch.float16).
 #
+# R364 (the QSA selection-path posture, serve-script-side -- the p74b
+# image bytes UNCHANGED, the r360 deferral pattern): the r362 re-leg
+# booted GREEN END-TO-END (health-200, identity, dtype=bfloat16, TRUE
+# eager, PLE env) and died at the FIRST REAL GENERATION -- and the r363
+# GPU oracle (run 3, the r363c instrumented build, evidence
+# /root/build/logs/r363_probe_20261205_173023) proved the runtime-rank
+# fused kernel BROKEN at the qwen4 indexer geometry: block_topk=512 at
+# rows=1088 fails on THREE independent capture points -- the knockout
+# census short (post-call -inf count 424757 vs 424876 expected), late-
+# rank -1-block junk (-4/-3/-2) surviving where the fill must have
+# covered, and same-input re-runs differing run-to-run (the probe17
+# "knockout stores unobserved, nondeterministic selections" signature
+# at scale; every rows<=9 cell bit-exact, including the same kernel at
+# block_topk=16). The COMPILE side of r363 is PROVEN (FORM_OK, every
+# first call < 15 s vs the minutes-long unroll), but correctness at
+# scale is not there yet -- the fused-kernel fix is its own measured
+# rung. First-serve runs the KNOWN-CORRECT chain the fused kernel
+# replaces (W13I: qsa_top_k_per_row_xpu masked_fill+torch.topk+copy_ +
+# the grid-parallel expand -- both shape-agnostic; the expand compiled
+# 1-2 s at qwen4 geometry in the r362 boot, so its request-time lazy
+# specialization is a tolerable one-off spike, unlike the fused topk's
+# minutes-long one that blew the 60 s sample_tokens RPC timeout).
+# serve_arc_b70.sh r364: the skin-law symmetry extended to the
+# SELECTION path -- UNSET on qwen4 exports IEXP_QSA_FUSED_TOPK=0 (the
+# chain); UNSET on qwen38/gemma = NO export line (the engine default
+# "1" = fused, the qwen38 certified perf backbone, byte-identical); an
+# EXPLICIT ARC_QSA_FUSED value always wins (1 = fused, the fixed-kernel
+# re-leg override). Gates: R358_TOPK_OK boots on the ARC_SERVE_P7
+# topk=chain line (pre-launch) + the fused-kernel name count 0 in
+# serve.log (the fused path never taken, banked telemetry) + PROMPT_OK
+# (the end-to-end arbiter -- a real generation is impossible through
+# the RED fused path at this geometry).
+#
 # POSTURE (the uniform boot interface, defaults = certified posture
 # unless a leg needs otherwise):
 #   ARC_TEXTONLY=1  --language-model-only, the pinned core's NATIVE
@@ -163,6 +196,10 @@
 #                  OFF (experts resident at TP2), IEXP_W8I_PLE_PREFETCH
 #                  ON (the W8j step-start PLE staging; rig RAM 379G/279G
 #                  available vs the 20.5G n-gram table posture).
+#                  THE ONE DELIBERATE EXCEPTION (r364):
+#                  IEXP_QSA_FUSED_TOPK=0 exported by the serve script's
+#                  qwen4 resolution (see the R364 block) -- the
+#                  torch.topk chain until the fused-kernel rung lands.
 #
 # W14 discipline: docker stop radiance-test before the leg (it owns
 # host port 8000 -- W14-owns-port-8000 law: gate health on /v1/models
@@ -177,12 +214,13 @@
 # Gates (GATE_FAIL is a count; LEG_VERDICT GREEN = zero):
 #   R358_MANIFEST_OK     p74b_fork_sha=3b51130d + built_by=r359 (the
 #                        r358c content commit, the crutch-free model.py)
-#   R358_SERVESCRIPT_OK  the rig's serve_arc_b70.sh = the r362 build
-#                        1d7f7dc05e5e5498a9273c4f73ec7dd5 (the skin-law
+#   R358_SERVESCRIPT_OK  the rig's serve_arc_b70.sh = the r364 build
+#                        e959ac5db16c923b56d3093e46346ac1 (the skin-law
 #                        symmetry + ARC_TEXTONLY + ARC_PLE_NVME knobs
 #                        + the qwen4 checkpoint-native QUANT posture
 #                        + the qwen4 eager compile=none posture
-#                        + the qwen4 checkpoint-native DTYPE posture)
+#                        + the qwen4 checkpoint-native DTYPE posture
+#                        + the qwen4 topk=chain selection posture)
 #   R358_PLE_STORE_OK    the staged int6 store exists at exact sizes
 #                        (preflight refuse -- run the r358b staging first)
 #   R358_PLE_MOUNT/ENV   the container created WITH the /pleoffload
@@ -206,6 +244,10 @@
 #                        serve.log shows the engine's own
 #                        dtype=torch.bfloat16 (the r360 RED engine line
 #                        read dtype=torch.float16)
+#   R358_TOPK_OK         boot.txt shows topk=chain on the ARC_SERVE_P7
+#                        line (the r364 posture) + the fused-kernel
+#                        name count 0 in serve.log (the path never
+#                        taken) + PROMPT_OK (the end-to-end arbiter)
 #   R358_BOOT_OK         health-200 + EngineCore alive + tracebacks=0
 #   R358_IDENTITY_OK     /v1/models carries the served name (the
 #                        port-8000 corpse law)
@@ -220,17 +262,25 @@
 #                        ALREADY_HEALTHY
 # Banked evidence (no gate, the record): the arch string in serve.log,
 # the unused-vision-weights warning (the text-only skip proof), the
-# IEXP_* env census (expect ZERO lines = defaults), RAM before/after,
-# the full serve.log docker-cp'd to the bank dir.
+# IEXP_* container-env census (expect ZERO lines -- the r364 selection
+# env lives in the SERVE PROCESS env, not the container env; the
+# r358c fresh-shell lesson: the census proves nothing about the serve
+# process posture -- that proof is the P7 topk=chain line + the fused
+# name count + PROMPT_OK), the fused-kernel name count in serve.log
+# (expect 0 -- the path never taken; the r362 bank showed the
+# jit_monitor lines), RAM before/after, the full serve.log docker-cp'd
+# to the bank dir.
 #
 # Launch (ship + launch in SEPARATE ssh calls, md5-verified ship -- the
 # serve script + this runner ship together; the image is the r359 p74b,
-# unchanged by r360/r362):
+# unchanged by r360/r362/r364):
+#   scp tools/serve_arc_b70.sh rig:/root/build/
 #   scp tools/ar/r358_first_serve_p74.sh rig:/root/build/
+#   ssh rig: md5sum /root/build/serve_arc_b70.sh   # e959ac5d...
 #   ssh rig: md5sum /root/build/r358_first_serve_p74.sh   # verify
-#   ssh rig: mkdir -p /root/build/p74_r362_firstserve
+#   ssh rig: mkdir -p /root/build/p74_r364_firstserve
 #   ssh rig: nohup setsid bash /root/build/r358_first_serve_p74.sh \
-#     > /root/build/p74_r362_firstserve/leg.log 2>&1 &
+#     > /root/build/p74_r364_firstserve/leg.log 2>&1 &
 # Rig address from the caller's environment (law 8: never in-tree).
 set -uo pipefail
 R=/root/build
@@ -238,9 +288,9 @@ IMG=vllm-arc:v0.30.0-b70-p74b
 CNAME=arc-p74
 MODEL=/models/qwen4-35b-a3b-fp8
 SERVED=qwen4-35b-a3b-fp8
-D=$R/p74_r362_firstserve
+D=$R/p74_r364_firstserve
 GATE_FAIL=0
-SERVE_MD5=1d7f7dc05e5e5498a9273c4f73ec7dd5   # the r362 build (the qwen4 checkpoint-native DTYPE posture)
+SERVE_MD5=e959ac5db16c923b56d3093e46346ac1   # the r364 build (the qwen4 topk=chain selection posture)
 PLE_DIR=/pleoffload_q4a3b
 mkdir -p "$D"
 
@@ -421,6 +471,17 @@ else
   echo "R358_DTYPE: FAIL (the ARC_SERVE_KNOBS line does not show dtype=<config-driven> -- the qwen38 float16 default would build a Half engine against the bf16 HC weights)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
 
+# ---- the r364 selection-posture gate, pre-launch half: the resolved
+# chain posture on the ARC_SERVE_P7 line (UNSET ARC_QSA_FUSED on qwen4
+# -> IEXP_QSA_FUSED_TOPK=0 in the serve process env -> the torch.topk
+# chain; the fused kernel is oracle-RED at block_topk=512 -- the R364
+# docstring block) ----
+if grep -q "ARC_SERVE_P7 textonly=1 compile=none topk=chain" "$D/boot.txt"; then
+  echo "R358_TOPK_OK (boot: the qwen4 torch-chain selection posture, the fused kernel off)"
+else
+  echo "R358_TOPK: FAIL (the ARC_SERVE_P7 line does not show topk=chain -- the engine default would run the fused kernel, oracle-RED at the qwen4 geometry)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
+
 # ---- boot wait ----
 if boot_wait "firstserve"; then
   echo "R358_BOOT_OK (health-200) $(date -u +%H:%M:%SZ)"
@@ -454,12 +515,30 @@ DBF=$(gcount "dtype=torch.bfloat16")
   || { echo "R358_DTYPE: FAIL (no dtype=torch.bfloat16 in serve.log -- the engine did not resolve the checkpoint-native dtype)"; GATE_FAIL=$((GATE_FAIL+1)); }
 [ "${DBF:-0}" -ge 1 ] && echo "R358_DTYPE_OK (serve.log: dtype=torch.bfloat16 -- the checkpoint-native engine dtype)"
 
+# ---- the r364 selection-posture gate, post-boot half: the fused-kernel
+# name count in serve.log must be ZERO (the path never taken: no jit
+# compile lines, no jit_monitor flag -- the r362 bank showed them; the
+# r364 export routed selection to the torch chain) + PROMPT_OK as the
+# end-to-end arbiter (a real generation cannot go through the RED
+# fused path at this geometry). Recorded as telemetry: gcount of the
+# torch chain's expand sibling (its 1-2 s lazy compiles are expected
+# and tolerable) ----
+FUSEDN=$(gcount "_qsa_topk_expand")
+echo "R364_FUSED_KERNEL_LINES=${FUSEDN:-0} (expect 0 -- the fused path never taken; the r362 bank showed the jit_monitor lines)"
+if [ "${FUSEDN:-0}" = "0" ]; then
+  echo "R358_TOPK_OK (serve.log: zero _qsa_topk_expand lines -- the torch-chain posture is live)"
+else
+  echo "R358_TOPK: FAIL (serve.log carries ${FUSEDN} _qsa_topk_expand lines -- the fused path ran despite the r364 export)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
+
 # ---- the IEXP_* census (expect ZERO lines: the tree's own defaults)
 # + the VLLM_PLE_* container-config census (BANKED, no gate -- the
 # r358c lesson: a docker-exec env census probes a FRESH shell, never
-# the serve process) ----
+# the serve process; the r364 IEXP_QSA_FUSED_TOPK=0 export lives in the
+# SERVE PROCESS env and cannot appear here -- its proofs are the P7
+# topk=chain line + the fused-name count + PROMPT_OK) ----
 docker exec $CNAME bash -c 'env | grep -c "^IEXP_"' > "$D/iexp_env_count.txt" 2>/dev/null || true
-echo "IEXP_ENV_LINES=$(cat "$D/iexp_env_count.txt" 2>/dev/null || echo NA) (expect 0 -- defaults apply)"
+echo "IEXP_ENV_LINES=$(cat "$D/iexp_env_count.txt" 2>/dev/null || echo NA) (expect 0 -- container-env defaults; the serve-process r364 selection env is proven by the topk=chain line + the fused count + PROMPT_OK)"
 docker exec $CNAME bash -c 'env | grep "^VLLM_PLE_"' > "$D/ple_env.txt" 2>/dev/null || true
 cat "$D/ple_env.txt"
 # R358_PLE_ENV (the r358c gate fix): the POSITIVE proof the SERVE
