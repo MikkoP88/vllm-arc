@@ -103,11 +103,11 @@ FROZEN_TOOLS = {
     'tools/leak_sweep.sh': '3d132036688d4d9f05086e24d12f44af05c65098ed99b1adffdd1536ded30f42',
     'tools/leak_sweep.allow': '8c8c8e4cc7c0fb5d2df158121cacc0aa3ece66fc8732c85a9c519a6c76e6fe7f',
     'tools/ar/r293_truthcheck.py': '3dfe000f1e2bc847cba56acfaceee515ff8d4bf7fd89603f2fa4b7c82ec54ef0',
-    'tools/ar/r318_reverify.py': '92d01bea0a1ddf820ecee1a08e92eb22c0d1c4817da3e58249e4267a75a7107e',
+    'tools/ar/r318_reverify.py': 'ab25e0dc1989d1e4c1c62b52365c8509e1b4d4ffc14f7bfee442ef1b2f0eb982',
     'tools/ar/r319_form_census.py': '9f05c839888bc2c7880077310f295fc668361d961ec305f8e3b616746bbbc149',
-    'tools/ar/r342_bank_digests.py': '198ad7e014b2eca874cb5cc3856a8aa8f3e01c07e73b9bd24849d860b9e201fb',
-    'tools/ar/r346_guide_digests.py': '0fb711ee400d3442cfcabbf640e8da8580148a88e3e53c4a71611af30ae7b926',
-    'tools/ar/r347_history_digests.py': 'c676c65f458389ddc651ea0729f146413cd477c19bbca058ba5965f985c8019f',
+    'tools/ar/r342_bank_digests.py': 'bf06545e10a0e1b18fb4c2a9520064e044e62bb95687358b4403a92148687482',
+    'tools/ar/r346_guide_digests.py': '8a7099041fa88d130ba7567e234a2b1323f7ff96c6c346ffaaec7ca46087656b',
+    'tools/ar/r347_history_digests.py': 'b6e61e64048038242f6b1d462ae05ba410f9cd56b04269cac9568eccf575197d',
 }
 
 # the wiring decomposition: (invoked tool path, argv tokens) parsed

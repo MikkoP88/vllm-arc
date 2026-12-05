@@ -319,7 +319,7 @@ FROZEN_BLOCKS = {
     ],
     'docs/STATUS-arc.md': [
         ('prose', '- **fp8-KV continuation override (the P6.49 head', 'f25e34a74368aa06565c973668f05423b2be421d9aaa9cc57cb2bc302e018606', 98),
-        ('prose', "The improvement plan's remaining phases then clo", '257f67a2c0d64b739cc00cb9f28aeb05e4e0a049e12bff4e95286d7ac527c851', 63),
+        ('prose', "The improvement plan's remaining phases then clo", '53e51dc99208feb8c5ad18becb849f3841f1e3493a563db09efcf0769eb79493', 85),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [

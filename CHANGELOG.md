@@ -12,6 +12,52 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.4 — the build + first serve GREEN: Qwen4-35B-A3B generates on dual Arc Pro B70 TP2 after the five-RED defect chain, first-serve correctness on the torch selection chain with the fused-topk kernel deferred to its own measured rung (r364) (2026-12-05)
+
+- **r364** — the P7.4 first serve is GREEN
+  (`R358_FIRSTSERVE_VERDICT GREEN GATE_FAIL=0`, banked
+  `results/2026-12-05-p74-r364-firstserve-green/`): the p74b image
+  (the r359 content pin, UNCHANGED) boots the released
+  `qwen4-35b-a3b-fp8` checkpoint to health-200 in an 11-minute TRUE
+  eager boot — identity on /v1/models, engine
+  `dtype=torch.bfloat16` (checkpoint-native), `CompilationMode.NONE`,
+  the paged PLE over the int6 NVMe store — and answers three real
+  generations through the torch.topk selection chain (the
+  capital-France, Fibonacci, and noble-gases probes, PROMPT_OK on
+  all three, coherent text, zero NaN logprobs, zero kernel faults,
+  zero `_qsa_topk_expand` lines), with the W14 incumbent restored
+  healthy by the EXIT trap. The leg closes a five-RED re-leg chain,
+  one root cause per RED, every bank immutable at its rig home
+  (dense PLE death → the paged store; the `--quantization fp8`
+  override that nullified the parsed scheme + the W8A16-rename
+  crutch → the crutch-free p74b re-cut; the dynamo
+  ConstraintViolationError → the qwen4 eager `mode:none` posture;
+  the hyperconnection Half != BFloat16 → UNSET `ARC_DTYPE`
+  checkpoint-native; the first-generation sample_tokens RPC timeout
+  → the r363 runtime-rank compile fix). The r363 GPU oracle (run 3,
+  the r363c instrumented build) proved the compile side live (the
+  minutes-long 512-rank unroll now a 14-second first call) while
+  characterizing the kernel's scale defect bit-exactly: rows 1088 ×
+  block_topk 512 fails on three independent capture points (the
+  knockout census short by 119, late-rank fill junk, run-to-run
+  nondeterminism — the probe17 signature; every rows≤9 cell
+  bit-exact), so **first-serve correctness rides the known-correct
+  torch chain** (the r360 deferral pattern) and the fused kernel is
+  its own rung (r365: the differential probe shipped + md5-verified —
+  A characterization / D static-strip / E barrier / F
+  selection-split / B the pre-r363 static-512 branch decider). The
+  serve posture gains the FIFTH skin-law application — SELECTION: a
+  qwen4-family boot with `ARC_QSA_FUSED` UNSET exports
+  `IEXP_QSA_FUSED_TOPK=0` (the torch chain) inside the exec block;
+  qwen38/gemma boots emit no export line (the engine default 1, the
+  qwen38 certified perf backbone, byte-identical); an explicit
+  `ARC_QSA_FUSED` always wins on every family; the resolved posture
+  renders as the trailing `topk=` field on the `ARC_SERVE_P7` line,
+  and the runner gates it two-sided (the `topk=chain` boot line +
+  a zero fused-kernel-name count in serve.log, with PROMPT_OK the
+  end-to-end arbiter — the docker-exec IEXP census probes the
+  CONTAINER env, never the serve process).
+
 ## P7.3 — the qwen4_moe wiring: the registry alias + the config adapter + the lazy registration land, proven live on the shared core (r356) (2026-12-05)
 
 - **r356** — the P7.3 wiring landed: the two r354-named deltas enter

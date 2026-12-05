@@ -207,10 +207,32 @@ adapter bytes under the XPU-host condition and parsed the released
 config.json end-to-end to `Qwen4ExpConfig` with the dispatch key
 preserved (`R356_P73_WIRING_VERIFIED`, 32 checks green), with the
 one class-form delta disclosed (the parser-level dict stays
-disk-typed — dead state, nothing consumes it). The next
-rung is P7.4 (the build + first serve: our fork's image with the
-ported tree + wiring, qwen4 text-only per the recipe's own mode,
-under the W14 restore discipline).
+disk-typed — dead state, nothing consumes it). P7.4 is COMPLETE
+(r364): the build + first serve is GREEN — the first real
+generations of Qwen4-35B-A3B on dual Arc Pro B70, TP2 (image
+`vllm-arc:v0.30.0-b70-p74b`, health-200 in an 11-minute TRUE-eager
+boot, three coherent PROMPT_OK generations through the torch.topk
+selection chain, zero kernel faults, the W14 incumbent restored
+healthy by the trap), and the lane's serve posture now carries ALL
+FIVE skin-law applications resolved qwen4-native on a family boot —
+template/parsers (r358), quant (r358c: the fp8 CLI override that
+nullified the parsed scheme removed), compile (r360:
+`--compilation-config` mode:none TRUE eager), dtype (r362: UNSET
+`ARC_DTYPE` = checkpoint-native bf16), and selection (r364: UNSET
+resolves the torch-chain `IEXP_QSA_FUSED_TOPK=0`, explicit
+`ARC_QSA_FUSED` always wins, the posture rendered on the
+`ARC_SERVE_P7` `topk=` field) — each fixed by its own re-leg after
+the defect it closed was root-caused from banked evidence, and every
+RED bank kept immutable at its rig home. The r363 GPU oracle proved
+the runtime-rank fused-kernel compile fix live (minutes → 14 s) while
+characterizing its scale defect bit-exactly (rows 1088 × block_topk
+512 fails on three independent capture points — the knockout census
+short, late-rank fill junk, run-to-run nondeterminism — the probe17
+signature; every rows≤9 cell bit-exact), so the fused kernel is its
+own rung (the r365 differential probe: characterization /
+static-strip / barrier / selection-split / the pre-r363 static-512
+branch decider) and first-serve correctness rides the known-correct
+chain. The next rung is P7.5 (the PLE host-offload leg).
 
 ## Improvement-lane status
 

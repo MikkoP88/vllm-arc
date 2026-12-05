@@ -570,6 +570,7 @@ results/2026-12-04-p70-r353-qwen4moe-analysis|eefd6726f281094d4b6fda9657e609d8ad
 results/2026-12-05-p71-r354-qwen4-reference-extraction|0b2a1e836cd924ca57f8ed37de2083d751e1b0800315e4f9f1cfd02b51cd1b15|1
 results/2026-12-05-p72-r355-qwen4-radiance-port|8e579aded37d72e564e38863487151a092447ac1bc08e753474ff0b034b10d03|1
 results/2026-12-05-p73-r356-qwen4-moe-wiring|2ec4aafdb78a6830e380bf0f608e30df31dafba2e05721880ba244703ab0df7c|1
+results/2026-12-05-p74-r364-firstserve-green|871641b54e993f406d7937e02a76da950c03de8ed6d37b44a5baaa550d33db4b|1
 """
 
 PRE_CONVENTION = """

@@ -142,23 +142,30 @@ em_flat = re.sub(r"[ \t]+", " ", em.replace("\n", " "))
 ok("5 envs.md claims 17 live vars (wrap-aware)",
    re.search(r"\*\*17\s*live\s*vars\*\*", em_flat) is not None)
 
-# ---- F6: 52 operator-readable re-count (loose regex, the finding-12 form)
+# ---- F6: 55 operator-readable re-count (loose regex, the finding-12
+# form; re-told at r364 -- the P7 lanes grew the census 52 -> 55:
+# ARC_TEXTONLY/ARC_PLE_NVME/ARC_QSA_FUSED joined as defaulted
+# overridable args, while ARC_QUANT_WAS_SET/ARC_DTYPE_WAS_SET are
+# script-assigned state and join the ARC_FAMILY script-derived
+# discard class; the alias read moved :494 -> :742 with the
+# r358-r364 serve-script growth)
 sv = rd("tools/serve_arc_b70.sh")
 reads = set()
 for m2 in re.finditer(r"\$\{\s*(ARC_[A-Z0-9_]+)", sv):
     reads.add(m2.group(1))
 for m2 in re.finditer(r"\$\b(ARC_[A-Z0-9_]+)\b", sv):
     reads.add(m2.group(1))
-reads.add("ARC_RPC")  # the nested fallback at :494 (loose regex may miss it)
-reads.discard("ARC_FAMILY")  # script-derived
-ok("6 operator-readable re-count is 52", len(reads) == 52, str(len(reads)))
-ok("6 envs.md claims 52 operator-readable", "52 operator-readable" in em)
+reads.add("ARC_RPC")  # the nested fallback at :742 (loose regex may miss it)
+for internal in ("ARC_FAMILY", "ARC_QUANT_WAS_SET", "ARC_DTYPE_WAS_SET"):
+    reads.discard(internal)  # script-derived state, never operator-passed
+ok("6 operator-readable re-count is 55", len(reads) == 55, str(len(reads)))
+ok("6 envs.md claims 55 operator-readable", "55 operator-readable" in em)
 ok("6 envs.md names the ARC_RPC alias fallback (wrap-aware)",
-   re.search(r"`ARC_RPC` legacy-alias fallback at `:494`", em_flat) is not None
+   re.search(r"`ARC_RPC` legacy-alias fallback at `:742`", em_flat) is not None
    and "ARC_RPC_TIMEOUT" in em_flat)
-ln494 = lines("tools/serve_arc_b70.sh")[493]
-ok("6 serve_arc_b70.sh:494 holds the alias read",
-   "ARC_RPC" in ln494 and "ARC_RPC_TIMEOUT" in ln494, ln494.strip())
+ln742 = lines("tools/serve_arc_b70.sh")[741]
+ok("6 serve_arc_b70.sh:742 holds the alias read",
+   "ARC_RPC" in ln742 and "ARC_RPC_TIMEOUT" in ln742, ln742.strip())
 
 # ---- F7: CONFIGURATION knob row
 ca = rd("docs/CONFIGURATION-arc.md")

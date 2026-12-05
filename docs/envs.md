@@ -219,10 +219,10 @@ library, not the engine; registered by `arc-fp8-allreduce.patch`, all
 default-off, documented in `CONFIGURATION-arc.md`'s knob table),
 `NN-category/pNN-slug` patch dirs,
 `feat/arc-pNN-<slug>` branches, `vllm-arc:v0.30.0-b70[-pNN]` image tags,
-`ARC_*` **host-side script vars** (**52 operator-readable** — the
-mechanical expansion-read census of `tools/serve_arc_b70.sh`: 17
+`ARC_*` **host-side script vars** (**55 operator-readable** — the
+mechanical expansion-read census of `tools/serve_arc_b70.sh`: 20
 defaulted-overridable script args + 34 set-gated pass-throughs (default
-emits no line) + the `ARC_RPC` legacy-alias fallback at `:494`
+emits no line) + the `ARC_RPC` legacy-alias fallback at `:742`
 (`${ARC_RPC_TIMEOUT:-${ARC_RPC:-300}}`; the short name is the
 r127–r266 runner/gate spelling — r264 banked the no-op), a
 different layer from engine envs; the chain's original 24 grew with the lanes —
@@ -230,6 +230,14 @@ the named posture knobs
 `ARC_MODEL`/`ARC_SERVED`/`ARC_QUANT`/`ARC_QUANTCFG`/`ARC_TEMPLATE`/
 `ARC_RPARSER`/`ARC_TPARSER`/`ARC_RPC_TIMEOUT`/`ARC_MXFP4_MODE`/
 `ARC_MXFP8_MODE`/`ARC_MAXLEN`/`ARC_SKINNY_M`/`ARC_KVDTYPE`, then the
+P7 qwen4-lane trio `ARC_TEXTONLY` (the recipe's own text-only mode),
+`ARC_PLE_NVME` (the paged PLE store gate, r358b), and
+`ARC_QSA_FUSED` (the selection posture, r364: unset = the torch-chain
+`IEXP_QSA_FUSED_TOPK=0` export on a qwen4-family boot, qwen38/gemma
+emit no line; explicit always wins; rendered on the `ARC_SERVE_P7`
+`topk=` field) — the script-internal `ARC_QUANT_WAS_SET`/
+`ARC_DTYPE_WAS_SET` state flags are not operator-readable and sit
+outside the census with `ARC_FAMILY`; then the
 `ARC_MXKV_*` dev/probe pass-through family, the fp8-cont pair
 (`ARC_FP8_CONT`/`ARC_FP8_CONT_FILE`), and the P-D dump-gate set
 (`ARC_PD_*`); the 11th of the base set is `ARC_FP8`, the

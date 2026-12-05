@@ -1,0 +1,69 @@
+R358_FIRSTSERVE_BEGIN 2026-12-05T07:40:35Z image=vllm-arc:v0.30.0-b70-p74 model=/models/qwen4-35b-a3b-fp8 served=qwen4-35b-a3b-fp8 bank=/root/build/p74_r358_firstserve
+kernel_mark=1420984
+R358_MANIFEST_OK (p74 @ 361c810c, r357 build)
+R358_SERVESCRIPT_OK (dcaf824e932db54a882502a0405370b4)
+radiance-test
+R358_W14_STOPPED 07:40:49Z
+R358_SKIN_OK
+[firstserve] TRACEBACK poll=11
+R358_BOOT: FAIL 07:42:44Z
+R358_IDENTITY: FAIL (no served name on /v1/models)
+IEXP_ENV_LINES=0 (expect 0 -- defaults apply)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+TEXT_BATTERY: FAIL (no PROMPT_OK) /root/build/p74_r358_firstserve
+== wiring evidence greps (bank, no gate) ==
+== wiring evidence greps (bank, no gate) ==
+30:(APIServer pid=13) INFO 12-05 07:41:33 [model.py:692] Resolved architecture: Qwen4MoeForConditionalGeneration
+23:(APIServer pid=13) INFO 12-05 07:41:07 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'float16', 'max_model_len': 262144, 'quantization': 'fp8', 'served_model_name': ['qwen4-35b-a3b-fp8'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 'kv_cache_dtype': 'fp8_e4m3', 'enable_prefix_caching': True, 'mamba_ssm_cache_dtype': 'float16', 'mamba_cache_mode': 'align', 'language_model_only': True, 'max_num_batched_tokens': 8192, 'max_num_seqs': 64, 'disable_hybrid_kv_cache_manager': False}
+vision_tower_lines_absent
+unused_weights_warning_absent
+R358_TRACEBACK: FAIL (5 in serve.log)
+KHEALTH: firstserve kernel_fault_lines=0 (label firstserve)
+R358_KHEALTH_OK
+R358_FIRSTSERVE_VERDICT RED GATE_FAIL=4 2026-12-05T07:42:45Z
+R358_NEXT: read /root/build/p74_r358_firstserve/serve.log + /root/build/p74_r358_firstserve/boot.txt, fix boot-loud, re-leg
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-05T07:42:52Z log=/root/build/logs/w14_restore_20261205_074245/w14_serve_only.out
+W14_RESTORE_FAIL 2026-12-05T07:56:53Z (no health after 840 s)
+W14_RESTORE rc=1 2026-12-05T07:56:53Z log=/root/build/p74_r358_firstserve/w14_restore.log

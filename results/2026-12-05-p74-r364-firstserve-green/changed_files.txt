@@ -1,0 +1,111 @@
+r364 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/envs.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/ar/r318_reverify.py
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+?? results/2026-12-05-p74-r364-firstserve-green/
+?? results/REDACTION-2026-12-05-p74.md
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 46 +++++++++++++++++++++++++++++++++++++++
+ README.md                         |  2 +-
+ docs/STATUS-arc.md                | 30 +++++++++++++++++++++----
+ docs/TESTING-arc.md               |  2 +-
+ docs/envs.md                      | 14 +++++++++---
+ docs/history/MIGRATION_HISTORY.md |  1 +
+ docs/history/STATUS_HISTORY.md    |  3 ++-
+ docs/history/TESTING_HISTORY.md   |  1 +
+ tools/ar/r318_reverify.py         | 25 +++++++++++++--------
+ tools/ar/r342_bank_digests.py     |  1 +
+ tools/ar/r346_guide_digests.py    |  2 +-
+ tools/ar/r347_history_digests.py  |  7 +++---
+ tools/ar/r348_gate_wiring.py      |  8 +++----
+ 13 files changed, 115 insertions(+), 27 deletions(-)
+
+-- bank contents (names + sizes):
+      7317  SHA256SUMS
+      6043  VERDICT.md
+       681  boot.txt
+      4551  changed_files.txt
+         2  iexp_env_count.txt
+     22583  instruments.txt
+         0  kernel_faults.txt
+     12230  leg.log
+        21  markers.txt
+         0  ple_env.txt
+       586  probe.out
+       108  probe.sha256
+       207  ram_after.txt
+       207  ram_before.txt
+       613  red_banks/r358_dense_red/boot.txt
+         2  red_banks/r358_dense_red/iexp_env_count.txt
+         0  red_banks/r358_dense_red/kernel_faults.txt
+      4178  red_banks/r358_dense_red/leg.log
+        21  red_banks/r358_dense_red/markers.txt
+      2166  red_banks/r358_dense_red/probe.out
+       207  red_banks/r358_dense_red/ram_after.txt
+       207  red_banks/r358_dense_red/ram_before.txt
+     67421  red_banks/r358_dense_red/serve.log
+      1670  red_banks/r358_dense_red/w14_restore.log
+       815  red_banks/r358_dense_red/wiring_evidence.txt
+       635  red_banks/r358b_paged/boot.txt
+         2  red_banks/r358b_paged/iexp_env_count.txt
+         0  red_banks/r358b_paged/kernel_faults.txt
+      4455  red_banks/r358b_paged/leg.log
+        21  red_banks/r358b_paged/markers.txt
+         0  red_banks/r358b_paged/ple_env.txt
+      2166  red_banks/r358b_paged/probe.out
+       207  red_banks/r358b_paged/ram_after.txt
+       207  red_banks/r358b_paged/ram_before.txt
+     63134  red_banks/r358b_paged/serve.log
+       360  red_banks/r358b_paged/w14_restore.log
+       815  red_banks/r358b_paged/wiring_evidence.txt
+       649  red_banks/r359_compile/boot.txt
+         2  red_banks/r359_compile/iexp_env_count.txt
+         0  red_banks/r359_compile/kernel_faults.txt
+      8711  red_banks/r359_compile/leg.log
+        21  red_banks/r359_compile/markers.txt
+         0  red_banks/r359_compile/ple_env.txt
+      2166  red_banks/r359_compile/probe.out
+       207  red_banks/r359_compile/ram_after.txt
+       207  red_banks/r359_compile/ram_before.txt
+    102361  red_banks/r359_compile/serve.log
+       185  red_banks/r359_compile/w14_restore.log
+      4967  red_banks/r359_compile/wiring_evidence.txt
+       662  red_banks/r360_dtype/boot.txt
+         2  red_banks/r360_dtype/iexp_env_count.txt
+         0  red_banks/r360_dtype/kernel_faults.txt
+      9094  red_banks/r360_dtype/leg.log
+        21  red_banks/r360_dtype/markers.txt
+         0  red_banks/r360_dtype/ple_env.txt
+      2166  red_banks/r360_dtype/probe.out
+       207  red_banks/r360_dtype/ram_after.txt
+       207  red_banks/r360_dtype/ram_before.txt
+     93735  red_banks/r360_dtype/serve.log
+       360  red_banks/r360_dtype/w14_restore.log
+      5214  red_banks/r360_dtype/wiring_evidence.txt
+       670  red_banks/r362_timeout/boot.txt
+         2  red_banks/r362_timeout/iexp_env_count.txt
+         0  red_banks/r362_timeout/kernel_faults.txt
+     12903  red_banks/r362_timeout/leg.log
+        21  red_banks/r362_timeout/markers.txt
+         0  red_banks/r362_timeout/ple_env.txt
+      1538  red_banks/r362_timeout/probe.out
+       207  red_banks/r362_timeout/ram_after.txt
+       207  red_banks/r362_timeout/ram_before.txt
+     78149  red_banks/r362_timeout/serve.log
+       360  red_banks/r362_timeout/w14_restore.log
+      9518  red_banks/r362_timeout/wiring_evidence.txt
+     61310  serve.log
+       360  w14_restore.log
+      9518  wiring_evidence.txt
