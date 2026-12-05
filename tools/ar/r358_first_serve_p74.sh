@@ -1,9 +1,12 @@
 #!/bin/bash
 # r358_first_serve_p74.sh -- the P7.4 FIRST SERVE of Qwen4-35B-A3B on the
-# p74 candidate image (vllm-arc:v0.30.0-b70-p74, the r357 build on the
-# r356 content commit 361c810c). The P7 phase set: P7.0 analysis (r353)
+# p74b candidate image (vllm-arc:v0.30.0-b70-p74b, the r359 build on the
+# r358c content commit 3b51130d). The P7 phase set: P7.0 analysis (r353)
 # -> P7.1 reference extraction (r354) -> P7.2 radiance port (r355) ->
-# P7.3 qwen4_moe wiring (r356) -> P7.4 build (r357, DONE) + THIS leg.
+# P7.3 qwen4_moe wiring (r356) -> P7.4 build (r357 p74 + the r358c
+# fixes + the r359 p74b re-cut) + THIS leg (the re-leg; the r358 dense
+# RED and the r358b paged RED are banked history at their own rig
+# homes).
 #
 # WHAT THIS LEG PROVES (the r356 VERDICT's designed boundary): the lazy
 # registration paths resolve against OUR REAL INSTALL (not the harness
@@ -32,6 +35,33 @@
 # ngram_embedding.* tensors are consumed without allocation (paged
 # mode); the pager serves lookups through the host LRU tier.
 #
+# R358C (the paged-RED root-cause fixes, PR #322 -- THIS re-leg runs
+# on the p74b image, the r359 re-cut): the r358b paged boot proved the
+# pager (the PLE ValueError GONE; the serve.log envs.py WARNING
+# "Unknown vLLM environment variable detected: VLLM_PLE_NVME_DIR" is
+# the positive proof the env reached the serve process) then died one
+# layer deeper at the routed-experts load -- TWO defects, both fixed:
+#   (1) IMAGE-side, the r359 re-cut: model.py carried the radiance
+#       flash-next W8A16-rename crutch (_normalize_w8a16_scale_suffix)
+#       renaming checkpoint .weight_scale_inv -> .weight_scale; this
+#       checkpoint ships plain fp8 BLOCK quant ([128,128], dynamic)
+#       whose names are already the load-time param names (the
+#       official r354-extracted load_weights applies no rename).  The
+#       crutch is REMOVED; the p74b in-image assert proves it absent.
+#   (2) SERVE-side, the r358c quant posture: the boot passed
+#       --quantization fp8 (the qwen38 lane default) which NULLIFIES
+#       the parsed quantization_config (the engine config printed
+#       quantization=fp8, quantization_config=None -- experts built
+#       without block-scale params).  serve_arc_b70.sh now resolves
+#       UNSET ARC_QUANT on a qwen4 boot to checkpoint-native (the
+#       flag omitted -- the recipe's own command); the launch line
+#       renders quant=<config-driven>, gated by R358_QUANT_OK.
+# The leg gates fixed with it: R358_PLE_ENV now greps the SERVE.LOG
+# envs.py WARNING (the docker-exec env census probed a FRESH shell,
+# not the serve process -- the r358b gate false-fail class), and the
+# bank moves to p74_r359_firstserve_p74b (the r358 dense-RED + r358b
+# paged-RED evidence stays untouched in its own rig homes).
+#
 # POSTURE (the uniform boot interface, defaults = certified posture
 # unless a leg needs otherwise):
 #   ARC_TEXTONLY=1  --language-model-only, the pinned core's NATIVE
@@ -54,11 +84,14 @@
 #                  is 1).
 #   ARC_KVDTYPE unset -> fp8_e4m3 (the fp8-first r353/GB10 precedent;
 #                  nvfp4-by-measurement is P7.6).
-#   ARC_QUANT default fp8 == the checkpoint's own quantization_config
-#                  (quant_method fp8, per-tensor; verified on the rig
-#                  2026-12-05: config md5 e60c338b9d205870348ee0a3f09a2c6d,
-#                  byte-identical to the released config.json the r357
-#                  in-image assert parsed).
+#   ARC_QUANT UNSET (the r358c posture): the qwen4 family resolution
+#                  in serve_arc_b70.sh omits --quantization entirely =
+#                  checkpoint-native (the recipe's own serve command;
+#                  the r358c fix -- a CLI fp8 override NULLIFIES the
+#                  parsed quantization_config, the r358b paged death's
+#                  other half; config md5 e60c338b9d205870348ee0a3f09a2c6d,
+#                  the released config.json the r359 in-image assert
+#                  parses with its fp8 block scheme asserted).
 #   IEXP_* unset -- the qwen4 tree's own defaults: IEXP_EXPERT_OFFLOAD
 #                  OFF (experts resident at TP2), IEXP_W8I_PLE_PREFETCH
 #                  ON (the W8j step-start PLE staging; rig RAM 379G/279G
@@ -75,16 +108,26 @@
 # RESTORED by the trap.
 #
 # Gates (GATE_FAIL is a count; LEG_VERDICT GREEN = zero):
-#   R358_MANIFEST_OK     p74_fork_sha=361c810c + built_by=r357
-#   R358_SERVESCRIPT_OK  the rig's serve_arc_b70.sh = the r358b build
-#                        1524d5557243472a9d34fe468b56da2e (the skin-law
-#                        symmetry + ARC_TEXTONLY + ARC_PLE_NVME knobs)
+#   R358_MANIFEST_OK     p74b_fork_sha=3b51130d + built_by=r359 (the
+#                        r358c content commit, the crutch-free model.py)
+#   R358_SERVESCRIPT_OK  the rig's serve_arc_b70.sh = the r358c build
+#                        dad4707d2182d3b392075ddafcfa5047 (the skin-law
+#                        symmetry + ARC_TEXTONLY + ARC_PLE_NVME knobs
+#                        + the qwen4 checkpoint-native QUANT posture)
 #   R358_PLE_STORE_OK    the staged int6 store exists at exact sizes
 #                        (preflight refuse -- run the r358b staging first)
 #   R358_PLE_MOUNT/ENV   the container created WITH the /pleoffload
-#                        mount + VLLM_PLE_NVME_DIR=/pleoffload exported
+#                        mount (the FRESH ple= echo) + the serve.log
+#                        envs.py WARNING line proving the serve
+#                        process itself read VLLM_PLE_NVME_DIR (the
+#                        r358c gate fix: the docker-exec env census
+#                        probed a fresh shell, not the serve process)
 #   R358_SKIN_OK         boot.txt shows family=qwen4 tmpl=<native>
 #                        rp=<none> tp=<none> + ARC_SERVE_P7 textonly=1
+#   R358_QUANT_OK        boot.txt shows quant=<config-driven> on the
+#                        ARC_SERVE_LAUNCHED line (the r358c posture:
+#                        the --quantization flag omitted, the
+#                        checkpoint's own fp8 block scheme drives)
 #   R358_BOOT_OK         health-200 + EngineCore alive + tracebacks=0
 #   R358_IDENTITY_OK     /v1/models carries the served name (the
 #                        port-8000 corpse law)
@@ -102,22 +145,23 @@
 # IEXP_* env census (expect ZERO lines = defaults), RAM before/after,
 # the full serve.log docker-cp'd to the bank dir.
 #
-# Launch (ship + launch in SEPARATE ssh calls, md5-verified ship):
+# Launch (ship + launch in SEPARATE ssh calls, md5-verified ship -- the
+# r359 ship step stages this script together with the p74b build):
 #   scp tools/ar/r358_first_serve_p74.sh rig:/root/build/
 #   ssh rig: md5sum /root/build/r358_first_serve_p74.sh   # verify
-#   ssh rig: mkdir -p /root/build/p74_r358_firstserve
+#   ssh rig: mkdir -p /root/build/p74_r359_firstserve_p74b
 #   ssh rig: nohup setsid bash /root/build/r358_first_serve_p74.sh \
-#     > /root/build/p74_r358_firstserve/leg.log 2>&1 &
+#     > /root/build/p74_r359_firstserve_p74b/leg.log 2>&1 &
 # Rig address from the caller's environment (law 8: never in-tree).
 set -uo pipefail
 R=/root/build
-IMG=vllm-arc:v0.30.0-b70-p74
+IMG=vllm-arc:v0.30.0-b70-p74b
 CNAME=arc-p74
 MODEL=/models/qwen4-35b-a3b-fp8
 SERVED=qwen4-35b-a3b-fp8
-D=$R/p74_r358_firstserve
+D=$R/p74_r359_firstserve_p74b
 GATE_FAIL=0
-SERVE_MD5=1524d5557243472a9d34fe468b56da2e   # the r358b PLE-pager build
+SERVE_MD5=dad4707d2182d3b392075ddafcfa5047   # the r358c build (the qwen4 checkpoint-native QUANT posture)
 PLE_DIR=/pleoffload_q4a3b
 mkdir -p "$D"
 
@@ -213,18 +257,26 @@ KM=$(kmark); echo "kernel_mark=$KM"
 free -g > "$D/ram_before.txt" 2>/dev/null || true
 
 docker run --rm --entrypoint /bin/bash "$IMG" -c \
-  'grep -o "p74_fork_sha=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
-  | grep -q "p74_fork_sha=361c810c" \
-  || { echo "R358_MANIFEST_STALE (no p74_fork_sha=361c810c)"; exit 1; }
+  'grep -o "p74b_fork_sha=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
+  | grep -q "p74b_fork_sha=3b51130d" \
+  || { echo "R358_MANIFEST_STALE (no p74b_fork_sha=3b51130d -- the r358c content commit)"; exit 1; }
 docker run --rm --entrypoint /bin/bash "$IMG" -c \
-  'grep -o "p74_built_by=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
-  | grep -q "p74_built_by=r357" \
-  || { echo "R358_NOT_THE_R357_BUILD"; exit 1; }
-echo "R358_MANIFEST_OK (p74 @ 361c810c, r357 build)"
+  'grep -o "p74b_built_by=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
+  | grep -q "p74b_built_by=r359" \
+  || { echo "R358_NOT_THE_R359_BUILD"; exit 1; }
+# the crutch-absence preflight: grep -c prints the count even on exit 1
+# (zero matches), so the capture is the count; NO grep -q pipeline (the
+# pipefail SIGPIPE false-negative law) and empty output = file absent
+CRUTCHN=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+  'grep -c "_normalize_w8a16_scale_suffix(" /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/model.py' 2>/dev/null)
+CRUTCHN=$(echo "${CRUTCHN:-MODEL_PY_ABSENT}" | head -1 | tr -d '[:space:]')
+[ "$CRUTCHN" = "0" ] \
+  || { echo "R358_MANIFEST_CRUTCH_PRESENT (count='$CRUTCHN' -- the p74 defect in the image, wrong build)"; exit 1; }
+echo "R358_MANIFEST_OK (p74b @ 3b51130d, r359 build, crutch-free model.py)"
 
 RM=$(md5sum $R/serve_arc_b70.sh 2>/dev/null | cut -d' ' -f1)
 [ "${RM:-x}" = "$SERVE_MD5" ] \
-  || { echo "R358_SERVESCRIPT_REFUSED (rig=$RM want=$SERVE_MD5 -- the r358b skin-law + TEXTONLY + PLE-pager build)"; exit 1; }
+  || { echo "R358_SERVESCRIPT_REFUSED (rig=$RM want=$SERVE_MD5 -- the r358c skin-law + TEXTONLY + PLE-pager + checkpoint-native-QUANT build)"; exit 1; }
 echo "R358_SERVESCRIPT_OK ($SERVE_MD5)"
 
 # ---- the staged PLE store (the r358b paged posture): refuse a missing
@@ -264,6 +316,15 @@ grep -q "ARC_SERVE_LAUNCHED" "$D/boot.txt" \
 grep -qE "FATAL: ARC_TEMPLATE|FATAL: ARC_RPARSER|FATAL: ARC_TPARSER" "$D/boot.txt" \
   && { echo "R358_SKIN: FAIL (a skin guard fired on the lawful posture)"; GATE_FAIL=$((GATE_FAIL+1)); }
 if grep -q "ARC_SERVE_SKIN family=qwen4" "$D/boot.txt"; then echo "R358_SKIN_OK"; else echo "R358_SKIN: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); fi
+# the r358c quant-posture gate: the --quantization flag omitted on the
+# qwen4 boot (the launch line renders quant=<config-driven> -- the
+# checkpoint's own fp8 block scheme drives; a CLI fp8 override would
+# nullify it, the r358b paged death's other half)
+if grep -q "ARC_SERVE_LAUNCHED .*quant=<config-driven>" "$D/boot.txt"; then
+  echo "R358_QUANT_OK (the --quantization flag omitted -- checkpoint-native)"
+else
+  echo "R358_QUANT: FAIL (the launch line does not show quant=<config-driven>)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
 
 # ---- boot wait ----
 if boot_wait "firstserve"; then
@@ -280,15 +341,23 @@ else
 fi
 
 # ---- the IEXP_* census (expect ZERO lines: the tree's own defaults)
-# + the VLLM_PLE_* census (expect EXACTLY 1: VLLM_PLE_NVME_DIR=/pleoffload,
-# the r358b paged posture; the pager's other knobs ride the port defaults) ----
+# + the VLLM_PLE_* container-config census (BANKED, no gate -- the
+# r358c lesson: a docker-exec env census probes a FRESH shell, never
+# the serve process) ----
 docker exec $CNAME bash -c 'env | grep -c "^IEXP_"' > "$D/iexp_env_count.txt" 2>/dev/null || true
 echo "IEXP_ENV_LINES=$(cat "$D/iexp_env_count.txt" 2>/dev/null || echo NA) (expect 0 -- defaults apply)"
 docker exec $CNAME bash -c 'env | grep "^VLLM_PLE_"' > "$D/ple_env.txt" 2>/dev/null || true
-PLEN=$(grep -c "VLLM_PLE_NVME_DIR=/pleoffload" "$D/ple_env.txt" 2>/dev/null || true)
-[ "${PLEN:-0}" = "1" ] \
-  || { echo "R358_PLE_ENV: FAIL (the pager env is not the single expected VLLM_PLE_NVME_DIR line)"; GATE_FAIL=$((GATE_FAIL+1)); }
 cat "$D/ple_env.txt"
+# R358_PLE_ENV (the r358c gate fix): the POSITIVE proof the SERVE
+# PROCESS saw the pager env is the serve.log envs.py WARNING (the
+# unknown-variable tell fires at envs import, before any weights load,
+# so it is present even on a boot that dies later -- the r358b paged
+# RED carried it at serve.log line 25).  gcount greps the container's
+# /root/serve_full.log; grep -c prints the count even on zero matches.
+PLEWARN=$(gcount "Unknown vLLM environment variable detected: VLLM_PLE_NVME_DIR")
+[ "${PLEWARN:-0}" -ge 1 ] \
+  || { echo "R358_PLE_ENV: FAIL (no envs.py VLLM_PLE_NVME_DIR warning in serve.log -- the serve process never saw the pager env)"; GATE_FAIL=$((GATE_FAIL+1)); }
+[ "${PLEWARN:-0}" -ge 1 ] && echo "R358_PLE_ENV_OK (serve.log envs.py warning x$PLEWARN -- the serve process read VLLM_PLE_NVME_DIR)"
 
 # ---- the first real generations ----
 text_battery "$D" "$SERVED"
@@ -301,6 +370,10 @@ grep -m3 -n "Qwen4MoeForConditionalGeneration" "$D/serve.log" >> "$D/wiring_evid
 grep -m2 -n "language_model_only" "$D/serve.log" >> "$D/wiring_evidence.txt" 2>/dev/null || echo "language_model_only_line_absent" >> "$D/wiring_evidence.txt"
 grep -m4 -n -i "vision_tower" "$D/serve.log" >> "$D/wiring_evidence.txt" 2>/dev/null || echo "vision_tower_lines_absent" >> "$D/wiring_evidence.txt"
 grep -m2 -n -i "not used\|unused" "$D/serve.log" >> "$D/wiring_evidence.txt" 2>/dev/null || echo "unused_weights_warning_absent" >> "$D/wiring_evidence.txt"
+# the r358c evidence: the engine config's quantization lines (the fix's
+# positive record -- quantization_config must NOT be None now; the
+# r358b RED printed "quantization=fp8, quantization_config=None")
+grep -m4 -n "quantization" "$D/serve.log" >> "$D/wiring_evidence.txt" 2>/dev/null || echo "quantization_lines_absent" >> "$D/wiring_evidence.txt"
 cat "$D/wiring_evidence.txt"
 free -g > "$D/ram_after.txt" 2>/dev/null || true
 
