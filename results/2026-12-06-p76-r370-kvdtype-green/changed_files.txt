@@ -1,0 +1,65 @@
+r370 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+?? results/2026-12-06-p76-r370-kvdtype-green/
+?? results/REDACTION-2026-12-06-p76.md
+?? tools/ar/r370_kvdtype_ab.sh
+?? tools/ar/r370_ship_kvdtype.sh
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 64 +++++++++++++++++++++++++++++++++++++++
+ README.md                         |  2 +-
+ docs/STATUS-arc.md                | 34 ++++++++++++++++++++-
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  1 +
+ docs/history/STATUS_HISTORY.md    |  3 +-
+ docs/history/TESTING_HISTORY.md   |  1 +
+ tools/ar/r342_bank_digests.py     |  2 ++
+ tools/ar/r346_guide_digests.py    |  2 +-
+ tools/ar/r347_history_digests.py  |  7 +++--
+ tools/ar/r348_gate_wiring.py      |  4 +--
+ 11 files changed, 112 insertions(+), 10 deletions(-)
+
+-- bank contents (names + sizes):
+      2541  SHA256SUMS
+      9074  VERDICT.md
+       695  bootA.txt
+       691  bootB.txt
+      2043  changed_files.txt
+         0  ctr_stats_after.txt
+         0  ctr_stats_cellA.txt
+      7304  findings_p76.txt
+       225  fused_kernel_lines.txt
+     23053  instruments.txt
+         0  kernel_faults.txt
+      1101  kv_pool_cellA.txt
+      1099  kv_pool_cellB.txt
+      1889  kvdtype_compare.txt
+     16042  leg.log
+       102  markers.txt
+         0  oom_scan.txt
+       286  ple_tierlog_lines.txt
+      1442  probe.out
+       105  probe.sha256
+      1395  probe_cellA.out
+       105  probe_cellA.sha256
+      1442  probe_cellB.out
+       105  probe_cellB.sha256
+       207  ram_after.txt
+       207  ram_after_bootA.txt
+       207  ram_before.txt
+       207  ram_between_cells.txt
+     57382  serve.log
+     57092  serveB.log
+       360  w14_restore.log
+      5607  wiring_evidence.txt

@@ -12,6 +12,70 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.6 — the KV-dtype rung GREEN: the fp8 KV posture gated by its OWN recorded-value gates (the EngineCore echo, the cache.py store line, the mamba state + align lines, the 543,162-token pool — the r369 baseline byte-stable), the bf16 comparison cell FIT at 292,022 tokens (the capacity ratio 1.86x MEASURED, both temp-0 streams banked), and the lane's dtype decisions recorded under the three owner directives of the day — nvfp4 CLOSED unconditionally (the fork + the Intel GPUs cannot support it; the Xe3 re-open clause recorded), the quant-PARITY menu now the lane's mandate (fp8/mxfp8/mxfp4/mxk8v4 on BOTH online quant and KV-cache quant), and the AMD MI350X expert-scoped pattern planned as the P7.6b vehicle (r370) (2026-12-06)
+
+- **the A/B leg (r370, no rebuild — the p74d champion + the unchanged
+  r368 serve build; the KV dtype is the serve arg `ARC_KVDTYPE`)** —
+  cell A (the champion, ARC_KVDTYPE unset = fp8_e4m3) proves the axis
+  on engine-recorded values: the `ARC_SERVE_KNOBS kvdtype=fp8_e4m3`
+  echo, the EngineCore `kv_cache_dtype=fp8_e4m3` config echo
+  (`serve.log:83`), the cache.py quantize-at-write store line
+  (`serve.log:43`), the GDN-side state axis (`mamba_ssm_cache_dtype
+  float16` + the 1088 block-size align lines), and the pool
+  arithmetic — **543,162 tokens, 2.07x** concurrency at the 262,144
+  window (`serve.log:235`), the r369 baseline reproduced EXACTLY.
+  Cell B (`ARC_KVDTYPE=auto`, the ONE dtype axis changed) FITS:
+  **292,022 tokens, 1.11x** (`serveB.log:234`) with the
+  discriminator's clean side proven (`kv_cache_dtype=auto` echo +
+  ZERO fp8 store lines) and the 3-prompt battery GREEN — the capacity
+  ratio **543,162/292,022 = 1.86x MEASURED** on the two
+  engine-recorded pool lines (per-token arithmetic: main-KV 5,120 vs
+  10,240 B/token/rank; the indexer side-caches stay BF16 in both
+  cells). The temp-0 streams DIVERGE on all 3 prompts with the same
+  semantic answers (`kvdtype_compare.txt` banked verbatim — the
+  quantization-noise class; identity cross-dtype is not a claim, the
+  r369 law). Every r368/r369 posture gate rides along unchanged
+  (skin, quant/dtype checkpoint-native, TRUE eager, fused topk x1,
+  the 15 GiB tier record x2/zero defaults, RAM + kernel health, the
+  CLEAN W14 restore GREEN).
+- **the owner directives recorded (all mid-leg, all in memory + the
+  plan + `findings_p76.txt`)** — (1) **nvfp4 CLOSED**: the fork and
+  the Intel GPUs cannot support it — no measurement owed; the Xe3
+  clause keeps the close arch-gated (an Xe3-class device with the
+  missing kernel class re-opens the decision for the owner). (2) **The
+  quant-parity menu**: qwen4 must support fp8, mxfp8, mxfp4, and
+  mxk8v4 — like the fork's qwen3.8-27b implementations — on BOTH
+  online quantization and KV-cache quantization; the vehicle recon is
+  banked (the in-trunk `mx_kv/` machinery + the mxfp4_w4a16/mxfp8_w8a16
+  patches + the platform CacheDType extension at `platform.py:143`,
+  all qwen3.8-certified; the qwen4 work = the QSA backend menu + the
+  sparse-kernel MX decode-at-read). (3) **The first-Intel-GPU quality
+  bar**: the lane is showcase work — superior, best-practice,
+  upstream-example-aligned (the AMD expert-scoped pattern named),
+  leaning vLLM-Gaudi + Xe2 AND Xe3.
+- **the AMD MI350X pattern planned (P7.6b, plan-amended)** — routed
+  experts as MXFP4 on both checkpoint paths: the FP8-checkpoint lane
+  re-quantizes the block-FP8 routed experts at load via
+  `--quantization-config '{"moe":"mxfp4"}'` (the wheel recon proves
+  the config surface EXISTS in the pinned wheel — the `linear`/`moe`
+  keys, the mxfp4/mxfp8 online shorthands, the `inc_mxfp4_*` scheme
+  pair, the `fused_moe.oracle.mxfp4` entry the radiance donor
+  wraps); the staged checkpoint's own scheme is banked (fp8
+  [128,128] routed experts + attention; the 809-entry not-convert set
+  = GDN + hyper-connection + gates + shared experts + lm_head in
+  BF16); the BF16-checkpoint lane is OPTIONAL (72.7 GB staging, owner
+  go); the draft-quant axis rides P7.7 (`draft_lm_head_quantization`
+  is absent from our wheel — the ALREADY-PORTED W13 draft-mxfp4 arm
+  is the in-vehicle equivalent).
+- **the tools** — `tools/ar/r370_kvdtype_ab.sh` (the two-cell runner:
+  the rung's own KV gates on recorded values, the bf16 cell's two
+  honest outcomes pre-declared as measurements, the pool band, the
+  PROMPT_FULL comparison records) + `tools/ar/r370_ship_kvdtype.sh`
+  (the 9-pin FORM-pinned ship; the serve script verified UNCHANGED on
+  the rig, never re-shipped). Bank:
+  `results/2026-12-06-p76-r370-kvdtype-green/` (26 files, the
+  born-redacted pair of serve logs, the A/B diff + the pool pair).
+
 ## P7.5b — the PLE layer-voice rung GREEN: the whole-table posture proven at the ENGINE by the RECORDED value — the construction-time tier record in `PleNvmePager.__init__` (the r368 instrument finding's remedy), the p74d 1-file overlay re-cut, and the re-leg gated on the layer's own boot lines: 2x `cache_pages=3932160`, 0x the 8 GB donor default (r369) (2026-12-06)
 
 - **the content (PR #339, the `0bb0040a` commit)** — the consumer's

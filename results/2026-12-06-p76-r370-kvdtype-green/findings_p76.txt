@@ -1,0 +1,124 @@
+# findings_p76.txt — the P7.6 KV-dtype lane record (r370 bank)
+# The leg: results/2026-12-06-p76-r370-kvdtype-green (GREEN 2026-12-06T08:42:35Z)
+# The three owner directives of 2026-12-06 (all mid-r370, all recorded in
+# memory + plan): the quant-parity menu, the AMD-pattern optional
+# functionality, and the first-Intel-GPU quality bar.
+
+== 1. fp8 KV — VALIDATED (the champion posture, now gated by its own leg) ==
+The posture was LIVE since r367 (every banked qwen4 serve resolves
+kv_cache_dtype=fp8_e4m3) but no gate owned the axis. r370 cell A gates
+it on recorded values: the KNOBS kvdtype=fp8_e4m3 echo, the EngineCore
+config echo (serve.log:83), the cache.py quantize-at-write store line
+(serve.log:43), the mamba state dtype + align lines (serve.log:23,
+:215/:220), and the pool line (serve.log:235): 543,162 tokens = the
+r369 baseline EXACTLY (byte-stable pool arithmetic across legs),
+2.07x concurrency at the 262,144 window, Available KV cache memory
+3.02 GiB (serve.log:234).
+
+== 2. The bf16 comparison — FIT (the capacity ratio MEASURED) ==
+Cell B (ARC_KVDTYPE=auto, the ONE dtype axis changed, the same image
+and posture): the pool holds 292,022 tokens (serveB.log:234), 1.11x
+concurrency — the bf16 KV pool FITS max_model_len 262,144 at the
+standard utilization. The MEASURED capacity ratio: 543,162 / 292,022
+= 1.86x. Per-token arithmetic agrees in direction (main-KV fp8 5,120
+B/token/rank vs bf16 10,240; the QSA indexer side-caches stay BF16 in
+both cells at ~320 B/token, pulling the pure 2.00x down to the observed
+1.86x). Discriminator proven: kv_cache_dtype=auto echo (serveB.log:82)
++ ZERO fp8 store lines in serveB.log. The 3-prompt battery runs GREEN
+on bf16 (semantic gates hold; the temp-0 streams diverge on all 3
+prompts — kvdtype_compare.txt, the quantization-noise class; identity
+cross-dtype is not a claim, the r369 law).
+
+== 3. nvfp4 KV — CLOSED (owner directive 2026-12-06, unconditional) ==
+"I think this fork and intel GPUs cannot support nvfp4 format."
+The close is now OWNER-SET, not measurement-derived: Xe2 has no native
+FP4 dot (the r252 verdict closed the W4A8 DOT lane; KV-storage
+dequant-on-read is a separate kernel class, but KV is not binding at
+the 262,144 window — fp8 already 2.07x, and the banked full-util line
+(r369 serve.log: 8.26 GiB fully utilized) would hold ~1.7M fp8 tokens).
+The recipe's QAT-native nvfp4 posture (~3.6x smaller than BF16) is
+RECORDED as the upstream reference and closed for this fork. The Xe3
+clause (the same turn's quality-bar directive): an Xe3-class device
+with the missing kernel class re-opens the decision FOR THE OWNER —
+the close carries its hardware condition in the record; the shared
+components stay free of Xe2-only hard-coding.
+
+== 4. THE PARITY MENU (owner directive 2026-12-06) ==
+"HAS TO SUPPORT FP8, MXFP8, MXFP4 AND MXK8V4 LIKE THIS FORK
+QWEN3.8-27B IMPLEMENTATIONS SUPPORT ON ONLINE QUANTIZATION AND KV
+CACHE QUANTIZATION."
+Menu state at this rung (banked recon, this leg's analysis):
+- fp8 KV: VALIDATED (item 1). fp8 online (checkpoint-native): LIVE
+  since r364 (the checkpoint's own block-fp8 scheme, ARC_QUANT unset).
+- bf16 KV: proven (cell B) — the upstream no-quantization reference.
+- MX KV lanes (mxfp4/mxk8v4/mxfp8): NOT yet supported on qwen4 —
+  Qwen4ExpQSAFlashAttentionBackend.supported_kv_cache_dtypes rejects
+  them today. The vehicle is IN-TRUNK from the qwen3.8 lane:
+  vllm_gaudi/xpu/patches/mx_kv/ (mx_quant, mx_layout, mx_dequant,
+  native_decode, triton_mx_decode, triton_mx_store), mx_dtype_map.py,
+  mx_kv_mode.py, and the platform CacheDType Literal extension
+  (platform.py:143-166, P6.47 leg B). The qwen4 work: the QSA backend
+  menu + the sparse QSA kernel's MX decode-at-read + the store wiring.
+- MX online weight quant (mxfp8/mxfp4): the qwen3.8 patches exist
+  in-trunk (mxfp4_w4a16.py, mxfp8_w8a16.py — the certified MX lanes).
+  The qwen4 work: the expert-scoped application (item 5) + the dense
+  paths.
+- mxk8v4: the K4/V8 mixed KV lane — the mx_kv machinery covers the
+  format; qwen4 needs the QSA-side wiring as for mxfp4.
+
+== 5. THE AMD PATTERN (owner directive 2026-12-06 — optional
+   functionality, planned + validated like upstream) ==
+The MI350X recipe notes: routed experts as MXFP4 on BOTH checkpoints;
+the BF16 command (--quantization mxfp4, attention/dense kept BF16 via
+--quantization-config) and the FP8 command (--quantization-config
+'{"moe":"mxfp4"}' re-quantizing the block-FP8 experts at load, the
+rest as shipped); MTP drafts with an FP8 lm_head
+(draft_lm_head_quantization).
+Vehicle facts (the p74d wheel recon, this increment):
+- config/quantization.py carries the linear/moe user-facing keys
+  (line 32; the line-128 field validator) + mxfp4/mxfp8 in the online
+  shorthands (kMxfp4Dynamic, line 41) + _DEFERRED_ONLINE_SHORTHANDS
+  (line 230) — the '{"moe":"mxfp4"}' CONFIG SURFACE EXISTS in the
+  pinned wheel.
+- The schemes dir: quantization/mxfp4.py, mxfp8.py, nvfp4.py,
+  int_wna16.py + the Intel inc/ pair (inc_mxfp4_scheme.py,
+  inc_mxfp4_moe.py).
+- The fused_moe.oracle.mxfp4 module the radiance donor's
+  expert_offload.py wraps — the expert-MXFP4 kernel entry exists.
+- draft_lm_head_quantization: ABSENT from our wheel's speculative
+  config (grep-empty). The in-vehicle equivalent is the ALREADY-PORTED
+  W13 draft arm (draft_quant.py: IEXP_W13=1 packs the draft dense
+  projections ~55 MiB/rank + the shared expert to mxfp4; the fp8
+  lm_head variant is a small same-class arm, decided at P7.7 by
+  measurement — the k-precision law).
+- The staged checkpoint's own scheme (the P7.6 recon,
+  /models/qwen4-35b-a3b-fp8/config.json): fp8, weight_block_size
+  [128,128], activation dynamic; modules_to_not_convert = 809 entries
+  (lm_head, embed_tokens, every hyper-connection mixer, every GDN
+  linear_attn projection, per-layer mlp.gate + the shared experts);
+  modules_to_convert = 1 (ple.ple_embedding.ngram_embedding). The
+  ROUTED EXPERTS + attention projections are fp8 as shipped — the
+  AMD-pattern '{"moe":"mxfp4"}' lane re-quantizes exactly the routed
+  experts against this staged checkpoint (no BF16 download needed).
+The plan amendment: P7.6b (a) the FP8-ckpt expert-scoped lane,
+(b) the OPTIONAL BF16-ckpt lane (72.7 GB staging, owner go required),
+(c) the draft-quant axis at P7.7.
+
+== 6. THE QUALITY BAR (owner directive 2026-12-06) ==
+"This codebase is the first Intel GPU vLLM implementation support for
+Qwen/Qwen4-35B-A3B, so all has to be superior and in line best
+practises and upstream examples but this [lean] vLLM-Gaudi and Intel
+Xe2 and Xe3 GPUs."
+Recorded in the plan (the P7 section) + memory. Application at this
+rung: the A/B leg itself (recorded-value gates, honest divergence
+record, both outcomes pre-declared as measurements); the plan's
+exact-configuration block; the Xe3 re-open conditions at every
+hardware-grounded close.
+
+== 7. The lane ladder forward (plan P7.6/P7.6b, as amended) ==
+P7.6a (this leg, CLOSED GREEN) -> the fp8 QSA indexer rung
+(compressed-cache-only, plain E4M3 no scales per the upstream
+reference form; Xe2 = store e4m3, widen at read — the main-KV fp8
+pattern minus scales; the raw key cache stays BF16 always) -> the MX
+KV lanes rung -> P7.6b online-quant parity (the AMD pattern) ->
+P7.7 MTP k=3 (the W13 draft arm decision rides here).
