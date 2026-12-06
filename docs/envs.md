@@ -219,10 +219,10 @@ library, not the engine; registered by `arc-fp8-allreduce.patch`, all
 default-off, documented in `CONFIGURATION-arc.md`'s knob table),
 `NN-category/pNN-slug` patch dirs,
 `feat/arc-pNN-<slug>` branches, `vllm-arc:v0.30.0-b70[-pNN]` image tags,
-`ARC_*` **host-side script vars** (**55 operator-readable** — the
+`ARC_*` **host-side script vars** (**56 operator-readable** — the
 mechanical expansion-read census of `tools/serve_arc_b70.sh`: 20
-defaulted-overridable script args + 34 set-gated pass-throughs (default
-emits no line) + the `ARC_RPC` legacy-alias fallback at `:742`
+defaulted-overridable script args + 35 set-gated pass-throughs (default
+emits no line) + the `ARC_RPC` legacy-alias fallback at `:782`
 (`${ARC_RPC_TIMEOUT:-${ARC_RPC:-300}}`; the short name is the
 r127–r266 runner/gate spelling — r264 banked the no-op), a
 different layer from engine envs; the chain's original 24 grew with the lanes —
@@ -230,12 +230,17 @@ the named posture knobs
 `ARC_MODEL`/`ARC_SERVED`/`ARC_QUANT`/`ARC_QUANTCFG`/`ARC_TEMPLATE`/
 `ARC_RPARSER`/`ARC_TPARSER`/`ARC_RPC_TIMEOUT`/`ARC_MXFP4_MODE`/
 `ARC_MXFP8_MODE`/`ARC_MAXLEN`/`ARC_SKINNY_M`/`ARC_KVDTYPE`, then the
-P7 qwen4-lane trio `ARC_TEXTONLY` (the recipe's own text-only mode),
-`ARC_PLE_NVME` (the paged PLE store gate, r358b), and
+P7 qwen4-lane quartet `ARC_TEXTONLY` (the recipe's own text-only mode),
+`ARC_PLE_NVME` (the paged PLE store gate, r358b),
 `ARC_QSA_FUSED` (the selection posture, r364: unset = the torch-chain
 `IEXP_QSA_FUSED_TOPK=0` export on a qwen4-family boot, qwen38/gemma
 emit no line; explicit always wins; rendered on the `ARC_SERVE_P7`
-`topk=` field) — the script-internal `ARC_QUANT_WAS_SET`/
+`topk=` field), and
+`ARC_PLE_CACHE_GB` (the PLE host-cache budget, r368: the pager's host
+LRU tier in GiB — donor default 8; 15 covers the whole 3,750,084-page
+int6 table so every past-first-touch lookup is a host-RAM hit; unset
+emits no line; rendered on the `ARC_SERVE_P7` `plecache=` field) — the
+script-internal `ARC_QUANT_WAS_SET`/
 `ARC_DTYPE_WAS_SET` state flags are not operator-readable and sit
 outside the census with `ARC_FAMILY`; then the
 `ARC_MXKV_*` dev/probe pass-through family, the fp8-cont pair

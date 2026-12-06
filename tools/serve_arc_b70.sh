@@ -134,6 +134,23 @@
 #               only, and the size cannot be dense anyway). The mount is
 #               part of the container identity (the arc_ple label joins
 #               the freshness law): toggling the knob recreates.
+#   ARC_PLE_CACHE_GB  host-cache budget override for the paged PLE
+#               posture (r368, the P7.5 whole-table-cache leg): exports
+#               VLLM_PLE_CACHE_GB -- the pager's host LRU tier budget
+#               in GiB (ple_nvme.py PleCacheConfig.from_env, donor
+#               default 8; the tier caches int6 TABLE pages only, the
+#               scales file reads direct). The staged store is
+#               15,360,344,064 B = exactly 3,750,084 whole 4 KiB pages,
+#               so 15 (16,106,127,360 B = 3,932,160 pages) covers the
+#               ENTIRE table with headroom: past first touch every
+#               lookup is a host-RAM hit and the NVMe read path retires
+#               in steady state. The rig budget is trivial (377 GB
+#               total, ~280 GB available at the r367 baseline -- the
+#               15 GiB ceiling is ~5%). Unset = no env line, the 8 GB
+#               donor default byte-identical. Family-neutral like
+#               ARC_PLE_NVME (only the qwen4 paged PLE path reads it);
+#               meaningful only with the store mounted. Renders on the
+#               ARC_SERVE_P7 plecache= field.
 #
 # r358 SKIN-LAW SYMMETRY (P7.4, 2026-12-05): the qwen4 FAMILY joins the
 # gemma law's fully-native default. A qwen4 boot (ARC_SERVED/ARC_MODEL
@@ -583,6 +600,29 @@ if [ "$ARC_FAMILY" = qwen4 ]; then
   if [ "${ARC_QSA_FUSED:-0}" = 1 ]; then P7_TOPK=fused; else P7_TOPK=chain; fi
 fi
 
+# r368 (P7.5): the PLE host-cache budget -- the WHOLE-TABLE-CACHE
+# posture. The pager's host LRU tier defaults to the donor's 8 GB
+# (ple_nvme.py PleCacheConfig.from_env, VLLM_PLE_CACHE_GB default 8;
+# the tier caches int6 table pages only -- the scales file reads
+# direct), but the staged qwen4 int6 store is 15,360,344,064 B =
+# exactly 3,750,084 whole 4 KiB pages; 15 GiB (3,932,160 pages) covers
+# the entire table with headroom, so past first touch every PLE
+# lookup is a host-RAM hit and the NVMe read path retires in steady
+# state. The live rig budget is trivial (377 GB total / ~280 GB
+# available at the r367 baseline; the 15 GiB ceiling is ~5% of
+# available). Family-neutral like ARC_PLE_NVME (only the qwen4 paged
+# PLE path reads the env) and meaningful only when the store is
+# mounted; unset exports NO line and the 8 GB donor default stands
+# byte-identical. The export rides the exec block ($QSA_TOPK_EXPORT
+# precedent); the resolved posture renders on the ARC_SERVE_P7
+# plecache= field.
+PLE_CACHE_EXPORT=""
+P7_PLEC=default
+if [ -n "${ARC_PLE_CACHE_GB:-}" ]; then
+  PLE_CACHE_EXPORT="export VLLM_PLE_CACHE_GB=${ARC_PLE_CACHE_GB};"
+  P7_PLEC="${ARC_PLE_CACHE_GB}g"
+fi
+
 XG_FLAG=""
 if [ "${VLLM_ARC_XG_COMPACT:-0}" = 1 ]; then
   XG_FLAG="--structured-outputs-config '{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}'"
@@ -794,6 +834,7 @@ ${ARC_FP8_CONT:+export ARC_FP8_CONT=${ARC_FP8_CONT};}
 # the port's pager finds the staged store). Unset = no env line, the
 # dense posture byte-identical.
 ${ARC_PLE_NVME:+export VLLM_PLE_NVME_DIR=/pleoffload;}
+$PLE_CACHE_EXPORT
 $LMC_ENV
 $GRAPH_ENV
 $QSA_TOPK_EXPORT
@@ -843,4 +884,7 @@ echo "ARC_SERVE_SKIN family=$ARC_FAMILY tmpl=${ARC_TEMPLATE:-<native>} rp=${ARC_
 # r364: the resolved QSA SELECTION posture joins as the trailing field
 # (chain on qwen4-unset -- the fused kernel is oracle-RED at block_topk
 # 512; default = fused on the other lanes).
-echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY compile=$P7_COMPILE topk=$P7_TOPK $(date +%H:%M:%S)"
+# r368: the resolved PLE host-cache posture joins as the trailing
+# field (default = the donor 8 GB LRU budget; <N>g = the explicit
+# whole-table-cache budget).
+echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY compile=$P7_COMPILE topk=$P7_TOPK plecache=$P7_PLEC $(date +%H:%M:%S)"
