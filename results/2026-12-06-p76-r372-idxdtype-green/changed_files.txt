@@ -1,0 +1,92 @@
+r372 changed files (git status at bank time):
+
+M  CHANGELOG.md
+M  README.md
+M  docs/STATUS-arc.md
+M  docs/TESTING-arc.md
+M  docs/history/MIGRATION_HISTORY.md
+M  docs/history/STATUS_HISTORY.md
+M  docs/history/TESTING_HISTORY.md
+AM results/2026-12-06-p76-r372-idxdtype-green/SHA256SUMS
+A  results/2026-12-06-p76-r372-idxdtype-green/VERDICT.md
+A  results/2026-12-06-p76-r372-idxdtype-green/bootA.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/bootB.txt
+AM results/2026-12-06-p76-r372-idxdtype-green/changed_files.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/ctr_stats_cellA.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/fused_kernel_lines.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/idx_records_cellA.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/idx_records_cellB.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/idxdtype_compare.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/instruments.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/kernel_faults.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/kv_pool_cellA.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/kv_pool_cellB.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/leg.log
+A  results/2026-12-06-p76-r372-idxdtype-green/markers.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/oom_scan.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/ple_tierlog_lines.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/probe.out
+A  results/2026-12-06-p76-r372-idxdtype-green/probe.sha256
+A  results/2026-12-06-p76-r372-idxdtype-green/probe_cellA.out
+A  results/2026-12-06-p76-r372-idxdtype-green/probe_cellA.sha256
+A  results/2026-12-06-p76-r372-idxdtype-green/probe_cellB.out
+A  results/2026-12-06-p76-r372-idxdtype-green/probe_cellB.sha256
+A  results/2026-12-06-p76-r372-idxdtype-green/process_idx_env.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/process_idx_envB.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/ram_after.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/ram_after_bootA.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/ram_before.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/ram_between_cells.txt
+A  results/2026-12-06-p76-r372-idxdtype-green/serve.log
+A  results/2026-12-06-p76-r372-idxdtype-green/serveB.log
+A  results/2026-12-06-p76-r372-idxdtype-green/w14_restore.log
+A  results/2026-12-06-p76-r372-idxdtype-green/wiring_evidence.txt
+A  results/REDACTION-2026-12-06-p76b.md
+MM tools/ar/r342_bank_digests.py
+M  tools/ar/r346_guide_digests.py
+M  tools/ar/r347_history_digests.py
+MM tools/ar/r348_gate_wiring.py
+M  tools/ar/r372_idxdtype_ab.sh
+
+-- diffstat vs HEAD:
+ .../2026-12-06-p76-r372-idxdtype-green/SHA256SUMS  |  2 +-
+ .../changed_files.txt                              | 81 ++++++++++++++--------
+ tools/ar/r342_bank_digests.py                      |  3 +-
+ tools/ar/r348_gate_wiring.py                       |  2 +-
+ 4 files changed, 57 insertions(+), 31 deletions(-)
+
+-- bank contents (names + sizes):
+      2722  SHA256SUMS
+     11466  VERDICT.md
+       708  bootA.txt
+       712  bootB.txt
+      3885  changed_files.txt
+         0  ctr_stats_cellA.txt
+       225  fused_kernel_lines.txt
+       276  idx_records_cellA.txt
+       268  idx_records_cellB.txt
+      2088  idxdtype_compare.txt
+     23094  instruments.txt
+         0  kernel_faults.txt
+      1101  kv_pool_cellA.txt
+      1101  kv_pool_cellB.txt
+     18459  leg.log
+       310  markers.txt
+         0  oom_scan.txt
+       286  ple_tierlog_lines.txt
+      1409  probe.out
+       106  probe.sha256
+      1408  probe_cellA.out
+       106  probe_cellA.sha256
+      1409  probe_cellB.out
+       106  probe_cellB.sha256
+       281  process_idx_env.txt
+       208  process_idx_envB.txt
+       207  ram_after.txt
+       207  ram_after_bootA.txt
+       207  ram_before.txt
+       207  ram_between_cells.txt
+     57777  serve.log
+     57642  serveB.log
+       360  w14_restore.log
+      5769  wiring_evidence.txt

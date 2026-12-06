@@ -12,6 +12,92 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.6(b) — the fp8-QSA-indexer rung GREEN END-TO-END on recorded values: the r371 FORM decision lands as the construction-site + plumbing edit (PR #344 at 31925253 — the env-derived compressed-cache dtype `VLLM_QSA_INDEXER_KV_DTYPE`, the upstream recipe's `--attention-config.indexer_kv_dtype fp8` semantic carried on our family-neutral knob because the pinned wheel has no `--attention-config` surface, the raw key ring BF16 ALWAYS, the layer-voice construction record x2 worker ranks at indexer_qsa.py:222, the `ARC_INDEXER_KV_DTYPE` serve vehicle + the idxdtype= posture field, the F6 census re-tell 56 -> 57, the r348 conscious re-freeze), the p74e 1-file re-cut proven by the in-image asserts (PR #345 at f27f6c39), and the A/B leg proving the posture AT THE ENGINE: the fp8 record `compressed=float8_e4m3fn source=fp8` from BOTH worker processes with ZERO default fallbacks, the default-identity cell byte-stable (543,162 tokens = the r370 baseline EXACTLY, the auto record x2, the 4-process environ census carrying NO idx line), and the knob's contribution MEASURED: idx_pool_delta=+31,457 tokens (+5.79% main-KV capacity, the compressed side cache halved) — with the honest two-run record: the first leg verdict RED on the leg's OWN gate-pattern defect (the pattern expected the menu string `fp8_e4m3` while the record truthfully renders the resolved torch dtype `float8_e4m3fn`; the engine was green all along — the record sat in the banked serve.log x2 ranks), the r372a pattern fix landed, and the corrected re-proof over the SAME banked boot logs (r372) (2026-12-06)
+
+- **the content landing (PR #344 at
+  `319252535c2f6f4a91eff7007c81ae550ed03528`)** — the 1-file
+  `vllm_gaudi/xpu/qwen4/indexer_qsa.py` delta over the p74d content
+  commit: `resolve_indexer_kv_dtype()` (the wheel-menu strings
+  auto/bfloat16 = the byte-identical bf16 donor default,
+  fp8/fp8_e4m3 = float8_e4m3fn storage, a loud ValueError on any
+  unknown value — never a silent fallback), the construction site
+  `compressed_kv_dtype, compressed_kv_source =
+  resolve_indexer_kv_dtype()` (the raw ring `dtype=torch.bfloat16`
+  STAYS — the raw-ring law), and the construction-time record (one
+  `logger.info` per worker process over `from vllm.logger import
+  logger` — the r369 ple_nvme.py precedent: vllm's own logger object
+  so worker records land FORMATTED, the module-global
+  `_indexer_kv_dtype_recorded` gate making it once per process; TP2
+  boots print it x2). The serve vehicle
+  (`tools/serve_arc_b70.sh`, md5 `e344f6fa95a20a626416155eab87a0bf`):
+  the set-gated `ARC_INDEXER_KV_DTYPE` knob (the
+  ARC_PLE_CACHE_GB pass-through precedent — unset exports NO line,
+  the default stands byte-identical), the exec-block ride, the
+  `idxdtype=` field on the ARC_SERVE_P7 posture line, and the F6
+  operator-readable census re-told 56 -> 57 with the ARC_RPC alias
+  read moving :782 -> :805 (r318 re-pinned 12/12; the r348 FROZEN_TOOLS
+  conscious re-freeze proving the r318 member sha move exactly).
+- **the p74e re-cut (PR #345 at `f27f6c39…`)** — the
+  ship/build/A-B trio pinning the content commit as the 1-file
+  overlay: the md5-verified staging (the 1-file vllm_gaudi delta law
+  0bb0040a -> 31925253 hard-gated, the 8 FORM pins on the pinned
+  overlay bytes, the 6 FORM pins on the CHANGED serve build), the
+  rig-side build (the in-image assert re-proving the
+  resolver/record FORM on the INSTALLED bytes + the resolve
+  arithmetic on synthetic environ values + py_compile over the
+  18-file qwen4 tree + the inherited registration/adapter chain —
+  P74E_BYTES/IDXDTYPE_FORM/RESOLVER/PYCOMPILE/REGISTRATION/ADAPTER
+  all OK), and the two-cell leg runner.
+- **the A/B leg, cell A (ARC_INDEXER_KV_DTYPE=fp8)** — every engine
+  gate green on the RECORDED lines: the posture line
+  `idxdtype=fp8`, the construction record
+  `QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn
+  source=fp8` from BOTH `Worker_TP0 pid=739` and `Worker_TP1
+  pid=740` (indexer_qsa.py:222, 13:54:12 — the layer's own voice, the
+  engine-side proof), ZERO `source=auto` lines, the serve process
+  environ carrying `VLLM_QSA_INDEXER_KV_DTYPE=fp8` + the envs.py
+  unknown-env warning (the wheel's env checker sees the
+  family-neutral env), the pool **574,619 tokens** (>= the 500,000
+  band; the r370 baseline 543,162), the full posture set riding
+  (skin native, checkpoint-native quant/dtype, TRUE eager, the fp8
+  main-KV echo + store line, mamba fp16 + the 1088/1.49% align, the
+  15 GiB tier record x2, the fused topk x1 over fp8 storage), and
+  the r149 3-prompt temp-0 battery 3x PROMPT_OK with LP_NAN 0.
+- **cell B (unset, the default-identity cell)** — the byte-identity
+  half proven at the engine: the record x2
+  `compressed=bfloat16 source=auto`, ZERO fp8 records in the real
+  byte form, the 4-process environ census (pids_seen=4, never a
+  vacuous green) carrying NO idx line, the pool **543,162 tokens =
+  the r370 baseline EXACTLY** (byte-stable pool arithmetic — the
+  edit disturbs nothing when unset), 3x PROMPT_OK.
+- **the measurement** — `idx_pool_delta=31457 tokens` (A 574,619 vs
+  B 543,162): **+5.79% main-KV capacity** from halving the
+  compressed side cache's element bytes — the knob's contribution
+  now a recorded number. The cross-cell temp-0 diff DIVERGED
+  per-prompt (expected — different storage numerics; both sides
+  coherent), the RECORD never a gate (the r369 cross-image law).
+- **the honest two-run record (the r371 law)** — run 1's verdict
+  line `RED GATE_FAIL=1` is banked VERBATIM: the cell-A record gate
+  patterned the MENU STRING (`compressed=fp8_e4m3`) while the
+  engine record renders the RESOLVED torch dtype
+  (`compressed=float8_e4m3fn` — `str(dtype)` minus the `torch.`
+  prefix), so the pattern matched nothing and both counters read 0
+  while the banked serve.log held the green record x2 ranks all
+  along; the same latent defect sat in cell B's fp8 zero-check (a
+  vacuous 0 — the carrier-collision blind spot). The r372a fix
+  lands both patterns at the resolved-dtype byte form in the
+  committed leg script, and the corrected arithmetic re-ran over
+  the SAME banked boot logs (2 fp8 + 0 auto in cell A; 0 fp8 + 2
+  auto in cell B) — the boots never re-run, the recorded values the
+  proof, both runs kept, never hidden.
+- **the tools + bank** — `tools/ar/r372_ship_p74e.sh` +
+  `tools/ar/r372_build_p74e.sh` + `tools/ar/r372_idxdtype_ab.sh`
+  (the PR #345 trio, plus the r372a gate-pattern fix to the leg
+  runner in this close-out). Bank:
+  `results/2026-12-06-p76-r372-idxdtype-green/` (30 files,
+  born-redacted: 2 `mq_connect_ip` literals -> `RIG_ADDR` via
+  `perl -pi`, `results/REDACTION-2026-12-06-p76b.md`).
+
 ## P7.6(a) — the fp8-QSA-indexer FORM probe GREEN on recorded values: the shipped production kernels already carry the lane bit-exact — the store kernel's Triton implicit conversion (bf16 rows into an fp8 cache, bit-identical to the torch reference) and the MQA scorer over fp8 storage (logits bit-identical to the widened-bf16 reference, the full select chain 64/64) — so the r372 tree edit is construction-site + plumbing only, ZERO kernel edits; the wheel's own QSAStateBackend menu carries the fp8 permission on OUR pin; and the cert-cut precondition WIDENED by owner directive to ALL certified models (r371) (2026-12-06)
 
 - **the form leg (r371, READ-ONLY over the p74d image's INSTALLED

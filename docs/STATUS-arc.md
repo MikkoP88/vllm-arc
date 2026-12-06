@@ -372,7 +372,30 @@ raw ring BF16 always, the layer-voice dtype record), with the
 cert-cut precondition WIDENED by owner directive the same increment
 (validate ALL certified models — qwen3.8 battery + gemma lanes + lmc
 + every prior-cert lane, each explicitly enumerated in the gate log).
-NEXT: r372 the fp8-indexer tree-edit leg, the MX KV lanes, then P7.6b
+The P7.6(b) fp8-indexer rung is GREEN END-TO-END (r372, bank
+`results/2026-12-06-p76-r372-idxdtype-green/`): the edit landed at
+31925253 (the env-derived compressed-cache dtype
+`VLLM_QSA_INDEXER_KV_DTYPE` — the upstream recipe's
+`--attention-config.indexer_kv_dtype fp8` semantic on our
+family-neutral knob, the pinned wheel having no `--attention-config`
+surface; the raw ring BF16 always; the layer-voice construction
+record one logger.info per worker process), the p74e 1-file re-cut
+carries it with the in-image asserts (PR #345 at f27f6c39), and the
+A/B leg proves the posture AT THE ENGINE — the record
+`raw_key=bfloat16 compressed=float8_e4m3fn source=fp8` from BOTH
+worker ranks (indexer_qsa.py:222) with zero default fallbacks, the
+process environ carrying the env, the default-identity cell
+byte-stable (the auto record x2, the 4-process environ census
+carrying NO idx line, the pool 543,162 tokens = the r370 baseline
+EXACTLY), and the knob's contribution MEASURED:
+idx_pool_delta=+31,457 tokens (+5.79% main-KV capacity). The honest
+two-run record: the first leg verdict RED on the leg's own
+gate-pattern defect (the pattern expected the menu string
+`fp8_e4m3`; the record renders the resolved torch dtype
+`float8_e4m3fn` — the engine green all along in the banked logs),
+the r372a pattern fix landed, the corrected re-proof over the SAME
+banked boot logs (the r371 two-run law, both runs kept).
+NEXT: the MX KV lanes (mxfp4/mxk8v4/mxfp8), then P7.6b
 online-quant parity, then P7.7 MTP k=3.
 
 ## Improvement-lane status

@@ -6,6 +6,20 @@
 # (SERVE_MD5 e344f6fa95a20a626416155eab87a0bf -- the set-gated ARC_INDEXER_KV_DTYPE
 # knob; the posture renders on the ARC_SERVE_P7 idxdtype= field).
 #
+# r372a (2026-12-06, the probe-harness fix -- the r371 two-run law): the
+# first leg run banked its cells GREEN over every engine gate but counted
+# the cell-A record gate RED on this script's own defect -- the gate
+# pattern expected the MENU STRING (compressed=fp8_e4m3) while the engine
+# record truthfully renders the RESOLVED torch dtype
+# (compressed=float8_e4m3fn, str(dtype) minus the torch. prefix) -- so the
+# pattern matched nothing and both counters read 0. The engine and the
+# image were correct (serve.log held the fp8 record x2 worker ranks); the
+# gate arithmetic was the only defect. Fixed in place (both fp8 patterns
+# carry the resolved-dtype byte form) and re-proven over the SAME BANKED
+# boot logs -- the boots were never re-run: the recorded values are the
+# proof, and the banked first-run RED + the corrected re-proof are both
+# kept (never hidden).
+#
 # WHAT THIS LEG PROVES (plan P7.6, the r371 form probe's edit leg): the
 # recipe's model-native indexer_kv_dtype semantic, carried as our
 # family-neutral knob, lands END-TO-END: the env-derived compressed
@@ -19,8 +33,10 @@
 #     compressed indexer cache posture. THE RUNG'S OWN GATES, from the
 #     RECORDED engine lines (the end-to-end telemetry law):
 #       - the construction-time record "QSA indexer cache:
-#         raw_key=bfloat16 compressed=fp8_e4m3 source=fp8" >= 1
-#         (expected 2, one per worker rank; the full lines BANKED),
+#         raw_key=bfloat16 compressed=float8_e4m3fn source=fp8" >= 1
+#         (the RESOLVED torch dtype renders, str() minus the torch.
+#         prefix -- the r372a byte-form fix; expected 2, one per worker
+#         rank; the full lines BANKED),
 #       - the discriminator: ZERO "source=auto" records (the knob
 #         reached EVERY worker construction or none of the posture
 #         holds) + ZERO compressed=bfloat16 lines,
@@ -53,7 +69,8 @@
 #   R372_PLE_STORE_OK    the staged int6 store at exact sizes
 #   R372_IDXD_BOOT_OK    bootA shows idxdtype=fp8 on the ARC_SERVE_P7
 #                        line (cell A resolved)
-#   R372_IDXD_RECORD_OK  serve.log: the fp8 record >= 1 AND
+#   R372_IDXD_RECORD_OK  serve.log: the fp8 record (the resolved-dtype
+#                        byte form compressed=float8_e4m3fn) >= 1 AND
 #                        source=auto == 0 (THE RUNG'S OWN GATE)
 #   R372_IDXD_ENV_OK     the serve PROCESS environ carries
 #                        VLLM_QSA_INDEXER_KV_DTYPE=fp8 + the envs.py
@@ -387,12 +404,12 @@ docker exec $CNAME grep -m2 -n "PLE paged tier:" /root/serve_full.log > "$D/ple_
 # worker process, and NO construction may have resolved the default.
 # One record per worker rank (TP2 -> 2); the gate holds at >= 1 and
 # BANKS the full lines + counts (the recorded-value discipline) ----
-IDXA=$(gcount "QSA indexer cache: raw_key=bfloat16 compressed=fp8_e4m3 source=fp8")
+IDXA=$(gcount "QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8")
 IDXAD=$(gcount "QSA indexer cache: raw_key=bfloat16 compressed=bfloat16 source=auto")
 idx_record_capture "$D" "$D/idx_records_cellA.txt"
 echo "idx_records_cellA: fp8_lines=$IDXA auto_lines=$IDXAD" | tee -a "$D/markers.txt"
 if [ "${IDXA:-0}" -ge 1 ] && [ "${IDXAD:-0}" = "0" ]; then
-  echo "R372_IDXD_RECORD_OK (the RECORDED dtype: $IDXA construction(s) resolved compressed=fp8_e4m3 source=fp8, zero resolved the bf16 default -- the engine-side proof of the fp8 indexer posture, from the layer's own voice)"
+  echo "R372_IDXD_RECORD_OK (the RECORDED dtype: $IDXA construction(s) resolved compressed=float8_e4m3fn source=fp8, zero resolved the bf16 default -- the engine-side proof of the fp8 indexer posture, from the layer's own voice)"
 else
   echo "R372_IDXD_RECORD: FAIL (fp8 records='$IDXA' default records='$IDXAD' -- the recorded dtype does not prove the fp8 posture at the engine; read $D/idx_records_cellA.txt)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
@@ -491,7 +508,7 @@ docker cp $CNAME:/root/serve_full.log "$D/serveB.log" >/dev/null 2>&1 || \
 # zero fp8 resolves
 IDXB=$(grep -c "QSA indexer cache: raw_key=bfloat16 compressed=bfloat16 source=auto" "$D/serveB.log" 2>/dev/null || true)
 IDXB=$(echo "${IDXB:-0}" | head -1)
-IDXBF=$(grep -c "QSA indexer cache: raw_key=bfloat16 compressed=fp8_e4m3 source=fp8" "$D/serveB.log" 2>/dev/null || true)
+IDXBF=$(grep -c "QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8" "$D/serveB.log" 2>/dev/null || true)
 IDXBF=$(echo "${IDXBF:-0}" | head -1)
 grep -n "QSA indexer cache:" "$D/serveB.log" > "$D/idx_records_cellB.txt" 2>/dev/null || true
 cat "$D/idx_records_cellB.txt"
