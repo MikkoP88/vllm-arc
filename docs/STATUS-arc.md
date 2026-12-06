@@ -256,8 +256,10 @@ through it, zero logprob NaNs, zero kernel faults, the W14 incumbent
 restored healthy by the trap. The perf backbone the torch chain
 replaced is restored; the qwen38 lane's certified posture is
 byte-identical (the fused kernel remains the engine default there).
-**P7.5 leg 1 (the PLE whole-table cache) is GREEN at the serve
-layer** — the 20.5 GB qwen4 n-gram table serves PAGED through
+**P7.5 (the PLE whole-table cache) is GREEN end-to-end — the
+whole-table posture resolved at the serve layer (r368) and PROVEN at
+the engine by the layer's own recorded voice (r369)** — the 20.5 GB
+qwen4 n-gram table serves PAGED through
 `PleNvmePager` with a bounded host LRU tier, and the staged int6
 store is 15,360,344,064 B = exactly 3,750,084 whole 4 KiB pages (the
 scales file 1,280,028,672 B reads direct, outside the tier), so
@@ -297,11 +299,37 @@ so the engine-side tier size is UNRECORDED: the bank proves the
 posture resolved + the front-end environ + the PLE construction +
 a green boot/battery/restore, never a cache-growth number (the
 steady-state NVMe-read retirement is a P7.8 battery-scale
-measurement). r369 next — the consumer's own voice: a
-construction-time INFO in the PLE layer naming the resolved tier
-(`cache_pages`), shipped via the r367 1-file overlay re-cut pattern
-and gated on the recorded value (3,932,160 = 15 GiB of 4 KiB pages;
-the 8 GB default would print 2,097,152).
+measurement). r369 closed the gap — NOW COMPLETE: the consumer's own
+voice. One construction-time `logger.info` in
+`PleNvmePager.__init__` naming the resolved tier landed as the
+`0bb0040a` content commit (PR #339, the mechanism root-caused: the
+record imports vllm's own configured logger object —
+vllm-namespace INFO lands FORMATTED from worker processes, while a
+`__name__`-scoped logger drops to the WARNING-only lastResort path
+in workers) and reached the engine through the p74d 1-file overlay
+re-cut (the r367 pattern, `de7216e1`/PR #340; docker-build-only, W14
+undisturbed; the in-image assert proves the five byte-form keys +
+the tier arithmetic against the image's OWN installed bytes). The
+re-leg (`R369_PLELAYERLOG_VERDICT GREEN GATE_FAIL=0`, banked
+`results/2026-12-06-p75b-r369-plelayerlog-green/`) gates on the
+RECORDED value: serve.log:181/:182 carry `PLE paged tier:
+ple_ngram.int6 cache_pages=3932160 cache_gb=15.0 page_size=4096`
+from BOTH worker processes (one PLE construction per rank) with
+ZERO `cache_pages=2097152` lines — the whole-table 15 GiB tier
+PROVEN at the engine, and every future PLE boot proves its own tier
+with a boot line the same way the skin/quant/compile/dtype/topk
+posture lines already do. The full r368 posture rode along green
+(the champion eager + fused posture, health-200 after an 11-minute
+boot, 3x PROMPT_OK LP_NAN 0, the fused kernel re-proven live, zero
+oom/kill, zero kernel faults, the RAM budget re-banked 377/280 →
+358 GB, the W14 incumbent restored by the trap rc=0); the front-end
+environ capture keeps its gate, demoted to corroborating. The
+cross-image generation record, honest and ungated: Fibonacci
+byte-identical across the p74c→p74d change (the log-only overlay
+changed no math), Paris and noble-gases diverge at temp-0 in the
+argmax tie-sensitivity class (the r366b tie-order law — cross-IMAGE
+identity is not a gate and not claimed; the r367↔r368 byte-identity
+proof stays same-image-scoped). NEXT: P7.6 — the qwen4 KV-dtype lane.
 
 ## Improvement-lane status
 

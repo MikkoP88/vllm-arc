@@ -573,6 +573,7 @@ results/2026-12-05-p73-r356-qwen4-moe-wiring|2ec4aafdb78a6830e380bf0f608e30df31d
 results/2026-12-05-p74-r364-firstserve-green|871641b54e993f406d7937e02a76da950c03de8ed6d37b44a5baaa550d33db4b|1
 results/2026-12-06-p74-r367-fusedtopk-green|673428a6a6f1a54b322ac1a6a12d9eecd5d378e81768b7499f01f788dae68886|1
 results/2026-12-06-p75-r368-plefullcache-green|120209ffa24c4d0c35248a22ae4ce177a9c2444f5f5e753b406ba311418ff1b6|1
+results/2026-12-06-p75b-r369-plelayerlog-green|2e0ab5bd113abbebfc9993cf30c18d95edf5edf21906eb2146e2547078348358|1
 results/2026-12-06-r366-residue-freeze|0c1a0075b5cd1bdd5441bb47d84efa6a40c0e2e443113d7407e23479bcbf9fab|1
 """
 
@@ -1259,6 +1260,7 @@ results/REDACTION-2026-12-03-r342.md|0986020636c5391b92ca1a9d53a015d4629ca6b52da
 results/REDACTION-2026-12-05-p74.md|b7540ac5ea30075be8a7f32ba26b1fda2dc1acb4f88762180010958fb19ed755
 results/REDACTION-2026-12-06-p74.md|492dafc3e328ea70f1004fb3a544a7d34e9970c2456fb76691525c8e72318850
 results/REDACTION-2026-12-06-p75.md|dbf0c9f22494c6e9cae551c435774c0a702b6c27bf4a367b708e4031f00da59b
+results/REDACTION-2026-12-06-p75b.md|d930374d718300acde14e2cde7c1885bfd49f3f8c7bfde525cdada00ea1225e5
 """
 
 # r350: the unpinned pre-convention non-VERDICT working dirs (the C

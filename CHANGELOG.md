@@ -12,6 +12,79 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.5b — the PLE layer-voice rung GREEN: the whole-table posture proven at the ENGINE by the RECORDED value — the construction-time tier record in `PleNvmePager.__init__` (the r368 instrument finding's remedy), the p74d 1-file overlay re-cut, and the re-leg gated on the layer's own boot lines: 2x `cache_pages=3932160`, 0x the 8 GB donor default (r369) (2026-12-06)
+
+- **the content (PR #339, the `0bb0040a` commit)** — the consumer's
+  own voice: one `logger.info` in `PleNvmePager.__init__` naming the
+  resolved tier — `PLE paged tier: <table> cache_pages=<N>
+  cache_gb=<G> page_size=<S>` — with the mechanism root-caused, not
+  assumed: vllm-namespace INFO lands FORMATTED from worker processes
+  (the banked `model_runner.py:396` proof class), while a
+  `__name__`-scoped `vllm_gaudi.*` logger only surfaces through the
+  logging lastResort handler, which is WARNING-only (the
+  `expert_offload.py:687` "workers drop INFO" mechanism — the same
+  class that made the W8j staging-hook line a bare warning). So the
+  module imports vllm's own configured logger object
+  (`from vllm.logger import logger`, the `ple_layer.py:21` precedent
+  in the same qwen4 tree) and the record rides INFO. The gate
+  discriminates the tier by its recorded bytes: the whole-table 15 GiB
+  posture prints `cache_pages=3932160`; the 8 GB donor default prints
+  `2097152`. The file's 3 pre-existing ruff findings stay verbatim
+  (donor bytes, the port law; zero new findings from the edit).
+- **the re-cut trio (PR #340, `de7216e1`)** —
+  `tools/ar/r369_ship_p74d.sh` + `r369_build_p74d.sh` +
+  `r369_ple_layerlog_releg.sh`: p74d = p74c + the 1-file
+  `offload/ple_nvme.py` overlay at the `0bb0040a` content commit
+  (`git diff 0c1d9347..0bb0040a -- vllm_gaudi/` names EXACTLY ONE
+  file, +25/−1 — the r367 re-cut pattern at 1/21 scale; a CONTENT pin,
+  never a HEAD pin, the r300 law). The ship hard-gates the 1-file
+  delta law + the five byte-form keys over the pinned bytes (the r363b
+  law); the build's in-image assert proves against the image's OWN
+  INSTALLED bytes — P74D_BYTES_OK, P74D_LAYERLOG_FORM_OK (the five
+  forms live), P74D_TIERLOG_RESOLVE_OK (the tier arithmetic CPU-only
+  via `PleCacheConfig.from_env` on synthetic env dicts: 15 →
+  cache_bytes 16106127360 → 3932160 pages, default → 2097152, the
+  rendered line byte-identical), P74D_PYCOMPILE_OK (the 18-file
+  qwen4 tree), the inherited registration/adapter re-proves, and
+  P74D_PLENVME_IMPORT_OK (the installed module imports — the new
+  module-level `vllm.logger` import loads in-image). Docker build
+  ONLY (W14 undisturbed); manifest gains the p74d parent-pin chain.
+- **the leg (`R369_PLELAYERLOG_VERDICT GREEN GATE_FAIL=0`,
+  2026-12-06T04:40:51Z)** — the r368 champion posture VERBATIM over
+  p74d (the serve script UNCHANGED, `6d048b02` — the leg adds nothing
+  to the posture) with the rung's own gate on the RECORDED value (the
+  end-to-end telemetry law — the verdict from printed bytes, never an
+  inferred environ): **2x** `PLE paged tier: ple_ngram.int6
+  cache_pages=3932160 cache_gb=15.0 page_size=4096` at
+  serve.log:181/:182 — one PLE n-gram module construction per worker
+  rank (Worker_TP0/740 + Worker_TP1/741), both formatted
+  vllm-namespace INFO exactly as root-caused — and **0x**
+  `cache_pages=2097152`: the whole-table 15 GiB tier PROVEN at the
+  engine, and every future PLE boot proves its own tier with a boot
+  line the same way the skin/quant/compile/dtype/topk posture lines
+  already do. The full r368 posture rode along green
+  (`textonly=1 compile=none topk=fused plecache=15g`, health-200
+  04:39:47Z after an 11-minute boot, identity qwen4-35b-a3b-fp8, the
+  fused kernel re-proven live at serve.log:373, 3x PROMPT_OK LP_NAN 0,
+  zero oom/kill, zero kernel faults, the RAM budget re-banked
+  377/280 → 358 GB, the W14 incumbent restored by the trap rc=0);
+  the front-end environ capture KEEPS its gate, demoted to
+  corroborating — the primary engine-side proof is the layer's own
+  voice.
+- **the cross-image generation record (honest, not gated)** —
+  Fibonacci BYTE-IDENTICAL across the p74c→p74d image change (198 ch
+  both banks — the strongest corroboration the log-only overlay
+  changed no generation math); Paris diverges at the token-52 EOS
+  decision (r368: EOS at 52/262 ch; r369: the full 64-token budget,
+  309 ch) and noble-gases mid-continuation (~char 158, 300 vs 298 ch),
+  both sharing their r368 prefix, on-topic, correct. Cross-IMAGE
+  temp-0 identity is not a gate and not claimed: the r367↔r368
+  byte-identity proof was same-image cross-boot and holds; a different
+  image's construction differences sit in the argmax tie-sensitivity
+  class (the r366b tie-order law). Banked
+  `results/2026-12-06-p75b-r369-plelayerlog-green/` (born-redacted
+  per `results/REDACTION-2026-12-06-p75b.md`).
+
 ## P7.5 leg 1 — the PLE whole-table-cache serve knob GREEN: ARC_PLE_CACHE_GB + the plecache= posture field, the posture resolved, the front-end process proof, three generations through the champion eager posture, the RAM budget banked — and the honest instrument finding: the engine-side tier size UNRECORDED (the /proc environ channel is unfaithful for titled engine processes), the layer-voice r369 leg next (r368) (2026-12-06)
 
 - **the serve build (r368, PR #337)** — `ARC_PLE_CACHE_GB` joins the
