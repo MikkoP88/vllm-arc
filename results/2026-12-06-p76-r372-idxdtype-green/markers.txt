@@ -1,0 +1,8 @@
+idx_records_cellA: fp8_lines=0 auto_lines=0
+kv_tokens_cellA=574619
+idx_records_cellB: auto_lines=2 fp8_lines=0
+cellB_environ_census: pids_seen=4 idx_env_lines=0
+kv_tokens_cellB=543162
+idx_pool_delta=31457 tokens (A=574619 fp8idx vs B=543162 bf16idx; the r370 baseline 543,162)
+oom_lines=0
+kernel_fault_lines=0

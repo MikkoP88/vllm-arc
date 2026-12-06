@@ -1,0 +1,12 @@
+== idx-dtype A/B temp-0 comparison (compressed fp8 vs default bf16), 3 prompts ==
+1,3c1,3
+< PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris.\n\nFinal answer: Paris."
+< PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 0 and 1, and every subsequent number is the sum of the two preceding ones (i.e., 0, 1, 1, 2, 3, 5, 8, ...). For example, if n=4'
+< PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+---
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+> PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 0 and 1, and every subsequent number is the sum of the two preceding ones (e.g., 0, 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci'
+> PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples include nitrogen ('
+COMPARE: DIVERGED (see the diff above -- the per-prompt fp8-vs-bf16 divergence record)
+kv_tokens cellA(fp8idx)=574619 cellB(bf16idx)=543162
+idx_pool_delta=31457 tokens (cell A minus cell B -- the fp8 compressed cache's MEASURED capacity contribution; the r370 arithmetic bounded the compressed side cache at ~1-2% of the per-token pool)
