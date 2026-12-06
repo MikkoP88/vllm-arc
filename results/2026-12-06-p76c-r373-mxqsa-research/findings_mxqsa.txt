@@ -1,0 +1,170 @@
+== r373 findings: the MX-QSA lane research (the LOCAL half) ==
+== the wheel half is survey/ (14 recorded files, 3 honest misses
+== kept with their corrections — the S3/S4/S6 first-pass paths were
+== wrong; S3b/S4b/S3c/S6b/S6d/S6e are the corrected captures). ==
+== Rig: read-only docker-run survey on vllm-arc:v0.30.0-b70-p74e
+== (the r372 image; no serve boot, no GPU touch — pure import +
+== inspect; home /root/build/p76c_r373/). ==
+
+== 1. THE RUNG SCOPE (recorded, never assumed) ==
+The P7.6(b) close-out (r372) finished the fp8 side-cache rung. The
+MX KV lanes target the MAIN KV cache — the QSA layers' paged K/V
+(the pool the r370/r372 legs measured: 543,162 bf16 / fp8 champion;
+574,619 fp8-indexer). Three formats mandated by the quant-parity
+directive (owner 2026-12-06): mxfp8, mxfp4, mxk8v4 on KV-cache quant
+— matching the qwen3.8-27b dense lane's certified set. The indexer
+side cache is CLOSED at fp8 (r372) and is NOT this rung.
+
+== 2. THE GEOMETRY (from the banked config, r353) ==
+Main KV: head_dim=256, num_key_value_heads=2 -> at TP2, 1 kv head per
+GPU. Query heads 16 (8:1 GQA per GPU at TP2: 8 q heads, 1 kv head).
+Indexer (side cache, closed): head_dim=128, kv_heads=1.
+Source: results/2026-12-04-p70-r353-qwen4moe-analysis/config_json.txt
+(the byte-exact released config capture).
+
+== 3. THE SLOT MATH AT D=256 (derived from mx_layout.py source) ==
+mx_layout.slot_bytes(d, fmt) = the dense lane's certified byte math,
+parametric in d; GROUP=32 (one E8M0 scale byte per 32 elements, K
+data then K scales then V data then V scales — the block-walk
+contiguity law). Recorded at D=128 (the engine docstring): mxfp8
+264 B, mxk8v4 200 B, mxfp4 136 B per (token, head). At D=256
+(n_groups=8):
+  mxfp8  = 2*256 + 2*8   = 528 B   offsets k=0 ks=256 v=264 vs=520
+  mxk8v4 = 3*256/2 + 2*8 = 400 B   offsets k=0 ks=256 v=264 vs=392
+  mxfp4  = 256 + 2*8     = 272 B   offsets k=0 ks=128 v=136 vs=256
+vs the fp8_e4m3 champion at D=256: 512 B per (token, head). So at
+the qwen4 geometry the BYTE order is mxfp4 (0.53x fp8) < mxk8v4
+(0.78x) < fp8 < mxfp8 (1.03x — NOT a byte win; its value is format
+fidelity). Capacity arithmetic vs the fp8 champion pool: mxk8v4
+1.28x, mxfp4 1.88x, mxfp8 0.97x — ARITHMETIC ONLY, never a pool
+promise; the pool line is the engine's own (the r372 law), and the
+pool bands get MEASURED per cell in the leg.
+
+== 4. THE WHEEL FACTS (the survey, recorded) ==
+4a. state_content_bytes IS the wheel's native packed-slot mechanism
+    (sec1_spec.txt: AttentionSpec.state_content_bytes "C in bytes
+    when packed; None means dense K/V content"; state_content_size_
+    bytes returns it verbatim when set, else the dtype math;
+    unpadded_page_size_bytes = num_heads * num_states * C).
+4b. FIVE native backends already mutate the spec via customize_spec
+    with packed bytes (sec2_consumers.txt): rocm_aiter_fa + rocm_attn
+    (K/V as two head groups: num_head_slots=2), triton_attn (inline
+    fp32 per-token-head scales), flashinfer (NVFP4: packed fp4 data
+    + fp8 block scales — the CLOSEST structural precedent to MX),
+    turboquant (K+V one slot per head — the dense lane's own mirror).
+    The group-merge paths (kv_cache_interface :613/:697/:757/:952/
+    :1164) carry state_content_bytes through unchanged from specs[0]
+    — the hybrid group leader publishes it into allocation.
+4c. The store op is C++ (sec3c_op_home.txt): torch.ops._C_cache_ops.
+    reshape_and_cache_flash(key, value, key_cache, value_cache,
+    slot_mapping, kv_cache_dtype, k_scale, v_scale) — dtype-strided
+    K/V writes with per-layer fp8 scales. It CANNOT write MX-packed
+    bytes: the MX store must be fork Triton (the dense lane's
+    triton_mx_store pattern at the QSA geometry).
+4d. The fp8 scale mechanism is per-layer _k_scale/_v_scale expanded
+    into descale tensors (sec3d_fa_store.txt :1272). MX needs NO
+    layer scales: the E8M0 group scales travel inline with the data
+    (the flashinfer NVFP4 design class) — the MX slot is
+    self-describing.
+4e. The wheel's physical layout is the KVCacheLayout enum (sec6d_
+    layout.txt, RFC #42082): logical [L, B, H, N, C] with stride
+    permutations; C is the content axis and is OPAQUE to the
+    permutation — MX slot bytes ride C cleanly, and num_head_slots
+    stays 1 (K+V packed in one slot per head, the TQ form the dense
+    MX lane already rides).
+
+== 5. THE FORK FACTS (the tree, local) ==
+5a. The read path (vllm_gaudi/xpu/qwen4/qsa.py:202-220):
+    kv_cache.transpose(1, 2).split(self.head_size, dim=-1) -> K/V
+    views, fp8 stored-as-uint8 reinterpreted via .view(float8_e4m3fn)
+    at :217-220, dtype check :222-224 (BF16 or E4M3 only — the MX
+    menu gate lands here). The sparse call: qsa_sparse_paged_attention
+    (ops/qsa.py — _qsa_mqa_paged_kernel + _qsa_sparse_paged_gqa_
+    splitk_kernel, both reading dtype-strided K/V) with k_scale/
+    v_scale passed. Under MX the split math DIES (the slot is packed
+    bytes): the kernel must decode inline — byte offsets from the
+    same layout law as the store, E8M0 widen at read (the dense
+    triton_mx_decode pattern at the sparse walk geometry).
+5b. THE IEXP_QSA_DENSE LANDMINE (qsa.py:250-277): the dense-prefill
+    fast path calls flash_attn_varlen_func on key_cache/value_cache
+    with NO cache-dtype gate — under MX (uint8 slots) it would read
+    packed bytes as values. The MX mode MUST gate this path OFF
+    (query.dtype==bf16 and output.dtype==bf16 pass; the cache is the
+    thing that changed). Recorded as the rung's first correctness
+    gate.
+5c. The menu sites: qsa.py:115 (supported_kv_cache_dtypes:
+    auto/bfloat16/fp8/fp8_e4m3), :165-168 (impl init NotImplementedError
+    gate), :320-323 (owner init cache_dtype gate). All three extend
+    for the MX strings.
+5d. The routing fact: the hybrid model PINS its own backend
+    (Qwen4ExpQSAFlashAttentionBackend via the layer's
+    get_attn_backend) — the platform's get_attn_backend_cls MX
+    routing (platform.py:646+) serves wheel-native attention only
+    and is NOT the qwen4 vehicle. The MX mode must live in the QSA
+    backend family itself: env/dtype-string gated inside the
+    existing backend (the r372 VLLM_QSA_INDEXER_KV_DTYPE precedent —
+    default byte-identical when unset), NOT a new registry member.
+5e. The spec site: qsa.py:459-467 get_kv_cache_spec returns
+    FullAttentionSpec with dtype/kv_quant_mode from the cache dtype
+    — the MX mode swaps in state_content_bytes via customize_spec on
+    the QSA backend (the wheel's own mechanism, 4b) or directly at
+    the spec construction site; customize_spec is the wheel-native
+    form (the merge paths consume it).
+5f. The dense MX machinery is REUSABLE AS MACHINERY: mx_layout
+    (parametric, 3 above), triton_mx_store / triton_mx_decode (the
+    kernel patterns to re-derive at D=256 + the sparse walk),
+    mx_kv_mode (the KVQuantMode alias — the hybrid question: does the
+    QSA group's kv_quant_mode need the TURBOQUANT alias for
+    customize_spec gating? NO for the direct-injection form: the QSA
+    customize_spec can gate on the MX dtype string itself, the
+    active_kv_dtype precedent).
+
+== 6. THE QUALITY QUESTION (per-lane, by measurement) ==
+The dense lane recorded mxfp4's 4-bit K degrading long-return under
+churn (mx_layout docstring, the P6.47 gate run1 + the REP-LOOP
+faces). That verdict was measured on the qwen3.8/gemma dense faces
+and does NOT transfer: the qwen4 lane's own faces (the P7.8 battery
+set) decide, per the owner's always-loop directive and the probe/
+e2e sign-inversion law. Expected champion by arithmetic: mxk8v4
+(0.78x fp8 bytes, 8-bit K keeps retrieval precision — the quality-
+doctrine mix). mxfp8 is the fidelity option at a small byte cost;
+mxfp4 the max-capacity option with the K-quality question re-opened
+per-lane.
+
+== 7. THE RUNG DELTA LIST (the edit plan, every item traced) ==
+  D1  QSA MxConfig at D=256: the slot/offset math (3 above) +
+      the format selector — derived from the dense MxConfig, carried
+      in the QSA backend (NOT the dense engine's TQ subclass — 5d).
+  D2  The store: an mx_store variant at the QSA geometry (D=256,
+      hk=1/GPU, the wheel's slot_mapping) — the dense triton_mx_store
+      pattern; routes at the QSA attn write under the MX mode only
+      (the inherited C++ op stays for auto/bf16/fp8 — 4c).
+  D3  The read: the MX decode path in qsa_sparse_paged_attention —
+      inline E8M0 byte decode at the layout offsets inside the
+      sparse walk (both kernels: the MQA paged + the GQA split-K);
+      k_scale/v_scale unused under MX (4d).
+  D4  The spec: customize_spec on the QSA backend ->
+      state_content_bytes=slot_size_aligned (4a/4b/5e).
+  D5  The gates: menu :115, impl :165, owner :320, and the
+      IEXP_QSA_DENSE landmine gate (5b).
+  D6  The serve vehicle + the layer-voice record: the r372 form —
+      an MX env (unset = byte-identical default), the construction
+      record in the engine's voice x2 ranks, the pool line MEASURED
+      per cell.
+  D7  The leg: the two-cell A/B (MX cell vs the fp8 champion cell)
+      with the pool bands + the record gates + the temp-0 diff as
+      the RECORD (the r370/r372 conventions).
+
+== 8. VERDICT ==
+FEASIBLE, bounded. Every wheel surface the rung needs is native
+(state_content_bytes + customize_spec + the opaque C axis), every
+kernel pattern exists in the fork's dense lane to re-derive at the
+QSA geometry, and the geometry is recorded (D=256, hk=1/GPU). No
+donor code, no upstream remotes, no new backend registry member.
+NEXT: the first MX leg (r374) — the mechanism proof on mxfp8 (the
+fidelity format: simplest numerics, no 4-bit V decode yet, every
+mechanism exercised: store + decode + spec + gates), then mxk8v4
+(the champion candidate: the 4-bit V decode rides the same
+machinery), then mxfp4 (max capacity, the K-quality question
+measured per-lane). The convergence law holds: the full battery
+only at convergence, never per-cell.

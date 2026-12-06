@@ -1,0 +1,5 @@
+S4 FAILED:
+Traceback (most recent call last):
+  File "/root/build/p76c_r373/r373_survey_mxqsa.py", line 114, in <module>
+    import vllm.models.qwen3_next as q3n
+ModuleNotFoundError: No module named 'vllm.models.qwen3_next'
