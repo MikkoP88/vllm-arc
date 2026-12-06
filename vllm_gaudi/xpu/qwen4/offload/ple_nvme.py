@@ -1,7 +1,15 @@
 # PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
 # vllm_gaudi/models/qwen4_exp/offload/ple_nvme.py (LF-native bytes kept; donor read-only
 # per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
-# Rewrites: none.
+# Rewrites: r369 (P7.5, 2026-12-06) adds the construction-time tier record in
+# PleNvmePager.__init__ — one logger.info naming the resolved cache tier (cache_pages;
+# the 15 GiB whole-table posture prints 3932160, the 8 GB donor default 2097152), the
+# r368 finding's remedy: /proc/<pid>/environ is unfaithful for titled engine processes,
+# so the layer's own voice is the only engine-side proof. logger is vllm's own logger
+# object (the ple_layer.py precedent) — an INFO through a __name__-scoped logger drops
+# in worker processes (the lastResort WARNING-only path), while vllm-namespace INFO
+# lands formatted from workers (the banked model_runner.py:396 proof). Everything else
+# verbatim from the port.
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 """Paged NVMe reader for the PLE n-gram int6 table.
@@ -23,6 +31,8 @@ import threading
 from collections import OrderedDict
 from collections.abc import Sequence
 from dataclasses import dataclass
+
+from vllm.logger import logger
 
 PAGE_SIZE = 4096  # 4 KiB NVMe-friendly; int6 groups may straddle pages —
 # lookups stitch whole pages and slice exact byte ranges, so the 3-byte
@@ -118,6 +128,20 @@ class PleNvmePager:
         self._fh = None
         self._lock = threading.Lock()
         self._lru = PageLRU(config.cache_pages, on_evict=self._note_evict)
+        # r369: the tier's own construction-time record — the r368 leg's
+        # finding remedy. /proc/<pid>/environ proved unfaithful for titled
+        # engine processes, so this line is the engine-side truth for the
+        # tier this pager actually resolved (whole-table 15 GiB prints
+        # cache_pages=3932160; the 8 GB donor default prints 2097152).
+        # INFO rides vllm's logger object so worker constructions land
+        # formatted (a __name__-scoped logger drops INFO in workers).
+        logger.info(
+            "PLE paged tier: %s cache_pages=%d cache_gb=%s page_size=%d",
+            config.table_name,
+            config.cache_pages,
+            config.cache_gb,
+            config.page_size,
+        )
         self.hits = 0
         self.misses = 0
         self.evictions = 0
