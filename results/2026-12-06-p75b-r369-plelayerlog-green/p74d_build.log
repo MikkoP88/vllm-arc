@@ -1,0 +1,100 @@
+R369_STAGE_OK tarball md5-verified (32b05e22c46593918d72b414239cc77b)
+R369_CONTEXT_OK (1 file extracted, manifest cut, the r369 tier-record forms present)
+=== [r369] building vllm-arc:v0.30.0-b70-p74d FORK_SHA=0bb0040a300f658958c6759bf84365efbce36e87 BUILT=2026-12-06T04:27:04Z (docker build only -- W14 undisturbed) ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.64kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/vllm-arc:v0.30.0-b70-p74c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74c@sha256:15aeb4a0326521469c3b86d023baf0e50634bd21696f21f701ded3a06c515e55
+#5 resolve docker.io/library/vllm-arc:v0.30.0-b70-p74c@sha256:15aeb4a0326521469c3b86d023baf0e50634bd21696f21f701ded3a06c515e55 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 16.95kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74c@sha256:15aeb4a0326521469c3b86d023baf0e50634bd21696f21f701ded3a06c515e55
+#5 DONE 0.6s
+
+#6 [2/4] COPY vllm_gaudi /tmp/p74st/vllm_gaudi
+#6 DONE 0.0s
+
+#7 [3/4] COPY overlay.md5 p74d_image_assert.py /tmp/p74st/
+#7 DONE 0.0s
+
+#8 [4/4] RUN set -euxo pipefail;     SP=/opt/venv/lib/python3.12/site-packages;     cp /tmp/p74st/vllm_gaudi/xpu/qwen4/offload/ple_nvme.py        $SP/vllm_gaudi/xpu/qwen4/offload/ple_nvme.py;     find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true;     export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib;     /opt/venv/bin/python /tmp/p74st/p74d_image_assert.py;     { cat /etc/vllm-arc/IMAGE_MANIFEST;       echo "p74d=P7.5b LAYER-VOICE CANDIDATE -- p74c + the 1-file ple_nvme.py overlay of the 0bb0040a300f658958c6759bf84365efbce36e87 content commit (PR #339): THE R369 CONSTRUCTION-TIME TIER RECORD (one logger.info in PleNvmePager.__init__ immediately after the PageLRU construction -- 'PLE paged tier: <table> cache_pages=<N> cache_gb=<G> page_size=<S>' -- so every pager construction prints the resolved cache tier: the whole-table 15 GiB posture prints cache_pages=3932160, the 8 GB donor default 2097152; the r368 instrument finding's remedy: /proc/<pid>/environ proved unfaithful for titled engine processes, the layer had no construction-time log, and the demand-grown tier meant no RAM delta discriminates the budgets on a 3-prompt battery -- the layer's own voice becomes the engine-side proof, the same way the skin/quant/compile/dtype/topk posture lines prove their axes. INFO rides vllm's own logger object at INFO level -- the ple_layer.py precedent: vllm-namespace INFO lands formatted from worker processes (the banked model_runner.py:396 proof), while a __name__-scoped vllm_gaudi logger only surfaces lastResort WARNING-only (the expert_offload.py:687 law). In-image asserts: the overlay installed byte-identical; the live layerlog FORM on the installed bytes; the tier arithmetic (15 -> 3932160, default -> 2097152); py_compile over the 18-file qwen4 tree; the registration/adapter chain; the installed offload.ple_nvme module import). Serve vehicle UNCHANGED (serve_arc_b70.sh r368 6d048b02 -- the layer-voice leg boots the r368 champion posture: ARC_PLE_CACHE_GB=15 + ARC_QSA_FUSED=1 on the qwen4 candidate posture, W14 restore discipline). WORKING CANDIDATE -- NOT a certificate (law 11).";       echo "p74d_fork_sha=0bb0040a300f658958c6759bf84365efbce36e87";       echo "p74d_built=2026-12-06T04:27:04Z";       echo "p74d_built_by=r369";       echo "p74d_parent=p74c_fork_sha=0c1d9347b8958f3c8ac2458b44822da20c99e2dd";     } > /etc/vllm-arc/IMAGE_MANIFEST.p74d;     mv /etc/vllm-arc/IMAGE_MANIFEST.p74d /etc/vllm-arc/IMAGE_MANIFEST;     rm -rf /tmp/p74st;     tail -5 /etc/vllm-arc/IMAGE_MANIFEST
+#8 0.222 + SP=/opt/venv/lib/python3.12/site-packages
+#8 0.222 + cp /tmp/p74st/vllm_gaudi/xpu/qwen4/offload/ple_nvme.py /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/offload/ple_nvme.py
+#8 0.229 + find /opt/venv/lib/python3.12/site-packages/vllm_gaudi -name __pycache__ -type d -exec rm -rf '{}' +
+#8 0.245 + export LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.245 + LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.245 + /opt/venv/bin/python /tmp/p74st/p74d_image_assert.py
+#8 2.284 P74D_BYTES_OK 1 file installed byte-identical (offload/ple_nvme.py)
+#8 2.284 P74D_LAYERLOG_FORM_OK the r369 tier record live in the installed pager (vllm-logger import x1, logger.info call x1, tierlog message x1, LRU anchor x1, header record x1)
+#8 2.284 INFO 12-06 04:27:07 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+#8 2.284 INFO 12-06 04:27:07 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+#8 2.284 INFO 12-06 04:27:07 [__init__.py:54] - hpu -> vllm_gaudi:register
+#8 2.284 INFO 12-06 04:27:07 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+#8 2.506 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 2.506   return _enum_zes_device_infos(visible_mask)
+#8 2.591 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+#8 2.591   count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+#8 8.395 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 8.395   return _enum_zes_device_infos(visible_mask)
+#8 10.61 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 10.61   return _enum_zes_device_infos(visible_mask)
+#8 10.61 P74D_TIERLOG_RESOLVE_OK from_env arithmetic exact (15 -> 3932160 pages; the 8 GB default -> 2097152; rendered: PLE paged tier: ple_ngram.int6 cache_pages=3932160 cache_gb=15.0 page_size=4096)
+#8 10.61 P74D_PYCOMPILE_OK offload/ple_nvme.py + the qwen4 tree 18 .py
+#8 10.61 INFO 12-06 04:27:15 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+#8 10.61 INFO 12-06 04:27:15 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+#8 11.46 WARNING 12-06 04:27:16 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+#8 12.70 P74D_REGISTRATION_OK 4 lazy paths live in ModelRegistry
+#8 12.70 P74D_ADAPTER_OK qwen4_moe registered
+#8 12.70 P74D_PLENVME_IMPORT_OK the installed offload.ple_nvme module imports (PleNvmePager + PleCacheConfig + the vllm logger live)
+#8 12.70 P74D_IMAGE_ASSERTS_OK
+#8 14.84 + cat /etc/vllm-arc/IMAGE_MANIFEST
+#8 14.85 + echo 'p74d=P7.5b LAYER-VOICE CANDIDATE -- p74c + the 1-file ple_nvme.py overlay of the 0bb0040a300f658958c6759bf84365efbce36e87 content commit (PR #339): THE R369 CONSTRUCTION-TIME TIER RECORD (one logger.info in PleNvmePager.__init__ immediately after the PageLRU construction -- '\''PLE paged tier: <table> cache_pages=<N> cache_gb=<G> page_size=<S>'\'' -- so every pager construction prints the resolved cache tier: the whole-table 15 GiB posture prints cache_pages=3932160, the 8 GB donor default 2097152; the r368 instrument finding'\''s remedy: /proc/<pid>/environ proved unfaithful for titled engine processes, the layer had no construction-time log, and the demand-grown tier meant no RAM delta discriminates the budgets on a 3-prompt battery -- the layer'\''s own voice becomes the engine-side proof, the same way the skin/quant/compile/dtype/topk posture lines prove their axes. INFO rides vllm'\''s own logger object at INFO level -- the ple_layer.py precedent: vllm-namespace INFO lands formatted from worker processes (the banked model_runner.py:396 proof), while a __name__-scoped vllm_gaudi logger only surfaces lastResort WARNING-only (the expert_offload.py:687 law). In-image asserts: the overlay installed byte-identical; the live layerlog FORM on the installed bytes; the tier arithmetic (15 -> 3932160, default -> 2097152); py_compile over the 18-file qwen4 tree; the registration/adapter chain; the installed offload.ple_nvme module import). Serve vehicle UNCHANGED (serve_arc_b70.sh r368 6d048b02 -- the layer-voice leg boots the r368 champion posture: ARC_PLE_CACHE_GB=15 + ARC_QSA_FUSED=1 on the qwen4 candidate posture, W14 restore discipline). WORKING CANDIDATE -- NOT a certificate (law 11).'
+#8 14.85 + echo p74d_fork_sha=0bb0040a300f658958c6759bf84365efbce36e87
+#8 14.85 + echo p74d_built=2026-12-06T04:27:04Z
+#8 14.85 + echo p74d_built_by=r369
+#8 14.85 + echo p74d_parent=p74c_fork_sha=0c1d9347b8958f3c8ac2458b44822da20c99e2dd
+#8 14.85 + mv /etc/vllm-arc/IMAGE_MANIFEST.p74d /etc/vllm-arc/IMAGE_MANIFEST
+#8 14.85 + rm -rf /tmp/p74st
+#8 14.85 + tail -5 /etc/vllm-arc/IMAGE_MANIFEST
+#8 14.86 p74d=P7.5b LAYER-VOICE CANDIDATE -- p74c + the 1-file ple_nvme.py overlay of the 0bb0040a300f658958c6759bf84365efbce36e87 content commit (PR #339): THE R369 CONSTRUCTION-TIME TIER RECORD (one logger.info in PleNvmePager.__init__ immediately after the PageLRU construction -- 'PLE paged tier: <table> cache_pages=<N> cache_gb=<G> page_size=<S>' -- so every pager construction prints the resolved cache tier: the whole-table 15 GiB posture prints cache_pages=3932160, the 8 GB donor default 2097152; the r368 instrument finding's remedy: /proc/<pid>/environ proved unfaithful for titled engine processes, the layer had no construction-time log, and the demand-grown tier meant no RAM delta discriminates the budgets on a 3-prompt battery -- the layer's own voice becomes the engine-side proof, the same way the skin/quant/compile/dtype/topk posture lines prove their axes. INFO rides vllm's own logger object at INFO level -- the ple_layer.py precedent: vllm-namespace INFO lands formatted from worker processes (the banked model_runner.py:396 proof), while a __name__-scoped vllm_gaudi logger only surfaces lastResort WARNING-only (the expert_offload.py:687 law). In-image asserts: the overlay installed byte-identical; the live layerlog FORM on the installed bytes; the tier arithmetic (15 -> 3932160, default -> 2097152); py_compile over the 18-file qwen4 tree; the registration/adapter chain; the installed offload.ple_nvme module import). Serve vehicle UNCHANGED (serve_arc_b70.sh r368 6d048b02 -- the layer-voice leg boots the r368 champion posture: ARC_PLE_CACHE_GB=15 + ARC_QSA_FUSED=1 on the qwen4 candidate posture, W14 restore discipline). WORKING CANDIDATE -- NOT a certificate (law 11).
+#8 14.86 p74d_fork_sha=0bb0040a300f658958c6759bf84365efbce36e87
+#8 14.86 p74d_built=2026-12-06T04:27:04Z
+#8 14.86 p74d_built_by=r369
+#8 14.86 p74d_parent=p74c_fork_sha=0c1d9347b8958f3c8ac2458b44822da20c99e2dd
+#8 DONE 15.0s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:3a738c83cc502a3242f2ab2989d112899cc8ad21cf796f86e5cafc4ec3a7509f done
+#9 exporting config sha256:a25ed2ca8e061d7960ca5b3189bbc82a297368a3091f18ebe7629ea272a71496 done
+#9 exporting attestation manifest sha256:0a7eb7a768f406440417270b21eac905bb304622b05d9427cec9f0737c41956a done
+#9 exporting manifest list sha256:87d63894becd9f1125b076de6fe25f3204d83297c20fb04bd655b501fbf48893 done
+#9 naming to docker.io/library/vllm-arc:v0.30.0-b70-p74d done
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74d
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74d 0.2s done
+#9 DONE 0.6s
+R369_P74D_BUILT 2026-12-06T04:27:21Z
+p74d_fork_sha=0bb0040a300f658958c6759bf84365efbce36e87
+p74d_built=2026-12-06T04:27:04Z
+p74d_built_by=r369
+p74d_parent=p74c_fork_sha=0c1d9347b8958f3c8ac2458b44822da20c99e2dd
+vllm_gaudi/xpu/qwen4/offload/ple_nvme.py: OK
+R369_IMAGE_OK vllm-arc:v0.30.0-b70-p74d p74d_fork_sha=0bb0040a300f658958c6759bf84365efbce36e87 (1 file verified installed, the r369 construction-time tier record live)
+R369_DONE 2026-12-06T04:27:23Z -- P7.5b candidate cut; NEXT: the layer-voice re-leg (ARC_PLE_CACHE_GB=15 + ARC_QSA_FUSED=1 on the qwen4 posture: text-only, checkpoint-native quant, paged PLE, TRUE eager, checkpoint-native dtype, the fixed fused selection, the R369_LAYERLOG_OK gate on cache_pages=3932160; W14 restore discipline)
