@@ -395,7 +395,32 @@ gate-pattern defect (the pattern expected the menu string
 `float8_e4m3fn` — the engine green all along in the banked logs),
 the r372a pattern fix landed, the corrected re-proof over the SAME
 banked boot logs (the r371 two-run law, both runs kept).
-NEXT: the MX KV lanes (mxfp4/mxk8v4/mxfp8), then P7.6b
+The P7.6(c) MX-QSA research rung is CLOSED (r373, bank
+`results/2026-12-06-p76c-r373-mxqsa-research/`): the main-KV MX
+lane (the quant-parity menu's remaining KV half) scoped from
+RECORDED sources — a read-only wheel survey on the r372 image (14
+files: the spec classes, every state_content_bytes consumer, the
+C++ store op home, the flash_attn store site, the qwen3_next +
+qsa_cache surfaces, the TQ customize_spec precedent, the
+KVCacheLayout enum, the manager census), the fork line map, and
+the banked config. The answers: the packed-slot spec mechanism is
+wheel-native (five backends publish state_content_bytes via
+customize_spec; the group-merge carries it), the store must be
+fork Triton (the C++ op is dtype-strided; the dense triton_mx_
+store is the pattern), the slot math at the recorded geometry
+(D=256, 1 kv head/GPU) is mxfp8 528 B / mxk8v4 400 B / mxfp4 272 B
+vs the fp8 champion's 512 B — mxfp8 NOT a byte win, mxk8v4 the
+expected champion (0.78x), mxfp4 max capacity (0.53x, the 4-bit-K
+quality question measured per-lane), the MX mode lives in the QSA
+backend family (the hybrid pins its own backend — the r372 env
+precedent, default byte-identical when unset), and the
+IEXP_QSA_DENSE prefill fast path must be MX-gated OFF (it reads
+the raw cache with no dtype gate — the rung's first correctness
+gate). The lane is FEASIBLE with the bounded delta set D1-D7
+(findings_mxqsa.txt). The survey's three first-pass module-path
+misses are banked verbatim with their corrections.
+NEXT: the MX KV rungs (r374 the mxfp8 mechanism proof -> mxk8v4
+the champion candidate -> mxfp4 max capacity), then P7.6b
 online-quant parity, then P7.7 MTP k=3.
 
 ## Improvement-lane status

@@ -12,6 +12,66 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.6(c) — the MX-QSA research rung: the main-KV MX lane's every surface answered from RECORDED sources (the read-only wheel survey on the r372 image + the fork line map + the banked config — no engine bytes, no tool bytes; the quant-parity menu's remaining KV half scoped as a bounded delta set D1–D7, the lane ruled FEASIBLE) (r373) (2026-12-06)
+
+- **the question and the vehicle** — can the qwen4 hybrid's MAIN KV
+  cache (the QSA layers' paged K/V, the pool the r370/r372 legs
+  measured) carry the dense lane's certified MX formats
+  (mxfp8/mxk8v4/mxfp4, the owner's quant-parity directive)? Answered
+  by verification, never adoption: a read-only import+inspect
+  survey inside `vllm-arc:v0.30.0-b70-p74e` (no serve boot, no GPU
+  touch, rig home `/root/build/p76c_r373/`), the fork tree's own
+  read/store/menu lines, and the r353 banked released config.
+- **the spec surface is wheel-native** — `AttentionSpec.state_
+  content_bytes` is the wheel's own packed-slot mechanism ("C in
+  bytes when packed; None means dense K/V content"), consumed
+  verbatim by the page byte math; FIVE native backends already
+  publish packed bytes via `customize_spec` (rocm x2, triton_attn
+  inline fp32 scales, flashinfer NVFP4 packed-fp4+fp8-scales — the
+  closest structural MX precedent — and turboquant, the form the
+  fork's dense MX lane mirrors), and every group-merge path carries
+  the field through unchanged: the hybrid's full-attention group
+  leader publishes it into allocation.
+- **the store must be fork Triton** — the inherited store is the
+  C++ `torch.ops._C_cache_ops.reshape_and_cache_flash`
+  (dtype-strided K/V + per-layer fp8 scales); it cannot write
+  MX-packed bytes — the dense lane's `triton_mx_store` is the
+  pattern to re-derive at the QSA geometry, and MX needs NO
+  per-layer scales (the E8M0 group scales travel inline, the NVFP4
+  design class — the slot is self-describing).
+- **the geometry and the slot math, recorded** — head_dim 256,
+  num_key_value_heads 2 (1 kv head/GPU at TP2) from the banked
+  config; the dense lane's own parametric `mx_layout` derives
+  mxfp8 528 B / mxk8v4 400 B / mxfp4 272 B per (token, head) at
+  D=256 (vs the fp8 champion's 512 B): **mxfp8 is NOT a byte win
+  at this geometry** (1.03x; fidelity only), **mxk8v4 0.78x**
+  (the expected champion — the quality-doctrine mix), **mxfp4
+  0.53x** (max capacity, the 4-bit-K quality question re-opened
+  per-lane on the P7.8 faces — the dense-lane verdict does not
+  transfer).
+- **the routing fact and the landmine** — the hybrid PINS its own
+  backend (`Qwen4ExpQSAFlashAttentionBackend`), so the MX mode
+  lives in the QSA backend family itself, env-gated with the
+  default byte-identical when unset (the r372 knob precedent),
+  never a new registry member; and the `IEXP_QSA_DENSE` prefill
+  fast path (qsa.py:250-277) calls flash_attn_varlen on the RAW
+  cache with no cache-dtype gate — under MX uint8 slots it would
+  read packed bytes as values: the rung's first correctness gate.
+- **the honest misses** — the survey's first pass took three wrong
+  module paths (`vllm.models.qwen3_next`, `vllm.v1.attention.ops`,
+  `vllm.v1.kv_cache_manager`; the wheel's real homes are
+  `vllm.model_executor.models.qwen3_next`, `_custom_ops.py`,
+  `v1/core/kv_cache_manager.py`); all three failures banked
+  verbatim with their corrected follow-ups — the keep-the-miss
+  convention.
+- **bank + NEXT** — `results/2026-12-06-p76c-r373-mxqsa-research/`
+  (VERDICT + findings_mxqsa + the 14-file survey/ + the 10-leg
+  instruments at the post-r372 tree); NEXT r374: the mechanism
+  proof on mxfp8 (the fidelity format — every mechanism exercised
+  at the simplest numerics), then mxk8v4 (the champion candidate),
+  then mxfp4 (the K-quality measured per-lane) — the convergence
+  law holds, the full battery only at convergence.
+
 ## P7.6(b) — the fp8-QSA-indexer rung GREEN END-TO-END on recorded values: the r371 FORM decision lands as the construction-site + plumbing edit (PR #344 at 31925253 — the env-derived compressed-cache dtype `VLLM_QSA_INDEXER_KV_DTYPE`, the upstream recipe's `--attention-config.indexer_kv_dtype fp8` semantic carried on our family-neutral knob because the pinned wheel has no `--attention-config` surface, the raw key ring BF16 ALWAYS, the layer-voice construction record x2 worker ranks at indexer_qsa.py:222, the `ARC_INDEXER_KV_DTYPE` serve vehicle + the idxdtype= posture field, the F6 census re-tell 56 -> 57, the r348 conscious re-freeze), the p74e 1-file re-cut proven by the in-image asserts (PR #345 at f27f6c39), and the A/B leg proving the posture AT THE ENGINE: the fp8 record `compressed=float8_e4m3fn source=fp8` from BOTH worker processes with ZERO default fallbacks, the default-identity cell byte-stable (543,162 tokens = the r370 baseline EXACTLY, the auto record x2, the 4-process environ census carrying NO idx line), and the knob's contribution MEASURED: idx_pool_delta=+31,457 tokens (+5.79% main-KV capacity, the compressed side cache halved) — with the honest two-run record: the first leg verdict RED on the leg's OWN gate-pattern defect (the pattern expected the menu string `fp8_e4m3` while the record truthfully renders the resolved torch dtype `float8_e4m3fn`; the engine was green all along — the record sat in the banked serve.log x2 ranks), the r372a pattern fix landed, and the corrected re-proof over the SAME banked boot logs (r372) (2026-12-06)
 
 - **the content landing (PR #344 at
