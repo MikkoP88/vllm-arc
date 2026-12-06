@@ -103,7 +103,7 @@ FROZEN_TOOLS = {
     'tools/leak_sweep.sh': '3d132036688d4d9f05086e24d12f44af05c65098ed99b1adffdd1536ded30f42',
     'tools/leak_sweep.allow': '8c8c8e4cc7c0fb5d2df158121cacc0aa3ece66fc8732c85a9c519a6c76e6fe7f',
     'tools/ar/r293_truthcheck.py': '3dfe000f1e2bc847cba56acfaceee515ff8d4bf7fd89603f2fa4b7c82ec54ef0',
-    'tools/ar/r318_reverify.py': 'a40f34711b85704b5e66f033c79b11dd73c81ceb1dfd2e2f73732393a94c7572',
+    'tools/ar/r318_reverify.py': '43ce33f861dc71dc240fc3723723b3fef7b3a04499f28a068773d567cc9e538e',
     'tools/ar/r319_form_census.py': '9f05c839888bc2c7880077310f295fc668361d961ec305f8e3b616746bbbc149',
     'tools/ar/r342_bank_digests.py': '34ffd31c7c9be0db5dc32d9d762701eef1fd2b5e17ccd31be50ca7234a4a08a4',
     'tools/ar/r346_guide_digests.py': '25af2e1c11b3e61963745647d1858b3684fd247c56a1c6936490d05d5790384e',

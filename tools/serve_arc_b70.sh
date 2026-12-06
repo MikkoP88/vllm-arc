@@ -623,6 +623,29 @@ if [ -n "${ARC_PLE_CACHE_GB:-}" ]; then
   P7_PLEC="${ARC_PLE_CACHE_GB}g"
 fi
 
+# r372 indexer-KV-dtype knob (P7.6): the compressed QSA indexer cache's
+# element dtype. Upstream recipe form (recipes.vllm.ai/Qwen/Qwen4-35B-A3B):
+# `--attention-config.indexer_kv_dtype fp8` -- the COMPRESSED cache only;
+# the raw key ring stays BF16 ALWAYS (the r371 form probe: FORM_PICK=
+# implicit, zero kernel edits -- the shipped store/scorer kernels carry
+# fp8 storage bit-exact). Our pinned base wheel carries no --attention-
+# config arg surface, so the same semantic rides the family-neutral env
+# pass-through (the ARC_PLE_CACHE_GB precedent): accepted values
+# auto/bfloat16 (the byte-identical donor default) and fp8/fp8_e4m3
+# (float8_e4m3fn storage; the wheel's own QSAStateBackend menu carries
+# the same four strings). Only the qwen4 QSA path reads the env
+# (indexer_qsa.py resolve); unset exports NO line and the bf16 default
+# stands byte-identical. The export rides the exec block
+# ($PLE_CACHE_EXPORT precedent); the resolved posture renders on the
+# ARC_SERVE_P7 idxdtype= field and the engine's own construction-time
+# record proves the resolved dtype in the worker voice (x2 ranks).
+IDX_DTYPE_EXPORT=""
+P7_IDXD=default
+if [ -n "${ARC_INDEXER_KV_DTYPE:-}" ]; then
+  IDX_DTYPE_EXPORT="export VLLM_QSA_INDEXER_KV_DTYPE=${ARC_INDEXER_KV_DTYPE};"
+  P7_IDXD="${ARC_INDEXER_KV_DTYPE}"
+fi
+
 XG_FLAG=""
 if [ "${VLLM_ARC_XG_COMPACT:-0}" = 1 ]; then
   XG_FLAG="--structured-outputs-config '{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}'"
@@ -835,6 +858,7 @@ ${ARC_FP8_CONT:+export ARC_FP8_CONT=${ARC_FP8_CONT};}
 # dense posture byte-identical.
 ${ARC_PLE_NVME:+export VLLM_PLE_NVME_DIR=/pleoffload;}
 $PLE_CACHE_EXPORT
+$IDX_DTYPE_EXPORT
 $LMC_ENV
 $GRAPH_ENV
 $QSA_TOPK_EXPORT
@@ -887,4 +911,4 @@ echo "ARC_SERVE_SKIN family=$ARC_FAMILY tmpl=${ARC_TEMPLATE:-<native>} rp=${ARC_
 # r368: the resolved PLE host-cache posture joins as the trailing
 # field (default = the donor 8 GB LRU budget; <N>g = the explicit
 # whole-table-cache budget).
-echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY compile=$P7_COMPILE topk=$P7_TOPK plecache=$P7_PLEC $(date +%H:%M:%S)"
+echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY compile=$P7_COMPILE topk=$P7_TOPK plecache=$P7_PLEC idxdtype=$P7_IDXD $(date +%H:%M:%S)"
