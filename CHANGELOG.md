@@ -12,7 +12,73 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
-## P7.6(c) — the MX-QSA research rung: the main-KV MX lane's every surface answered from RECORDED sources (the read-only wheel survey on the r372 image + the fork line map + the banked config — no engine bytes, no tool bytes; the quant-parity menu's remaining KV half scoped as a bounded delta set D1–D7, the lane ruled FEASIBLE) (r373) (2026-12-06)
+## P7.6(d) — the MX-QSA mxfp8 mechanism proof GREEN at the REAL geometry: the r373 D1–D7 delta set exercised mechanism-by-mechanism on the p74e image's INSTALLED bytes (the dense lane's certified layout/quant/store/v1+v2-decode live at D=256, 1 kv head/GPU, GQA 8:1, PAGE=1088 — the ENGINE's attention block size, not the dense lane's 64/128), the r375 edit decided as WIRING not kernel work, and BOTH next-rung formats (mxk8v4 the champion candidate, mxfp4 max capacity) already cycling bit-exact (r374) (2026-12-06)
+
+- **the question and the vehicle** — the r373 close-out's NEXT: the
+  mxfp8 mechanism proof, the fidelity format (simplest numerics, no
+  4-bit V decode), every mechanism exercised BEFORE any tree edit.
+  The r371 FORM-probe pattern over `vllm-arc:v0.30.0-b70-p74e`'s
+  INSTALLED bytes: a read-only 12-cell GPU probe (throwaway container,
+  no serve boot, no tree edit, no rebuild, the W14-discipline runner
+  with the EXIT-trap r262 restore, rig home `/root/build/logs/
+  r374_form_*/`), banked `results/2026-12-06-p76d-r374-mxqsa-form-green/`.
+- **the store is proven at the geometry (D2)** — the certified
+  `triton_mx_store` writes 2200 mapped rows over 1088-token pages
+  BIT-IDENTICALLY to the mx_quant reference pack at (4,1088,1,528),
+  with the 0xAA stale-buffer canary intact past the mapped rows and
+  the negative-slot guard holding (the P6.47 spec-corruption fix live
+  at the new geometry) — the fork store needs NO new kernel.
+- **the decode is proven at the geometry (D3)** — BOTH certified
+  decoders score within 1e-3 of the exact fp32 softmax reference at
+  GQA 8:1 over block-table-walked rows: v1 (bit-frozen) maxdelta
+  0.00077 at BLOCK_N=128 page=self(1088), v2 (split-KV serve default)
+  0.00081 at BLOCK_N=32 splits<=32.
+- **the spec injection is proven on our wheel (D4)** — the wheel's own
+  `FullAttentionSpec` consumes `state_content_bytes=528` VERBATIM into
+  the page byte math: 574,464 B/page vs the fp8 champion's 557,056,
+  ratio 1.03125 — the r373 survey's five-customize_spec-precedent
+  mechanism live on the pinned install.
+- **the installed gates are exactly the r373 record (D5)** — the menu
+  `['auto','bfloat16','fp8','fp8_e4m3']` (MX absent, the gate this rung
+  extends), the impl/owner tuples x2, and the IEXP_QSA_DENSE landmine
+  CONFIRMED on installed bytes: the dense fast path has NO cache-dtype
+  term (under MX uint8 slots it would read packed bytes as values) —
+  the r375 rung's FIRST correctness gate. The scale-free structure is
+  RECORDED (D6): mx_store/mx_decode signatures carry NO k_scale/
+  v_scale (the E8M0 scales travel in-slot; only sm_scale is lawful)
+  while the installed sparse call passes `k_scale=layer._k_scale` —
+  the structural contrast that forces the QSA-family fork path.
+- **both next-rung formats already cycle green (recorded)** — the FULL
+  mxk8v4 store+decode cycle at slot=400 and mxfp4 at slot=272 are
+  bit-exact with v1/v2 deltas <= 1e-3: the champion candidate's
+  mechanism (0.78125x bytes) and the 4-bit-V decode both work at the
+  geometry; the mxfp4 K-quality question stays for the P7.8 faces
+  (the probe/e2e sign-inversion law).
+- **the honest two-run record** — run 1 RED on four cells with ONE
+  root cause plus one arithmetic slip, both PROBE-HARNESS defects over
+  green mechanism cells: (a) `import vllm_gaudi.xpu.qwen4.qsa`
+  standalone reverses the qsa.py:92 -> model.py:89 -> qsa cycle and
+  dies on the partially initialized module (production always enters
+  via model first — the probe now imports model then binds qsa from
+  sys.modules; P6/P7 were the cascade); (b) P1's expected mxfp4
+  offsets carried vs=256 — the r373 research bank's OWN display slip
+  (findings_mxqsa.txt :34); the parametric truth is vs=264 = d +
+  n_groups, the slot TOTAL 272 B and every ratio were always right,
+  P8B's bit-exact 272-slot cycle proves the installed machinery
+  self-consistent, and the committed r373 bank is immutable — the
+  correction is recorded in the r374 bank, never by editing the old.
+  Fixed in the probe only, re-shipped, re-run GREEN in one cycle; both
+  probe bytes and both outputs banked.
+- **what this decides for r375** — the tree-edit rung is WIRING: the
+  QSA-family env-gated MX mode (the `VLLM_QSA_INDEXER_KV_DTYPE`
+  precedent, default byte-identical when unset, never a new registry
+  member): the menu entry, the IEXP_QSA_DENSE dense-path gate, the
+  spec publishing state_content_bytes when the mode is on, the
+  store/decode routed to mx_store/mx_decode WITHOUT the layer scales,
+  a set-gated ARC_* serve vehicle + the F6 census re-tell; the arc leg
+  gates on the construction-time MX record x2 ranks + the pool delta
+  (mxfp8 1.03125x — the FIDELITY format, the byte win is NOT the
+  claim) + the 3-prompt battery + the W14 restore.
 
 - **the question and the vehicle** — can the qwen4 hybrid's MAIN KV
   cache (the QSA layers' paged K/V, the pool the r370/r372 legs

@@ -1,0 +1,28 @@
+R374_PROBE_BEGIN
+INFO 12-06 18:56:17 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-06 18:56:17 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-06 18:56:17 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-06 18:56:17 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-06 18:56:18 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-06 18:56:18 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-06 18:56:18 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-06 18:56:18 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-06 18:56:18 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-06 18:56:18 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-06 18:56:18 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-06 18:56:18 [__init__.py:272] Platform plugin arc is activated
+INFO 12-06 18:56:18 [__init__.py:272] Platform plugin arc is activated
+INFO 12-06 18:56:27 [platform.py:385] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-06 18:56:29 [platform.py:385] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+R374_P0_ENV_OK torch=2.13.0+xpu triton=3.7.2 dev=Intel(R) Graphics [0xe223] D=256 HK=1 HQ=8 PAGE=1088 NG=8 shas[mx_layout=2ccb7f50fe6f4579 mx_quant=b432edf869094061 store=a26c69342aed71fa decode=ac82f0e5122420b8 qsa=7a413a3b0e60156f]
+R374_P1_LAYOUT_OK slots={'mxfp8': 528, 'mxk8v4': 400, 'mxfp4': 272} offsets={'mxfp8': {'k': 0, 'ks': 256, 'v': 264, 'vs': 520}, 'mxk8v4': {'k': 0, 'ks': 256, 'v': 264, 'vs': 392}, 'mxfp4': {'k': 0, 'ks': 128, 'v': 136, 'vs': 264}} fp8_champion=512 ratios_vs_fp8 mxfp8=1.03125 mxk8v4=0.78125 mxfp4=0.53125
+R374_P2_QUANT_OK max_rel_normal=0.058824 (bound 0.07) below_floor=0.9999 l2rel=0.027046 zero_row_ok=True sat_code=130 sat_byte=126 sat_val=3584.0 tiny_codes=99..100 code_census=113..127
+R374_P3_STORE_OK bit_match_vs_mx_quant_ref=True canary_0xAA_intact=True sentinel_guard_ok=True mapped_rows=2200 pool=(4,1088,1,528)
+R374_P4A_DECODE_V1_OK maxdelta_vs_ref=0.000770569 (bound 1e-3) BLOCK_N=128 warps=4 page=self(1088) gqa=8:1
+R374_P4B_DECODE_V2_OK maxdelta_vs_ref=0.000808716 (bound 1e-3) BLOCK_N=32 warps=4 stages=2 splits<=32 seq_lens=[2100, 1500, 700, 24]
+R374_P5_SPEC_OK state_content_bytes_consumed_verbatim=528 page_bytes mx=574464 k8v4=435200 f4=295936 vs fp8_champion=557056 ratio_vs_fp8=1.03125
+R374_P6_MENU_OK supported_kv_cache_dtypes=['auto', 'bfloat16', 'fp8', 'fp8_e4m3'] (MX absent -- the gate this rung extends) impl_owner_tuples=2 IEXP_QSA_DENSE_dtype_gate=False (the landmine, installed bytes) sparse_k_scale_passes=1
+R374_P7_SCALEFREE_OK mx_store_params=['keys', 'values', 'cache', 'tok_block', 'tok_pos'] mx_decode_params=['q', 'cache', 'block_tables', 'seq_lens', 'sm_scale', 'block_size', 'block_n', 'decoder', 'num_warps', 'num_stages', 'sliding_window'] (no scale parameters -- the E8M0 scales travel in-slot, the MX slot is self-describing) qsa_sparse_call_passes_layer_scales=1
+R374_P8A_EXT_MXKV4_OK bit_match=True v1_delta=0.000801086 v2_delta=0.000869751 slot=400
+R374_P8B_EXT_MXFP4_OK bit_match=True v1_delta=0.000585556 v2_delta=0.000591278 slot=272
+R374_FORM_VERDICT LAYOUT_OK=1 QUANT_OK=1 STORE_OK=1 CANARY_OK=1 GUARD_OK=1 DECODE_V1_OK=1 DECODE_V2_OK=1 SPEC_OK=1 MENU_OK=1 SCALEFREE_RECORDED=1 EXT_MXKV4_RECORDED=1 EXT_MXFP4_RECORDED=1 MECHANISM=triton-mx-store-decode-spec-at-qsa-geometry VERDICT=GREEN
