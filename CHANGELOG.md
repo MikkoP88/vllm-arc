@@ -12,6 +12,80 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.5 leg 1 — the PLE whole-table-cache serve knob GREEN: ARC_PLE_CACHE_GB + the plecache= posture field, the posture resolved, the front-end process proof, three generations through the champion eager posture, the RAM budget banked — and the honest instrument finding: the engine-side tier size UNRECORDED (the /proc environ channel is unfaithful for titled engine processes), the layer-voice r369 leg next (r368) (2026-12-06)
+
+- **the serve build (r368, PR #337)** — `ARC_PLE_CACHE_GB` joins the
+  serve script as a set-gated pass-through over the UNCHANGED p74c
+  image (the knob is runtime env: `PleCacheConfig.from_env` reads
+  `VLLM_PLE_CACHE_GB` at layer construction — no image ships, no
+  build runs). Unset emits no env line — the 8 GB donor default
+  byte-identical; family-neutral like `ARC_PLE_NVME` (only the qwen4
+  paged PLE path reads it). The staged int6 store is
+  15,360,344,064 B = exactly 3,750,084 whole 4 KiB pages (the scales
+  file 1,280,028,672 B reads DIRECT, outside the tier), so 15
+  (16,106,127,360 B = 3,932,160 pages) covers the ENTIRE table with
+  182,076 pages of headroom. The posture renders on a new trailing
+  `ARC_SERVE_P7` field — `plecache=default|<N>g` — greppable
+  pre-launch without disturbing the launch/knobs/skin line byte
+  layouts. The F6 census re-tells landed pre-emptively in the same
+  increment (the r364 drift pattern, no standing-instrument window):
+  the operator-readable census 55 → **56** (59 raw − 3 script-state
+  discards; `ARC_PLE_CACHE_GB` joins as a set-gated pass-through),
+  the `ARC_RPC` alias read moved `:742` → `:782` with the
+  serve-script growth — both re-told in `r318_reverify.py` (12/12 at
+  the 56 census) and `docs/envs.md` (the P7 quartet:
+  `ARC_TEXTONLY`/`ARC_COMPILE`-era trio + the new member).
+- **the leg (`R368_PLEFULLCACHE_VERDICT GREEN GATE_FAIL=0`,
+  2026-12-06T03:26:45Z)** — the r367 champion posture + the one
+  addition `ARC_PLE_CACHE_GB=15`: the posture RESOLVED (boot.txt
+  `ARC_SERVE_P7 textonly=1 compile=none topk=fused plecache=15g`),
+  the PLE store sizes exact, health-200 after an 11-minute boot,
+  identity qwen4-35b-a3b-fp8, 3x PROMPT_OK through the fused
+  selection (Paris 262 tok byte-identical to the r367 generation —
+  temp-0 cross-boot reproducibility; Fibonacci 198; noble-gases 300;
+  LP_NAN 0), the fused kernel re-proven live (the jit_monitor line at
+  serve.log:371), both envs.py warnings gated
+  (`VLLM_PLE_NVME_DIR` + `VLLM_PLE_CACHE_GB`), zero oom/kill and
+  zero kernel-fault dmesg lines, and the RAM budget banked (377 GB
+  total / 280 GB available before → 358 GB available after boot; the
+  15 GiB ceiling ~5 % of available, the tier demand-grown, never
+  pre-allocated). The W14 incumbent restored by the EXIT trap (rc=0,
+  HEALTH_OK 03:31:14Z + GEN_OK). The runner banks the serve-PROCESS
+  /proc environ capture — the knob-reached-the-process instrument.
+- **the instrument finding (the honest gap)** — the process capture
+  proves the FRONT-END: pid 13 carries all three exec-block exports
+  (`VLLM_PLE_CACHE_GB=15` + `IEXP_QSA_FUSED_TOPK=1` +
+  `VLLM_PLE_NVME_DIR=/pleoffload`), but the EngineCore's (pid 496)
+  listing shows only `VLLM_PLE_NVME_DIR`. That listing contradicts
+  both the fork semantics of this stack (no forced-spawn warning —
+  the default fork method held; a fork's env area is a byte-copy of
+  the parent's) and the banked r364 behavior (the same exec-block
+  export form `IEXP_QSA_FUSED_TOPK=0` GOVERNED the worker's selection
+  — the torch chain ran — so exports demonstrably reach the
+  workers). The cross-check on the live W14 incumbent (same vllm
+  v0.30 pin era) shows the `/proc/<pid>/environ` channel violating
+  faithful-record semantics in BOTH directions for py-setproctitle'd
+  engine processes (a child listing a var its parent's area lacks; a
+  worker listing a var that only ever existed as an in-parent
+  `putenv`). The channel is not a faithful record on this stack —
+  and `ple_nvme.py` has no construction-time log, so NO instrument
+  of this leg recorded the tier the layer actually resolved (the
+  demand-grown tier + a 3-prompt battery = no RAM delta
+  discriminates 15 GiB from the 8 GB default). The bank proves the
+  posture resolved + the front-end environ + the PLE construction
+  live in both workers + a green boot/battery/restore — the 15 GiB
+  whole-table claim at the ENGINE stays unproven and un-refuted; the
+  ARC_RPC no-op class is closed at the front-end process level only.
+- **r369 next** — the consumer's own voice: a construction-time INFO
+  in the PLE layer naming the resolved tier (`cache_pages`), shipped
+  via the r367 1-file overlay re-cut pattern, gated on the recorded
+  value (3,932,160 = 15 GiB of 4 KiB pages; the 8 GB default would
+  print 2,097,152). Every future boot then proves its own tier with
+  a boot line, the same way the skin/quant/compile/dtype/topk
+  posture lines already do. Banked
+  `results/2026-12-06-p75-r368-plefullcache-green/` (born-redacted
+  per `results/REDACTION-2026-12-06-p75.md`).
+
 ## P7.4b — the fused-topk kernel rung GREEN: the r365 differential names both defects, the r366 fix restructures the rank axis + adds the knockout barrier, the r366b oracle proves the fixed kernel bit-exact at prefill grid scale (the 3 residual mismatches = the benign tie-order class), and the r367 re-leg takes the FIXED kernel live in the engine — three real generations through the fused path, the perf backbone restored (r365–r367) (2026-12-06)
 
 - **r365** — the fused-kernel scale-differential probe

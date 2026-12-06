@@ -256,7 +256,52 @@ through it, zero logprob NaNs, zero kernel faults, the W14 incumbent
 restored healthy by the trap. The perf backbone the torch chain
 replaced is restored; the qwen38 lane's certified posture is
 byte-identical (the fused kernel remains the engine default there).
-The next rung is P7.5 (the PLE host-offload leg).
+**P7.5 leg 1 (the PLE whole-table cache) is GREEN at the serve
+layer** — the 20.5 GB qwen4 n-gram table serves PAGED through
+`PleNvmePager` with a bounded host LRU tier, and the staged int6
+store is 15,360,344,064 B = exactly 3,750,084 whole 4 KiB pages (the
+scales file 1,280,028,672 B reads direct, outside the tier), so
+`ARC_PLE_CACHE_GB=15` covers the ENTIRE table with 182,076 pages of
+headroom. The knob joined the serve script as a set-gated
+pass-through over the UNCHANGED p74c image (runtime env —
+`PleCacheConfig.from_env` reads `VLLM_PLE_CACHE_GB` at layer
+construction; no image ships, no build runs; unset = the 8 GB donor
+default byte-identical) with the `plecache=` posture field on the
+`ARC_SERVE_P7` line, and the F6 census re-tells landed pre-emptively
+in the same increment (the operator-readable census 55 → 56, the
+`ARC_RPC` alias pin moved :742 → :782 with the serve-script growth —
+`r318_reverify` 12/12 at the 56 census). The r368 leg
+(`R368_PLEFULLCACHE_VERDICT GREEN GATE_FAIL=0`, banked
+`results/2026-12-06-p75-r368-plefullcache-green/`) proved the
+posture RESOLVED (the pre-launch line `textonly=1 compile=none
+topk=fused plecache=15g`), the front-end serve process carrying
+`VLLM_PLE_CACHE_GB=15` + `IEXP_QSA_FUSED_TOPK=1` +
+`VLLM_PLE_NVME_DIR=/pleoffload` in its /proc environ, the PLE
+machinery constructed live in BOTH workers (the W8j staging-hook
+lines + the `ple_nvme.py:225` scales-read warnings in Worker_TP0/739
+and Worker_TP1/740), three coherent PROMPT_OK generations through
+the r367 champion posture (Paris byte-identical to the r367
+generation — temp-0 cross-boot reproducibility with the fused kernel
+live both times), and the RAM budget banked: 377 GB total / 280 GB
+available before the leg, 358 GB available after boot — the
+demand-grown tier's 15 GiB ceiling ~5 % of available, zero oom/kill
+dmesg lines. The leg's honest instrument finding: the
+`/proc/<pid>/environ` channel is NOT a faithful record for
+py-setproctitle'd engine processes on this stack (the EngineCore's
+listing contradicts both the fork semantics of this boot — no
+forced-spawn warning — and the banked r364 behavior where the same
+exec-block export form GOVERNED the worker's selection; the W14
+incumbent shows the same channel violating faithful-copy semantics
+in both directions), and `ple_nvme.py` has no construction-time log —
+so the engine-side tier size is UNRECORDED: the bank proves the
+posture resolved + the front-end environ + the PLE construction +
+a green boot/battery/restore, never a cache-growth number (the
+steady-state NVMe-read retirement is a P7.8 battery-scale
+measurement). r369 next — the consumer's own voice: a
+construction-time INFO in the PLE layer naming the resolved tier
+(`cache_pages`), shipped via the r367 1-file overlay re-cut pattern
+and gated on the recorded value (3,932,160 = 15 GiB of 4 KiB pages;
+the 8 GB default would print 2,097,152).
 
 ## Improvement-lane status
 
