@@ -11,6 +11,17 @@ inherited ``reshape_and_cache_flash`` quantizes at write with the layer's
 ``_k_scale``/``_v_scale`` buffers and the sparse kernel widens and descales
 each tile at read — the radiance fp8-KV posture ported to XPU. Compute inside
 the QSA kernels stays BF16; an fp16 model dtype casts at the owner boundary.
+
+r375 (P7.6(d)) adds the packed mxfp8 mode (``--kv-cache-dtype mxfp8`` — the
+same CLI surface the dense MX lane rides; the platform patches the
+CacheDType Literal at register time): ONE uint8 slot row per (token,
+kv-head) carries K + V E4M3 bytes with inline E8M0 group scales (mx_layout
+the byte-geometry source of truth).  The store routes to the dense lane's
+``triton_mx_store`` (bit-exact at this geometry, the r374 P3 proof) and the
+sparse kernel decodes every tile in place — NO per-layer scales anywhere
+(the scale-free law, the r374 P7 record).  Default cache dtypes stay
+byte-identical; mxk8v4/mxfp4 land at their own rungs (their decode legs are
+not wired yet — refusing them here is the honest gate).
 """
 
 from __future__ import annotations
@@ -35,6 +46,7 @@ from vllm.model_executor.layers.quantization import QuantizationConfig
 from vllm.model_executor.layers.rotary_embedding import get_rope
 from vllm.model_executor.models.qwen3_next import Qwen3NextAttention
 from vllm.platforms import current_platform
+from vllm.logger import logger
 from vllm.models.qwen4_exp.common.qsa_cache import QSAForwardMetadata
 from vllm.transformers_utils.configs.qwen4_exp import (
     Qwen4ExpTextConfig,
@@ -48,6 +60,20 @@ from vllm.utils.torch_utils import (
     kv_cache_dtype_str_to_dtype,
     weak_ref_tensor,
 )
+
+# r375 (P7.6(d)): the packed MX main-KV formats THIS family accepts —
+# mxfp8 lands at r375 (the fidelity format, every mechanism r374-proven);
+# mxk8v4 (the champion candidate) and mxfp4 (max capacity) join at their
+# own rungs once their decode legs are wired into the sparse kernel.
+# Selection rides --kv-cache-dtype (the dense MX lane's own surface — the
+# platform appends these strings to the wheel's CacheDType Literal at
+# register time, platform.py's P6.47 leg-B patch); the mode branches
+# INSIDE this existing backend, never a new registry member (the r373
+# 5d routing law).  The construction-time record (owner __init__, once
+# per worker process — the indexer_qsa.py:221 latch idiom) proves the
+# resolved posture in the engine's voice x2 ranks at TP2.
+QSA_MX_KV_DTYPES = ("mxfp8",)
+_mx_kv_dtype_recorded = False
 
 try:
     # W8c-2 (historical): the QSA transaction had to run as an eager break
@@ -117,6 +143,12 @@ class Qwen4ExpQSAFlashAttentionBackend(FlashAttentionBackend):
         "bfloat16",
         "fp8",
         "fp8_e4m3",
+        # r375 (P7.6(d)): the packed mxfp8 main-KV mode — the QSA
+        # family's own MX branch (the dense MX backend is NOT this
+        # model's vehicle; the hybrid pins THIS backend per layer, so
+        # the menu extension here is what lets the selector accept the
+        # MX string for the qwen4 lane).
+        "mxfp8",
     ]
 
     @staticmethod
@@ -153,6 +185,10 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
     # W10 dense fast path: latched off for the process after the first
     # uncompiled-shape RuntimeError from the native flash wrapper.
     _dense_dead: bool = False
+    # r375 (P7.6(d)): the packed mxfp8 main-KV mode flag — derived from
+    # the cache dtype string at construction (both construction paths go
+    # through __init__), so every forward can branch on it.
+    mx_m8: bool = False
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
@@ -162,10 +198,20 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
             raise NotImplementedError(
                 "Qwen4Exp QSA does not support decode context parallelism"
             )
-        if self.kv_cache_dtype not in ("auto", "bfloat16", "fp8", "fp8_e4m3"):
-            raise NotImplementedError(
-                "Qwen4Exp QSA requires a BF16 or FP8-E4M3 main KV cache"
-            )
+        if self.kv_cache_dtype in QSA_MX_KV_DTYPES:
+            # r375 (P7.6(d)): the mxfp8 packed main-KV mode — the read
+            # routes the ONE uint8 pool view through the sparse kernel's
+            # inline E8M0 decode (scale-free); the dense fast path and
+            # the fp8 widen are MX-gated OFF (the IEXP_QSA_DENSE
+            # landmine, the r373 5b record — this rung's FIRST
+            # correctness gate).
+            self.mx_m8 = True
+        else:
+            self.mx_m8 = False
+            if self.kv_cache_dtype not in ("auto", "bfloat16", "fp8", "fp8_e4m3"):
+                raise NotImplementedError(
+                    "Qwen4Exp QSA requires a BF16 or FP8-E4M3 main KV cache"
+                )
         self.supports_quant_query_input = False
 
     def forward_qsa(
@@ -199,6 +245,45 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
             raise RuntimeError("QSA owner did not provide its top-k buffer")
         logical_indices = topk_buffer[:num_tokens]
         token_to_req = token_to_req[:num_tokens]
+        if self.mx_m8:
+            # r375 (P7.6(d)): the mxfp8 packed main-KV read.  ONE uint8
+            # pool view serves K and V: the pool binds HND
+            # [pages, Hk, tokens, slot] and the kernels walk NHD — the
+            # same transpose(1, 2) the bf16/fp8 path applies before its
+            # split, minus the split (each slot row carries K, its E8M0
+            # group scales, V, and V's scales; the kernel derives the V
+            # byte offsets from the mx_layout geometry).  No descale
+            # buffers: the E8M0 group scales travel in-slot (the
+            # scale-free law, the r374 P7 record).
+            # canonicalize_singleton_dim_strides is deliberately skipped:
+            # the Hk axis is arithmetically dead in the kernel
+            # (kv_head == 0 at every legal TP split for this model), and
+            # a stride fix-up that materialized a copy on a cache view
+            # would be a correctness hazard, not a convenience.
+            if query.dtype == torch.float16:
+                query = query.to(torch.bfloat16)
+            if query.dtype != torch.bfloat16:
+                raise NotImplementedError("Qwen4Exp QSA computes in BF16")
+            pool = kv_cache.transpose(1, 2)
+            if pool.dtype != torch.uint8:
+                raise NotImplementedError(
+                    "Qwen4Exp QSA mxfp8 main KV cache must bind a uint8 pool"
+                )
+            from .ops.qsa import qsa_sparse_paged_attention
+
+            qsa_sparse_paged_attention(
+                query[:num_tokens],
+                pool,
+                pool,
+                logical_indices,
+                attn_metadata.block_table,
+                token_to_req,
+                output[:num_tokens],
+                k_scale=None,
+                v_scale=None,
+                mx_m8=True,
+            )
+            return output
         key_cache, value_cache = kv_cache.transpose(1, 2).split(self.head_size, dim=-1)
         key_cache = canonicalize_singleton_dim_strides(key_cache)
         value_cache = canonicalize_singleton_dim_strides(value_cache)
@@ -244,6 +329,12 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
         # split-K kernel).  Any other uncompiled shape raises during
         # host-side config lookup, which latches a permanent fallback to
         # the sparse kernel (server never dies on this route).
+        # MX main-KV (r375, P7.6(d)): NEVER taken under the mxfp8 mode —
+        # flash_attn_varlen has no packed-slot cache-dtype term and would
+        # read MX bytes as values (the r373 5b landmine).  The query/
+        # output bf16 conditions below cannot see the cache dtype; the
+        # mode's early return above makes this block unreachable under
+        # MX — the rung's FIRST correctness gate.
         if (
             os.environ.get("IEXP_QSA_DENSE", "0") == "1"
             and not Qwen4ExpQSAFlashAttentionImpl._dense_dead
@@ -318,7 +409,17 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
         # to 1.0 until a scale sidecar loads).
         if model_config.dtype not in (torch.bfloat16, torch.float16):
             raise NotImplementedError("Qwen4Exp QSA runs in BF16 or FP16")
-        if cache_config.cache_dtype not in ("auto", "bfloat16", "fp8", "fp8_e4m3"):
+        if cache_config.cache_dtype not in (
+            "auto",
+            "bfloat16",
+            "fp8",
+            "fp8_e4m3",
+            # r375 (P7.6(d)): the packed mxfp8 main-KV mode joins the
+            # accepted set here too (all three menu sites extend, the
+            # r373 D5 record); the other MX formats raise this gate
+            # until their decode legs land at their own rungs.
+            *QSA_MX_KV_DTYPES,
+        ):
             raise NotImplementedError(
                 "Qwen4Exp QSA requires a BF16 or FP8-E4M3 main KV cache"
             )
@@ -399,9 +500,37 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
         self.layer_name = f"{prefix}.attn"
         self.attn_type = AttentionType.DECODER
         self.kv_cache_dtype = cache_config.cache_dtype
-        self.kv_cache_torch_dtype = kv_cache_dtype_str_to_dtype(
-            self.kv_cache_dtype, model_config
-        )
+        if self.kv_cache_dtype in QSA_MX_KV_DTYPES:
+            # r375 (P7.6(d)): the packed mxfp8 main-KV mode.  The pool is
+            # ONE uint8 slot row per (token, kv-head) — K + V E4M3 bytes
+            # with inline E8M0 group scales; slot bytes DERIVED from the
+            # parametric source (mx_layout), never a transcribed
+            # constant (the r374 P1 display-slip law).  The wheel's
+            # kv_cache_dtype_str_to_dtype cannot parse the packed
+            # formats (the dense MX lane bypasses it the same way): the
+            # storage dtype is uint8 and the geometry is mx_layout's.
+            from vllm_gaudi.xpu.patches.mx_kv.mx_layout import slot_bytes
+
+            self.mx_m8 = True
+            self.mx_slot_bytes = slot_bytes(self.head_dim, self.kv_cache_dtype)
+            self.kv_cache_torch_dtype = torch.uint8
+            global _mx_kv_dtype_recorded
+            if not _mx_kv_dtype_recorded:
+                _mx_kv_dtype_recorded = True
+                logger.info(
+                    "QSA main-KV cache: format=%s slot_bytes=%d "
+                    "page_bytes=%d source=cache_dtype",
+                    self.kv_cache_dtype,
+                    self.mx_slot_bytes,
+                    cache_config.block_size
+                    * self.num_kv_heads
+                    * self.mx_slot_bytes,
+                )
+        else:
+            self.mx_m8 = False
+            self.kv_cache_torch_dtype = kv_cache_dtype_str_to_dtype(
+                self.kv_cache_dtype, model_config
+            )
         # uint8 is 0.30's raw-code storage for the fp8 modes (the true fp8
         # dtype only appears via "fp8_inc"); both mean E4M3 codes here.
         if self.kv_cache_torch_dtype not in (
@@ -457,6 +586,21 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
         return self.attn_backend
 
     def get_kv_cache_spec(self, vllm_config: VllmConfig) -> KVCacheSpec:
+        if self.mx_m8:
+            # r375 (P7.6(d)): the packed mxfp8 pool — the wheel's own
+            # state_content_bytes mechanism (the r374 P5 form, consumed
+            # verbatim into the page byte math; the group-merge paths
+            # carry the field through unchanged, the r373 4a record, so
+            # the hybrid's full-attention group leader publishes it into
+            # allocation).
+            return FullAttentionSpec(
+                block_size=vllm_config.cache_config.block_size,
+                num_kv_heads=self.num_kv_heads,
+                head_size=self.head_dim,
+                head_size_v=self.head_dim,
+                dtype=torch.uint8,
+                state_content_bytes=self.mx_slot_bytes,
+            )
         return FullAttentionSpec(
             block_size=vllm_config.cache_config.block_size,
             num_kv_heads=self.num_kv_heads,
@@ -503,13 +647,41 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
         ):
             raise RuntimeError("QSA indexer returned an invalid selection shape")
         impl = cast(Qwen4ExpQSAFlashAttentionImpl, self.impl)
-        impl.do_kv_cache_update(
-            self,
-            key,
-            value,
-            self.kv_cache,
-            main_metadata.slot_mapping,
-        )
+        if self.mx_m8:
+            # r375 (P7.6(d)): the mxfp8 store — the dense lane's
+            # triton_mx_store at the QSA geometry (the r374 P3 proof:
+            # bit-exact vs the mx_quant reference pack at this exact pool
+            # shape).  The inherited C++ reshape_and_cache_flash writes
+            # dtype-strided K/V with per-layer fp8 scales and cannot
+            # produce MX-packed bytes (the r373 4c record), so the MX
+            # mode routes here; negative slots are skipped INSIDE the
+            # kernel (the P6.47 guard, proven live at this geometry).
+            # The pool binds HND [pages, Hk, tokens, slot]; mx_store
+            # walks NHD [pages, tokens, Hk, slot] — the same
+            # transpose(1, 2) the read path applies.  Pure device
+            # arithmetic (the dense _store_kv form): graph-safe.
+            from vllm_gaudi.xpu.patches.mx_kv.triton_mx_store import mx_store
+
+            pool = self.kv_cache.transpose(1, 2)
+            block_size = pool.shape[1]
+            slot_mapping = main_metadata.slot_mapping
+            tok_block = torch.div(slot_mapping, block_size, rounding_mode="floor")
+            tok_pos = slot_mapping - tok_block * block_size
+            mx_store(
+                key,
+                value,
+                pool,
+                tok_block.to(torch.int32),
+                tok_pos.to(torch.int32),
+            )
+        else:
+            impl.do_kv_cache_update(
+                self,
+                key,
+                value,
+                self.kv_cache,
+                main_metadata.slot_mapping,
+            )
         impl.forward_qsa(
             self,
             query,
