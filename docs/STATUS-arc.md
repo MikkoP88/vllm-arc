@@ -419,7 +419,37 @@ the raw cache with no dtype gate — the rung's first correctness
 gate). The lane is FEASIBLE with the bounded delta set D1-D7
 (findings_mxqsa.txt). The survey's three first-pass module-path
 misses are banked verbatim with their corrections.
-NEXT: the MX KV rungs (r374 the mxfp8 mechanism proof -> mxk8v4
+The P7.6(d) MX-QSA mxfp8 mechanism proof is GREEN (r374, bank
+`results/2026-12-06-p76d-r374-mxqsa-form-green/`): every r373
+mechanism exercised on the p74e image's INSTALLED bytes at the
+REAL geometry — D=256, 1 kv head/GPU, GQA 8:1, PAGE=1088 (the
+engine's attention block size): the certified triton_mx_store
+bit-identical to the mx_quant reference over 2200 rows with the
+stale-buffer canary + the negative-slot guard holding (D2), BOTH
+certified decoders within 1e-3 of the exact fp32 reference (D3),
+the wheel's own FullAttentionSpec consuming state_content_bytes
+=528 verbatim into the page math, 574,464 vs 557,056 B/page (D4),
+the installed gates exactly as surveyed — the menu without MX, the
+IEXP_QSA_DENSE dense path with NO dtype term (the landmine, the
+r375 first correctness gate), the sparse call passing layer scales
+(D5) — and the scale-free structure recorded: mx_store/mx_decode
+take NO k_scale/v_scale, the E8M0 scales travel in-slot (D6). BOTH
+next-rung formats already cycle bit-exact at the geometry: mxk8v4
+slot 400 (the champion candidate) and mxfp4 slot 272 (max capacity,
+the K-quality question stays for the P7.8 faces). The honest
+two-run record: run 1 RED on two probe-harness defects over green
+mechanism cells — the standalone qsa import reversing the
+qsa->model->qsa cycle (production enters via model first), and P1's
+expected mxfp4 offsets carrying the r373 bank's own display slip
+(vs=256; the parametric truth vs=264, the 272 B total always
+right, the correction banked in r374 — the r373 bank immutable).
+The r375 edit is decided as WIRING, not kernel work: the
+QSA-family env-gated MX mode (menu entry + the dense-path gate +
+the spec field + the store/decode routing WITHOUT layer scales),
+a set-gated ARC_* serve vehicle, gates on the construction-time
+MX record x2 ranks + the pool delta (mxfp8 1.03125x — the
+fidelity format) + the 3-prompt battery.
+NEXT: the MX KV tree-edit rungs (r375 the mxfp8 wiring -> mxk8v4
 the champion candidate -> mxfp4 max capacity), then P7.6b
 online-quant parity, then P7.7 MTP k=3.
 

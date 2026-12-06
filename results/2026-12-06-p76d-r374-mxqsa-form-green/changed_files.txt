@@ -1,0 +1,37 @@
+r374 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+?? results/.../
+?? tools/ar/r374_mxqsa_form_probe.py
+?? tools/ar/r374_mxqsa_form_run.sh
+?? tools/ar/r374_mxqsa_form_ship.sh
+
+-- diffstat vs HEAD:
+ tools/ar/r347_history_digests.py  |  7 ++--
+ tools/ar/r348_gate_wiring.py      |  6 ++--
+ 11 files changed, 112 insertions(+), 11 deletions(-)
+
+-- bank contents (names + sizes):
+       997  SHA256SUMS
+     10503  VERDICT.md
+      1059  changed_files.txt
+      9604  findings_p76d.txt
+        71  input_md5_run1.txt
+        71  input_md5_run2.txt
+     23089  instruments.txt
+      2013  launch_run1.log
+      3097  launch_run2.log
+      4468  probe_run1.out
+      3776  probe_run2.out
+       360  w14_restore_run1.log
+       360  w14_restore_run2.log

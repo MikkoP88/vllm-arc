@@ -1,0 +1,54 @@
+R374_PROBE_BEGIN
+INFO 12-06 18:48:42 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-06 18:48:42 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-06 18:48:42 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-06 18:48:42 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-06 18:48:43 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-06 18:48:43 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-06 18:48:43 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-06 18:48:43 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-06 18:48:43 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-06 18:48:43 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-06 18:48:43 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-06 18:48:43 [__init__.py:272] Platform plugin arc is activated
+INFO 12-06 18:48:43 [__init__.py:272] Platform plugin arc is activated
+INFO 12-06 18:48:51 [platform.py:385] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-06 18:48:53 [platform.py:385] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+Traceback (most recent call last):
+  File "/probe.py", line 126, in <module>
+    import vllm_gaudi.xpu.qwen4.qsa as qsa_mod
+  File "/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/qsa.py", line 92, in <module>
+    from . import model
+  File "/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/model.py", line 89, in <module>
+    from .qsa import Qwen4ExpQSAAttention
+ImportError: cannot import name 'Qwen4ExpQSAAttention' from partially initialized module 'vllm_gaudi.xpu.qwen4.qsa' (most likely due to a circular import) (/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/qsa.py)
+R374_P0_ENV_FAIL
+Traceback (most recent call last):
+  File "/probe.py", line 150, in <module>
+    assert off[FMT_F4] == {"k": 0, "ks": 128, "v": 136, "vs": 256}, off[FMT_F4]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'k': 0, 'ks': 128, 'v': 136, 'vs': 264}
+R374_P1_LAYOUT_FAIL
+R374_P2_QUANT_OK max_rel_normal=0.058824 (bound 0.07) below_floor=0.9999 l2rel=0.027046 zero_row_ok=True sat_code=130 sat_byte=126 sat_val=3584.0 tiny_codes=99..100 code_census=113..127
+R374_P3_STORE_OK bit_match_vs_mx_quant_ref=True canary_0xAA_intact=True sentinel_guard_ok=True mapped_rows=2200 pool=(4,1088,1,528)
+R374_P4A_DECODE_V1_OK maxdelta_vs_ref=0.000770569 (bound 1e-3) BLOCK_N=128 warps=4 page=self(1088) gqa=8:1
+R374_P4B_DECODE_V2_OK maxdelta_vs_ref=0.000808716 (bound 1e-3) BLOCK_N=32 warps=4 stages=2 splits<=32 seq_lens=[2100, 1500, 700, 24]
+R374_P5_SPEC_OK state_content_bytes_consumed_verbatim=528 page_bytes mx=574464 k8v4=435200 f4=295936 vs fp8_champion=557056 ratio_vs_fp8=1.03125
+Traceback (most recent call last):
+  File "/probe.py", line 390, in <module>
+    from vllm_gaudi.xpu.qwen4.qsa import Qwen4ExpQSAFlashAttentionBackend
+  File "/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/qsa.py", line 92, in <module>
+    from . import model
+  File "/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/model.py", line 89, in <module>
+    from .qsa import Qwen4ExpQSAAttention
+ImportError: cannot import name 'Qwen4ExpQSAAttention' from partially initialized module 'vllm_gaudi.xpu.qwen4.qsa' (most likely due to a circular import) (/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/qsa.py)
+R374_P6_MENU_FAIL
+Traceback (most recent call last):
+R374_P7_SCALEFREE_FAIL
+  File "/probe.py", line 423, in <module>
+    with open(qsa_mod.__file__, encoding="utf-8") as fh:
+              ^^^^^^^
+NameError: name 'qsa_mod' is not defined. Did you mean: 'sha_mod'?
+R374_P8A_EXT_MXKV4_OK bit_match=True v1_delta=0.000801086 v2_delta=0.000869751 slot=400
+R374_P8B_EXT_MXFP4_OK bit_match=True v1_delta=0.000585556 v2_delta=0.000591278 slot=272
+R374_FORM_VERDICT LAYOUT_OK=0 QUANT_OK=1 STORE_OK=1 CANARY_OK=1 GUARD_OK=1 DECODE_V1_OK=1 DECODE_V2_OK=1 SPEC_OK=1 MENU_OK=0 SCALEFREE_RECORDED=0 EXT_MXKV4_RECORDED=1 EXT_MXFP4_RECORDED=1 MECHANISM=triton-mx-store-decode-spec-at-qsa-geometry VERDICT=RED

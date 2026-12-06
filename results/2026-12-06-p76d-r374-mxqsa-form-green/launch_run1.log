@@ -1,0 +1,25 @@
+R374_RUNNER_BEGIN 2026-12-06T18:48:28Z evidence=/root/build/logs/r374_form_20261206_184828
+7321d0045726da1aeaabfaaf811c5453  /root/build/r374_mxqsa_form_probe.py
+radiance-test
+R374_W14_STOPPED 18:48:40Z
+R374_PROBE_BEGIN
+R374_P0_ENV_FAIL
+R374_P1_LAYOUT_FAIL
+R374_P2_QUANT_OK max_rel_normal=0.058824 (bound 0.07) below_floor=0.9999 l2rel=0.027046 zero_row_ok=True sat_code=130 sat_byte=126 sat_val=3584.0 tiny_codes=99..100 code_census=113..127
+R374_P3_STORE_OK bit_match_vs_mx_quant_ref=True canary_0xAA_intact=True sentinel_guard_ok=True mapped_rows=2200 pool=(4,1088,1,528)
+R374_P4A_DECODE_V1_OK maxdelta_vs_ref=0.000770569 (bound 1e-3) BLOCK_N=128 warps=4 page=self(1088) gqa=8:1
+R374_P4B_DECODE_V2_OK maxdelta_vs_ref=0.000808716 (bound 1e-3) BLOCK_N=32 warps=4 stages=2 splits<=32 seq_lens=[2100, 1500, 700, 24]
+R374_P5_SPEC_OK state_content_bytes_consumed_verbatim=528 page_bytes mx=574464 k8v4=435200 f4=295936 vs fp8_champion=557056 ratio_vs_fp8=1.03125
+R374_P6_MENU_FAIL
+R374_P7_SCALEFREE_FAIL
+R374_P8A_EXT_MXKV4_OK bit_match=True v1_delta=0.000801086 v2_delta=0.000869751 slot=400
+R374_P8B_EXT_MXFP4_OK bit_match=True v1_delta=0.000585556 v2_delta=0.000591278 slot=272
+R374_FORM_VERDICT LAYOUT_OK=0 QUANT_OK=1 STORE_OK=1 CANARY_OK=1 GUARD_OK=1 DECODE_V1_OK=1 DECODE_V2_OK=1 SPEC_OK=1 MENU_OK=0 SCALEFREE_RECORDED=0 EXT_MXKV4_RECORDED=1 EXT_MXFP4_RECORDED=1 MECHANISM=triton-mx-store-decode-spec-at-qsa-geometry VERDICT=RED
+R374_FORM_PROBE_RC=1 evidence=/root/build/logs/r374_form_20261206_184828/probe.out
+R374_FORM_RUNNER_VERDICT RED (probe rc=1 -- the FAIL lines carry the cell outcomes)
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-06T18:50:12Z log=/root/build/logs/w14_restore_20261206_185006/w14_serve_only.out
+W14_HEALTH_OK 2026-12-06T18:54:33Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261206_185006
+W14_RESTORE rc=0 2026-12-06T18:54:39Z log=/root/build/logs/r374_form_20261206_184828/w14_restore.log
