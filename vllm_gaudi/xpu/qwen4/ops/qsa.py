@@ -540,6 +540,7 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
     BLOCK_M: tl.constexpr,
     BLOCK_N: tl.constexpr,
     FP8_CACHE: tl.constexpr,
+    MX_M8: tl.constexpr,
 ) -> None:
     row = tl.program_id(0)
     kv_head = tl.program_id(1) % NUM_KV_HEADS
@@ -601,27 +602,86 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
         valid &= (physical_page >= 0) & (physical_page < num_cache_blocks)
         # physical_page * block stride can overflow int32 for large caches.
         safe_page = tl.maximum(physical_page, 0).to(tl.int64)
-        keys = tl.load(
-            k_cache_ptr
-            + safe_page[None, :] * stride_k_block
-            + page_offset[None, :] * stride_k_token
-            + kv_head * stride_k_head
-            + dim_offsets[:, None],
-            mask=valid[None, :],
-            other=0.0,
-        )
-        values = tl.load(
-            v_cache_ptr
-            + safe_page[:, None] * stride_v_block
-            + page_offset[:, None] * stride_v_token
-            + kv_head * stride_v_head
-            + dim_offsets[None, :],
-            mask=valid[:, None],
-            other=0.0,
-        )
-        if FP8_CACHE:
-            keys = (keys.to(tl.float32) * k_descale).to(tl.bfloat16)
-            values = (values.to(tl.float32) * v_descale).to(tl.bfloat16)
+        if MX_M8:
+            # r375 (P7.6(d)): the mxfp8 packed main-KV slot — one uint8 row
+            # per (token, kv-head) laid out [K e4m3 x D][Ks x D/32][V e4m3 x
+            # D][Vs x D/32] (mx_layout the single source of truth).  K and V
+            # ride ONE pool: the launcher passes the same cache view for
+            # both pointers and the V base offsets are derived here.  The
+            # E8M0 group scales travel in-slot (32-element groups, the
+            # r374-proven decode: bitcast e4m3 -> f32 widen -> x
+            # exp2(code - 127) -> bf16), so there is no descale read at
+            # all — the scale-free law (r374 P7); the dots below stay
+            # bf16 exactly like the FP8_CACHE path (the 1e-3-band
+            # reference, r374 probe_run2.out P4A/P4B).
+            k_slot = (
+                k_cache_ptr
+                + safe_page[None, :] * stride_k_block
+                + page_offset[None, :] * stride_k_token
+                + kv_head * stride_k_head
+            )
+            k_raw = tl.load(
+                k_slot + dim_offsets[:, None],
+                mask=valid[None, :],
+                other=0,
+            )
+            k_sc = tl.load(
+                k_slot + HEAD_DIM + dim_offsets[:, None] // 32,
+                mask=valid[None, :],
+                other=0,
+            )
+            keys = (
+                k_raw.to(tl.float8e4nv, bitcast=True).to(tl.float32)
+                * tl.exp2(k_sc.to(tl.float32) - 127.0)
+            ).to(tl.bfloat16)
+            v_slot = (
+                v_cache_ptr
+                + safe_page[:, None] * stride_v_block
+                + page_offset[:, None] * stride_v_token
+                + kv_head * stride_v_head
+            )
+            v_raw = tl.load(
+                v_slot
+                + HEAD_DIM
+                + HEAD_DIM // 32
+                + dim_offsets[None, :],
+                mask=valid[:, None],
+                other=0,
+            )
+            v_sc = tl.load(
+                v_slot
+                + 2 * HEAD_DIM
+                + HEAD_DIM // 32
+                + dim_offsets[None, :] // 32,
+                mask=valid[:, None],
+                other=0,
+            )
+            values = (
+                v_raw.to(tl.float8e4nv, bitcast=True).to(tl.float32)
+                * tl.exp2(v_sc.to(tl.float32) - 127.0)
+            ).to(tl.bfloat16)
+        else:
+            keys = tl.load(
+                k_cache_ptr
+                + safe_page[None, :] * stride_k_block
+                + page_offset[None, :] * stride_k_token
+                + kv_head * stride_k_head
+                + dim_offsets[:, None],
+                mask=valid[None, :],
+                other=0.0,
+            )
+            values = tl.load(
+                v_cache_ptr
+                + safe_page[:, None] * stride_v_block
+                + page_offset[:, None] * stride_v_token
+                + kv_head * stride_v_head
+                + dim_offsets[None, :],
+                mask=valid[:, None],
+                other=0.0,
+            )
+            if FP8_CACHE:
+                keys = (keys.to(tl.float32) * k_descale).to(tl.bfloat16)
+                values = (values.to(tl.float32) * v_descale).to(tl.bfloat16)
         scores = tl.dot(query, keys)
         # Scaling scores avoids re-quantizing a scaled query to BF16.
         scores *= softmax_scale_log2
@@ -1187,6 +1247,7 @@ def qsa_sparse_paged_attention(
     out: torch.Tensor | None = None,
     k_scale: torch.Tensor | None = None,
     v_scale: torch.Tensor | None = None,
+    mx_m8: bool = False,
 ) -> torch.Tensor:
     """Run sparse GQA directly over paged K/V caches.
 
@@ -1195,6 +1256,12 @@ def qsa_sparse_paged_attention(
     tile to bf16 before the dots; ``k_scale``/``v_scale`` are the layer's
     float32 scalar buffers). The query and output are always bf16-precision —
     an fp16 model dtype casts on the way in.
+
+    ``mx_m8=True`` is the r375 mxfp8 packed posture (P7.6(d)): ONE uint8
+    pool view is passed for BOTH ``k_cache`` and ``v_cache`` — each slot row
+    carries K + V e4m3 bytes plus inline E8M0 group scales (mx_layout the
+    byte-geometry source of truth), the kernel decodes every tile in place,
+    and ``k_scale``/``v_scale`` must be None (the scale-free law).
     """
 
     if not (q.is_cuda or q.is_xpu) or not HAS_TRITON:
@@ -1209,18 +1276,44 @@ def qsa_sparse_paged_attention(
         raise ValueError("QSA sparse attention cache and block table must be nonempty")
     if logical_indices.shape[1] <= 0:
         raise ValueError("QSA sparse attention requires a positive selection width")
-    if q.shape[2] != k_cache.shape[3] or q.shape[1] % k_cache.shape[2]:
-        raise ValueError("QSA sparse attention requires valid grouped-query heads")
     head_dim = q.shape[2]
     assert head_dim >= 16 and (head_dim & (head_dim - 1)) == 0
     assert q.dtype == torch.bfloat16
     assert k_cache.dtype == v_cache.dtype
     fp8_cache = k_cache.dtype == torch.float8_e4m3fn
-    assert fp8_cache or k_cache.dtype == torch.bfloat16
-    if fp8_cache:
-        if k_scale is None or v_scale is None:
-            raise ValueError("QSA fp8 KV cache requires k_scale and v_scale")
-        assert k_scale.device == k_cache.device and v_scale.device == k_cache.device
+    if mx_m8:
+        # r375 (P7.6(d)): the mxfp8 packed pool — ONE uint8 view for BOTH
+        # k_cache and v_cache, each (token, kv-head) slot row laid out per
+        # mx_layout, so the last pool axis is mx_layout.slot_bytes(D,
+        # "mxfp8") rather than the head dim.  uint8 is a legal QSA cache
+        # dtype ONLY in this mode, and the E8M0 group scales travel
+        # in-slot: k_scale/v_scale must be None (the scale-free law, the
+        # r374 P7 record).  slot_bytes derived from the parametric source,
+        # never a transcribed constant (the r374 P1 display-slip law).
+        from vllm_gaudi.xpu.patches.mx_kv.mx_layout import slot_bytes
+
+        assert k_cache.dtype == torch.uint8
+        if k_scale is not None or v_scale is not None:
+            raise ValueError(
+                "QSA mxfp8 KV cache is scale-free: pass no k_scale/v_scale")
+        if k_cache.shape[3] != slot_bytes(head_dim, "mxfp8"):
+            raise ValueError("QSA mxfp8 pool slot bytes do not match head dim")
+        if q.shape[1] % k_cache.shape[2]:
+            raise ValueError(
+                "QSA sparse attention requires valid grouped-query heads")
+    else:
+        if q.shape[2] != k_cache.shape[3] or q.shape[1] % k_cache.shape[2]:
+            raise ValueError(
+                "QSA sparse attention requires valid grouped-query heads")
+        assert fp8_cache or k_cache.dtype == torch.bfloat16
+        if fp8_cache:
+            if k_scale is None or v_scale is None:
+                raise ValueError(
+                    "QSA fp8 KV cache requires k_scale and v_scale")
+            assert (
+                k_scale.device == k_cache.device
+                and v_scale.device == k_cache.device
+            )
     assert logical_indices.dtype == block_table.dtype == torch.int32
     assert token_to_req.dtype == torch.int32
     assert q.device == k_cache.device == v_cache.device
@@ -1402,6 +1495,7 @@ def qsa_sparse_paged_attention(
         BLOCK_M=block_m,
         BLOCK_N=block_n,
         FP8_CACHE=fp8_cache,
+        MX_M8=mx_m8,
         num_warps=partial_warps,
         num_stages=partial_stages,
     )

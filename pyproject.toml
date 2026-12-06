@@ -72,7 +72,30 @@ extend-exclude = [
     # never edited, the lmcint class. A future fork-owned EDIT of a ported
     # file re-faces that file under ruff (drop it here, fix the donor
     # idioms inside) -- the exclusion covers verbatim-donor bytes only.
-    "vllm_gaudi/xpu/qwen4/**",
+    # vllm-arc (r375, P7.6(d)): r375 fork-edits qsa.py + ops/qsa.py (the
+    # mxfp8 packed main-KV wiring), so those two RE-FACE ruff and are
+    # dropped below; the other 16 files stay verbatim-donor, now
+    # ENUMERATED -- ruff's extend-exclude ignores "!" re-inclusion (proven
+    # locally), so the old blanket "qwen4/**" cannot express "all but
+    # two". Each future fork edit of a ported file gets the same
+    # one-line treatment (drop its entry here, fix or per-file-declare
+    # the donor idioms below).
+    "vllm_gaudi/xpu/qwen4/__init__.py",
+    "vllm_gaudi/xpu/qwen4/draft_quant.py",
+    "vllm_gaudi/xpu/qwen4/expert_offload.py",
+    "vllm_gaudi/xpu/qwen4/hyperconnection.py",
+    "vllm_gaudi/xpu/qwen4/indexer_qsa.py",
+    "vllm_gaudi/xpu/qwen4/low_latency_gemm.py",
+    "vllm_gaudi/xpu/qwen4/model.py",
+    "vllm_gaudi/xpu/qwen4/model_state.py",
+    "vllm_gaudi/xpu/qwen4/mtp.py",
+    "vllm_gaudi/xpu/qwen4/offload/__init__.py",
+    "vllm_gaudi/xpu/qwen4/offload/int6_table.py",
+    "vllm_gaudi/xpu/qwen4/offload/ple_nvme.py",
+    "vllm_gaudi/xpu/qwen4/ops/__init__.py",
+    "vllm_gaudi/xpu/qwen4/ops/hc.py",
+    "vllm_gaudi/xpu/qwen4/ple_layer.py",
+    "vllm_gaudi/xpu/qwen4/telemetry.py",
 ]
 line-length = 120
 
@@ -144,6 +167,16 @@ ignore = [
 # single-line tuples by design (the frozen bytes are the law's payload,
 # the r342/r346/r347 precedent).
 "tools/ar/r348_gate_wiring.py" = ["E501"]
+# vllm-arc (r375, P7.6(d)): the re-faced qwen4 backend carries the donor
+# import-order idiom -- six module-level imports deliberately follow the
+# W8c eager-break try/except and the trace counter (provenance bytes:
+# "from . import model" sits after the vllm imports for the
+# circular-import chain, qsa.py:118 -- re-ordering breaks it, the r374
+# circular-import law). ops/qsa.py needs no entry (fully clean at
+# landing); the E402 declaration covers donor structure only, so any
+# NEW violation class from a fork edit still fails the repo face (the
+# r278 never-restyle law).
+"vllm_gaudi/xpu/qwen4/qsa.py" = ["E402"]
 
 [tool.mypy]
 plugins = ['pydantic.mypy']
