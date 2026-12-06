@@ -256,6 +256,31 @@ through it, zero logprob NaNs, zero kernel faults, the W14 incumbent
 restored healthy by the trap. The perf backbone the torch chain
 replaced is restored; the qwen38 lane's certified posture is
 byte-identical (the fused kernel remains the engine default there).
+**P7.6 (the KV/indexer dtype leg) is GREEN — the fp8 KV champion
+posture gated by its OWN recorded values (r370), the bf16 comparison
+MEASURED (FIT at 292,022 tokens, the capacity ratio 1.86x), and the
+lane's dtype decisions recorded under the owner's three directives of
+the day: nvfp4 CLOSED unconditionally (the fork + the Intel GPUs
+cannot support it — the Xe3 re-open clause recorded), the
+quant-PARITY menu as the lane's mandate (fp8/mxfp8/mxfp4/mxk8v4 on
+BOTH online quant and KV-cache quant, the qwen3.8-class menu), and the
+AMD MI350X expert-scoped pattern planned as the P7.6b vehicle** —
+cell A proves the live-since-r367 fp8 posture on the engine's own
+lines: the `kvdtype=fp8_e4m3` KNOBS echo, the EngineCore
+`kv_cache_dtype=fp8_e4m3` config echo, the cache.py quantize-at-write
+store line, the GDN-side state axis (mamba fp16 ssm cache + the 1088
+align lines), and the pool 543,162 tokens / 2.07x — the r369 baseline
+byte-stable. Cell B (`ARC_KVDTYPE=auto`, the ONE dtype axis changed)
+FIT at 292,022 tokens / 1.11x with the discriminator clean
+(`kv_cache_dtype=auto` echo + ZERO fp8 store lines) and the battery
+GREEN — both temp-0 streams banked (diverge on all 3 prompts, same
+semantic answers; identity cross-dtype is not a claim, the r369 law).
+The parity vehicle is IN-TRUNK from the qwen3.8 lane (`mx_kv/`, the
+mxfp4_w4a16/mxfp8_w8a16 patches, the platform CacheDType extension)
+— the qwen4 work is the QSA backend menu + the sparse-kernel MX
+decode-at-read; the wheel recon proves the AMD pattern's config
+surface EXISTS in the pinned wheel (the `linear`/`moe` keys, the
+mxfp4/mxfp8 online shorthands, the `fused_moe.oracle.mxfp4` entry).
 **P7.5 (the PLE whole-table cache) is GREEN end-to-end — the
 whole-table posture resolved at the serve layer (r368) and PROVEN at
 the engine by the layer's own recorded voice (r369)** — the 20.5 GB
@@ -329,7 +354,14 @@ byte-identical across the p74c→p74d change (the log-only overlay
 changed no math), Paris and noble-gases diverge at temp-0 in the
 argmax tie-sensitivity class (the r366b tie-order law — cross-IMAGE
 identity is not a gate and not claimed; the r367↔r368 byte-identity
-proof stays same-image-scoped). NEXT: P7.6 — the qwen4 KV-dtype lane.
+proof stays same-image-scoped). The P7.6 lane record (r370, bank
+`results/2026-12-06-p76-r370-kvdtype-green/`): the fp8 gates on
+recorded values, the bf16 FIT measurement (1.86x), the nvfp4
+owner-close with its Xe3 clause, the parity-menu vehicle recon, and
+the AMD-pattern P7.6b plan (the `{"moe":"mxfp4"}` expert-scoped lane
+over the staged FP8 checkpoint). NEXT: the P7.6 follow-on rungs — the
+fp8 QSA indexer lane, the MX KV lanes, then P7.6b online-quant parity,
+then P7.7 MTP k=3.
 
 ## Improvement-lane status
 
