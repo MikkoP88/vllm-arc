@@ -12,6 +12,81 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.6(a) — the fp8-QSA-indexer FORM probe GREEN on recorded values: the shipped production kernels already carry the lane bit-exact — the store kernel's Triton implicit conversion (bf16 rows into an fp8 cache, bit-identical to the torch reference) and the MQA scorer over fp8 storage (logits bit-identical to the widened-bf16 reference, the full select chain 64/64) — so the r372 tree edit is construction-site + plumbing only, ZERO kernel edits; the wheel's own QSAStateBackend menu carries the fp8 permission on OUR pin; and the cert-cut precondition WIDENED by owner directive to ALL certified models (r371) (2026-12-06)
+
+- **the form leg (r371, READ-ONLY over the p74d image's INSTALLED
+  bytes — no tree edit, no rebuild, no serve; the fast-cycle law:
+  probe first, edit second, one arc leg)** — the 8-cell probe
+  (`tools/ar/r371_fp8qsa_form_probe.py`) answers the rung's one
+  question from recorded values: **FORM_PICK=implicit**. P2: the
+  shipped `_store_qsa_rows_kernel` writes bf16 rows into an fp8
+  cache **bit-identically to the torch reference cast** (Triton's
+  implicit `tl.store` conversion — the zero-diff store form; the
+  explicit one-line fallback is NOT bit-identical on this build,
+  banked FAIL, never the lane form). P5: the shipped
+  `_qsa_mqa_paged_kernel` over the fp8 compressed cache is
+  **bit-identical to the widened-bf16 reference** (logits AND
+  visible-block counts; recorded maxdelta 0.00000000 — the kernel
+  widens loads to f32 before the dots, and every e4m3 value is
+  exact in bf16). P6: the full production select chain (the fused
+  topk included) agrees **64/64 rows, set_agreement 1.0000**. P4:
+  saturation consistent (byte 126 = the e4m3 ceiling 448, no
+  inf/nan leakage). P1: the reference quantizer within the e4m3
+  half-ulp bound on the normal range (max_rel 0.058824 < 0.07; the
+  1.25% below-floor fraction is the subnormal flush by design).
+  P7: **our pinned wheel's**
+  `QSAStateBackend.supported_kv_cache_dtypes` carries
+  `fp8`/`fp8_e4m3` — the upstream comment's own "optional e4m3
+  compressed indexer cache" permission, verified on the p74d
+  install, never a donor's. P0: the installed indexer carries
+  exactly the **two** `dtype=torch.bfloat16` hardcodes (the raw
+  ring :137 — which STAYS bf16, the raw-ring law — and the
+  compressed cache :146, the r372 edit site).
+- **the honest two-run record** — run 1 (probe md5 `377764cd…`)
+  composed a vacuous RED from three PROBE-HARNESS defects while
+  the kernel cells were green all along: P1's unclamped rel bound
+  (the e4m3 subnormal flush reads as rel 1.0 on CORRECT
+  quantization), P3's byte-flattened bf16 compare, P6's row-mask
+  indexing (an IndexError that zeroed the PROVEN read_ok in the
+  shared try). The audit-then-fix cycle (P1 normal-range bound,
+  P3 element-granularity, P6 per-row, P5 nan-guard) re-shipped
+  (probe md5 `a6758c63…`) and re-ran GREEN in one cycle — both
+  probe bytes + both outputs banked, both ships FORM-pin REFUSALS
+  recorded (the docstring literal duplication + the runner's
+  guard-count pin, the r363b byte-form law holding), both legs
+  under the EXIT-trap W14 restore (rc=0, HEALTH_OK + GEN_OK).
+- **the cert-cut precondition WIDENED (owner directive
+  2026-12-06, recorded in law 11 + the plan + memory mid-leg)** —
+  "validate ALL certificated models like qwen3.8 and gemma": a cut
+  now gates EVERY certified model's lanes, each EXPLICITLY
+  enumerated in the gate log, never a subset — the qwen3.8-27b
+  battery + the gemma lanes (m8g/m4g/mkg + base gates) + lmc +
+  every lane any prior certificate validated; the qwen4 legs join
+  the set the moment their certificate lands (P7.9). The next cert
+  gate script (the r301 pattern, cut fresh per certificate)
+  implements the widened enumeration.
+- **what r372 now is (the edit leg, next — the fp8-indexer half of
+  the P7.6 KV-dtype lane the r370 close-out recorded, applied to the
+  compressed side cache only)** —
+  `vllm_gaudi/xpu/qwen4/indexer_qsa.py`: the compressed-cache
+  construction dtype env-derived (`auto`/bf16 default,
+  `fp8_e4m3` opt-in via the family-neutral serve knob, the
+  ARC_PLE_CACHE_GB pass-through precedent), the raw ring BF16
+  ALWAYS, plus the layer-voice construction record (the r369
+  ple_nvme.py precedent — every future boot proves its own
+  side-cache dtype in the engine's own voice, x2 worker ranks);
+  `tools/serve_arc_b70.sh` gains the set-gated knob + the posture
+  field + the F6 census re-tell; the arc leg gates the recorded
+  dtype line + the small pool delta (the compressed cache is ~2%
+  of per-token KV — recorded, never promised) + the battery.
+- **the tools** — `tools/ar/r371_fp8qsa_form_probe.py` (the
+  8-cell form probe) + `tools/ar/r371_fp8qsa_form_run.sh` (the
+  W14-disciplined runner) + `tools/ar/r371_fp8qsa_form_ship.sh`
+  (the 14-pin FORM-pinned md5 ship pair). Bank:
+  `results/2026-12-06-p76a-r371-fp8qsa-form-green/` (13 files,
+  born-clean — the pull-time literal sweep found ZERO host
+  addresses, no redaction note owed).
+
 ## P7.6 — the KV-dtype rung GREEN: the fp8 KV posture gated by its OWN recorded-value gates (the EngineCore echo, the cache.py store line, the mamba state + align lines, the 543,162-token pool — the r369 baseline byte-stable), the bf16 comparison cell FIT at 292,022 tokens (the capacity ratio 1.86x MEASURED, both temp-0 streams banked), and the lane's dtype decisions recorded under the three owner directives of the day — nvfp4 CLOSED unconditionally (the fork + the Intel GPUs cannot support it; the Xe3 re-open clause recorded), the quant-PARITY menu now the lane's mandate (fp8/mxfp8/mxfp4/mxk8v4 on BOTH online quant and KV-cache quant), and the AMD MI350X expert-scoped pattern planned as the P7.6b vehicle (r370) (2026-12-06)
 
 - **the A/B leg (r370, no rebuild — the p74d champion + the unchanged

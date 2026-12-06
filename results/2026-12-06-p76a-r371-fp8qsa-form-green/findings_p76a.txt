@@ -1,0 +1,94 @@
+# findings_p76a.txt — the P7.6(a) fp8-QSA-indexer FORM record (r371 bank)
+# The leg: results/2026-12-06-p76a-r371-fp8qsa-form-green (GREEN 2026-12-06T09:38Z)
+# The owner's cert-precondition widening directive landed mid-increment
+# (2026-12-06) and is recorded here + in the CHANGELOG row: the cut gates
+# EVERY certified model's lanes, never a subset.
+
+== 1. THE FORM DECISION — implicit, zero kernel edits ==
+The fp8 QSA indexer lane (plan P7.6(a): the recipe's model-native
+`indexer_kv_dtype fp8`, compressed cache only, the raw ring BF16
+always) needs NO kernel change on this stack. Recorded proof, both on
+the p74d image's INSTALLED production bytes (ops sha fcfcf4fb2b00db52):
+- STORE (P2): the shipped _store_qsa_rows_kernel storing bf16 rows
+  into an fp8 cache is bit-identical to the torch reference cast —
+  Triton's implicit tl.store conversion carries the quantize; the
+  zero-diff form. The EXPLICIT fallback (one dtype-generic
+  values.to line) is NOT bit-identical on this build (P3 FAIL, banked
+  honest) and is therefore NOT the lane form.
+- READ (P5): the shipped _qsa_mqa_paged_kernel over the fp8 compressed
+  cache produces bit-identical logits AND bit-identical visible-block
+  counts vs a bf16 cache holding the widened fp8 values (recorded
+  maxdelta 0.00000000; the kernel widens loads to f32 before the dots,
+  and every e4m3 value is exact in bf16 — fp8 storage is transparent).
+- SELECT (P6): the full production chain (the mqa scorer + the fused
+  topk expand, IEXP_QSA_FUSED_TOPK=1 class) agrees 64/64 rows,
+  set_agreement 1.0000, identical q.
+- SATURATION (P4): consistent — torch and implicit both store byte 126
+  (the e4m3 ceiling 448) for an out-of-range 1000.0; no inf/nan
+  leakage; no clamp requirement named by the record.
+- TORCHCAST (P1): the reference quantizer's normal-range bound holds —
+  max_rel 0.058824 < 0.07 (e4m3 half-ulp 2^-4 + bf16 noise); the
+  below-floor fraction (1.25%) is the subnormal flush BY DESIGN, bound
+  separately after the run-1 lesson.
+
+== 2. THE WHEEL MENU — the upstream permission on OUR pin ==
+The pinned wheel's vllm.models.qwen4_exp.common.qsa_cache
+QSAStateBackend.supported_kv_cache_dtypes = ['auto', 'bfloat16',
+'fp8', 'fp8_e4m3'] — the fp8 entries are the upstream class comment's
+own "optional e4m3 compressed indexer cache" permission, now verified
+on the p74d install (P7). No donor carries the fp8 construction
+(radiance + iexperimental both hardcode BOTH side caches BF16 — the
+radiance law); the r372 edit is the fork's own lane, upstream-sanctioned.
+
+== 3. THE EDIT TARGETS, proven by count (P0) ==
+The installed indexer_qsa.py (sha f85bf745cd50afd2) carries exactly TWO
+`dtype=torch.bfloat16` hardcodes — the raw_key_cache (:137) and the
+compressed_key_cache (:146) constructions. The r372 edit: :146 becomes
+env-derived (auto/bf16 default, fp8_e4m3 opt-in via the family-neutral
+serve knob), :137 STAYS bf16 (the raw ring law), plus the layer-voice
+construction record (the r369 ple_nvme.py precedent — every future boot
+proves its own side-cache dtype in the engine's own voice, x2 worker
+ranks).
+
+== 4. THE CAPACITY ARITHMETIC — recorded, never promised ==
+The compressed cache is ~2% of the per-token KV pool at the qwen4
+geometry (budget 2048, kv_heads 1, head_dim 128, compress 4 — the plan's
+own arithmetic). The fp8 indexer therefore buys a SMALL pool delta,
+not a capacity step; the rung's value is the RECIPE-NATIVE posture (the
+model was QAT-trained with an fp8 indexer cache — the recipe's own
+`--attention-config.indexer_kv_dtype fp8`) and the parity-menu progress
+(owner directive 2026-12-06). The r372 leg RECORDS the pool delta from
+the engine's own line; no gain is promised.
+
+== 5. THE PROBE-HARNESS AUDIT — the honest two-run record ==
+Run 1 (probe 377764cd…) printed the kernel cells green but three
+harness defects composed a vacuous RED: P1's unclamped rel bound
+(e4m3 subnormal flush = rel 1.0 on CORRECT quantization), P3's
+byte-flattened bf16 compare (shape mismatch), P6's row-mask indexing
+(IndexError; the shared try then zeroed the PROVEN read_ok). Fixed
+(P1 normal-range bound + below-floor record; P3 element-granularity;
+P6 per-row; P5 nan-guard), re-shipped (a6758c63…), re-run GREEN in one
+cycle. THE LAW REINFORCED: a probe that fails on its own math must be
+audited cell-by-cell BEFORE any conclusion about the TARGET (the
+ref-harness bug audit law) — here the audit SAVED the lane conclusion
+twice: the kernel form was green all along, and the RED was the probe.
+
+== 6. THE SHIP-PIN RECORD ==
+Two REFUSED ships (the r363b FORM pins): the docstring literal
+duplication ('cache_ptr.dtype.element_ty' x2 want x1 — the executing
+line must be the only literal) and the runner's 'timeout 600' guard
+named x3 (the pin corrected to the real count). Both refusals are the
+byte-form law working: a drifted count = not the designed leg.
+
+== 7. THE LADDER FORWARD ==
+r371 (this leg, the FORM closed GREEN) -> r372 the tree-edit leg
+(indexer_qsa.py + the serve knob + the arc leg with the construction-
+time dtype record gates) -> the MX KV lanes (mxfp4/mxk8v4/mxfp8: the
+QSA backend menu + the sparse kernel's MX decode-at-read + the store
+wiring) -> P7.6b online-quant parity (the AMD '{"moe":"mxfp4"}'
+expert-scoped pattern over the staged FP8 checkpoint) -> P7.7 MTP k=3.
+The qwen4 P7.9 certificate rides the WIDENED cert-cut precondition
+(owner directive 2026-12-06, this increment): EVERY certified model's
+lanes green — the qwen3.8-27b battery + the gemma lanes (m8g/m4g/mkg +
+base gates) + lmc + every lane any prior certificate validated + the
+qwen4 legs, each explicitly enumerated in the gate log.
