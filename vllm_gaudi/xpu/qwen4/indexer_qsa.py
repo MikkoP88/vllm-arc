@@ -1,13 +1,22 @@
 # PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
 # vllm_gaudi/models/qwen4_exp/xpu/indexer_qsa.py (LF-native bytes kept; donor read-only
 # per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
-# Rewrites: none.
+# Rewrites: r372 (P7.6, 2026-12-06) makes the compressed cache's element dtype
+# env-derived (VLLM_QSA_INDEXER_KV_DTYPE; the upstream recipe's
+# --attention-config.indexer_kv_dtype semantic — the pinned base wheel carries no
+# --attention-config arg surface, so the family-neutral serve knob carries it; the
+# r371 form-probe decision: fp8/fp8_e4m3 opt-in, auto/bfloat16 the byte-identical
+# default, the raw key ring BF16 ALWAYS, FORM_PICK=implicit with zero kernel edits)
+# and adds the construction-time dtype record (one logger.info per worker process,
+# the r369 ple_nvme.py layer-voice precedent — vllm's own logger object so worker
+# constructions land formatted). Everything else verbatim from the port.
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 """Qwen4Exp weight-free QSA indexer."""
 
 from __future__ import annotations
 
+import os
 from typing import cast
 
 import torch
@@ -15,6 +24,7 @@ from torch import nn
 
 from vllm.config import VllmConfig
 from vllm.forward_context import get_forward_context
+from vllm.logger import logger
 from vllm.model_executor.layers.layernorm import GemmaRMSNorm
 from vllm.model_executor.layers.linear import ReplicatedLinear
 from vllm.model_executor.layers.quantization import QuantizationConfig
@@ -28,6 +38,52 @@ from vllm.models.qwen4_exp.common.qsa_cache import (
 from vllm.transformers_utils.configs.qwen4_exp import (
     Qwen4ExpTextConfig,
 )
+
+# r372 (P7.6): the compressed QSA indexer cache's element dtype, resolved from
+# VLLM_QSA_INDEXER_KV_DTYPE — the upstream recipe's `--attention-config
+# .indexer_kv_dtype fp8` semantic (recipes.vllm.ai/Qwen/Qwen4-35B-A3B; the
+# compressed cache only). Our pinned base wheel carries no --attention-config
+# arg surface, so the family-neutral serve knob (tools/serve_arc_b70.sh
+# ARC_INDEXER_KV_DTYPE, the ARC_PLE_CACHE_GB pass-through precedent) exports
+# this env. Accepted strings mirror the wheel's own QSAStateBackend menu
+# (auto/bfloat16/fp8/fp8_e4m3); unset/empty = BF16, the byte-identical donor
+# behavior. The raw key ring is BF16 ALWAYS — only the compressed cache
+# follows the knob (the r371 form probe: FORM_PICK=implicit, zero kernel
+# edits — the shipped store/scorer kernels carry fp8 storage bit-exact).
+_INDEXER_KV_DTYPE_MENU = {
+    "auto": torch.bfloat16,
+    "bfloat16": torch.bfloat16,
+    "fp8": torch.float8_e4m3fn,
+    "fp8_e4m3": torch.float8_e4m3fn,
+}
+
+# One construction-time record per worker process (the r369 ple_nvme.py
+# precedent: the layer's own voice is the engine-side proof of the posture
+# it resolved; INFO rides vllm's own logger object so the worker-process
+# record lands formatted — a __name__-scoped logger drops INFO in workers).
+_indexer_kv_dtype_recorded = False
+
+
+def resolve_indexer_kv_dtype() -> tuple[torch.dtype, str]:
+    """Resolve the compressed cache dtype from VLLM_QSA_INDEXER_KV_DTYPE.
+
+    Returns the resolved dtype and the recorded source string (the raw
+    knob value, or "auto" when unset/empty). An unknown value raises
+    loudly at construction — never a silent bf16 fallback (the telemetry
+    law: one capture point per failure mode).
+    """
+    raw = os.environ.get("VLLM_QSA_INDEXER_KV_DTYPE", "").strip()
+    if not raw:
+        raw = "auto"
+    key = raw.lower()
+    if key not in _INDEXER_KV_DTYPE_MENU:
+        valid = "/".join(_INDEXER_KV_DTYPE_MENU)
+        raise ValueError(
+            f"VLLM_QSA_INDEXER_KV_DTYPE={raw!r} is not one of {valid}; "
+            "unset it for the BF16 default. The knob governs the "
+            "compressed cache only; the raw key ring is BF16 always."
+        )
+    return _INDEXER_KV_DTYPE_MENU[key], raw
 
 
 
@@ -132,6 +188,14 @@ class QSAIndexer(nn.Module):
 
         cache_config = vllm_config.cache_config
         cache_prefix = f"{prefix}." if prefix else ""
+        # r372: the raw key ring is BF16 ALWAYS; only the compressed cache
+        # follows VLLM_QSA_INDEXER_KV_DTYPE (the r371 form-probe decision —
+        # bf16 default byte-identical, fp8_e4m3 opt-in with zero kernel
+        # edits: the shipped store writes bf16 rows into fp8 storage
+        # bit-exact via Triton's implicit tl.store conversion, and the
+        # shipped scorer widens fp8 loads before its dots).
+        compressed_kv_dtype, compressed_kv_source = resolve_indexer_kv_dtype()
+        self.compressed_kv_dtype = compressed_kv_dtype
         self.raw_key_cache = QSAKeyStateCache(
             head_size=self.index_head_dim,
             dtype=torch.bfloat16,
@@ -143,12 +207,23 @@ class QSAIndexer(nn.Module):
         )
         self.compressed_key_cache = QSACompressedKeyCache(
             head_size=self.index_head_dim,
-            dtype=torch.bfloat16,
+            dtype=compressed_kv_dtype,
             compress_ratio=self.compress_ratio,
             prefix=f"{cache_prefix}compressed_key_cache",
             cache_config=cache_config,
             vllm_config=vllm_config,
         )
+        # The construction-time record (one per worker process — TP2 boots
+        # print it x2): the engine's own voice proving the side-cache dtype
+        # this process actually resolved. The boot gate greps this line.
+        global _indexer_kv_dtype_recorded
+        if not _indexer_kv_dtype_recorded:
+            _indexer_kv_dtype_recorded = True
+            logger.info(
+                "QSA indexer cache: raw_key=bfloat16 compressed=%s source=%s",
+                str(compressed_kv_dtype).replace("torch.", ""),
+                compressed_kv_source,
+            )
 
     @property
     def output_width(self) -> int:

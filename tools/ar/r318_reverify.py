@@ -150,24 +150,27 @@ ok("5 envs.md claims 17 live vars (wrap-aware)",
 # discard class; the alias read moved :494 -> :742 with the
 # r358-r364 serve-script growth; re-told at r368 -- ARC_PLE_CACHE_GB
 # joined as a set-gated pass-through 55 -> 56 and the alias read moved
-# :742 -> :782 with the r368 serve-script growth)
+# :742 -> :782 with the r368 serve-script growth; re-told at r372 --
+# ARC_INDEXER_KV_DTYPE joined as a set-gated pass-through 56 -> 57
+# and the alias read moved :782 -> :805 with the r372 serve-script
+# growth)
 sv = rd("tools/serve_arc_b70.sh")
 reads = set()
 for m2 in re.finditer(r"\$\{\s*(ARC_[A-Z0-9_]+)", sv):
     reads.add(m2.group(1))
 for m2 in re.finditer(r"\$\b(ARC_[A-Z0-9_]+)\b", sv):
     reads.add(m2.group(1))
-reads.add("ARC_RPC")  # the nested fallback at :782 (loose regex may miss it)
+reads.add("ARC_RPC")  # the nested fallback at :805 (loose regex may miss it)
 for internal in ("ARC_FAMILY", "ARC_QUANT_WAS_SET", "ARC_DTYPE_WAS_SET"):
     reads.discard(internal)  # script-derived state, never operator-passed
-ok("6 operator-readable re-count is 56", len(reads) == 56, str(len(reads)))
-ok("6 envs.md claims 56 operator-readable", "56 operator-readable" in em)
+ok("6 operator-readable re-count is 57", len(reads) == 57, str(len(reads)))
+ok("6 envs.md claims 57 operator-readable", "57 operator-readable" in em)
 ok("6 envs.md names the ARC_RPC alias fallback (wrap-aware)",
-   re.search(r"`ARC_RPC` legacy-alias fallback at `:782`", em_flat) is not None
+   re.search(r"`ARC_RPC` legacy-alias fallback at `:805`", em_flat) is not None
    and "ARC_RPC_TIMEOUT" in em_flat)
-ln782 = lines("tools/serve_arc_b70.sh")[781]
-ok("6 serve_arc_b70.sh:782 holds the alias read",
-   "ARC_RPC" in ln782 and "ARC_RPC_TIMEOUT" in ln782, ln782.strip())
+ln805 = lines("tools/serve_arc_b70.sh")[804]
+ok("6 serve_arc_b70.sh:805 holds the alias read",
+   "ARC_RPC" in ln805 and "ARC_RPC_TIMEOUT" in ln805, ln805.strip())
 
 # ---- F7: CONFIGURATION knob row
 ca = rd("docs/CONFIGURATION-arc.md")
