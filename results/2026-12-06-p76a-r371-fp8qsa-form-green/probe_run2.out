@@ -1,0 +1,26 @@
+R371_PROBE_BEGIN
+R371_P0_ENV_OK torch=2.13.0+xpu triton=3.7.2 dev=Intel(R) Graphics [0xe223] ops_sha=fcfcf4fb2b00db52 idx_sha=f85bf745cd50afd2 idx_dtype_hardcodes=2
+INFO 12-06 09:38:16 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-06 09:38:16 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-06 09:38:16 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-06 09:38:16 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-06 09:38:17 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-06 09:38:17 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-06 09:38:17 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-06 09:38:17 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-06 09:38:17 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-06 09:38:17 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-06 09:38:17 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-06 09:38:17 [__init__.py:272] Platform plugin arc is activated
+INFO 12-06 09:38:17 [__init__.py:272] Platform plugin arc is activated
+R371_P0_LOAD_OK (the installed production ops module)
+R371_P1_TORCHCAST_OK max_rel_normal=0.058824 below_floor=0.0125 exact_frac=0.0621 (bound 0.07)
+R371_P2_IMPLICIT_OK bit_match_vs_torch_ref=True
+R371_P3_EXPLICIT_FAIL fp8_bit=False fp8_sentinel=True bf16_bit=False bf16_sentinel=True
+R371_P4_SATURATION_RECORDED torch=[126, 126, 126, 126] implicit=[126, 126, 126, 126] explicit=skipped
+R371_P5_READ_OK logits_bit_identical=True visible_bit_identical=True maxdelta_recorded=0.00000000
+R371_P6_SELECT_OK agree_rows=64/64 set_agreement=1.0000 (the fp8-vs-widened-bf16 selected sets; identical q)
+INFO 12-06 09:38:43 [platform.py:385] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-06 09:38:45 [platform.py:385] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+R371_P7_WHEELMENU_OK supported_kv_cache_dtypes=['auto', 'bfloat16', 'fp8', 'fp8_e4m3'] fp8_e4m3_present=1
+R371_FORM_VERDICT IMPLICIT_OK=1 EXPLICIT_OK=0 READ_OK=1 TORCHCAST_OK=1 SELECT_AGREE=1.0000 LOGITS_MAXDELTA=0.00000000 WHEEL_FP8_MENU=1 FORM_PICK=implicit VERDICT=GREEN

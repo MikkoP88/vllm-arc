@@ -359,9 +359,21 @@ proof stays same-image-scoped). The P7.6 lane record (r370, bank
 recorded values, the bf16 FIT measurement (1.86x), the nvfp4
 owner-close with its Xe3 clause, the parity-menu vehicle recon, and
 the AMD-pattern P7.6b plan (the `{"moe":"mxfp4"}` expert-scoped lane
-over the staged FP8 checkpoint). NEXT: the P7.6 follow-on rungs — the
-fp8 QSA indexer lane, the MX KV lanes, then P7.6b online-quant parity,
-then P7.7 MTP k=3.
+over the staged FP8 checkpoint). The P7.6(a) FORM probe (r371, bank
+`results/2026-12-06-p76a-r371-fp8qsa-form-green/`): the fp8 QSA
+indexer lane needs ZERO kernel edits — the shipped store kernel's
+Triton implicit conversion is bit-exact bf16→fp8 (P2), the shipped MQA
+scorer is bit-identical over fp8 storage with the full select chain
+64/64 (P5/P6), the wheel's own QSAStateBackend menu carries the fp8
+permission on our pin (P7), and the installed indexer's two dtype
+hardcodes are the proven r372 edit sites (P0) — the edit leg is
+construction-site + plumbing (the compressed cache env-derived, the
+raw ring BF16 always, the layer-voice dtype record), with the
+cert-cut precondition WIDENED by owner directive the same increment
+(validate ALL certified models — qwen3.8 battery + gemma lanes + lmc
++ every prior-cert lane, each explicitly enumerated in the gate log).
+NEXT: r372 the fp8-indexer tree-edit leg, the MX KV lanes, then P7.6b
+online-quant parity, then P7.7 MTP k=3.
 
 ## Improvement-lane status
 

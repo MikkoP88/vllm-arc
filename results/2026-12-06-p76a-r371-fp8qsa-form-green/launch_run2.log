@@ -1,0 +1,23 @@
+R371_RUNNER_BEGIN 2026-12-06T09:38:01Z evidence=/root/build/logs/r371_form_20261206_093801
+a6758c630a898a4c741992c0329e6c59  /root/build/r371_fp8qsa_form_probe.py
+radiance-test
+R371_W14_STOPPED 09:38:13Z
+R371_PROBE_BEGIN
+R371_P0_ENV_OK torch=2.13.0+xpu triton=3.7.2 dev=Intel(R) Graphics [0xe223] ops_sha=fcfcf4fb2b00db52 idx_sha=f85bf745cd50afd2 idx_dtype_hardcodes=2
+R371_P0_LOAD_OK (the installed production ops module)
+R371_P1_TORCHCAST_OK max_rel_normal=0.058824 below_floor=0.0125 exact_frac=0.0621 (bound 0.07)
+R371_P2_IMPLICIT_OK bit_match_vs_torch_ref=True
+R371_P3_EXPLICIT_FAIL fp8_bit=False fp8_sentinel=True bf16_bit=False bf16_sentinel=True
+R371_P4_SATURATION_RECORDED torch=[126, 126, 126, 126] implicit=[126, 126, 126, 126] explicit=skipped
+R371_P5_READ_OK logits_bit_identical=True visible_bit_identical=True maxdelta_recorded=0.00000000
+R371_P6_SELECT_OK agree_rows=64/64 set_agreement=1.0000 (the fp8-vs-widened-bf16 selected sets; identical q)
+R371_P7_WHEELMENU_OK supported_kv_cache_dtypes=['auto', 'bfloat16', 'fp8', 'fp8_e4m3'] fp8_e4m3_present=1
+R371_FORM_VERDICT IMPLICIT_OK=1 EXPLICIT_OK=0 READ_OK=1 TORCHCAST_OK=1 SELECT_AGREE=1.0000 LOGITS_MAXDELTA=0.00000000 WHEEL_FP8_MENU=1 FORM_PICK=implicit VERDICT=GREEN
+R371_FORM_PROBE_RC=0 evidence=/root/build/logs/r371_form_20261206_093801/probe.out
+R371_FORM_RUNNER_VERDICT GREEN (form proven on the installed p74d bytes; FORM_PICK=implicit)
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-06T09:38:54Z log=/root/build/logs/w14_restore_20261206_093847/w14_serve_only.out
+W14_HEALTH_OK 2026-12-06T09:43:14Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261206_093847
+W14_RESTORE rc=0 2026-12-06T09:43:21Z log=/root/build/logs/r371_form_20261206_093801/w14_restore.log
