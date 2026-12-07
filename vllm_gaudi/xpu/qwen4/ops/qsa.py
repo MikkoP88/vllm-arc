@@ -4,13 +4,30 @@
 # Rewrites (fork additions, everything else donor-verbatim):
 #   r366 (P7.3) the fused-topk three-region out store + the knockout
 #     barrier (the r365 differential fix, proven by the r366 oracle).
-#   r375 (P7.6(d)) the packed-mxfp8 main-KV mode: the MX_M8 constexpr
+#   r375 (P7.6(e)) the packed-mxfp8 main-KV mode: the MX_M8 constexpr
 #     decode branch in the split-K kernel + the dispatcher/launcher
 #     MX plumbing (the "Rewrites: none" line r375 left here was stale
 #     from its own edit — repaired at r376, never recorded a lie twice).
-#   r376 (P7.6(e) NEXT) the mxk8v4 V-side 4-bit decode leg: the MX_V4
+#   r376 (P7.6(f)) the mxk8v4 V-side 4-bit decode leg: the MX_V4
 #     constexpr branch (the dense lane's certified e2m1 unpack idiom,
 #     the r374 P8A mechanism proof) + the mx_v4 dispatcher param.
+#     (The (d)/(e) letters this header and the impl's comments carried
+#     for these two rungs were written before r374's mechanism-proof
+#     close-out claimed (d) — off-by-one vs the settled CHANGELOG/bank
+#     record; normalized at the r377 landing, prose only.)
+#   r377 (P7.6(g)) the mxfp4 K-side 4-bit decode leg: the MX_K4
+#     constexpr branch (the dense kernel's certified K4 form — the
+#     nibble load + lo/hi join + reshape in the (BLOCK_N, HEAD_DIM)
+#     orientation, then tl.trans for the scores dot, the dense
+#     kernel's own trans idiom; a join on this kernel's transposed
+#     (HEAD_DIM, BLOCK_N) K tile would SCRAMBLE — tl.join's new axis
+#     is LAST and only reshapes element-exact against the ADJACENT
+#     axis, the r376a element-exactness law in a subtler form,
+#     caught at the r377 FORM-derivation pass before any GPU spend)
+#     + the V-region offset parametrization v_off = (D//2 if K4
+#     else D) + D/32 (the dense kernel's own v_off line,
+#     behavior-identical for every landed format) + the mx_k4
+#     dispatcher param.
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 """Triton kernels for the Qwen4Exp weight-free QSA path."""
@@ -25,11 +42,12 @@ import torch
 from vllm.platforms import current_platform
 from vllm.triton_utils import HAS_TRITON, tl, triton
 
-# r376 (P7.6(e) NEXT): the dense lane's certified e2m1 unpack helper,
+# r376 (P7.6(f)): the dense lane's certified e2m1 unpack helper,
 # reused verbatim (the never-restyle law — the bit-law decode is
 # mx_quant._decode_e2m1's mirror, proven in the certified MX lanes and
-# in the r374 P8A mxk8v4 cycle at this exact geometry).  Module level so
-# the JIT resolves it from this kernel's globals at compile time.
+# in the r374 P8A mxk8v4/mxfp4 cycles at this exact geometry).  Module
+# level so the JIT resolves it from this kernel's globals at compile
+# time; r377's MX_K4 K branch rides the same helper.
 from vllm_gaudi.xpu.patches.mx_kv.triton_mx_decode import _mx_dequant_e2m1
 
 _LOGITS_WORKSPACE_BYTES = 128 * 1024 * 1024
@@ -558,6 +576,7 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
     FP8_CACHE: tl.constexpr,
     MX_M8: tl.constexpr,
     MX_V4: tl.constexpr,
+    MX_K4: tl.constexpr,
 ) -> None:
     row = tl.program_id(0)
     kv_head = tl.program_id(1) % NUM_KV_HEADS
@@ -637,36 +656,88 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
                 + page_offset[None, :] * stride_k_token
                 + kv_head * stride_k_head
             )
-            k_raw = tl.load(
-                k_slot + dim_offsets[:, None],
-                mask=valid[None, :],
-                other=0,
-            )
-            k_sc = tl.load(
-                k_slot + HEAD_DIM + dim_offsets[:, None] // 32,
-                mask=valid[None, :],
-                other=0,
-            )
-            keys = (
-                k_raw.to(tl.float8e4nv, bitcast=True).to(tl.float32)
-                * tl.exp2(k_sc.to(tl.float32) - 127.0)
-            ).to(tl.bfloat16)
+            if MX_K4:
+                # r377 (P7.6(g)): the mxfp4 K side — e2m1 nibbles at
+                # HALF the K payload bytes, scales at D//2 (mx_layout:
+                # k=0, ks=D//2).  The nibble load runs in the
+                # (BLOCK_N, HEAD_DIM // 2) orientation — this kernel's
+                # own v_slot idiom, and REQUIRED: tl.join's new axis is
+                # LAST, so the reshape to (BLOCK_N, HEAD_DIM) is
+                # element-exact only with the K axis ADJACENT to it
+                # (the dense kernel's certified K4 join flavor).  A
+                # join on the transposed (HEAD_DIM, BLOCK_N) tile this
+                # branch replaces would merge the join axis with the
+                # non-adjacent token axis and SCRAMBLE — the r376a
+                # element-exactness law in a subtler form, caught at
+                # the r377 FORM-derivation pass before any GPU spend.
+                # tl.trans for the scores dot is the dense kernel's
+                # own idiom (its K dequant runs in this same
+                # orientation and transposes at every dot).  Even
+                # element = lo nibble, matching the store pack
+                # (triton_mx_store's byte -> (lo, hi) law).
+                k_slot_t = (
+                    k_cache_ptr
+                    + safe_page[:, None] * stride_k_block
+                    + page_offset[:, None] * stride_k_token
+                    + kv_head * stride_k_head
+                )
+                k_half = tl.load(
+                    k_slot_t + tl.arange(0, HEAD_DIM // 2)[None, :],
+                    mask=valid[:, None],
+                    other=0,
+                )
+                k_lo = _mx_dequant_e2m1(k_half & 0xF)
+                k_hi = _mx_dequant_e2m1(k_half >> 4)
+                k_sc_t = tl.load(
+                    k_slot_t
+                    + HEAD_DIM // 2
+                    + dim_offsets[None, :] // 32,
+                    mask=valid[:, None],
+                    other=0,
+                )
+                keys = tl.trans(
+                    (
+                        tl.reshape(tl.join(k_lo, k_hi), (BLOCK_N, HEAD_DIM))
+                        * tl.exp2(k_sc_t.to(tl.float32) - 127.0)
+                    ).to(tl.bfloat16)
+                )
+            else:
+                k_raw = tl.load(
+                    k_slot + dim_offsets[:, None],
+                    mask=valid[None, :],
+                    other=0,
+                )
+                k_sc = tl.load(
+                    k_slot + HEAD_DIM + dim_offsets[:, None] // 32,
+                    mask=valid[None, :],
+                    other=0,
+                )
+                keys = (
+                    k_raw.to(tl.float8e4nv, bitcast=True).to(tl.float32)
+                    * tl.exp2(k_sc.to(tl.float32) - 127.0)
+                ).to(tl.bfloat16)
             v_slot = (
                 v_cache_ptr
                 + safe_page[:, None] * stride_v_block
                 + page_offset[:, None] * stride_v_token
                 + kv_head * stride_v_head
             )
-            # r376 (P7.6(e) NEXT): the V-side format branch.  The V
-            # region start is shared ([K e4m3 x D][Ks x D/32] then V);
-            # mxfp8 reads V as e4m3 bytes-per-element, mxk8v4 halves it
-            # to e2m1 nibbles and moves the V group scales up by D//2
-            # (mx_layout the byte-geometry source of truth: [K e4m3 x
-            # D][Ks x D/32][V e2m1 x D/2][Vs x D/32]).  The e2m1 unpack
-            # is the dense lane's certified f32 flavor (_mx_dequant_e2m1,
-            # the mx_quant._decode_e2m1 bit-law mirror) with the
+            # r377 (P7.6(g)): the V region start derives from the K
+            # payload width — v_off = (D//2 if K4 else D) + D/32, the
+            # dense kernel's own v_off line (mx_layout: V follows
+            # [K payload][Ks], so a 4-bit K moves the whole V region
+            # up by D//2).  Behavior-identical for every landed format:
+            # K4=False keeps the r375/r376 offsets byte-for-byte.
+            v_off = (HEAD_DIM // 2 if MX_K4 else HEAD_DIM) + HEAD_DIM // 32
+            # r376 (P7.6(f)): the V-side format branch.  mxfp8 reads V
+            # as e4m3 bytes-per-element, the 4-bit formats (mxk8v4,
+            # mxfp4) read e2m1 nibbles at HALF the bytes with the V
+            # group scales right after the payload (mx_layout the
+            # byte-geometry source of truth).  The e2m1 unpack is the
+            # dense lane's certified f32 flavor (_mx_dequant_e2m1, the
+            # mx_quant._decode_e2m1 bit-law mirror) with the
             # even-element-low join interleave matching the store pack —
-            # the r374 P8A store+decode cycle bit-exact at this exact
+            # the r374 P8A store+decode cycles bit-exact at this exact
             # geometry; the K3 integer fast-map stays a later perf lever
             # (never restyle at wiring time, the r278 law).
             if MX_V4:
@@ -678,13 +749,12 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
                 # the reshape below is element-exact.  A full-width
                 # duplicated load would join two (BLOCK_N, HEAD_DIM)
                 # tiles into 2x the elements and die at Triton compile on
-                # the first mxk8v4 decode.  Even element = lo nibble,
+                # the first 4-bit decode.  Even element = lo nibble,
                 # matching the store pack (triton_mx_store's byte ->
                 # (lo, hi) law).
                 v_half = tl.load(
                     v_slot
-                    + HEAD_DIM
-                    + HEAD_DIM // 32
+                    + v_off
                     + tl.arange(0, HEAD_DIM // 2)[None, :],
                     mask=valid[:, None],
                     other=0,
@@ -693,8 +763,7 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
                 v_hi = _mx_dequant_e2m1(v_half >> 4)
                 v_sc = tl.load(
                     v_slot
-                    + HEAD_DIM
-                    + HEAD_DIM // 32
+                    + v_off
                     + HEAD_DIM // 2
                     + dim_offsets[None, :] // 32,
                     mask=valid[:, None],
@@ -706,17 +775,14 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
                 ).to(tl.bfloat16)
             else:
                 v_raw = tl.load(
-                    v_slot
-                    + HEAD_DIM
-                    + HEAD_DIM // 32
-                    + dim_offsets[None, :],
+                    v_slot + v_off + dim_offsets[None, :],
                     mask=valid[:, None],
                     other=0,
                 )
                 v_sc = tl.load(
                     v_slot
-                    + 2 * HEAD_DIM
-                    + HEAD_DIM // 32
+                    + v_off
+                    + HEAD_DIM
                     + dim_offsets[None, :] // 32,
                     mask=valid[:, None],
                     other=0,
@@ -1314,6 +1380,7 @@ def qsa_sparse_paged_attention(
     v_scale: torch.Tensor | None = None,
     mx_m8: bool = False,
     mx_v4: bool = False,
+    mx_k4: bool = False,
 ) -> torch.Tensor:
     """Run sparse GQA directly over paged K/V caches.
 
@@ -1334,6 +1401,17 @@ def qsa_sparse_paged_attention(
     slot shrinks to mx_layout.slot_bytes(D, "mxk8v4") and the kernel's V
     decode takes the nibble-unpack branch (the r374 P8A cycle).  Default
     False keeps every mxfp8 call byte-identical.
+
+    ``mx_k4=True`` (with ``mx_m8`` and ``mx_v4``) selects the r377 mxfp4
+    format: K drops to e2m1 nibbles too — the slot shrinks further to
+    mx_layout.slot_bytes(D, "mxfp4"), the kernel's K decode takes the
+    nibble-unpack branch in the (BLOCK_N, HEAD_DIM) orientation and
+    transposes the dequantized tile for the scores dot (the dense
+    kernel's own idiom), and the V region start moves up by D//2
+    (mx_layout: V follows the K payload + its scales).  mxfp4's V side
+    IS the MX_V4 nibble branch — a ``mx_k4`` call without ``mx_v4``
+    would read e4m3 tiles at mxfp4 offsets and is refused.  Default
+    False keeps every mxfp8/mxk8v4 call byte-identical.
     """
 
     if not (q.is_cuda or q.is_xpu) or not HAS_TRITON:
@@ -1354,19 +1432,33 @@ def qsa_sparse_paged_attention(
     assert k_cache.dtype == v_cache.dtype
     fp8_cache = k_cache.dtype == torch.float8_e4m3fn
     if mx_m8:
-        # r375 (P7.6(d)) / r376 (P7.6(e) NEXT): the packed MX pool — ONE
-        # uint8 view for BOTH k_cache and v_cache, each (token, kv-head)
-        # slot row laid out per mx_layout, so the last pool axis is
-        # mx_layout.slot_bytes(D, fmt) rather than the head dim — fmt the
-        # selected packed format (mxfp8 default; mxk8v4 when mx_v4).
-        # uint8 is a legal QSA cache dtype ONLY in this mode, and the
-        # E8M0 group scales travel in-slot: k_scale/v_scale must be None
-        # (the scale-free law, the r374 P7 record).  slot_bytes derived
-        # from the parametric source, never a transcribed constant (the
-        # r374 P1 display-slip law).
+        # r375 (P7.6(e)) / r376 (P7.6(f)) / r377 (P7.6(g)): the packed
+        # MX pool — ONE uint8 view for BOTH k_cache and v_cache, each
+        # (token, kv-head) slot row laid out per mx_layout, so the last
+        # pool axis is mx_layout.slot_bytes(D, fmt) rather than the head
+        # dim — fmt the selected packed format (mxfp8 default; mxk8v4
+        # when mx_v4; mxfp4 when mx_k4).  uint8 is a legal QSA cache
+        # dtype ONLY in this mode, and the E8M0 group scales travel
+        # in-slot: k_scale/v_scale must be None (the scale-free law,
+        # the r374 P7 record).  slot_bytes derived from the parametric
+        # source, never a transcribed constant (the r374 P1 display-slip
+        # law).
         from vllm_gaudi.xpu.patches.mx_kv.mx_layout import slot_bytes
 
-        fmt = "mxk8v4" if mx_v4 else "mxfp8"
+        if mx_k4:
+            # mxfp4 packs BOTH sides as e2m1 — the V leg is the SAME
+            # MX_V4 branch at the mxfp4 offsets.  A k4-without-v4 call
+            # would decode e4m3 tiles at mxfp4 offsets (silent garbage),
+            # so the impossible flag pair is refused up front.
+            if not mx_v4:
+                raise ValueError(
+                    "QSA mxfp4 KV cache packs BOTH sides as e2m1: "
+                    "pass mx_v4 together with mx_k4")
+            fmt = "mxfp4"
+        elif mx_v4:
+            fmt = "mxk8v4"
+        else:
+            fmt = "mxfp8"
         assert k_cache.dtype == torch.uint8
         if k_scale is not None or v_scale is not None:
             raise ValueError(
@@ -1572,6 +1664,7 @@ def qsa_sparse_paged_attention(
         FP8_CACHE=fp8_cache,
         MX_M8=mx_m8,
         MX_V4=mx_v4,
+        MX_K4=mx_k4,
         num_warps=partial_warps,
         num_stages=partial_stages,
     )
