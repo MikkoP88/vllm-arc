@@ -1,0 +1,1 @@
+356:(Worker_TP0 pid=740) WARNING 12-07 14:00:14 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _qsa_topk_expand_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.

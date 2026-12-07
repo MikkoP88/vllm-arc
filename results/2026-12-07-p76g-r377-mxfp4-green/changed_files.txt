@@ -1,0 +1,166 @@
+r377a changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+AM results/.../SHA256SUMS
+A  results/.../VERDICT.md
+A  results/.../bootA.txt
+A  results/.../bootB.txt
+A  results/.../ctr_stats_cellA.txt
+A  results/.../fused_kernel_lines.txt
+A  results/.../idx_records_cellA.txt
+A  results/.../idx_records_cellB.txt
+A  results/.../kernel_faults.txt
+A  results/.../kv_pool_cellA.txt
+A  results/.../kv_pool_cellB.txt
+A  results/.../leg.log
+A  results/.../markers.txt
+A  results/.../mx_compare.txt
+A  results/.../mx_records_cellA.txt
+A  results/.../oom_scan.txt
+A  results/.../ple_tierlog_lines.txt
+A  results/.../probe.out
+A  results/.../probe.sha256
+A  results/.../probe_cellA.out
+A  results/.../probe_cellA.sha256
+A  results/.../probe_cellB.out
+A  results/.../probe_cellB.sha256
+A  results/.../process_idx_env.txt
+A  results/.../process_idx_envB.txt
+A  results/.../ram_after.txt
+A  results/.../ram_after_bootA.txt
+A  results/.../ram_before.txt
+A  results/.../ram_between_cells.txt
+A  results/.../run1_red_p74h/bootA.txt
+A  results/.../run1_red_p74h/bootB.txt
+A  results/.../run1_red_p74h/ctr_stats_cellA.txt
+A  results/.../run1_red_p74h/fused_kernel_lines.txt
+A  results/.../run1_red_p74h/idx_records_cellA.txt
+A  results/.../run1_red_p74h/idx_records_cellB.txt
+A  results/.../run1_red_p74h/kernel_faults.txt
+A  results/.../run1_red_p74h/kv_pool_cellA.txt
+A  results/.../run1_red_p74h/kv_pool_cellB.txt
+A  results/.../run1_red_p74h/leg.log
+A  results/.../run1_red_p74h/markers.txt
+A  results/.../run1_red_p74h/mx_compare.txt
+A  results/.../run1_red_p74h/mx_records_cellA.txt
+A  results/.../run1_red_p74h/oom_scan.txt
+A  results/.../run1_red_p74h/ple_tierlog_lines.txt
+A  results/.../run1_red_p74h/probe.out
+A  results/.../run1_red_p74h/probe.sha256
+A  results/.../run1_red_p74h/probe_cellA.out
+A  results/.../run1_red_p74h/probe_cellB.out
+A  results/.../run1_red_p74h/probe_cellB.sha256
+A  results/.../run1_red_p74h/process_idx_env.txt
+A  results/.../run1_red_p74h/process_idx_envB.txt
+A  results/.../run1_red_p74h/ram_after.txt
+A  results/.../run1_red_p74h/ram_after_bootA.txt
+A  results/.../run1_red_p74h/ram_before.txt
+A  results/.../run1_red_p74h/ram_between_cells.txt
+A  results/.../run1_red_p74h/serve.log
+A  results/.../run1_red_p74h/serveB.log
+A  results/.../run1_red_p74h/store_lines_cellA.txt
+A  results/.../run1_red_p74h/w14_restore.log
+A  results/.../run1_red_p74h/wiring_evidence.txt
+A  results/.../serve.log
+A  results/.../serveB.log
+A  results/.../store_lines_cellA.txt
+A  results/.../w14_restore.log
+A  results/.../wiring_evidence.txt
+A  results/REDACTION-2026-12-07-p76g.md
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+?? results/.../changed_files.txt
+?? results/.../instruments.txt
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 110 ++++++++++++++++++++++++++++++++++++++
+ README.md                         |   2 +-
+ docs/STATUS-arc.md                |  47 ++++++++++++++++
+ docs/TESTING-arc.md               |   2 +-
+ docs/history/MIGRATION_HISTORY.md |   1 +
+ docs/history/STATUS_HISTORY.md    |   1 +
+ docs/history/TESTING_HISTORY.md   |   1 +
+ tools/ar/r342_bank_digests.py     |   2 +
+ tools/ar/r346_guide_digests.py    |   1 +
+ tools/ar/r347_history_digests.py  |   7 +--
+ tools/ar/r348_gate_wiring.py      |   6 +--
+ 11 files changed, 172 insertions(+), 8 deletions(-)
+
+-- bank contents (names + sizes):
+    5888  SHA256SUMS
+    8320  VERDICT.md
+     705  bootA.txt
+     708  bootB.txt
+    3674  changed_files.txt
+       0  ctr_stats_cellA.txt
+     225  fused_kernel_lines.txt
+     276  idx_records_cellA.txt
+     276  idx_records_cellB.txt
+   22755  instruments.txt
+       0  kernel_faults.txt
+    1105  kv_pool_cellA.txt
+    1101  kv_pool_cellB.txt
+   22527  leg.log
+    1064  markers.txt
+    2374  mx_compare.txt
+     282  mx_records_cellA.txt
+       0  oom_scan.txt
+     286  ple_tierlog_lines.txt
+    1410  probe.out
+     103  probe.sha256
+    1486  probe_cellA.out
+     103  probe_cellA.sha256
+    1410  probe_cellB.out
+     103  probe_cellB.sha256
+     281  process_idx_env.txt
+     238  process_idx_envB.txt
+     207  ram_after.txt
+     207  ram_after_bootA.txt
+     207  ram_before.txt
+     207  ram_between_cells.txt
+       0  run1_red_p74h
+   54224  serve.log
+   57779  serveB.log
+       0  store_lines_cellA.txt
+     360  w14_restore.log
+    6064  wiring_evidence.txt
+
+     705  run1_red_p74h/bootA.txt
+     708  run1_red_p74h/bootB.txt
+       0  run1_red_p74h/ctr_stats_cellA.txt
+       0  run1_red_p74h/fused_kernel_lines.txt
+     276  run1_red_p74h/idx_records_cellA.txt
+     276  run1_red_p74h/idx_records_cellB.txt
+       0  run1_red_p74h/kernel_faults.txt
+    1105  run1_red_p74h/kv_pool_cellA.txt
+    1101  run1_red_p74h/kv_pool_cellB.txt
+   21243  run1_red_p74h/leg.log
+     915  run1_red_p74h/markers.txt
+    1402  run1_red_p74h/mx_compare.txt
+     282  run1_red_p74h/mx_records_cellA.txt
+       0  run1_red_p74h/oom_scan.txt
+     286  run1_red_p74h/ple_tierlog_lines.txt
+    1443  run1_red_p74h/probe.out
+     102  run1_red_p74h/probe.sha256
+    2166  run1_red_p74h/probe_cellA.out
+    1443  run1_red_p74h/probe_cellB.out
+     102  run1_red_p74h/probe_cellB.sha256
+     156  run1_red_p74h/process_idx_env.txt
+     238  run1_red_p74h/process_idx_envB.txt
+     207  run1_red_p74h/ram_after.txt
+     207  run1_red_p74h/ram_after_bootA.txt
+     207  run1_red_p74h/ram_before.txt
+     207  run1_red_p74h/ram_between_cells.txt
+   95123  run1_red_p74h/serve.log
+   57779  run1_red_p74h/serveB.log
+       0  run1_red_p74h/store_lines_cellA.txt
+     360  run1_red_p74h/w14_restore.log
+    6064  run1_red_p74h/wiring_evidence.txt

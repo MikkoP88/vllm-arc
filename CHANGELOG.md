@@ -12,6 +12,116 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.6(g) — the MX-QSA mxfp4 packed main-KV mode LIVE END-TO-END, THE MAX-CAPACITY BYTE WIN MEASURED, and THE FLAG-CONTRACT LAW BORN: the parity menu's KV half COMPLETE (the honest TWO-RUN record — run 1 RED on a caller flag-contract defect no FORM pass could see, the one-line fix, run 2 GREEN on the re-leg), the p74i candidate boots and generates on real weights with the capacity GAIN +429,925 tokens = +74.8% MEASURED (cell A 1,004,544 tokens vs cell B the champion identity 574,619 EXACTLY, the FIFTH consecutive reproduction) (2026-12-07)
+
+- **the question and the vehicle** — the max-capacity rung: mxfp4 packs
+  BOTH sides as e2m1 nibbles (K 4-bit + V 4-bit + per-32-group E8M0
+  scales), the 272 B slot = 0.53125x the fp8 champion's 512 B — the
+  format that buys the largest KV pool the menu can offer (mx_layout
+  the parametric source: offsets(256, "mxfp4") = {k:0, ks:128, v:136,
+  vs:264}). The content commit `1a6b9123` (PR #358/#359): the
+  tuple extends to ("mxfp8", "mxk8v4", "mxfp4"), the third menu
+  entry, the `mx_k4` impl flag, **the K leg** — the `MX_K4` constexpr
+  branch loading the K nibble payload ONE byte per two elements in the
+  (BLOCK_N, HEAD_DIM // 2) orientation (REQUIRED: tl.join's new axis
+  is LAST, so the element-exact reshape needs the K axis ADJACENT — a
+  join on this kernel's transposed K tile would merge the join axis
+  with the non-adjacent token axis and SCRAMBLE, the r376a
+  element-exactness law in a subtler form, caught at the FORM
+  derivation pass BEFORE any GPU spend), the `_mx_dequant_e2m1` reuse +
+  `tl.trans` for the scores dot, the `v_off` parametrization moving
+  the whole V region up by D/2 (offsets behavior-identical for every
+  landed format), the impossible-pair ValueError (a k4-without-v4 call
+  decodes e4m3 tiles at mxfp4 offsets — silent garbage never an
+  option), the store + spec riding FREE (`triton_mx_store`'s want-map
+  covers all three formats; the spec derives from `mx_layout`). The
+  r377 tools trio at `703b12d7` (PR #360): the 55-FORM pin set on the
+  pinned bytes; the serve build UNCHANGED (`e344f6fa`, the r372
+  build — ZERO serve-side edits across all three MX rungs).
+- **run 1 — RED, the FLAG-CONTRACT defect (the rung's NEW LAW)** —
+  cell A crashed boot-loud at the ENGINE'S OWN WARMUP on both TP
+  ranks: "ValueError: QSA mxfp4 KV cache packs BOTH sides as e2m1:
+  pass mx_v4 together with mx_k4" (ops/qsa.py:1454) — the
+  impossible-pair refusal WORKING AS DESIGNED, catching a CALLER
+  defect: `self.mx_v4 = (dtype == "mxk8v4")` derived False for mxfp4
+  while the dispatcher's documented contract demands BOTH flags True
+  for the format whose V side IS the MX_V4 nibble branch. The 55-form
+  pass could not see it — **a FORM/shape pass is blind to cross-file
+  flag SEMANTICS**; all six gate failures were consequences of the
+  crash. LAW (born here, now standing): the FLAG-CONTRACT derivation
+  pass — caller tuple vs dispatcher acceptance map vs kernel geometry
+  (mx_layout) vs store want-map, proven per format BEFORE any GPU
+  spend. Run 1's construction-time facts held and ride the record
+  never re-spent: the records x2 ranks EXACT (slot 272, page_bytes
+  17408 — the phase-truth corollary held ON RUN 1), pool 1,004,544
+  tokens, the fp8-store census EMPTY, idx-fp8 green — and cell B the
+  champion identity PERFECT on the very image carrying the defect
+  (574,619, the FOURTH consecutive; the overlay disturbs NOTHING
+  mode-off).
+- **the fix — r377a (content `62e9c60c`, PR #361)** — ONE line:
+  `self.mx_v4 = self.kv_cache_dtype in ("mxk8v4", "mxfp4")` — mxfp4
+  now derives the (True, True) tuple the contract demands; the
+  default-identical law PRESERVED (mxfp8 (False, False) and mxk8v4
+  (True, False) call bytes UNCHANGED). GREEN on the fixed bytes at
+  file-write time: the impossible pair UNREACHABLE from the caller,
+  the kernel geometry == mx_layout for all three formats, the store
+  want-map K4={mxfp4}/V4={mxfp4,mxk8v4} matching the tuples, the dead
+  narrow-derivation form GONE. The re-leg trio at `6ab53de1`
+  (PR #362) — the installed-bytes preflights PIN the in-tuple
+  derivation and REFUSE the p74h narrow line: **a stale image
+  refuses BEFORE any boot** (the r376a stale-image precedent, proved
+  live as R377A_FLAGCONTRACT_OK).
+- **the leg (GREEN on run 2, 38 R377A gate markers, GATE_FAIL=0)** —
+  bank `results/2026-12-07-p76g-r377-mxfp4-green/` (the honest
+  two-run record: the GREEN re-leg at the top level + the RED run-1
+  bundle preserved verbatim under `run1_red_p74h/`): cell A
+  (ARC_KVDTYPE=mxfp4) health-200 — the warmup crash did not repeat;
+  the construction records x2 ranks EXACT ("format=mxfp4
+  slot_bytes=272 page_bytes=17408 source=cache_dtype", no
+  foreign-format record); the store census EMPTY (the wheel prints no
+  MX store line — the third MX format in a row); the config echo;
+  **THE POOL: 1,004,544 tokens — EXACTLY run 1's value** (the boot
+  free-memory residual deterministic on this rig); the champion axes
+  riding undisturbed (idx-fp8 x2 + the environ census + the envs.py
+  warning, mamba float16 + the 1088 align, the 15 GiB PLE tier, TRUE
+  eager, the fused topk over the packed pool); the 3-prompt battery
+  coherent, LP_N=64 per prompt, LP_NAN=0 — the MX_K4 e2m1 K nibble
+  decode (the certified join orientation + tl.trans) + the MX_V4 V
+  nibble branch at the mxfp4 offsets + the triton_mx_store K4+V4
+  pack + the uint8 pool addressing proven end-to-end on real
+  weights; zero impossible-pair lines.
+- **cell B (ARC_KVDTYPE=fp8_e4m3) — the champion identity, FIFTH
+  consecutive reproduction** — the fp8_e4m3 main-KV posture the r370
+  KV-dtype rung validated, held through the r372 idx-fp8 layer: pool
+  574,619 tokens EXACTLY (r372, r375, r376, r377 run 1, r377a), the
+  fp8 store line + the config echo + ZERO main-KV records (the
+  mode-off identity — the flags derive False at construction, every
+  fp8 byte unchanged), 4 processes censused with the idx env, 3x
+  PROMPT_OK. The 1-file fix overlay disturbs NOTHING when the mode
+  is off.
+- **the A/B record (never a gate — the r369 cross-image law)** —
+  **THE MEASURED POOL DELTA: +429,925 tokens = +74.8% KV capacity**
+  (1,004,544 mxfp4 vs 574,619 fp8_e4m3), the largest byte win of the
+  menu (the pure slot arithmetic +507,017 = 1.88x; the -77,092-token
+  boot free-memory residual the recorded gap, identical on both
+  runs). The temp-0 generations diverged on all 3 prompts with BOTH
+  cells coherent and correct: the expected surface of 4-bit K +
+  4-bit V + per-32-group E8M0 scales vs the champion's 8-bit values +
+  per-layer fp8 scales. **The 4-bit-K quality question is THIS lane's
+  own measurement at the P7.8 faces** (the dense lane's recorded
+  e2m1-K caveat does not transfer — the r369 cross-image law).
+- **hygiene** — the EXIT-trap W14 CLEAN restore rc=0 (HEALTH_OK
+  14:18:04Z + GEN_OK, identity `qwen3.8-flashnext` on /v1/models);
+  zero oom/kernel faults; all four ship md5s verified both sides in
+  SEPARATE ssh calls + the bank tarball pull md5-verified; the bank
+  born-redacted (the four mq_connect_ip literals via the byte-exact
+  binary-mode pass, `results/REDACTION-2026-12-07-p76g.md`,
+  residue-pinned in the same increment). NEXT: P7.6b online-quant
+  parity (the full fp8/mxfp8/mxfp4/mxk8v4 menu on online
+  quantization; nvfp4 CLOSED), then P7.7 MTP k=3 — the KV half of
+  the parity menu is COMPLETE (mxfp8 / mxk8v4 / mxfp4 / fp8, all
+  landed and e2e-proven).
+
 ## P7.6(f) — the MX-QSA mxk8v4 packed main-KV mode LIVE END-TO-END, THE BYTE WIN MEASURED: the r374 P8A cycle landed as the SECOND format on the r375 packed mode (the 2-file qsa overlay at 7c6bdf08/PR #352 + the r376a join-width fix at PR #353/#354, the tools trio at PR #355, selection riding `--kv-cache-dtype mxk8v4` through the UNCHANGED r372 serve build), the p74g candidate boots and generates on real weights over the packed pool with the capacity GAIN +144,196 tokens = +25.1% MEASURED (cell A 718,815 tokens vs cell B the champion identity 574,619 EXACTLY, the third consecutive reproduction), and the clean-on-run-1 record — the r375a phase-truth corollary held EXACTLY with no re-proof owed (r376) (2026-12-07)
 
 - **the question and the vehicle** — the r375 close-out's NEXT: the
