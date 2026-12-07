@@ -1,0 +1,5 @@
+191:                from vllm.model_executor.layers.quantization.online.fp8 import (
+195:                online_method = Fp8PerTensorOnlineLinearMethod()
+196:                online_method.marlin_input_dtype = get_marlin_input_dtype(prefix)
+197:                return online_method
+219:                from vllm.model_executor.layers.quantization.online.fp8 import (

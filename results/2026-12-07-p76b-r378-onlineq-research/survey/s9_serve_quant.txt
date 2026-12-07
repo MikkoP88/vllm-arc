@@ -1,0 +1,45 @@
+31:#               ARC_KVDTYPE MX lanes (mxfp4/mxk8v4/mxfp8) the DEFAULT is 0
+55:#   ARC_KVDTYPE --kv-cache-dtype (default fp8_e4m3 = the certified
+68:#   ARC_QUANT   --quantization value (default fp8 = the incumbent's native
+70:#               checkpoint's own quantization_config drives resolution
+75:#               A3B-FP8 recipe command passes NO --quantization flag (its
+77:#               --quantization fp8 override NULLIFIES the parsed
+78:#               quantization_config: the r358b paged re-leg printed
+79:#               quantization=fp8, quantization_config=None and the experts
+153:#               ARC_SERVE_P7 plecache= field.
+167:# ARC_QUANT on a qwen4 boot resolves to checkpoint-native (the flag
+168:# omitted; the recipe's own serve command passes no --quantization),
+178:# The resolved posture renders on the ARC_SERVE_P7 compile= field.
+195:# 0 = chain). The resolved posture renders on the ARC_SERVE_P7 topk=
+240:# the second quantization — r161 m4q ARC_LMC=1 banked essay-rehit REP-LOOP
+244:# re-quantization — the lmcint adapter classed MX packed-row pools as
+267:KVD_EFF=${ARC_KVDTYPE:-fp8_e4m3}
+274:  echo "NOTE: ARC_LMC auto-off for ARC_KVDTYPE=$KVD_EFF (MX lane perf posture r176: ITL unchanged, 26/259 ms TTFT store tax saved; the r168 garble reason repealed at P-H2/r249 — the lane is legal + byte-exact under the P-H4 posture-aware gate)"
+276:  echo "NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=$KVD_EFF — legal + byte-exact since the r249 interop (P-H4 posture-aware gate); r176 store tax on cold faces, r249 re-hit win 6.18->1.89 s on warm"
+286:# NOTE: unset-only default (`-`, not `:-`) — an explicitly EMPTY ARC_QUANT is
+291:ARC_QUANT_WAS_SET=${ARC_QUANT+set}
+292:ARC_QUANT=${ARC_QUANT-fp8}
+297:# float16 explicitly" -- the r358c ARC_QUANT pattern verbatim.
+391:if [ "$ARC_FAMILY" = qwen4 ] && [ "$ARC_QUANT_WAS_SET" != set ]; then
+393:  # Qwen4-35B-A3B-FP8 recipe command passes NO --quantization flag: the
+395:  # the serving posture, and a CLI --quantization fp8 override NULLIFIES
+396:  # the parsed quantization_config (the r358b paged re-leg printed
+397:  # quantization=fp8, quantization_config=None -- the experts were built
+401:  ARC_QUANT=""
+566:# prefix-parse-safe: the r358 leg gates grep "ARC_SERVE_P7 textonly=")
+617:# precedent); the resolved posture renders on the ARC_SERVE_P7
+640:# ARC_SERVE_P7 idxdtype= field and the engine's own construction-time
+663:# --quantization fp8. ARC_QUANT="" (empty) omits the flag so the
+664:# checkpoint's quantization_config resolves the method itself — required
+667:QUANT_FLAG="--quantization $ARC_QUANT"
+668:if [ -z "$ARC_QUANT" ]; then
+681:# Online-quant ignore list (P6.30): upstream-native --quantization-config
+682:# JSON passed through to the engine (resolve_quantization_config merges
+683:# quantization_config.ignore over the online shorthand base,
+684:# config/quantization.py:276). Used by online-MX legs on the qwen VL
+691:if [ -n "${ARC_QUANTCFG:-}" ]; then
+692:  QUANTCFG_FLAG="--quantization-config '${ARC_QUANTCFG}'"
+876:  --kv-cache-dtype ${ARC_KVDTYPE:-fp8_e4m3} \
+893:echo "ARC_SERVE_LAUNCHED image=$ARC_IMAGE name=$ARC_NAME model=$ARC_MODEL served=$ARC_SERVED quant=${ARC_QUANT:-<config-driven>} qcfg=${ARC_QUANTCFG:-} graph=$ARC_GRAPH spec=$ARC_SPEC gmu=$ARC_GMU maxlen=$ARC_MAXLEN mnbt=$ARC_MNBT seqs=$ARC_MAXSEQS fp8=$ARC_FP8 xgc=${VLLM_ARC_XG_COMPACT:-0} tmpl=${ARC_TEMPLATE-__qwen_default__} rp=${ARC_RPARSER-<qwen3>} tp=${ARC_TPARSER-<qwen3_coder>} port=$ARC_PORT $(date +%H:%M:%S)"
+896:echo "ARC_SERVE_KNOBS dtype=${ARC_DTYPE:-<config-driven>} kvdtype=${ARC_KVDTYPE:-fp8_e4m3} attn_fa2=${ARC_ATTN_FA2:-1} $(date +%H:%M:%S)"
+914:echo "ARC_SERVE_P7 textonly=$ARC_TEXTONLY compile=$P7_COMPILE topk=$P7_TOPK plecache=$P7_PLEC idxdtype=$P7_IDXD $(date +%H:%M:%S)"

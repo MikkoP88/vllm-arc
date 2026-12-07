@@ -1,0 +1,8 @@
+232:    `quantization_config` attribute in the model config file. If that is
+235:    quantization_config: dict[str, Any] | QuantizationConfigArgs | None = None
+1264:        quant_cfg = self.model_arch_config.quantization_config
+1305:                method = me_quant.get_quantization_config(name)
+2159:        return getattr(self.hf_config, "quantization_config", None) is not None
+2168:        quant_config = self.model_arch_config.quantization_config
+2171:            and quant_config is not None
+2172:            and "nvfp4" in quant_config.get("format", "").lower()

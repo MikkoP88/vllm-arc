@@ -1,0 +1,6 @@
+class XPUExperts(mk.FusedMoEExpertsModular)
+class XPUExpertsFp8(XPUExperts)
+class XPUExpertsMxFp8(XPUExpertsFp8)
+class XPUExpertsBlockFp8(XPUExperts)
+class XPUExpertsWNA16(XPUExperts)
+class XPUExpertsMxFp4(XPUExperts)

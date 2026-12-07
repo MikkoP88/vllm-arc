@@ -1,0 +1,49 @@
+18:    VLLM_USE_MODELSCOPE: bool = False
+19:    VLLM_USE_FASTOKENS: bool = False
+49:    VLLM_USE_FLASHINFER_SAMPLER: bool = True
+62:    VLLM_USE_RAY_COMPILED_DAG_CHANNEL_TYPE: Literal["auto", "nccl", "shm"] = "auto"
+63:    VLLM_USE_RAY_COMPILED_DAG_OVERLAP_COMM: bool = False
+64:    VLLM_USE_RAY_WRAPPED_PP_COMM: bool = True
+65:    VLLM_USE_RAY_V2_EXECUTOR_BACKEND: bool = False
+93:    VLLM_TRITON_USE_TD: bool | None = None
+97:    VLLM_USE_PRECOMPILED: bool = False
+98:    VLLM_USE_PRECOMPILED_RUST: bool = False
+118:    VLLM_USE_AOT_COMPILE: bool = False
+119:    VLLM_USE_BYTECODE_HOOK: bool = True
+121:    VLLM_USE_MEGA_AOT_ARTIFACT: bool = False
+122:    VLLM_USE_TRITON_AWQ: bool = False
+124:    VLLM_TRITON_FORCE_FIRST_CONFIG: bool = False
+128:    VLLM_USE_HW_AGNOSTIC: bool = False
+130:    VLLM_GDN_DECODE_KERNEL: Literal["cuda", "triton"] = "cuda"
+132:    VLLM_USE_OINK_OPS: bool = False
+133:    VLLM_MXFP8_EMULATION_DEQUANT_AT_LOAD: bool = True
+145:    VLLM_ROCM_USE_AITER_TRITON_ROPE: bool = False
+150:    VLLM_ROCM_USE_AITER_TRITON_GEMM: bool = True
+160:    VLLM_USE_LAYERNAME: bool = True
+164:    VLLM_USE_RUST_FRONTEND: bool = False
+165:    VLLM_USE_RUST_BENCH: bool = False
+176:    VLLM_USE_STANDALONE_COMPILE: bool = True
+178:    VLLM_USE_BREAKABLE_CUDAGRAPH: bool = False
+196:    VLLM_USE_DEEP_GEMM: bool = True
+198:    VLLM_USE_DEEP_GEMM_E8M0: bool = True
+199:    VLLM_USE_DEEP_GEMM_TMA_ALIGNED_SCALES: bool = True
+201:    VLLM_USE_DIRECT_DCP_A2A: bool | None = None
+202:    VLLM_USE_DIRECT_DCP_Q_GATHER: bool | None = None
+203:    VLLM_USE_DIRECT_DCP_KV_GATHER: bool | None = None
+209:    VLLM_USE_FUSED_MOE_GROUPED_TOPK: bool = True
+216:    VLLM_USE_FLASHINFER_MOE_INT4: bool = False
+272:    VLLM_USE_EXPERIMENTAL_PARSER_CONTEXT: bool = False
+291:    VLLM_USE_NCCL_SYMM_MEM: bool = False
+300:    VLLM_USE_V2_MODEL_RUNNER: bool | None = None
+318:    VLLM_XPU_ENABLE_XPU_GRAPH: bool = False
+319:    VLLM_XPU_FORCE_N_CONTIG_WEIGHT: bool = False
+320:    VLLM_XPU_USE_SAMPLER_KERNEL: bool = True
+321:    VLLM_XPU_INC_WNA16_BACKEND: Literal["auto", "ark", "w4a16", "w4a8"] = "auto"
+376:    return os.environ.get("VLLM_USE_AOT_COMPILE", default_value) == "1"
+386:    return os.environ.get("VLLM_USE_MEGA_AOT_ARTIFACT", default_value) == "1"
+572:    use_rust = bool(int(os.environ.get("VLLM_USE_RUST_FRONTEND", "0"))) or bool(
+747:        os.environ.get("VLLM_USE_STANDALONE_COMPILE", "1") == "1"
+760:        os.environ.get("VLLM_USE_BREAKABLE_CUDAGRAPH", "0") == "1"
+857:    # explicitly, which forces the PyTorch-native (Triton for bs>=8) path.
+1400:    # binary installed with the vllm package. Used when VLLM_USE_RUST_FRONTEND=1
+1401:    # or VLLM_USE_RUST_BENCH=1.

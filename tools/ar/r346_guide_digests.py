@@ -322,6 +322,7 @@ FROZEN_BLOCKS = {
         ('prose', "The improvement plan's remaining phases then clo", '722b03531dd9d6fdadc620140958303431d07f0612b9843385d43d983af699b6', 341),
         ('prose', 'the p74g candidate booted, served, and generated', '32c1070d24d0015d3973fcb87fff65ee90a0eb14a9a5ec28ccd8b727cf9c6cf5', 44),
         ('prose', 'The P7.6(g) MX-QSA mxfp4 wiring is GREEN e2e on ', 'f466ca6b362ce60c2d9e1a4d4c0032fca7f6a0d2be3bae45fbeb22df51c6422e', 46),
+        ('prose', 'The P7.6b (the online-quant parity leg) RESEARCH', 'f9b6741768f8dc57df1ca387872f6eccae5e7b40fb8ab992d4fab3351738a2d5', 60),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [

@@ -1,0 +1,304 @@
+/opt/venv/lib/python3.12/site-packages/vllm/envs.py:321:    VLLM_XPU_INC_WNA16_BACKEND: Literal["auto", "ark", "w4a16", "w4a8"] = "auto"
+/opt/venv/lib/python3.12/site-packages/vllm/envs.py:2126:    # oneDNN w4a16 path). "ark" forces the auto_round_kernel backend, "w4a16"
+/opt/venv/lib/python3.12/site-packages/vllm/envs.py:2127:    # forces oneDNN int4_gemm_w4a16, and "w4a8" additionally quantizes
+/opt/venv/lib/python3.12/site-packages/vllm/envs.py:2132:        "VLLM_XPU_INC_WNA16_BACKEND", "auto", ["auto", "ark", "w4a16", "w4a8"]
+/opt/venv/lib/python3.12/site-packages/vllm/_xpu_ops.py:98:if hasattr(torch.ops._xpu_C, "int4_gemm_w4a16"):
+/opt/venv/lib/python3.12/site-packages/vllm/_xpu_ops.py:100:    @register_fake("_xpu_C::int4_gemm_w4a16")
+/opt/venv/lib/python3.12/site-packages/vllm/_xpu_ops.py:101:    def _int4_gemm_w4a16_fake(
+/opt/venv/lib/python3.12/site-packages/vllm/lora/punica_wrapper/punica_gpu.py:541:            use_int4_w4a16=False,
+/opt/venv/lib/python3.12/site-packages/vllm/lora/punica_wrapper/punica_gpu.py:672:            use_int4_w4a16=False,
+/opt/venv/lib/python3.12/site-packages/vllm/lora/punica_wrapper/punica_xpu.py:547:            use_int4_w4a16=False,
+/opt/venv/lib/python3.12/site-packages/vllm/lora/punica_wrapper/punica_xpu.py:678:            use_int4_w4a16=False,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:57:from vllm.model_executor.kernels.linear.mixed_precision.rdna3_w4a16 import (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:58:    RDNA3W4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:60:from vllm.model_executor.kernels.linear.mixed_precision.rdna_hybrid_w4a16 import (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:61:    RDNAHybridW4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:63:from vllm.model_executor.kernels.linear.mixed_precision.triton_w4a16 import (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:64:    TritonW4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:155:    FlashInferCuteDslNvFp4W4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:278:        FlashInferCuteDslNvFp4W4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:309:        TritonW4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:507:        TritonW4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:511:        RDNA3W4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:512:        RDNAHybridW4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:513:        TritonW4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:558:        FlashInferCuteDslNvFp4W4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:1074:        FlashInferCuteDslNvFp4W4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:1083:    quantization = "nvfp4_w4a16" if use_a16 else "nvfp4_w4a4"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:1117:        # Weight-only: prefer FlashInfer CuTe-DSL W4A16 on SM100/103,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:1119:        cutedsl_ok, _ = FlashInferCuteDslNvFp4W4A16LinearKernel.is_supported(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:1123:            force_kernel = FlashInferCuteDslNvFp4W4A16LinearKernel
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:1129:            raise ValueError(f"{force_kernel.__name__} does not support W4A16")
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:1277:    "RDNAHybridW4A16LinearKernel",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:1280:    "TritonW4A16LinearKernel",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py:1310:    "FlashInferCuteDslNvFp4W4A16LinearKernel",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:3:"""W4A16 GPTQ kernel for AMD RDNA3 (gfx1100) — fp16 + bf16.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:9:Registered ahead of TritonW4A16LinearKernel for the ROCm-RDNA3 path; falls
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:26:class RDNA3W4A16LinearKernel(MPLinearKernel):
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:37:            return False, "RDNA3 W4A16 kernel is ROCm-only"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:42:            return False, "RDNA3 W4A16 kernel requires gfx1100"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:57:            return False, "RDNA3 W4A16 kernel only supports fp16 and bf16"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:63:                f"RDNA3 W4A16 kernel; supported: {cls.SUPPORTED_QUANT_TYPES}",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:69:                "RDNA3 W4A16 kernel does not support channelwise quantization",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:86:                "W4A16 kernel (qzeros packing)",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:115:                    "RDNA3 W4A16 kernel: zero-bias 4-bit quant requires "
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna3_w4a16.py:158:        assert w_zp is not None, "Zero points are required by RDNA3 W4A16"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:4:Triton-based W4A16 GEMM kernel for ROCm MI300.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:33:TRITON_W4A16_SUPPORTED_GROUP_SIZES = [-1, 32, 64, 128, 256]
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:34:TRITON_W4A16_SUPPORTED_QUANT_TYPES = [
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:41:def triton_w4a16_gemm_kernel(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:71:    Fused W4A16 GEMM: C[M,N] = A[M,K] @ dequant(B)[K,N]
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:165:def _triton_w4a16_gemm_impl(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:174:    Fused W4A16 GEMM using GPTQ-packed int4 weights.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:249:    triton_w4a16_gemm_kernel[grid](
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:274:def _triton_w4a16_gemm_fake(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:286:    op_name="triton_w4a16_gemm",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:287:    op_func=_triton_w4a16_gemm_impl,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:289:    fake_impl=_triton_w4a16_gemm_fake,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:293:def triton_w4a16_gemm(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:301:    return torch.ops.vllm.triton_w4a16_gemm(a, b_q, scales, qzeros, group_size, zp_bias)
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:304:class TritonW4A16LinearKernel(MPLinearKernel):
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:306:    Triton-based W4A16 GEMM kernel for ROCm (MI300 and newer).
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:313:    SUPPORTED_QUANT_TYPES = TRITON_W4A16_SUPPORTED_QUANT_TYPES
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:323:            return False, "TritonW4A16LinearKernel requires CUDA or ROCm"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:345:            gs not in TRITON_W4A16_SUPPORTED_GROUP_SIZES
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:351:                f"supported: {TRITON_W4A16_SUPPORTED_GROUP_SIZES} "
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py:482:        output = triton_w4a16_gemm(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:4:Hybrid W4A16 kernel: Triton for prefill, HIP skinny for decode.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:8:  M > MAX_SKINNY_BATCH_SIZE:  Triton W4A16 fused dequant GEMM
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:75:def _triton_w4a16_skinny_fmt_kernel(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:98:    Fused W4A16 GEMM reading weights from skinny format [N, K//8].
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:170:# Picked by sweeping benchmarks/kernels/benchmark_rdna_hybrid_w4a16_gemm.py + a
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:181:    # Qwen3-8B-quantized.w4a16 (gs=128, K=4096 / 12288). For these K's a
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:191:def triton_w4a16_skinny_fmt_gemm(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:200:    Fused W4A16 GEMM reading from skinny weight format [N, K//8].
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:279:        # benchmarks/kernels/benchmark_rdna_hybrid_w4a16_gemm.py after edits.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:325:    _triton_w4a16_skinny_fmt_kernel[grid](
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:378:def _rdna_hybrid_w4a16_apply_impl(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:411:        else torch.profiler.record_function(f"hybrid_triton_w4a16 {M}x{N}x{K}")
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:414:        output = triton_w4a16_skinny_fmt_gemm(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:426:def _rdna_hybrid_w4a16_apply_fake(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:441:    op_name="rdna_hybrid_w4a16_apply",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:442:    op_func=_rdna_hybrid_w4a16_apply_impl,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:444:    fake_impl=_rdna_hybrid_w4a16_apply_fake,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:448:class RDNAHybridW4A16LinearKernel(MPLinearKernel):
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:449:    """Hybrid W4A16 kernel: HIP skinny for decode, Triton for prefill.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:470:            return False, "RDNAHybridW4A16LinearKernel only targets ROCm"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:473:            return False, "RDNAHybridW4A16LinearKernel only targets gfx11/gfx12"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py:551:        output = torch.ops.vllm.rdna_hybrid_w4a16_apply(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/xpu.py:100:        out = torch.ops._xpu_C.int4_gemm_w4a16(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/zentorch.py:3:"""Zentorch W4A16 GPTQ weight-only-quantized linear kernel for AMD Zen CPUs.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/zentorch.py:37:    """W4A16 GPTQ kernel backed by ``torch.ops.zentorch.zentorch_woq_linear``."""
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/zentorch.py:58:        """Eligibility predicate for the zentorch W4A16 GPTQ fast path.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/zentorch.py:174:        layer._zentorch_kind = "compressed_tensors_w4a16_gptq"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/zentorch.py:177:            "[zen_cpu] Using zentorch_woq_linear for W4A16 GPTQ "
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/__init__.py:35:from vllm.model_executor.kernels.linear.mixed_precision.rdna3_w4a16 import (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/__init__.py:36:    RDNA3W4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/__init__.py:38:from vllm.model_executor.kernels.linear.mixed_precision.rdna_hybrid_w4a16 import (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/__init__.py:39:    RDNAHybridW4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/__init__.py:41:from vllm.model_executor.kernels.linear.mixed_precision.triton_w4a16 import (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/__init__.py:42:    TritonW4A16LinearKernel,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/__init__.py:64:    "RDNA3W4A16LinearKernel",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/__init__.py:65:    "RDNAHybridW4A16LinearKernel",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/__init__.py:66:    "TritonW4A16LinearKernel",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/cpu.py:65:    def _process_gptq_weights_w4a16(self, layer: torch.nn.Module):
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/mixed_precision/cpu.py:180:            self._process_gptq_weights_w4a16(layer)
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/nvfp4/marlin.py:19:    """NVFP4 weight-only GEMM via Marlin (W4A16)."""
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/nvfp4/flashinfer.py:34:class FlashInferCuteDslNvFp4W4A16LinearKernel(NvFp4LinearKernel):
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/nvfp4/flashinfer.py:43:                return False, "FlashInfer CuTe-DSL W4A16 requires CUDA"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/nvfp4/flashinfer.py:52:            return False, "FlashInfer CuTe-DSL W4A16 requires sm_100 or sm_12x"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/nvfp4/flashinfer.py:89:                f"FlashInfer CuTe-DSL W4A16 requires BF16 input, got {x.dtype}"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4.py:1419:        # (CompressedTensors-format AWQ/W4A16 _packed, _scale)
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_dspark.py:81:        self.markov_w2.is_w4a16_nvfp4 = False
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_dspark.py:109:        if self.markov_w2._retain_weight_for_gather and self.markov_w2.is_w4a16_nvfp4:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_dspark.py:110:            # Use the fast Triton kernel for W4A16 NVFP4 weights with BF16
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_dspark.py:152:                    "retained ModelOpt W4A16 NVFP4 weights."
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/k2_horizon.py:163:    use_int4_w4a16: bool = False,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/k2_horizon.py:181:    if use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/k2_horizon.py:201:    # Note: for use_int8_w8a16 or use_int4_w4a16, the activations are
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/k2_horizon.py:243:        use_int4_w4a16=use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/k2_horizon.py:266:        use_int4_w4a16=use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/k2_horizon.py:788:            use_int4_w4a16=False,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/moe_wna16.py:51:    """Config class for MOE WNA16 (W8A16/W4A16) quantization."""
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/moe_wna16.py:228:    """Linear method for MOE WNA16 (W8A16/W4A16) quantization.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/moe_wna16.py:231:        quant_config: The MOE WNA16 (W8A16/W4A16) quantization config.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:139:    # W4A16 NVFP4: 4-bit float weights, fp16/bf16 activations.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:140:    "W4A16_NVFP4": ("modelopt_fp4", "w4a16_nvfp4_config"),
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:738:        # W4A16_NVFP4 -> W4A16: FP4 Marlin GEMM with bf16/fp16 activations
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:781:        # loaded and can zero every expert, so route it through W4A16.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:792:                quant_method = "W4A16_NVFP4"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:836:        # W4A16 mode fires for W4A16_NVFP4 on-disk checkpoints. With
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:842:        self.use_a16 = quant_config.quant_method == "W4A16_NVFP4"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1518:        w4a16_nvfp4_config: ModelOptNvFp4Config,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1526:        self.w4a16_nvfp4_config = w4a16_nvfp4_config
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1562:        # Turing and up (SM75+): NVFP4 routed experts run via Marlin W4A16
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1605:        # provided. Both NVFP4 (W4A4) and W4A16_NVFP4 share the same packing
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1611:                    "W4A16_NVFP4",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1630:        # Sibling config for layers that declare quant_algo: "W4A16_NVFP4".
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1632:        # QuantSpec (W4A16) for the generic ModelOptLinearMethod. The MoE side
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1633:        # reads quant_config.quant_method == "W4A16_NVFP4" to set use_a16 →
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1635:        w4a16_nvfp4_config = ModelOptNvFp4Config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1636:            quant_method="W4A16_NVFP4",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1655:            w4a16_nvfp4_config=w4a16_nvfp4_config,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1797:            if quant_algo == "W4A16_NVFP4":
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1799:                    quant_config=self.w4a16_nvfp4_config,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:1914:    """NVFP4 weight scheme (W4A4 and W4A16 share it). Weight-role only today."""
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2302:    W4A4 has both -> computed; W4A16 has no input_global_scale -> skipped.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2321:        # W4A16 (activation is None) → use_a16=True defaults to Marlin *and*
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2322:        # honors --linear-backend (matches upstream ModelOptNvFp4W4A16LinearMethod
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2421:    """Interim: register then drop a W4A16 checkpoint's on-disk input_scale.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2438:                "Dropping input_scale from a weight-only W4A16 NVFP4 "
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2539:        layer.is_w4a16_nvfp4 = (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2543:            if not layer.is_w4a16_nvfp4:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2545:                    "Gathered projection is only supported for ModelOpt W4A16 "
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2616:    # NVFP4 family (W4A4 / W4A16).
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2622:    if algo == "W4A16_NVFP4":
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py:2623:        # W4A16: fp4 weight, no activation quant (-> Marlin). _DROP_INPUT_SCALE
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/mxfp4.py:18:    mxfp4_w4a16_moe_quant_config,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/mxfp4.py:834:            # Canonical ``mxfp4`` checkpoints are weight-only W4A16. The
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/mxfp4.py:837:            return mxfp4_w4a16_moe_quant_config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_wna16_linear.py:308:    """XPU linear method for INC w4a16 quantization (symmetric only).
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_wna16_linear.py:314:    that ``torch.ops._xpu_C.int4_gemm_w4a16`` expects.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_wna16_linear.py:341:        out = torch.ops._xpu_C.int4_gemm_w4a16(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_wna16_scheme.py:32:XPU_ONEDNN_BACKENDS = ("w4a16", "w4a8")
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_w4a8_linear.py:14:    ``int4_gemm_w4a8`` and ``int4_gemm_w4a16`` accept bit-identical weights, so
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_w4a8_linear.py:18:    for compute-bound shapes (large token counts, e.g. diffusion), where w4a16
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_w4a8_linear.py:31:    # token count the per-token quantization overhead dominates and w4a16 is
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_w4a8_linear.py:80:        # w4a8 path and leave ``scales`` untouched for the w4a16 fallback.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_mxfp4_moe.py:47:    when requested; otherwise it uses CUTLASS W4A4, XPU W4A4, or Marlin W4A16.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/inc/schemes/inc_mxfp4_moe.py:153:        # b12x selects W4A8 or W4A16; XPU uses W4A4; Marlin uses W4A16.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/schemes/compressed_tensors_w4a4_mxfp4.py:36:    Otherwise: W4A16 weight-only via Marlin.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe.py:107:                    from .compressed_tensors_moe_w4a16_flydsl import (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe.py:108:                        CompressedTensorsW4A16FlydslMoEMethod,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe.py:111:                    logger.info_once("Using CompressedTensorsW4A16FlydslMoEMethod")
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe.py:112:                    return CompressedTensorsW4A16FlydslMoEMethod(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_w4a16_flydsl.py:19:    int4_w4a16_moe_quant_config,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_w4a16_flydsl.py:87:class CompressedTensorsW4A16FlydslMoEMethod(CompressedTensorsMoEMethod):
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_w4a16_flydsl.py:198:        # Reconfigure packed weights and scales to match flydsl_w4a16 format
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_w4a16_flydsl.py:257:        return int4_w4a16_moe_quant_config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_w4a4_mxfp4.py:150:            # b12x selects W4A8 or W4A16; XPU uses W4A4; Marlin uses W4A16.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/quark/quark_moe.py:26:    mxfp4_w4a16_moe_quant_config,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/quark/quark_moe.py:220:            # All OCP MX schemes (W4A16, W4A8, etc.) handled by QuarkOCP_MX_MoEMethod
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/quark/quark_moe.py:1257:            # W4A16: weight-only MXFP4
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/quark/quark_moe.py:1445:        """Setup kernel using oracle functions for MXFP4 schemes (W4A16, W4A8)."""
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/quark/quark_moe.py:1503:        # For oracle-based backends (W4A16, W4A8), use make_mxfp4_moe_quant_config
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/quark/quark_moe.py:1531:            return mxfp4_w4a16_moe_quant_config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/utils/marlin_utils.py:664:                "(It is slower than Marlin W4A16 on other devices). "
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:110:    use_int4_w4a16: tl.constexpr,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:191:    if use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:207:    if not has_zp and use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:211:    elif has_zp and use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:237:        if use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:249:        if has_zp and use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:280:        if use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:688:    use_int4_w4a16: bool,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:757:        use_int4_w4a16=use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:780:    use_int4_w4a16: bool,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:815:    elif use_int8_w8a16 or use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:931:    use_int4_w4a16: bool,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:943:    if (use_int8_w8a16 or use_int4_w4a16) and (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:952:            bit=4 if use_int4_w4a16 else 8,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:987:            use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1009:            use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1354:    elif dtype in ["int4_w4a16", "int8_w8a16"] and block_shape is not None:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1358:        bit = 4 if dtype == "int4_w4a16" else 8
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1438:        if dtype == "int4_w4a16":
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1465:    use_int4_w4a16: bool = False,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1491:        use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1519:    use_int4_w4a16: bool = False,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1553:    use_int4_w4a16: bool = False,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1566:            (use_int8_w8a16 or use_int4_w4a16)
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1620:        use_int4_w4a16=quant_config.use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1667:    use_int4_w4a16: bool = False,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1692:    if use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1717:        use_int4_w4a16=use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1721:    # Note: for use_int8_w8a16 or use_int4_w4a16, the activations are
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1786:        use_int4_w4a16=use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1809:        use_int4_w4a16=use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py:1848:        use_int4_w4a16=use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_flydsl_moe.py:142:        "dtype=int4_w4a16,backend=flydsl.json"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/fused_flydsl_moe.py:234:    # (W4A16) path. The stage-1 intermediate now lives in sorted
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/routed_experts.py:620:            "CompressedTensorsW4A16FlydslMoEMethod",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:41:    use_int4_w4a16: bool = False,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:55:    elif use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:56:        return "int4_w4a16"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:395:    def use_int4_w4a16(self) -> bool:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:399:    def use_nvfp4_w4a16(self) -> bool:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:422:    def use_mxfp4_w4a16(self) -> bool:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:447:            use_int4_w4a16=self.use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:696:def mxfp4_w4a16_moe_quant_config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:863:def nvfp4_w4a16_moe_quant_config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/config.py:888:def int4_w4a16_moe_quant_config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/b12x.py:42:    ("mxfp4", None): ("w4a16", "fp4_e8m0_k32", "w31"),
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/b12x.py:45:    ("nvfp4", None): ("w4a16", "modelopt_nvfp4", "w13"),
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/b12x.py:383:        if self._apply_router_weight_on_input and self._quant_mode != "w4a16":
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/b12x.py:385:                "b12x MoE supports apply_router_weight_on_input only with W4A16"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/b12x.py:693:                unit_scale_contract=self._quant_mode == "w4a16",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/b12x.py:766:            unit_scale_contract=self._quant_mode == "w4a16",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py:20:    int4_w4a16_moe_quant_config,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py:352:        return int4_w4a16_moe_quant_config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py:878:    """RDNA3 (gfx1100) W4A16 weight post-processing.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py:937:    """CPU INT4 W4A16 weight post-processing."""
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:28:    mxfp4_w4a16_moe_quant_config,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:119:    AITER_MXFP4_BF16 = "AITER_MXFP4_BF16"  # W4A16: CK kernel (gfx950)
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:123:    # W4A16: aiter Triton moe_gemm_a16w4 kernel (gfx942/gfx950/gfx1250)
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:149:    # aiter Triton W4A16 shares the triton_kernels weight format
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:247:        from vllm.model_executor.layers.fused_moe.experts.aiter_mxfp4_w4a16_moe import (
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:248:            AiterW4A16ExpertsMonolithic,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:251:        return [AiterW4A16ExpertsMonolithic]
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:1943:        return mxfp4_w4a16_moe_quant_config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/nvfp4.py:18:    nvfp4_w4a16_moe_quant_config,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/oracle/nvfp4.py:542:        return nvfp4_w4a16_moe_quant_config(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/flashinfer_b12x_moe.py:66:        # a synthesized uniform-1.0 tensor for W4A16 checkpoints that lack
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/flashinfer_b12x_moe.py:127:            # W4A16 NVFP4 checkpoints have no calibrated a2_gscale; b12x
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/flashinfer_b12x_moe.py:182:        # b12x performs in-kernel BF16->FP4 activation quant, so W4A16
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py:323:        # mxfp4 i.e. w4a4, w4a16 uses BLOCK_1X32
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py:325:        if quant_config.use_mxfp4_w4a4 or quant_config.use_mxfp4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py:380:        # For gpt-oss i.e. use_mxfp4_w4a16=True, the weights are shuffled by
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py:396:        elif quant_config.use_mxfp4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py:424:            bias1=quant_config.w1_bias if quant_config.use_mxfp4_w4a16 else None,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py:425:            bias2=quant_config.w2_bias if quant_config.use_mxfp4_w4a16 else None,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/xpu_moe.py:268:    """W4A16 INT4-symmetric MoE backed by `xpu_fused_moe(is_int4=True)`.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/triton_moe.py:254:        if self.quant_config.use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/triton_moe.py:343:                use_int4_w4a16=self.quant_config.use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/triton_moe.py:405:                use_int4_w4a16=self.quant_config.use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/triton_moe.py:523:                use_int4_w4a16=self.quant_config.use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/triton_moe.py:648:        if self.quant_config.use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/triton_moe.py:728:            use_int4_w4a16=self.quant_config.use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/triton_moe.py:761:            use_int4_w4a16=self.quant_config.use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py:543:            quant_config.use_mxfp4_w4a16
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py:544:            or quant_config.use_nvfp4_w4a16
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py:545:            or quant_config.use_int4_w4a16
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py:548:        ), "Supports only {mxfp,nvfp,int}4_w4a16, int8_w8a16 or fp8_w8a16"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py:604:        if self.quant_config.use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py:610:        elif self.quant_config.use_mxfp4_w4a16 or self.quant_config.use_nvfp4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/cpu_moe.py:556:# MXFP4 W4A16 MoE
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/cpu_moe.py:575:    """CPU MXFP4 W4A16 modular MoE experts."""
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/cpu_moe.py:718:# INT4 W4A16 MoE
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/cpu_moe.py:784:    """CPU INT4 W4A16 group-quantized modular MoE experts.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/cpu_moe.py:922:                "CPUExpertsInt4 (W4A16) does not support "
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/fused_batched_moe.py:440:    use_int4_w4a16: bool,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/fused_batched_moe.py:445:    assert not use_int4_w4a16
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/fused_batched_moe.py:575:        assert not self.quant_config.use_int4_w4a16, "NYI"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/fused_batched_moe.py:799:        assert not self.quant_config.use_int4_w4a16, "NYI"
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/fused_batched_moe.py:906:        if self.quant_config.use_int4_w4a16:
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/fused_batched_moe.py:982:            use_int4_w4a16=self.quant_config.use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/fused_batched_moe.py:1028:            use_int4_w4a16=self.quant_config.use_int4_w4a16,
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py:24:    "AiterW4A16ExpertsMonolithic",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py:25:    "aiter_triton_kernel_w4a16_moe_forward",
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py:40:def _aiter_w4a16_silu_via_a8w4(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py:60:    MXFP4 w4a16 MoE with a SILU (concatenated ``[gate | up]``) activation.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py:132:def aiter_triton_kernel_w4a16_moe_forward(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py:227:        return _aiter_w4a16_silu_via_a8w4(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py:295:class AiterW4A16ExpertsMonolithic(mk.FusedMoEExpertsMonolithic):
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py:390:        return aiter_triton_kernel_w4a16_moe_forward(
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rdna3_moe.py:3:"""Fused MoE W4A16 experts on the RDNA3 (gfx1100) HIP kernel.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rdna3_moe.py:6:expert routing + W4A16 dequant + dot product with atomic output accumulation.
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rdna3_moe.py:8:Weight format (per expert, same as the dense RDNA3 W4A16 kernel):
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rdna3_moe.py:56:    """W4A16 experts backed by ``moe_gptq_gemm_rdna3`` (gfx1100).
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/experts/rdna3_moe.py:72:        assert quant_config.use_int4_w4a16, "Supports only int4_w4a16"
+/opt/venv/lib/python3.12/site-packages/vllm/utils/flashinfer.py:430:    """Return ``True`` if FlashInfer's CuTe-DSL W4A16 GEMM is available."""
+/opt/venv/lib/python3.12/site-packages/vllm/config/kernel.py:276:    - "aiter_triton_mxfp4_bf16": Use the AITER Triton MXFP4 W4A16
+/opt/venv/lib/python3.12/site-packages/vllm/config/kernel.py:279:    - "rdna3": Use the fused RDNA3 W4A16 HIP kernel (ROCm gfx1100 only)
+/opt/venv/lib/python3.12/site-packages/vllm/config/kernel.py:310:      (BF16, NVFP4, MXFP8, W4A16_NVFP4)
+/opt/venv/lib/python3.12/site-packages/vllm/config/kernel.py:334:    ``{"nvfp4_w4a16": "humming"}``."""

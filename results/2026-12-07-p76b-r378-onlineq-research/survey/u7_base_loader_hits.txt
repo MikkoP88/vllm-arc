@@ -1,0 +1,14 @@
+51:        log_online_quantization(vllm_config)
+78:            # to have test coverage on peak memory for online quantization.
+86:            # Process weights into kernel format. Note that when using online
+88:            if _has_online_quant(model):
+106:def log_online_quantization(vllm_config: VllmConfig) -> None:
+107:    """Log the online-quantized layer count and types, when applicable."""
+108:    from vllm.model_executor.layers.quantization.online.base import (
+113:    online_quantization_config = getattr(
+114:        quant_config, "online_quantization_config", None
+116:    if isinstance(online_quantization_config, OnlineQuantizationConfig):
+117:        quant_config = online_quantization_config
+122:        "Quantized %d layers of types: %s",
+124:        "; ".join(quant_config.quantized_layer_summaries),
+128:def _has_online_quant(model: nn.Module):

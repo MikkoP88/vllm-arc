@@ -1,0 +1,85 @@
+r378 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+?? results/2026-12-07-p76b-r378-onlineq-research/
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 98 +++++++++++++++++++++++++++++++++++++++
+ README.md                         |  2 +-
+ docs/STATUS-arc.md                | 61 ++++++++++++++++++++++++
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  1 +
+ docs/history/STATUS_HISTORY.md    |  1 +
+ docs/history/TESTING_HISTORY.md   |  1 +
+ tools/ar/r342_bank_digests.py     |  1 +
+ tools/ar/r346_guide_digests.py    |  1 +
+ tools/ar/r347_history_digests.py  |  7 +--
+ tools/ar/r348_gate_wiring.py      |  6 +--
+ 11 files changed, 173 insertions(+), 8 deletions(-)
+
+-- bank contents (names + sizes):
+      8310  VERDICT.md
+      3231  changed_files.txt
+      5073  SHA256SUMS
+     15448  findings_onlineq.txt
+     22553  instruments.txt
+      1521  survey/_probe_errors.txt
+        10  survey/_probe_errors2.txt
+        10  survey/_probe_errors3.txt
+        72  survey/image_id.txt
+         0  survey/image_manifest_env.txt
+       164  survey/s0_meta.txt
+     14327  survey/s1_base.py
+        86  survey/s1_online_tree.txt
+     11383  survey/s2_online_mxfp4.py
+      8769  survey/s3_online_mxfp8.py
+     10032  survey/s4_config_quantization.py
+     20750  survey/s5_xpu_platform_supported_quant.txt
+     72903  survey/s6_oracle_mxfp4.py
+       160  survey/s6a_inc___init__.py
+      9072  survey/s6a_inc_config_parser.py
+     13702  survey/s6a_inc_inc.py
+      1393  survey/s6a_inc_inc_linear.py
+        70  survey/s6a_inc_tree.txt
+         1  survey/s6b_wheel_mxk8v4.txt
+     47030  survey/s6c_wheel_w4a16.txt
+      4524  survey/s6d_wheel_online_moe_methods.txt
+      5625  survey/s7_qwen3next_moe_block.py
+     28425  survey/s8_online_fp8.py
+      4760  survey/s8_online_int8.py
+      7391  survey/s8_online_nvfp4.py
+      3780  survey/s9_serve_quant.txt
+     10703  survey/t1_xpu_moe.py
+       218  survey/t1b_xpu_moe_classes.txt
+      4707  survey/t2_oracle_mxfp8.py
+     27779  survey/t3_oracle_fp8.py
+     44262  survey/t4_linear_factory.py
+      8060  survey/t4b_linear_mixed_xpu.py
+      7024  survey/t5_quantization_init.py
+      6528  survey/t6_online_moe_base.py
+     51844  survey/t7_routed_experts.py
+     44505  survey/t8_xpu_ops.py
+      2680  survey/t9_envs_census.txt
+     12557  survey/u1_base_config.py
+       570  survey/u2_model_config_hits.txt
+       151  survey/u2_model_config_quant_method.txt
+      4761  survey/u3_fused_moe_init.py
+     18418  survey/u4_fused_moe_interface.py
+        56  survey/u4_xpu_kernels_root.txt
+      6005  survey/u5_fp8_config_cls.py
+         1  survey/u5_fp8_hits_QuantizationConfigArgs.txt
+        30  survey/u5_fp8_hits_get_quant_method.txt
+       366  survey/u5_fp8_hits_online.txt
+         1  survey/u5_fp8_hits_quantization_config.txt
+       865  survey/u7_base_loader_hits.txt
+      4603  survey/u7_base_loader_region.txt
