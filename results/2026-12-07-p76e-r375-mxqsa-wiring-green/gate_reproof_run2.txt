@@ -1,0 +1,6 @@
+2
+mx_records_cellA (re-proof over the banked serve.log): exact_lines=2 total_lines=2
+R375_MX_RECORD_OK (re-proof run 2: the RECORDED posture: 2 construction(s) resolved format=mxfp8 slot_bytes=528 page_bytes=33792 source=cache_dtype, total main-KV records=2 -- no foreign-format record; the engine-side proof of the packed mode, x2 TP2 ranks; page_bytes = the construction-time 64 x 1 x 528, pre-alignment)
+mx_records_cellB (re-proof over the banked serveB.log): total_lines=0 (must be 0 -- the mode-off identity)
+R375_CELLB_MXOFF_OK (re-proof: ZERO main-KV records on the fp8 cell -- the mode-off identity holds)
+VERDICT_REPROOF_RUN2 GREEN GATE_FAIL=0 (the one run-1 RED gate re-proven over the SAME banked boot logs; every other gate was green at run 1 and its recorded line is the proof) 2026-12-07T00:14:42Z

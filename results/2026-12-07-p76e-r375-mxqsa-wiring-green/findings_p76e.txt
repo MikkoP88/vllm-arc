@@ -1,0 +1,111 @@
+findings_p76e.txt — the r375 MX-QSA mxfp8 e2e wiring close-out findings
+(the rung's decision record; every claim traces to a banked line in
+this dir, the recorded-value law)
+
+D1. THE PHASE-TRUTH LAW (new, this rung — the run-1 RED's one root
+    cause). The construction-time record renders
+    "page_bytes=33792" = 64 x 1 x 528: cache_config.block_size still
+    holds the CONFIG DEFAULT 64 when the owner gate runs at backend
+    __init__, BEFORE kv_cache_utils' attention-block alignment (the
+    "Setting attention block size to 1088" lines print later in the
+    boot, mamba align lines at that). The r374 bank's 574,464 B/page
+    (1088 x 528) is the POST-alignment page the wheel's pool
+    allocation rides on. BOTH are true pages at their own boot
+    phases; the run-1 gate transcribed the post-alignment number and
+    the engine truthfully rendered the construction-time one — the
+    gate was the only defect (the r372a resolved-dtype class exactly:
+    gate the engine's true render at the record's phase, never a
+    number derived at a different boot phase). Corollary recorded for
+    the next rungs: mxk8v4/mxfp4 construction records will render
+    64 x 1 x 400 = 25,600 and 64 x 1 x 272 = 17,408 respectively —
+    derive gate expectations from the RECORD's phase, not the bank's
+    page arithmetic. Evidence: mx_records_cellA.txt (x2 ranks,
+    page_bytes=33792), kv_pool_cellA.txt (the align lines), leg.log
+    (the run-1 FAIL line + the r375a fix note in the runner).
+
+D2. THE STORE CENSUS IS EMPTY (recorded, never guessed): the wheel
+    prints ZERO lines matching "to store kv cache" on an mxfp8 boot
+    (store_lines_cellA.txt, 0 bytes) — the standard resolve path (the
+    wheel-side "Using fp8_e4m3 data type to store kv cache" print)
+    never runs under the MX mode, and the wheel has NO mxfp8 store
+    print of its own. The residual design question from the tools
+    trio is now closed from recorded bytes. The fp8 cell B prints the
+    fp8 store line x1 as always (serveB.log) — the discriminator
+    works both directions.
+
+D3. THE POOL ARITHMETIC HELD (the FIDELITY format measured): cell A
+    558,891 tokens vs cell B 574,619 — measured ratio 0.97264 vs the
+    pure slot ratio 512/528 = 0.96970; expected ~557,206, actual
+    +1,686 tokens (~0.9 MB more available KV bytes this boot — the
+    boot-to-boot free-memory variance class; the r372 leg measured
+    the same order across its cells). The MEASURED pool delta is
+    -15,728 tokens (markers.txt, mx_compare.txt). mxfp8 is the
+    FIDELITY format at this geometry: 1.03125x the fp8 champion's page
+    bytes — the byte win NOT the claim (the r373 D-survey verdict,
+    now e2e).
+
+D4. THE CHAMPION IDENTITY IS EXACT: cell B pool = 574,619 tokens —
+    byte-stable the r372 cell-A reproduction; the fp8 store line +
+    kv_cache_dtype echo + ZERO main-KV records (the MX record is
+    MX-branch-only) + idx-fp8 x2 ranks + the environ census
+    pids_seen=4 with the env present. The 2-file qsa overlay
+    disturbs NOTHING when the mode is off (kv_pool_cellB.txt,
+    serveB.log, markers.txt).
+
+D5. THE E2E FACE PASSED — the correctness arbiter for the whole lane:
+    the mxfp8 cell generated coherently on all 3 battery prompts
+    (Paris / Fibonacci / noble gases — probe_cellA.out) with clean
+    logprobs. The MX_M8 inline-E8M0 decode + the triton_mx_store + the
+    ONE-uint8-pool-view K/V addressing work end-to-end on real
+    weights. The r373 5b landmine class (flash_attn_varlen reading
+    packed bytes as values — the IEXP_QSA_DENSE dense fast path now
+    UNREACHABLE under MX by construction, the early return precedes
+    the dense branch) would have surfaced as garbage output or nan
+    logprobs here; it did not.
+
+D6. THE TEMP-0 DIVERGENCE RECORD (expected, never a gate — the r369
+    cross-image law): all 3 prompts diverged between the mxfp8 and
+    fp8_e4m3 cells (mx_compare.txt) in the scale-granularity
+    neighborhood — the same semantic answers with different surface
+    forms (e.g. the Fibonacci seed rendered "1 and 1" vs "0 and 1";
+    both Paris answers correct with different continuations). mxfp8
+    carries per-32-group E8M0 scales vs the champion's per-layer fp8
+    scales; per-prompt divergence is the expected signature, and the
+    per-lane quality measurement belongs to the P7.8 faces (the
+    dense-lane verdict does not transfer — the probe/e2e sign
+    inversion law).
+
+D7. THE r373 D3 SURVEY CONFLATION — CORRECTED BY OMISSION, held at
+    e2e (the r374 display-slip precedent: banks immutable, the
+    correction recorded in THIS rung's bank). The r373 survey line
+    that read "_qsa_mqa_paged_kernel walks the main-KV pool" was
+    wrong; the committed r375 wiring carries NO MQA branch and this
+    leg proves why: the MQA paged kernel walks the COMPRESSED INDEXER
+    cache (indexer_qsa.py:361-373), never the main-KV pool — the
+    idx-fp8 records (x2 ranks, both cells) prove the indexer side ran
+    its own dtype posture (float8_e4m3fn) independent of the main-KV
+    MX mode. The main-KV readers are exactly the split-K kernel + the
+    dense fast path; the fused _qsa_topk_expand stayed live over the
+    packed pool (fused_kernel_lines.txt x1).
+
+D8. THE CHAMPION AXES RODE BOTH CELLS (the r369/r370/r372 posture,
+    now on the p74f image): 15 GiB PLE tier x2 + zero 8 GB defaults
+    (both cells), mamba float16 + the 1088 align lines, TRUE eager
+    (CompilationMode.NONE), checkpoint-native quant/dtype
+    (config-driven + --quantization/--dtype omitted), the qwen4
+    native skin, text-only, topk=fused. Evidence: wiring_evidence.txt,
+    kv_pool_cellA/cellB.txt, leg.log.
+
+D9. HYGIENE: the leg ran under the EXIT-trap W14 CLEAN restore
+    (W14_FINAL rc=0, HEALTH_OK 00:11:26Z + GEN_OK, the one real
+    generation); zero oom/kill lines; zero kernel-fault dmesg lines.
+    The bank's two mq_connect_ip literals were redacted RIG_ADDR via
+    the byte-exact binary-mode pass (results/REDACTION-2026-12-07-
+    p76e.md, residue-pinned in this same increment). The bank is
+    otherwise born-clean.
+
+NEXT: mxk8v4 (the champion candidate — the 4-bit V decode leg + the
+QSA_MX_KV_DTYPES extension; the construction record will render
+page_bytes=25600 per D1), then mxfp4 (max capacity; page_bytes=17408
+per D1; the 4-bit-K quality question measured per-lane on the P7.8
+faces).

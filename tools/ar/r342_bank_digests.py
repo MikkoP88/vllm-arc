@@ -580,6 +580,7 @@ results/2026-12-06-p76a-r371-fp8qsa-form-green|b2c80137b49c4078c9d3b21281529f963
 results/2026-12-06-p76c-r373-mxqsa-research|e4b23b2e8caa75dd545aef25771b41c159dc2c571e2d3e25ba60e18ae81df539|1
 results/2026-12-06-p76d-r374-mxqsa-form-green|36e17d28809d9107b9a5d026f1d3230fdf6c1b496f175a29afba5f944ce836f9|1
 results/2026-12-06-r366-residue-freeze|0c1a0075b5cd1bdd5441bb47d84efa6a40c0e2e443113d7407e23479bcbf9fab|1
+results/2026-12-07-p76e-r375-mxqsa-wiring-green|620df091d5dbe1bec5db921e59b0c278c5fef205309f335579ebb470d588e0e0|1
 """
 
 PRE_CONVENTION = """
@@ -1268,6 +1269,7 @@ results/REDACTION-2026-12-06-p75.md|dbf0c9f22494c6e9cae551c435774c0a702b6c27bf4a
 results/REDACTION-2026-12-06-p75b.md|d930374d718300acde14e2cde7c1885bfd49f3f8c7bfde525cdada00ea1225e5
 results/REDACTION-2026-12-06-p76.md|7790423eed40ea24535be73b5b38b64a27a673799f32f8b020e3c0b411127e5e
 results/REDACTION-2026-12-06-p76b.md|daf5fdbc8f8df42f3b4092d8af4a0bd9388745e2e2f05b9dc71721006e942e2f
+results/REDACTION-2026-12-07-p76e.md|57783f2234ad380601350708306808d1da16908970d781737ab6a9ee4b8d5e6b
 """
 
 # r350: the unpinned pre-convention non-VERDICT working dirs (the C

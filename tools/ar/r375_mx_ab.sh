@@ -7,6 +7,26 @@
 # ARC_KVDTYPE passes --kv-cache-dtype through verbatim, so mxfp8 needs
 # ZERO serve-side edits; the md5 is re-verified on the rig).
 #
+# r375a (2026-12-07, the gate-pattern fix -- the r372a two-run law): the
+# first leg run banked every engine gate GREEN over both cells (the
+# mxfp8 construction record x2 ranks, the pool arithmetic 558,891 =
+# the 512/528 slot ratio holding, the champion identity 574,619
+# EXACT, both batteries coherent, the W14 CLEAN restore) but counted
+# the record gate RED on this script's own defect -- the exact-form
+# pattern transcribed page_bytes=574464 (the r374 bank's POST-alignment
+# page, 1088 x 528) while the engine record truthfully renders the
+# CONSTRUCTION-TIME page_bytes=33792 = 64 x 1 x 528 (cache_config
+# .block_size still the config default 64 at backend __init__, BEFORE
+# the "Setting attention block size to 1088" alignment prints later in
+# the boot -- the phase-truth law: gate the engine's true render at
+# the record's phase, never a number derived at a different boot
+# phase). The engine and the image were correct; the gate arithmetic
+# was the only defect (the r372a resolved-dtype class exactly). Fixed
+# in place in the committed runner and re-proven over the SAME BANKED
+# boot logs -- the boots were never re-run: the recorded values are
+# the proof, and the banked first-run RED verdict + the corrected
+# re-proof are both kept (never hidden).
+#
 # WHAT THIS LEG PROVES (plan P7.6(e), the r373 survey + the r374
 # mechanism proof landed as WIRING, now the e2e arbiter): the mxfp8
 # packed main-KV mode boots, serves, and generates on real weights over
@@ -27,15 +47,24 @@
 #         surface reached the engine args -- --kv-cache-dtype mxfp8,
 #         the dense MX lane's own menu string),
 #       - the construction-time record "QSA main-KV cache:
-#         format=mxfp8 slot_bytes=528 page_bytes=574464
+#         format=mxfp8 slot_bytes=528 page_bytes=33792
 #         source=cache_dtype" >= 1 (one logger.info per worker process
 #         -- the indexer_qsa.py:221 latch idiom; expected 2, one per TP2
 #         rank; the TOTAL "QSA main-KV cache:" line count must equal the
 #         exact-form count -- no record of any other format; the full
-#         lines BANKED). page_bytes = block_size x num_kv_heads x
-#         slot_bytes = 1088 x 1 x 528 (the r374 P5 page geometry; a
-#         different rendered number is a real geometry defect and the
-#         gate fires),
+#         lines BANKED). page_bytes = cache_config.block_size x
+#         num_kv_heads x slot_bytes = 64 x 1 x 528 = 33792 at the
+#         record's PHASE: the owner gate runs at backend __init__
+#         BEFORE kv_cache_utils' attention-block alignment (the
+#         "Setting attention block size to 1088" lines print LATER in
+#         the boot), so cache_config.block_size still holds the config
+#         default 64 -- the CONSTRUCTION-TIME page. The r374 bank's
+#         574,464 B/page (1088 x 528) is the POST-alignment page the
+#         wheel's pool allocation rides on; both numbers are true pages
+#         at their own boot phases, and this gate keys the
+#         construction-time one (r375a, the r372a resolved-dtype
+#         precedent: gate the engine's true render, never a number
+#         derived at a different phase),
 #       - the discriminator: ZERO "Using fp8_e4m3 data type to store kv
 #         cache" lines (the MX branch skips the standard resolve path
 #         the wheel-side print rides on) -- and every "to store kv
@@ -91,7 +120,9 @@
 #   R375_MX_BOOT_OK      bootA shows kvdtype=mxfp8 on the KNOBS line +
 #                        idxdtype=fp8 on the P7 line (cell A resolved)
 #   R375_MX_RECORD_OK    serve.log: the mxfp8 construction record
-#                        (exact form, page_bytes=574464) >= 1 AND total
+#                        (exact form, page_bytes=33792 -- the
+#                        construction-time 64 x 1 x 528, pre-alignment)
+#                        >= 1 AND total
 #                        main-KV records == exact (THE RUNG'S OWN GATE)
 #   R375_MX_STORE_OFF_OK zero fp8 store lines on the mxfp8 cell (all
 #                        "to store kv cache" lines banked verbatim)
@@ -443,14 +474,19 @@ MXE=$(gcount "kv_cache_dtype=mxfp8")
 # exist. One record per worker rank (TP2 -> 2; the module-level latch
 # keeps it to one per process); the gate holds at >= 1 and BANKS the
 # full lines + counts (the recorded-value discipline). page_bytes must
-# render 574464 = 1088 x 1 x 528 (the r374 P5 page geometry; any other
-# number is a real geometry defect) ----
-MXA=$(gcount "QSA main-KV cache: format=mxfp8 slot_bytes=528 page_bytes=574464 source=cache_dtype")
+# render 33792 = 64 x 1 x 528 (the CONSTRUCTION-TIME page:
+# cache_config.block_size still the config default 64 at backend
+# __init__, before the 1088 attention-block alignment prints later in
+# the boot -- the r375a phase-truth fix, the r372a resolved-dtype
+# precedent; the post-alignment 574,464 B/page is the r374 bank's
+# number, a different boot phase; any other rendered number IS a real
+# geometry defect) ----
+MXA=$(gcount "QSA main-KV cache: format=mxfp8 slot_bytes=528 page_bytes=33792 source=cache_dtype")
 MXTOT=$(gcount "QSA main-KV cache:")
 mx_record_capture "$D" "$D/mx_records_cellA.txt"
 echo "mx_records_cellA: exact_lines=$MXA total_lines=$MXTOT" | tee -a "$D/markers.txt"
 if [ "${MXA:-0}" -ge 1 ] && [ "${MXTOT:-0}" = "${MXA:-0}" ]; then
-  echo "R375_MX_RECORD_OK (the RECORDED posture: $MXA construction(s) resolved format=mxfp8 slot_bytes=528 page_bytes=574464 source=cache_dtype, total main-KV records=$MXTOT -- no foreign-format record; the engine-side proof of the packed mode, from the layer's own voice, expected x2 TP2 ranks)"
+  echo "R375_MX_RECORD_OK (the RECORDED posture: $MXA construction(s) resolved format=mxfp8 slot_bytes=528 page_bytes=33792 source=cache_dtype, total main-KV records=$MXTOT -- no foreign-format record; the engine-side proof of the packed mode, from the layer's own voice, expected x2 TP2 ranks; page_bytes = the construction-time 64 x 1 x 528, pre-alignment)"
 else
   echo "R375_MX_RECORD: FAIL (exact='$MXA' total='$MXTOT' -- the recorded main-KV posture does not prove the mxfp8 packed mode at the engine; read $D/mx_records_cellA.txt)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
