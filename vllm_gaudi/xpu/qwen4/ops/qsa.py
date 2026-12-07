@@ -1,7 +1,16 @@
 # PORT r355 (P7.2, 2026-12-05): verbatim from the radiance donor
 # vllm_gaudi/models/qwen4_exp/xpu/ops/qsa.py (CRLF->LF normalized; donor read-only
 # per the fork-model law; source sha256 in results/2026-12-05-p72-r355-qwen4-radiance-port/port_manifest.txt).
-# Rewrites: none.
+# Rewrites (fork additions, everything else donor-verbatim):
+#   r366 (P7.3) the fused-topk three-region out store + the knockout
+#     barrier (the r365 differential fix, proven by the r366 oracle).
+#   r375 (P7.6(d)) the packed-mxfp8 main-KV mode: the MX_M8 constexpr
+#     decode branch in the split-K kernel + the dispatcher/launcher
+#     MX plumbing (the "Rewrites: none" line r375 left here was stale
+#     from its own edit — repaired at r376, never recorded a lie twice).
+#   r376 (P7.6(e) NEXT) the mxk8v4 V-side 4-bit decode leg: the MX_V4
+#     constexpr branch (the dense lane's certified e2m1 unpack idiom,
+#     the r374 P8A mechanism proof) + the mx_v4 dispatcher param.
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 """Triton kernels for the Qwen4Exp weight-free QSA path."""
@@ -15,6 +24,13 @@ import torch
 
 from vllm.platforms import current_platform
 from vllm.triton_utils import HAS_TRITON, tl, triton
+
+# r376 (P7.6(e) NEXT): the dense lane's certified e2m1 unpack helper,
+# reused verbatim (the never-restyle law — the bit-law decode is
+# mx_quant._decode_e2m1's mirror, proven in the certified MX lanes and
+# in the r374 P8A mxk8v4 cycle at this exact geometry).  Module level so
+# the JIT resolves it from this kernel's globals at compile time.
+from vllm_gaudi.xpu.patches.mx_kv.triton_mx_decode import _mx_dequant_e2m1
 
 _LOGITS_WORKSPACE_BYTES = 128 * 1024 * 1024
 _TOPK_WORKSPACE_BYTES = 1024 * 1024
@@ -541,6 +557,7 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
     BLOCK_N: tl.constexpr,
     FP8_CACHE: tl.constexpr,
     MX_M8: tl.constexpr,
+    MX_V4: tl.constexpr,
 ) -> None:
     row = tl.program_id(0)
     kv_head = tl.program_id(1) % NUM_KV_HEADS
@@ -640,26 +657,63 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
                 + page_offset[:, None] * stride_v_token
                 + kv_head * stride_v_head
             )
-            v_raw = tl.load(
-                v_slot
-                + HEAD_DIM
-                + HEAD_DIM // 32
-                + dim_offsets[None, :],
-                mask=valid[:, None],
-                other=0,
-            )
-            v_sc = tl.load(
-                v_slot
-                + 2 * HEAD_DIM
-                + HEAD_DIM // 32
-                + dim_offsets[None, :] // 32,
-                mask=valid[:, None],
-                other=0,
-            )
-            values = (
-                v_raw.to(tl.float8e4nv, bitcast=True).to(tl.float32)
-                * tl.exp2(v_sc.to(tl.float32) - 127.0)
-            ).to(tl.bfloat16)
+            # r376 (P7.6(e) NEXT): the V-side format branch.  The V
+            # region start is shared ([K e4m3 x D][Ks x D/32] then V);
+            # mxfp8 reads V as e4m3 bytes-per-element, mxk8v4 halves it
+            # to e2m1 nibbles and moves the V group scales up by D//2
+            # (mx_layout the byte-geometry source of truth: [K e4m3 x
+            # D][Ks x D/32][V e2m1 x D/2][Vs x D/32]).  The e2m1 unpack
+            # is the dense lane's certified f32 flavor (_mx_dequant_e2m1,
+            # the mx_quant._decode_e2m1 bit-law mirror) with the
+            # even-element-low join interleave matching the store pack —
+            # the r374 P8A store+decode cycle bit-exact at this exact
+            # geometry; the K3 integer fast-map stays a later perf lever
+            # (never restyle at wiring time, the r278 law).
+            if MX_V4:
+                v_half = tl.load(
+                    v_slot
+                    + HEAD_DIM
+                    + HEAD_DIM // 32
+                    + dim_offsets[None, :] // 2,
+                    mask=valid[:, None],
+                    other=0,
+                )
+                v_lo = _mx_dequant_e2m1(v_half & 0xF)
+                v_hi = _mx_dequant_e2m1(v_half >> 4)
+                v_sc = tl.load(
+                    v_slot
+                    + HEAD_DIM
+                    + HEAD_DIM // 32
+                    + HEAD_DIM // 2
+                    + dim_offsets[None, :] // 32,
+                    mask=valid[:, None],
+                    other=0,
+                )
+                values = (
+                    tl.reshape(tl.join(v_lo, v_hi), (BLOCK_N, HEAD_DIM))
+                    * tl.exp2(v_sc.to(tl.float32) - 127.0)
+                ).to(tl.bfloat16)
+            else:
+                v_raw = tl.load(
+                    v_slot
+                    + HEAD_DIM
+                    + HEAD_DIM // 32
+                    + dim_offsets[None, :],
+                    mask=valid[:, None],
+                    other=0,
+                )
+                v_sc = tl.load(
+                    v_slot
+                    + 2 * HEAD_DIM
+                    + HEAD_DIM // 32
+                    + dim_offsets[None, :] // 32,
+                    mask=valid[:, None],
+                    other=0,
+                )
+                values = (
+                    v_raw.to(tl.float8e4nv, bitcast=True).to(tl.float32)
+                    * tl.exp2(v_sc.to(tl.float32) - 127.0)
+                ).to(tl.bfloat16)
         else:
             keys = tl.load(
                 k_cache_ptr
@@ -1248,6 +1302,7 @@ def qsa_sparse_paged_attention(
     k_scale: torch.Tensor | None = None,
     v_scale: torch.Tensor | None = None,
     mx_m8: bool = False,
+    mx_v4: bool = False,
 ) -> torch.Tensor:
     """Run sparse GQA directly over paged K/V caches.
 
@@ -1262,6 +1317,12 @@ def qsa_sparse_paged_attention(
     carries K + V e4m3 bytes plus inline E8M0 group scales (mx_layout the
     byte-geometry source of truth), the kernel decodes every tile in place,
     and ``k_scale``/``v_scale`` must be None (the scale-free law).
+
+    ``mx_v4=True`` (with ``mx_m8``) selects the r376 mxk8v4 format within
+    the same packed posture: K stays e4m3, V drops to e2m1 nibbles — the
+    slot shrinks to mx_layout.slot_bytes(D, "mxk8v4") and the kernel's V
+    decode takes the nibble-unpack branch (the r374 P8A cycle).  Default
+    False keeps every mxfp8 call byte-identical.
     """
 
     if not (q.is_cuda or q.is_xpu) or not HAS_TRITON:
@@ -1282,22 +1343,25 @@ def qsa_sparse_paged_attention(
     assert k_cache.dtype == v_cache.dtype
     fp8_cache = k_cache.dtype == torch.float8_e4m3fn
     if mx_m8:
-        # r375 (P7.6(d)): the mxfp8 packed pool — ONE uint8 view for BOTH
-        # k_cache and v_cache, each (token, kv-head) slot row laid out per
-        # mx_layout, so the last pool axis is mx_layout.slot_bytes(D,
-        # "mxfp8") rather than the head dim.  uint8 is a legal QSA cache
-        # dtype ONLY in this mode, and the E8M0 group scales travel
-        # in-slot: k_scale/v_scale must be None (the scale-free law, the
-        # r374 P7 record).  slot_bytes derived from the parametric source,
-        # never a transcribed constant (the r374 P1 display-slip law).
+        # r375 (P7.6(d)) / r376 (P7.6(e) NEXT): the packed MX pool — ONE
+        # uint8 view for BOTH k_cache and v_cache, each (token, kv-head)
+        # slot row laid out per mx_layout, so the last pool axis is
+        # mx_layout.slot_bytes(D, fmt) rather than the head dim — fmt the
+        # selected packed format (mxfp8 default; mxk8v4 when mx_v4).
+        # uint8 is a legal QSA cache dtype ONLY in this mode, and the
+        # E8M0 group scales travel in-slot: k_scale/v_scale must be None
+        # (the scale-free law, the r374 P7 record).  slot_bytes derived
+        # from the parametric source, never a transcribed constant (the
+        # r374 P1 display-slip law).
         from vllm_gaudi.xpu.patches.mx_kv.mx_layout import slot_bytes
 
+        fmt = "mxk8v4" if mx_v4 else "mxfp8"
         assert k_cache.dtype == torch.uint8
         if k_scale is not None or v_scale is not None:
             raise ValueError(
                 "QSA mxfp8 KV cache is scale-free: pass no k_scale/v_scale")
-        if k_cache.shape[3] != slot_bytes(head_dim, "mxfp8"):
-            raise ValueError("QSA mxfp8 pool slot bytes do not match head dim")
+        if k_cache.shape[3] != slot_bytes(head_dim, fmt):
+            raise ValueError("QSA MX pool slot bytes do not match head dim")
         if q.shape[1] % k_cache.shape[2]:
             raise ValueError(
                 "QSA sparse attention requires valid grouped-query heads")
@@ -1496,6 +1560,7 @@ def qsa_sparse_paged_attention(
         BLOCK_N=block_n,
         FP8_CACHE=fp8_cache,
         MX_M8=mx_m8,
+        MX_V4=mx_v4,
         num_warps=partial_warps,
         num_stages=partial_stages,
     )
