@@ -1,0 +1,93 @@
+R379_STAGE_START 2026-12-07T19:01:24Z
+R379_DEST=/models/qwen4-35b-a3b-bf16
+R379_MANIFEST_LINES=54
+R379_IMG_OK vllm-arc:v0.30.0-b70-p74i
+R379_DL_OK LICENSE 11544
+R379_DL_OK README-tokenizer.md 7431
+R379_DL_OK README.md 16160
+R379_DL_OK config.json 3831
+R379_DL_OK configuration.json 29
+R379_DL_OK encoding_qwen4.py 32745
+R379_DL_OK generation_config.json 201
+R379_DL_OK model-00001-of-00033.safetensors 3840087952
+R379_DL_OK model-00002-of-00033.safetensors 3840087968
+R379_DL_OK model-00003-of-00033.safetensors 3840087968
+R379_DL_OK model-00004-of-00033.safetensors 3840087968
+R379_DL_OK model-00005-of-00033.safetensors 3840087968
+R379_DL_OK model-00006-of-00033.safetensors 3840087968
+R379_DL_OK model-00007-of-00033.safetensors 3840087968
+R379_DL_OK model-00008-of-00033.safetensors 3840087968
+R379_DL_OK model-00009-of-00033.safetensors 3840087976
+R379_DL_OK model-00010-of-00033.safetensors 3840087976
+R379_DL_OK model-00011-of-00033.safetensors 3657863056
+R379_DL_OK model-00012-of-00033.safetensors 3758097088
+R379_DL_OK model-00013-of-00033.safetensors 3221226048
+R379_DL_OK model-00014-of-00033.safetensors 3221226048
+R379_DL_OK model-00015-of-00033.safetensors 3221226048
+R379_DL_OK model-00016-of-00033.safetensors 3221226048
+R379_DL_OK model-00017-of-00033.safetensors 3221291720
+R379_DL_OK model-00018-of-00033.safetensors 3221226048
+R379_DL_OK model-00019-of-00033.safetensors 3238003400
+R379_DL_OK model-00020-of-00033.safetensors 3223389032
+R379_DL_OK model-00021-of-00033.safetensors 3225420512
+R379_DL_OK model-00022-of-00033.safetensors 3221226048
+R379_DL_OK model-00023-of-00033.safetensors 3221242576
+R379_DL_OK model-00024-of-00033.safetensors 3221226048
+R379_DL_OK model-00025-of-00033.safetensors 3222274752
+R379_DL_OK model-00026-of-00033.safetensors 3221226048
+R379_DL_OK model-00027-of-00033.safetensors 3292529656
+R379_DL_OK model-00028-of-00033.safetensors 3223323344
+R379_DL_OK model-00029-of-00033.safetensors 3221291736
+R379_DL_OK model-00030-of-00033.safetensors 3221242576
+R379_DL_OK model-00031-of-00033.safetensors 3990681344
+R379_DL_OK model-00032-of-00033.safetensors 3983571640
+R379_DL_OK model-00033-of-00033.safetensors 1775812056
+R379_DL_OK model.safetensors.index.json 150088
+R379_DL_OK preprocessor_config.json 476
+R379_DL_OK processing_qwen4.py 31336
+R379_DL_OK processor_config.json 132
+R379_DL_OK qwen4_detector.py 7781
+R379_DL_OK tiktoken.model 4827458
+R379_DL_OK tokenization_qwen4.py 14766
+R379_DL_OK tokenizer-compat/chat_template.jinja 11897
+R379_DL_OK tokenizer-compat/merges.txt 3600846
+R379_DL_OK tokenizer-compat/tokenizer.json 13305274
+R379_DL_OK tokenizer-compat/tokenizer_config.json 8645
+R379_DL_OK tokenizer-compat/vocab.json 6970804
+R379_DL_OK tokenizer_config.json 7334
+R379_DL_OK video_preprocessor_config.json 471
+R379_DOWNLOAD_DONE nfail=0
+R379_SIZE_OK_COUNT 54 / 54
+R379_SHA_OK_COUNT 35 / 35
+R379_VERIFY_OK sizes=54/54 sha256=35/35
+ 
+:: initializing oneAPI environment ...
+   --: BASH_VERSION = 5.2.21(1)-release
+   args: Using "$@" for setvars.sh arguments: --force
+:: ccl -- latest
+:: compiler -- latest
+:: debugger -- latest
+:: dev-utilities -- latest
+:: dnnl -- latest
+:: dpl -- latest
+:: mkl -- latest
+:: mpi -- latest
+:: pti -- latest
+:: tbb -- latest
+:: umf -- latest
+:: oneAPI environment initialized ::
+ 
+Traceback (most recent call last):
+  File "/opt/venv/bin/vllm", line 3, in <module>
+    from vllm.entrypoints.cli.main import main
+  File "/opt/venv/lib/python3.12/site-packages/vllm/__init__.py", line 14, in <module>
+    import vllm.env_override  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/vllm/env_override.py", line 150, in <module>
+    import torch
+  File "/opt/venv/lib/python3.12/site-packages/torch/__init__.py", line 445, in <module>
+    from torch._C import *  # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /opt/venv/lib/python3.12/site-packages/torch/lib/../../../../libsycl.so.9: undefined symbol: urDeviceWaitExp, version LIBUR_LOADER_0.12
+R379_CENSUS_FAIL rc=1
+R379_STAGE_INCOMPLETE

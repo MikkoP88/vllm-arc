@@ -12,6 +12,59 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.6b D1 — the BF16 BASE STAGED and byte-verified on the rig: the source determination CLOSED (the HF BF16 artifact EXISTS — Qwen/Qwen4-35B-A3B main, commit e45bb952, NO dequant conversion needed), the lane-(b) deferred-shorthand trigger CONFIRMED at the artifact level (quantization_config ABSENT, zero quant-named keys), the routed experts BF16 [256,1024,2048] with ZERO scale tensors, 54/54 sizes + 35/35 LFS sha256 verified, du EXACTLY the manifest total 113,675,731,801 (r379) (2026-12-07)
+
+- **the source determination (from the artifact bytes)** — the BF16
+  base ships natively as `Qwen/Qwen4-35B-A3B` main (33 shards,
+  `metadata.total_size` 113,646,523,896 = the r378 research's ~72.7 GB
+  weights + 41 GB host-table arithmetic); the FP8 twin
+  `Qwen/Qwen4-35B-A3B-FP8` (the staged 57 GB checkpoint's source) is
+  the structural twin — same 56-entry layout, same 33-shard naming,
+  shard sizes the exact ~2.000x half; the `[128,128]` block scales of
+  the FP8 checkpoint were never the only path and the base needs no
+  dequant conversion.
+- **the trigger CONFIRMED where it counts** — the artifact's
+  config.json carries `quantization_config` ABSENT (json-level walk:
+  zero quant-named keys anywhere; grep-level: zero hits) — with
+  checkpoint quant metadata absent the wheel's
+  `_DEFERRED_ONLINE_SHORTHANDS` (mxfp4/mxfp8) resolve ONLINE over the
+  whole model, exactly the r378 corollary; the census proves it from
+  the STAGED bytes (the exact bytes D2 will boot), not the API
+  listing.
+- **the experts the way the base holds them** — shard 11 header
+  census: `{'BF16': 18}` dtypes, 0 scale tensors, the gate_up sample
+  `model.language_model.layers.0.mlp.experts.gate_up_proj` BF16
+  `[256, 1024, 2048]` — the layer class the composition law keeps
+  checkpoint-quantized on the FP8 artifact is natively unquantized
+  here (lane (b) reaches it).
+- **the staging (recorded values only)** — `/models/qwen4-35b-a3b-bf16`,
+  54 files (33 shards + tokenizer/processor/config set +
+  `tokenizer-compat/`), manifest cut from the HF API tree with 35
+  LFS sha256 pins; `R379_DOWNLOAD_DONE nfail=0` (54/54 `R379_DL_OK`,
+  resumable wget with explicit `-O`, ~50 MB/s, ~32 min wall);
+  `R379_SIZE_OK_COUNT 54/54` + `R379_SHA_OK_COUNT 35/35` +
+  `R379_DU_BYTES 113675731801` (the manifest total EXACTLY); 162 GB
+  disk residual on the 2.9 T volume; W14 untouched (a pure
+  /models + /root/build leg, no GPU, no containers).
+- **the honest miss** — the in-image census probe died on the arc
+  image's site-packages `.pth` auto-import of torch (the
+  sycl-loader `urDeviceWaitExp` ImportError, the known
+  entrypoint-env class — a stdlib-only probe never needs the image's
+  torch); the census re-ran clean under the HOST python3 3.12.3 via
+  `r379_census_run.sh`, both logs banked; the download+verify half
+  was already complete and untouched by the re-run.
+- bank `results/2026-12-07-p76b-r379-bf16-staging/` (stage.log +
+  census.log + the manifest + the two scripts + the census probe +
+  the staged listing, 8-file SHA256SUMS, VERDICT from recorded
+  values only); NEXT D2 (r380) — the online mxfp4 leg on the staged
+  base: `ARC_QUANT=mxfp4` + the ignore list (`*linear_attn*`,
+  `*ple*`, the P7.7 draft names), the `Quantized %d layers` boot-line
+  gate (base_loader.py:122) + the battery, A/B vs the FP8-checkpoint
+  champion (the r370-established fp8 main-KV posture, its
+  r372-champion cell) per the r369 cross-image law; then D3 (r381)
+  online mxfp8; mxk8v4 online closed-by-finding (r378), nvfp4 CLOSED
+  unconditionally.
+
 ## P7.6b — the ONLINE-QUANT parity research: the lane reshaped by the wheel's own composition law — the plan's FP8-checkpoint expert-scoped lane (a) STRUCTURALLY REFUTED, the BF16-base lane (b) proven the ONLY parity vehicle, the online machinery proven COMPLETE and XPU-native (the W4A16/W8A16 fork reroutes compose unchanged), and mxk8v4 online proven NONEXISTENT wheel-wide (the KV-only role, matching qwen3.8 EXACTLY) — no engine bytes, no tool bytes; the staging leg D1 the next rung (r378) (2026-12-07)
 
 - **the question and the vehicle** — what online weight-quant menu

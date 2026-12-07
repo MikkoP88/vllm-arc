@@ -648,6 +648,47 @@ champion — the r369 cross-image law), then D3 the online mxfp8
 leg (r381) — the convergence law holds, the full battery only at
 convergence, then P7.7 MTP k=3.
 
+D1 (r379) the BF16-base staging leg is GREEN — the base STAGED and
+byte-verified on the rig, the source determination CLOSED (bank
+`results/2026-12-07-p76b-r379-bf16-staging/`): the HF BF16
+artifact EXISTS as `Qwen/Qwen4-35B-A3B` main (commit e45bb952, 33
+shards, `metadata.total_size` 113,646,523,896 — the research's
+~72.7 GB weights + 41 GB host-table arithmetic), NO dequant
+conversion needed (the FP8 twin `Qwen/Qwen4-35B-A3B-FP8` — the
+staged 57 GB checkpoint's source — is the structural twin, same
+56-entry layout, shard sizes the exact ~2.000x half). The
+lane-(b) deferred-shorthand trigger CONFIRMED at the artifact
+level from the STAGED bytes: config.json carries
+`quantization_config` ABSENT (json-level walk: zero quant-named
+keys; grep: zero hits) — with checkpoint quant metadata absent
+the wheel's `_DEFERRED_ONLINE_SHORTHANDS` resolve ONLINE over the
+whole model, exactly the r378 corollary; the routed experts are
+BF16 `[256, 1024, 2048]` with ZERO scale tensors (shard-11 header
+census) — the layer class the composition law keeps
+checkpoint-quantized on the FP8 artifact is natively unquantized
+here. The staging: `/models/qwen4-35b-a3b-bf16`, 54 files
+(manifest cut from the HF API tree, 35 LFS sha256 pins),
+`R379_DOWNLOAD_DONE nfail=0` (54/54 `R379_DL_OK`, resumable wget
+with explicit `-O`, ~50 MB/s, ~32 min), `R379_SIZE_OK_COUNT
+54/54` + `R379_SHA_OK_COUNT 35/35` + `R379_DU_BYTES
+113675731801` (the manifest total EXACTLY), 162 GB disk residual;
+W14 untouched (a pure /models + /root/build leg, no GPU). The
+honest miss: the in-image census probe died on the arc image's
+site-packages `.pth` auto-import of torch (the sycl-loader
+`urDeviceWaitExp` ImportError, the known entrypoint-env class — a
+stdlib-only probe never needs the image's torch); the census
+re-ran clean under the HOST python3 3.12.3 via
+`r379_census_run.sh`, both logs banked, the download+verify half
+already complete and untouched by the re-run.
+NEXT: D2 (r380) the online mxfp4 leg on the staged base —
+`ARC_QUANT=mxfp4` + the ignore list (`*linear_attn*`, `*ple*`,
+the P7.7 draft names; lm_head/embed law-unreachable), the
+`Quantized %d layers` boot-line gate (base_loader.py:122) + the
+battery + the A/B vs the FP8-checkpoint champion (the r369
+cross-image law), then D3 (r381) the online mxfp8 leg — the
+convergence law holds, the full battery only at convergence, then
+P7.7 MTP k=3.
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
