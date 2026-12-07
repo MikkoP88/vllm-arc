@@ -255,8 +255,17 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
             # r376 (P7.6(f)): mxk8v4 — the V-side 4-bit decode leg
             # (the r374 P8A cycle bit-exact at this geometry).  mxfp8
             # keeps the flag False, so the mxfp8 call bytes are
-            # unchanged (the default-identical law).
-            self.mx_v4 = self.kv_cache_dtype == "mxk8v4"
+            # unchanged (the default-identical law).  r377a: mxfp4
+            # sets this flag TOO — its V side IS the MX_V4 nibble
+            # branch at the mxfp4 offsets (the dispatcher's contract,
+            # and this module's own mx_k4 commentary above).  The
+            # first p74h leg crashed boot-loud on the impossible-pair
+            # refusal: the too-narrow derivation sent mx_v4=False with
+            # mx_k4=True, and the refusal (rightly) refused — the
+            # defect was a FORM-invisible cross-file flag-contract
+            # mismatch, caught by the engine's own warmup, never by
+            # silent garbage.
+            self.mx_v4 = self.kv_cache_dtype in ("mxk8v4", "mxfp4")
             # r377 (P7.6(g)): mxfp4 — the K-side 4-bit decode leg (the
             # r374 P8A mxfp4 cycle bit-exact at this geometry).  The
             # default-identical law holds per flag: every landed format
