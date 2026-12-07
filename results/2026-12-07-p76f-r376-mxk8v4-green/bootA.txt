@@ -1,0 +1,6 @@
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-p74g id=b7e8491fa655 model=/models/qwen4-35b-a3b-fp8 ple=/pleoffload_q4a3b (recreated from none)
+669029151d4cf37087f537839e68fb4ace589dfa57b688fafb279c7eb3f6493e
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-p74g name=arc-p74g model=/models/qwen4-35b-a3b-fp8 served=qwen4-35b-a3b-fp8 quant=<config-driven> qcfg= graph=0 spec=0 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl= rp=<qwen3> tp=<qwen3_coder> port=8000 04:54:20
+ARC_SERVE_KNOBS dtype=<config-driven> kvdtype=mxk8v4 attn_fa2=1 04:54:20
+ARC_SERVE_SKIN family=qwen4 tmpl=<native> rp=<none> tp=<none> 04:54:20
+ARC_SERVE_P7 textonly=1 compile=none topk=fused plecache=15g idxdtype=fp8 04:54:20

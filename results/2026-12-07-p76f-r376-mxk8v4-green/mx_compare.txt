@@ -1,0 +1,12 @@
+== main-KV MX A/B temp-0 comparison (mxk8v4 packed vs fp8_e4m3 champion), 3 prompts ==
+1,3c1,3
+< PROMPT_FULL "\n\nParis. Paris is the capital and most populous city of France, located in the north-central part of the country along the Seine River. It serves as the nation's political, cultural, and economic center. The answer is provided as just the city name per the question's instruction. The correct answer is Paris."
+< PROMPT_FULL ' The Fibonacci sequence is defined as F(0) = 0, F(1) = 1, and F(n) = F(n-1) + F(n-2) for n > 1.\n\nThe iterative approach avoids the exponential time complexity of naive recursion by computing each Fibonacci number exactly once in'
+< PROMPT_FULL '\n\nAt room temperature (approximately 25°C and 1 atm), the elements that exist in the gaseous state are primarily the noble gases and a few diatomic nonmetals.\n\n1.  **Noble Gases**: These are monatomic gases due to their stable electron configurations. They include:'
+---
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris.\n\nFinal answer: Paris."
+> PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+> PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their full outer electron shells, making them highly unreactive and monatomic in their gaseous state. Other examples of gases at room temperature'
+COMPARE: DIVERGED (see the diff above -- the per-prompt mxk8v4-vs-fp8 divergence record, expected from the 4-bit-V + scale-granularity difference)
+kv_tokens cellA(mxk8v4)=718815 cellB(fp8_e4m3)=574619
+mx_pool_delta=144196 tokens (cell A minus cell B -- the MEASURED 400-vs-512 slot arithmetic; expected ~= +160,893 = 735,512 - 574,619; THE BYTE WIN: the 0.78125x slot buys a 1.28x capacity gain, the rung's headline number)

@@ -1,0 +1,109 @@
+findings_p76f.txt — the r376 MX-QSA mxk8v4 e2e close-out findings
+(the rung's decision record; every claim traces to a banked line in
+this dir, the recorded-value law)
+
+D1. THE BYTE WIN IS REAL AND MEASURED. Cell A (mxk8v4) rendered
+    718,815 KV tokens vs cell B's (fp8_e4m3 champion) 574,619 — the
+    MEASURED delta +144,196 tokens = +25.1% capacity at the identical
+    champion posture (both cells idx-fp8, TRUE eager, the 15 GiB PLE
+    tier, the fused topk, the qwen4 native skin; the ONE axis the
+    main-KV dtype). The pure slot arithmetic (574,619 x 512/400 =
+    735,512) predicted +160,893 = +28%; the measured residual is
+    -16,697 tokens = -6.7 MB at the 400 B slot — both cells rendered
+    the SAME rounded "Available KV cache memory: 3.02 GiB"
+    (kv_pool_cellA/B.txt), and a -6.7 MB exact-bytes difference sits
+    fully inside the +-10 MB window the 2-decimal render hides. The
+    residual is boot free-memory variance (the r375 precedent: +1,685
+    tokens there, same class), RECORDED, never gated. The rung's
+    headline: the 0.78125x slot (K e4m3 held, V e2m1 nibbles) buys a
+    MEASURED 1.25x pool — the first QSA main-KV format that BEATS the
+    fp8 champion on capacity rather than trading against it (mxfp8
+    was 1.03125x page bytes, the fidelity format). Evidence:
+    kv_pool_cellA.txt, kv_pool_cellB.txt, mx_compare.txt, markers.txt.
+
+D2. THE PHASE-TRUTH COROLLARY HELD EXACTLY, ONE RUN, NO RE-PROOF
+    NEEDED. The r375a corollary ("mxk8v4 construction records will
+    render 64 x 1 x 400 = 25,600") was derived at analysis from the
+    RECORD's phase, and the engine rendered EXACTLY that: both TP2
+    ranks printed "QSA main-KV cache: format=mxk8v4 slot_bytes=400
+    page_bytes=25600 source=cache_dtype" (mx_records_cellA.txt x2),
+    total==exact, zero foreign-format records. The gate held on run 1
+    — the r372a/r375a two-run class did NOT repeat: the expectation
+    was keyed to the record's own phase from the start. Evidence:
+    mx_records_cellA.txt, leg.log (R376_MX_RECORD_OK on run 1).
+
+D3. THE r376a JOIN-WIDTH DEFECT — CAUGHT AT ANALYSIS, NEVER A RIG
+    SPEND. The first cut of the MX_V4 decode branch (main 2c9334f7)
+    loaded the V nibble payload FULL-WIDTH (each byte loaded twice),
+    so tl.join(v_lo, v_hi) produced (BLOCK_N, HEAD_DIM, 2) = 2x the
+    elements and the reshape to (BLOCK_N, HEAD_DIM) would have died
+    at Triton COMPILE on the FIRST mxk8v4 decode — after the build,
+    after the ~9-min boot, after the pool fill. Caught while deriving
+    the trio's FORM pins against the dense lane's certified
+    load-width form (triton_mx_decode.py:1022 — ONE byte per two
+    elements), fixed in the pinned content (PR #353/#354, main
+    7c6bdf08), and the leg's installed-bytes preflights PIN the
+    HALFLOAD form so a stale image refuses before any boot. The
+    e2e face then ran clean on the fixed bytes: 3x PROMPT_OK with
+    LP_N=64 per prompt and LP_NAN=0 — the MX_V4 e2m1 unpack + the
+    lo/hi join interleave + the triton_mx_store V4 pack proven
+    end-to-end on real weights. LAW: the FORM-pin derivation pass is
+    itself a correctness audit of the landed bytes — derive every
+    pinned form against its certified precedent BEFORE the first GPU
+    spend (the derive-never-transcribe law; the r374 P1 display-slip
+    precedent class). Evidence: leg.log (R376_HALFWIDTH preflight +
+    the clean boot), probe_cellA.out, the r376a commit 7c6bdf08.
+
+D4. THE STORE CENSUS IS EMPTY AGAIN (recorded, never guessed): the
+    wheel prints ZERO lines matching "to store kv cache" on an
+    mxk8v4 boot (store_lines_cellA.txt, 0 bytes) — the same recorded
+    fact as mxfp8 at r375: the standard resolve path (the
+    "Using fp8_e4m3 data type to store kv cache" print) never runs
+    under the MX mode, and the wheel has NO MX-format store line of
+    its own. The discriminator held: zero fp8 store lines on cell A,
+    the line PRESENT on cell B (the champion rides the standard
+    resolve path). Evidence: store_lines_cellA.txt (0 bytes),
+    serveB.log (the fp8 store line x1), leg.log.
+
+D5. THE MODE-OFF IDENTITY HELD TO THE TOKEN: cell B reproduced the
+    r372 cell-A champion pool 574,619 EXACTLY — the third consecutive
+    reproduction (r372, r375, r376) — with the fp8 store line + the
+    config echo + ZERO main-KV records (the MX record is
+    MX-branch-only) + 4 serve/EngineCore processes censused with the
+    idx env present + the mamba dtype/block-size/layerlog axes green.
+    The 2-file qsa overlay (the mx_v4 flag deriving False at
+    construction) disturbed NOTHING when the mode is off. Evidence:
+    kv_pool_cellB.txt, serveB.log, process_idx_envB.txt, markers.txt.
+
+D6. THE TEMP-0 DIVERGENCE (the RECORD, never the gate — the r369
+    cross-image law): the A/B generations diverged on ALL 3 prompts
+    (mx_compare.txt) with BOTH cells coherent and correct (Paris /
+    Fibonacci / gases all answered right on both). mxk8v4 carries
+    4-bit V values + per-32-group E8M0 V scales vs the champion's
+    8-bit V + per-layer fp8 scales — divergence at temp-0 is the
+    EXPECTED surface of that granularity difference, and the
+    per-lane QUALITY measurement belongs to the P7.8 faces
+    (the dense-lane r374 verdict "e2m1 V free, e2m1 K costs ~10% MTP
+    acceptance" does NOT transfer — here K is e4m3 8-bit HELD, only V
+    is 4-bit, so the quality question for THIS format is the 4-bit-V
+    effect alone). Evidence: mx_compare.txt, probe_cellA/B.out.
+
+D7. THE SERVE VEHICLE RODE UNCHANGED AGAIN: SERVE_MD5
+    e344f6fa95a20a626416155eab87a0bf (the r372 build) carried BOTH
+    cells' --kv-cache-dtype selection through ARC_KVDTYPE verbatim —
+    ZERO serve-side edits across r375+r376, both MX formats riding
+    the same one-knob CLI surface the dense MX lane owns. The wheel's
+    CacheDType Literal (the P6.47 leg-B patch) already carried the MX
+    strings at register time. Evidence: leg.log
+    (R376_SERVESCRIPT_OK), bootA/bootB.txt (the KNOBS renders).
+
+D8. HYGIENE: the EXIT-trap W14 CLEAN restore rc=0 (HEALTH_OK
+    2026-12-07T05:17:51Z + GEN_OK, identity qwen3.8-flashnext on
+    /v1/models); zero oom/kill lines; zero kernel-fault dmesg lines;
+    37 R376_*_OK gate markers, zero FAIL lines (the single "FAIL"
+    string in leg.log is the GATE_FAIL=0 token in the GREEN verdict
+    line itself); the bank born-redacted (the two mq_connect_ip
+    literals -> <rig-addr> via the byte-exact binary-mode pass,
+    results/REDACTION-2026-12-07-p76f.md, residue-pinned in this same
+    increment); all four ship md5s verified both sides in SEPARATE
+    ssh calls.

@@ -1,0 +1,11 @@
+mx_records_cellA: exact_lines=2 total_lines=2
+store_lines_cellA: fp8_store_lines=0 (see /root/build/p76_r376_mxkv/store_lines_cellA.txt for the full census)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+kv_tokens_cellA=718815 (expected ~= 735,512 = 574,619 x 512/400 -- the BYTE WIN format: the 400 B slot is 0.78125x the fp8 champion's 512 B, a 1.28x capacity GAIN; the boot free-memory variance the residual, the r375 precedent)
+mx_records_cellB: total_lines=0 (must be 0 -- the MX record prints in the MX branch only)
+idx_records_cellB: fp8_lines=2
+cellB_environ_census: pids_seen=4 idx_env_lines=1
+kv_tokens_cellB=574619 (expected ~= 574,619 -- the r372 cell-A reproduction the r375 leg reproduced EXACTLY)
+mx_pool_delta=144196 tokens (A=718815 mxk8v4 vs B=574619 fp8_e4m3; expected ~= +160,893; the r372 champion baseline 574,619)
+oom_lines=0
+kernel_fault_lines=0

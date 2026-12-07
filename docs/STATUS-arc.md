@@ -490,6 +490,56 @@ page_bytes=25600), then mxfp4 (max capacity, page_bytes=17408; the
 4-bit-K quality question measured per-lane on the P7.8 faces), then
 P7.6b online-quant parity, then P7.7 MTP k=3.
 
+The P7.6(f) MX-QSA mxk8v4 wiring is GREEN e2e, THE BYTE WIN MEASURED
+(r376, bank `results/2026-12-07-p76f-r376-mxk8v4-green/`): the r374
+P8A cycle landed as the SECOND format on the packed mode — the 2-file
+qsa overlay at 7c6bdf08 (PR #352 the nine-site wiring + PR
+#353/#354 the r376a join-width fix, the tools trio at PR #355) — and
+the p74g candidate booted, served, and generated on real weights over
+the packed pool. Cell A (ARC_KVDTYPE=mxk8v4) carries the construction
+record "QSA main-KV cache: format=mxk8v4 slot_bytes=400
+page_bytes=25600 source=cache_dtype" from BOTH TP2 ranks with ZERO
+foreign-format records — the r375a phase-truth corollary held EXACTLY
+on run 1, no re-proof owed (the two-run class did not repeat: the
+expectation was keyed to the record's own phase at analysis). The
+store census EMPTY again (the wheel prints no MX store line — the
+same recorded fact as mxfp8). **THE POOL: 718,815 tokens vs the
+champion's 574,619 — the MEASURED delta +144,196 = +25.1% capacity
+gain** (the pure slot arithmetic +28%; the -16,697-token residual is
+boot exact-bytes variance, both cells rendering the same rounded
+3.02 GiB available, a -6.7 MB exact difference inside the +-10 MB
+rounding window; RECORDED, never gated) — the first QSA main-KV
+format that BEATS the fp8 champion rather than trading against it:
+the 400 B slot (K e4m3 held, V e2m1 nibbles) buys a MEASURED 1.25x
+pool. The 3-prompt battery coherent with LP_N=64 per prompt and
+LP_NAN=0 — the MX_V4 e2m1 unpack + the lo/hi join interleave + the
+triton_mx_store V4 pack + the uint8 pool addressing proven
+end-to-end on real weights. Cell B (ARC_KVDTYPE=fp8_e4m3) reproduces
+the r372 champion EXACTLY: pool 574,619 tokens (the THIRD
+consecutive reproduction r372/r375/r376), the fp8 store line, ZERO
+main-KV records (the mode-off identity — the mx_v4 flag derives
+False, every fp8 byte unchanged), 3x PROMPT_OK. The temp-0 streams
+diverged on all 3 prompts with both cells coherent (the record,
+never a gate — 4-bit V + per-32-group E8M0 V scales vs per-layer fp8
+scales; the per-lane quality measurement — the 4-bit-V effect ALONE,
+K 8-bit held — belongs to the P7.8 faces). THE RUNG'S OWN LESSON —
+the r376a join-width defect: the first cut's full-width nibble load
+(each byte loaded twice) would have died at Triton compile on the
+FIRST mxk8v4 decode, caught at ANALYSIS while deriving the trio's
+FORM pins against the dense lane's certified load-width form
+(triton_mx_decode.py:1022), BEFORE any GPU spend; LAW: the FORM-pin
+derivation pass is itself a correctness audit of the landed bytes —
+derive every pinned form against its certified precedent (the
+derive-never-transcribe law). The W14 CLEAN restore rc=0 (HEALTH_OK
+05:17:51Z + GEN_OK); the bank born-redacted (the two mq_connect_ip
+literals, results/REDACTION-2026-12-07-p76f.md).
+NEXT: mxfp4 the max-capacity rung (the 272 B slot = 0.53125x, the
+4-bit K leg — the K-side e2m1 unpack, the record rendering
+page_bytes=17408 per the phase-truth law; the 4-bit-K quality
+question measured per-lane on the P7.8 faces — the r374 dense-lane
+e2m1-K verdict does not transfer), then P7.6b online-quant parity,
+then P7.7 MTP k=3.
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

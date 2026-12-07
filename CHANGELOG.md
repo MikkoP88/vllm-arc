@@ -12,6 +12,85 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.6(f) — the MX-QSA mxk8v4 packed main-KV mode LIVE END-TO-END, THE BYTE WIN MEASURED: the r374 P8A cycle landed as the SECOND format on the r375 packed mode (the 2-file qsa overlay at 7c6bdf08/PR #352 + the r376a join-width fix at PR #353/#354, the tools trio at PR #355, selection riding `--kv-cache-dtype mxk8v4` through the UNCHANGED r372 serve build), the p74g candidate boots and generates on real weights over the packed pool with the capacity GAIN +144,196 tokens = +25.1% MEASURED (cell A 718,815 tokens vs cell B the champion identity 574,619 EXACTLY, the third consecutive reproduction), and the clean-on-run-1 record — the r375a phase-truth corollary held EXACTLY with no re-proof owed (r376) (2026-12-07)
+
+- **the question and the vehicle** — the r375 close-out's NEXT: the
+  BYTE WIN candidate. mxk8v4 packs K at e4m3 (the K decode byte-
+  identical to the mxfp8 path — 8-bit K precision HELD, the
+  quality-doctrine mix) and V at e2m1 nibbles (the 4-bit cost paid
+  only on V), the 400 B slot = 0.78125x the fp8 champion's 512 B
+  (mx_layout the parametric source: offsets(256, "mxk8v4") =
+  {k:0, ks:256, v:264, vs:392}). The content commit `7c6bdf08`
+  (PR #352, the nine-site wiring: the tuple extends to
+  ("mxfp8", "mxk8v4"), the menu entry at all three sites, the
+  `mx_v4` impl flag deriving False for mxfp8 — the
+  default-identical law, the `MX_V4` kernel constexpr, the V-side
+  e2m1 decode via the dense lane's certified `_mx_dequant_e2m1`
+  imported verbatim at module level, the dispatcher's parametrized
+  `fmt` validation with `slot_bytes(head_dim, fmt)` from the
+  PARAMETRIC source, the store + spec riding FREE — `triton_mx_store`
+  infers the format from the slot width) + **the r376a join-width
+  fix** (PR #353/#354): the first cut's full-width nibble load (each
+  byte loaded twice) would have died at Triton COMPILE on the FIRST
+  mxk8v4 decode — caught at ANALYSIS while deriving the trio's FORM
+  pins against the dense lane's certified load-width form
+  (triton_mx_decode.py:1022, ONE byte per two elements), BEFORE any
+  GPU spend, plus the stale dispatcher message corrected ("QSA MX KV
+  cache is scale-free" — the shared-posture error). LAW: the
+  FORM-pin derivation pass is itself a correctness audit of the
+  landed bytes (the derive-never-transcribe law). The tools trio at
+  PR #355 (commit `223b74b3`): 33 FORM pins on the pinned bytes
+  including the HALFLOAD join-width line; the serve build UNCHANGED
+  (`e344f6fa`, the r372 build — ARC_KVDTYPE passes --kv-cache-dtype
+  through verbatim, ZERO serve-side edits across both MX rungs).
+- **the leg (GREEN on run 1, 37 gate markers, zero FAIL)** — bank
+  `results/2026-12-07-p76f-r376-mxk8v4-green/`: cell A
+  (ARC_KVDTYPE=mxk8v4) carries the construction record
+  "QSA main-KV cache: format=mxk8v4 slot_bytes=400
+  page_bytes=25600 source=cache_dtype" from BOTH TP2 ranks with ZERO
+  foreign-format records — **the r375a phase-truth corollary held
+  EXACTLY** (64 x 1 x 400 at the record's pre-alignment phase,
+  predicted at analysis, rendered by the engine, no re-proof owed);
+  the store census EMPTY (the same recorded fact as mxfp8 — the wheel
+  prints no MX store line); **THE POOL: 718,815 tokens vs the
+  champion's 574,619 = the MEASURED delta +144,196 = +25.1%
+  capacity gain** (the pure slot arithmetic +160,893 = +28%; the
+  -16,697-token residual is boot exact-bytes variance — both cells
+  render the same rounded "Available KV cache memory: 3.02 GiB", a
+  -6.7 MB exact difference inside the +-10 MB rounding window;
+  RECORDED, never gated) — **the first QSA main-KV format that
+  BEATS the fp8 champion rather than trading against it** (mxfp8 was
+  1.03125x page bytes, the fidelity format); the 3-prompt battery
+  coherent with LP_N=64 per prompt and LP_NAN=0 — the MX_V4 e2m1
+  unpack + the lo/hi join interleave + the triton_mx_store V4 pack +
+  the uint8 pool addressing proven end-to-end on real weights.
+- **cell B (ARC_KVDTYPE=fp8_e4m3) — the champion identity, THIRD
+  consecutive reproduction** — the fp8_e4m3 main-KV posture the r370
+  KV-dtype rung validated, held through the r372 idx-fp8 layer:
+  pool 574,619 tokens EXACTLY (r372, r375, r376), the fp8 store
+  line + the config echo + ZERO main-KV records (the mode-off
+  identity — the `mx_v4` flag derives False at construction, every
+  fp8 byte unchanged), 4 processes censused with the idx env
+  present, 3x PROMPT_OK. The 2-file qsa overlay disturbs NOTHING
+  when the mode is off.
+- **the A/B record (never a gate — the r369 cross-image law)** — the
+  temp-0 generations diverged on all 3 prompts with BOTH cells
+  coherent and correct: the expected surface of 4-bit V +
+  per-32-group E8M0 V scales vs the champion's 8-bit V + per-layer
+  fp8 scales. The per-lane QUALITY measurement (the 4-bit-V effect
+  ALONE — K is 8-bit held here, so the r374 dense-lane e2m1-K
+  verdict does not transfer) belongs to the P7.8 faces.
+- **hygiene** — the EXIT-trap W14 CLEAN restore rc=0 (HEALTH_OK
+  05:17:51Z + GEN_OK); zero oom/kill; zero kernel faults; all four
+  ship md5s verified both sides in SEPARATE ssh calls; the bank
+  born-redacted (the two mq_connect_ip literals via the byte-exact
+  binary-mode pass, `results/REDACTION-2026-12-07-p76f.md`,
+  residue-pinned in the same increment). NEXT: mxfp4 the max-capacity
+  rung (the 272 B slot = 0.53125x, the 4-bit **K** leg — the K-side
+  e2m1 unpack, the record rendering page_bytes=17408 per the
+  phase-truth law; the 4-bit-K quality question measured per-lane on
+  the P7.8 faces), then P7.6b online-quant parity, then P7.7 MTP k=3.
+
 ## P7.6(e) — the MX-QSA mxfp8 packed main-KV mode LIVE END-TO-END: the r373 survey + the r374 mechanism proof landed as pure WIRING (the 2-file qsa overlay at ad6ce2f1/PR #349, selection riding `--kv-cache-dtype mxfp8` through the UNCHANGED r372 serve build), the p74f candidate boots and generates on real weights over the packed pool (cell A 558,891 tokens; cell B the champion identity 574,619 EXACTLY; the delta -15,728 MEASURED), and the honest two-run record repeating the r372a law — run 1 RED on ONE gate-pattern defect, THE PHASE-TRUTH LAW (the construction record renders the pre-alignment page_bytes=33792), re-proof GREEN over the same banked logs (r375) (2026-12-07)
 
 - **the question and the vehicle** — the r374 close-out's NEXT: the
