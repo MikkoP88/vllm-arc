@@ -670,11 +670,22 @@ def _qsa_sparse_paged_gqa_splitk_kernel(
             # geometry; the K3 integer fast-map stays a later perf lever
             # (never restyle at wiring time, the r278 law).
             if MX_V4:
+                # r376a (the join-width fix, caught at analysis before any
+                # GPU spend): the nibble payload loads ONE byte per two
+                # elements — (BLOCK_N, HEAD_DIM // 2), the dense lane's
+                # certified v1 "join" flavor (triton_mx_decode's V4 branch)
+                # — so the lo/hi join is (BLOCK_N, HEAD_DIM // 2, 2) and
+                # the reshape below is element-exact.  A full-width
+                # duplicated load would join two (BLOCK_N, HEAD_DIM)
+                # tiles into 2x the elements and die at Triton compile on
+                # the first mxk8v4 decode.  Even element = lo nibble,
+                # matching the store pack (triton_mx_store's byte ->
+                # (lo, hi) law).
                 v_half = tl.load(
                     v_slot
                     + HEAD_DIM
                     + HEAD_DIM // 32
-                    + dim_offsets[None, :] // 2,
+                    + tl.arange(0, HEAD_DIM // 2)[None, :],
                     mask=valid[:, None],
                     other=0,
                 )
@@ -1359,7 +1370,7 @@ def qsa_sparse_paged_attention(
         assert k_cache.dtype == torch.uint8
         if k_scale is not None or v_scale is not None:
             raise ValueError(
-                "QSA mxfp8 KV cache is scale-free: pass no k_scale/v_scale")
+                "QSA MX KV cache is scale-free: pass no k_scale/v_scale")
         if k_cache.shape[3] != slot_bytes(head_dim, fmt):
             raise ValueError("QSA MX pool slot bytes do not match head dim")
         if q.shape[1] % k_cache.shape[2]:
