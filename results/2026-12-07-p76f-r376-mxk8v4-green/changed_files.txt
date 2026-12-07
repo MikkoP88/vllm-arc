@@ -1,0 +1,70 @@
+r376 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+A  results/REDACTION-2026-12-07-p76f.md
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+?? results/.../
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 79 +++++++++++++++++++++++++++++++++++++++
+ README.md                         |  2 +-
+ docs/STATUS-arc.md                | 50 +++++++++++++++++++++++++
+ docs/TESTING-arc.md               |  2 +-
+ docs/history/MIGRATION_HISTORY.md |  1 +
+ docs/history/STATUS_HISTORY.md    |  1 +
+ docs/history/TESTING_HISTORY.md   |  1 +
+ tools/ar/r342_bank_digests.py     |  2 +
+ tools/ar/r346_guide_digests.py    |  1 +
+ tools/ar/r347_history_digests.py  |  7 ++--
+ tools/ar/r348_gate_wiring.py      |  6 +--
+ 11 files changed, 144 insertions(+), 8 deletions(-)
+
+-- bank contents (names + sizes):
+    3142  SHA256SUMS
+    5491  VERDICT.md
+     706  bootA.txt
+     708  bootB.txt
+    1141  changed_files.txt
+       0  ctr_stats_cellA.txt
+    6623  findings_p76f.txt
+     225  fused_kernel_lines.txt
+     276  idx_records_cellA.txt
+     276  idx_records_cellB.txt
+   22715  instruments.txt
+       0  kernel_faults.txt
+    1101  kv_pool_cellA.txt
+    1101  kv_pool_cellB.txt
+   21148  leg.log
+     867  markers.txt
+    2255  mx_compare.txt
+     284  mx_records_cellA.txt
+       0  oom_scan.txt
+   15717  p74g_r376_build.log
+     286  ple_tierlog_lines.txt
+    1450  probe.out
+     102  probe.sha256
+    1447  probe_cellA.out
+     102  probe_cellA.sha256
+    1450  probe_cellB.out
+     102  probe_cellB.sha256
+     281  process_idx_env.txt
+     238  process_idx_envB.txt
+     207  ram_after.txt
+     207  ram_after_bootA.txt
+     207  ram_before.txt
+     207  ram_between_cells.txt
+     232  runner_md5.txt
+   54214  serve.log
+   57779  serveB.log
+       0  store_lines_cellA.txt
+     360  w14_restore.log
+    6068  wiring_evidence.txt
