@@ -1,0 +1,133 @@
+R375_MXKV_BEGIN 2026-12-06T23:47:37Z image=vllm-arc:v0.30.0-b70-p74f model=/models/qwen4-35b-a3b-fp8 served=qwen4-35b-a3b-fp8 bank=/root/build/p76_r375_mxkv cells=A:mxfp8(ARC_KVDTYPE=mxfp8),B:fp8_champion(ARC_KVDTYPE=fp8_e4m3),both:idxdtype=fp8
+kernel_mark=125482
+R375_MANIFEST_OK (p74f @ ad6ce2f1a6a452737664536a888613e0bf30ffec, r375 build, p74e parent, p74d grandparent, the r366 kernel fix + the r369 tier record + the r372 idx-dtype record + the r375 MX wiring installed)
+R375_SERVESCRIPT_OK (e344f6fa95a20a626416155eab87a0bf, the r372 build -- UNCHANGED: ARC_KVDTYPE passes --kv-cache-dtype through verbatim)
+R375_PLE_STORE_OK (/pleoffload_q4a3b: int6 15360344064 B + scales 1280028672 B; the 15 GiB whole-table tier rides along)
+radiance-test
+R375_W14_STOPPED 23:47:55Z
+R375_IDXD_BOOT_OK (bootA: idxdtype=fp8 -- the champion idx-fp8 posture resolved at the serve layer)
+R375_MX_BOOT_OK (bootA: kvdtype=mxfp8 -- the rung's axis resolved at the serve layer, --kv-cache-dtype mxfp8)
+R375_SKIN_OK
+R375_QUANT_OK (the --quantization flag omitted -- checkpoint-native)
+R375_DTYPE_OK (bootA: the qwen4 checkpoint-native dtype posture, --dtype omitted)
+R375_BOOT_OK (cell A health-200) 23:53:34Z
+R375_IDENTITY_OK (qwen4-35b-a3b-fp8)
+R375_COMPILE_OK (serve.log: CompilationMode.NONE -- TRUE eager)
+R375_DTYPE_OK (serve.log: dtype=torch.bfloat16 -- the checkpoint-native engine dtype)
+R375_MX_ECHO_OK (serve.log: kv_cache_dtype=mxfp8 x1 -- the engine config carries the MX selection)
+183:(Worker_TP0 pid=739) INFO 12-06 23:49:14 [qsa.py:520] QSA main-KV cache: format=mxfp8 slot_bytes=528 page_bytes=33792 source=cache_dtype
+186:(Worker_TP1 pid=740) INFO 12-06 23:49:14 [qsa.py:520] QSA main-KV cache: format=mxfp8 slot_bytes=528 page_bytes=33792 source=cache_dtype
+mx_records_cellA: exact_lines=0 total_lines=2
+R375_MX_RECORD: FAIL (exact='0' total='2' -- the recorded main-KV posture does not prove the mxfp8 packed mode at the engine; read /root/build/p76_r375_mxkv/mx_records_cellA.txt)
+store_lines_cellA: fp8_store_lines=0 (see /root/build/p76_r375_mxkv/store_lines_cellA.txt for the full census)
+R375_MX_STORE_OFF_OK (zero fp8 store lines on the mxfp8 cell -- the packed mode bypassed the standard resolve path; the full store-line census is banked)
+R375_MAMBA_DTYPE_OK (serve.log: mamba_ssm_cache_dtype float16 x1 + the align block-size lines x2 -- the PAGE=1088 geometry the record's page_bytes arithmetic rides on)
+R375_LAYERLOG_OK (serve.log: the 15 GiB tier x2 + zero 8 GB defaults -- the r369 engine-side proof rides along)
+185:(Worker_TP0 pid=739) INFO 12-06 23:49:14 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+187:(Worker_TP1 pid=740) INFO 12-06 23:49:14 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+idx_records_cellA: fp8_lines=2 auto_lines=0
+R375_IDXD_RECORD_OK (the champion idx posture: 2 construction(s) resolved compressed=float8_e4m3fn source=fp8, zero resolved the bf16 default)
+== pid 13 comm=vllm
+VLLM_PLE_CACHE_GB=15
+VLLM_QSA_INDEXER_KV_DTYPE=fp8
+IEXP_QSA_FUSED_TOPK=1
+== pid 496 comm=VLLM::EngineCor
+== pid 1534 comm=
+bash: line 1: /proc/1534/environ: No such file or directory
+== pid 1535 comm=
+bash: line 1: /proc/1535/environ: No such file or directory
+R375_IDXD_ENV_OK (the serve PROCESS environ carries VLLM_QSA_INDEXER_KV_DTYPE=fp8 -- the champion idx posture rode the MX cell)
+R375_IDXD_ENVWARN_OK (serve.log envs.py warning x1)
+== cell A KV pool arithmetic (bank) ==
+238:(Worker_TP0 pid=739) INFO 12-06 23:50:01 [gpu_worker.py:839] Available KV cache memory: 3.02 GiB
+239:(EngineCore pid=496) INFO 12-06 23:50:01 [kv_cache_utils.py:2395] XPU KV cache size: 558,891 tokens, Maximum concurrency for 262,144 tokens per request: 2.13x
+239:(EngineCore pid=496) INFO 12-06 23:50:01 [kv_cache_utils.py:2395] XPU KV cache size: 558,891 tokens, Maximum concurrency for 262,144 tokens per request: 2.13x
+222:(Worker_TP0 pid=739) INFO 12-06 23:49:47 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+224:(Worker_TP1 pid=740) INFO 12-06 23:49:47 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+223:(Worker_TP0 pid=739) INFO 12-06 23:49:47 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+225:(Worker_TP1 pid=740) INFO 12-06 23:49:47 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellA=558891 (expected ~= 557,206 = 574,619 x 512/528 -- the FIDELITY format: the 528 B slot is 1.03125x the fp8 champion's 512 B)
+R375_MX_POOL_OK (cell A: 558891 tokens >= the 500,000 regression band; expected ~= 557,206 -- the 528-vs-512 slot arithmetic; the fidelity format's pool cost is the MEASURED record)
+PROMPT_OK 325 "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, located in the north-centr" LP_N 64 LP_NAN 0
+PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, located in the north-central region along the Seine River. As a major global city, it hosts key government institutions and is internationally recognized by this status.\n\nFinal Answer: Paris."
+PROMPT_OK 225 ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, ' LP_N 64 LP_NAN 0
+PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+PROMPT_OK 291 '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their' LP_N 64 LP_NAN 0
+PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their full outer electron shells, making them highly unreactive and monatomic in their gaseous state. Other examples of gaseous elements'
+R375_FUSED_KERNEL_LINES=1 (expect >= 1 -- the r367 champion selection rides along)
+365:(Worker_TP0 pid=739) WARNING 12-06 23:53:45 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _qsa_topk_expand_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+R375_TOPK_FUSED_OK (serve.log: 1 _qsa_topk_expand lines -- the fused selection stays live over the packed main-KV pool)
+== cell A wiring + posture evidence greps (bank, no gate) ==
+== cell A wiring + posture evidence greps (bank, no gate) ==
+33:(APIServer pid=13) INFO 12-06 23:48:39 [model.py:692] Resolved architecture: Qwen4MoeForConditionalGeneration
+23:(APIServer pid=13) INFO 12-06 23:48:14 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'model': '/models/target', 'trust_remote_code': True, 'max_model_len': 262144, 'served_model_name': ['qwen4-35b-a3b-fp8'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 'kv_cache_dtype': 'mxfp8', 'enable_prefix_caching': True, 'mamba_ssm_cache_dtype': 'float16', 'mamba_cache_mode': 'align', 'language_model_only': True, 'max_num_batched_tokens': 8192, 'max_num_seqs': 64, 'disable_hybrid_kv_cache_manager': False, 'compilation_config': {'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}}
+83:(EngineCore pid=496) INFO 12-06 23:48:55 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='/models/target', speculative_config=None, tokenizer='/models/target', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=262144, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=fp8, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=mxfp8, device_config=xpu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=qwen4-35b-a3b-fp8, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'all', '+quant_fp8'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 128, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+231:(Worker_TP0 pid=739)   return torch.frombuffer(bytes(buf), dtype=torch.float16).reshape(
+233:(Worker_TP1 pid=740)   return torch.frombuffer(bytes(buf), dtype=torch.float16).reshape(
+25:(APIServer pid=13) WARNING 12-06 23:48:14 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_QSA_INDEXER_KV_DTYPE
+0
+fused_count_absent
+185:(Worker_TP0 pid=739) INFO 12-06 23:49:14 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+187:(Worker_TP1 pid=740) INFO 12-06 23:49:14 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+183:(Worker_TP0 pid=739) INFO 12-06 23:49:14 [qsa.py:520] QSA main-KV cache: format=mxfp8 slot_bytes=528 page_bytes=33792 source=cache_dtype
+186:(Worker_TP1 pid=740) INFO 12-06 23:49:14 [qsa.py:520] QSA main-KV cache: format=mxfp8 slot_bytes=528 page_bytes=33792 source=cache_dtype
+store_lines_absent
+R375_CELLB_BEGIN (ARC_KVDTYPE=fp8_e4m3 -- the r372 cell-A champion posture reproduced on the p74f image; the 2-file qsa overlay must disturb NOTHING when the MX mode is off)
+R375_CELLB_IDXD_BOOT_OK (bootB: idxdtype=fp8 -- the champion idx posture resolved)
+R375_CELLB_KVD_BOOT_OK (bootB: kvdtype=fp8_e4m3 -- the fp8 champion identity)
+R375_CELLB_BOOT_OK (cell B health-200 -- the fp8 champion boots undisturbed on the overlay image) 00:05:54Z
+R375_CELLB_IDENTITY_OK
+R375_CELLB_KVD_ECHO_OK (serveB: kv_cache_dtype=fp8_e4m3 x1 -- the r370 champion main-KV posture)
+R375_CELLB_KVD_STORE_OK (serveB: the main-KV fp8 store line x1 -- the standard resolve path the champion rides)
+mx_records_cellB: total_lines=0 (must be 0 -- the MX record prints in the MX branch only)
+R375_CELLB_MXOFF_OK (serveB: ZERO main-KV records -- the mode-off identity holds, the record is MX-branch-only)
+184:(Worker_TP1 pid=740) INFO 12-06 23:56:00 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+186:(Worker_TP0 pid=739) INFO 12-06 23:56:00 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+idx_records_cellB: fp8_lines=2
+R375_CELLB_IDXD_OK (serveB: 2 fp8 idx construction(s) -- the champion idx posture reproduced)
+cellB_environ_census: pids_seen=4 idx_env_lines=1
+R375_CELLB_ENV_OK (4 serve/EngineCore processes censused, the idx env present -- the champion posture rode cell B too)
+R375_CELLB_MAMBA_OK (serveB: mamba dtype x1 + block-size lines x2)
+R375_CELLB_LAYERLOG_OK (serveB: the 15 GiB tier x2 + zero 8 GB defaults)
+== cell B KV pool arithmetic (bank -- the champion-identity evidence) ==
+237:(Worker_TP0 pid=739) INFO 12-06 23:56:48 [gpu_worker.py:839] Available KV cache memory: 3.02 GiB
+238:(EngineCore pid=496) INFO 12-06 23:56:48 [kv_cache_utils.py:2395] XPU KV cache size: 574,619 tokens, Maximum concurrency for 262,144 tokens per request: 2.19x
+238:(EngineCore pid=496) INFO 12-06 23:56:48 [kv_cache_utils.py:2395] XPU KV cache size: 574,619 tokens, Maximum concurrency for 262,144 tokens per request: 2.19x
+218:(Worker_TP1 pid=740) INFO 12-06 23:56:32 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+223:(Worker_TP0 pid=739) INFO 12-06 23:56:33 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+219:(Worker_TP1 pid=740) INFO 12-06 23:56:32 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+224:(Worker_TP0 pid=739) INFO 12-06 23:56:33 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellB=574619 (expected ~= 574,619 -- the r372 cell-A reproduction)
+R375_CELLB_POOL_OK (cell B: 574619 tokens >= the 500,000 band; expected ~= 574,619, the r372 cell-A reproduction -- the pool is the identity base)
+PROMPT_OK 284 "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national ins" LP_N 58 LP_NAN 0
+PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris.\n\nFinal answer: Paris."
+PROMPT_OK 198 ' The Fibonacci sequence is defined such that the first two numbers are 0 and 1, and every subsequent number is the sum of the two preceding ones (i.e., 0, 1, 1,' LP_N 64 LP_NAN 0
+PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 0 and 1, and every subsequent number is the sum of the two preceding ones (i.e., 0, 1, 1, 2, 3, 5, 8, ...). For example, if n=4'
+PROMPT_OK 289 '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their' LP_N 64 LP_NAN 0
+PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their full outer electron shells, making them highly unreactive and monatomic in the gaseous state. Other examples of gaseous elements'
+R375_CELLB_TEXT_OK (3x PROMPT_OK on the champion cell)
+== main-KV MX A/B temp-0 comparison (mxfp8 packed vs fp8_e4m3 champion), 3 prompts ==
+1,3c1,3
+< PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, located in the north-central region along the Seine River. As a major global city, it hosts key government institutions and is internationally recognized by this status.\n\nFinal Answer: Paris."
+< PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+< PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their full outer electron shells, making them highly unreactive and monatomic in their gaseous state. Other examples of gaseous elements'
+---
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris.\n\nFinal answer: Paris."
+> PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 0 and 1, and every subsequent number is the sum of the two preceding ones (i.e., 0, 1, 1, 2, 3, 5, 8, ...). For example, if n=4'
+> PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their full outer electron shells, making them highly unreactive and monatomic in the gaseous state. Other examples of gaseous elements'
+COMPARE: DIVERGED (see the diff above -- the per-prompt mxfp8-vs-fp8 divergence record, expected from the scale-granularity difference)
+kv_tokens cellA(mxfp8)=558891 cellB(fp8_e4m3)=574619
+mx_pool_delta=-15728 tokens (cell A minus cell B -- the MEASURED 528-vs-512 slot arithmetic; expected ~= -17,413 = 574,619 x (512/528 - 1); the FIDELITY format: the byte win NOT the claim at this geometry)
+mx_pool_delta=-15728 tokens (A=558891 mxfp8 vs B=574619 fp8_e4m3; expected ~= -17,413; the r372 champion baseline 574,619)
+RAM: oom_lines=0
+R375_RAM_OK (zero oom/kill lines at/after the leg mark)
+KHEALTH: mxkv_ab kernel_fault_lines=0 (label mxkv_ab)
+R375_KHEALTH_OK
+R375_MXKV_VERDICT RED GATE_FAIL=1 CELL_A=mxfp8_tokens_558891 CELL_B=fp8_tokens_574619 2026-12-07T00:06:59Z
+R375_NEXT: read /root/build/p76_r375_mxkv/serve.log + /root/build/p76_r375_mxkv/serveB.log + /root/build/p76_r375_mxkv/bootA.txt + /root/build/p76_r375_mxkv/bootB.txt + /root/build/p76_r375_mxkv/mx_records_cellA.txt + /root/build/p76_r375_mxkv/store_lines_cellA.txt + /root/build/p76_r375_mxkv/idx_records_cellA.txt, fix boot-loud, re-leg
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-07T00:07:05Z log=/root/build/logs/w14_restore_20261207_000659/w14_serve_only.out
+W14_HEALTH_OK 2026-12-07T00:11:26Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261207_000659
+W14_RESTORE rc=0 2026-12-07T00:11:32Z log=/root/build/p76_r375_mxkv/w14_restore.log

@@ -12,6 +12,112 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.6(e) — the MX-QSA mxfp8 packed main-KV mode LIVE END-TO-END: the r373 survey + the r374 mechanism proof landed as pure WIRING (the 2-file qsa overlay at ad6ce2f1/PR #349, selection riding `--kv-cache-dtype mxfp8` through the UNCHANGED r372 serve build), the p74f candidate boots and generates on real weights over the packed pool (cell A 558,891 tokens; cell B the champion identity 574,619 EXACTLY; the delta -15,728 MEASURED), and the honest two-run record repeating the r372a law — run 1 RED on ONE gate-pattern defect, THE PHASE-TRUTH LAW (the construction record renders the pre-alignment page_bytes=33792), re-proof GREEN over the same banked logs (r375) (2026-12-07)
+
+- **the question and the vehicle** — the r374 close-out's NEXT: the
+  mxfp8 wiring, the fidelity format. The content commit `ad6ce2f1`
+  (PR #349) is the 2-file `qsa.py` + `ops/qsa.py` delta over the p74e
+  content (the menu entry at all three sites, the mode branching
+  INSIDE the existing QSA backend, defaults byte-identical, mxk8v4/
+  mxfp4 still refused until their own rungs); the tools trio lands at
+  PR #350 (`8e7e1307`: ship + build + the two-cell leg); the p74f
+  candidate = p74e + the overlay, every in-image assert green
+  (`R375_DONE 2026-12-06T23:45:59Z`); the two-cell leg on
+  `vllm-arc:v0.30.0-b70-p74f` holds BOTH cells at the r372 idx-fp8
+  champion posture so the ONE axis is the main-KV dtype, banked
+  `results/2026-12-07-p76e-r375-mxqsa-wiring-green/`.
+- **cell A (ARC_KVDTYPE=mxfp8) — the mode is LIVE e2e** — the
+  construction record from BOTH TP2 ranks in the exact form `QSA
+  main-KV cache: format=mxfp8 slot_bytes=528 page_bytes=33792
+  source=cache_dtype`, total==exact (no foreign-format record); the
+  selection rode the dense MX lane's own CLI surface verbatim — the
+  `kvdtype=mxfp8` KNOBS render + the `kv_cache_dtype=mxfp8` engine
+  echo on the UNCHANGED r372 serve build (`e344f6fa`: ARC_KVDTYPE
+  passes `--kv-cache-dtype` through, ZERO serve-side edits); the
+  store census is EMPTY as a RECORDED fact (the wheel prints no mxfp8
+  store line; the standard fp8 resolve path is skipped by the MX
+  branch — the tools trio's residual design question closed from
+  banked bytes, never guessed); the pool 558,891 tokens (measured
+  ratio 0.97264 over the pure 512/528 = 0.96970, expected ~557,206,
+  the ~0.9 MB boot free-memory variance the residual — the FIDELITY
+  format: 1.03125x page bytes, the byte win NOT the claim at this
+  geometry); the champion posture riding undisturbed (idx-fp8 x2
+  ranks, the 15 GiB PLE tier, mamba float16 + the 1088 align lines,
+  CompilationMode.NONE, the qwen4 native skin, the fused
+  `_qsa_topk_expand` live over the packed pool); and the e2e face —
+  the 3-prompt temp-0 battery coherent on all three prompts with
+  clean logprobs: the MX_M8 inline-E8M0 decode + the triton_mx_store
+  + the ONE uint8 pool view K/V addressing work on real weights, the
+  IEXP_QSA_DENSE dense fast path unreachable under MX by
+  construction, and the r373 5b landmine class (packed bytes read as
+  values) would have surfaced as garbage or nan logprobs — it did not.
+- **cell B (ARC_KVDTYPE=fp8_e4m3) — the champion identity** — the
+  r372 cell-A posture (the fp8_e4m3 main-KV dtype the r370 KV-dtype
+  rung validated, held through the r372 idx-fp8 layer) reproduced
+  on the overlay image: pool 574,619 tokens EXACTLY, the fp8 store
+  line + the config echo, ZERO main-KV
+  records (the MX record is MX-branch-only — the mode-off identity
+  half), idx-fp8 x2 ranks, the environ census pids_seen=4 with the idx
+  env present, 3x PROMPT_OK — the 2-file overlay disturbs NOTHING
+  when the mode is off.
+- **THE PHASE-TRUTH LAW (the run-1 RED's one root cause, this rung's
+  own law)** — the exact-form record gate transcribed `page_bytes=
+  574464` (the r374 bank's POST-alignment page, 1088 x 528) while
+  the engine record truthfully renders the CONSTRUCTION-TIME
+  `page_bytes=33792` = 64 x 1 x 528: `cache_config.block_size` still
+  holds the config default 64 at backend `__init__`, BEFORE
+  kv_cache_utils' attention-block alignment (the "Setting attention
+  block size to 1088" lines print later in the boot). Both numbers
+  are true pages at their own boot phases — the gate must key the
+  record's phase, never a number derived at a different boot phase
+  (the r372a resolved-dtype class). Corollary recorded for the next
+  rungs: the mxk8v4 construction record will render 64 x 1 x 400 =
+  25,600 and mxfp4 64 x 1 x 272 = 17,408 — derive gate expectations
+  from the RECORD's phase, not the bank's page arithmetic.
+- **the honest two-run record** — run 1 RED `GATE_FAIL=1` on exactly
+  that one gate while every ENGINE gate was green over both cells;
+  the run-1 verdict line preserved VERBATIM in leg.log, never
+  hidden; the r375a fix in the committed runner and re-proven over
+  the SAME BANKED boot logs (exact_lines=2, total_lines=2, GREEN) —
+  the boots were never re-run, both runs kept.
+- **the A/B records (never gates — the r369 cross-image law)** — the
+  pool delta MEASURED at -15,728 tokens (pure slot arithmetic
+  -17,413, boot variance the residual); the temp-0 generations
+  DIVERGED on all 3 prompts in the expected scale-granularity
+  neighborhood (per-32-group E8M0 scales vs the champion's
+  per-layer fp8 scales — the same semantic answers with different
+  surface forms) — the per-lane quality measurement belongs to the
+  P7.8 faces (the dense-lane verdict does not transfer).
+- **the r373 D3 conflation — corrected by omission, held at e2e** —
+  the MQA paged kernel walks the COMPRESSED INDEXER cache
+  (indexer_qsa.py:361-373), never the main-KV pool; the idx-fp8
+  records (x2 ranks, both cells) prove the indexer side ran its own
+  dtype posture independent of the MX mode; the main-KV readers are
+  exactly the split-K kernel + the dense fast path.
+- **hygiene** — all four ship md5s verified both sides in SEPARATE
+  ssh calls (tar + build + leg + serve); the EXIT-trap W14 CLEAN
+  restore rc=0 (`HEALTH_OK 2026-12-07T00:11:26Z` + `GEN_OK`); zero
+  oom/kill lines, zero kernel-fault lines; the bank born-clean
+  except the two `mq_connect_ip` literals -> RIG_ADDR via the
+  byte-exact binary-mode pass (`results/REDACTION-2026-12-07-p76e.md`,
+  residue-pinned in this same increment).
+- **the close-out's own repair** — the r374-era CHANGELOG seam: the
+  P7.6(d) insertion had REPLACED the P7.6(c) head line without
+  restoring it, leaving the research section's bullets headless under
+  the P7.6(d) section (validate_docs' blank-run repair at r374 fixed
+  the blank seam but not the lost head); this close-out restores the
+  exact r373 head byte-form — pin-neutral by construction (headings
+  are block boundaries, so both adjacent r347 blocks digest
+  unchanged), recorded here per the honest-defect convention.
+- **what this decides for the next rungs** — mxk8v4 the champion
+  candidate (0.78125x slot bytes, the quality-doctrine mix; mechanism
+  bit-exact at r374 P8A, needs the 4-bit V decode leg + the
+  `QSA_MX_KV_DTYPES` extension; the construction record will render
+  page_bytes=25600), then mxfp4 (max capacity 0.53125x,
+  page_bytes=17408; the 4-bit-K quality question measured per-lane on
+  the P7.8 faces), then P7.6b online-quant parity, then P7.7 MTP
+  k=3.
+
 ## P7.6(d) — the MX-QSA mxfp8 mechanism proof GREEN at the REAL geometry: the r373 D1–D7 delta set exercised mechanism-by-mechanism on the p74e image's INSTALLED bytes (the dense lane's certified layout/quant/store/v1+v2-decode live at D=256, 1 kv head/GPU, GQA 8:1, PAGE=1088 — the ENGINE's attention block size, not the dense lane's 64/128), the r375 edit decided as WIRING not kernel work, and BOTH next-rung formats (mxk8v4 the champion candidate, mxfp4 max capacity) already cycling bit-exact (r374) (2026-12-06)
 
 - **the question and the vehicle** — the r373 close-out's NEXT: the
@@ -79,6 +185,8 @@ raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
   gates on the construction-time MX record x2 ranks + the pool delta
   (mxfp8 1.03125x — the FIDELITY format, the byte win is NOT the
   claim) + the 3-prompt battery + the W14 restore.
+
+## P7.6(c) — the MX-QSA research rung: the main-KV MX lane's every surface answered from RECORDED sources (the read-only wheel survey on the r372 image + the fork line map + the banked config — no engine bytes, no tool bytes; the quant-parity menu's remaining KV half scoped as a bounded delta set D1–D7, the lane ruled FEASIBLE) (r373) (2026-12-06)
 
 - **the question and the vehicle** — can the qwen4 hybrid's MAIN KV
   cache (the QSA layers' paged K/V, the pool the r370/r372 legs

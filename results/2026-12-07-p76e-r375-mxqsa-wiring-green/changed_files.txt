@@ -1,0 +1,73 @@
+r375 changed files (git status at bank time):
+
+ M CHANGELOG.md
+ M README.md
+ M docs/STATUS-arc.md
+ M docs/TESTING-arc.md
+ M docs/history/MIGRATION_HISTORY.md
+ M docs/history/STATUS_HISTORY.md
+ M docs/history/TESTING_HISTORY.md
+ M tools/ar/r342_bank_digests.py
+ M tools/ar/r346_guide_digests.py
+ M tools/ar/r347_history_digests.py
+ M tools/ar/r348_gate_wiring.py
+ M tools/ar/r375_mx_ab.sh
+?? results/.../
+?? results/REDACTION-2026-12-07-p76e.md
+
+-- diffstat vs HEAD:
+ CHANGELOG.md                      | 108 ++++++++++++++++++++++++++++++++++++++
+ README.md                         |   2 +-
+ docs/STATUS-arc.md                |  43 +++++++++++++--
+ docs/TESTING-arc.md               |   2 +-
+ docs/history/MIGRATION_HISTORY.md |   1 +
+ docs/history/STATUS_HISTORY.md    |   1 +
+ docs/history/TESTING_HISTORY.md   |   1 +
+ tools/ar/r342_bank_digests.py     |   2 +
+ tools/ar/r346_guide_digests.py    |   2 +-
+ tools/ar/r347_history_digests.py  |   7 +--
+ tools/ar/r348_gate_wiring.py      |   6 +--
+ tools/ar/r375_mx_ab.sh            |  56 ++++++++++++++++----
+ 12 files changed, 209 insertions(+), 22 deletions(-)
+
+-- bank contents (names + sizes):
+    3230  SHA256SUMS
+    7009  VERDICT.md
+     705  bootA.txt
+     708  bootB.txt
+    1230  changed_files.txt
+       0  ctr_stats_cellA.txt
+    6376  findings_p76e.txt
+     225  fused_kernel_lines.txt
+     812  gate_reproof_run2.txt
+     276  idx_records_cellA.txt
+     276  idx_records_cellB.txt
+   22746  instruments.txt
+       0  kernel_faults.txt
+    1101  kv_pool_cellA.txt
+    1101  kv_pool_cellB.txt
+   20735  leg.log
+     746  markers.txt
+    2223  mx_compare.txt
+     282  mx_records_cellA.txt
+       0  oom_scan.txt
+   14275  p74f_r375_build.log
+     286  ple_tierlog_lines.txt
+    1410  probe.out
+     102  probe.sha256
+    1480  probe_cellA.out
+     102  probe_cellA.sha256
+    1410  probe_cellB.out
+     102  probe_cellB.sha256
+     281  process_idx_env.txt
+     238  process_idx_envB.txt
+     207  ram_after.txt
+     207  ram_after_bootA.txt
+     207  ram_before.txt
+     207  ram_between_cells.txt
+     465  runner_md5.txt
+   54202  serve.log
+   57777  serveB.log
+       0  store_lines_cellA.txt
+     360  w14_restore.log
+    6064  wiring_evidence.txt

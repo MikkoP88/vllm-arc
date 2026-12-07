@@ -1,0 +1,3 @@
+runner_md5 run1 (shipped, the run-1 gates): 8e1f92579f72b0152d4b46fcf6a62e26 tools/ar/r375_mx_ab.sh
+runner_md5 run2 (the r375a gate-pattern fix, committed): 47e2c46c763450b9ded88b09f7e322e2 tools/ar/r375_mx_ab.sh
+the fix: the record gate's exact form page_bytes=574464 -> page_bytes=33792 (the construction-time 64 x 1 x 528, pre-alignment; the r372a resolved-dtype class) -- re-proven over the SAME banked boot logs (gate_reproof_run2.txt), the boots never re-run

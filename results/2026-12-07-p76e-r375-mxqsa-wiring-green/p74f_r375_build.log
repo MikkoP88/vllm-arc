@@ -1,0 +1,107 @@
+R375_STAGE_OK tarball md5-verified (83d470182480b17340b381a1dbb5fe9c)
+R375_CONTEXT_OK (2 files extracted, manifest cut, the r375 wiring forms present)
+=== [r375] building vllm-arc:v0.30.0-b70-p74f FORK_SHA=ad6ce2f1a6a452737664536a888613e0bf30ffec BUILT=2026-12-06T23:45:40Z (docker build only -- W14 undisturbed) ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.98kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/vllm-arc:v0.30.0-b70-p74e
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74e@sha256:acba4d02a80a5536590dc09513f9662116f7fb72606804beabff92f1705c6b27
+#5 resolve docker.io/library/vllm-arc:v0.30.0-b70-p74e@sha256:acba4d02a80a5536590dc09513f9662116f7fb72606804beabff92f1705c6b27 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 110.15kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74e@sha256:acba4d02a80a5536590dc09513f9662116f7fb72606804beabff92f1705c6b27
+#5 DONE 0.6s
+
+#6 [2/4] COPY vllm_gaudi /tmp/p74st/vllm_gaudi
+#6 DONE 0.0s
+
+#7 [3/4] COPY overlay.md5 p74f_image_assert.py /tmp/p74st/
+#7 DONE 0.0s
+
+#8 [4/4] RUN set -euxo pipefail;     SP=/opt/venv/lib/python3.12/site-packages;     cp /tmp/p74st/vllm_gaudi/xpu/qwen4/qsa.py        $SP/vllm_gaudi/xpu/qwen4/qsa.py;     cp /tmp/p74st/vllm_gaudi/xpu/qwen4/ops/qsa.py        $SP/vllm_gaudi/xpu/qwen4/ops/qsa.py;     find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true;     export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib;     /opt/venv/bin/python /tmp/p74st/p74f_image_assert.py;     { cat /etc/vllm-arc/IMAGE_MANIFEST;       echo "p74f=P7.6 MX-KV CANDIDATE -- p74e + the 2-file qsa overlay of the ad6ce2f1a6a452737664536a888613e0bf30ffec content commit: THE MXFP8 PACKED MAIN-KV MODE (selection via --kv-cache-dtype mxfp8, the dense MX lane's own CLI surface; the mode branches INSIDE the existing QSA backend, never a new registry member; defaults byte-identical; mxk8v4/mxfp4 refused until their own rungs). THE READ: forward_qsa's early MX return feeds ONE uint8 pool view to both k_cache and v_cache (the HND pool transposed NHD exactly as the bf16/fp8 path), making the IEXP_QSA_DENSE dense fast path UNREACHABLE under MX (flash_attn_varlen has no packed-slot cache-dtype term -- the r373 5b landmine, the rung's FIRST correctness gate). THE DECODE: the split-K kernel's MX_M8 constexpr branch decodes every tile in place (bitcast e4m3 -> f32 widen -> x exp2(code - 127) -> bf16, the r374-proven E8M0 idiom), group scales read in-slot, NO k_scale/v_scale anywhere (the scale-free law); the MQA paged kernel needs no branch (it walks the compressed indexer cache, never the main-KV pool -- the r373 D3 conflation corrected by omission). THE STORE: triton_mx_store at the QSA geometry (the r374 P3 bit-exact proof; negative slots skipped inside the kernel, the P6.47 guard). THE SPEC: FullAttentionSpec(dtype=uint8, state_content_bytes=528) consumed verbatim by the wheel's page byte math (r374 P5: 574,464 vs the fp8 champion's 557,056 B/page, 1.03125x -- the FIDELITY format, the byte win NOT the claim at this geometry). THE RECORD: 'QSA main-KV cache: format=%s slot_bytes=%d page_bytes=%d source=cache_dtype', one logger.info per worker process (the indexer_qsa.py:221 latch idiom, x2 ranks at TP2). In-image asserts: the overlay installed byte-identical; the live wiring FORM on the installed bytes; the mx_layout arithmetic at D=256 (mxfp8 528 / mxk8v4 400 / mxfp4 272 + offsets + the loud ValueError); py_compile over the 18-file qwen4 tree; the registration/adapter chain + the r372 resolver. Serve vehicle UNCHANGED (the r372 build e344f6fa -- ARC_KVDTYPE passes mxfp8 through verbatim). WORKING CANDIDATE -- NOT a certificate (law 11).";       echo "p74f_fork_sha=ad6ce2f1a6a452737664536a888613e0bf30ffec";       echo "p74f_built=2026-12-06T23:45:40Z";       echo "p74f_built_by=r375";       echo "p74f_parent=p74e_fork_sha=319252535c2f6f4a91eff7007c81ae550ed03528";       echo "p74f_grandparent=p74d_fork_sha=0bb0040a300f658958c6759bf84365efbce36e87";     } > /etc/vllm-arc/IMAGE_MANIFEST.p74f;     mv /etc/vllm-arc/IMAGE_MANIFEST.p74f /etc/vllm-arc/IMAGE_MANIFEST;     rm -rf /tmp/p74st;     tail -6 /etc/vllm-arc/IMAGE_MANIFEST
+#8 0.246 + SP=/opt/venv/lib/python3.12/site-packages
+#8 0.246 + cp /tmp/p74st/vllm_gaudi/xpu/qwen4/qsa.py /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/qsa.py
+#8 0.253 + cp /tmp/p74st/vllm_gaudi/xpu/qwen4/ops/qsa.py /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/ops/qsa.py
+#8 0.256 + find /opt/venv/lib/python3.12/site-packages/vllm_gaudi -name __pycache__ -type d -exec rm -rf '{}' +
+#8 0.271 + export LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.271 + LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.271 + /opt/venv/bin/python /tmp/p74st/p74f_image_assert.py
+#8 2.658 P74F_BYTES_OK 2 files installed byte-identical (xpu/qwen4/qsa.py + xpu/qwen4/ops/qsa.py)
+#8 2.658 P74F_QSA_FORM_OK the r375 wiring lives in the installed backend (tuple x1, menu x1, record x2 lines, mx_layout x1, mx_store x1, spec x1, pool x1, scale-free call x2 lines)
+#8 2.658 P74F_OPS_FORM_OK the MX_M8 decode branch + the dispatcher validation live in the installed kernel module
+#8 2.658 P74F_MXLAYOUT_OK slot/offset arithmetic exact at D=256 (mxfp8 528B k0/ks256/v264/vs520; mxk8v4 400B; mxfp4 272B -- the next rungs' geometry; garbage -> ValueError)
+#8 2.658 P74F_PYCOMPILE_OK xpu/qwen4/qsa.py + ops/qsa.py + the qwen4 tree 18 .py
+#8 2.658 INFO 12-06 23:45:43 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+#8 2.658 INFO 12-06 23:45:43 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+#8 2.658 INFO 12-06 23:45:43 [__init__.py:54] - hpu -> vllm_gaudi:register
+#8 2.658 INFO 12-06 23:45:43 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+#8 2.883 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 2.883   return _enum_zes_device_infos(visible_mask)
+#8 2.965 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+#8 2.965   count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+#8 8.470 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 8.470   return _enum_zes_device_infos(visible_mask)
+#8 10.68 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 10.68   return _enum_zes_device_infos(visible_mask)
+#8 10.69 INFO 12-06 23:45:51 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+#8 10.69 INFO 12-06 23:45:51 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+#8 11.55 WARNING 12-06 23:45:52 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+#8 12.80 P74F_REGISTRATION_OK 4 lazy paths live in ModelRegistry
+#8 12.80 P74F_ADAPTER_OK qwen4_moe registered
+#8 12.80 P74F_IDXDTYPE_OK the r372 resolver still resolves (unset -> bfloat16/auto; fp8 -> float8_e4m3fn)
+#8 12.80 P74F_IMAGE_ASSERTS_OK
+#8 15.01 + cat /etc/vllm-arc/IMAGE_MANIFEST
+#8 15.01 + echo 'p74f=P7.6 MX-KV CANDIDATE -- p74e + the 2-file qsa overlay of the ad6ce2f1a6a452737664536a888613e0bf30ffec content commit: THE MXFP8 PACKED MAIN-KV MODE (selection via --kv-cache-dtype mxfp8, the dense MX lane'\''s own CLI surface; the mode branches INSIDE the existing QSA backend, never a new registry member; defaults byte-identical; mxk8v4/mxfp4 refused until their own rungs). THE READ: forward_qsa'\''s early MX return feeds ONE uint8 pool view to both k_cache and v_cache (the HND pool transposed NHD exactly as the bf16/fp8 path), making the IEXP_QSA_DENSE dense fast path UNREACHABLE under MX (flash_attn_varlen has no packed-slot cache-dtype term -- the r373 5b landmine, the rung'\''s FIRST correctness gate). THE DECODE: the split-K kernel'\''s MX_M8 constexpr branch decodes every tile in place (bitcast e4m3 -> f32 widen -> x exp2(code - 127) -> bf16, the r374-proven E8M0 idiom), group scales read in-slot, NO k_scale/v_scale anywhere (the scale-free law); the MQA paged kernel needs no branch (it walks the compressed indexer cache, never the main-KV pool -- the r373 D3 conflation corrected by omission). THE STORE: triton_mx_store at the QSA geometry (the r374 P3 bit-exact proof; negative slots skipped inside the kernel, the P6.47 guard). THE SPEC: FullAttentionSpec(dtype=uint8, state_content_bytes=528) consumed verbatim by the wheel'\''s page byte math (r374 P5: 574,464 vs the fp8 champion'\''s 557,056 B/page, 1.03125x -- the FIDELITY format, the byte win NOT the claim at this geometry). THE RECORD: '\''QSA main-KV cache: format=%s slot_bytes=%d page_bytes=%d source=cache_dtype'\'', one logger.info per worker process (the indexer_qsa.py:221 latch idiom, x2 ranks at TP2). In-image asserts: the overlay installed byte-identical; the live wiring FORM on the installed bytes; the mx_layout arithmetic at D=256 (mxfp8 528 / mxk8v4 400 / mxfp4 272 + offsets + the loud ValueError); py_compile over the 18-file qwen4 tree; the registration/adapter chain + the r372 resolver. Serve vehicle UNCHANGED (the r372 build e344f6fa -- ARC_KVDTYPE passes mxfp8 through verbatim). WORKING CANDIDATE -- NOT a certificate (law 11).'
+#8 15.01 + echo p74f_fork_sha=ad6ce2f1a6a452737664536a888613e0bf30ffec
+#8 15.01 + echo p74f_built=2026-12-06T23:45:40Z
+#8 15.01 + echo p74f_built_by=r375
+#8 15.01 + echo p74f_parent=p74e_fork_sha=319252535c2f6f4a91eff7007c81ae550ed03528
+#8 15.01 + echo p74f_grandparent=p74d_fork_sha=0bb0040a300f658958c6759bf84365efbce36e87
+#8 15.01 + mv /etc/vllm-arc/IMAGE_MANIFEST.p74f /etc/vllm-arc/IMAGE_MANIFEST
+#8 15.01 + rm -rf /tmp/p74st
+#8 15.02 + tail -6 /etc/vllm-arc/IMAGE_MANIFEST
+#8 15.02 p74f=P7.6 MX-KV CANDIDATE -- p74e + the 2-file qsa overlay of the ad6ce2f1a6a452737664536a888613e0bf30ffec content commit: THE MXFP8 PACKED MAIN-KV MODE (selection via --kv-cache-dtype mxfp8, the dense MX lane's own CLI surface; the mode branches INSIDE the existing QSA backend, never a new registry member; defaults byte-identical; mxk8v4/mxfp4 refused until their own rungs). THE READ: forward_qsa's early MX return feeds ONE uint8 pool view to both k_cache and v_cache (the HND pool transposed NHD exactly as the bf16/fp8 path), making the IEXP_QSA_DENSE dense fast path UNREACHABLE under MX (flash_attn_varlen has no packed-slot cache-dtype term -- the r373 5b landmine, the rung's FIRST correctness gate). THE DECODE: the split-K kernel's MX_M8 constexpr branch decodes every tile in place (bitcast e4m3 -> f32 widen -> x exp2(code - 127) -> bf16, the r374-proven E8M0 idiom), group scales read in-slot, NO k_scale/v_scale anywhere (the scale-free law); the MQA paged kernel needs no branch (it walks the compressed indexer cache, never the main-KV pool -- the r373 D3 conflation corrected by omission). THE STORE: triton_mx_store at the QSA geometry (the r374 P3 bit-exact proof; negative slots skipped inside the kernel, the P6.47 guard). THE SPEC: FullAttentionSpec(dtype=uint8, state_content_bytes=528) consumed verbatim by the wheel's page byte math (r374 P5: 574,464 vs the fp8 champion's 557,056 B/page, 1.03125x -- the FIDELITY format, the byte win NOT the claim at this geometry). THE RECORD: 'QSA main-KV cache: format=%s slot_bytes=%d page_bytes=%d source=cache_dtype', one logger.info per worker process (the indexer_qsa.py:221 latch idiom, x2 ranks at TP2). In-image asserts: the overlay installed byte-identical; the live wiring FORM on the installed bytes; the mx_layout arithmetic at D=256 (mxfp8 528 / mxk8v4 400 / mxfp4 272 + offsets + the loud ValueError); py_compile over the 18-file qwen4 tree; the registration/adapter chain + the r372 resolver. Serve vehicle UNCHANGED (the r372 build e344f6fa -- ARC_KVDTYPE passes mxfp8 through verbatim). WORKING CANDIDATE -- NOT a certificate (law 11).
+#8 15.02 p74f_fork_sha=ad6ce2f1a6a452737664536a888613e0bf30ffec
+#8 15.02 p74f_built=2026-12-06T23:45:40Z
+#8 15.02 p74f_built_by=r375
+#8 15.02 p74f_parent=p74e_fork_sha=319252535c2f6f4a91eff7007c81ae550ed03528
+#8 15.02 p74f_grandparent=p74d_fork_sha=0bb0040a300f658958c6759bf84365efbce36e87
+#8 DONE 15.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:4c6df2819a602406ac01c0bacffe93cd3cce8352a1794149193c2b73f4499625 done
+#9 exporting config sha256:babc68d50482188ed1fcfc95cec0872f70d6a0bb4962ddfb3a7cf3e4ef6b654b done
+#9 exporting attestation manifest sha256:13dc6184a84e5f5b59ee0865b44e238831e9186c8f5532e4c8bf1f28291b1229 done
+#9 exporting manifest list sha256:b758ec84fc706792621ddd30c1cba6fbbad9e8955ec3e2a020a43b2f1d35d9e2 done
+#9 naming to docker.io/library/vllm-arc:v0.30.0-b70-p74f done
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74f
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74f 0.2s done
+#9 DONE 0.6s
+R375_P74F_BUILT 2026-12-06T23:45:57Z
+p74f_fork_sha=ad6ce2f1a6a452737664536a888613e0bf30ffec
+p74f_built=2026-12-06T23:45:40Z
+p74f_built_by=r375
+p74f_parent=p74e_fork_sha=319252535c2f6f4a91eff7007c81ae550ed03528
+p74f_grandparent=p74d_fork_sha=0bb0040a300f658958c6759bf84365efbce36e87
+vllm_gaudi/xpu/qwen4/qsa.py: OK
+vllm_gaudi/xpu/qwen4/ops/qsa.py: OK
+R375_IMAGE_OK vllm-arc:v0.30.0-b70-p74f p74f_fork_sha=ad6ce2f1a6a452737664536a888613e0bf30ffec (2 files verified installed, the r375 mxfp8 packed main-KV wiring live)
+R375_DONE 2026-12-06T23:45:59Z -- P7.6 MX-KV candidate cut; NEXT: the MX-KV A/B leg (cell A ARC_KVDTYPE=mxfp8, cell B ARC_KVDTYPE=fp8_e4m3 the champion identity, both at the idx-fp8 champion posture -- the construction record x2 per cell, the pool delta MEASURED, the full posture set riding; W14 restore discipline)

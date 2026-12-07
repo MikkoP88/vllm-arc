@@ -449,9 +449,46 @@ the spec field + the store/decode routing WITHOUT layer scales),
 a set-gated ARC_* serve vehicle, gates on the construction-time
 MX record x2 ranks + the pool delta (mxfp8 1.03125x — the
 fidelity format) + the 3-prompt battery.
-NEXT: the MX KV tree-edit rungs (r375 the mxfp8 wiring -> mxk8v4
-the champion candidate -> mxfp4 max capacity), then P7.6b
-online-quant parity, then P7.7 MTP k=3.
+The P7.6(e) MX-QSA mxfp8 wiring is GREEN e2e (r375, bank
+`results/2026-12-07-p76e-r375-mxqsa-wiring-green/`): the r373/r374
+verdicts landed as the 2-file qsa overlay (ad6ce2f1/PR #349, the
+tools trio at PR #350) and the p74f candidate booted, served, and
+generated on real weights over the packed pool — cell A
+(ARC_KVDTYPE=mxfp8) carries the construction record "QSA main-KV
+cache: format=mxfp8 slot_bytes=528 page_bytes=33792
+source=cache_dtype" from BOTH TP2 ranks with ZERO foreign-format
+records, the empty mxfp8 store census banked as the RECORDED fact
+(the wheel prints no MX store line; the standard fp8 resolve path is
+skipped by the branch), the pool 558,891 tokens (the FIDELITY
+format: measured ratio 0.97264 over the pure 512/528, the byte win
+NOT the claim at this geometry), and the 3-prompt battery coherent
+with clean logprobs — the MX_M8 inline-E8M0 decode + the
+triton_mx_store + the ONE uint8 pool view K/V addressing proven
+end-to-end, the r373 5b landmine class (packed bytes read as
+values) would have surfaced as garbage or nan logprobs and did not.
+Cell B (ARC_KVDTYPE=fp8_e4m3) reproduces the r372 champion EXACTLY:
+pool 574,619 tokens, the fp8 store line, ZERO main-KV records (the
+mode-off identity), 3x PROMPT_OK — the 2-file overlay disturbs
+nothing when the mode is off. The pool delta MEASURED -15,728
+tokens; the temp-0 streams diverged on all 3 prompts (the record,
+never a gate — per-32-group E8M0 scales vs per-layer fp8 scales;
+the per-lane quality measurement belongs to the P7.8 faces). The
+rung's own law — THE PHASE-TRUTH LAW: the run-1 gate transcribed
+the r374 bank's post-alignment page_bytes=574464 while the engine
+truthfully renders the CONSTRUCTION-TIME 33792 = 64 x 1 x 528
+(cache_config.block_size still the config default at backend
+__init__, BEFORE the 1088 alignment prints later in boot) — gate
+the record's phase, never a number derived at a different boot
+phase (the r372a class; corollary: mxk8v4 renders 25600, mxfp4
+17408). Run 1 RED preserved verbatim in leg.log, the r375a fix
+re-proven GREEN over the same banked boot logs; the W14 CLEAN
+restore rc=0 (HEALTH_OK 00:11:26Z + GEN_OK); the bank born-clean
+except the two mq_connect_ip literals (REDACTION-2026-12-07-p76e.md).
+NEXT: mxk8v4 the champion candidate (the 4-bit V decode leg + the
+QSA_MX_KV_DTYPES extension; the construction record will render
+page_bytes=25600), then mxfp4 (max capacity, page_bytes=17408; the
+4-bit-K quality question measured per-lane on the P7.8 faces), then
+P7.6b online-quant parity, then P7.7 MTP k=3.
 
 ## Improvement-lane status
 
