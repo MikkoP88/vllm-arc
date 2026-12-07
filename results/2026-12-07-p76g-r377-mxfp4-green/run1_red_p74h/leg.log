@@ -1,0 +1,162 @@
+R377_MXKV_BEGIN 2026-12-07T09:46:55Z image=vllm-arc:v0.30.0-b70-p74h model=/models/qwen4-35b-a3b-fp8 served=qwen4-35b-a3b-fp8 bank=/root/build/p76_r377_mxkv cells=A:mxfp4(ARC_KVDTYPE=mxfp4),B:fp8_champion(ARC_KVDTYPE=fp8_e4m3),both:idxdtype=fp8
+kernel_mark=161439
+R377_MANIFEST_OK (p74h @ 1a6b9123f428ca9f7647f10672bd92804caf4808, r377 build, p74g parent, p74f grandparent, the r366 kernel fix + the r369 tier record + the r372 idx-dtype record + the r376 mxk8v4 wiring + the r376a join-width fix + the r377 MX_K4 K leg + the V-region parametrization + the impossible-pair refusal installed)
+R377_SERVESCRIPT_OK (e344f6fa95a20a626416155eab87a0bf, the r372 build -- UNCHANGED: ARC_KVDTYPE passes --kv-cache-dtype through verbatim)
+R377_PLE_STORE_OK (/pleoffload_q4a3b: int6 15360344064 B + scales 1280028672 B; the 15 GiB whole-table tier rides along)
+radiance-test
+R377_W14_STOPPED 09:47:18Z
+R377_IDXD_BOOT_OK (bootA: idxdtype=fp8 -- the champion idx-fp8 posture resolved at the serve layer)
+R377_MX_BOOT_OK (bootA: kvdtype=mxfp4 -- the rung's axis resolved at the serve layer, --kv-cache-dtype mxfp4)
+R377_SKIN_OK
+R377_QUANT_OK (the --quantization flag omitted -- checkpoint-native)
+R377_DTYPE_OK (bootA: the qwen4 checkpoint-native dtype posture, --dtype omitted)
+[cellA_mxfp4] TRACEBACK poll=14
+R377_BOOT: FAIL (cell A did not reach health -- read /root/build/p76_r377_mxkv/bootA.txt for the engine's own refusal: a Triton compile death in the MX_K4 K decode branch is a NEW defect class -- the installed-bytes preflights already pinned the certified join orientation + the tl.trans + the HALFLOAD widths on both sides, so a compile traceback here means a NEW defect, not the known r376a class) 09:49:44Z
+R377_IDENTITY: FAIL (no served name on /v1/models)
+R377_COMPILE_OK (serve.log: CompilationMode.NONE -- TRUE eager)
+R377_DTYPE_OK (serve.log: dtype=torch.bfloat16 -- the checkpoint-native engine dtype)
+R377_MX_ECHO_OK (serve.log: kv_cache_dtype=mxfp4 x1 -- the engine config carries the MX selection)
+183:(Worker_TP0 pid=739) INFO 12-07 09:48:37 [qsa.py:584] QSA main-KV cache: format=mxfp4 slot_bytes=272 page_bytes=17408 source=cache_dtype
+186:(Worker_TP1 pid=740) INFO 12-07 09:48:37 [qsa.py:584] QSA main-KV cache: format=mxfp4 slot_bytes=272 page_bytes=17408 source=cache_dtype
+mx_records_cellA: exact_lines=2 total_lines=2
+R377_MX_RECORD_OK (the RECORDED posture: 2 construction(s) resolved format=mxfp4 slot_bytes=272 page_bytes=17408 source=cache_dtype, total main-KV records=2 -- no foreign-format record; the engine-side proof of the packed mode, from the layer's own voice, expected x2 TP2 ranks; page_bytes = the construction-time 64 x 1 x 272, pre-alignment)
+store_lines_cellA: fp8_store_lines=0 (see /root/build/p76_r377_mxkv/store_lines_cellA.txt for the full census)
+R377_MX_STORE_OFF_OK (zero fp8 store lines on the mxfp4 cell -- the packed mode bypassed the standard resolve path; the full store-line census is banked)
+R377_MAMBA_DTYPE_OK (serve.log: mamba_ssm_cache_dtype float16 x1 + the align block-size lines x2 -- the PAGE=1088 geometry the post-alignment page arithmetic rides on)
+R377_LAYERLOG_OK (serve.log: the 15 GiB tier x2 + zero 8 GB defaults -- the r369 engine-side proof rides along)
+185:(Worker_TP0 pid=739) INFO 12-07 09:48:37 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+187:(Worker_TP1 pid=740) INFO 12-07 09:48:37 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+idx_records_cellA: fp8_lines=2 auto_lines=0
+R377_IDXD_RECORD_OK (the champion idx posture: 2 construction(s) resolved compressed=float8_e4m3fn source=fp8, zero resolved the bf16 default)
+== pid 1407 comm=
+bash: line 1: /proc/1407/environ: No such file or directory
+== pid 1408 comm=
+bash: line 1: /proc/1408/environ: No such file or directory
+R377_IDXD_ENV: FAIL (the serve process environ lacks the idx-dtype env -- the champion posture never reached the process; read /root/build/p76_r377_mxkv/process_idx_env.txt)
+R377_IDXD_ENVWARN_OK (serve.log envs.py warning x1)
+== cell A KV pool arithmetic (bank) ==
+238:(Worker_TP0 pid=739) INFO 12-07 09:49:24 [gpu_worker.py:839] Available KV cache memory: 3.02 GiB
+239:(EngineCore pid=496) INFO 12-07 09:49:24 [kv_cache_utils.py:2395] XPU KV cache size: 1,004,544 tokens, Maximum concurrency for 262,144 tokens per request: 3.83x
+239:(EngineCore pid=496) INFO 12-07 09:49:24 [kv_cache_utils.py:2395] XPU KV cache size: 1,004,544 tokens, Maximum concurrency for 262,144 tokens per request: 3.83x
+219:(Worker_TP1 pid=740) INFO 12-07 09:49:09 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+224:(Worker_TP0 pid=739) INFO 12-07 09:49:09 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+220:(Worker_TP1 pid=740) INFO 12-07 09:49:09 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+225:(Worker_TP0 pid=739) INFO 12-07 09:49:09 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellA=1004544 (expected ~= 1,081,636 = 574,619 x 512/272 -- THE MAX-CAPACITY BYTE WIN: the 272 B slot is 0.53125x the fp8 champion's 512 B, a 1.88x capacity GAIN; the boot free-memory variance the residual, the r375/r376 precedent)
+R377_MX_POOL_OK (cell A: 1004544 tokens >= the 500,000 regression band; expected ~= 1,081,636 -- the 272-vs-512 slot arithmetic, the max-capacity byte win MEASURED)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+TEXT_BATTERY: FAIL (no PROMPT_OK) /root/build/p76_r377_mxkv
+R377_FUSED_KERNEL_LINES=0 (expect >= 1 -- the r367 champion selection rides along)
+R377_TOPK_FUSED: FAIL (zero _qsa_topk_expand lines -- the fused path never ran)
+== cell A wiring + posture evidence greps (bank, no gate) ==
+== cell A wiring + posture evidence greps (bank, no gate) ==
+33:(APIServer pid=13) INFO 12-07 09:48:02 [model.py:692] Resolved architecture: Qwen4MoeForConditionalGeneration
+23:(APIServer pid=13) INFO 12-07 09:47:37 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'model': '/models/target', 'trust_remote_code': True, 'max_model_len': 262144, 'served_model_name': ['qwen4-35b-a3b-fp8'], 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.8, 'kv_cache_dtype': 'mxfp4', 'enable_prefix_caching': True, 'mamba_ssm_cache_dtype': 'float16', 'mamba_cache_mode': 'align', 'language_model_only': True, 'max_num_batched_tokens': 8192, 'max_num_seqs': 64, 'disable_hybrid_kv_cache_manager': False, 'compilation_config': {'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}}
+83:(EngineCore pid=496) INFO 12-07 09:48:18 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='/models/target', speculative_config=None, tokenizer='/models/target', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=262144, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=fp8, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=mxfp4, device_config=xpu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=qwen4-35b-a3b-fp8, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'all', '+quant_fp8'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 128, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+231:(Worker_TP1 pid=740)   return torch.frombuffer(bytes(buf), dtype=torch.float16).reshape(
+233:(Worker_TP0 pid=739)   return torch.frombuffer(bytes(buf), dtype=torch.float16).reshape(
+25:(APIServer pid=13) WARNING 12-07 09:47:37 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_QSA_INDEXER_KV_DTYPE
+0
+fused_count_absent
+185:(Worker_TP0 pid=739) INFO 12-07 09:48:37 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+187:(Worker_TP1 pid=740) INFO 12-07 09:48:37 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+183:(Worker_TP0 pid=739) INFO 12-07 09:48:37 [qsa.py:584] QSA main-KV cache: format=mxfp4 slot_bytes=272 page_bytes=17408 source=cache_dtype
+186:(Worker_TP1 pid=740) INFO 12-07 09:48:37 [qsa.py:584] QSA main-KV cache: format=mxfp4 slot_bytes=272 page_bytes=17408 source=cache_dtype
+store_lines_absent
+R377_CELLB_BEGIN (ARC_KVDTYPE=fp8_e4m3 -- the r372 cell-A champion posture reproduced on the p74h image; the 2-file qsa overlay must disturb NOTHING when the MX mode is off)
+R377_CELLB_IDXD_BOOT_OK (bootB: idxdtype=fp8 -- the champion idx posture resolved)
+R377_CELLB_KVD_BOOT_OK (bootB: kvdtype=fp8_e4m3 -- the fp8 champion identity)
+R377_CELLB_BOOT_OK (cell B health-200 -- the fp8 champion boots undisturbed on the overlay image) 10:01:00Z
+R377_CELLB_IDENTITY_OK
+R377_CELLB_KVD_ECHO_OK (serveB: kv_cache_dtype=fp8_e4m3 x1 -- the r370 champion main-KV posture)
+R377_CELLB_KVD_STORE_OK (serveB: the main-KV fp8 store line x1 -- the standard resolve path the champion rides)
+mx_records_cellB: total_lines=0 (must be 0 -- the MX record prints in the MX branch only)
+R377_CELLB_MXOFF_OK (serveB: ZERO main-KV records -- the mode-off identity holds, the record is MX-branch-only)
+184:(Worker_TP1 pid=740) INFO 12-07 09:51:06 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+186:(Worker_TP0 pid=739) INFO 12-07 09:51:06 [indexer_qsa.py:222] QSA indexer cache: raw_key=bfloat16 compressed=float8_e4m3fn source=fp8
+idx_records_cellB: fp8_lines=2
+R377_CELLB_IDXD_OK (serveB: 2 fp8 idx construction(s) -- the champion idx posture reproduced)
+cellB_environ_census: pids_seen=4 idx_env_lines=1
+R377_CELLB_ENV_OK (4 serve/EngineCore processes censused, the idx env present -- the champion posture rode cell B too)
+R377_CELLB_MAMBA_OK (serveB: mamba dtype x1 + block-size lines x2)
+R377_CELLB_LAYERLOG_OK (serveB: the 15 GiB tier x2 + zero 8 GB defaults)
+== cell B KV pool arithmetic (bank -- the champion-identity evidence) ==
+237:(Worker_TP0 pid=739) INFO 12-07 09:51:54 [gpu_worker.py:839] Available KV cache memory: 3.02 GiB
+238:(EngineCore pid=496) INFO 12-07 09:51:54 [kv_cache_utils.py:2395] XPU KV cache size: 574,619 tokens, Maximum concurrency for 262,144 tokens per request: 2.19x
+238:(EngineCore pid=496) INFO 12-07 09:51:54 [kv_cache_utils.py:2395] XPU KV cache size: 574,619 tokens, Maximum concurrency for 262,144 tokens per request: 2.19x
+218:(Worker_TP1 pid=740) INFO 12-07 09:51:39 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+223:(Worker_TP0 pid=739) INFO 12-07 09:51:39 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+219:(Worker_TP1 pid=740) INFO 12-07 09:51:39 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+224:(Worker_TP0 pid=739) INFO 12-07 09:51:39 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellB=574619 (expected ~= 574,619 -- the r372 cell-A reproduction the r375 AND r376 legs reproduced EXACTLY; the FOURTH consecutive)
+R377_CELLB_POOL_OK (cell B: 574619 tokens >= the 500,000 band; expected ~= 574,619, the r372 cell-A reproduction -- the pool is the identity base)
+PROMPT_OK 295 "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national ins" LP_N 64 LP_NAN 0
+PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris.\n\nFinal answer: Paris.\n\n解析：巴黎是法国的"
+PROMPT_OK 198 ' The Fibonacci sequence is defined such that the first two numbers are 0 and 1, and every subsequent number is the sum of the two preceding ones (i.e., 0, 1, 1,' LP_N 64 LP_NAN 0
+PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 0 and 1, and every subsequent number is the sum of the two preceding ones (i.e., 0, 1, 1, 2, 3, 5, 8, ...). For example, if n=4'
+PROMPT_OK 291 '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their' LP_N 64 LP_NAN 0
+PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their full outer electron shells, making them highly unreactive and monatomic in their gaseous state. Other examples of gaseous elements'
+R377_CELLB_TEXT_OK (3x PROMPT_OK on the champion cell)
+== main-KV MX A/B temp-0 comparison (mxfp4 packed vs fp8_e4m3 champion), 3 prompts ==
+0a1,3
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris.\n\nFinal answer: Paris.\n\n解析：巴黎是法国的"
+> PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 0 and 1, and every subsequent number is the sum of the two preceding ones (i.e., 0, 1, 1, 2, 3, 5, 8, ...). For example, if n=4'
+> PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their full outer electron shells, making them highly unreactive and monatomic in their gaseous state. Other examples of gaseous elements'
+COMPARE: DIVERGED (see the diff above -- the per-prompt mxfp4-vs-fp8 divergence record, expected from the both-sides-4-bit + scale-granularity difference)
+kv_tokens cellA(mxfp4)=1004544 cellB(fp8_e4m3)=574619
+mx_pool_delta=429925 tokens (cell A minus cell B -- the MEASURED 272-vs-512 slot arithmetic; expected ~= +507,017 = 1,081,636 - 574,619; THE MAX-CAPACITY BYTE WIN: the 0.53125x slot buys a 1.88x capacity gain, the rung's headline number)
+mx_pool_delta=429925 tokens (A=1004544 mxfp4 vs B=574619 fp8_e4m3; expected ~= +507,017; the r372 champion baseline 574,619)
+R377_TRACEBACK: FAIL (7 in cell A serve.log)
+RAM: oom_lines=0
+R377_RAM_OK (zero oom/kill lines at/after the leg mark)
+KHEALTH: mxkv_ab kernel_fault_lines=0 (label mxkv_ab)
+R377_KHEALTH_OK
+R377_MXKV_VERDICT RED GATE_FAIL=6 CELL_A=mxfp4_tokens_1004544 CELL_B=fp8_tokens_574619 2026-12-07T10:02:11Z
+R377_NEXT: read /root/build/p76_r377_mxkv/serve.log + /root/build/p76_r377_mxkv/serveB.log + /root/build/p76_r377_mxkv/bootA.txt + /root/build/p76_r377_mxkv/bootB.txt + /root/build/p76_r377_mxkv/mx_records_cellA.txt + /root/build/p76_r377_mxkv/store_lines_cellA.txt + /root/build/p76_r377_mxkv/idx_records_cellA.txt, fix boot-loud, re-leg
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-07T10:02:18Z log=/root/build/logs/w14_restore_20261207_100211/w14_serve_only.out
+W14_HEALTH_OK 2026-12-07T10:06:38Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261207_100211
+W14_RESTORE rc=0 2026-12-07T10:06:45Z log=/root/build/p76_r377_mxkv/w14_restore.log

@@ -540,6 +540,53 @@ question measured per-lane on the P7.8 faces — the r374 dense-lane
 e2m1-K verdict does not transfer), then P7.6b online-quant parity,
 then P7.7 MTP k=3.
 
+The P7.6(g) MX-QSA mxfp4 wiring is GREEN e2e on the re-leg, THE
+MAX-CAPACITY BYTE WIN MEASURED, and the parity menu's KV half is
+COMPLETE — the honest TWO-RUN record (r377/r377a, bank
+`results/2026-12-07-p76g-r377-mxfp4-green/`): BOTH sides e2m1
+nibbles at the 272 B slot (0.53125x the champion — K 4-bit + V 4-bit
++ per-32-group E8M0 scales), the content at 1a6b9123 (PR #358/#359,
+the r377 trio at PR #360), the K leg joining in the (BLOCK_N,
+HEAD_DIM // 2) orientation then transposing for the dot (tl.join's
+new axis is LAST — the join axis must sit ADJACENT to the K axis or
+the reshape scrambles; caught at the FORM derivation pass, the
+r376a element-exactness law), the store + spec riding free. RUN 1
+RED: cell A crashed boot-loud at the engine's own warmup on both TP
+ranks on the impossible-pair ValueError (ops/qsa.py:1454) — the
+refusal WORKING AS DESIGNED, catching a CALLER flag-contract defect
+(the caller derived mx_v4 False for mxfp4 while the dispatcher's
+contract demands (True, True); the 55-form pass was blind to
+cross-file flag SEMANTICS), run 1's construction-time facts riding
+the record (records x2 exact page_bytes=17408, pool 1,004,544,
+census EMPTY, cell B the champion identity the FOURTH consecutive —
+the overlay disturbs nothing mode-off). THE FIX: one line at
+62e9c60c (PR #361) — mx_v4 in ("mxk8v4", "mxfp4") — and THE
+FLAG-CONTRACT LAW born: caller tuple vs dispatcher acceptance map vs
+kernel geometry vs store want-map, proven per format BEFORE any GPU
+spend. RUN 2 GREEN on p74i (the r377a trio at 6ab53de1, PR #362,
+the installed-bytes preflight pinning the fix form + REFUSING the
+p74h bytes — a stale image refuses BEFORE any boot, R377A_FLAGCONTRACT_OK):
+cell A health-200, records x2 ranks exact, the census EMPTY, the
+pool 1,004,544 tokens EXACTLY run 1's value, the champion axes
+undisturbed, the 3-prompt battery coherent (LP_N=64, LP_NAN=0 — the
+MX_K4 K-nibble decode + the MX_V4 V branch at the mxfp4 offsets +
+the K4+V4 store pack end-to-end on real weights); cell B the
+champion identity the FIFTH consecutive (574,619: r372, r375, r376,
+r377 run 1, r377a). **THE MEASURED POOL DELTA: +429,925 tokens =
++74.8% KV capacity** (the nominal slot arithmetic 1.88x; the
+-77,092-token boot free-memory residual, identical on both runs).
+The temp-0 streams diverged on all 3 prompts with both cells
+coherent — the 4-bit-K quality question is THIS lane's own
+measurement at the P7.8 faces (the dense lane's recorded e2m1-K
+caveat does not transfer). The W14 CLEAN restore rc=0 (HEALTH_OK
+14:18:04Z + GEN_OK, identity qwen3.8-flashnext); the bank
+born-redacted (the four mq_connect_ip literals,
+REDACTION-2026-12-07-p76g.md) with the RED run-1 bundle preserved
+verbatim under run1_red_p74h/.
+NEXT: P7.6b online-quant parity — the full fp8/mxfp8/mxfp4/mxk8v4
+menu on online quantization (nvfp4 CLOSED unconditionally), then
+P7.7 MTP k=3.
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

@@ -1,0 +1,8 @@
+== main-KV MX A/B temp-0 comparison (mxfp4 packed vs fp8_e4m3 champion), 3 prompts ==
+0a1,3
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris.\n\nFinal answer: Paris.\n\n解析：巴黎是法国的"
+> PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 0 and 1, and every subsequent number is the sum of the two preceding ones (i.e., 0, 1, 1, 2, 3, 5, 8, ...). For example, if n=4'
+> PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their full outer electron shells, making them highly unreactive and monatomic in their gaseous state. Other examples of gaseous elements'
+COMPARE: DIVERGED (see the diff above -- the per-prompt mxfp4-vs-fp8 divergence record, expected from the both-sides-4-bit + scale-granularity difference)
+kv_tokens cellA(mxfp4)=1004544 cellB(fp8_e4m3)=574619
+mx_pool_delta=429925 tokens (cell A minus cell B -- the MEASURED 272-vs-512 slot arithmetic; expected ~= +507,017 = 1,081,636 - 574,619; THE MAX-CAPACITY BYTE WIN: the 0.53125x slot buys a 1.88x capacity gain, the rung's headline number)

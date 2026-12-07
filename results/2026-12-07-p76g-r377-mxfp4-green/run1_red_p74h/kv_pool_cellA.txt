@@ -1,0 +1,7 @@
+238:(Worker_TP0 pid=739) INFO 12-07 09:49:24 [gpu_worker.py:839] Available KV cache memory: 3.02 GiB
+239:(EngineCore pid=496) INFO 12-07 09:49:24 [kv_cache_utils.py:2395] XPU KV cache size: 1,004,544 tokens, Maximum concurrency for 262,144 tokens per request: 3.83x
+239:(EngineCore pid=496) INFO 12-07 09:49:24 [kv_cache_utils.py:2395] XPU KV cache size: 1,004,544 tokens, Maximum concurrency for 262,144 tokens per request: 3.83x
+219:(Worker_TP1 pid=740) INFO 12-07 09:49:09 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+224:(Worker_TP0 pid=739) INFO 12-07 09:49:09 [interface.py:933] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+220:(Worker_TP1 pid=740) INFO 12-07 09:49:09 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
+225:(Worker_TP0 pid=739) INFO 12-07 09:49:09 [interface.py:957] Padding mamba page size by 1.49% to ensure that mamba page size and attention page size are exactly equal.
