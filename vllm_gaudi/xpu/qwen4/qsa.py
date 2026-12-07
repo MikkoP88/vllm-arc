@@ -12,7 +12,7 @@ inherited ``reshape_and_cache_flash`` quantizes at write with the layer's
 each tile at read — the radiance fp8-KV posture ported to XPU. Compute inside
 the QSA kernels stays BF16; an fp16 model dtype casts at the owner boundary.
 
-r375 (P7.6(d)) adds the packed mxfp8 mode (``--kv-cache-dtype mxfp8`` — the
+r375 (P7.6(e)) adds the packed mxfp8 mode (``--kv-cache-dtype mxfp8`` — the
 same CLI surface the dense MX lane rides; the platform patches the
 CacheDType Literal at register time): ONE uint8 slot row per (token,
 kv-head) carries K + V E4M3 bytes with inline E8M0 group scales (mx_layout
@@ -21,7 +21,7 @@ the byte-geometry source of truth).  The store routes to the dense lane's
 sparse kernel decodes every tile in place — NO per-layer scales anywhere
 (the scale-free law, the r374 P7 record).
 
-r376 (P7.6(e) NEXT) adds mxk8v4 to the same packed mode — the champion
+r376 (P7.6(f)) adds mxk8v4 to the same packed mode — the champion
 candidate: K stays e4m3, V drops to e2m1 nibbles (slot 400 B at D=256,
 the 0.78125x champion arithmetic; the V decode takes the dense lane's
 certified nibble-unpack branch, the r374 P8A cycle bit-exact at this
@@ -29,9 +29,19 @@ geometry).  The store and the spec are FORMAT-PARAMETRIC already (the
 dense ``triton_mx_store`` infers the format from the slot width; the
 spec's ``state_content_bytes`` derives from mx_layout), so the only
 wiring is the V-side decode leg.  Default cache dtypes stay
-byte-identical (unset = the donor behavior verbatim).  mxfp4 still
-lands at its own rung (the 4-bit K leg is not wired — refusing it here
-stays the honest gate).
+byte-identical (unset = the donor behavior verbatim).
+
+r377 (P7.6(g)) adds mxfp4 — the max-capacity rung completing the
+parity menu's KV half: BOTH sides drop to e2m1 nibbles (slot 272 B at
+D=256 = 0.53125x the fp8 slot; the K decode takes the dense kernel's
+certified K4 join form in the (BLOCK_N, HEAD_DIM) orientation with
+tl.trans for the scores dot, and the V region start moves up by D//2
+— the dense kernel's own v_off line).  Same CLI surface, same
+scale-free law, store and spec stay format-parametric.  The 4-bit-K
+QUALITY question is this lane's own to measure (the P7.8 faces — the
+dense lane's recorded 4-bit-K degradation does not transfer across
+families; mx_layout's docstring carries the dense-side caveat as the
+recorded precedent, not this lane's verdict).
 """
 
 from __future__ import annotations
@@ -71,13 +81,15 @@ from vllm.utils.torch_utils import (
     weak_ref_tensor,
 )
 
-# r375 (P7.6(d)): the packed MX main-KV formats THIS family accepts —
+# r375 (P7.6(e)): the packed MX main-KV formats THIS family accepts —
 # mxfp8 lands at r375 (the fidelity format, every mechanism r374-proven);
-# r376 (P7.6(e) NEXT) adds mxk8v4 (the champion candidate: K stays e4m3,
+# r376 (P7.6(f)) adds mxk8v4 (the champion candidate: K stays e4m3,
 # V drops to e2m1 nibbles — the 0.78125x slot, the quality-doctrine mix;
-# the r374 P8A store+decode cycle already bit-exact at this geometry).
-# mxfp4 (max capacity) joins at its own rung once its 4-bit K leg is
-# wired into the sparse kernel.
+# the r374 P8A store+decode cycle already bit-exact at this geometry);
+# r377 (P7.6(g)) adds mxfp4 (max capacity: BOTH sides e2m1 nibbles —
+# the 272 B slot at D=256, 0.53125x; the r374 P8A mxfp4 store+decode
+# cycle bit-exact at this geometry, the K leg the dense kernel's
+# certified K4 join form with tl.trans for the scores dot).
 # Selection rides --kv-cache-dtype (the dense MX lane's own surface — the
 # platform appends these strings to the wheel's CacheDType Literal at
 # register time, platform.py's P6.47 leg-B patch); the mode branches
@@ -85,7 +97,7 @@ from vllm.utils.torch_utils import (
 # 5d routing law).  The construction-time record (owner __init__, once
 # per worker process — the indexer_qsa.py:221 latch idiom) proves the
 # resolved posture in the engine's voice x2 ranks at TP2.
-QSA_MX_KV_DTYPES = ("mxfp8", "mxk8v4")
+QSA_MX_KV_DTYPES = ("mxfp8", "mxk8v4", "mxfp4")
 _mx_kv_dtype_recorded = False
 
 try:
@@ -156,17 +168,20 @@ class Qwen4ExpQSAFlashAttentionBackend(FlashAttentionBackend):
         "bfloat16",
         "fp8",
         "fp8_e4m3",
-        # r375 (P7.6(d)): the packed mxfp8 main-KV mode — the QSA
+        # r375 (P7.6(e)): the packed mxfp8 main-KV mode — the QSA
         # family's own MX branch (the dense MX backend is NOT this
         # model's vehicle; the hybrid pins THIS backend per layer, so
         # the menu extension here is what lets the selector accept the
         # MX string for the qwen4 lane).
         "mxfp8",
-        # r376 (P7.6(e) NEXT): the champion candidate — same selection
+        # r376 (P7.6(f)): the champion candidate — same selection
         # surface, V-side 4-bit; the construction record renders
         # page_bytes at the PRE-alignment block size (the phase-truth
         # law, the r375 rung's own law: 64 x 1 x 400 = 25600).
         "mxk8v4",
+        # r377 (P7.6(g)): the max-capacity format — BOTH sides 4-bit;
+        # same phase-truth law: 64 x 1 x 272 = 17408 at the record.
+        "mxfp4",
     ]
 
     @staticmethod
@@ -203,16 +218,23 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
     # W10 dense fast path: latched off for the process after the first
     # uncompiled-shape RuntimeError from the native flash wrapper.
     _dense_dead: bool = False
-    # r375 (P7.6(d)): the packed mxfp8 main-KV mode flag — derived from
+    # r375 (P7.6(e)): the packed mxfp8 main-KV mode flag — derived from
     # the cache dtype string at construction (both construction paths go
     # through __init__), so every forward can branch on it.
     mx_m8: bool = False
-    # r376 (P7.6(e) NEXT): the V-side 4-bit flag — mxk8v4 rides the SAME
+    # r376 (P7.6(f)): the V-side 4-bit flag — mxk8v4 rides the SAME
     # packed mode (ONE uint8 pool, inline E8M0 decode, scale-free), with
     # the V region at e2m1 nibbles: the kernel's V decode branches on
     # this while K stays e4m3 (the only K/V layout difference between
     # the two formats, mx_layout the byte-geometry source of truth).
     mx_v4: bool = False
+    # r377 (P7.6(g)): the K-side 4-bit flag — mxfp4 packs BOTH sides
+    # as e2m1 nibbles (the V leg rides mx_v4; the K leg is this flag),
+    # so the kernel's K decode takes the dense kernel's certified K4
+    # join form and the V region start moves up by D//2 (the dense
+    # kernel's own v_off line, mx_layout the byte-geometry source of
+    # truth).
+    mx_k4: bool = False
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
@@ -223,21 +245,28 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
                 "Qwen4Exp QSA does not support decode context parallelism"
             )
         if self.kv_cache_dtype in QSA_MX_KV_DTYPES:
-            # r375 (P7.6(d)): the mxfp8 packed main-KV mode — the read
+            # r375 (P7.6(e)): the mxfp8 packed main-KV mode — the read
             # routes the ONE uint8 pool view through the sparse kernel's
             # inline E8M0 decode (scale-free); the dense fast path and
             # the fp8 widen are MX-gated OFF (the IEXP_QSA_DENSE
             # landmine, the r373 5b record — this rung's FIRST
             # correctness gate).
             self.mx_m8 = True
-            # r376 (P7.6(e) NEXT): mxk8v4 — the V-side 4-bit decode leg
+            # r376 (P7.6(f)): mxk8v4 — the V-side 4-bit decode leg
             # (the r374 P8A cycle bit-exact at this geometry).  mxfp8
             # keeps the flag False, so the mxfp8 call bytes are
             # unchanged (the default-identical law).
             self.mx_v4 = self.kv_cache_dtype == "mxk8v4"
+            # r377 (P7.6(g)): mxfp4 — the K-side 4-bit decode leg (the
+            # r374 P8A mxfp4 cycle bit-exact at this geometry).  The
+            # default-identical law holds per flag: every landed format
+            # keeps the flags it does not use False, so the mxfp8 and
+            # mxk8v4 call bytes are unchanged.
+            self.mx_k4 = self.kv_cache_dtype == "mxfp4"
         else:
             self.mx_m8 = False
             self.mx_v4 = False
+            self.mx_k4 = False
             if self.kv_cache_dtype not in ("auto", "bfloat16", "fp8", "fp8_e4m3"):
                 raise NotImplementedError(
                     "Qwen4Exp QSA requires a BF16 or FP8-E4M3 main KV cache"
@@ -276,7 +305,7 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
         logical_indices = topk_buffer[:num_tokens]
         token_to_req = token_to_req[:num_tokens]
         if self.mx_m8:
-            # r375 (P7.6(d)): the mxfp8 packed main-KV read.  ONE uint8
+            # r375 (P7.6(e)): the packed MX main-KV read.  ONE uint8
             # pool view serves K and V: the pool binds HND
             # [pages, Hk, tokens, slot] and the kernels walk NHD — the
             # same transpose(1, 2) the bf16/fp8 path applies before its
@@ -313,6 +342,7 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
                 v_scale=None,
                 mx_m8=True,
                 mx_v4=self.mx_v4,
+                mx_k4=self.mx_k4,
             )
             return output
         key_cache, value_cache = kv_cache.transpose(1, 2).split(self.head_size, dim=-1)
@@ -360,7 +390,7 @@ class Qwen4ExpQSAFlashAttentionImpl(FlashAttentionImpl):
         # split-K kernel).  Any other uncompiled shape raises during
         # host-side config lookup, which latches a permanent fallback to
         # the sparse kernel (server never dies on this route).
-        # MX main-KV (r375, P7.6(d)): NEVER taken under the mxfp8 mode —
+        # MX main-KV (r375, P7.6(e)): NEVER taken under the packed mode —
         # flash_attn_varlen has no packed-slot cache-dtype term and would
         # read MX bytes as values (the r373 5b landmine).  The query/
         # output bf16 conditions below cannot see the cache dtype; the
@@ -445,10 +475,10 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
             "bfloat16",
             "fp8",
             "fp8_e4m3",
-            # r375 (P7.6(d)): the packed mxfp8 main-KV mode joins the
-            # accepted set here too (all three menu sites extend, the
-            # r373 D5 record); the other MX formats raise this gate
-            # until their decode legs land at their own rungs.
+            # r375 (P7.6(e)) / r376 (P7.6(f)) / r377 (P7.6(g)): the
+            # packed MX main-KV formats join the accepted set here too
+            # (all three menu sites extend per format, the r373 D5
+            # record); the tuple rides every landing.
             *QSA_MX_KV_DTYPES,
         ):
             raise NotImplementedError(
@@ -532,13 +562,14 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
         self.attn_type = AttentionType.DECODER
         self.kv_cache_dtype = cache_config.cache_dtype
         if self.kv_cache_dtype in QSA_MX_KV_DTYPES:
-            # r375 (P7.6(d)) / r376 (P7.6(e) NEXT): the packed MX main-KV
-            # mode.  The pool is ONE uint8 slot row per (token, kv-head)
-            # — K + V element bytes per mx_layout's format geometry
-            # (mxfp8: both e4m3; mxk8v4: K e4m3, V e2m1 nibbles) with
-            # inline E8M0 group scales; slot bytes DERIVED from the
-            # parametric source (mx_layout), never a transcribed
-            # constant (the r374 P1 display-slip law).  The wheel's
+            # r375 (P7.6(e)) / r376 (P7.6(f)) / r377 (P7.6(g)): the
+            # packed MX main-KV mode.  The pool is ONE uint8 slot row
+            # per (token, kv-head) — K + V element bytes per mx_layout's
+            # format geometry (mxfp8: both e4m3; mxk8v4: K e4m3,
+            # V e2m1 nibbles; mxfp4: both e2m1 nibbles) with inline E8M0
+            # group scales; slot bytes DERIVED from the parametric
+            # source (mx_layout), never a transcribed constant (the
+            # r374 P1 display-slip law).  The wheel's
             # kv_cache_dtype_str_to_dtype cannot parse the packed
             # formats (the dense MX lane bypasses it the same way): the
             # storage dtype is uint8 and the geometry is mx_layout's.
@@ -620,12 +651,14 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
 
     def get_kv_cache_spec(self, vllm_config: VllmConfig) -> KVCacheSpec:
         if self.mx_m8:
-            # r375 (P7.6(d)): the packed mxfp8 pool — the wheel's own
-            # state_content_bytes mechanism (the r374 P5 form, consumed
-            # verbatim into the page byte math; the group-merge paths
-            # carry the field through unchanged, the r373 4a record, so
-            # the hybrid's full-attention group leader publishes it into
-            # allocation).
+            # r375 (P7.6(e)) / r376 (P7.6(f)) / r377 (P7.6(g)): the
+            # packed MX pool — the wheel's own state_content_bytes
+            # mechanism (the r374 P5 form, consumed verbatim into the
+            # page byte math; the group-merge paths carry the field
+            # through unchanged, the r373 4a record, so the hybrid's
+            # full-attention group leader publishes it into allocation).
+            # Format-parametric: state_content_bytes derives from
+            # mx_layout via mx_slot_bytes for every packed format.
             return FullAttentionSpec(
                 block_size=vllm_config.cache_config.block_size,
                 num_kv_heads=self.num_kv_heads,
