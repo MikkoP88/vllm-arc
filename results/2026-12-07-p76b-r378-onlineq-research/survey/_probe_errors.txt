@@ -1,0 +1,20 @@
+[S5A] FileNotFoundError: [Errno 2] No such file or directory: '/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/kernels/linear/__init__.py'
+Traceback (most recent call last):
+  File "/probe.py", line 102, in <module>
+    w(f"{sec}_kernel.py", open(os.path.join(PKG, *rel)).read())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/kernels/linear/__init__.py'
+
+[S5B] FileNotFoundError: [Errno 2] No such file or directory: '/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/kernels/linear/mxfp4/xpu.py'
+Traceback (most recent call last):
+  File "/probe.py", line 102, in <module>
+    w(f"{sec}_kernel.py", open(os.path.join(PKG, *rel)).read())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/kernels/linear/mxfp4/xpu.py'
+
+[S5C] FileNotFoundError: [Errno 2] No such file or directory: '/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/kernels/linear/mxfp8/xpu.py'
+Traceback (most recent call last):
+  File "/probe.py", line 102, in <module>
+    w(f"{sec}_kernel.py", open(os.path.join(PKG, *rel)).read())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/kernels/linear/mxfp8/xpu.py'

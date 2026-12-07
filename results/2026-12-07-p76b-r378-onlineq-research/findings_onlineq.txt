@@ -1,0 +1,276 @@
+== r378 findings: the P7.6b ONLINE-QUANT parity research ==
+== the wheel half is survey/ (50 recorded files, 3 honest misses
+== kept in _probe_errors.txt with their corrections — the S5A/S5B/
+== S5C first-pass linear-kernel paths were the r112-era layout;
+== T4/T4b are the corrected captures). Rig: read-only docker-run
+== surveys on vllm-arc:v0.30.0-b70-p74i (the r377a image; no
+== serve boot, no GPU touch — pure import + inspect; three
+== probes r378a/r378b/r378c, home /root/build/p76b_r378/). ==
+
+== 1. THE RUNG QUESTION (recorded, never assumed) ==
+The quant-parity directive (owner 2026-12-06) demands the qwen4
+online weight-quant menu match qwen3.8-27b: checkpoint fp8 (live
+since r358/r364) + the MX online lanes (mxfp8, mxfp4, mxk8v4)
+over the MoE-expert + dense paths. The plan's P7.6b defined three
+lanes: (a) the FP8-checkpoint expert-scoped lane (re-quantize the
+block-FP8 routed experts to MXFP4 at load via
+--quantization-config '{"moe":"mxfp4"}'), (b) the BF16-checkpoint
+lane (--quantization mxfp4, staged only on an owner go), (c) the
+draft-quant axis (rides P7.7). This research answers: which lanes
+does the pinned wheel actually admit, by what exact mechanism,
+and what is the delta set to make each REAL at the engine.
+
+== 2. THE COMPOSITION LAW (the decisive capture,
+==    u1_base_config.py:285-325, wheel bytes verbatim) ==
+resolve_quant_method(quant_config, layer, prefix) is the SINGLE
+composition site: every LinearBase and every RoutedExperts resolve
+their method through it (t7_routed_experts.py:197 —
+RoutedExperts._get_quant_method calls resolve_quant_method;
+LinearBase the same by the u1 isinstance gate). The law:
+  - if quant_config.online_quantization_config is None -> the
+    checkpoint method, unchanged (the mode-off identity).
+  - only LinearBase + RoutedExperts are online-addressable;
+    "Embeddings and ParallelLMHead retain their checkpoint
+    quantization method" (lm_head/embed are UNREACHABLE online).
+  - checkpoint_is_quantized := the base method is anything other
+    than UnquantizedLinearMethod / UnquantizedFusedMoEMethod.
+  - checkpoint-quantized layer + an online target for it ->
+    ValueError: "Cannot apply requested online quantization
+    {scheme} to pre-quantized layer {prefix}: {base} was already
+    selected by the checkpoint quantization config."
+  - unquantized layer + online target -> the ONLINE method
+    replaces the unquantized one.
+  - Fp8Config itself NEVER consults the online args
+    (u5_fp8_hits_QuantizationConfigArgs.txt empty, 0 hits;
+    composition is solely at resolve_quant_method).
+
+== 3. LANE (a) IS STRUCTURALLY REFUTED (the plan amendment) ==
+The plan's lane (a) — re-quantize the FP8 checkpoint's block-FP8
+routed experts to MXFP4 via --quantization-config '{"moe":"mxfp4"}'
+"keeping the rest as shipped" — DIES at the composition law: the
+routed experts on the FP8 checkpoint resolve to the checkpoint's
+own Fp8MoEMethod (weight_block_size [128,128], serialized), so
+checkpoint_is_quantized is True for every experts prefix, and an
+online moe target RAISES the ValueError at the very first layer.
+The refusal is the wheel WORKING AS DESIGNED (the same
+refusal-class as the r377 impossible-pair: the caller's contract
+vs the framework's acceptance map). The plan's premise "the FP8
+checkpoint lane (a) covers the parity claim against the
+already-certified-path weights" is dead: online composition on
+the FP8 checkpoint can reach ONLY its unquantized 809-entry set
+(the GDN linear_attn projections, the hyper-connection mixers,
+the gates, the shared expert, lm_head/embed excluded by the
+ParallelLMHead rule, the PLE). A residue-only online lane is NOT
+the qwen3.8 parity menu (qwen3.8's online lanes quantize the
+WHOLE dense model on a BASE bf16 checkpoint — and they IGNORE
+"*linear_attn*" precisely because the GDN projections stay
+bf16). Lane (a) is recorded REFUTED; the plan amendment lands in
+this increment's records re-tell.
+
+== 4. THE DEFERRED-SHORTHAND COROLLARY (s4_config_quantization.py
+==    :228-263) ==
+_ONLINE_SHORTHANDS carries mxfp8 + mxfp4 (each a linear+moe
+QuantSpec) alongside fp8_per_tensor/per_block/per_channel,
+int8_per_channel_weight_only, nvfp4_per_token — bare "fp8" is NOT
+a shorthand (the qwen plain-fp8 online dead-end stands). But
+mxfp4/mxfp8 are ALSO checkpoint method names, so
+_DEFERRED_ONLINE_SHORTHANDS = frozenset(("mxfp4", "mxfp8")):
+their online configs "are resolved only when checkpoint
+quantization metadata is absent" (:228-229). On the FP8
+checkpoint the metadata is present -> --quantization mxfp4 defers
+and yields to the checkpoint scheme (never becomes online). On a
+BF16 base the metadata is absent -> the shorthand resolves as
+ONLINE over the whole model. The composition route
+(--quantization <checkpoint-method> --quantization-config {...})
+"keeps the checkpoint method primary; composition is performed
+after its config has been loaded" (:248-249) — the lane-(a)
+vehicle exactly, and the composition law (finding 2) is what
+fires on it. BOTH routes agree: full online lanes need the BF16
+base. LANE (b) IS THE PARITY VEHICLE.
+
+== 5. THE OWNER-GO READING (recorded for the owner) ==
+The plan wrote lane (b) "Staged only on an owner go" when lane (a)
+was presumed to cover the parity claim. The quant-parity
+directive (2026-12-06) is the owner go for the MENU: "the qwen4
+lane must support fp8, mxfp8, mxfp4, and mxk8v4 ... on BOTH
+online quantization AND KV-cache quantization (plan P7.6/P7.6b,
+the parity rungs)" — and this research proves lane (b) is the
+ONLY lawful vehicle for the online half. The staging (the BF16
+base, ~72.7 GB weights + the 41 GB host-table variant) therefore
+proceeds under the directive as the next rung's first step. The
+checkpoint source must be determined at staging: the HF repo
+shipped the FP8 checkpoint (P7.1, ~39.7 GB + 20.5 GB host table);
+a BF16 base either exists as a repo artifact or is produced by
+dequantizing the FP8 checkpoint (the [128,128] block scales are
+in the checkpoint — a scale-multiply conversion, never a
+re-download assumption; the staging leg records which).
+
+== 6. THE WHEEL MACHINERY IS COMPLETE AND XPU-NATIVE ==
+No kernel work belongs to this rung. Recorded from the survey:
+ 6a. The online methods exist and dispatch by QuantKey
+     (s1_base.py:97-103, s6d census): kMxfp4Dynamic ->
+     Mxfp4OnlineMoEMethod, kMxfp8Dynamic -> Mxfp8OnlineMoEMethod,
+     kFp8Static* -> the Fp8 online trio, kInt8..., kNvfp4... The
+     linear side: Mxfp4OnlineLinearMethod (activation_quant_key
+     kMxfp4Dynamic) calls init_mxfp4_linear_kernel (s2);
+     Mxfp8OnlineLinearMethod calls init_mxfp8_linear_kernel (s3);
+     the Fp8 online linear methods call init_fp8_linear_kernel
+     (s8_online_fp8.py:197/296/371, with the marlin fallback
+     check at :205). ALL THREE factories live in the wheel's
+     model_executor/kernels/linear/__init__.py (t4:701/882/932)
+     — THE SAME factory whose returned kernel classes the fork's
+     mxfp4_w4a16 / mxfp8_w8a16 reroute patches intercept
+     apply_weights on. The proven-superior fork routes COMPOSE
+     with the online methods unchanged (the W4A16/W8A16 reroutes
+     ride the identical kernel objects the online methods
+     construct).
+ 6b. The MoE kernel vehicles are wheel-native (t1_xpu_moe.py):
+     XPUExperts base — Xe2/Xe3-gated
+     (torch.ops._xpu_C.is_xe2_arch(); B70 is Xe2), builds
+     XpuFusedMoe lazily, views mxfp4 weights as
+     float4_e2m1fn_x2; XPUExpertsMxFp4 supports
+     [(kMxfp4Static, None), (kMxfp4Static, kMxfp4Dynamic)] —
+     W4A16 natively; XPUExpertsMxFp8, XPUExpertsFp8,
+     XPUExpertsBlockFp8, XPUExpertsWNA16 (int4). The oracles
+     select them: mxfp4 _get_priority_backends is_xpu() ->
+     [Mxfp4MoeBackend.XPU] (s6); mxfp8 _SUPPORTED_BACKENDS
+     includes XPU (t2); fp8 _move_to_front(XPU) (t3) — today's
+     incumbent experts path.
+ 6c. XpuFusedMoe (u4_fused_moe_interface.py) dispatches by
+     RECIPE from the weight/scale dtypes: "mxfp8", "fp8block",
+     "mxfp4" (the float4_e2m1fn_x2 view, or "mxfp4_fp8" under
+     VLLM_XPU_FUSED_MOE_USE_MXFP4_FP8), "int4", "fp8", "bf16" —
+     the native Xe2 grouped-GEMM arms, NATIVE_MXFP8 and
+     NATIVE_BLOCK_FP8 default-ON
+     (VLLM_XPU_FUSED_MOE_NATIVE_MXFP8 / _NATIVE_BLOCK_FP8;
+     ref path only under VLLM_XPU_FUSED_MOE_USE_REF).
+ 6d. OnlineMoEMethodBase (t6_online_moe_base.py): meta-device
+     full-precision weights, QeRL layerwise processing
+     (uses_meta_device True) — the online MoE lanes load bf16
+     and quantize layer-wise (peak-memory-friendly).
+ 6e. The boot line the legs gate on (u7_base_loader_hits.txt):
+     log_online_quantization emits "Quantized %d layers of types:
+     %s" (base_loader.py:122) fed by
+     quant_config.quantized_layer_summaries — the RECORDED
+     per-layer census at every online boot, the leg's primary
+     gate line.
+ 6f. Mxfp4OnlineMoEMethod._setup_kernel uses the SAME oracle
+     machinery our expert_offload.py already exercises
+     (convert_weight_to_mxfp4_moe_kernel_format +
+     make_mxfp4_moe_kernel; select_mxfp4_moe_backend, the
+     NONE short-circuit leaving weights unquantized) — the fork
+     has ALREADY proven this exact kernel path on the B70
+     (expert_offload.py:1130-1229), de-risking the online MoE
+     arm end-to-end.
+
+== 7. THE MENU'S FOUR ENTRIES, EACH DISPOSITIONED ==
+ 7a. fp8 online: qwen3.8's plain-fp8 online lane is the recorded
+     upstream interface dead-end (CONFIGURATION-arc.md); the
+     qwen4 parity entry is the CHECKPOINT fp8 itself — live since
+     r358/r364, the certified posture. NOTHING to build.
+ 7b. mxfp4 online: lane (b) — the BF16 base +
+     --quantization mxfp4 (the MI350X default command class).
+     Wheel-complete per 6a-6f; the fork W4A16 reroute composes.
+ 7c. mxfp8 online: lane (b) same vehicle, --quantization mxfp8;
+     the W8A16 reroute composes. (mxfp8 online is NOT a byte win
+     vs checkpoint-fp8 — its value is format fidelity + the
+     parity claim; the lane still measures honestly.)
+ 7d. mxk8v4 online: NONEXISTENT wheel-wide (s6b_wheel_mxk8v4.txt
+     — the empty census, 0 hits) and KV-only across the whole
+     recorded corpus — EXACTLY matching qwen3.8, which also has
+     no online mxk8v4 (its mxk8v4 is a KV-cache-dtype lane). The
+     menu's online half for mxk8v4 is satisfied BY THE KV-ONLY
+     ROLE; this finding IS the deliverable for 7d.
+ nvfp4: CLOSED unconditionally (the directive; no reopen).
+
+== 8. THE QWEN4 IGNORE-LIST SURFACE (the module census for the
+==    online lanes' ARC_QUANTCFG, from model.py reads) ==
+The qwen3.8 online-lane precedent (CONFIGURATION-arc.md):
+ARC_QUANT=mxfp4|mxfp8 on a BASE bf16 checkpoint +
+ARC_QUANTCFG='{"ignore":["*visual*","*linear_attn*","mtp.fc"]}'.
+The qwen4 module surface (vllm_gaudi/xpu/qwen4/model.py):
+  - "ple" (Qwen4ExpPLELayer at layer 2) — the PLE table family;
+    the ple_embedding is fp8-serialized INSIDE the block even on
+    the FP8 checkpoint (modules_to_convert), so the online lanes
+    EXCLUDE the whole ple block: ignore "*ple*".
+  - "linear_attn" (the GDN projections, all 30 layers) — the
+    qwen3.8 ignore-list precedent carries over verbatim:
+    "*linear_attn*" (GDN stays bf16 on BOTH models' online
+    lanes — the parity match is exact).
+  - "self_attn" (the QSA projections) — on the BF16 base the
+    online lane CAN reach them (UnquantizedLinearMethod); the
+    MI350X default command keeps attention BF16, and qwen3.8's
+    online lanes quantize the dense-MLP-equivalent mass — for
+    qwen4 the mass is the ROUTED EXPERTS. The lane default:
+    moe-only online quant (the '{"moe":"mxfp4"}' scoped spec) or
+    the attention-inclusive full spec — decided by the leg's
+    A/B, never assumed; the plan's MI350X command keeps
+    attention bf16 and that is the recorded default.
+  - "mlp" (Qwen4ExpSparseMoeBlock): gate + shared_expert_gate
+    are ReplicatedLinear with quant_config=None (the wheel block
+    s7_qwen3next_moe_block.py); the shared_expert is
+    Qwen3NextMLP; the experts are the FusedMoEFactory (the
+    online moe target).
+  - "attn/mlp_hyper_connection" (GatedResidual mixers, all 40
+    layers x2) — bf16 on the checkpoint; online-addressable.
+  - lm_head + embed_tokens: UNREACHABLE online (the
+    ParallelLMHead/embedding rule, finding 2) — no ignore entry
+    needed; the law handles them.
+  - "mtp" (the MTP draft head, rides P7.7): the draft modules
+    are part of the model tree once MTP lands; the qwen3.8
+    "mtp.fc" precedent maps to the qwen4 draft names at P7.7
+    (recorded now so the lane is not re-derived).
+ The serve vehicle: ARC_QUANT explicit values are lawful
+ pass-through overrides on the qwen4 family since r358c (the
+ s9_serve_quant.txt serve surface: ARC_QUANT -> --quantization,
+ ARC_QUANTCFG -> --quantization-config at :691-692; the
+ qwen4-family default unset at :391-401). The lane's CLI bytes
+ need ZERO serve-side edits.
+
+== 9. THE DELTA LIST (the implementable work, each its own
+==    recorded-value rung) ==
+ D1. The BF16-base staging leg (r379): determine the source (HF
+     BF16 repo vs dequant-from-FP8 — the [128,128] scales are in
+     the checkpoint), stage to the rig, record sizes + sha256s +
+     the config census (quantization_config ABSENT — the
+     deferred-shorthand trigger, finding 4).
+ D2. The online mxfp4 leg (r380): the BF16 base +
+     ARC_QUANT=mxfp4 + the ignore list (finding 8) on the arc
+     image; gates on RECORDED values: the "Quantized %d layers
+     of types" boot line (finding 6e), the experts kernel-path
+     records, the KV pool band, the 3-prompt temp-0 battery, the
+     W4A16 reroute postures (ARC_MXFP4_MODE forms) — A/B vs the
+     FP8-checkpoint champion (the r369 cross-image law: the A/B
+     is the RECORD never the gate).
+ D3. The online mxfp8 leg (r381): same vehicle, the W8A16
+     forms.
+ D4. The mxk8v4 online entry: CLOSED-BY-FINDING (7d) — the
+     recorded KV-only role; no leg.
+ D5. The plan P7.6b amendment: lane (a) recorded REFUTED
+     (finding 3), lane (b) the parity vehicle under the
+     directive (finding 5) — lands in this increment's records.
+ D6. Lane (c) rides P7.7 unchanged (the draft_quant W13 arm is
+     already ported; the fp8-lm_head variant decided by
+     acceptance measurement at P7.7).
+
+== 10. THE HONEST MISSES (kept, the r373 convention) ==
+ S5A/S5B/S5C: the first-pass linear-kernel captures took the
+ r112-era paths (layers/kernels/linear/...) — FileNotFoundError
+ x3, banked in survey/_probe_errors.txt; the corrected captures
+ are T4/T4B (model_executor/kernels/linear/__init__.py +
+ mixed_precision/xpu.py).
+ U2: the region-capture regex for ModelConfig's quant resolution
+ matched only validate_quantization_before — the full resolution
+ lives in model_arch_config (u2_model_config_hits.txt:1264
+ quant_cfg = self.model_arch_config.quantization_config; :1305
+ get_quantization_config); the LAW (finding 2) is complete
+ without it — resolve_quant_method is the only composition site
+ and its callers are pinned.
+ u5: Fp8Config's QuantizationConfigArgs/quantization_config hit
+ files are EMPTY — itself the recorded fact (finding 2's last
+ clause).
+ s5: the supported_quant pattern miss — the whole platform file
+ is banked instead (the admission surface: the platform's
+ supported_quantization list; the online shorthands register
+ through _ONLINE_SHORTHANDS at the config layer, and
+ register_quantization_config appends customs — t5:96-99).
