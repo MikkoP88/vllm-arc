@@ -1,0 +1,62 @@
+# instruments — the r383 P7.7 MTP k=3 close-out (all RC=0 unless noted)
+
+Run at bank time (2026-12-08) over the bank bytes + the tree:
+
+- bash -n r383_mtp_k3_ab.sh — RC=0 (the RUN-2 as-run runner, md5
+  3e0e4385d3de161e6b995cd284b86c1d = the rig bytes = the banked copy,
+  banked with the bundle per the r380 convention; run 1 ran the v1
+  runner md5 7e19bac328e3a30016a1fdf8486ddbf8 — the wheel-form gates +
+  the 400k floor, superseded by the recorded-bytes re-derivation; both
+  runner versions' outputs banked: run2 at the bank top, run 1 under
+  run1_red/); zero CR bytes on every banked .sh/.py
+- python -m py_compile + ruff — RC=0 across r383_serve_delta.py
+  (md5 d4c7278621165fa1cef1902a24793f6d, the v2 SETU-proof delta),
+  r383_delta_selftest.py (ad4238c93638ef261d2a3c4b2abec566), and the
+  close-out assembler; the selftest GREEN on BOTH sides (local Windows
+  Git-bash + the rig host python3: default-identity 8 combos +
+  recipe-exact knob-on + inert-at-0 + the ${:-} set -u posture law +
+  escape-free outputs)
+- The serve-build provenance: run 1 = 44a3d84f94e44a4b20f4fe58f9919ff4
+  (the v1 delta, the bare-$VAR set -u bug), run 2 =
+  3039353f870d7912c489d1ee00357833 (the v2 ${:-} form, +882 bytes over
+  the r372 build); the r372 bytes restorable byte-exact from
+  serve_arc_b70.sh.r372bak @ e344f6fa95a20a626416155eab87a0bf (the
+  runner preflight pins BOTH md5s + the knob FORM via grep -F)
+- The bank pull: tarball md5 6bfdbfd68ad9ff3451dc6fb014b0eec4 verified
+  BOTH sides (rig + local) in SEPARATE ssh calls (the ssh-ship-race
+  law); the 70-member SHA256SUMS re-cut over the REDACTED bytes at the
+  close-out (33 run-2 files + VERDICT.md + 33 run1_red files + the
+  three tools; this instruments file joins per the convention — the
+  final SUMS at 71 members)
+- leak_sweep (the full pattern set): clean at bank time (tracked +
+  untracked + staged) — the bank born-redacted BEFORE the SUMS (the
+  three mq_connect_ip literals, the multiproc_executor.py:153 class,
+  byte-exact binary-mode replace, each file verified 1-before/0-after;
+  results/REDACTION-2026-12-08-p77-r383.md the note, residue-pinned in
+  the SAME increment); the staged re-run after git add -f covers the
+  same bytes (see the PR narrative)
+- validate_docs: 0 error(s), 0 advisory(ies) across the fork docs at
+  the final tree (the three history rows + the totals 356/327 + the
+  CHANGELOG P7.7 r383 section + the STATUS-arc record/NEXT all
+  passing the link/anchor/table checks)
+- check_currency: clean rel/v0.30.0-b70-cert32 at the final tree (the
+  r342/r346/r347/r348 re-freezes completing the chain; the span rule
+  satisfied AT WRITE TIME — the r383 CHANGELOG section carrying the
+  truthful r370-established champion-posture mention per the D1/D2
+  precedent form)
+
+The leg-time gates are the run-2 leg's own 61 R383 gate markers
+(51 unique _OK incl. the acceptance gate + the draft-resolution pair;
+leg.log + markers.txt, banked): GATE_FAIL=0 — the verdict line
+R383_MTPK3_VERDICT GREEN GATE_FAIL=0
+CELL_A=champion_mtpk3_indexshare_tokens_323205_accepted_8
+CELL_B=champion_identity_tokens_574619_pool_delta_-251414
+2026-12-08T10:14:32Z. The honest TWO-run record: run 1 RED
+GATE_FAIL=21 (the v1 runner + the v1 serve build) preserved verbatim
+in run1_red/ — its recorded bytes are the ground truth run 2's
+corrected gates were derived from (the fork-draft resolution surface,
+the 1152 geometry, the 323,205 pool floor, the set -u posture law);
+the refused-at-preflight attempt between the runs (the grep -F fix)
+touched no GPU and is documented in the tool headers. W14: the
+EXIT-trap r262 CLEAN restore rc=0 after BOTH runs (HEALTH_OK +
+GEN_OK, the qwen3.8-flashnext identity).

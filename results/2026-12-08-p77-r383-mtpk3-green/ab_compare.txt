@@ -1,0 +1,13 @@
+== MTP k=3 A/B temp-0 comparison (champion+spec vs the champion identity), 3 prompts ==
+1c1
+< PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+---
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris.\n\nFinal answer: Paris."
+3c3
+< PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+---
+> PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by their full outer electron shells, making them highly unreactive and monatomic in their gaseous state. Other examples of gaseous elements'
+COMPARE: DIVERGED (see the diff above -- the per-prompt spec-vs-identity divergence record, EXPECTED from the probabilistic draft sampling; the P7.8 faces measure the quality properly)
+kv_tokens cellA(champion+mtpk3+index_share)=323205 cellB(champion_identity)=574619
+ab_pool_delta=-251414 tokens (cell A minus cell B -- the MEASURED spec memory cost: the draft weights [block-fp8 experts + bf16 non-experts, the 1565-tensor census] + the draft's full-attention KV layer share; the champion baseline 574,619)
+acceptance_record_cellA: R383_A_ACCEPT_PARSE lines=4 mean_len=2.14 rates_n=3 accepted=8 drafted=21 avg_pct=38.1

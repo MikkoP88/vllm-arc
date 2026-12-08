@@ -1,0 +1,18 @@
+spec_args_echo_fields=4/4
+draft_resolution: draft=Qwen4ExpMTP:1 target=Qwen4MoeForConditionalGeneration:1 (run 1 recorded 1 and 1 -- one resolution line each)
+expected_absent_records: wheel_drafter_line=0 share_embed=0 share_lm_head=0 shared_head_head=0 topk_indices_buffer=0 (run 1 measured ALL ZERO -- the wheel-form lines are not in the fork-draft path: the draft builds inline, wires its own embed/lm_head, and carries no shared_head module or model-level topk buffer; any nonzero is a finding banked, never a failure)
+spec_posture_records: draft_kv_group_warn=1 multistep_fallback=1 (run 1 recorded 1 and 1: kv_cache_utils.py:2206 cannot identify a separate draft KV group in the hybrid layout, and speculator.py:120 falls back from fused multi-step draft decode to per-step metadata rebuild on the QWEN4_EXP_EXP_QSA_STATE backend -- the graph lane's own axis)
+quantlines_cellA: total_lines=0 (must be 0 -- the champion is checkpoint-native quant; the draft's block-fp8 experts arrive IN the checkpoint, an ONLINE-quant record on this cell means the quant overlay leaked)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+kv_tokens_cellA=323205 (run 1 MEASURED 323,205 -- the spec-posture pool; the mechanism recorded: Available KV cache memory 1.97 GiB, the draft [bf16 non-experts + block-fp8 experts + its own vocab-wide lm_head] + the speculator state consume the budget; the champion identity cell B measures its own ~574,619 -- the A/B delta is the SPEC MEMORY COST record)
+R383_A_ACCEPT_PARSE lines=4 mean_len=2.14 rates_n=3 accepted=8 drafted=21 avg_pct=38.1
+R383_A_FUSED_KERNEL_LINES=1 (expect >= 1 -- the r367 champion selection rides along)
+cellB_spec_records: drafter_lines=0 spec_metrics_lines=0 (both must be 0)
+mx_records_cellB: total_lines=0 (must be 0)
+quantlines_cellB: total_lines=0 (must be 0 -- the champion is checkpoint-native quant)
+idx_records_cellB: fp8_lines=2
+cellB_environ_census: pids_seen=4 idx_env_lines=1
+kv_tokens_cellB=574619 (expected ~= 574,619 -- the r372 cell-A reproduction the r375, r376, r377-run1, r377a, r380, AND r381 cells reproduced EXACTLY, the SEVENTH consecutive; this leg's cell B is the EIGHTH)
+ab_pool_delta=-251414 tokens (A=323205 champion+mtpk3 vs B=574619 champion_identity; the spec memory cost record)
+oom_lines=0
+kernel_fault_lines=0

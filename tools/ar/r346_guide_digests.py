@@ -324,6 +324,7 @@ FROZEN_BLOCKS = {
         ('prose', 'The P7.6(g) MX-QSA mxfp4 wiring is GREEN e2e on ', 'f466ca6b362ce60c2d9e1a4d4c0032fca7f6a0d2be3bae45fbeb22df51c6422e', 46),
         ('prose', 'The P7.6b (the online-quant parity leg) RESEARCH', 'f9b6741768f8dc57df1ca387872f6eccae5e7b40fb8ab992d4fab3351738a2d5', 60),
         ('prose', 'D1 (r379) the BF16-base staging leg is GREEN — t', 'e949ff7a71d624b1c23e63bf8ab637e5cb35fa0d3d3c5ae5cff4fa968a8e7edf', 126),
+        ('prose', '**P7.7 r383 — THE FIRST INTEL-GPU qwen4 MTP BOOT', 'b5eae999840d10e654884c89dbe3f56609663c817b60f73f811ebe33efe11355', 52),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [
