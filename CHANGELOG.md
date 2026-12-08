@@ -12,6 +12,74 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.7 r383 — THE FIRST INTEL-GPU qwen4 MTP BOOT GREEN at run 2 (the honest two-run record, run 1 RED preserved verbatim in `run1_red/`): the draft booted through the fork's own `Qwen4ExpMTP` end-to-end on the champion env posture (the r370-established fp8 main-KV + the r372-established fp8 idx + the PLE 15 GiB tier + `--mamba-cache-mode=align`), THE FIRST INTEL DRAFT ACCEPTANCE MEASURED (the generating windows mean acceptance length 2.45–2.67 at k=3, first-position rate 0.818–0.884, both runs agreeing; the 3-prompt battery 3x PROMPT_OK coherent through the draft+verify path), the pool A/B = 323,205 spec-posture tokens (MEASURED IDENTICALLY in both runs) vs the champion identity 574,619 EXACTLY (the EIGHTH consecutive) — the measured spec memory cost −251,414 tokens (−43.7%), the capacity-vs-acceptance trade the P7.7 tuning axis; the serve build = the r372 bytes + ONE default-identical delta (the `ARC_SPEC_INDEX_SHARE` knob, md5 3039353f, +882 bytes, the `${:-}` set -u-safe form, the r372 bytes restorable from `serve_arc_b70.sh.r372bak`), zero fork edits, zero staging (r383) (2026-12-08)
+
+- **the run-1 RED honest record, and the laws it born** — run 1
+  proved the spec core live (health-200, the composed CLI JSON in the
+  args echo 4/4 fields, the battery coherent, acceptance recorded) and
+  went RED on two defect classes both fixed in run 2's bytes: (1) the
+  delta's `set -u` bug — the knob condition was a bare
+  `$ARC_SPEC_INDEX_SHARE` reference, the serve script runs `set -u`
+  and never defaults the var, so every knob-UNSET boot died `unbound
+  variable` and cell B never launched; THE LAW: a proof harness must
+  replicate the TARGET SCRIPT'S OWN shell posture (the delta's
+  posture-less proofs passed while the live script was fatal); the v2
+  knob is the `${:-}` form + the SETU proof + the runner preflight
+  byte-checks the FORM. (2) the instrument's wheel-form gates — the
+  fork-draft boot surface is `Resolved architecture: Qwen4ExpMTP`
+  (model.py:692) + `Overriding draft model max model len from 1048576
+  to 262144` (speculative.py:1651), NOT the wheel's dense-lane
+  `Loading drafter model...`/proposer-share lines (all four recorded
+  0, banked expected-absent); the spec geometry is attention block
+  1152 + the 2.86% padding (vs the champion's 1088/1.49% at spec-off)
+  — every gate re-derived from run 1's recorded bytes. A third
+  instrument fix en route: the knob-form preflight `grep -c` carried
+  `[` in a BRE — a character class, not a literal — the
+  refused-at-preflight launch (no GPU touched) proved the refusal
+  path and the `grep -F` fix.
+- **the boot record** — the recipe command lawful as-is:
+  `ARC_SPEC=3 ARC_SPEC_INDEX_SHARE=1` composes
+  `{"method":"mtp","num_speculative_tokens":3,"draft_sample_method":"probabilistic","index_share_for_mtp_iteration":true}`
+  (the P6.17-certified draft sampling + the recipe field); the knob's
+  boot proof is the api_utils non-default-args echo (the
+  SpeculativeConfig repr is hardcoded to 3 fields at :1952-1966);
+  the EngineCore echo `speculative_config=SpeculativeConfig(method='mtp',
+  ..., num_spec_tokens=3)`; the draft-KV-group warning
+  (kv_cache_utils.py:2206) + the fused-multi-step fallback
+  (speculator.py:120, the QWEN4_EXP_EXP_QSA_STATE backend) recorded as
+  the graph lane's own axis.
+- **the acceptance record** — the wheel's periodic `SpecDecoding
+  metrics:` line (v1/spec_decode/metrics.py:120) on every window,
+  every line banked (`spec_metrics_cellA.txt`, both runs): generating
+  windows mean 2.45 (32/66, rates 0.818/0.455/0.182) and 2.67 (72/129,
+  0.884/0.488/0.302) in run 2, 2.62 twice in run 1 — first-position
+  0.818–0.884, Avg Draft acceptance 48.5–55.8% (the warmup 0-window
+  and the idle-tail window banked but excluded from the headline); a
+  small-sample first measurement, the A/B axis every later spec rung
+  tunes — the W13 draft-quant decision's arbiter (the dense-lane
+  reference class: r22a pos1 0.882; the r24 compile law).
+- **the champion identity + the delta's default-identity proof** —
+  cell B (ARC_SPEC=0, knob UNSET): `speculative_config=None`, ZERO
+  drafter lines, ZERO SpecDecoding lines, pool 574,619 EXACTLY (the
+  EIGHTH consecutive: r372/r375/r376/r377-run1/r377a/r380/r381/r383),
+  the full champion axis set (fp8 main-KV + fp8 idx x2 + the tier +
+  quantoff + bf16 + the qwen4 skin) — the delta disturbs NOTHING when
+  the knob is absent. The temp-0 A/B diverged on 2 of 3 prompts
+  (expected from probabilistic draft sampling; the P7.8 faces measure
+  quality), byte-identical on the middle prompt.
+- **hygiene** — zero oom/kill + zero kernel faults at/after the leg
+  mark + zero tracebacks both cells both runs; the EXIT-trap r262 W14
+  CLEAN restore rc=0 after BOTH runs (HEALTH_OK + GEN_OK, the
+  qwen3.8-flashnext identity); the bank born-redacted (three
+  `mq_connect_ip` literals — the `multiproc_executor.py:153` class —
+  byte-exact binary-mode replace per
+  `results/REDACTION-2026-12-08-p77-r383.md`, SHA256SUMS over the
+  REDACTED bytes); banked
+  `results/2026-12-08-p77-r383-mtpk3-green/` (69 members + VERDICT:
+  the 33-file run-2 record + `run1_red/` the 33-file run-1 RED
+  bundle verbatim + the three r383 tools banked with the leg, the
+  r380 convention).
+
 ## P7.7 r382 — the MTP k=3 PRE-LEG SURVEY GREEN at run 4 (the honest four-run instrument convergence, every run preserved verbatim): ALL FOUR design questions answered from recorded values BEFORE any serve spend, a pure read-only leg (NO GPU, NO serve, W14 untouched) on the UNCHANGED p74i image + the staged FP8 checkpoint — the recipe's `index_share_for_mtp_iteration` field PRESENT in the pinned wheel (speculative.py:430 + the live pydantic census True + the exact recipe command shape CONSTRUCTS at tp=2 with `R382_SPEC_BUILT_OK`), the draft architecture resolves to `['Qwen4ExpMTP']` = EXACTLY this fork's own registered class (the chain proven live: checkpoint `qwen4_moe` → the fork's config adapter → `qwen4_exp` (`R382_TARGET_MODEL_TYPE` recorded) → the wheel's mtp branch :832-850 → `qwen4_exp_mtp` + `architectures ["Qwen4ExpMTP"]` with n_predict from mtp_num_hidden_layers=1, share_mtp_indices, hc_mult from hc_count), the draft weights ALL PRESENT in the checkpoint (1565 mtp tensors = the 1-layer draft, the family arithmetic closing exactly 1541 mlp + 9 self_attn + 4+4 HC + 7 mtp-level; the experts checkpoint BLOCK-FP8 — 768 = 256 experts x 3 projections of F32 [4,16]/[16,4] [128,128] scales — the non-expert draft modules BF16 via exactly the 20 mtp modules_to_not_convert entries of the 809; no shared_head tensors, lm_head BF16 [248320, 2048] + tie False — the draft head loads from the main lm_head), the wheel's own mtp-resolution source banked (the 1966-line speculative.py capture, the 28-entry MTPModelTypes list with `qwen4_exp_mtp` at :50, the :635-639 draft-cache-hash factor meaning the graph/compile cache keys on index_share) (r382) (2026-12-08)
 
 - **the four-run convergence, honestly recorded** — run 1

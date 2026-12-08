@@ -1,0 +1,17 @@
+spec_args_echo_fields=4/4
+draftload_lines=0 (expect 2 -- info_once per TP worker proc)
+mtp_share_lines: embed=0 lm_head=0 (expect 2 each -- one proposer per TP rank)
+expected_absent_records: shared_head_head=0 topk_indices_buffer=0 (both derived 0 from the fork's bytes: the draft layers carry NO shared_head module -- the mtp.py remap handles checkpoint NAMES, the module tree has none -- and no model-level topk_indices_buffer exists in the fork's Qwen4Exp [the buffer lives on attention/indexer modules]; either count nonzero is a finding banked, never a failure here)
+quantlines_cellA: total_lines=0 (must be 0 -- the champion is checkpoint-native quant; the draft's block-fp8 experts arrive IN the checkpoint, an ONLINE-quant record on this cell means the quant overlay leaked)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+kv_tokens_cellA=323205 (the champion identity cell B measures its own; cell A's EXPECTED direction is BELOW the champion's 574,619 -- the draft weights [~1 layer of the 40-layer model, experts block-fp8 IN the checkpoint] + the draft's full-attention KV layer share cost pool tokens; the delta is THIS cell's MEASUREMENT, never the gate)
+R383_A_ACCEPT_PARSE lines=4 mean_len=2.41 rates_n=3 accepted=31 drafted=66 avg_pct=47.0
+R383_A_FUSED_KERNEL_LINES=1 (expect >= 1 -- the r367 champion selection rides along)
+cellB_spec_records: drafter_lines=0 spec_metrics_lines=0 (both must be 0)
+mx_records_cellB: total_lines=0 (must be 0)
+quantlines_cellB: total_lines=0 (must be 0 -- the champion is checkpoint-native quant)
+idx_records_cellB: fp8_lines=0
+cellB_environ_census: pids_seen=2 idx_env_lines=0
+kv_tokens_cellB=absent (expected ~= 574,619 -- the r372 cell-A reproduction the r375, r376, r377-run1, r377a, r380, AND r381 cells reproduced EXACTLY, the SEVENTH consecutive; this leg's cell B is the EIGHTH)
+oom_lines=0
+kernel_fault_lines=0

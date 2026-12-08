@@ -1,0 +1,3 @@
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-p74i id=d0d649933f5c model=/models/qwen4-35b-a3b-fp8 ple=/pleoffload_q4a3b (recreated from none)
+3f807edb0037c76deb4224e177831bd76dc6a5842fc1bf01a1f8b37ac2f99a58
+/root/build/serve_arc_b70.sh: line 788: ARC_SPEC_INDEX_SHARE: unbound variable

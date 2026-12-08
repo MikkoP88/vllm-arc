@@ -820,6 +820,59 @@ NEXT: the P7.7 MTP k=3 SERVE leg — the recipe command on the
 champion env posture (boot + face + acceptance measured e2e), then
 P7.7b LMCache.
 
+**P7.7 r383 — THE FIRST INTEL-GPU qwen4 MTP BOOT GREEN at run 2**
+(`results/2026-12-08-p77-r383-mtpk3-green/`, 2026-12-08): the honest
+two-run record (run 1 RED preserved verbatim in `run1_red/`).
+**The draft booted end-to-end through the fork's own
+`Qwen4ExpMTP`** on the champion env posture — the recipe command
+lawful as-is (`ARC_SPEC=3 ARC_SPEC_INDEX_SHARE=1` via the ONE
+default-identical serve-script delta, md5 3039353f, the `${:-}`
+set -u-safe form, the r372 bytes restorable at `.r372bak`), zero
+fork edits, zero staging (the draft is IN the FP8 checkpoint): the
+target resolved `Qwen4MoeForConditionalGeneration` + the draft
+`Resolved architecture: Qwen4ExpMTP` (model.py:692) + the draft
+max-len clamp (speculative.py:1651); the knob's boot proof the
+api_utils non-default-args echo carrying the composed CLI JSON 4/4
+fields (`index_share_for_mtp_iteration: True` — the repr is
+hardcoded 3-field at :1952-1966); the EngineCore echo
+`SpeculativeConfig(method='mtp', ..., num_spec_tokens=3)`.
+**THE FIRST INTEL DRAFT ACCEPTANCE** (every window banked, both
+runs): the generating windows mean acceptance length 2.45–2.67 at
+k=3, first-position rate 0.818–0.884, second ~0.44–0.63, Avg Draft
+acceptance 48.5–55.8% — a small-sample first measurement, the A/B
+axis every later spec rung tunes (the W13 draft-quant arbiter; the
+dense-lane reference class r22a pos1 0.882 + the r24 compile law).
+**The pool A/B**: cell A (champion + MTP k=3 + index_share) 323,205
+tokens — MEASURED IDENTICALLY in both runs (Available KV cache
+memory 1.97 GiB) — vs cell B (the champion identity) **574,619
+EXACTLY, the EIGHTH consecutive** (r372/r375/r376/r377-run1/r377a/
+r380/r381/r383): the measured spec memory cost −251,414 tokens
+(−43.7%; the draft weights + the speculator state + the draft's
+full-attention KV layer share) — the capacity-vs-acceptance trade
+the P7.7 tuning axis. The spec geometry: attention block 1152 + the
+2.86% padding (vs 1088/1.49% at spec-off). The champion axes held
+BOTH cells (fp8 main-KV + fp8 idx + the tier + quantoff + bf16 +
+the qwen4 skin); cell B `speculative_config=None`, zero drafter
+lines, zero SpecDecoding lines — THE DELTA'S DEFAULT-IDENTITY
+PROVEN at the champion arithmetic. The temp-0 A/B diverged on 2 of
+3 prompts (expected from the probabilistic draft sampling; P7.8
+measures quality). **Run 1 RED's two defect classes, both fixed and
+law'd**: the delta's `set -u` bug (a bare `$VAR` reference killed
+every knob-unset boot — THE LAW: a proof harness must replicate the
+target script's own shell posture; the v2 SETU proof + the FORM
+preflight) and the instrument's wheel-form gates (the fork-draft
+surface is the resolution line, not `Loading drafter model...`;
+all four wheel-form lines banked expected-absent; the geometry and
+the pool floor re-derived from the recorded bytes; the `grep -F`
+preflight fix). Hygiene: zero oom/kernel-fault/traceback lines both
+cells both runs; the EXIT-trap r262 W14 CLEAN restore rc=0 after
+BOTH runs; born-redacted (the three serve-log `mq_connect_ip`
+literals, `results/REDACTION-2026-12-08-p77-r383.md`).
+NEXT: the deep analysis (the acceptance windows vs the dense-lane
+record — the W13 draft-quant decision, acceptance the arbiter; the
+spec+graph lane per the :635-639 draft-cache-hash factor), then
+P7.7b LMCache interop.
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
