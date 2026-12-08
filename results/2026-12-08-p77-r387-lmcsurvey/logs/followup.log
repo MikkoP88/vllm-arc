@@ -1,0 +1,67 @@
+R387B_START 2026-12-08T16:34:51Z
+R387B_Q8_AMD_MAMBA_1_LINES 31
+R387B_Q8_AMD_MAMBA_2_LINES 21
+R387B_Q8_NV_MAMBA_1_LINES 31
+R387B_Q8_CONSTRUCT /root/build/p77_r387_lmcsurvey/fu_amd_model_mamba_1.txt:10:        The PLE layer uses a separate short_conv MambaSpec whose page_size_bytes
+R387B_Q8_CONSTRUCT /root/build/p77_r387_lmcsurvey/fu_amd_model_mamba_1.txt:14:            MambaSpec(
+R387B_Q8_CONSTRUCT /root/build/p77_r387_lmcsurvey/fu_amd_model_mamba_1.txt:17:                block_size=-1,
+R387B_Q8_CONSTRUCT /root/build/p77_r387_lmcsurvey/fu_amd_model_mamba_1.txt:19:            MambaSpec(
+R387B_Q8_CONSTRUCT /root/build/p77_r387_lmcsurvey/fu_amd_model_mamba_1.txt:22:                block_size=-1,
+R387B_Q8_MAMBA_SPEC_CLASS_LINES 68
+R387B_Q8_SPEC_FIELD 3:    dtypes: tuple[torch.dtype, ...]
+R387B_Q8_SPEC_FIELD 10:    num_heads: int = 1
+R387B_Q8_SPEC_FIELD 11:    tokens_per_state: int = -1
+R387B_Q8_SPEC_FIELD 19:            prod(shape) * get_dtype_size(dtype)
+R387B_Q8_SPEC_FIELD 20:            for (shape, dtype) in zip(self.shapes, self.dtypes)
+R387B_Q8_SPEC_FIELD 28:    def page_size_bytes(self) -> int:
+R387B_Q8_SPEC_FIELD 30:            prod(shape) * get_dtype_size(dtype)
+R387B_Q8_SPEC_FIELD 31:            for (shape, dtype) in zip(self.shapes, self.dtypes)
+R387B_Q8_DONE
+R387B_Q9_ALIGN_BRANCH_LINES 51
+R387B_Q9_ALIGN_LINE 9:    # Mamba groups outside align mode break divisibility; back off to the
+R387B_Q9_ALIGN_LINE 13:        isinstance(spec, MambaSpec) and spec.mamba_cache_mode != "align"
+R387B_Q9_ALIGN_LINE 33:    prefix_alignments = {
+R387B_Q9_ALIGN_LINE 42:        isinstance(spec, MambaSpec)
+R387B_Q9_ALIGN_LINE 43:        and spec.mamba_cache_mode == "align"
+R387B_Q9_ALIGN_LINE 51:    cache_hit_alignment = (
+R387B_Q9_INTERFACE_ALIGN_LINES 51
+R387B_Q9_INTERFACE_LINE 2:            "All attention layers in the same KV cache group must be "
+R387B_Q9_INTERFACE_LINE 17:            "All attention layers in the same KV cache group must use the same "
+R387B_Q9_INTERFACE_LINE 26:            page_size_padded=specs[0].page_size_padded,
+R387B_Q9_DONE
+R387B_Q10_FACTORY_LINES 248
+R387B_Q10_FACTORY_LINE 34:            raise ValueError(f"Connector '{name}' is already registered.")
+R387B_Q10_FACTORY_LINE 51:            raise ValueError("kv_transfer_config must be set to create a connector")
+R387B_Q10_FACTORY_LINE 55:        hma_enabled = not config.scheduler_config.disable_hybrid_kv_cache_manager
+R387B_Q10_FACTORY_LINE 56:        if hma_enabled and not cls.supports_hma_config(kv_transfer_config):
+R387B_Q10_FACTORY_LINE 57:            raise ValueError(
+R387B_Q10_FACTORY_LINE 83:        Raises ValueError if the connector is not registered.
+R387B_Q10_FACTORY_LINE 92:            raise ValueError(f"Connector '{connector_name}' is not registered.")
+R387B_Q10_FACTORY_LINE 101:            raise ValueError("Connector name is not set in KVTransferConfig")
+R387B_Q10_FACTORY_LINE 104:            raise ValueError("kv_connector_module_path cannot be an empty string.")
+R387B_Q10_FACTORY_LINE 123:                raise ValueError(msg)
+R387B_Q10_FACTORY_LINE 127:            raise ValueError(f"Unsupported connector type: {connector_name}")
+R387B_Q10_FACTORY_LINE 131:    def supports_hma_config(cls, kv_transfer_config: "KVTransferConfig") -> bool:
+R387B_Q10_HMA_BODY 1:            connector_cls = cls._registry[connector_name]()
+R387B_Q10_HMA_BODY 3:            raise ValueError(f"Unsupported connector type: {connector_name}")
+R387B_Q10_HMA_BODY 4:        return connector_cls
+R387B_Q10_HMA_BODY 7:    def supports_hma_config(cls, kv_transfer_config: "KVTransferConfig") -> bool:
+R387B_Q10_HMA_BODY 15:            return supports_hma(connector_cls)
+R387B_Q10_HMA_BODY 21:        return MultiConnector.all_children_support_hma(kv_transfer_config)
+R387B_Q10_HMA_BODY 41:    "LMCacheConnectorV1",
+R387B_Q10_HMA_BODY 43:    "LMCacheConnectorV1",
+R387B_Q10_HMA_BODY 47:    "LMCacheMPConnector",
+R387B_Q10_HMA_BODY 49:    "LMCacheMPConnector",
+R387B_Q10_DONE
+R387B_Q11_KV_LAYER_GROUPS_LINES 948
+R387B_Q11_KLG_LINE 219:    """Whether this group's pages hold recurrent state snapshots (Mamba/GDN)
+R387B_Q11_KLG_LINE 290:    This will be useful for dealing with sliding window or mamba
+R387B_Q11_POOL_RATIO_SITE /opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/vllm_v1_adapter.py:910:    ratio = mamba_config.get_extra_config_value("mamba_pool_ratio", None)
+R387B_Q11_DONE
+R387B_Q12_REGISTER_REGION_LINES 41
+R387B_Q12_REGISTER_LINE 8:            kv_caches = self.initialize_kv_cache_tensors(
+R387B_Q12_REGISTER_LINE 25:            kv_transfer_group.register_kv_caches(kv_caches)
+R387B_Q12_KV_DICT_SITE 6597:                self.kv_caches[i] = None  # type: ignore
+R387B_Q12_KV_DICT_SITE 7374:            kv_caches[layer_name] = kv_caches[target_layer_name]
+R387B_Q12_DONE
+R387B_FOLLOWUP_DONE 2026-12-08T16:35:00Z LEG_RC=0

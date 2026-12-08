@@ -1,0 +1,60 @@
+26:    get_hisparse_kv_cache_groups,
+32:    FullAttentionSpec,
+37:    KVCacheGroupSpec,
+41:    MambaSpec,
+42:    MLAAttentionSpec,
+44:    SlidingWindowSpec,
+703:    Draft MLA groups on the sharded DSpark path are ``FullAttentionSpec`` /
+704:    ``MLAAttentionSpec`` and therefore keep the process DCP size. A replicated
+712:    if isinstance(inner, FullAttentionSpec):
+737:    groups = kv_cache_config.kv_cache_groups
+762:        isinstance(spec, MambaSpec) and spec.mamba_cache_mode != "align"
+791:        isinstance(spec, MambaSpec)
+998:        groups = get_kv_cache_groups(vllm_config, dict(kv_cache_spec))
+1014:) -> list[KVCacheGroupSpec]:
+1016:    Create KVCacheGroupSpec object for each kv cache group layer.
+1028:        A list of KVCacheGroupSpec objects, one for each group.
+1030:    kv_cache_groups = []
+1036:        kv_cache_groups.append(
+1037:            KVCacheGroupSpec(layer_names_one_group, merged_layer_spec)
+1039:    return kv_cache_groups
+1045:    Note that we regard FullAttentionSpec with and without sliding window as
+1085:    for group in kv_cache_config.kv_cache_groups:
+1113:def _pool_bytes_per_block(kv_cache_groups: list[KVCacheGroupSpec]) -> int:
+1120:    return _get_kv_cache_bytes_per_block(kv_cache_groups)
+1132:def _get_kv_cache_groups_uniform_spec(
+1134:) -> list[KVCacheGroupSpec]:
+1143:        The generated KVCacheGroupSpecs
+1149:def _get_kv_cache_groups_uniform_type(
+1151:) -> list[KVCacheGroupSpec]:
+1160:        The generated KVCacheGroupSpecs
+1163:    return [KVCacheGroupSpec(list(spec.kv_cache_specs.keys()), spec)]
+1195:def _get_kv_cache_groups_glm5_next(
+1198:) -> list[KVCacheGroupSpec] | None:
+1203:        if isinstance(spec, MambaSpec)
+1213:        if not isinstance(spec, (MambaSpec, KpoolTailSpec))
+1216:        type(spec) is MLAAttentionSpec for spec in attn_specs.values()
+1220:    mla_specs = cast(dict[str, MLAAttentionSpec], attn_specs)
+1236:    tail_group: KVCacheGroupSpec | None = None
+1245:        tail_group = KVCacheGroupSpec(list(padded_tail_specs), tail_uniform)
+1271:        [KVCacheGroupSpec(list(attn_specs), uniform_spec)]
+1278:    kv_cache_groups: list[KVCacheGroupSpec],
+1281:        KVCacheGroupSpec,
+1282:        list[KVCacheGroupSpec],
+1295:        for group in kv_cache_groups
+1299:        group for group in kv_cache_groups if isinstance(group.kv_cache_spec, MambaSpec)
+1301:    attn_group: KVCacheGroupSpec | None = None
+1302:    tail_group: KVCacheGroupSpec | None = None
+1305:        if all(type(spec) is MLAAttentionSpec for spec in inner.values()):
+1311:    if len(uniform_groups) + len(mamba_groups) != len(kv_cache_groups):
+1315:    mla_inner = cast(dict[str, MLAAttentionSpec], attn_uniform.kv_cache_specs)
+1317:        type(spec) is MLAAttentionSpec and spec.page_size_padded is None
+1380:    ``get_kv_cache_groups`` catches it to try the full-allocation fallback
+1399:        elif isinstance(layer_spec, MambaSpec):
+1400:            # MambaSpec's page size is determined by its state shapes and does
+1416:                layer_spec, MLAAttentionSpec
+1435:def _get_kv_cache_groups_uniform_page_size(
+1437:) -> list[KVCacheGroupSpec]:
+1450:    Therefore, we can group the layers in the model into 3 kv_cache_groups, each
+1462:    there are 3 kv_cache_groups, each of which represents 10 layers.
+1498:        The generated KVCacheGroupSpecs
