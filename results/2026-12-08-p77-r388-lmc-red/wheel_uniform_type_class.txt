@@ -1,0 +1,23 @@
+1181-        return merged_spec
+1182-
+1183-
+1184-@dataclass(frozen=True)
+1185:class UniformTypeKVCacheSpecs(KVCacheSpec):
+1186-    """
+1187-    A KV cache spec for multiple layers with the same type of attention. Here,
+1188-    same types means always need the same number of token slots. For example,
+1189-    sliding window attentions with different window sizes are not the same type
+1190-    and should not be merged into one UniformTypeKVCacheSpecs.
+1191-    """
+1192-
+1193-    kv_cache_specs: dict[str, KVCacheSpec]
+1194-
+1195-    @property
+1196-    def prefix_cacheable(self) -> bool:
+1197-        return all(spec.prefix_cacheable for spec in self.kv_cache_specs.values())
+1198-
+1199-    @property
+1200-    def first_spec(self) -> KVCacheSpec:
+1201-        """Return the first spec in the group."""
+1202-        return next(iter(self.kv_cache_specs.values()))
+1203-

@@ -1,0 +1,60 @@
+# R388 instruments
+
+## The as-run tool (byte-identical to the shipped bytes)
+
+- `tools/r388_lmc_ab.sh` — the r386-derived A/B runner, the ARC_LMC=1
+  cell-A flip + the LMC gate set (md5 `40a94f9f898ad2e560cf07ddc5dcfce0`,
+  LF-clean, `bash -n` clean both sides, shipped md5-verified, the bank dir
+  pre-mkdir'd before the launch — the rig-window launch traps).
+
+## The instrument census
+
+- 76 unique R388_* markers / 76 logged occurrences across `leg.log`
+  (`R388_LMC_VERDICT RED GATE_FAIL=17 ... 2026-12-08T17:20:47Z`).
+- 15 R388_-prefixed `: FAIL` markers, all cell-A death-cascade gates
+  except ONE: `R388_B_LMC_ABSENT: FAIL` is a FALSE FAIL — an instrument
+  defect (the missing `]` at the KVTIB gate, tools/r388_lmc_ab.sh:894):
+  the command parsed as `[ "0" = "0" || {...}` -> `[` errored (missing
+  `]`) exit 2 -> the `||` branch fired. The SUBSTANCE is GREEN on the
+  banked bytes: `grep -c "LMCacheConnectorV1" serveB.log` = 0 (the
+  knob-off proof held). The true gate count: 16. The verdict class
+  (RED) is unchanged — cell A's death-cascade FAILs are overwhelming.
+- The battery's own FAIL forms (TEXT_BATTERY, P1_PARIS) account for the
+  remaining 2 of GATE_FAIL=17 (the engine was dead; curl could not
+  answer).
+
+## The two wrong-form gates (re-leg repairs, both derived from this leg's bytes)
+
+1. `R388_A_KVTC` grepped the dict form `'kv_connector': 'LMCacheConnectorV1'`;
+   the args echo carries the OBJECT form
+   `kv_transfer_config': KVTransferConfig(kv_connector='LMCacheConnectorV1', ...)`
+   (serve.log:23). The flag DID reach the CLI — the connector built, the
+   `mamba_pool_ratio 2` consumed ("Updated config extra_config from vLLM
+   extra config: {'mamba_pool_ratio': 2}").
+2. The KVTIB missing-`]` (above).
+
+## The capture inventory (39 files pre-SUMS)
+
+- Cell A: bootA.txt, serve.log (REDACTED), the LMC window
+  (lmc_window_cellA.txt), the register/raise window in serve.log, the
+  draft-load window, idx records, kv pool, the environ census
+  (death-cascade artifact), spec metrics (0 lines — died pre-generation),
+  probe files, throughput + ctr stats.
+- Cell B: bootB.txt, serveB.log (REDACTED), kv pool, spec metrics (2
+  windows), probe files, the environ census (4 pids — the reference),
+  throughput + ctr stats, markers.txt.
+- The A/B record: ab_compare.txt + markers.txt (ab_pool_delta=-6317).
+- The wheel-source derivation evidence (banked this close-out, the
+  r387-survey class — docker-run sed/grep, zero python execution):
+  wheel_iter_layer_specs.txt, wheel_has_mamba_property.txt,
+  wheel_uniform_type_class.txt, wheel_uniform_type_sites.txt.
+- Hygiene: oom_scan.txt (0), kernel_faults.txt (0), ram before/between/
+  after, w14_restore.log (rc=0, HEALTH_OK + GEN_OK + FINAL).
+
+## The bank integrity
+
+- Tarball md5 `cca432be8cb139a0380cf39dce396058` verified both sides in
+  SEPARATE ssh calls (the ssh-ship-race law).
+- Born-redacted: the two `mq_connect_ip` rig literals (one per serve log)
+  -> `<rig-addr>`, byte-exact binary-mode, counts 2/2, residue zero
+  (results/REDACTION-2026-12-08-p77-r388.md).

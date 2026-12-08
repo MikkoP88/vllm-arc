@@ -1,0 +1,29 @@
+register_census_10_lines=0 (the r387 derivation: 10 full_attention QSA layers -> 10 attn tensors; the dense-lane form was '17 attn tensors (engine expects 17 layers)')
+mamba_census_lines=0 (expect >= 1: attn layers=10 mamba layers=30 -- the two mamba spec classes walked into ONE merged engine at the SAME padded page)
+mamba_dtype_page_override_lines=0 (banked, never gated -- the v136b raw-storage view record; the lmc_window captures it)
+eagle_detect_lines=2 (banked, never gated -- the draft-layer detection record under LMC)
+graph_posture_FULL_lines=3 (expect >= 2)
+w13b_banner_lines=2 (expect >= 2)
+fused_fallback_lines_cellA=0 (must be 0 -- the fused path holds under LMC)
+speculator_capture_lines=0 (expect >= 2)
+capture_bars_cellA: target_FULL_bars=0 spec_prefill=0 spec_decode=0
+spec_args_echo_fields=4/4
+draft_resolution: draft=Qwen4ExpMTP:1 target=Qwen4MoeForConditionalGeneration:1
+spec_posture_records_cellA: draft_kv_group_warn=1 (banked, never gated -- the r383 :2206 class: the draft rides the target groups, adds NO tensor to the register walk)
+quantlines_cellA: total_lines=0 (must be 0)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+cellA_environ_census: pids=2 w13b_env=0 xpu_graph_env=0 idx_env=0 lmc_localcpu=0 lmc_chunk=0 lmc_loglevel=0
+kv_tokens_cellA=316888 (the r386 LMC-off spec+graph record 323,205; the A/B delta vs cell B IS the LMC memory cost, capture point 5)
+R388_A_PARSE lines=0 mean_len=NA rates_n=0 accepted=NA drafted=NA avg_pct=NA pos1=NA
+R388_A_FUSED_KERNEL_LINES=0
+register_lines_cellB=0 (must be 0 -- the knob-off proof)
+w13b_banner_lines_cellB=2 (expect >= 2 -- the r386 record)
+fused_fallback_lines_cellB=0 (must be 0 -- the r386 cell-A record)
+speculator_capture_lines_cellB=2 (expect >= 2 -- the r386 record)
+spec_args_echo_fields_cellB=4/4
+cellB_environ_census: pids=4 lmc_env_lines=0 idx_env=1
+kv_tokens_cellB=323205 (the r386 LMC-off record 323,205 -- the A/B delta IS the LMC memory cost)
+R388_B_PARSE lines=2 mean_len=2.56 rates_n=3 accepted=112 drafted=216 avg_pct=51.9 pos1=0.8470
+ab_pool_delta=-6317 tokens (A=316888 LMC vs B=323205 LMC-off; the LMC memory cost record)
+oom_lines=0
+kernel_fault_lines=0

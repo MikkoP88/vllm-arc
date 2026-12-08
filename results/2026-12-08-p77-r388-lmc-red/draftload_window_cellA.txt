@@ -1,0 +1,32 @@
+30-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+31-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+32-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+33:(APIServer pid=13) INFO 12-08 17:03:21 [model.py:692] Resolved architecture: Qwen4MoeForConditionalGeneration
+34-(APIServer pid=13) INFO 12-08 17:03:21 [model.py:2030] Using max model len 262144
+35-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+36-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+37-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+38-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+39-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+40-(APIServer pid=13) WARNING 12-08 17:03:23 [registry.py:297] Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+41-(APIServer pid=13) INFO 12-08 17:03:23 [registry.py:146] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+--
+47-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+48-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+49-(APIServer pid=13) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+50:(APIServer pid=13) INFO 12-08 17:03:39 [model.py:692] Resolved architecture: Qwen4ExpMTP
+51-(APIServer pid=13) INFO 12-08 17:03:39 [model.py:2030] Using max model len 1048576
+52-(APIServer pid=13) WARNING 12-08 17:03:39 [speculative.py:1361] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+53-(APIServer pid=13) INFO 12-08 17:03:39 [speculative.py:1651] Overriding draft model max model len from 1048576 to 262144
+54-(APIServer pid=13) INFO 12-08 17:03:39 [scheduler.py:288] Chunked prefill is enabled with max_num_batched_tokens=8192.
+55-(APIServer pid=13) WARNING 12-08 17:03:39 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+56-(APIServer pid=13) INFO 12-08 17:03:39 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+57-(APIServer pid=13) INFO 12-08 17:03:39 [platform.py:385] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
+58-(APIServer pid=13) WARNING 12-08 17:03:39 [xpu.py:308] XPU Graph support is experimental and currently only supports single-GPU execution.
+51-(APIServer pid=13) INFO 12-08 17:03:39 [model.py:2030] Using max model len 1048576
+52-(APIServer pid=13) WARNING 12-08 17:03:39 [speculative.py:1361] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+53:(APIServer pid=13) INFO 12-08 17:03:39 [speculative.py:1651] Overriding draft model max model len from 1048576 to 262144
+54-(APIServer pid=13) INFO 12-08 17:03:39 [scheduler.py:288] Chunked prefill is enabled with max_num_batched_tokens=8192.
+55-(APIServer pid=13) WARNING 12-08 17:03:39 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+56-(APIServer pid=13) INFO 12-08 17:03:39 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+57-(APIServer pid=13) INFO 12-08 17:03:39 [platform.py:385] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
