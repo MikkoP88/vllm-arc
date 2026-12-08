@@ -1,0 +1,23 @@
+graph_posture_FULL_lines=4 (expect >= 2: the APIServer + the EngineCore/worker echoes -- the r26-banked form)
+w13b_banner_lines=2 (expect >= 2: one per TP rank -- the arm fires at the Qwen4ExpMTP.load_weights seam in each worker)
+fused_fallback_lines_cellA=0 (MUST be 0 -- THE FUSED-PATH GATE: the :120 fallback's ABSENCE is the proof the unsupported set EMPTIED under the W13b patch)
+speculator_capture_lines=2 (expect >= 2: one per TP rank -- the CELL-C law satisfied: the target captured, so the speculator captured)
+capture_bars_cellA: target_FULL_bars=2 spec_prefill=6 spec_decode=3 (the target decode manager + the speculator's prefill/decode managers -- the sizes census BANKED raw, derived at the analysis from THIS run's bytes)
+spec_args_echo_fields=4/4
+draft_resolution: draft=Qwen4ExpMTP:1 target=Qwen4MoeForConditionalGeneration:1
+spec_posture_records_cellA: draft_kv_group_warn=1 (banked, never gated -- the kv_cache_utils.py:2206 class)
+quantlines_cellA: total_lines=0 (must be 0)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+cellA_environ_census: pids=4 w13b_env=1 xpu_graph_env=1 idx_env=1
+kv_tokens_cellA=323205 (the r383 spec-off-graph cell measured 323,205; the graph pools are a NEW consumer -- the A/B delta at cell B splits it, capture point 6)
+R386_A_PARSE lines=3 mean_len=2.32 rates_n=3 accepted=37 drafted=84 avg_pct=44.0 pos1=0.8210
+R386_A_FUSED_KERNEL_LINES=1
+w13b_banner_lines_cellB=0 (must be 0 -- the knob unset, the arm inert)
+fused_fallback_lines_cellB=1 (expect >= 1 -- the r383 record: the :120 fallback fires per rank on the unpatched builder)
+speculator_capture_lines_cellB=0 (must be 0 -- the cell-C law: graph-off = no speculator graphs)
+cellB_environ_census: pids=4 w13b_env_lines=0 idx_env=1
+kv_tokens_cellB=323205 (the r383 cell A measured 323,205 -- the graph-off spec pool; the A/B delta vs cell A is the graph+capture memory cost record)
+R386_B_PARSE lines=3 mean_len=2.42 rates_n=3 accepted=51 drafted=108 avg_pct=47.2 pos1=0.8330
+ab_pool_delta=0 tokens (A=323205 W13b+graph vs B=323205 r383-spec; the graph+capture memory cost record)
+oom_lines=0
+kernel_fault_lines=0

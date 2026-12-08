@@ -1,0 +1,57 @@
+# instruments — the r386 P7.7 spec+graph close-out (all RC=0 unless noted)
+
+Run at bank time (2026-12-08) over the bank bytes + the tree:
+
+- bash -n r386_specgraph_ab.sh — RC=0 (the AS-RUN runner, md5
+  967c00695a44d4e726116383fcafe87c = the rig bytes that executed
+  run 2 = the banked copy; the run-1 refusal lives in
+  run1_red_leg.log — the BRE-class qsa_cache pin, refused at
+  preflight with zero GPU spend, preserved verbatim)
+- bash -n r386_specgraph_ab_fixed.sh — RC=0 (the repaired instrument,
+  md5 1756823f85620ff1071c5813f304b542 = the rig's live copy shipped
+  after the leg; the BARGS_N one-name counter proven executably in
+  BOTH directions before shipping: fields-present -> OK (4/4),
+  empty-log -> FAIL (0/4))
+- python -m py_compile + ruff — RC=0 across r386_serve_delta.py
+  (md5 21eed98d61ff0d34eadb8326850cb716, the IEXP_W13B passthrough
+  delta; its own proof set ran at apply time on the rig: the set
+  -euo pipefail posture render, the knob-absent byte-identity, the
+  container-sim env identity, the knob-on export form, bash -n, the
+  md5-verified .r383bak backup) and r386_redact_bank.py (md5
+  36bf2b6f5b8a2a3cba32b5512ed2d3dd, the born-redaction pass)
+- The CR-byte scan: NONE across every banked .sh/.py (the four
+  tools); the .log members carry native engine \r bytes (the tqdm
+  progress bars — the recorded bytes, not a defect; the r383
+  convention)
+- The serve-build provenance: the r386 build c02fa7a2ea0b999eb6c74b
+  3316e53ecc = the r383 build 3039353f870d7912c489d1ee00357833 +
+  1364 bytes (the default-identical IEXP_W13B passthrough + the doc
+  lines); the r383 bytes restorable byte-exact from
+  serve_arc_b70.sh.r383bak @ 3039353f... (the runner preflight pins
+  BOTH md5s + the passthrough FORM via grep -Fc)
+- The bank pull: tarball md5 2a5ffd2e8da84d2959ae7804c1f726a4
+  verified BOTH sides (rig + local) in SEPARATE ssh calls (the
+  ssh-ship-race law); the runner ship + the launch also in
+  separate calls with md5 verified both sides
+- The born-redaction: R386_REDACT_OK 2 7 — the two mq_connect_ip
+  rig literals + the SEVEN uvicorn access-log client lines ->
+  <rig-addr>/<client-addr> tokens, byte-exact binary-mode replace,
+  counts verified before/after, residue zero over every bank member
+  (see ../REDACTION-2026-12-08-p77-r386.md; the sweep-after-add is
+  the arbiter)
+- The gate-marker re-count at close-out (the boot-snapshot law):
+  50 unique R386_*_OK markers / 50 logged occurrences / the one
+  as-run FAIL (R386_B_ARGS_SPEC) re-derived 4/4 GREEN on the banked
+  serveB.log bytes (the api_utils.py:286 line's four field forms,
+  grep -oE per field) — the VERDICT's census derives from this count
+- W14 close-out: the EXIT-trap r262 restore rc=0 (W14_HEALTH_OK
+  2026-12-08T16:01:22Z + W14_GEN_OK, the qwen3.8-flashnext identity
+  via /v1/models) — re-verified from the banked w14_restore.log at
+  bank time
+- The gate trio at the tree level: leak_sweep (full pattern set,
+  untracked + staged after git add -f) / check_currency
+  (rel/v0.30.0-b70-cert32) / validate_docs — run at the banking PR,
+  recorded in its commit
+- This instruments file joins the SUMS per the convention (the final
+  SHA256SUMS re-cut over all members including VERDICT.md + this
+  file)

@@ -1,0 +1,7 @@
+== spec+graph A/B (cell A: W13b+FULL_DECODE_ONLY vs cell B: the r383 spec posture), 3 prompts ==
+COMPARE: BYTE-IDENTICAL generations on all 3 prompts (the fused captured path reproduced the fallback outputs exactly -- the strongest correctness signal, deterministic per the r384 law)
+kv_tokens cellA(W13b+graph)=323205 cellB(r383_spec_posture)=323205
+ab_pool_delta=0 tokens (cell A minus cell B -- THE GRAPH+CAPTURE MEMORY COST, capture point 6: the graph pools + the 107-size capture sets re-attributed against the r384 residue split)
+acceptance cellA: PARSE lines=3 mean_len=2.32 rates_n=3 accepted=37 drafted=84 avg_pct=44.0 pos1=0.8210
+acceptance cellB: PARSE lines=3 mean_len=2.42 rates_n=3 accepted=51 drafted=108 avg_pct=47.2 pos1=0.8330
+fused/fallback: cellA_fallback_lines=0 cellB_fallback_lines=1 cellA_banner=2 cellB_banner=0

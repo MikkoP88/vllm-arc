@@ -1029,6 +1029,82 @@ UNCHANGED p74i image (the r383-class serve-script delta: backup +
 md5 + bash -n + the default-identical proof), the boot + the seven
 capture points, then P7.7b LMCache interop.
 
+**P7.7 r386 — THE FIRST INTEL-GPU SPECULATOR CAPTURE GREEN: the
+spec+graph SERVE leg landed the r385-derived posture end-to-end**
+(`results/2026-12-08-p77-r386-specgraph/`, 2026-12-08): the W13b
+fused draft loop replaying inside ONE captured FULL graph on the
+UNCHANGED p74i image, the champion env posture + ARC_SPEC=3 +
+ARC_SPEC_INDEX_SHARE=1 + IEXP_W13B=1 + ARC_GRAPH=1 — ZERO fork
+edits (the serve delta = the r383 build + ONE default-identical
+passthrough line, md5 c02fa7a2, the r383 bytes restorable at
+`.r383bak`). The honest two-run record: run 1 refused at PREFLIGHT
+with zero GPU spend (the qsa_cache UNIFORM_BATCH pin grepped a
+literal `[` under BRE — a character class; the pin re-derived from
+the r385 bank's recorded bytes, count 1 verified locally), run 2
+the full two-cell leg, as-run verdict line RED GATE_FAIL=1 on
+exactly ONE instrument gate — the cell-B args counter tested
+`ARGSB` but incremented a third name (cell A's identical gate
+passed 4/4 live); the substance re-derived GREEN on the banked
+bytes (the serveB.log args line carries all four spec-field forms,
+4/4), the repaired instrument (`BARGS_N`) proven executably both
+directions, both forms banked. THE SEVEN CAPTURE POINTS, every
+value from recorded bytes: (1) the posture line
+`cudagraph_mode=FULL_DECODE_ONLY` with the full r26 107-size
+ladder x4 — THE RESOLUTION-SURVIVED PROOF (the composite min
+UNIFORM_BATCH did not downgrade it; cell B reproduces the r383
+NONE forms); (2) the `W13b fused draft decode armed` banner x2 TP
+ranks, install-failures 0, relaunch-refusals 0 (cell B: zero
+banners + zero IEXP_W13B environ lines — the default-identity at
+the process level); (3) the capture census from THIS run's bytes:
+`Capturing model for speculator...` x2 ranks (THE CELL-C LAW
+SATISFIED — the first-ever speculator graphs on an Intel GPU), the
+speculator PREFILL manager 54 sizes + DECODE manager 27 sizes,
+both x2 under `graph_exec_doublebuffer` (the P6.35 D1 shared-pool
+machinery composing with the speculator), the gdn fastpath
+exercised under capture (n=768 p50=0.51ms x2 ranks); (4) the
+:120 fallback ABSENT on cell A (the fused-path gate — the
+unsupported set EMPTIED) while cell B reproduces the r383
+fallback x1: the A/B isolation perfect (A banner=2/fallback=0,
+B banner=0/fallback=1); (5) the acceptance windows IN the r383
+band both cells (A mean 2.70/2.32 pos1 0.864/0.821; B 2.69/2.42
+0.861/0.833 — the r384 determinism law makes the fused path's
+in-band acceptance the W13b closure's correctness proof); (6)
+THE FIXED-RESIDUE SPLIT: cell A pool = cell B pool = 323,205
+tokens EXACTLY (the r383 spec record identical under the full
+graph posture) — **ab_pool_delta = 0**: the graph pools + the
+107-size captures + the speculator graphs cost ZERO KV-cache
+tokens, the r384 0.63 GiB unattributed residue now attributed to
+the graph-pool headroom; (7) the timed face BANKED never gated
+(battery-window throughputs A 11.8/6.4 vs B 9.8/8.4 tok/s,
+probe-scale — the acceptance→wall-clock axis stays P7.8's
+deliverable). THE STRONGEST CORRECTNESS SIGNAL: BYTE-IDENTICAL
+generations on all 3 prompts across the fused captured path and
+the eager fallback (Paris 262 / Fibonacci 225 / noble-gases 287
+tokens, LP_NAN 0, 3x PROMPT_OK both cells). The champion axes all
+held under graphs: the r370-established fp8 main-KV + the
+r372-established fp8 idx + the PLE 15 GiB tier + the spec geometry
+1152/2.86% + ZERO Quantized lines + `CompilationMode.NONE` (the
+r24/p32 compile law intact) + the process-environ census
+(IEXP_W13B=1 + VLLM_XPU_ENABLE_XPU_GRAPH=1 across the serve
+processes). Hygiene: zero oom/kernel-faults/tracebacks; the
+EXIT-trap W14 CLEAN restore rc=0 (HEALTH_OK 16:01:22Z + GEN_OK,
+the qwen3.8-flashnext identity); the bank born-redacted (the two
+`mq_connect_ip` rig literals + the seven uvicorn access-log
+client lines → `<rig-addr>`/`<client-addr>` tokens, byte-exact
+binary-mode, counts 2/7 verified, residue zero —
+`results/REDACTION-2026-12-08-p77-r386.md`); the tarball md5
+verified both sides in SEPARATE ssh calls; 41 bank members +
+SHA256SUMS over the redacted bytes + VERDICT + instruments; the
+four as-run tools banked byte-exact (the as-run runner 967c0069 +
+the repaired instrument 1756823f + the serve delta 21eed98d + the
+redaction pass 36bf2b6f).
+NEXT: P7.7b — the LMCache interop lane on the spec+graph posture,
+then the multimodal + compile-lane rungs, then P7.8 (the faces
+battery — the first cert-class wall-clock numbers on THIS graph
+posture, the timed face the r384/r386 capture points banked), then
+P7.9 cert (the WIDENED all-models precondition), then P7.10 the
+docs-currency final phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

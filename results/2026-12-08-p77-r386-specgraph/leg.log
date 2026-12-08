@@ -1,0 +1,158 @@
+R386_SPECGRAPH_BEGIN 2026-12-08T15:28:36Z image=vllm-arc:v0.30.0-b70-p74i cellA=/models/qwen4-35b-a3b-fp8+ARC_SPEC=3+ARC_SPEC_INDEX_SHARE=1+IEXP_W13B=1+ARC_GRAPH=1 cellB=the-r383-spec-posture(graph=0,W13B-unset) kv=fp8_e4m3 idx=fp8 bank=/root/build/p77_r386_specgraph (the P7.7 SPEC+GRAPH SERVE leg -- the r385-survey-derived posture, the fused-draft arm + the FULL_DECODE_ONLY graphs, the FIRST speculator capture on Intel GPUs)
+kernel_mark=268341
+R386_MANIFEST_OK (p74i @ 62e9c60c0ce5166ebdab8fad7b583169481490fa, the r377a build, p74h parent, p74g grandparent; the lane's installed-byte dependencies re-proven: the r383 trio + THE W13B ARM SET [the module env read + _install_fused_draft + the banner + the arm branch in draft_quant.py; the QSAMetadataBuilder UNIFORM_BATCH declaration in the wheel's qsa_cache.py -- the r385-recorded forms])
+R386_SERVESCRIPT_OK (c02fa7a2ea0b999eb6c74b3316e53ecc = the r383 build 3039353f... + the default-identical IEXP_W13B passthrough [+1364 bytes, the ${...:+} set -u-safe form, the FORM byte-checked]; the r383 bytes restorable from serve_arc_b70.sh.r383bak @ 3039353f870d7912c489d1ee00357833)
+R386_NLAYERS_OK (text_config.num_hidden_layers=40, host python3)
+R386_MTPCFG_OK (the mtp layer count=1 -- the 1-layer draft)
+R386_PLESTORE_OK (/pleoffload_q4a3b: int6 15360344064 B + scales 1280028672 B)
+radiance-test
+R386_W14_STOPPED 15:28:56Z
+R386_A_P7LINE_OK (bootA: compile=graph -- the P7_COMPILE=graph posture, the serve script's own resolution at :575)
+R386_A_KVD_BOOT_OK (bootA: kvdtype=fp8_e4m3)
+R386_A_LAUNCH_OK (bootA: graph=1 spec=3 -- the spec+graph composite posture)
+R386_A_MODEL_OK (the champion FP8 checkpoint dir in the launch echo)
+R386_A_BOOT_OK (cell A health-200 -- the champion + the draft under FULL_DECODE_ONLY graphs + the W13b fused-draft arm) 15:42:21Z
+R386_A_IDENTITY_OK (qwen4-35b-a3b-fp8)
+graph_posture_FULL_lines=4 (expect >= 2: the APIServer + the EngineCore/worker echoes -- the r26-banked form)
+R386_A_POSTURE_OK (the graph posture line x4: cudagraph_mode=FULL_DECODE_ONLY -- THE RESOLUTION-SURVIVED PROOF, the r385 expectation [the composite min UNIFORM_BATCH does not downgrade it] measured live)
+w13b_banner_lines=2 (expect >= 2: one per TP rank -- the arm fires at the Qwen4ExpMTP.load_weights seam in each worker)
+R386_A_W13B_ARMED_OK (the armed banner x2 -- _install_fused_draft() patched QSAMetadataBuilder in both workers: the flag + the relaunch closure attached)
+fused_fallback_lines_cellA=0 (MUST be 0 -- THE FUSED-PATH GATE: the :120 fallback's ABSENCE is the proof the unsupported set EMPTIED under the W13b patch)
+R386_A_FUSEDPATH_OK (ZERO :120 fallback lines -- the fused path taken: QSAMetadataBuilder declares the update flag, the speculator's fused loop runs the k steps in ONE captured FULL graph)
+speculator_capture_lines=2 (expect >= 2: one per TP rank -- the CELL-C law satisfied: the target captured, so the speculator captured)
+R386_A_SPECCAP_OK (the speculator capture x2 -- speculator.py:151 under use_workspace_lane, the target's needs_capture() True first)
+capture_bars_cellA: target_FULL_bars=2 spec_prefill=6 spec_decode=3 (the target decode manager + the speculator's prefill/decode managers -- the sizes census BANKED raw, derived at the analysis from THIS run's bytes)
+R386_A_BARS_OK (all three capture surfaces present: the target FULL bars + the speculator prefill + decode bars)
+75:(APIServer pid=13) INFO 12-08 15:29:59 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+228:(Worker_TP1 pid=1068) INFO 12-08 15:31:16 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+236:(Worker_TP0 pid=962) INFO 12-08 15:31:16 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+392:(EngineCore pid=707) INFO 12-08 15:42:16 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+337-(Worker_TP0 pid=962) INFO 12-08 15:42:01 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 54 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+338:(Worker_TP0 pid=962) INFO 12-08 15:42:01 [speculator.py:151] Capturing model for speculator...
+339-(Worker_TP1 pid=1068) INFO 12-08 15:42:01 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 54 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+340:(Worker_TP1 pid=1068) INFO 12-08 15:42:01 [speculator.py:151] Capturing model for speculator...
+341-(Worker_TP0 pid=962) Capturing prefill CUDA graphs (FULL):   0%|          | 0/54 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):   2%|▏         | 1/54 [00:00<00:49,  1.07it/s]Capturing prefill CUDA graphs (FULL):   6%|▌         | 3/54 [00:01<00:14,  3.45it/s]Capturing prefill CUDA graphs (FULL):   7%|▋         | 4/54 [00:01<00:14,  3.38it/s]Capturing prefill CUDA graphs (FULL):  11%|█         | 6/54 [00:01<00:08,  5.57it/s]Capturing prefill CUDA graphs (FULL):  15%|█▍        | 8/54 [00:01<00:05,  7.84it/s]Capturing prefill CUDA graphs (FULL):  19%|█▊        | 10/54 [00:01<00:04, 10.11it/s]Capturing prefill CUDA graphs (FULL):  22%|██▏       | 12/54 [00:01<00:03, 12.16it/s]Capturing prefill CUDA graphs (FULL):  28%|██▊       | 15/54 [00:01<00:02, 14.70it/s]Capturing prefill CUDA graphs (FULL):  33%|███▎      | 18/54 [00:02<00:02, 16.57it/s](Worker_TP0 pid=962) INFO 12-08 15:42:03 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=768 p50=0.51ms p90=0.69ms max=1.64ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+342-(Worker_TP1 pid=1068) INFO 12-08 15:42:03 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=768 p50=0.51ms p90=0.67ms max=1.64ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+343-Capturing prefill CUDA graphs (FULL):  39%|███▉      | 21/54 [00:02<00:01, 18.03it/s]Capturing prefill CUDA graphs (FULL):  43%|████▎     | 23/54 [00:02<00:01, 18.38it/s]Capturing prefill CUDA graphs (FULL):  48%|████▊     | 26/54 [00:02<00:01, 18.90it/s]Capturing prefill CUDA graphs (FULL):  54%|█████▎    | 29/54 [00:02<00:01, 19.95it/s]Capturing prefill CUDA graphs (FULL):  59%|█████▉    | 32/54 [00:02<00:01, 20.81it/s]Capturing prefill CUDA graphs (FULL):  65%|██████▍   | 35/54 [00:02<00:00, 22.05it/s]Capturing prefill CUDA graphs (FULL):  70%|███████   | 38/54 [00:02<00:00, 22.87it/s]Capturing prefill CUDA graphs (FULL):  76%|███████▌  | 41/54 [00:03<00:00, 23.95it/s]Capturing prefill CUDA graphs (FULL):  81%|████████▏ | 44/54 [00:03<00:00, 23.96it/s]Capturing prefill CUDA graphs (FULL):  89%|████████▉ | 48/54 [00:03<00:00, 25.97it/s]Capturing prefill CUDA graphs (FULL):  96%|█████████▋| 52/54 [00:03<00:00, 27.86it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 54/54 [00:03<00:00, 15.23it/s]
+2
+Capturing CUDA graphs (FULL):  98%|█████████▊| 53/54
+Capturing CUDA graphs (FULL): 100%|██████████| 54/54
+Capturing CUDA graphs (FULL): 100%|██████████| 54/54
+341:(Worker_TP0 pid=962) Capturing prefill CUDA graphs (FULL):   0%|          | 0/54 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):   2%|▏         | 1/54 [00:00<00:49,  1.07it/s]Capturing prefill CUDA graphs (FULL):   6%|▌         | 3/54 [00:01<00:14,  3.45it/s]Capturing prefill CUDA graphs (FULL):   7%|▋         | 4/54 [00:01<00:14,  3.38it/s]Capturing prefill CUDA graphs (FULL):  11%|█         | 6/54 [00:01<00:08,  5.57it/s]Capturing prefill CUDA graphs (FULL):  15%|█▍        | 8/54 [00:01<00:05,  7.84it/s]Capturing prefill CUDA graphs (FULL):  19%|█▊        | 10/54 [00:01<00:04, 10.11it/s]Capturing prefill CUDA graphs (FULL):  22%|██▏       | 12/54 [00:01<00:03, 12.16it/s]Capturing prefill CUDA graphs (FULL):  28%|██▊       | 15/54 [00:01<00:02, 14.70it/s]Capturing prefill CUDA graphs (FULL):  33%|███▎      | 18/54 [00:02<00:02, 16.57it/s](Worker_TP0 pid=962) INFO 12-08 15:42:03 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=768 p50=0.51ms p90=0.69ms max=1.64ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+343:Capturing prefill CUDA graphs (FULL):  39%|███▉      | 21/54 [00:02<00:01, 18.03it/s]Capturing prefill CUDA graphs (FULL):  43%|████▎     | 23/54 [00:02<00:01, 18.38it/s]Capturing prefill CUDA graphs (FULL):  48%|████▊     | 26/54 [00:02<00:01, 18.90it/s]Capturing prefill CUDA graphs (FULL):  54%|█████▎    | 29/54 [00:02<00:01, 19.95it/s]Capturing prefill CUDA graphs (FULL):  59%|█████▉    | 32/54 [00:02<00:01, 20.81it/s]Capturing prefill CUDA graphs (FULL):  65%|██████▍   | 35/54 [00:02<00:00, 22.05it/s]Capturing prefill CUDA graphs (FULL):  70%|███████   | 38/54 [00:02<00:00, 22.87it/s]Capturing prefill CUDA graphs (FULL):  76%|███████▌  | 41/54 [00:03<00:00, 23.95it/s]Capturing prefill CUDA graphs (FULL):  81%|████████▏ | 44/54 [00:03<00:00, 23.96it/s]Capturing prefill CUDA graphs (FULL):  89%|████████▉ | 48/54 [00:03<00:00, 25.97it/s]Capturing prefill CUDA graphs (FULL):  96%|█████████▋| 52/54 [00:03<00:00, 27.86it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 54/54 [00:03<00:00, 15.23it/s]
+351:(Worker_TP0 pid=962) Capturing decode CUDA graphs (FULL):   0%|          | 0/27 [00:00<?, ?it/s]Capturing decode CUDA graphs (FULL):   4%|▎         | 1/27 [00:00<00:03,  6.65it/s]Capturing decode CUDA graphs (FULL):  11%|█         | 3/27 [00:00<00:02, 11.17it/s]Capturing decode CUDA graphs (FULL):  19%|█▊        | 5/27 [00:00<00:01, 11.47it/s]Capturing decode CUDA graphs (FULL):  26%|██▌       | 7/27 [00:00<00:01, 11.27it/s]Capturing decode CUDA graphs (FULL):  33%|███▎      | 9/27 [00:00<00:01, 11.91it/s]Capturing decode CUDA graphs (FULL):  41%|████      | 11/27 [00:00<00:01, 11.86it/s]Capturing decode CUDA graphs (FULL):  48%|████▊     | 13/27 [00:02<00:03,  4.10it/s]Capturing decode CUDA graphs (FULL):  56%|█████▌    | 15/27 [00:02<00:02,  5.19it/s]Capturing decode CUDA graphs (FULL):  63%|██████▎   | 17/27 [00:02<00:01,  6.44it/s]Capturing decode CUDA graphs (FULL):  70%|███████   | 19/27 [00:02<00:01,  7.66it/s]Capturing decode CUDA graphs (FULL):  78%|███████▊  | 21/27 [00:02<00:00,  8.85it/s]Capturing decode CUDA graphs (FULL):  85%|████████▌ | 23/27 [00:02<00:00,  9.79it/s]Capturing decode CUDA graphs (FULL):  93%|█████████▎| 25/27 [00:02<00:00, 10.94it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 27/27 [00:04<00:00,  4.03it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 27/27 [00:04<00:00,  6.41it/s]
+352:(Worker_TP0 pid=962) Capturing decode CUDA graphs [arc-db] (FULL):   0%|          | 0/27 [00:00<?, ?it/s]Capturing decode CUDA graphs [arc-db] (FULL):   4%|▎         | 1/27 [00:00<00:04,  5.96it/s]Capturing decode CUDA graphs [arc-db] (FULL):  11%|█         | 3/27 [00:00<00:02, 10.81it/s]Capturing decode CUDA graphs [arc-db] (FULL):  19%|█▊        | 5/27 [00:00<00:02,  8.14it/s]Capturing decode CUDA graphs [arc-db] (FULL):  22%|██▏       | 6/27 [00:00<00:02,  7.08it/s]Capturing decode CUDA graphs [arc-db] (FULL):  33%|███▎      | 9/27 [00:00<00:01, 11.29it/s]Capturing decode CUDA graphs [arc-db] (FULL):  44%|████▍     | 12/27 [00:01<00:01, 14.74it/s]Capturing decode CUDA graphs [arc-db] (FULL):  56%|█████▌    | 15/27 [00:01<00:00, 17.58it/s]Capturing decode CUDA graphs [arc-db] (FULL):  67%|██████▋   | 18/27 [00:01<00:00, 19.78it/s]Capturing decode CUDA graphs [arc-db] (FULL):  78%|███████▊  | 21/27 [00:01<00:00, 21.42it/s]Capturing decode CUDA graphs [arc-db] (FULL):  89%|████████▉ | 24/27 [00:01<00:00, 20.98it/s](Worker_TP1 pid=1068) INFO 12-08 15:42:12 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 27 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+spec_args_echo_fields=4/4
+R386_A_ARGS_SPEC_OK (the args echo carries the composed CLI JSON 4/4)
+R386_A_ECHO_SPEC_OK (the EngineCore echo pair)
+draft_resolution: draft=Qwen4ExpMTP:1 target=Qwen4MoeForConditionalGeneration:1
+R386_A_DRAFTRES_OK (the fork's own resolution pair)
+R386_A_DRAFTLEN_OK (the draft max-len clamp x1)
+R386_A_KWARN_OK (the k>1 warning x1)
+spec_posture_records_cellA: draft_kv_group_warn=1 (banked, never gated -- the kv_cache_utils.py:2206 class)
+R386_A_COMPILE_OK (CompilationMode.NONE -- NO torch.compile, the r24/p32 law intact under graphs)
+R386_A_DTYPE_OK (dtype=torch.bfloat16 x1)
+R386_A_KVD_ECHO_OK (kv_cache_dtype=fp8_e4m3 x1)
+R386_A_KVD_STORE_OK (the fp8 store line x1)
+R386_A_MXOFF_OK (ZERO main-KV records)
+quantlines_cellA: total_lines=0 (must be 0)
+R386_A_QUANTOFF_OK (ZERO Quantized lines)
+R386_A_MAMBA_OK (mamba dtype + the SPEC-posture geometry 1152/2.86% -- the r383-recorded spec geometry holds under graphs)
+R386_A_LAYERLOG_OK (the 15 GiB tier x2 + zero 8 GB defaults)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+R386_A_IDXD_RECORD_OK (the champion idx posture)
+R386_A_IDXD_ENVWARN_OK (x1)
+== pid 13 comm=vllm
+VLLM_PLE_CACHE_GB=15
+VLLM_QSA_INDEXER_KV_DTYPE=fp8
+IEXP_QSA_FUSED_TOPK=1
+VLLM_XPU_ENABLE_XPU_GRAPH=1
+IEXP_W13B=1
+== pid 707 comm=VLLM::EngineCor
+== pid 2215 comm=
+bash: line 1: /proc/2215/environ: No such file or directory
+== pid 2216 comm=
+bash: line 1: /proc/2216/environ: No such file or directory
+cellA_environ_census: pids=4 w13b_env=1 xpu_graph_env=1 idx_env=1
+R386_A_ENV_OK (4 processes censused: IEXP_W13B=1 [THE PASSTHROUGH PROOF -- the r386 delta's only job] + VLLM_XPU_ENABLE_XPU_GRAPH=1 + the idx env all present in the serve process environ)
+== cell A KV pool arithmetic (bank) ==
+276:(Worker_TP0 pid=962) INFO 12-08 15:31:39 [gpu_worker.py:839] Available KV cache memory: 1.97 GiB
+278:(EngineCore pid=707) INFO 12-08 15:31:39 [kv_cache_utils.py:2395] XPU KV cache size: 323,205 tokens, Maximum concurrency for 262,144 tokens per request: 1.23x
+278:(EngineCore pid=707) INFO 12-08 15:31:39 [kv_cache_utils.py:2395] XPU KV cache size: 323,205 tokens, Maximum concurrency for 262,144 tokens per request: 1.23x
+256:(Worker_TP1 pid=1068) INFO 12-08 15:31:24 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+258:(Worker_TP0 pid=962) INFO 12-08 15:31:24 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+257:(Worker_TP1 pid=1068) INFO 12-08 15:31:24 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+259:(Worker_TP0 pid=962) INFO 12-08 15:31:24 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellA=323205 (the r383 spec-off-graph cell measured 323,205; the graph pools are a NEW consumer -- the A/B delta at cell B splits it, capture point 6)
+R386_A_POOL_OK (cell A: 323205 tokens >= the 250,000 floor)
+PROMPT_OK 262 "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national ins" LP_N 52 LP_NAN 0
+PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+PROMPT_OK 225 ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, ' LP_N 64 LP_NAN 0
+PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+PROMPT_OK 287 '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by havin' LP_N 64 LP_NAN 0
+PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+444:(APIServer pid=13) INFO 12-08 15:42:38 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.00, Accepted throughput: 0.00 tokens/s, Drafted throughput: 0.14 tokens/s, Accepted: 0 tokens, Drafted: 3 tokens, Per-position acceptance rate: 0.000, 0.000, 0.000, Avg Draft acceptance rate: 0.0%
+458:(APIServer pid=13) INFO 12-08 15:43:08 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.70, Accepted throughput: 2.50 tokens/s, Drafted throughput: 4.40 tokens/s, Accepted: 75 tokens, Drafted: 132 tokens, Per-position acceptance rate: 0.864, 0.545, 0.295, Avg Draft acceptance rate: 56.8%
+461:(APIServer pid=13) INFO 12-08 15:43:18 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.32, Accepted throughput: 3.70 tokens/s, Drafted throughput: 8.40 tokens/s, Accepted: 37 tokens, Drafted: 84 tokens, Per-position acceptance rate: 0.821, 0.357, 0.143, Avg Draft acceptance rate: 44.0%
+R386_A_PARSE lines=3 mean_len=2.32 rates_n=3 accepted=37 drafted=84 avg_pct=44.0 pos1=0.8210
+R386_A_ACCEPT_OK (THE ACCEPTANCE GATE GREEN: lines=3 accepted=37 rates_n=3 mean=2.32 pos1=0.8210 -- IN the r383 band class [run 2 banked mean 2.45-2.67, pos1 0.818-0.884; the r384 law: deterministic under temp-0, so the fused path's acceptance is the closure's correctness proof]; a collapse would fail the band MASSIVELY, these floors never tune)
+R386_A_FUSED_KERNEL_LINES=1
+R386_CELLB_BEGIN (the r383 spec posture on the r386 build: ARC_SPEC=3 + ARC_SPEC_INDEX_SHARE=1, graph=0, IEXP_W13B unset -- the delta's default-identity proof at the spec posture + the graph-off baseline of the A/B)
+R386_B_P7LINE_OK (bootB: compile=none -- the r383 eager posture)
+R386_B_LAUNCH_OK (bootB: graph=0 spec=3 -- the r383 posture verbatim)
+R386_B_BOOT_OK (cell B health-200 -- the r383 spec posture on the r386 build) 15:55:47Z
+R386_B_IDENTITY_OK
+w13b_banner_lines_cellB=0 (must be 0 -- the knob unset, the arm inert)
+R386_B_W13B_UNSET_OK (ZERO armed banners -- the default path carries no arm)
+fused_fallback_lines_cellB=1 (expect >= 1 -- the r383 record: the :120 fallback fires per rank on the unpatched builder)
+R386_B_FALLBACK_OK (the :120 fallback x1 -- the r383 fallback posture reproduced on the r386 build)
+speculator_capture_lines_cellB=0 (must be 0 -- the cell-C law: graph-off = no speculator graphs)
+R386_B_NOGRAPH_OK (ZERO speculator capture lines -- the r383 record reproduced)
+R386_B_POSTURE_OK (the NONE posture line x4 -- the r383-banked form)
+R386_B_ARGS_SPEC: FAIL (0/4)
+R386_B_DRAFTRES_OK
+R386_B_QUANTOFF_OK (ZERO Quantized lines)
+R386_B_MAMBA_OK (the spec geometry 1152 reproduced)
+cellB_environ_census: pids=4 w13b_env_lines=0 idx_env=1
+R386_B_ENV_OK (4 processes censused: ZERO IEXP_W13B lines -- the knob-unset proof at the process level + the idx env present)
+== cell B KV pool arithmetic (bank) ==
+275:(Worker_TP0 pid=961) INFO 12-08 15:46:15 [gpu_worker.py:839] Available KV cache memory: 1.97 GiB
+277:(EngineCore pid=706) INFO 12-08 15:46:15 [kv_cache_utils.py:2395] XPU KV cache size: 323,205 tokens, Maximum concurrency for 262,144 tokens per request: 1.23x
+277:(EngineCore pid=706) INFO 12-08 15:46:15 [kv_cache_utils.py:2395] XPU KV cache size: 323,205 tokens, Maximum concurrency for 262,144 tokens per request: 1.23x
+255:(Worker_TP1 pid=1067) INFO 12-08 15:46:01 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+257:(Worker_TP0 pid=961) INFO 12-08 15:46:01 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+256:(Worker_TP1 pid=1067) INFO 12-08 15:46:01 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+258:(Worker_TP0 pid=961) INFO 12-08 15:46:01 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellB=323205 (the r383 cell A measured 323,205 -- the graph-off spec pool; the A/B delta vs cell A is the graph+capture memory cost record)
+R386_B_POOL_OK (cell B: 323205 tokens >= the 250,000 floor; the r383 band 323,205)
+PROMPT_OK 262 "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national ins" LP_N 52 LP_NAN 0
+PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+PROMPT_OK 225 ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, ' LP_N 64 LP_NAN 0
+PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+PROMPT_OK 287 '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by havin' LP_N 64 LP_NAN 0
+PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+417:(APIServer pid=13) INFO 12-08 15:55:54 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.00, Accepted throughput: 0.00 tokens/s, Drafted throughput: 0.25 tokens/s, Accepted: 0 tokens, Drafted: 3 tokens, Per-position acceptance rate: 0.000, 0.000, 0.000, Avg Draft acceptance rate: 0.0%
+431:(APIServer pid=13) INFO 12-08 15:56:24 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.69, Accepted throughput: 2.03 tokens/s, Drafted throughput: 3.60 tokens/s, Accepted: 61 tokens, Drafted: 108 tokens, Per-position acceptance rate: 0.861, 0.528, 0.306, Avg Draft acceptance rate: 56.5%
+435:(APIServer pid=13) INFO 12-08 15:56:34 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.42, Accepted throughput: 5.10 tokens/s, Drafted throughput: 10.80 tokens/s, Accepted: 51 tokens, Drafted: 108 tokens, Per-position acceptance rate: 0.833, 0.417, 0.167, Avg Draft acceptance rate: 47.2%
+R386_B_PARSE lines=3 mean_len=2.42 rates_n=3 accepted=51 drafted=108 avg_pct=47.2 pos1=0.8330
+R386_B_ACCEPT_OK (the r383-posture acceptance IN the band: lines=3 accepted=51 rates_n=3 mean=2.42 pos1=0.8330)
+== spec+graph A/B (cell A: W13b+FULL_DECODE_ONLY vs cell B: the r383 spec posture), 3 prompts ==
+COMPARE: BYTE-IDENTICAL generations on all 3 prompts (the fused captured path reproduced the fallback outputs exactly -- the strongest correctness signal, deterministic per the r384 law)
+kv_tokens cellA(W13b+graph)=323205 cellB(r383_spec_posture)=323205
+ab_pool_delta=0 tokens (cell A minus cell B -- THE GRAPH+CAPTURE MEMORY COST, capture point 6: the graph pools + the 107-size capture sets re-attributed against the r384 residue split)
+acceptance cellA: PARSE lines=3 mean_len=2.32 rates_n=3 accepted=37 drafted=84 avg_pct=44.0 pos1=0.8210
+acceptance cellB: PARSE lines=3 mean_len=2.42 rates_n=3 accepted=51 drafted=108 avg_pct=47.2 pos1=0.8330
+fused/fallback: cellA_fallback_lines=0 cellB_fallback_lines=1 cellA_banner=2 cellB_banner=0
+ab_pool_delta=0 tokens (A=323205 W13b+graph vs B=323205 r383-spec; the graph+capture memory cost record)
+RAM: oom_lines=0
+R386_RAM_OK (zero oom/kill lines at/after the leg mark)
+KHEALTH: specgraph_ab kernel_fault_lines=0 (label specgraph_ab)
+R386_KHEALTH_OK
+R386_SPECGRAPH_VERDICT RED GATE_FAIL=1 CELL_A=spec_graph_tokens_323205 CELL_B=r383_spec_tokens_323205 2026-12-08T15:56:55Z
+R386_NEXT: read /root/build/p77_r386_specgraph/serve.log + /root/build/p77_r386_specgraph/serveB.log + /root/build/p77_r386_specgraph/bootA.txt + /root/build/p77_r386_specgraph/bootB.txt + /root/build/p77_r386_specgraph/capture_window_cellA.txt + /root/build/p77_r386_specgraph/spec_metrics_cellA.txt + /root/build/p77_r386_specgraph/markers.txt, fix boot-loud, re-leg (the honest record; the r383 bytes restorable at serve_arc_b70.sh.r383bak if the serve build itself is the suspect)
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-08T15:57:01Z log=/root/build/logs/w14_restore_20261208_155655/w14_serve_only.out
+W14_HEALTH_OK 2026-12-08T16:01:22Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261208_155655
+W14_RESTORE rc=0 2026-12-08T16:01:28Z log=/root/build/p77_r386_specgraph/w14_restore.log
