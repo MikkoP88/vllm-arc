@@ -1,0 +1,583 @@
+#!/bin/bash
+# r397_build_p74k.sh -- the P7.7c converged-kit image (run on the rig):
+# vllm-arc:v0.30.0-b70-p74k = p74j + the 1-file lmcint kit overlay of
+# the 3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44 content commit (PR
+# #379, the r396 gemma two-head-size fix + the r393 itemsize fix --
+# the ONLY vllm_gaudi bytes that differ from the p74j content commit
+# 12c3fd7c):
+#   - r393 the dtype itemsize fix (the r392 cell-A death: torch.dtype
+#     objects carry NO element_size on torch 2.13.0+xpu; dtype-byte
+#     math uses .itemsize, the probe-proven INT attribute; the tensor
+#     element_size calls at :1186/:2437 stay BY DESIGN).
+#   - r396 the gemma two-head-size fix (the owner all-models LMC
+#     directive's headline): the arc p628 whole-pool two-head-size
+#     boot refusal RETIRED -- ONE LMCache ENGINE PER ATTENTION GROUP
+#     (the design corrected per-identity -> per-GROUP from the banked
+#     wheel evidence: gemma-4's equal-page-size assembly yields SIX
+#     plain-spec attention groups via _get_kv_cache_groups_uniform_
+#     page_size, each with its OWN block table, identity uniform
+#     WITHIN a group but REPEATING ACROSS groups; the FIRST group is
+#     the primary = the zmq lookup authority, extras get
+#     {ENGINE_NAME}-attn{g}); the LATENT QWEN4 MAPPING DEFECT fixed
+#     (pre-r396 the factory mapped the primary attn slots at
+#     cache_config.block_size 64 against the attn group's 1152-token
+#     pages post-align; the attn_block_size factory param carries the
+#     primary group's OWN spec block, None = the dense lane
+#     byte-identical); THE r43 VIEW GUARD (reshape of a
+#     non-contiguous permute silently COPIES -- a store would write
+#     the copy and never reach the pool; a padded page_size_padded
+#     pool or any layout drift refuses loudly at register); the chunk
+#     LCM law fail-loud at boot (chunk % every group's block == 0);
+#     the walk entry widened to has_mamba_layers OR
+#     len(kv_cache_groups) > 1; the p628 gate repurposed PER GROUP
+#     (walk-less lanes keep the historical whole-pool gate verbatim);
+#     the flush order mamba -> idx -> EXTRAS -> primary LAST with the
+#     consistency laws; the load equality per extra + the load-event
+#     instrument extended to extras=; the dense lane byte-preserved
+#     (the walk never runs, every new consumer gated on the new
+#     bookkeeping being truthy).
+# This build re-proves the converged repair's FORM against the image's
+# OWN INSTALLED bytes: the 58-form needle set at expected counts + the
+# 3 p74j-era stale forms PROVEN GONE (the stale-image refusal -- an
+# image carrying the pre-r393/r396 bytes must fail the build) + the
+# EIGHT inherited kit md5s (the overlay is 1 file) + the AST structure
+# census (the connector's 8 methods, the walk isinstance LINE order in
+# BOTH arms, the engine builders module-level) + py_compile over the
+# whole kit + the import smoke (the kit module imports through the
+# ENGINE path, the symbols live) + the inherited registration/adapter
+# chain + the r372 idx-dtype resolver + THE ITEMSIZE PROBE (the r393
+# law: the torch dtype-API assumption re-proven ON THIS IMAGE before
+# any boot rides it). CPU-only (no device dependency). The serve-side
+# vehicle is UNCHANGED (the r386 build c02fa7a2). Overlay follows the
+# r300 staged-delta pattern. WORKING CANDIDATE, not a certificate --
+# law 11. No container is stopped or started (docker build only; W14
+# undisturbed). Ship step (separate ssh call) staged the delta tarball
+# + sidecar at /root/build/p74stage_r397 BEFORE this runner
+# (tools/ar/r397_ship_p74k.sh).
+set -euo pipefail
+R=/root/build
+CTX=$R/p74kctx_r397
+STAGE=$R/p74stage_r397
+IMG=vllm-arc:v0.30.0-b70-p74k
+BASE=vllm-arc:v0.30.0-b70-p74j
+FORK_SHA=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44
+P74J_SHA=12c3fd7cc6f43d5565e4adedafab7583c038b758
+P74I_SHA=62e9c60c0ce5166ebdab8fad7b583169481490fa
+P74G_SHA=7c6bdf08aac14f544ae3f4d5441831132932d268
+KITF=vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+NEW_KIT_MD5=df6127f9fc6c9fea6673ed98b0cdbf9c   # the r393+r396 kit (3d367f82)
+
+# --- base image refuses: p74j built on the 12c3fd7c content commit ---
+docker image inspect "$BASE" >/dev/null 2>&1 \
+  || { echo "R397_NO_BASE (p74j)"; exit 1; }
+MFB=$(docker run --rm --entrypoint /bin/bash "$BASE" -c \
+  'grep -o "p74j_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | head -1')
+[ "$MFB" = "p74j_fork_sha=$P74J_SHA" ] \
+  || { echo "R397_BASE_STALE ($MFB -- need p74j built on 12c3fd7c)"; exit 1; }
+MBB=$(docker run --rm --entrypoint /bin/bash "$BASE" -c \
+  'grep -o "p74j_built_by=[a-z0-9]*" /etc/vllm-arc/IMAGE_MANIFEST | head -1')
+[ "$MBB" = "p74j_built_by=r391" ] \
+  || { echo "R397_BASE_NOT_R391_BUILT ($MBB)"; exit 1; }
+if docker image inspect "$IMG" >/dev/null 2>&1; then
+  MFOLD=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+    'grep -o "p74k_fork_sha=[0-9a-f]*" /etc/vllm-arc/IMAGE_MANIFEST | head -1' 2>/dev/null) || MFOLD=""
+  case "$MFOLD" in
+    "p74k_fork_sha=$FORK_SHA")
+      echo "R397_ALREADY_BUILT ($MFOLD) -- rebuilding the same content commit" ;;
+    "")
+      echo "R397_PRIOR_TAG_UNMARKED -- refusing to move an unknown image"; exit 1 ;;
+    *)
+      echo "R397_UNEXPECTED_P74K_TAG ($MFOLD) -- refusing"; exit 1 ;;
+  esac
+fi
+
+# --- staged delta refuses (the r397 ship step) ---
+[ -f "$STAGE/p74k_delta_r397.tar" ] \
+  || { echo "R397_NO_STAGED_TARBALL (run the ship step tools/ar/r397_ship_p74k.sh)"; exit 1; }
+[ -f "$STAGE/p74k_delta_r397.tar.md5" ] \
+  || { echo "R397_NO_STAGED_SIDECAR"; exit 1; }
+EXP_MD5=$(cut -d' ' -f1 "$STAGE/p74k_delta_r397.tar.md5")
+GOT_MD5=$(md5sum "$STAGE/p74k_delta_r397.tar" | cut -d' ' -f1)
+[ "$GOT_MD5" = "$EXP_MD5" ] \
+  || { echo "R397_TARBALL_MD5_MISMATCH rig=$GOT_MD5 sidecar=$EXP_MD5"; exit 1; }
+echo "R397_STAGE_OK tarball md5-verified ($GOT_MD5)"
+
+# --- build context: extract the committed bytes + the md5 manifest ---
+rm -rf "$CTX"
+mkdir -p "$CTX"
+tar -xf "$STAGE/p74k_delta_r397.tar" -C "$CTX"
+[ -f "$CTX/$KITF" ] \
+  || { echo "R397_EXTRACT_MISSING $KITF"; exit 1; }
+NCTX=$(find "$CTX/vllm_gaudi" -type f | wc -l)
+[ "$NCTX" = "1" ] \
+  || { echo "R397_EXTRACT_UNEXPECTED ($NCTX files -- the overlay is 1 file)"; exit 1; }
+( cd "$CTX" && md5sum "$KITF" ) > "$CTX/overlay.md5"
+[ "$(wc -l < "$CTX/overlay.md5")" = "1" ] \
+  || { echo "R397_OVERLAY_MANIFEST_LEN ($(wc -l < "$CTX/overlay.md5")) != 1"; exit 1; }
+STAGE_MD5=$(cut -d' ' -f1 "$CTX/overlay.md5")
+[ "$STAGE_MD5" = "$NEW_KIT_MD5" ] \
+  || { echo "R397_STAGE_MD5_WRONG (extracted $STAGE_MD5 != the converged kit $NEW_KIT_MD5 -- the tarball is not the 3d367f82 bytes)"; exit 1; }
+
+# the converged-repair FORM preflight on the EXTRACTED bytes (the same
+# needle set the ship proved on the pinned bytes, the r363b law)
+need() {  # need <count> <form> <label>
+  local n
+  n=$(grep -cF -- "$2" "$CTX/$KITF" || true)
+  [ "$n" = "$1" ] || { echo "R397_STAGED_KIT_FORM_WRONG ($3 count=$n != $1)"; exit 1; }
+}
+# r389 anchors (inherited from p74j)
+need 1 "if isinstance(spec, UniformTypeKVCacheSpecs):" "the r389 wrapper branch"
+need 1 "isinstance(layer_spec, MLAAttentionSpec)" "the r389 idx third class"
+need 1 'getattr(layer_spec, "tokens_per_state", 1) > 1' "the r389 compressed discriminator"
+need 1 "elif isinstance(spec, MambaSpec):" "the r389 plain mamba chain"
+need 1 "elif isinstance(spec, (FullAttentionSpec, SlidingWindowSpec)):" "the r389 plain attn chain"
+# r390 anchors (inherited from p74j)
+need 1 "class QSAIdxPageConnector(GPUConnectorInterface):" "the r390 connector"
+need 1 "def _init_qsa_idx_engine(" "the r390 idx engine builder"
+need 1 'engine_name = f"{ENGINE_NAME}-qsa_idx"' "the r390 dedicated engine name"
+need 1 "QSA idx register: %d tensors (blocks=%d, " "the r390 register census"
+need 1 "QSA idx dtype override: row_bytes %d -> %d " "the r390 dtype override census"
+need 1 "QSA idx engine CPU pool scaled %d GB -> %d GB (ratio=%s, " "the r390 pool census"
+need 1 "arc r390: QSA idx engine built but no idx tensors " "the r390 vacuity guard"
+need 1 "QSA idx retrieve mismatch for req " "the r390 retrieve equality"
+# r393 anchors (the itemsize fix)
+need 1 'if not hasattr(_kv_dtype, "itemsize"):' "the r393 itemsize guard"
+need 1 "_attn_chunk_bytes = int(_kv_dtype.itemsize)" "the r393 chunk-bytes itemsize"
+need 1 "row_bytes=int(_ihs * _idt.itemsize)" "the r393 row-bytes itemsize"
+# r396 anchors (the per-attention-group fix)
+need 1 'len(getattr(kv_cache_config, "kv_cache_groups", [])) > 1' "the r396 walk-entry widening"
+need 1 "if _walk_needed:" "the r396 walk gate"
+need 2 "attn_groups.append(" "the r396 per-group census append"
+need 2 'attn_groups[0]["layer_names"]' "the r396 primary layer-names law"
+need 1 "chunk-shrink class" "the r396 chunk LCM raise"
+need 1 'config.chunk_size % int(_ag["block_size"]) != 0' "the r396 chunk LCM modulo"
+need 1 "Multi-group attention models do not support" "the r396 layerwise disable"
+need 1 "LMCache multi-group attention:" "the r396 census log"
+need 1 "_sched_kvh, _sched_hs = self._attn_primary_geom" "the r396 scheduler mirror"
+need 1 "f\"{ENGINE_NAME}-attn{_xg['group_idx']}\"" "the r396 worker extras loop"
+need 1 "LMCache attn extra engine built:" "the r396 extra engine log"
+need 1 "carries mixed per-layer " "the r396 per-group gate raise"
+need 1 "bug, not a model limitation" "the r396 per-group gate bug text"
+need 1 "boot with ARC_LMC=0 for this model." "the walk-less gate (historical, kept)"
+need 1 "if self._attn_layer_names and self._mamba_group_idx is None:" "the r396 pure-attn register branch"
+need 1 'Multi-group register_kv_caches: %d primary attn ' "the r396 multi-group register log"
+need 1 "self._attn_extra_kvcaches.append(_xkvs)" "the r396 extras registration block"
+need 1 "LMCache extra attn register:" "the r396 extras registration log"
+need 1 "'s tensors missing from " "the r396 extras missing raise"
+need 1 "extra attention engines built but not all" "the r396 generalized vacuity"
+need 1 '"ax",' "the r396 lag ax tuple"
+need 1 "extra_failed: set[str] = set()" "the r396 flush extra_failed set"
+need 1 "or rid in extra_failed" "the r396 flush attn skip law"
+need 1 "_extra_imm_failed = False" "the r396 immediate extras flag"
+need 1 "Immediate extra attn store failed" "the r396 immediate consistency law"
+need 1 "dropping its pending primary attn" "the r396 flush consistency law"
+need 1 "x_ret = _xeng.retrieve(" "the r396 load extras retrieve"
+need 1 "slot_mapping=_xms[_xi].to(device)[" "the r396 load extras slot slice"
+need 1 "Extra attn retrieve mismatch" "the r396 load equality raise"
+need 1 "extras_served = 0" "the r396 extras served counter"
+need 1 '"extras=%d tokens",' "the r396 instrument extras form"
+need 1 "attn pool view permute is not contiguous" "the r396 r43 guard"
+need 1 "refusing to reshape a silent copy" "the r396 r43 refusal law"
+need 1 "_attn_bs = attn_block_size if attn_block_size is not None else block_size" "the r396 factory attn_bs resolve"
+need 1 "enumerate(request.attn_extra_slot_mappings)" "the r396 factory extra mapping loop"
+need 4 "attn_block_size=self._attn_block_size," "the r396 call-site attn_block_size"
+need 4 "attn_extra_groups=(self._attn_extra_groups or None)," "the r396 call-site extra groups"
+# the stale-kit refusals: the p74j-era forms PROVEN GONE
+GONE() {  # GONE <form> <label>
+  local n
+  n=$(grep -cF -- "$1" "$CTX/$KITF" || true)
+  [ "$n" = "0" ] || { echo "R397_STAGED_KIT_FORM_WRONG ($2 STILL PRESENT count=$n -- stale bytes)"; exit 1; }
+}
+GONE 'LMCache load event: req=%s attn=%d idx=%d tokens",' "the p74j one-line load-event instrument"
+GONE "_kv_dtype.element_size()" "the p74j dtype element_size call (the r392 death)"
+GONE "_idt.element_size()" "the p74j idt element_size call (the r393 latent twin)"
+# the kept tensor element_size calls (r393 record: TENSOR calls survive)
+need 1 "_tt.element_size() * self.width_elems != self.row_bytes" "the kept tensor element_size"
+need 1 "_meas_row = _meas_width * _i0.element_size()" "the kept meas tensor element_size"
+echo "R397_CONTEXT_OK (1 file extracted, md5 $STAGE_MD5 = the converged kit; the r389+r390+r393+r396 forms at expected counts, the 3 p74j-era stale forms GONE)"
+
+# --- the in-image assert (staged as a FILE: no docker-arg escaping) ---
+cat > "$CTX/p74k_image_assert.py" <<'ASSERT_EOF'
+"""p74k_image_assert.py -- the r397 P7.7c converged-kit candidate
+in-image proof. Runs INSIDE the image build (byte-staged, not
+arg-templated). Proves against the image's OWN INSTALLED bytes: the
+1-file kit overlay installed byte-identical to the staged committed
+bytes; the EIGHT inherited kit md5s (the r387-proven set -- the overlay
+is 1 file); the converged-repair forms live (r389 walk + r390 third
+class + r393 itemsize + r396 per-attention-group) with the 3
+p74j-era stale forms PROVEN GONE (the stale-image refusal); the AST
+structure census (the connector's 8 methods, the walk isinstance LINE
+order in BOTH arms: the wrapper branch first + the MLA-compressed
+class before every Full/Sliding classification, the engine builders
+module-level); py_compile clean over the whole kit; the import smoke
+(the kit module imports through the ENGINE path, the new symbols live)
++ the inherited registration/adapter chain + the r372 idx-dtype
+resolver + THE ITEMSIZE PROBE (the r393 law: the torch dtype-API
+assumption re-proven on THIS image before any boot rides it).
+CPU-only (no device dependency)."""
+import hashlib
+import pathlib
+import py_compile
+
+SP = pathlib.Path("/opt/venv/lib/python3.12/site-packages")
+ST = pathlib.Path("/tmp/p74st")
+
+# 1) the byte law: the staged file installed byte-identical (1 file)
+man = {}
+for ln in (ST / "overlay.md5").read_text(encoding="utf-8").splitlines():
+    md5, _, rel = ln.partition("  ")
+    man[rel.lstrip("*").strip()] = md5
+assert len(man) == 1, "manifest files {} != 1".format(len(man))
+for rel in sorted(man):
+    p = SP / rel
+    assert p.is_file(), "missing installed {}".format(rel)
+    got = hashlib.md5(p.read_bytes()).hexdigest()
+    assert got == man[rel], "{}: installed {} != staged {}".format(rel, got, man[rel])
+print("P74K_BYTES_OK 1 file installed byte-identical (the converged"
+      " lmcint/vllm_v1_adapter.py, md5 {})".format(got))
+
+# 2) the EIGHT inherited kit md5s (the r387-proven set -- the overlay
+#    is 1 file; a corrupted base refuses here)
+INHERITED = [
+    ("vllm_gaudi/xpu/patches/lmcache_hma_connector.py",
+     "8348b5bbf3d1ea1d318594d2e7740ccf"),
+    ("vllm_gaudi/xpu/patches/mamba_lmcache_glue.py",
+     "631473074ec3ac3a4e2ef5c3226f534e"),
+    ("vllm_gaudi/xpu/patches/mamba_hybrid_snap_glue.py",
+     "fcfd5db732ca318f8b24ff5a2f82e06c"),
+    ("vllm_gaudi/xpu/patches/lmc_mx_boot_gate.py",
+     "04408d2e12cbdd8587cac4633624b7bc"),
+    ("vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py",
+     "6ecc121ed92f56355948f7d9644552b7"),
+    ("vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py",
+     "51c89c6374d3e47d1fa37e1a73f63f7d"),
+    ("vllm_gaudi/xpu/patches/lmcint/__init__.py",
+     "1f3e97d33cc8c0875c68138ff44b2e4b"),
+    ("vllm_gaudi/xpu/patches/lmcint/utils.py",
+     "b5300ee017ce5e3c833b0d438372066b"),
+]
+for rel, want in INHERITED:
+    p = SP / rel
+    assert p.is_file(), "missing inherited kit file {}".format(rel)
+    got = hashlib.md5(p.read_bytes()).hexdigest()
+    assert got == want, "INHERITED KIT DRIFTED {}: {} != {}".format(rel, got, want)
+print("P74K_INHERITED_OK the 8 inherited kit files byte-identical to"
+      " the r387-proven set (the overlay is 1 file)")
+
+# 3) THE LIVE WIRING-FORM ASSERT: the converged set present in the
+#    INSTALLED module, the p74j-era stale forms GONE (byte-form keys,
+#    never bare tokens)
+KQF = SP / "vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py"
+text = KQF.read_text(encoding="utf-8")
+
+# (label, needle, expected_count)
+FORMS = [
+    ("r389 wrapper branch", "if isinstance(spec, UniformTypeKVCacheSpecs):", 1),
+    ("r389 idx third class", "isinstance(layer_spec, MLAAttentionSpec)", 1),
+    ("r389 compressed discriminator", 'getattr(layer_spec, "tokens_per_state", 1) > 1', 1),
+    ("r389 plain mamba chain", "elif isinstance(spec, MambaSpec):", 1),
+    ("r389 plain attn chain", "elif isinstance(spec, (FullAttentionSpec, SlidingWindowSpec)):", 1),
+    ("r390 connector", "class QSAIdxPageConnector(GPUConnectorInterface):", 1),
+    ("r390 idx engine builder", "def _init_qsa_idx_engine(", 1),
+    ("r390 dedicated engine name", 'engine_name = f"{ENGINE_NAME}-qsa_idx"', 1),
+    ("r390 register census", "QSA idx register: %d tensors (blocks=%d, ", 1),
+    ("r390 dtype override census", "QSA idx dtype override: row_bytes %d -> %d ", 1),
+    ("r390 pool census", "QSA idx engine CPU pool scaled %d GB -> %d GB (ratio=%s, ", 1),
+    ("r390 vacuity guard", "arc r390: QSA idx engine built but no idx tensors ", 1),
+    ("r390 retrieve equality", "QSA idx retrieve mismatch for req ", 1),
+    ("r393 itemsize guard", 'if not hasattr(_kv_dtype, "itemsize"):', 1),
+    ("r393 chunk-bytes itemsize", "_attn_chunk_bytes = int(_kv_dtype.itemsize)", 1),
+    ("r393 row-bytes itemsize", "row_bytes=int(_ihs * _idt.itemsize)", 1),
+    ("r396 walk-entry widening", 'len(getattr(kv_cache_config, "kv_cache_groups", [])) > 1', 1),
+    ("r396 walk gate", "if _walk_needed:", 1),
+    ("r396 per-group census append", "attn_groups.append(", 2),
+    ("r396 primary layer-names law", 'attn_groups[0]["layer_names"]', 2),
+    ("r396 chunk LCM raise", "chunk-shrink class", 1),
+    ("r396 chunk LCM modulo", 'config.chunk_size % int(_ag["block_size"]) != 0', 1),
+    ("r396 layerwise disable", "Multi-group attention models do not support", 1),
+    ("r396 census log", "LMCache multi-group attention:", 1),
+    ("r396 scheduler mirror", "_sched_kvh, _sched_hs = self._attn_primary_geom", 1),
+    ("r396 worker extras loop", "f\"{ENGINE_NAME}-attn{_xg['group_idx']}\"", 1),
+    ("r396 extra engine log", "LMCache attn extra engine built:", 1),
+    ("r396 per-group gate raise", "carries mixed per-layer ", 1),
+    ("r396 per-group gate bug text", "bug, not a model limitation", 1),
+    ("walk-less gate (historical, kept)", "boot with ARC_LMC=0 for this model.", 1),
+    ("r396 pure-attn register branch", "if self._attn_layer_names and self._mamba_group_idx is None:", 1),
+    ("r396 multi-group register log", "Multi-group register_kv_caches: %d primary attn ", 1),
+    ("r396 extras registration block", "self._attn_extra_kvcaches.append(_xkvs)", 1),
+    ("r396 extras registration log", "LMCache extra attn register:", 1),
+    ("r396 extras missing raise", "'s tensors missing from ", 1),
+    ("r396 generalized vacuity", "extra attention engines built but not all", 1),
+    ("r396 lag ax tuple", '"ax",', 1),
+    ("r396 flush extra_failed set", "extra_failed: set[str] = set()", 1),
+    ("r396 flush attn skip law", "or rid in extra_failed", 1),
+    ("r396 immediate extras flag", "_extra_imm_failed = False", 1),
+    ("r396 immediate consistency law", "Immediate extra attn store failed", 1),
+    ("r396 flush consistency law", "dropping its pending primary attn", 1),
+    ("r396 load extras retrieve", "x_ret = _xeng.retrieve(", 1),
+    ("r396 load extras slot slice", "slot_mapping=_xms[_xi].to(device)[", 1),
+    ("r396 load equality raise", "Extra attn retrieve mismatch", 1),
+    ("r396 extras served counter", "extras_served = 0", 1),
+    ("r396 instrument extras form", '"extras=%d tokens",', 1),
+    ("r396 r43 guard", "attn pool view permute is not contiguous", 1),
+    ("r396 r43 refusal law", "refusing to reshape a silent copy", 1),
+    ("r396 factory attn_bs resolve", "_attn_bs = attn_block_size if attn_block_size is not None else block_size", 1),
+    ("r396 factory extra mapping loop", "enumerate(request.attn_extra_slot_mappings)", 1),
+    ("r396 call-site attn_block_size", "attn_block_size=self._attn_block_size,", 4),
+    ("r396 call-site extra groups", "attn_extra_groups=(self._attn_extra_groups or None),", 4),
+    ("kept tensor element_size", "_tt.element_size() * self.width_elems != self.row_bytes", 1),
+    ("kept meas tensor element_size", "_meas_row = _meas_width * _i0.element_size()", 1),
+]
+for label, form, want in FORMS:
+    got = text.count(form)
+    assert got == want, "kit form {} count {} != {} ({!r})".format(label, got, want, form)
+GONE_FORMS = [
+    ("the p74j one-line load-event instrument",
+     'LMCache load event: req=%s attn=%d idx=%d tokens",'),
+    ("the p74j dtype element_size call (the r392 death)",
+     "_kv_dtype.element_size()"),
+    ("the p74j idt element_size call (the r393 latent twin)",
+     "_idt.element_size()"),
+]
+for label, form in GONE_FORMS:
+    got = text.count(form)
+    assert got == 0, ("STALE KIT FORM STILL PRESENT: {} count {} --"
+                     " this image would re-die the r392 class at the"
+                     " first fp8-KV register".format(label, got))
+print("P74K_KIT_FORM_OK the converged set lives in the installed kit"
+      " (58 forms at expected counts: the r389 wrapper-first walk, the"
+      " r390 third cache class, the r393 itemsize law, the r396"
+      " per-attention-group engines end-to-end; the 3 p74j-era stale"
+      " forms GONE)")
+
+# 4) THE AST STRUCTURE CENSUS: the connector's method census + the
+#    walk isinstance LINE order (BOTH arms) + the engine builders
+import ast
+
+tree = ast.parse(text)
+classes = {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}
+funcs = {n.name: n for n in tree.body
+         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+conn = classes.get("QSAIdxPageConnector")
+assert conn is not None, "QSAIdxPageConnector missing"
+methods = [m.name for m in conn.body
+           if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef))]
+assert methods == ["__init__", "get_shape", "initialize_kvcaches_ptr",
+                   "_block_ids", "from_gpu", "to_gpu",
+                   "batched_from_gpu", "batched_to_gpu"], \
+    "connector methods drifted: {}".format(methods)
+assert "_init_qsa_idx_engine" in funcs, "_init_qsa_idx_engine missing"
+assert "_init_lmcache_engine" in funcs, "_init_lmcache_engine missing"
+# _arc_attn_pool_view is a METHOD of the impl class (the r43 view
+# guard lives there), NOT a module-level function -- assert it on the
+# class body
+_impl_view = any(
+    isinstance(m, ast.FunctionDef) and m.name == "_arc_attn_pool_view"
+    for m in classes["LMCacheConnectorV1Impl"].body)
+assert _impl_view, "_arc_attn_pool_view missing from LMCacheConnectorV1Impl"
+init = None
+for m in classes["LMCacheConnectorV1Impl"].body:
+    if isinstance(m, ast.FunctionDef) and m.name == "__init__":
+        init = m
+        break
+assert init is not None, "LMCacheConnectorV1Impl.__init__ not found"
+
+tests = []
+for node in ast.walk(ast.Module(body=init.body, type_ignores=[])):
+    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+            and node.func.id == "isinstance" and node.args):
+        second = node.args[1]
+        if isinstance(second, ast.Name):
+            tests.append((node.lineno, second.id))
+        elif isinstance(second, ast.Tuple):
+            tests.extend((node.lineno, e.id) for e in second.elts
+                         if isinstance(e, ast.Name))
+tests.sort()
+watch = ("UniformTypeKVCacheSpecs", "MambaSpec", "MLAAttentionSpec",
+         "FullAttentionSpec", "SlidingWindowSpec")
+seq = [t for _, t in tests if t in watch]
+uni = [i for i, t in enumerate(seq) if t == "UniformTypeKVCacheSpecs"]
+mla = [i for i, t in enumerate(seq) if t == "MLAAttentionSpec"]
+full = [i for i, t in enumerate(seq) if t == "FullAttentionSpec"]
+assert uni and min(uni) < min(full), (
+    "walk isinstance LINE order wrong: {} (the wrapper branch must come"
+    " FIRST)".format(seq))
+assert min(mla) < min(full), (
+    "walk isinstance LINE order wrong: {} (the MLA-compressed class"
+    " must classify before every Full/Sliding classification -- the"
+    " subclass trap)".format(seq))
+assert "MambaSpec" in seq, "mamba classification vanished from the walk"
+print("P74K_AST_OK the connector's 8 methods + the module-level engine"
+      " builders + the walk isinstance LINE order ({}): the wrapper"
+      " branch FIRST, the MLA-compressed class before every"
+      " Full/Sliding classification".format(seq))
+
+# 5) py_compile the overlay + the whole kit tree
+py_compile.compile(str(KQF), doraise=True)
+kit_py = sorted((SP / "vllm_gaudi/xpu/patches/lmcint").glob("*.py"))
+assert len(kit_py) == 5, "lmcint .py count {} != 5".format(len(kit_py))
+for p in kit_py:
+    py_compile.compile(str(p), doraise=True)
+for rel, _ in INHERITED:
+    if rel.endswith(".py"):
+        py_compile.compile(str(SP / rel), doraise=True)
+print("P74K_PYCOMPILE_OK the converged kit + the whole lmcint tree +"
+      " the inherited patch files")
+
+# 6) the import smoke + the inherited chain re-proofs: the kit module
+#    imports through the ENGINE path with the symbols live, the
+#    registration + the adapter + the r372 idx-dtype resolver + THE
+#    ITEMSIZE PROBE (the r393 law, re-proven on THIS image)
+import os  # noqa: E402
+import torch  # noqa: E402
+# THE ITEMSSIZE PROBE: dtype-byte math rides .itemsize -- re-prove the
+# API assumption on THIS image's torch before any boot rides it (the
+# r393 lesson: py_compile passes code assuming a modern-torch API; the
+# first EXECUTION on the real wheel is what kills it)
+assert torch.uint8.itemsize == 1 and not callable(torch.uint8.itemsize)
+assert torch.bfloat16.itemsize == 2
+assert torch.float16.itemsize == 2
+assert torch.float32.itemsize == 4
+assert torch.float8_e4m3fn.itemsize == 1
+assert torch.float8_e5m2.itemsize == 1
+print("P74K_ITEMSIZE_OK the dtype itemsize INT attribute probe-proven"
+      " on THIS image (uint8=1 bfloat16=2 float16=2 float32=4"
+      " fp8_e4m3fn=1 fp8_e5m2=1, none callable)")
+import vllm_gaudi.models as m  # noqa: E402
+assert m._HPU_AVAILABLE is False, "expected no habana on the arc image"
+m.register_model()
+from vllm.model_executor.models.registry import ModelRegistry  # noqa: E402
+for name in ("Qwen4ExpForCausalLM", "Qwen4ExpForConditionalGeneration",
+             "Qwen4ExpMTP", "Qwen4MoeForConditionalGeneration"):
+    assert name in ModelRegistry.models, "unregistered: " + name
+print("P74K_REGISTRATION_OK 4 lazy paths live in ModelRegistry")
+from vllm.transformers_utils.config import _CONFIG_REGISTRY  # noqa: E402
+assert "qwen4_moe" in _CONFIG_REGISTRY, "adapter not applied"
+assert _CONFIG_REGISTRY["qwen4_moe"].model_type == "qwen4_moe"
+print("P74K_ADAPTER_OK qwen4_moe registered")
+import importlib  # noqa: E402
+from vllm_gaudi.xpu.patches.lmcache_hma_connector import (  # noqa: E402
+    _install_src_overrides,
+)
+# THE RESOLUTION-ORDER LAW (the r42/p45 circular-import lesson): the kit
+# NEVER imports bare -- the src-override finder installs FIRST (exactly
+# the boot order: the lmcache_connector hook runs _install ->
+# _install_src_overrides -> the vendored lmcache_integration package
+# execs the fork's light lmcint/__init__ instead of the stock one).
+# Importing through the ENGINE path proves the real boot chain works
+# with the converged kit.
+_install_src_overrides()
+kit = importlib.import_module(
+    "vllm.distributed.kv_transfer.kv_connector.v1."
+    "lmcache_integration.vllm_v1_adapter")
+assert hasattr(kit, "QSAIdxPageConnector"), "the r390 connector missing at import"
+assert hasattr(kit, "_init_qsa_idx_engine"), "the idx engine builder missing at import"
+assert hasattr(kit, "_init_lmcache_engine"), "the r396 engine builder missing at import"
+assert hasattr(kit.LMCacheConnectorV1Impl, "_arc_attn_pool_view"), \
+    "the r43 pool view missing from the impl class at import"
+print("P74K_IMPORT_OK the converged kit imports through the ENGINE path"
+      " (src-override finder first, the lmcint sources swapped in --"
+      " QSAIdxPageConnector + _init_qsa_idx_engine +"
+      " _init_lmcache_engine + _arc_attn_pool_view live)")
+from vllm_gaudi.xpu.qwen4.indexer_qsa import (  # noqa: E402
+    resolve_indexer_kv_dtype,
+)
+os.environ.pop("VLLM_QSA_INDEXER_KV_DTYPE", None)
+dt, srcv = resolve_indexer_kv_dtype()
+assert dt is torch.bfloat16 and srcv == "auto", \
+    "unset resolve {} {} != bfloat16/auto".format(dt, srcv)
+os.environ["VLLM_QSA_INDEXER_KV_DTYPE"] = "fp8"
+dt, srcv = resolve_indexer_kv_dtype()
+assert dt is torch.float8_e4m3fn and srcv == "fp8", \
+    "fp8 resolve {} {} != float8_e4m3fn/fp8".format(dt, srcv)
+os.environ.pop("VLLM_QSA_INDEXER_KV_DTYPE", None)
+print("P74K_IDXDTYPE_OK the r372 resolver still resolves (unset ->"
+      " bfloat16/auto; fp8 -> float8_e4m3fn)")
+print("P74K_IMAGE_ASSERTS_OK")
+ASSERT_EOF
+
+cat > "$CTX/Dockerfile" <<DOCKERFILE_EOF
+# SPDX-License-Identifier: Apache-2.0
+# Dockerfile.p74k (r397) -- the P7.7c CONVERGED-KIT CANDIDATE:
+# p74j + the 1-file lmcint kit overlay of the \${FORK_SHA} content
+# commit (PR #379, the r393 itemsize fix + the r396 gemma two-head-size
+# fix): r393 the dtype itemsize law (torch.dtype objects carry NO
+# element_size on torch 2.13.0+xpu -- the r392 cell-A death at the
+# first fp8-KV register; dtype-byte math uses .itemsize, the tensor
+# element_size calls stay BY DESIGN); r396 the arc p628 whole-pool
+# two-head-size boot refusal RETIRED per the owner all-models LMC
+# directive -- ONE LMCache ENGINE PER ATTENTION GROUP (the design
+# corrected per-identity -> per-GROUP from the banked wheel evidence:
+# gemma-4's equal-page-size assembly yields SIX plain-spec attention
+# groups, each with its OWN block table, identity uniform WITHIN a
+# group but REPEATING ACROSS groups; the FIRST group the primary =
+# the zmq lookup authority, the extras '{ENGINE_NAME}-attn{g}'), the
+# latent qwen4 64-vs-1152 slot-mapping defect fixed (the
+# attn_block_size factory param, None = the dense lane
+# byte-identical), THE r43 VIEW GUARD (reshape of a non-contiguous
+# permute silently COPIES), the chunk LCM law fail-loud at boot, the
+# walk entry widened to has_mamba_layers OR len(kv_cache_groups) > 1,
+# the p628 gate repurposed PER GROUP (walk-less lanes keep the
+# historical whole-pool gate verbatim), the flush order mamba -> idx
+# -> EXTRAS -> primary LAST with the consistency laws, the load
+# equality per extra + the load-event instrument extended to extras=,
+# the dense lane byte-preserved (the walk never runs, every new
+# consumer gated on the new bookkeeping being truthy). In-image
+# asserts: the overlay installed byte-identical; the 8 inherited kit
+# md5s (the r387-proven set); the 58 converged forms at expected
+# counts + the 3 p74j-era stale forms PROVEN GONE (the stale-image
+# refusal); the AST structure census (the connector's 8 methods, the
+# walk isinstance LINE order, the module-level engine builders);
+# py_compile over the whole kit; the import smoke + the
+# registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE
+# (the r393 law re-proven on THIS image). Serve vehicle UNCHANGED
+# (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate
+# (law 11).
+FROM vllm-arc:v0.30.0-b70-p74j
+
+ARG FORK_SHA=unknown
+ARG BUILT=unknown
+
+COPY vllm_gaudi /tmp/p74st/vllm_gaudi
+COPY overlay.md5 p74k_image_assert.py /tmp/p74st/
+
+RUN set -euxo pipefail; \\
+    SP=/opt/venv/lib/python3.12/site-packages; \\
+    cp /tmp/p74st/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py \\
+       \$SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py; \\
+    find \$SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true; \\
+    export LD_LIBRARY_PATH=/opt/venv/lib:\$SP/torch/lib; \\
+    /opt/venv/bin/python /tmp/p74st/p74k_image_assert.py; \\
+    { cat /etc/vllm-arc/IMAGE_MANIFEST; \\
+      echo "p74k=P7.7c CONVERGED-KIT CANDIDATE -- p74j + the 1-file lmcint kit overlay of the \${FORK_SHA} content commit (PR #379, the r393 itemsize fix + the r396 gemma two-head-size fix): r393 the dtype itemsize law (torch.dtype objects carry NO element_size on torch 2.13.0+xpu -- the r392 cell-A death at the first fp8-KV register under the r370-established champion fp8 main-KV posture; dtype-byte math uses .itemsize, the probe-proven INT attribute; the tensor element_size calls stay BY DESIGN); r396 the arc p628 whole-pool two-head-size boot refusal RETIRED per the owner all-models LMC directive -- ONE LMCache ENGINE PER ATTENTION GROUP (the design corrected per-identity -> per-GROUP from the banked wheel evidence: gemma-4's equal-page-size assembly yields SIX plain-spec attention groups via _get_kv_cache_groups_uniform_page_size, each with its OWN block table, identity uniform WITHIN a group but REPEATING ACROSS groups; the FIRST group the primary = the zmq lookup authority, the extras '{ENGINE_NAME}-attn{g}' with their own kv_shape/register/store/retrieve sets), the latent qwen4 64-vs-1152 slot-mapping defect fixed (the attn_block_size factory param carries the primary group's OWN spec block, None = the walk-less dense lane byte-identical), THE r43 VIEW GUARD (reshape of a non-contiguous permute silently COPIES -- a store would write the copy and never reach the pool; a padded page_size_padded pool or any layout drift refuses loudly at register), the chunk LCM law fail-loud at boot (chunk % every group's tokens_per_block == 0, the 440-vs-880 halving class cannot fire), the walk entry widened to has_mamba_layers OR len(kv_cache_groups) > 1 (multi-group pure-attention models ride the walk), the p628 gate repurposed PER GROUP (the two-head-size refusal text RETIRED; walk-less lanes keep the historical whole-pool gate verbatim), the flush order mamba -> idx -> EXTRAS -> primary LAST with the per-group consistency laws, the load equality per extra + the load-event instrument extended to extras=, the dense lane byte-preserved (the walk never runs, every new consumer gated on the new bookkeeping being truthy). In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 58 converged forms at expected counts + the 3 p74j-era stale forms PROVEN GONE (the stale-image refusal); the AST structure census; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on THIS image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11)."; \\
+      echo "p74k_fork_sha=\${FORK_SHA}"; \\
+      echo "p74k_built=\${BUILT}"; \\
+      echo "p74k_built_by=r397"; \\
+      echo "p74k_parent=p74j_fork_sha=$P74J_SHA"; \\
+      echo "p74k_grandparent=p74i_fork_sha=$P74I_SHA"; \\
+      echo "p74k_greatgrandparent=p74g_fork_sha=$P74G_SHA"; \\
+    } > /etc/vllm-arc/IMAGE_MANIFEST.p74k; \\
+    mv /etc/vllm-arc/IMAGE_MANIFEST.p74k /etc/vllm-arc/IMAGE_MANIFEST; \\
+    rm -rf /tmp/p74st; \\
+    tail -8 /etc/vllm-arc/IMAGE_MANIFEST
+DOCKERFILE_EOF
+
+BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+echo "=== [r397] building $IMG FORK_SHA=$FORK_SHA BUILT=$BUILT (docker build only -- W14 undisturbed) ==="
+docker build \
+  --build-arg FORK_SHA="$FORK_SHA" \
+  --build-arg BUILT="$BUILT" \
+  -t "$IMG" \
+  "$CTX"
+echo "R397_P74K_BUILT $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+docker run --rm --entrypoint /bin/bash "$IMG" -c \
+  'tail -7 /etc/vllm-arc/IMAGE_MANIFEST'
+docker run --rm --entrypoint /bin/bash "$IMG" -c \
+  'cat /etc/vllm-arc/IMAGE_MANIFEST' | grep -q "^p74k_fork_sha=$FORK_SHA\$" \
+  || { echo "R397_MANIFEST_FORK_SHA_MISMATCH"; exit 1; }
+docker run --rm --entrypoint /bin/bash "$IMG" -c \
+  'md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py' \
+  | grep -q "$NEW_KIT_MD5" \
+  || { echo "R397_INSTALLED_KIT_MD5_MISMATCH (want $NEW_KIT_MD5)"; exit 1; }
+echo "R397_IMAGE_OK $IMG p74k_fork_sha=$FORK_SHA (1 file verified installed, md5 $NEW_KIT_MD5: the r389 walk + the r390 third class + the r393 itemsize law + the r396 per-attention-group engines end-to-end, the 3 p74j-era stale forms GONE, the 8 inherited kit files byte-identical, the itemsize probe green on this image)"
+echo "R397_DONE $(date -u +%Y-%m-%dT%H:%M:%SZ) -- P7.7c converged-kit candidate cut; NEXT: the r394 qwen4 re-leg (a separate leg -- the churn-cell gate [pass 1 store -> CHURN until native-GPU-prefix eviction -> pass 2 local hit 0, external full, THE LOAD FIRES] + the NEW mixed-source arm + the LCM assertion + the four re-derived census forms 11/31/11 + the STORES1 guard + the acceptance windows in the r383 band) on the champion env posture unchanged, then the dense qwen3.8 churn-cell load proof, then the NEW gemma LMC leg (first-ever ARC_LMC=1 boot under the fixed kit + the gemma skin law)"

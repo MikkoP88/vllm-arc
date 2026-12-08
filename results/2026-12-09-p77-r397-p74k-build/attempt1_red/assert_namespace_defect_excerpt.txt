@@ -1,0 +1,32 @@
+# attempt1_red/assert_namespace_defect_excerpt.txt -- the CAPTURED
+# EXCERPT of build attempt 1's in-image assert death (2026-12-08
+# 22:33:43Z -- 22:34Z rig UTC). NOT the full log: the attempt-2
+# relaunch used the standard r391 launch form (nohup setsid bash ...
+# > /root/build/p74k_r397_build.log 2>&1 &) whose `>` redirect
+# CLOBBERS the prior log -- the same form every prior p74 build used
+# (the r391 precedent: the multi-attempt story lives in the VERDICT,
+# the FINAL log is banked). These are the byte-exact lines captured
+# from the rig log BEFORE the relaunch (the grep of lines 43-52):
+#
+# THE DEFECT: the attempt-1 in-image assert checked
+# `assert "_arc_attn_pool_view" in funcs` -- at MODULE level. The
+# symbol is a METHOD of LMCacheConnectorV1Impl (kit line 2540), not a
+# module-level function: the namespace was asserted without local
+# verification. The first THREE assert sections were already GREEN
+# (BYTES/INHERITED/KIT_FORM) -- the overlay + the 58 forms were proven
+# on the installed bytes before the census died, so the kit bytes were
+# never in question; the defect was in MY generated gate, not in the
+# kit. Located -> fixed (the AST census re-pointed at the impl class
+# body + the import-smoke hasattr re-pointed at
+# kit.LMCacheConnectorV1Impl) -> proven locally BEFORE the relaunch
+# (the extracted assert's sections 1-5 dry-run executed against the
+# real kit bytes, GREEN) -> attempt 2 GREEN end-to-end.
+#8 0.254 + /opt/venv/bin/python /tmp/p74st/p74k_image_assert.py
+#8 0.355 Traceback (most recent call last):
+#8 0.355   File "/tmp/p74st/p74k_image_assert.py", line 171, in <module>
+#8 0.355 P74K_BYTES_OK 1 file installed byte-identical (the converged lmcint/vllm_v1_adapter.py, md5 df6127f9fc6c9fea6673ed98b0cdbf9c)
+#8 0.355 P74K_INHERITED_OK the 8 inherited kit files byte-identical to the r387-proven set (the overlay is 1 file)
+#8 0.355 P74K_KIT_FORM_OK the converged set lives in the installed kit (58 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end; the 3 p74j-era stale forms GONE)
+#8 0.355     assert "_arc_attn_pool_view" in funcs, "_arc_attn_pool_view missing"
+#8 0.355 AssertionError: _arc_attn_pool_view missing
+#8 ERROR: process "/bin/bash -o pipefail -c set -euxo pipefail; ... /opt/venv/bin/python /tmp/p74st/p74k_image_assert.py; ..." did not complete successfully: exit code: 1
