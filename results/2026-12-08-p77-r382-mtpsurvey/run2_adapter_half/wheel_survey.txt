@@ -1,0 +1,201 @@
+R382_WHEEL_START
+INFO 12-08 05:04:33 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 05:04:33 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-08 05:04:33 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-08 05:04:33 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+R382_VLLM_FILE /opt/venv/lib/python3.12/site-packages/vllm/__init__.py
+R382_VLLM_VERSION 0.30.0
+INFO 12-08 05:04:42 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-08 05:04:42 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+R382_SPEC_HAS_INDEX_SHARE True
+R382_ADAPTER_APPLIED
+R382_FAIL build ValidationError 1 validation error for ModelConfig
+  Value error, Model architectures ['Qwen4MoeForConditionalGeneration'] are not supported for now. Supported architectures: dict_keys(['AfmoeForCausalLM', 'ApertusForCausalLM', 'ArceeForCausalLM', 'AXK1ForCausalLM', 'BailingMoeForCausalLM', 'BailingMoeV2ForCausalLM
+R382_FAIL build_plain ValidationError 1 validation error for ModelConfig
+  Value error, Model architectures ['Qwen4MoeForConditionalGeneration'] are not supported for now. Supported architectures: dict_keys(['AfmoeForCausalLM', 'ApertusForCausalLM', 'ArceeForCausalLM', 'AXK1ForCausalLM', 'BailingMoeForCausalLM', 'BailingMoeV2ForCausalLM
+R382_SPEC_SRC_LINES 1967
+R382_SPEC_SRC_MTP_HITS 183
+R382_SPEC_SRC 37 MTPModelTypes = Literal[
+R382_SPEC_SRC 38     "deepseek_mtp",
+R382_SPEC_SRC 39     "dots3_note_mtp",
+R382_SPEC_SRC 40     "mimo_mtp",
+R382_SPEC_SRC 41     "mimo_v2_mtp",
+R382_SPEC_SRC 42     "glm4_moe_mtp",
+R382_SPEC_SRC 43     "glm4_moe_lite_mtp",
+R382_SPEC_SRC 44     "glm_ocr_mtp",
+R382_SPEC_SRC 45     "ernie_mtp",
+R382_SPEC_SRC 46     "nemotron_h_mtp",
+R382_SPEC_SRC 47     "exaone_moe_mtp",
+R382_SPEC_SRC 48     "exaone4_5_mtp",
+R382_SPEC_SRC 49     "qwen3_next_mtp",
+R382_SPEC_SRC 50     "qwen4_exp_mtp",
+R382_SPEC_SRC 51     "qwen3_5_mtp",
+R382_SPEC_SRC 52     "longcat_flash_mtp",
+R382_SPEC_SRC 53     "bailing_hybrid_v3_mtp",
+R382_SPEC_SRC 54     "minimax_m3_mtp",
+R382_SPEC_SRC 55     "bailing_hybrid_mtp",
+R382_SPEC_SRC 56     "mtp",
+R382_SPEC_SRC 57     "kimi_k3_mtp",
+R382_SPEC_SRC 58     "pangu_ultra_moe_mtp",
+R382_SPEC_SRC 59     "step3p5_mtp",
+R382_SPEC_SRC 60     "hy_v3_mtp",
+R382_SPEC_SRC 61     "hy_v4_mtp",
+R382_SPEC_SRC 62     "gemma4_mtp",
+R382_SPEC_SRC 63     "inkling_mtp",
+R382_SPEC_SRC 64     "glm5_next_mtp",
+R382_SPEC_SRC 70     "eagle", "eagle3", "extract_hidden_states", MTPModelTypes, DFlashModelTypes
+R382_SPEC_SRC 430     index_share_for_mtp_iteration: bool | None = None
+R382_SPEC_SRC 431     """Override whether MTP iterations reuse the first step's sparse indices.
+R382_SPEC_SRC 635         if self.method == "mtp" and self.draft_model_config is not None:
+R382_SPEC_SRC 639                     "index_share_for_mtp_iteration",
+R382_SPEC_SRC 650         use_v32_mtp = hf_config.model_type in ("deepseek_v32", "glm_moe_dsa")
+R382_SPEC_SRC 653             mtp_layer_types = getattr(hf_config, "mtp_layer_types", None)
+R382_SPEC_SRC 654             if mtp_layer_types is None:
+R382_SPEC_SRC 655                 mtp_layer_types = ["sliding_attention"] * n_predict
+R382_SPEC_SRC 656             if len(mtp_layer_types) != n_predict:
+R382_SPEC_SRC 658                     "mtp_layer_types must have one entry per MTP layer: "
+R382_SPEC_SRC 659                     f"got {len(mtp_layer_types)} for {n_predict} layers"
+R382_SPEC_SRC 661             hf_config.layer_types = [*hf_config.layer_types, *mtp_layer_types]
+R382_SPEC_SRC 662             hf_config.model_type = "dots3_note_mtp"
+R382_SPEC_SRC 664                 {"n_predict": n_predict, "architectures": ["Dots3NoteMTPModel"]}
+R382_SPEC_SRC 671             hf_config.model_type = "deepseek_mtp"
+R382_SPEC_SRC 672         if hf_config.model_type == "deepseek_mtp":
+R382_SPEC_SRC 678                         "DeepseekV32MTPModel" if use_v32_mtp else "DeepSeekMTPModel"
+R382_SPEC_SRC 683             # V4.1 has no classic-MTP draft: its checkpoints ship DSpark stages
+R382_SPEC_SRC 684             # under ``mtp.*``, so only V4 gets an MTP architecture here. The
+R382_SPEC_SRC 686             # ``n_predict``; ``method="mtp"`` on V4.1 is rejected below.
+R382_SPEC_SRC 688             hf_config.model_type = "deepseek_mtp"
+R382_SPEC_SRC 692                 overrides["architectures"] = ["DeepSeekV4MTPModel"]
+R382_SPEC_SRC 695             hf_config.model_type = "pangu_ultra_moe_mtp"
+R382_SPEC_SRC 696         if hf_config.model_type == "pangu_ultra_moe_mtp":
+R382_SPEC_SRC 699                 {"n_predict": n_predict, "architectures": ["OpenPanguMTPModel"]}
+R382_SPEC_SRC 703             # Kimi-K3 keeps the text-model fields (incl. the MTP layer count)
+R382_SPEC_SRC 707             hf_config.model_type = "kimi_k3_mtp"
+R382_SPEC_SRC 709                 {"n_predict": n_predict, "architectures": ["KimiK3MTPModel"]}
+R382_SPEC_SRC 713             hf_config.model_type = "mimo_mtp"
+R382_SPEC_SRC 719                     "architectures": ["MiMoMTPModel"],
+R382_SPEC_SRC 727             from vllm.model_executor.models.mimo_v2_mtp import (
+R382_SPEC_SRC 728                 _MIMO_V2_PRO_NUM_MTP_LAYERS,
+R382_SPEC_SRC 731             mtp_arch_maps = {
+R382_SPEC_SRC 732                 "MiMoV2ForCausalLM": "MiMoV2MTPModel",
+R382_SPEC_SRC 733                 "MiMoV2OmniForCausalLM": "MiMoV2OmniMTPModel",
+R382_SPEC_SRC 736             hf_config.model_type = "mimo_v2_mtp"
+R382_SPEC_SRC 737             # vLLM currently supports only the first MiMo-V2 MTP layer.
+R382_SPEC_SRC 738             n_predict = _MIMO_V2_PRO_NUM_MTP_LAYERS
+R382_SPEC_SRC 744                     "architectures": [mtp_arch_maps[arch]],
+R382_SPEC_SRC 749             from vllm.model_executor.models.mimo_v2_mtp import (
+R382_SPEC_SRC 750                 _MIMO_V2_FLASH_NUM_MTP_LAYERS,
+R382_SPEC_SRC 753             hf_config.model_type = "mimo_v2_mtp"
+R382_SPEC_SRC 754             # vLLM currently supports only the first MiMo-V2 MTP layer.
+R382_SPEC_SRC 755             n_predict = _MIMO_V2_FLASH_NUM_MTP_LAYERS
+R382_SPEC_SRC 761                     "architectures": ["MiMoV2MTPModel"],
+R382_SPEC_SRC 766             hf_config.model_type = "glm4_moe_mtp"
+R382_SPEC_SRC 771                     "architectures": ["Glm4MoeMTPModel"],
+R382_SPEC_SRC 776             hf_config.model_type = "glm4_moe_lite_mtp"
+R382_SPEC_SRC 782                     "architectures": ["Glm4MoeLiteMTPModel"],
+R382_SPEC_SRC 787             hf_config.model_type = "glm_ocr_mtp"
+R382_SPEC_SRC 793                     "architectures": ["GlmOcrMTPModel"],
+R382_SPEC_SRC 798             hf_config.model_type = "ernie_mtp"
+R382_SPEC_SRC 799         if hf_config.model_type == "ernie_mtp":
+R382_SPEC_SRC 802                 {"n_predict": n_predict, "architectures": ["ErnieMTPModel"]}
+R382_SPEC_SRC 809             # Promote VLM's text_config so MTP detection below fires correctly
+R382_SPEC_SRC 817             # Check if this is an MTP variant
+R382_SPEC_SRC 818             hf_config.model_type = "nemotron_h_mtp"
+R382_SPEC_SRC 819         if hf_config.model_type == "nemotron_h_mtp":
+R382_SPEC_SRC 822                 {"n_predict": n_predict, "architectures": ["NemotronHMTPModel"]}
+R382_SPEC_SRC 826             hf_config.model_type = "qwen3_next_mtp"
+R382_SPEC_SRC 827         if hf_config.model_type == "qwen3_next_mtp":
+R382_SPEC_SRC 830                 {"n_predict": n_predict, "architectures": ["Qwen3NextMTP"]}
+R382_SPEC_SRC 833             hf_config.model_type = "qwen4_exp_mtp"
+R382_SPEC_SRC 834         if hf_config.model_type == "qwen4_exp_mtp":
+R382_SPEC_SRC 838                 "mtp_num_hidden_layers",
+R382_SPEC_SRC 841             share_mtp_indices = getattr(
+R382_SPEC_SRC 842                 text_config, "index_share_for_mtp_iteration", False
+R382_SPEC_SRC 846                     # hc_count is the HC stream multiplier for Qwen MTP feedback.
+R382_SPEC_SRC 849                     "architectures": ["Qwen4ExpMTP"],
+R382_SPEC_SRC 850                     "index_share_for_mtp_iteration": share_mtp_indices,
+R382_SPEC_SRC 867             hf_config.model_type = "bailing_hybrid_v3_mtp"
+R382_SPEC_SRC 872             hf_config.model_type = "bailing_hybrid_mtp"
+R382_SPEC_SRC 873         if hf_config.model_type == "bailing_hybrid_mtp":
+R382_SPEC_SRC 878                     "architectures": ["BailingMoeV25MTPModel"],
+R382_SPEC_SRC 881         if hf_config.model_type == "bailing_hybrid_v3_mtp":
+R382_SPEC_SRC 886                     "architectures": ["BailingMoeV3MTPModel"],
+R382_SPEC_SRC 891             hf_config.model_type = "exaone_moe_mtp"
+R382_SPEC_SRC 892         if hf_config.model_type == "exaone_moe_mtp":
+R382_SPEC_SRC 895                 {"n_predict": n_predict, "architectures": ["ExaoneMoeMTP"]}
+R382_SPEC_SRC 898             hf_config.model_type = "exaone4_5_mtp"
+R382_SPEC_SRC 899         if hf_config.model_type == "exaone4_5_mtp":
+R382_SPEC_SRC 902                 {"n_predict": n_predict, "architectures": ["Exaone4_5_MTP"]}
+R382_SPEC_SRC 912             # same `mtp_num_hidden_layers` field as the multimodal ones.
+R382_SPEC_SRC 914             hf_config.model_type = "qwen3_5_mtp"
+R382_SPEC_SRC 915             n_predict = getattr(hf_config, "mtp_num_hidden_layers", None)
+R382_SPEC_SRC 918                 n_predict = getattr(text_config, "mtp_num_hidden_layers", None)
+R382_SPEC_SRC 922                     "architectures": ["Qwen3_5MoeMTP" if is_moe else "Qwen3_5MTP"],
+R382_SPEC_SRC 934                 text_config.num_experts = text_config.mtp_num_experts
+R382_SPEC_SRC 935                 text_config.num_experts_per_tok = text_config.mtp_num_experts_per_tok
+R382_SPEC_SRC 936             hf_config.model_type = "qwen3_5_mtp"
+R382_SPEC_SRC 937             n_predict = getattr(text_config, "mtp_num_hidden_layers", None)
+R382_SPEC_SRC 939                 "InternS2MobiusMTP"
+R382_SPEC_SRC 941                 else ("Qwen3_5MoeMTP" if is_moe else "Qwen3_5MTP")
+R382_SPEC_SRC 950             hf_config.model_type = "longcat_flash_mtp"
+R382_SPEC_SRC 953                 {"n_predict": n_predict, "architectures": ["LongCatFlashMTPModel"]}
+R382_SPEC_SRC 966             hf_config.model_type = "step3p5_mtp"
+R382_SPEC_SRC 968             hf_config.update({"n_predict": n_predict, "architectures": ["Step3p5MTP"]})
+R382_SPEC_SRC 974             hf_config.model_type = "hy_v3_mtp"
+R382_SPEC_SRC 977                 {"n_predict": n_predict, "architectures": ["HYV3MTPModel"]}
+R382_SPEC_SRC 981             hf_config.model_type = "hy_v4_mtp"
+R382_SPEC_SRC 984                 {"n_predict": n_predict, "architectures": ["HYV4MTPModel"]}
+R382_SPEC_SRC 988             mtp_config = getattr(hf_config, "mtp_config", None) or {}
+R382_SPEC_SRC 990             checkpoint_depths = mtp_config.get("num_nextn_predict_layers", 0)
+R382_SPEC_SRC 992                 raise ValueError("The Inkling checkpoint does not contain MTP weights")
+R382_SPEC_SRC 993             hf_config.model_type = "inkling_mtp"
+R382_SPEC_SRC 998                     "chain_hidden_post_norm": mtp_config.get(
+R382_SPEC_SRC 1001                     "local_layer_ids": mtp_config.get("local_layer_ids", []),
+R382_SPEC_SRC 1002                     "architectures": ["InklingMTPModel"],
+R382_SPEC_SRC 1007             hf_config.model_type = "gemma4_mtp"
+R382_SPEC_SRC 1015             hf_config.update({"n_predict": 1, "architectures": ["Gemma4MTPModel"]})
+R382_SPEC_SRC 1021             # MTP modules live on the language model of this VL checkpoint, so
+R382_SPEC_SRC 1022             # promote text_config before rewriting it into an MTP config.
+R382_SPEC_SRC 1030             hf_config.model_type = "minimax_m3_mtp"
+R382_SPEC_SRC 1031             n_predict = getattr(hf_config, "num_mtp_modules", 1)
+R382_SPEC_SRC 1033                 {"n_predict": n_predict, "architectures": ["MiniMaxM3MTP"]}
+R382_SPEC_SRC 1036             hf_config.model_type == "minimax_m3_mtp"
+R382_SPEC_SRC 1037             or initial_architecture == "MiniMaxM3MTP"
+R382_SPEC_SRC 1039             # Standalone MTP checkpoints already use a flat MTP config with no
+R382_SPEC_SRC 1041             # architecture and derive n_predict from num_mtp_modules.
+R382_SPEC_SRC 1042             n_predict = getattr(hf_config, "num_mtp_modules", 1)
+R382_SPEC_SRC 1044                 {"n_predict": n_predict, "architectures": ["MiniMaxM3MTP"]}
+R382_SPEC_SRC 1047             hf_config.model_type = "glm5_next_mtp"
+R382_SPEC_SRC 1050                 {"n_predict": n_predict, "architectures": ["Glm5NextMTPModel"]}
+R382_SPEC_SRC 1121         if self.method in get_args(MTPModelTypes) and self.method != "mtp":
+R382_SPEC_SRC 1123                 "method `%s` is deprecated and replaced with mtp.", self.method
+R382_SPEC_SRC 1125             self.method = "mtp"
+R382_SPEC_SRC 1128             if self.method == "mtp":
+R382_SPEC_SRC 1130                     raise ValueError("target_model_config must be present for mtp")
+R382_SPEC_SRC 1341                     MTPModelTypes
+R382_SPEC_SRC 1343                     self.method = "mtp"
+R382_SPEC_SRC 1350                             "DeepSeek V4.1 has no classic-MTP draft: its "
+R382_SPEC_SRC 1351                             "checkpoints ship DSpark stages under mtp.* "
+R382_SPEC_SRC 1354                             "speculative method 'dspark' instead of 'mtp'."
+R382_SPEC_SRC 1359                         not in ("step3p5_mtp", "inkling_mtp")
+R382_SPEC_SRC 1363                             "multiple times of forward on same MTP layer"
+R382_SPEC_SRC 1433                         # MTP stages (3), but one DSpark round drafts
+R382_SPEC_SRC 1482                         # Ensure divisibility for MTP module reuse.
+R382_SPEC_SRC 1555         if self.index_share_for_mtp_iteration is not None:
+R382_SPEC_SRC 1556             if self.method != "mtp" or self.draft_model_config is None:
+R382_SPEC_SRC 1558                     "index_share_for_mtp_iteration is only supported with method='mtp'"
+R382_SPEC_SRC 1560             self.draft_model_config.hf_config.index_share_for_mtp_iteration = (
+R382_SPEC_SRC 1561                 self.index_share_for_mtp_iteration
+R382_SPEC_SRC 1866         MTP                  mtp           No       0
+R382_SPEC_SRC 1893     def use_gemma4_mtp(self) -> bool:
+R382_SPEC_SRC 1895             self.method == "mtp"
+R382_SPEC_SRC 1898             == "gemma4_mtp"
+R382_SPEC_SRC 1901     def use_step3p5_mtp(self) -> bool:
+R382_SPEC_SRC 1903             self.method == "mtp"
+R382_SPEC_SRC 1906             == "step3p5_mtp"
+R382_SPEC_SRC 1913         return self.method in ("eagle", "eagle3", "mtp", "dflash", "dspark")
+R382_SPEC_SRC 1944     def use_multi_module_mtp(self) -> bool:
+R382_SPEC_SRC 1945         if self.method != "mtp" or self.draft_model_config is None:
+R382_SPEC_SRC 1947         num_mtp_layers = getattr(
+R382_SPEC_SRC 1950         return min(num_mtp_layers, self.num_speculative_tokens) > 1
+R382_WHEEL_DONE

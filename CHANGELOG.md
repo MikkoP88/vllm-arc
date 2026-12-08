@@ -12,6 +12,47 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.7 r382 — the MTP k=3 PRE-LEG SURVEY GREEN at run 4 (the honest four-run instrument convergence, every run preserved verbatim): ALL FOUR design questions answered from recorded values BEFORE any serve spend, a pure read-only leg (NO GPU, NO serve, W14 untouched) on the UNCHANGED p74i image + the staged FP8 checkpoint — the recipe's `index_share_for_mtp_iteration` field PRESENT in the pinned wheel (speculative.py:430 + the live pydantic census True + the exact recipe command shape CONSTRUCTS at tp=2 with `R382_SPEC_BUILT_OK`), the draft architecture resolves to `['Qwen4ExpMTP']` = EXACTLY this fork's own registered class (the chain proven live: checkpoint `qwen4_moe` → the fork's config adapter → `qwen4_exp` (`R382_TARGET_MODEL_TYPE` recorded) → the wheel's mtp branch :832-850 → `qwen4_exp_mtp` + `architectures ["Qwen4ExpMTP"]` with n_predict from mtp_num_hidden_layers=1, share_mtp_indices, hc_mult from hc_count), the draft weights ALL PRESENT in the checkpoint (1565 mtp tensors = the 1-layer draft, the family arithmetic closing exactly 1541 mlp + 9 self_attn + 4+4 HC + 7 mtp-level; the experts checkpoint BLOCK-FP8 — 768 = 256 experts x 3 projections of F32 [4,16]/[16,4] [128,128] scales — the non-expert draft modules BF16 via exactly the 20 mtp modules_to_not_convert entries of the 809; no shared_head tensors, lm_head BF16 [248320, 2048] + tie False — the draft head loads from the main lm_head), the wheel's own mtp-resolution source banked (the 1966-line speculative.py capture, the 28-entry MTPModelTypes list with `qwen4_exp_mtp` at :50, the :635-639 draft-cache-hash factor meaning the graph/compile cache keys on index_share) (r382) (2026-12-08)
+
+- **the four-run convergence, honestly recorded** — run 1
+  (`run1_instrument_miss/`, LEG_RC=1): the composite-config placement (the
+  mtp block lives under `text_config`, NOT top level — `R382_CFG_TOP_MTP
+  {}` vs the recorded TC block) + the `mtp.layers.<idx>` naming miss; run 2
+  (`run2_adapter_half/`): the config-adapter HALF alone died at the
+  architecture check — `['Qwen4MoeForConditionalGeneration']` not
+  supported — the probe needs the FULL plugin chain a serve process
+  runs; run 3 (`run3_register_model/`): `register_model()` applied,
+  ModelConfig constructs, the ParallelConfig `tp_size` →
+  `tensor_parallel_size` field-rename miss (the vllm-0.30 rename class,
+  verified from the wheel's own parallel.py:124); run 4 GREEN with zero
+  FAIL lines (`R382_SURVEY_DONE 2026-12-08T05:08:34Z`, LEG_RC=0). Every
+  iteration's artifacts preserved verbatim in the bank (the r377a/r380
+  honest-run convention); every discovered value RECORDED never pre-judged
+  (the discovery-census law: a research rung gates its instruments, not
+  its findings).
+- **the P7.7 serve-leg design DERIVED from the recorded values** — the
+  recipe command is lawful as-is (`--speculative-config
+  '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'`,
+  zero fork edits: the wheel builds it live); the draft loads through the
+  fork's in-tree `Qwen4ExpMTP` (vllm_gaudi/xpu/qwen4/mtp.py, registered by
+  `register_model()`) with NO staging leg — every draft tensor is in
+  the FP8 checkpoint, experts block-fp8, non-experts bf16; the champion
+  env posture composes unchanged (the r370-established fp8 main-KV + the
+  r372-established fp8 idx + the PLE tier + `mamba_cache_mode: 'align'`
+  — the donor mtp.py constraint, already the champion value) and the
+  draft-cache-hash factor means the XPU-graph law needs its own leg after
+  the eager face; the W13 draft-quant axis stays a MEASURED decision
+  (acceptance the arbiter, the k-precision law — the dense lane's
+  e2m1-K caveat does not transfer).
+- **hygiene** — the bank born-CLEAN (zero host addresses across all
+  files: no serve logs, the mq_connect_ip class cannot arise, no
+  redaction pass owed); W14 untouched (health-200 with the
+  qwen3.8-flashnext identity before the leg and at close-out); the
+  tarball md5 verified both sides in SEPARATE ssh calls; the two as-run
+  tools banked byte-identical (the r380 convention); banked
+  `results/2026-12-08-p77-r382-mtpsurvey/` (the 34-file bank + the
+  4-run record + SHA256SUMS).
+
 ## P7.6b D3 — the online mxfp8 leg GREEN (a single run under the r380-proven posture law): the tail-NAME mechanism CONFIRMED from the recorded boot line ("from moe: mxfp8" — kMxfp8Dynamic HAS the QUANT_KEY_NAMES name, unlike r380's str()-fallback kMxfp4Static render), pool 541,065 = the finding-7c NOT-a-byte-win record MEASURED (-33,554 = -5.8% vs the champion — the lane's value format fidelity + the parity claim), cell B 574,619 EXACTLY the SEVENTH consecutive, THE ONLINE-QUANT PARITY MENU COMPLETE (fp8 live / mxfp4 r380 / mxfp8 r381 / mxk8v4 KV-only closed-by-finding / nvfp4 CLOSED) (r381) (2026-12-08)
 
 - **a SINGLE-RUN leg under the proven law** — the posture
