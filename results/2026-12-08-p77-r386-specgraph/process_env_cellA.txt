@@ -1,0 +1,11 @@
+== pid 13 comm=vllm
+VLLM_PLE_CACHE_GB=15
+VLLM_QSA_INDEXER_KV_DTYPE=fp8
+IEXP_QSA_FUSED_TOPK=1
+VLLM_XPU_ENABLE_XPU_GRAPH=1
+IEXP_W13B=1
+== pid 707 comm=VLLM::EngineCor
+== pid 2215 comm=
+bash: line 1: /proc/2215/environ: No such file or directory
+== pid 2216 comm=
+bash: line 1: /proc/2216/environ: No such file or directory

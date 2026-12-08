@@ -591,6 +591,7 @@ results/2026-12-08-p77-r382-mtpsurvey|26ada1a36878cf9cdedb9fe2d8cbab797a41ed1806
 results/2026-12-08-p77-r383-mtpk3-green|9d6e4361022b86892a7dcff00834b92923529beebb6c6f4a2f177868c36d9106|1
 results/2026-12-08-p77-r384-accept-analysis|70f7d6f9b9a19affd13a5f3b59ead0f65a76f8a3efacfbdab348bc4b9aba504f|1
 results/2026-12-08-p77-r385-graphsurvey|10299ae5e0c0b8cae47f16ddb89016d4d900d88a4d95e820b7d02c21f569abe7|1
+results/2026-12-08-p77-r386-specgraph|c47dc06eadea3d7d9f10e0cc8b67007ab6c3728db8585314632464dba15434aa|1
 """
 
 PRE_CONVENTION = """
@@ -1285,6 +1286,7 @@ results/REDACTION-2026-12-07-p76f.md|a100f3640a7554050d6c4f97dec2f0004e0902b7866
 results/REDACTION-2026-12-07-p76g.md|e09c718fd62937255e12dfae8b066837af8d6fcc10843a18634d11c15d9fc366
 results/REDACTION-2026-12-08-p76b-r381.md|03898c6a00b9428492d283fa4f68578ee9446cbdbdfb54a58bf2bb075f0209bf
 results/REDACTION-2026-12-08-p77-r383.md|1c557b616d2ce6727ef51960e48f92ec971ffd3903ed3a17afd983ccad4643a8
+results/REDACTION-2026-12-08-p77-r386.md|4b258f1646ef3de4fc02ec4329a5a4ee0fb7062fb6c7e805741e72e36e8d5d9f
 """
 
 # r350: the unpinned pre-convention non-VERDICT working dirs (the C
