@@ -1,0 +1,12 @@
+== LMC A/B (cell A: +ARC_LMC=1 vs cell B: the r386 cell-A posture verbatim), 3 prompts ==
+0a1,3
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+> PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+> PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+COMPARE: DIVERGED (the LMC-on vs LMC-off divergence record; identity is never a gate; the P7.8 faces measure quality)
+kv_tokens cellA(LMC)=316888 cellB(LMC-off)=323205
+ab_pool_delta=-6317 tokens (cell A minus cell B -- THE LMC MEMORY COST, capture point 5: the mamba_pool_ratio 2 + the connector's GPU-side footprint at the champion posture)
+acceptance cellA: PARSE lines=0 mean_len=NA rates_n=0 accepted=NA drafted=NA avg_pct=NA pos1=NA
+acceptance cellB: PARSE lines=2 mean_len=2.56 rates_n=3 accepted=112 drafted=216 avg_pct=51.9 pos1=0.8470
+register census: cellA=Hybrid register_kv_caches: 10 attn tensors x0 + LMCache hybrid mode: attn layers=10 mamba layers=30 x0 / cellB register lines=0
+warm-rehit: see leg.log + /root/build/p77_r388_lmcserve/probe_warm.out + /root/build/p77_r388_lmcserve/lmc_hit_lines.txt (the as-run gate record)

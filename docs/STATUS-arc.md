@@ -1175,6 +1175,94 @@ then the multimodal + compile-lane rungs, then P7.8 (the faces
 battery), P7.9 cert (the WIDENED all-models precondition), P7.10 the
 docs-currency final phase (the LAST phase).
 
+**P7.7 r388 — the P7.7b LMCache serve leg run 1 HONEST RED (GATE_FAIL
+16 true + 1 false) — THE FIRST-EVER qwen4 LMCache boot attempted, and
+THE DISCOVERY: the kit's group-classification walk is wrapper-blind**
+(`results/2026-12-08-p77-r388-lmc-red/`, 2026-12-08): the honest
+record held (no gate fudged) — cell A (the champion env (the
+r370-established fp8 main-KV + the r372-established fp8 idx) + the
+r383 spec flags + IEXP_W13B=1 + the r386 graph posture + ARC_LMC=1,
+ZERO serve delta — the knob is the base script's own) composed every
+posture line, the connector BUILT and INITIALIZED (the `LMCache
+initialized for role` banner x2, `engine_id='arc-p40'`,
+`kv_buffer_size=1e9` on xpu, the `mamba_pool_ratio 2` consumed), the
+pool line **316,888 tokens printed BEFORE the walk death** — **THE LMC
+MEMORY COST MEASURED: −6,317 tokens vs the LMC-off control** — then
+BOTH TP workers died ~3 min in at the fork kit's own fail-loud p628
+gate: `ValueError: arc p628: ... uniform per-layer KV row width ...
+got [128, 140, 512, 196608, 573440]` (`lmcint/vllm_v1_adapter.py:1869`).
+Cell B GREEN end-to-end (the LMC-off control): pool 323,205 EXACTLY
+the r386 record; acceptance [mean 2.56, accepted 112/216, pos1 0.8470]
+— the r384 determinism record on a THIRD separate boot; banner x2,
+fallback 0, speculator capture x2; the 4-pid environ census with ZERO
+LMCACHE_* lines (the knob-off proof at the process level). THE
+DISCOVERY, every link a banked byte or a wheel-source read (`wheel_*.txt`):
+the 0.30 group assembly wraps each group's spec in
+`UniformTypeKVCacheSpecs` (a frozen dataclass holding the per-layer
+`kv_cache_specs` dict, `kv_cache_utils.py:1233/:1243`); the wheel's own
+iteration goes through `iter_layer_specs()`
+(`kv_cache_interface.py:1278`, "so callers do not have to special-case
+the wrapper" — `has_mamba_layers` :1513 uses it, True on qwen4); the
+kit's hybrid walk (`vllm_v1_adapter.py:1343-1364`) does RAW
+`isinstance(group.kv_cache_spec, ...)` on the WRAPPER — matched
+NOTHING (`attn_names=[]`, `_mamba_group_idx=None`) → NO hybrid-mode
+line, NO chunk forcing, NO merged mamba engine, the metadata fell
+back to the DENSE form (`kv_shape=(41, 2, 1024, 1, 256)`, 41 = 40
+target + 1 MTP; `kv_layer_groups_manager=None`), and the p628
+census's own fallback (`:1855-1859`) walked EVERY raw tensor → the
+five-width set [128, 140, 512, 196608, 573440] (the mamba-state
+axes) → the raise. The dense lane never hit this — its groups carry
+PLAIN spec objects; the wrapper is the 0.30 hybrid-manager form the
+qwen4 lane exercises first. The r387-survey corrections recorded
+honestly: HELD the max->pad->inject chain (zero geometry raises,
+GEOMETRY_OK — the load-bearing answer was right); BROKE the derived
+register census — not a wrong census, an UNREACHABLE one (the survey
+verified the spec classes, never the group-spec wrapper); the p628
+gate behaved exactly as designed (fail-loud at boot, never at request
+time — its message text describes the gemma4 case it was written
+for; the qwen4 firing is the fallback census over unclassified
+tensors, the 10 main attn rows ARE uniform). The instrument defects,
+all honest-record + re-leg repairs: the KVTC gate grepped the dict
+form while the args echo carries the OBJECT form
+(`KVTransferConfig(kv_connector='LMCacheConnectorV1', ...)` — the
+flag DID reach the CLI); the cell-A environ census ran after the
+engine died (an artifact — cell B's 4-pid census the reference); and
+R388_B_LMC_ABSENT was a FALSE FAIL (the KVTIB test line missing its
+closing `]` before the continuation — `[` errored exit 2, the `||`
+branch fired; substance GREEN on the banked bytes: 0
+LMCacheConnectorV1 lines = the knob-off proof held; true count 16,
+verdict class unchanged). THE DERIVED FIX (r389, fork-owned kit
+code): walk the per-layer `(name, spec)` pairs —
+`iter_layer_specs()`-equivalent (a `UniformTypeKVCacheSpecs` group
+iterates `kv_cache_specs.items()`; plain-spec groups keep the current
+behavior, the dense lane's certified path byte-preserved), classify
+per layer, the group bookkeeping per group as today. THE OPEN
+QUESTION named before the re-leg (r388b, the telemetry law): the QSA
+idx cache is a COMPRESSED STATE cache (`compress_ratio =
+tokens_per_state`, states written only during the attention forward)
+— externally-hit tokens are never re-processed, so idx states cannot
+be re-derived: if the store covers only main attn + mamba, a warm
+re-hit may retrieve main-KV+mamba while the idx blocks hold garbage →
+corrupted outputs; the r388b survey (read-only, the r382/r385/r387
+class) settles whether idx must join the store/retrieve set BEFORE
+the re-leg (the warm-rehit byte-identity gate the empirical catch).
+Hygiene: zero oom/kernel-fault lines; the EXIT-trap r262 W14 CLEAN
+restore rc=0 (HEALTH_OK + GEN_OK, the qwen3.8-flashnext identity);
+the bank born-redacted (the two `mq_connect_ip` rig literals →
+`<rig-addr>`, byte-exact binary-mode, 2/2, residue zero —
+`results/REDACTION-2026-12-08-p77-r388.md`); the tarball md5
+verified both sides in SEPARATE ssh calls; the as-run runner banked
+byte-exact (md5 40a94f9f...).
+NEXT: the r388b idx-cache survey (read-only — the wheel's QSA
+attention forward + the scheduler's external-hit block allocation
+across cache groups), then the r389 classification repair + the idx
+decision, then the re-leg on the repaired kit (a new image build
+carries the kit fix — the improvement-convergence law; the
+UNCHANGED-p74i pin is r388's record); then the multimodal +
+compile-lane rungs, then P7.8 (the faces battery), P7.9 cert (the
+WIDENED all-models precondition), P7.10 the docs-currency final
+phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

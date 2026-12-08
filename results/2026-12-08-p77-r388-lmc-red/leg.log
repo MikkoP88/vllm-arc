@@ -1,0 +1,225 @@
+R388_LMC_BEGIN 2026-12-08T17:02:16Z image=vllm-arc:v0.30.0-b70-p74i cellA=/models/qwen4-35b-a3b-fp8+ARC_SPEC=3+ARC_SPEC_INDEX_SHARE=1+IEXP_W13B=1+ARC_GRAPH=1+ARC_LMC=1 cellB=the-r386-cellA-posture(LMC-off) kv=fp8_e4m3 idx=fp8 bank=/root/build/p77_r388_lmcserve (the P7.7b LMC SERVE leg -- the r387-survey-derived posture, the FIRST-EVER qwen4 LMCache boot: the register census 10+30, the max->pad->inject geometry, the P628 pass-by-absence, the warm-rehit integrity)
+kernel_mark=273960
+R388_MANIFEST_OK (p74i @ 62e9c60c0ce5166ebdab8fad7b583169481490fa, the r377a build, p74h parent, p74g grandparent; the lane's installed-byte dependencies re-proven: the r383 trio + THE W13B ARM SET + THE LMC KIT SPOT-CHECK [the register-walk adapter + the HMA connector -- the r387-proven byte-identity])
+R388_SERVESCRIPT_OK (c02fa7a2ea0b999eb6c74b3316e53ecc the UNCHANGED r386 build + the r383 backup restorable @ 3039353f870d7912c489d1ee00357833 -- ZERO serve delta this leg: the LMC block is the base script's own ARC_LMC-gated model-agnostic path)
+R388_NLAYERS_OK (text_config.num_hidden_layers=40, host python3)
+R388_MTPCFG_OK (the mtp layer count=1 -- the 1-layer draft)
+R388_FACOUNT_OK (the staged config's own layer_types: full_attention=10 -> the register census expects 10 attn tensors)
+R388_PLESTORE_OK (/pleoffload_q4a3b: int6 15360344064 B + scales 1280028672 B)
+radiance-test
+R388_W14_STOPPED 17:02:37Z
+R388_A_P7LINE_OK (bootA: compile=graph)
+R388_A_KVD_BOOT_OK (bootA: kvdtype=fp8_e4m3)
+R388_A_LAUNCH_OK (bootA: graph=1 spec=3 + ARC_LMC=1 [the runner env -- the LMC knob is the ONLY delta vs the r386 cell A])
+R388_A_QCFG_BOOT_OK (the unset-quant posture under LMC)
+R388_A_MODEL_OK (the champion FP8 checkpoint dir in the launch echo)
+[cellA_spec_graph_lmc] TRACEBACK poll=18
+R388_A_BOOT: FAIL (cell A did not reach health -- THE LMC PATH IS THE NEW SURFACE: read /root/build/p77_r388_lmcserve/bootA.txt + the serve log for the register-window traceback [the r387 honest risks: the factory HMA gate, the register census, the mamba merge raise, the P628 row gate -- every one named a capture point; the r386 spec+graph core is proven, so a death here is an LMC-wiring defect class to record honestly] 17:05:44Z
+R388_A_IDENTITY: FAIL
+R388_A_LMCINSTALL: FAIL (no _install OK line -- the kit never bound into the serve process)
+R388_A_LMCINIT_OK (the engine init x2 -- role/version/metadata banner)
+R388_A_REGISTER_OK (Registering KV caches x2)
+register_census_10_lines=0 (the r387 derivation: 10 full_attention QSA layers -> 10 attn tensors; the dense-lane form was '17 attn tensors (engine expects 17 layers)')
+R388_A_CENSUS: FAIL (the 10-tensor census form count='0' -- grep the serve log for 'Hybrid register_kv_caches' to read the ACTUAL census; a mismatch = an honest record, the derivation's assumption broken = RED)
+mamba_census_lines=0 (expect >= 1: attn layers=10 mamba layers=30 -- the two mamba spec classes walked into ONE merged engine at the SAME padded page)
+R388_A_MAMBA_CENSUS: FAIL (count='0' -- grep 'LMCache hybrid mode' for the actual census)
+R388_A_CHUNK: FAIL (no forcing line -- the chunk clamp never ran)
+R388_A_GEOMETRY_OK (ZERO differing-page-geometry raises -- the max->pad->inject chain held: GDN + PLE one geometry at the walk)
+R388_A_P628: FAIL (6 p628 lines -- the uniform-row gate FIRED: mixed row widths at the attn tensors; read the raise window)
+R388_A_STOREWORKER: FAIL (no store-worker line)
+mamba_dtype_page_override_lines=0 (banked, never gated -- the v136b raw-storage view record; the lmc_window captures it)
+eagle_detect_lines=2 (banked, never gated -- the draft-layer detection record under LMC)
+405:(Worker_TP1 pid=1068) [32;20m[2026-12-08 17:05:33,690] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.WORKER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: LMCacheMetadata(model_name='/models/target', world_size=2, local_world_size=2, worker_id=1, local_worker_id=1, kv_dtype=torch.uint8, kv_shape=(41, 2, 1024, 1, 256), use_mla=False, role='vllm', served_model_name='qwen4-35b-a3b-fp8', chunk_size=1024, kv_layer_groups_manager=None, engine_id='arc-p40', kv_connector_extra_config={'use_native': True, 'lmcache.extra_config': {'mamba_pool_ratio': 2}}) [3m(vllm_v1_adapter.py:1671:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+408:(Worker_TP0 pid=962) [32;20m[2026-12-08 17:05:33,693] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.WORKER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: LMCacheMetadata(model_name='/models/target', world_size=2, local_world_size=2, worker_id=0, local_worker_id=0, kv_dtype=torch.uint8, kv_shape=(41, 2, 1024, 1, 256), use_mla=False, role='vllm', served_model_name='qwen4-35b-a3b-fp8', chunk_size=1024, kv_layer_groups_manager=None, engine_id='arc-p40', kv_connector_extra_config={'use_native': True, 'lmcache.extra_config': {'mamba_pool_ratio': 2}}) [3m(vllm_v1_adapter.py:1671:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+409:(Worker_TP1 pid=1068) [32;20m[2026-12-08 17:05:33,747] LMCache INFO:[0m Registering KV caches [3m(vllm_v1_adapter.py:1833:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+410:(Worker_TP0 pid=962) [32;20m[2026-12-08 17:05:33,751] LMCache INFO:[0m Registering KV caches [3m(vllm_v1_adapter.py:1833:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+436:(Worker_TP1 pid=1068) ERROR 12-08 17:05:33 [multiproc_executor.py:1055] ValueError: arc p628: LMCache store requires a uniform per-layer KV row width across attention layers; got [128, 140, 512, 196608, 573440]. A two-head-size attention hybrid cannot be addressed by single-hidden-size KV_2LTD memory objects -- boot with ARC_LMC=0 for this model.
+461:(Worker_TP1 pid=1068) ERROR 12-08 17:05:33 [multiproc_executor.py:1055] ValueError: arc p628: LMCache store requires a uniform per-layer KV row width across attention layers; got [128, 140, 512, 196608, 573440]. A two-head-size attention hybrid cannot be addressed by single-hidden-size KV_2LTD memory objects -- boot with ARC_LMC=0 for this model.
+488:(Worker_TP0 pid=962) ERROR 12-08 17:05:33 [multiproc_executor.py:1055] ValueError: arc p628: LMCache store requires a uniform per-layer KV row width across attention layers; got [128, 140, 512, 196608, 573440]. A two-head-size attention hybrid cannot be addressed by single-hidden-size KV_2LTD memory objects -- boot with ARC_LMC=0 for this model.
+513:(Worker_TP0 pid=962) ERROR 12-08 17:05:33 [multiproc_executor.py:1055] ValueError: arc p628: LMCache store requires a uniform per-layer KV row width across attention layers; got [128, 140, 512, 196608, 573440]. A two-head-size attention hybrid cannot be addressed by single-hidden-size KV_2LTD memory objects -- boot with ARC_LMC=0 for this model.
+551:(EngineCore pid=718) ERROR 12-08 17:05:33 [core.py:1366] RuntimeError: Worker failed with error 'arc p628: LMCache store requires a uniform per-layer KV row width across attention layers; got [128, 140, 512, 196608, 573440]. A two-head-size attention hybrid cannot be addressed by single-hidden-size KV_2LTD memory objects -- boot with ARC_LMC=0 for this model.', please check the stack trace above for the root cause
+600:(EngineCore pid=718) RuntimeError: Worker failed with error 'arc p628: LMCache store requires a uniform per-layer KV row width across attention layers; got [128, 140, 512, 196608, 573440]. A two-head-size attention hybrid cannot be addressed by single-hidden-size KV_2LTD memory objects -- boot with ARC_LMC=0 for this model.', please check the stack trace above for the root cause
+371:(Worker_TP0 pid=962) [32;20m[2026-12-08 17:05:33,141] LMCache INFO:[0m EAGLE detected 1 extra layer(s) [3m(vllm_v1_adapter.py:619:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+379:(Worker_TP1 pid=1068) [32;20m[2026-12-08 17:05:33,142] LMCache INFO:[0m EAGLE detected 1 extra layer(s) [3m(vllm_v1_adapter.py:619:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+graph_posture_FULL_lines=3 (expect >= 2)
+R388_A_POSTURE_OK (the graph posture line x3: FULL_DECODE_ONLY held under LMC)
+w13b_banner_lines=2 (expect >= 2)
+R388_A_W13B_ARMED_OK (the armed banner x2)
+fused_fallback_lines_cellA=0 (must be 0 -- the fused path holds under LMC)
+R388_A_FUSEDPATH_OK (ZERO :120 fallback lines under LMC)
+speculator_capture_lines=0 (expect >= 2)
+R388_A_SPECCAP: FAIL ('0' < 2)
+capture_bars_cellA: target_FULL_bars=0 spec_prefill=0 spec_decode=0
+R388_A_BARS: FAIL (target='0' prefill='0' decode='0')
+76:(APIServer pid=13) INFO 12-08 17:03:39 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+235:(Worker_TP1 pid=1068) INFO 12-08 17:05:03 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+249:(Worker_TP0 pid=962) INFO 12-08 17:05:03 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+0
+spec_args_echo_fields=4/4
+R388_A_ARGS_SPEC_OK (the args echo 4/4)
+R388_A_ECHO_SPEC_OK (the EngineCore echo pair)
+draft_resolution: draft=Qwen4ExpMTP:1 target=Qwen4MoeForConditionalGeneration:1
+R388_A_DRAFTRES_OK (the fork's own resolution pair)
+R388_A_DRAFTLEN_OK (the draft max-len clamp x1)
+R388_A_KWARN_OK (the k>1 warning x1)
+spec_posture_records_cellA: draft_kv_group_warn=1 (banked, never gated -- the r383 :2206 class: the draft rides the target groups, adds NO tensor to the register walk)
+R388_A_KVTC: FAIL (no LMCacheConnectorV1 in the args echo -- the LMC_FLAG never reached the CLI)
+R388_A_COMPILE_OK (CompilationMode.NONE under LMC)
+R388_A_DTYPE_OK (dtype=torch.bfloat16 x1)
+R388_A_KVD_ECHO_OK (kv_cache_dtype=fp8_e4m3 x1)
+R388_A_KVD_STORE_OK (the fp8 store line x1)
+R388_A_MXOFF_OK (ZERO main-KV records)
+quantlines_cellA: total_lines=0 (must be 0)
+R388_A_QUANTOFF_OK (ZERO Quantized lines)
+R388_A_MAMBA_OK (mamba dtype + the SPEC-posture geometry 1152/2.86% under LMC)
+R388_A_LAYERLOG_OK (the 15 GiB tier x2 + zero 8 GB defaults)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+R388_A_IDXD_RECORD_OK (the champion idx posture)
+R388_A_IDXD_ENVWARN_OK (x1)
+== pid 2036 comm=
+bash: line 1: /proc/2036/environ: No such file or directory
+== pid 2037 comm=
+bash: line 1: /proc/2037/environ: No such file or directory
+cellA_environ_census: pids=2 w13b_env=0 xpu_graph_env=0 idx_env=0 lmc_localcpu=0 lmc_chunk=0 lmc_loglevel=0
+R388_A_ENV: FAIL (pids='2' w13b='0' xpu='0' idx='0' lmc_localcpu='0' lmc_chunk='0' lmc_loglevel='0')
+== cell A KV pool arithmetic (bank) ==
+304:(Worker_TP0 pid=962) INFO 12-08 17:05:32 [gpu_worker.py:839] Available KV cache memory: 1.94 GiB
+306:(EngineCore pid=718) INFO 12-08 17:05:32 [kv_cache_utils.py:2395] XPU KV cache size: 316,888 tokens, Maximum concurrency for 262,144 tokens per request: 1.21x
+306:(EngineCore pid=718) INFO 12-08 17:05:32 [kv_cache_utils.py:2395] XPU KV cache size: 316,888 tokens, Maximum concurrency for 262,144 tokens per request: 1.21x
+267:(Worker_TP1 pid=1068) INFO 12-08 17:05:11 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+272:(Worker_TP0 pid=962) INFO 12-08 17:05:11 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+268:(Worker_TP1 pid=1068) INFO 12-08 17:05:11 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+273:(Worker_TP0 pid=962) INFO 12-08 17:05:11 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellA=316888 (the r386 LMC-off spec+graph record 323,205; the A/B delta vs cell B IS the LMC memory cost, capture point 5)
+R388_A_POOL_OK (cell A: 316888 tokens >= the 250,000 floor)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+TEXT_BATTERY: FAIL (no PROMPT_OK) /root/build/p77_r388_lmcserve
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+R388_A_WARMREQ: FAIL (the warm re-send returned nothing -- read /root/build/p77_r388_lmcserve/probe_warm.out)
+R388_A_PARSE lines=0 mean_len=NA rates_n=0 accepted=NA drafted=NA avg_pct=NA pos1=NA
+R388_A_ACCEPT: FAIL (lines='0' accepted='absent' rates_n='0' mean='absent' pos1='absent' -- a BELOW-BAND value under LMC = the LMC store/retrieve corrupted the draft path = RED; read /root/build/p77_r388_lmcserve/spec_metrics_cellA.txt)
+R388_A_FUSED_KERNEL_LINES=0
+R388_CELLB_BEGIN (the r386 cell-A posture VERBATIM: ARC_SPEC=3 + ARC_SPEC_INDEX_SHARE=1 + IEXP_W13B=1 + ARC_GRAPH=1, ARC_LMC=0 -- the A/B axis is LMC ONLY)
+R388_B_P7LINE_OK (bootB: compile=graph)
+R388_B_LAUNCH_OK (bootB: graph=1 spec=3 -- the r386 cell-A posture verbatim)
+R388_B_QCFG_BOOT_OK (the unset-quant posture on the control)
+R388_B_BOOT_OK (cell B health-200 -- the r386 cell-A posture: the LMC-off control) 17:19:38Z
+R388_B_IDENTITY_OK
+register_lines_cellB=0 (must be 0 -- the knob-off proof)
+R388_B_LMC_ABSENT_OK (ZERO Registering lines -- no connector under ARC_LMC=0)
+/root/build/r388_lmc_ab.sh: line 894: [: missing `]'
+R388_B_LMC_ABSENT: FAIL (0 LMCacheConnectorV1 lines on the LMC-off cell)
+w13b_banner_lines_cellB=2 (expect >= 2 -- the r386 record)
+R388_B_W13B_OK (the armed banner x2 -- the r386 record reproduced)
+fused_fallback_lines_cellB=0 (must be 0 -- the r386 cell-A record)
+R388_B_FUSEDPATH_OK (ZERO fallback lines -- the r386 fused posture reproduced)
+speculator_capture_lines_cellB=2 (expect >= 2 -- the r386 record)
+R388_B_SPECCAP_OK (the speculator capture x2)
+R388_B_POSTURE_OK (the FULL posture line x4)
+spec_args_echo_fields_cellB=4/4
+R388_B_ARGS_SPEC_OK (4/4 -- the composed CLI JSON on the control)
+R388_B_QUANTOFF_OK (ZERO Quantized lines)
+R388_B_MXOFF_OK (ZERO main-KV records)
+R388_B_MAMBA_OK (the spec geometry 1152 reproduced)
+cellB_environ_census: pids=4 lmc_env_lines=0 idx_env=1
+R388_B_ENV_OK (4 processes censused: ZERO LMCACHE_* lines -- the knob-off proof at the process level + the idx env present)
+== cell B KV pool arithmetic (bank) ==
+278:(Worker_TP0 pid=961) INFO 12-08 17:08:56 [gpu_worker.py:839] Available KV cache memory: 1.97 GiB
+280:(EngineCore pid=706) INFO 12-08 17:08:57 [kv_cache_utils.py:2395] XPU KV cache size: 323,205 tokens, Maximum concurrency for 262,144 tokens per request: 1.23x
+280:(EngineCore pid=706) INFO 12-08 17:08:57 [kv_cache_utils.py:2395] XPU KV cache size: 323,205 tokens, Maximum concurrency for 262,144 tokens per request: 1.23x
+255:(Worker_TP1 pid=1067) INFO 12-08 17:08:42 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+260:(Worker_TP0 pid=961) INFO 12-08 17:08:42 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+256:(Worker_TP1 pid=1067) INFO 12-08 17:08:42 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+261:(Worker_TP0 pid=961) INFO 12-08 17:08:42 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellB=323205 (the r386 LMC-off record 323,205 -- the A/B delta IS the LMC memory cost)
+R388_B_POOL_OK (cell B: 323205 tokens >= the 250,000 floor; the r386 record 323,205)
+PROMPT_OK 262 "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national ins" LP_N 52 LP_NAN 0
+PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+PROMPT_OK 225 ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, ' LP_N 64 LP_NAN 0
+PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+PROMPT_OK 287 '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by havin' LP_N 64 LP_NAN 0
+PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+442:(APIServer pid=13) INFO 12-08 17:19:45 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.00, Accepted throughput: 0.00 tokens/s, Drafted throughput: 0.25 tokens/s, Accepted: 0 tokens, Drafted: 3 tokens, Per-position acceptance rate: 0.000, 0.000, 0.000, Avg Draft acceptance rate: 0.0%
+453:(APIServer pid=13) INFO 12-08 17:20:25 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.56, Accepted throughput: 2.80 tokens/s, Drafted throughput: 5.40 tokens/s, Accepted: 112 tokens, Drafted: 216 tokens, Per-position acceptance rate: 0.847, 0.472, 0.236, Avg Draft acceptance rate: 51.9%
+R388_B_PARSE lines=2 mean_len=2.56 rates_n=3 accepted=112 drafted=216 avg_pct=51.9 pos1=0.8470
+R388_B_ACCEPT_OK (the control-cell acceptance IN the band: lines=2 accepted=112 rates_n=3 mean=2.56 pos1=0.8470)
+== LMC A/B (cell A: +ARC_LMC=1 vs cell B: the r386 cell-A posture verbatim), 3 prompts ==
+0a1,3
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+> PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+> PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+COMPARE: DIVERGED (the LMC-on vs LMC-off divergence record; identity is never a gate; the P7.8 faces measure quality)
+kv_tokens cellA(LMC)=316888 cellB(LMC-off)=323205
+ab_pool_delta=-6317 tokens (cell A minus cell B -- THE LMC MEMORY COST, capture point 5: the mamba_pool_ratio 2 + the connector's GPU-side footprint at the champion posture)
+acceptance cellA: PARSE lines=0 mean_len=NA rates_n=0 accepted=NA drafted=NA avg_pct=NA pos1=NA
+acceptance cellB: PARSE lines=2 mean_len=2.56 rates_n=3 accepted=112 drafted=216 avg_pct=51.9 pos1=0.8470
+register census: cellA=Hybrid register_kv_caches: 10 attn tensors x0 + LMCache hybrid mode: attn layers=10 mamba layers=30 x0 / cellB register lines=0
+warm-rehit: see leg.log + /root/build/p77_r388_lmcserve/probe_warm.out + /root/build/p77_r388_lmcserve/lmc_hit_lines.txt (the as-run gate record)
+ab_pool_delta=-6317 tokens (A=316888 LMC vs B=323205 LMC-off; the LMC memory cost record)
+R388_A_TRACEBACK: FAIL (7 in cell A serve.log -- the LMC register window is the new surface)
+RAM: oom_lines=0
+R388_RAM_OK (zero oom/kill lines at/after the leg mark)
+KHEALTH: lmc_ab kernel_fault_lines=0 (label lmc_ab)
+R388_KHEALTH_OK
+R388_LMC_VERDICT RED GATE_FAIL=17 CELL_A=lmc_tokens_316888 CELL_B=lmcoff_tokens_323205 2026-12-08T17:20:47Z
+R388_NEXT: read /root/build/p77_r388_lmcserve/serve.log + /root/build/p77_r388_lmcserve/serveB.log + /root/build/p77_r388_lmcserve/bootA.txt + /root/build/p77_r388_lmcserve/bootB.txt + /root/build/p77_r388_lmcserve/lmc_window_cellA.txt + /root/build/p77_r388_lmcserve/lmc_hit_lines.txt + /root/build/p77_r388_lmcserve/markers.txt, fix boot-loud, re-leg (the honest record; the r386 posture is the control's own proof)
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-08T17:20:54Z log=/root/build/logs/w14_restore_20261208_172047/w14_serve_only.out
+W14_HEALTH_OK 2026-12-08T17:25:14Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261208_172047
+W14_RESTORE rc=0 2026-12-08T17:25:21Z log=/root/build/p77_r388_lmcserve/w14_restore.log
