@@ -1,0 +1,38 @@
+diff --git a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+index a574a8b4..7f9ae6a7 100644
+--- a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
++++ b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+@@ -1921,13 +1921,21 @@ class LMCacheConnectorV1Impl:
+                 _ibs, _ihs, _itps, _idt = self._idx_geom
+                 _kv_shape = tuple(self.lmcache_engine.metadata.kv_shape)
+                 _kv_dtype = self.lmcache_engine.metadata.kv_dtype
+-                if not hasattr(_kv_dtype, "element_size"):
++                # r393: torch.dtype carries NO element_size() on this wheel
++                # (the r392 cell-A boot death: metadata.kv_dtype is
++                # torch.uint8 -- the fp8-KV storage dtype under the r370
++                # posture -- and the old hasattr(element_size) guard tripped
++                # as designed). itemsize is the probe-proven dtype int
++                # attribute on torch 2.13.0+xpu (uint8=1, bfloat16=2,
++                # float8_e4m3fn=1, probed on the p74j image before this
++                # fix shipped).
++                if not hasattr(_kv_dtype, "itemsize"):
+                     raise ValueError(
+                         "arc r390: cannot size the idx pool: the main "
+                         f"engine kv_dtype {_kv_dtype!r} carries no "
+-                        "element_size"
++                        "itemsize"
+                     )
+-                _attn_chunk_bytes = _kv_dtype.element_size()
++                _attn_chunk_bytes = int(_kv_dtype.itemsize)
+                 for _d in _kv_shape:
+                     _attn_chunk_bytes *= int(_d)
+                 self.qsa_idx_engine = _init_qsa_idx_engine(
+@@ -1938,7 +1946,7 @@ class LMCacheConnectorV1Impl:
+                     chunk_size=config.chunk_size,
+                     compress_ratio=_itps,
+                     width_elems=_ihs,
+-                    row_bytes=int(_ihs * _idt.element_size()),
++                    row_bytes=int(_ihs * _idt.itemsize),
+                     attn_chunk_bytes=_attn_chunk_bytes,
+                 )
+ 

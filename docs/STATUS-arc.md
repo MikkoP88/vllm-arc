@@ -1420,6 +1420,61 @@ the multimodal + compile-lane rungs, then P7.8 (the faces battery),
 P7.9 cert (the WIDENED all-models precondition), P7.10 the
 docs-currency final phase (the LAST phase).
 
+**P7.7 r391+r392+r393 — the P7.7b re-leg: the repaired kit's FIRST
+RUNTIME EXECUTION — the r389 walk repair LIVE-PROVEN, the r390
+pool-sizing defect LOCATED at the boot death (the honest RED), the
+r393 itemsize fix written + probe-proven**
+(`results/2026-12-08-p77-r392-lmc-releg/` +
+`results/2026-12-08-p77-r393-itemsize-fix/`, 2026-12-08): the p74j
+image built r391 (p74i 62e9c60c + the 1-file kit overlay of 12c3fd7c,
+kit md5 f080d912, build GREEN on attempt 4 after three honest
+build-assert failures each located + fixed + proven before the next
+attempt), then the r392 A/B re-leg on it. **Cell A honest RED** —
+but the leg's real deliverables stand: the r389 walk repair
+LIVE-PROVEN (the idx census `compressed idx layers: 11 (third cache
+class; ... dtype=torch.float8_e4m3fn)`, the chunk clamp `1024 -> 1152`,
+the hybrid mode `attn layers=11 mamba layers=31`, the merged mamba
+engine `CPU pool scaled 16 GB -> 8 GB` — all x2 TP ranks, the lines
+that NEVER fired in r388; the r388 dense-fallback form GONE, p628
+never fired); the census correction (11/31/11, not 10/30/10 — the
+MTP draft's own QSA indexer is the 11th compressed cache; the draft
+attn + the PLE short_conv ride the classes; the r387 expectations
+were wrong, honestly recorded); the located defect at the r390
+sizing site's FIRST execution: `torch.uint8 carries no
+element_size` — **torch.dtype objects carry NO `element_size` on
+torch 2.13.0+xpu**; the guard tripped on the fp8-KV storage dtype
+under the r370-established champion fp8 main-KV posture. **Cell B the
+LMC-off control GREEN end-to-end** — the image + posture + spec+graph
+lane proven (pool 323,205 EXACTLY the r386 record, the battery
+byte-count-identical 262/225/287 — the r384 determinism law, W13b
+banner x2, zero fallback, all LMC-absence proofs zero; cell A's death
+is LMC-specific). **The runner tail death honest-recorded**
+(`STORES1: unbound variable` at line 1348 — the A/B block under
+`set -u` when cell A dies before the churn cell; the verdict
+re-derived from banked markers, RED GATE_FAIL=18 all the cell A
+cascade, the r386 BARGS precedent; the EXIT trap W14 restore GREEN
+rc=0). **The r393 fix (+12/−4)**: the dtype `itemsize` int attribute
+probe-proven on the image BEFORE shipping (uint8=1, bf16=2,
+fp8_e4m3fn=1 — NOT callable), the fail-loud guard kept re-pointed,
+the :1941 latent twin fixed in the same edit (:1186/:2437 are TENSOR
+calls, untouched); the defect survived the whole r389/r390 gate set
+because that increment was NO-GPU — py_compile/ruff/AST/form checks
+pass code assuming a modern-torch API; the first EXECUTION on the
+real wheel is what kills it (the law in memory: dtype-byte math uses
+`.itemsize`; probe new torch-API assumptions on the image BEFORE a
+build+boot cycle). NEXT: the p74k image build carrying the fixed kit
+(kit md5 886a2f89), then the r394 re-leg — the r392 runner with the
+pins updated + the four re-derived census forms (11/31/11) + the
+STORES1 guard — the churn-cell gate (pass 1 store → CHURN until
+native-GPU-prefix eviction → pass 2 local hit 0, external full,
+THE LOAD FIRES — the first actual LMC retrieval on any lane) + the
+acceptance windows in the r383 band (the r384 determinism law) on
+the champion env posture unchanged (the r370-established fp8
+main-KV + the r372-established fp8 idx + the PLE 15 GiB tier + mamba
+align + the r386 graph posture); then the multimodal + compile-lane
+rungs, P7.8 (the faces battery), P7.9 cert (the WIDENED all-models
+precondition), P7.10 the docs-currency final phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
