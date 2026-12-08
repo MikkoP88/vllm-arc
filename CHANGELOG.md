@@ -12,6 +12,96 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.6b D2 — the online mxfp4 leg GREEN (run 2, the honest two-run record): the moe-only online posture PROVEN from the wheel bytes BEFORE any GPU spend (ARC_QUANT=online + the scoped config — the config-only form's SILENT no-op refuted on run 1: the resolved args RIDE a --quantization method name, they cannot CREATE one), the "Quantized 40 layers" boot line the engine's own census (40 = num_hidden_layers, source=moe, zero linear-sourced records — attention/GDN/PLE/shared/hyper-connections ALL structurally unquantized, the MI350X default shape with NO ignore list), pool 1,939,865 tokens vs the champion cell B 574,619 EXACTLY (the SIXTH consecutive) = the MEASURED +1,365,246 = +237.6% KV capacity at the same champion KV posture, 3x coherent temp-0 generations through the mxfp4 experts end-to-end (r380) (2026-12-07)
+
+- **run 1 RED GATE_FAIL=8 (2026-12-07T20:32:26Z, preserved verbatim
+  under `run1_red/`)** — the refuted posture: `ARC_QUANT` unset +
+  `ARC_QUANTCFG='{"moe":"mxfp4"}'` (config-only). Cell A loaded the
+  BF16 base FULLY UNQUANTIZED (72.7 GB / TP2 ->
+  `Available KV cache memory: -5.41 GiB` -> EngineCore died at
+  `_initialize_kv_caches`) with ZERO `Quantized` boot lines — the
+  leg's own primary gate fired honestly. Every OTHER champion axis
+  held pre-death (dtype bfloat16, the fp8 main-KV echo + store line,
+  zero MX records, mamba float16/1088, the 15 GiB tier, the idx
+  records x2) — the failure isolated to EXACTLY the quant-config
+  construction; the 8 FAILs (BOOT/IDENTITY/QUANTLINE/IDXD_ENV/POOL/
+  TEXT_BATTERY/TOPK_FUSED/TRACEBACK) all consequences of the single
+  posture defect. Cell B on the same leg: the champion identity
+  PERFECT (pool 574,619 the FIFTH consecutive at the time, `qcfg=`
+  EMPTY, 3x PROMPT_OK, zero Quantized lines — the overlay inert when
+  the flag is absent, proven on the defect leg itself).
+- **the mechanism (from the wheel bytes — the online-quant caller
+  contract BORN)** — `engine/arg_utils.py:832` resolved the pair
+  CORRECTLY for the config-only form (`{linear: None, moe:
+  kMxfp4Static}` — the resolution was never the defect); the drop is
+  `config/vllm.py:828` `_get_quantization_config`:
+  `if model_config.quantization is not None:` GATES the whole
+  `get_quant_config` call — with NO method name the call never
+  happens, `quant_config` resolves None, every layer takes the
+  Unquantized methods and `log_online_quantization` returns at the
+  isinstance check: no raise, no boot line, the SILENT no-op (the
+  `-5.41 GiB` KV death the only symptom). THE LAW: the resolved args
+  RIDE a `--quantization` METHOD NAME; a config-only form on a
+  quant-metadata-absent base is silently inert. The mxfp4-NAME forms
+  cannot deliver the moe-only posture either (the merge law's `or`
+  pulls linear back to `kMxfp4Static`; bare `mxfp4` resolves the FULL
+  shorthand at load — attention-inclusive both ways).
+- **run 2 GREEN GATE_FAIL=0 (2026-12-07T21:05:23Z) — the corrected
+  posture, every link proven BEFORE the spend (the flag-contract
+  law)** — `ARC_QUANT=online` + `ARC_QUANTCFG='{"moe":"mxfp4"}`:
+  "online" is in `ONLINE_QUANT_SHORTHAND_NAMES` but NOT a
+  `_ONLINE_SHORTHANDS` key -> `base=None` -> the scoped args survive
+  with `linear=None`; `get_quantization_config("online")` ->
+  `OnlineQuantizationConfig` and the `weight_utils.py:375-378`
+  raw-online branch constructs it directly (no checkpoint metadata
+  read); "online" a `QuantizationMethods` member + an
+  `XPUPlatform.supported_quantization` member. The recorded evidence:
+  the boot lines x2 TP ranks `Quantized 40 layers of types:
+  mlp.experts: 40 (from moe: QuantKey(u8,scale(u8,static,
+  GroupShape(row=1, col=32)),symmetric))` (the `%d` the
+  preflight-derived `text_config.num_hidden_layers`, the tail the
+  predicted `str(kMxfp4Static)` render — banked, never pattern-gated),
+  cell A health-200 with every champion axis held, the battery 3x
+  PROMPT_OK (Paris 353 / Fibonacci 210 / noble-gases 211 tokens,
+  LP_N 64/64/64, LP_NAN 0), zero oom/kernel-fault/traceback lines,
+  the EXIT-trap W14 restore rc=0.
+- **the A/B record (the r369 cross-image law — the RECORD, never the
+  gate)** — `ab_pool_delta=1365246` tokens: cell A 1,939,865
+  (bf16-base + online-mxfp4 experts) vs cell B 574,619 (the
+  FP8-checkpoint champion, the SIXTH consecutive exact reproduction
+  r372/r375/r376/r377-run1/r377a/r380a) = **+237.6% KV capacity** at
+  the SAME champion KV posture (the r370-established fp8 main-KV + the
+  r372-established fp8 idx) — the weights
+  footprint MEASURED: the experts fp8->mxfp4 shrink dominates the
+  non-expert tree's fp8->bf16 growth. The temp-0 generations DIVERGED
+  on all 3 prompts with BOTH cells coherent (the expected
+  weights-format divergence; the P7.8 faces measure quality).
+- **the PLE-store pairing sub-leg GREEN (rides `run1_red/`)** —
+  `/pleoffload_q4a3b-bf16` staged from the BF16 base's OWN native
+  table (`r380_stage_ple_bf16.py`, the r358b class + three deltas:
+  BF16 census, the `weight_scale`-ABSENT source gate, the no-scale
+  load): worst cos `+0.99996` (vs the fp8-source original's
+  `+0.99973` — one quantization hop less), sizes byte-exact the
+  champion store's (int6 15,360,344,064 B + scales 1,280,028,672 B),
+  store sha256s recorded; the leg preflight re-pinned BOTH stores.
+  The per-model store pairing is the law — cell A serves the
+  BF16-native table values, never the champion's fp8-derived ones.
+- **bank + gates** — `results/2026-12-07-p76b-r380-onlineq-green/`
+  (the 72-file SHA256SUMS born-redacted: the four serve-log
+  `mq_connect_ip` literals byte-exact-replaced,
+  `results/REDACTION-2026-12-07-p76b-r380.md` residue-pinned; the
+  run-1 bundle preserved verbatim under `run1_red/`); the three tools
+  (`r380_online_mxfp4_ab.sh` as-run md5 `d41867da...`,
+  `r380_stage_ple_bf16.py`, `r380_stage_ple_run.sh`) banked with the
+  bundle; the bankchain fixed point + the full gate trio green
+  (leak_sweep — which caught the redaction note's own first draft
+  quoting the literal BEFORE any `git add`, the gate working as
+  designed — check_currency, validate_docs). NEXT: D3 (r381) the
+  online mxfp8 leg — the same vehicle, `ARC_QUANT=online` +
+  `ARC_QUANTCFG='{"moe":"mxfp8"}'` -> `kMxfp8Dynamic` ->
+  `Mxfp8OnlineMoEMethod`; mxk8v4 online stays CLOSED-BY-FINDING
+  (the KV-only role); then P7.7 MTP k=3.
+
 ## P7.6b D1 — the BF16 BASE STAGED and byte-verified on the rig: the source determination CLOSED (the HF BF16 artifact EXISTS — Qwen/Qwen4-35B-A3B main, commit e45bb952, NO dequant conversion needed), the lane-(b) deferred-shorthand trigger CONFIRMED at the artifact level (quantization_config ABSENT, zero quant-named keys), the routed experts BF16 [256,1024,2048] with ZERO scale tensors, 54/54 sizes + 35/35 LFS sha256 verified, du EXACTLY the manifest total 113,675,731,801 (r379) (2026-12-07)
 
 - **the source determination (from the artifact bytes)** — the BF16

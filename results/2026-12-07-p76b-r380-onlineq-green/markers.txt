@@ -1,0 +1,12 @@
+quantlines_cellA: exact=2 moe_form=2 total=2 (derived N=40)
+moe_census_cellA banked (7 lines)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+kv_tokens_cellA=1939865 (the champion cell B measures its own; the EXPECTED direction is a larger pool than the champion's 574,619 by the weights arithmetic -- the experts drop fp8->mxfp4 ~4.25 bits/elem, the non-expert tree grows fp8->bf16 2x, the net is THIS cell's MEASUREMENT, never the gate -- the r369 law)
+mx_records_cellB: total_lines=0 (must be 0)
+quantlines_cellB: total_lines=0 (must be 0 -- the champion is checkpoint-native quant; an online-quant record on the identity cell means the overlay leaked)
+idx_records_cellB: fp8_lines=2
+cellB_environ_census: pids_seen=4 idx_env_lines=1
+kv_tokens_cellB=574619 (expected ~= 574,619 -- the r372 cell-A reproduction the r375, r376, r377-run1, AND r377a cells reproduced EXACTLY, the FIFTH consecutive; this leg's cell B is the SIXTH)
+ab_pool_delta=1365246 tokens (A=1939865 bf16base+mxfp4 vs B=574619 fp8champion; the champion baseline 574,619)
+oom_lines=0
+kernel_fault_lines=0

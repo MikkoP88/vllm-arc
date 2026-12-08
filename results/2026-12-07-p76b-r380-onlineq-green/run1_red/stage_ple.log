@@ -1,0 +1,46 @@
+R380_PLE_WRAPPER_BEGIN 2026-12-07T20:10:51Z image=vllm-arc:v0.30.0-b70-p74i model=/models/qwen4-35b-a3b-bf16 out=/pleoffload_q4a3b-bf16 bank=/root/build/p76b_r380_onlineq
+R380_PLE_WRAPPER_OK (image + the staged BF16 base + 177453468 KiB free; the champion store /pleoffload_q4a3b is PRESERVED, never overwritten)
+INFO 12-07 20:10:54 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-07 20:10:54 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-07 20:10:54 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-07 20:10:54 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+R380_PLE_CENSUS_OK 128 shards x [1250028, 128] BF16 + weight_scale ABSENT (the native bf16 table, no scale multiply — the source-difference proof)
+R380_PLE_TEST_OK shard_0 rows=1250028 cos_min=+0.99998 rel_max=1.607e-02 2s -> full-128 estimate 5 min (NO file written)
+INFO 12-07 20:11:03 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-07 20:11:03 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-07 20:11:03 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-07 20:11:03 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+R380_PLE_CENSUS_OK 128 shards x [1250028, 128] BF16 + weight_scale ABSENT (the native bf16 table, no scale multiply — the source-difference proof)
+  shard_  0: cos_min=+0.99998 rel_max=1.607e-02 (2s total)
+  shard_ 16: cos_min=+0.99997 rel_max=1.611e-02 (30s total)
+  shard_ 32: cos_min=+0.99998 rel_max=1.611e-02 (66s total)
+  shard_ 48: cos_min=+0.99997 rel_max=1.596e-02 (105s total)
+  shard_ 64: cos_min=+0.99997 rel_max=1.602e-02 (144s total)
+  shard_ 80: cos_min=+0.99997 rel_max=1.612e-02 (183s total)
+  shard_ 96: cos_min=+0.99997 rel_max=1.611e-02 (221s total)
+  shard_112: cos_min=+0.99998 rel_max=1.609e-02 (261s total)
+  shard_127: cos_min=+1.00000 rel_max=1.609e-02 (298s total)
+R380_PLE_SIZES_OK int6=15360344064 B scales=1280028672 B (298s) -- byte-exact the champion store's sizes (the row count drives them; the VALUES differ: bf16-native source, one quantization hop less)
+/stage.py:268: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:1556.)
+  P = torch.frombuffer(bytes(p_buf), dtype=torch.uint8).view(len(gids), ROW_BYTES)
+R380_PLE_REREAD_GATE random2000: cos=+0.99976 rel_max=1.592e-02
+R380_PLE_STAGE_DONE worst_cos=+0.99996 worst_shard=3 model=/models/target out=/out
+R380_PLE_SIZE_OK int6=15360344064 scales=1280028672 (byte-exact the champion store's sizes)
+15d6659b11ece66d2f6cd379e31cd180c4bd8297636bc174cb998bff913fb4e6  /pleoffload_q4a3b-bf16/ple_ngram.int6
+c8b1c2d1bfba1070f85238b240e3d306efffe863e45c2a78e1b5e5a3bd6d73a5  /pleoffload_q4a3b-bf16/ple_ngram.scales.f16
+16640372736	/pleoffload_q4a3b-bf16
+total 16250380
+drwxr-xr-x  2 root root        4096 Dec  7 20:11 .
+drwxr-xr-x 29 root root        4096 Dec  7 20:10 ..
+-rw-r--r--  1 root root 15360344064 Dec  7 20:16 ple_ngram.int6
+-rw-r--r--  1 root root  1280028672 Dec  7 20:16 ple_ngram.scales.f16
+R380_PLE_SHA_OK (the store sha256s + du + listing banked at /root/build/p76b_r380_onlineq/ple_store_bf16.*)
+R380_PLE_STAGE_ALL_DONE 2026-12-07T20:16:56Z store=/pleoffload_q4a3b-bf16 int6=15360344064 scales=1280028672 model=/models/qwen4-35b-a3b-bf16

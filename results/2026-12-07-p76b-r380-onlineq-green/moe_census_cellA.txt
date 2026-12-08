@@ -1,0 +1,7 @@
+62:(APIServer pid=13) INFO 12-07 20:41:39 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+152:(Worker pid=739) INFO 12-07 20:42:08 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+160:(Worker pid=740) INFO 12-07 20:42:08 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)
+182:(Worker_TP0 pid=739) INFO 12-07 20:42:10 [mxfp4.py:624] Using 'XPU' Mxfp4 MoE backend.
+192:(Worker_TP0 pid=739) INFO 12-07 20:42:12 [mxfp4.py:1996] Using MoEPrepareAndFinalizeNoDPEPModular
+193:(Worker_TP0 pid=739) INFO 12-07 20:42:12 [mxfp4.py:1997] Using XPUExpertsMxFp4
+329:(EngineCore pid=496) INFO 12-07 20:51:49 [mxfp4_w4a16.py:194] ArcXpuPlatform: mxfp4 w4a16 reroute ACTIVE — XPUMxFp4LinearKernel.apply_weights -> _xpu_C.fp4_gemm_w4a16 (no per-call activation quant; stock w4a4 via ARC_MXFP4_MODE=w4a4)

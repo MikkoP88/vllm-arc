@@ -1,0 +1,98 @@
+# instruments — the r380 D2 online-mxfp4 close-out (all RC=0 unless noted)
+
+Run at bank time (2026-12-08) over the bank bytes + the tree:
+
+- bash -n r380_online_mxfp4_ab.sh — RC=0 (the leg runner, as-run md5
+  d41867dac7ef95414ffcdaf3d5e5deb2, the banked copy = the rig bytes)
+- bash -n r380_stage_ple_run.sh — RC=0 (the PLE staging wrapper)
+- ruff check r380_stage_ple_bf16.py — clean (the repo face, pyproject
+  pinned version)
+- LF byte check: tr -cd '\r' | wc -c = 0 on both .sh tools (283/104
+  lines) and the .py (836... corrected: runner 871 lines post-edit,
+  stager per bank bytes), the VERDICT + REDACTION notes
+- The bank pull: tarball md5 603eb4b8066f02e0ed6bd989393607a8 verified
+  BOTH sides (rig + local) in SEPARATE ssh calls; the 71-file
+  SHA256SUMS cut over the REDACTED bytes, sha256sum -c all-OK
+- leak_sweep (the full pattern set): clean at bank time — one
+  iteration: the first REDACTION-note draft quoted the literal in its
+  own table (8 self-hits, the sweep caught it BEFORE any git add — the
+  gate working as designed); the note rewritten per the r377a
+  precedent (describe the form, never transcribe), re-run clean
+  (tracked + untracked + staged)
+- validate_docs: 0/0 across the fork docs (post re-tell, at commit
+  time)
+- check_currency: clean rel/v0.30.0-b70-cert32 (the evidence-total
+  claim sites re-told at 353/324 before the run)
+
+The leg-time gates are the leg's own 42 GATE markers (leg.log +
+markers.txt, banked): GATE_FAIL=0. The run-1 RED leg's 8 FAIL markers
+ride run1_red/leg.log verbatim.
+
+The close-out instrument set (2026-12-08, at the post-freeze tree):
+
+$ the bankchain fixed point (the r377a-class chain, the freeze blocks
+  spliced byte-exact; the Windows CRLF-capture class normalized to LF
+  at splice — the first r342 attempt silently no-op'd on \r markers,
+  caught by the still-failing gate, re-spliced non-vacuously with the
+  pin grep + the fixed-point byte compare):
+  - r342: +2 this close-out (FROZEN_SUMS +1 the bank manifest pin at
+    271; FROZEN_RESIDUE +1 the note's sha at 576) — clean at the
+    fixed point (R342_FIXED_POINT_OK, the re-freeze reproduces the
+    spliced bytes)
+  - r346: the STATUS-arc block-5 sha moved (the D2 record replaced
+    the D1 block's NEXT paragraph in-span, no new block born) — clean
+    at 268 figure-bearing blocks, fixed point OK
+  - r347: the born CHANGELOG block-0 pin + the three moved history
+    table pins (102 blocks), then the span-fix re-freeze (see the
+    check_currency line below) — fixed point OK x2
+  - r348: the three moved tool shas re-pinned via sha-line Edits
+    (FROZEN_WIRING untouched byte-identical, member count stable 4) —
+    clean, fixed point OK
+[RC 0]
+
+$ r293 truthcheck
+R293_TRUTHCHECK_OK: 16 reports, every traced value re-derives from the banked artifacts
+[RC 0]
+
+$ r318 fix-reverify
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts
+[RC 0]
+
+$ r319 form census
+TOTAL_KINDS=3
+[RC 0]
+
+$ bash -n on the standing shell pair (leak_sweep + check_currency)
+PAIR_OK
+[RC 0]
+
+$ bash -n on the r380 rung pair (the leg runner + the PLE staging wrapper)
+RUNG_PAIR_OK
+[RC 0]
+
+$ python -m py_compile on the banked python instrument (r380_stage_ple_bf16.py)
+PYCOMPILE_OK
+[RC 0]
+
+$ ruff on the three re-spliced law tools + the rung py (the repo face)
+All checks passed!
+[RC 0]
+
+$ CR-byte check on the re-spliced law tools (binary-mode count)
+CR_CLEAN
+[RC 0]
+
+$ check_currency — clean rel/v0.30.0-b70-cert32, AFTER the span rule
+  caught the fresh D2 CHANGELOG section freezing behind the canonical
+  ledger (the phase key extracts "P7.6" from the README's "P0 through
+  P7.6b D2"; the P7.6 row's max bank increment r370 must ride the
+  section): the truthful fix landed — the A/B line now names the
+  r370-established fp8 main-KV + r372-established fp8 idx champion
+  posture it A/B'd against, the D1-section precedent form
+[RC 0]
+
+$ validate_docs (post re-tell, post span fix)
+0 error(s), 0 advisory(ies) across 29 fork docs
+[RC 0]
+
+R380_INSTRUMENTS_OK
