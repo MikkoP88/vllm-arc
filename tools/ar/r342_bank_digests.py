@@ -587,6 +587,7 @@ results/2026-12-07-p76e-r375-mxqsa-wiring-green|620df091d5dbe1bec5db921e59b0c278
 results/2026-12-07-p76f-r376-mxk8v4-green|13a548b377382266d66cde69ea83eb9e95de982e86e26b64ed1bbd8a944a6d41|1
 results/2026-12-07-p76g-r377-mxfp4-green|d411f06e61d4ae2924cdeab899fb0f41b231b063b33d6b5cd4442c57eac73d5c|1
 results/2026-12-08-p76b-r381-onlineq-green|03285d5a7f6dbbc4bd45d39c7da3ad08ad543760f6f58d1d328638ed654ae078|1
+results/2026-12-08-p77-r382-mtpsurvey|26ada1a36878cf9cdedb9fe2d8cbab797a41ed1806952d00e35389694b6ba984|1
 """
 
 PRE_CONVENTION = """

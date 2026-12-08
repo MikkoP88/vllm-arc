@@ -775,6 +775,51 @@ NEXT: P7.7 MTP k=3 (the qwen4 speculative lane — the P7.7 legs per
 the plan; lm_head/embed law-unreachable online; the draft names join
 the ignore-list surface only if the lane needs it).
 
+**P7.7 r382 — the MTP k=3 pre-leg survey GREEN at run 4**
+(`results/2026-12-08-p77-r382-mtpsurvey/`, 2026-12-08): the honest
+four-run instrument convergence, every run preserved verbatim —
+run 1 LEG_RC=1 (the composite-config placement: the mtp block lives
+under `text_config` (`R382_CFG_TOP_MTP {}` vs the recorded TC block)
++ the `mtp.layers.<idx>` naming), run 2 the config-adapter HALF
+(the architecture check refusal), run 3 `register_model()` + the
+ParallelConfig `tp_size`→`tensor_parallel_size` field-rename miss,
+run 4 GREEN zero FAILs (`R382_SURVEY_DONE 2026-12-08T05:08:34Z`).
+ALL FOUR design questions answered from recorded values, a pure
+read-only leg (NO GPU, NO serve, W14 untouched) on the UNCHANGED
+p74i image + the staged FP8 checkpoint: **the recipe's field
+PRESENT** (`index_share_for_mtp_iteration` at speculative.py:430,
+live census True, the exact recipe command shape CONSTRUCTS at tp=2
+— `R382_SPEC_BUILT_OK` + `R382_SPEC_INDEX_SHARE True`, the plain
+fallback also builds); **the draft architecture = `['Qwen4ExpMTP']`
+— EXACTLY this fork's own registered class** (`R382_DRAFT_MODEL_TYPE
+qwen4_exp_mtp`, `R382_DRAFT_QUANT fp8`; the chain proven live:
+checkpoint `qwen4_moe` → the fork's config adapter → `qwen4_exp` →
+the wheel's mtp branch :832-850 → `qwen4_exp_mtp` +
+`architectures ["Qwen4ExpMTP"]`, n_predict from
+`mtp_num_hidden_layers`=1, share_mtp_indices, hc_mult from
+`hc_count`); **the draft weights ALL PRESENT** (1565 mtp tensors =
+the 1-layer draft, the family arithmetic closing exactly 1541 mlp
++ 9 self_attn + 4+4 HC + 7 mtp-level; the experts checkpoint
+BLOCK-FP8 — 768 = 256 experts x 3 projections of F32 [4,16]/[16,4]
+[128,128] scales — the non-expert draft modules BF16 via exactly
+the 20 mtp `modules_to_not_convert` entries of the 809; no
+shared_head tensors, lm_head BF16 [248320, 2048] + tie False); the
+wheel's own mtp-resolution source banked (1966 lines, the
+:635-639 draft-cache-hash factor — the graph/compile cache keys on
+index_share). THE P7.7 SERVE-LEG DESIGN DERIVED: the recipe command
+lawful as-is (zero fork edits), the draft loads through the in-tree
+`Qwen4ExpMTP` with NO staging leg, the champion env posture
+composes unchanged (the r370-established fp8 main-KV + the
+r372-established fp8 idx + the PLE tier + `mamba_cache_mode:
+'align'` — the donor mtp.py constraint), the W13 draft-quant axis
+a MEASURED decision (acceptance the arbiter). Hygiene: the bank
+born-CLEAN (zero host addresses — no serve logs, no redaction
+owed), W14 health-200 with the qwen3.8-flashnext identity before
+the leg and at close-out.
+NEXT: the P7.7 MTP k=3 SERVE leg — the recipe command on the
+champion env posture (boot + face + acceptance measured e2e), then
+P7.7b LMCache.
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

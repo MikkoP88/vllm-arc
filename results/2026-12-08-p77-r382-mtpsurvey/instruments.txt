@@ -1,0 +1,54 @@
+# instruments.txt — the r382 close-out instrument record (all RC0 at write time)
+R382_INSTRUMENTS_START
+
+Local standing gates at file-write time:
+- tools/ar/r382_survey_run.sh: bash -n clean, CR-free (tr -d | cmp), the
+  runner embeds the survey bytes byte-identically (three splice passes via
+  byte scripts: 10826 -> 11048 -> 11074 bytes; splice script asserts
+  before/after byte-identity of the heredoc region + unchanged bytes
+  outside it)
+- tools/ar/r382_mtp_survey.py: ruff clean (repo pyproject rule set), python
+  -m py_compile clean, CR-free; two %-format sites fixed to .format (UP031)
+- leak_sweep untracked: clean at file-write time (both tools + the fresh
+  bank tree, full pattern set); re-run tracked+untracked+staged at bank
+  time and after git add -f — the bank born-clean, zero host addresses
+  (no serve logs this leg, the mq_connect_ip class cannot arise)
+
+Ship + run (the rig laws held):
+- ship and launch in SEPARATE ssh calls; md5 verified in its own call both
+  sides each iteration (d5039b69b4ad2604166078f73ad35630 /
+  0d3980ef6fe8e710813a9605d3e7a985 at the final form)
+- run 1 preserved verbatim at run1_instrument_miss/ (LEG_RC=1 on the
+  composite-config placement + layer-naming gates); run 2 at
+  run2_adapter_half/ (the config-adapter half alone: the architecture
+  check refusal); run 3 at run3_register_model/ (the full plugin chain:
+  ModelConfig OK, the ParallelConfig tp_size field-rename miss); run 4
+  the GREEN top level, zero FAIL lines
+- the leg is read-only: no GPU, no serve, no containers killed, W14
+  untouched (health-200 with the qwen3.8-flashnext identity before the
+  leg and at close-out)
+- tarball pull md5-verified both sides in separate calls
+  (4a566642dc238cc7033e4c326b28e0cc); extraction --strip-components=1
+- the as-run tools banked byte-identical per the r380 convention
+  (md5s above); the heredoc-extracted .py differs only by the bash
+  heredoc trailing newline (the known class, recorded in VERDICT.md)
+
+The bankchain (this increment):
+- r342 --freeze + splice: +1 bank manifest pin (the new bank's SUMS), the
+  FROZEN_SUMS/FROZEN_RESIDUE regions re-spliced via the CRLF-normalizing
+  byte-script path, verified non-vacuously (the moved-sha proof)
+- r346 --freeze + splice: the moved guide-block shas after the docs
+  re-tell
+- r347 --freeze + splice: the born CHANGELOG block pin + the moved history
+  pins; then the r348 sha-line Edits (FROZEN_TOOLS only — FROZEN_WIRING
+  never re-assembled, the 3x-bite law)
+- the per-region fixed point: a fresh --freeze AFTER the Edits reproduces
+  every spliced region (the region parser, not whole-file compare)
+
+Standing gates at close-out (all green before the banking PR):
+- r293 truthcheck + r318 reverify + r319 form census (the three digest
+  gates at fixed point)
+- the bash -n standing + rung pairs (runner + survey), py_compile, ruff
+- leak_sweep tracked+untracked+staged; check_currency clean at the
+  certified tag; validate_docs 0/0 across the fork docs
+R382_INSTRUMENTS_OK
