@@ -1,0 +1,52 @@
+# instruments — the r384 P7.7 deep-analysis close-out (all RC=0 unless noted)
+
+Run at bank time (2026-12-08) over the bank bytes + the tree:
+
+- python -m py_compile + ruff — RC=0 across r384_draft_census.py (md5
+  c58ec9866516dc2d2bffc476c9d64be4) + r384_accept_analysis.py; zero CR
+  bytes on both (LF-only, the tr -d ship path md5-identical both
+  sides)
+- The census on the rig: run under the HOST python3 3.12 (/usr/bin/
+  python3, the r379 law — the arc image's site-packages .pth torch
+  auto-import kills in-image probes; this leg never entered an arc
+  container), pure-stdlib safetensors header parse (data_offsets are
+  header-authoritative bytes — no numel arithmetic), READ-ONLY over
+  /models/qwen4-35b-a3b-fp8, no GPU, no serve, W14 untouched
+- The honest three-attempt census record (all three runs preserved in
+  the transcript + tool history): v1 RC=1 the shared-surface check
+  refusing at n=1 (the exact-name embed check — the wrapper path is
+  model.language_model.embed_tokens.weight, found by the direct header
+  probe, fixed to the suffix match); v2 RC=1 same class (the
+  model.-prefixed guess still not the wrapper's path); v3 RC=0 GREEN —
+  the refusal path proven working both times (no partial banks)
+- The census output md5 7ae27d0ad0417138da4e797d55bc25f0 verified BOTH
+  sides in SEPARATE ssh calls (the ssh-ship-race law)
+- The analysis over the r383 BANKED windows (spec_metrics_cellA.txt x2,
+  copied to windows_run2.txt / windows_run1.txt — the bank-basename-
+  collision law) + the census: RC=0, FAILS=0, every window identity
+  asserted (mean = 1+accepted/steps; Avg% = accepted/drafted;
+  per-position = rate×steps; the cross-run per-position identity; the
+  memory split closing to the measured delta; the census lines present)
+- The analysis constants all carry banked provenance: the pool/available
+  figures from the r383 kv_pool captures + VERDICT; r22a 0.882 + the
+  ~10% e2m1-K class from the dense-lane records (the k-precision law);
+  the mxfp4 factor 17/64 bf16 (32 nibbles + 1 e8m0 scale per 32
+  elements) bounded additionally by the plain halving (the W13_SLICE
+  pair: 1.62% half / 2.38% mxfp4)
+- validate_docs: 0 error(s), 0 advisory(ies) across the fork docs at
+  the final tree (the new CHANGELOG P7.7 r384 section + STATUS-arc the
+  record + NEXT + the README/TESTING totals + the three history rows)
+- check_currency: clean rel/v0.30.0-b70-cert32 at the final tree (the
+  r342/r346/r347/r348 re-freezes completing the chain)
+- leak_sweep (the full pattern set): clean (tracked + untracked +
+  staged) — the bank born-CLEAN (no serve logs, no engine lines; the
+  host-address classes cannot arise in a pure analysis bank)
+
+The leg's own markers: R384_CENSUS_DONE (shard map + 1565 count +
+expert/dense byte classes + the shared surface x2) + the 28-line
+analysis record accept_analysis.txt (the determinism proof, the
+position decomposition, the memory split, the W13 close at both TP
+readings, the experts-arm deferral, the two named capture points) —
+R384_ANALYSIS_VERDICT GREEN FAILS=0. W14: untouched throughout
+(no GPU, no containers); health-200 (the qwen3.8-flashnext identity)
+re-verified at close-out.
