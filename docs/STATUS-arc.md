@@ -680,14 +680,57 @@ stdlib-only probe never needs the image's torch); the census
 re-ran clean under the HOST python3 3.12.3 via
 `r379_census_run.sh`, both logs banked, the download+verify half
 already complete and untouched by the re-run.
-NEXT: D2 (r380) the online mxfp4 leg on the staged base —
-`ARC_QUANT=mxfp4` + the ignore list (`*linear_attn*`, `*ple*`,
-the P7.7 draft names; lm_head/embed law-unreachable), the
-`Quantized %d layers` boot-line gate (base_loader.py:122) + the
-battery + the A/B vs the FP8-checkpoint champion (the r369
-cross-image law), then D3 (r381) the online mxfp8 leg — the
-convergence law holds, the full battery only at convergence, then
-P7.7 MTP k=3.
+D2 (r380) the online mxfp4 leg is GREEN (run 2, the honest two-run
+record; bank `results/2026-12-07-p76b-r380-onlineq-green/`, the
+run-1 RED bundle preserved verbatim under `run1_red/`) — the
+online-quant parity menu's mxfp4 entry LANDED on real weights. Run 1
+RED GATE_FAIL=8 (2026-12-07T20:32:26Z) refuted the config-only
+posture (`ARC_QUANT` unset + `ARC_QUANTCFG='{"moe":"mxfp4"}'`): the
+base loaded FULLY UNQUANTIZED (`-5.41 GiB` at KV init, ZERO
+`Quantized` lines — the silent no-op, while every champion axis held
+pre-death, isolating the failure to exactly the quant-config
+construction; cell B the champion identity PERFECT on the same leg).
+THE MECHANISM (from the wheel bytes — the online-quant caller
+contract BORN): `config/vllm.py:828` `if model_config.quantization is
+not None:` GATES the whole `get_quant_config` call — the resolved
+args RIDE a `--quantization` METHOD NAME, they cannot CREATE one; a
+config-only form on a quant-metadata-absent base is silently inert
+(no raise, no boot line, the KV OOM the only symptom), and the
+mxfp4-NAME forms cannot deliver moe-only either (the merge law's
+`or` pulls linear back; bare `mxfp4` resolves the FULL shorthand —
+attention-inclusive). The corrected posture, every link proven
+BEFORE the GPU spend (the flag-contract law): `ARC_QUANT=online` +
+`ARC_QUANTCFG='{"moe":"mxfp4"}'` — "online" a NAME but not a
+`_ONLINE_SHORTHANDS` key (the scoped args survive with
+`linear=None`), the raw-online branch constructs the moe-only config
+directly, "online" a lawful method on XPU. Run 2 GREEN GATE_FAIL=0
+(2026-12-07T21:05:23Z): the boot lines x2 TP ranks `Quantized 40
+layers of types: mlp.experts: 40 (from moe: QuantKey(u8,scale(
+u8,static,GroupShape(row=1, col=32)),symmetric))` — the engine's
+own census, `%d` = the preflight-derived `num_hidden_layers`,
+source=moe, ZERO linear-sourced records (attention, GDN, PLE,
+shared experts, hyper-connections ALL structurally unquantized —
+the MI350X default shape, NO ignore list needed); the battery 3x
+PROMPT_OK with LP_NAN=0 through the ONLINE-QUANTIZED experts
+end-to-end; the EXIT-trap W14 restore rc=0. THE A/B RECORD (the
+r369 law, never the gate): cell A pool 1,939,865 vs cell B 574,619
+EXACTLY — the SIXTH consecutive champion reproduction
+(r372/r375/r376/r377-run1/r377a/r380a) — the MEASURED delta
++1,365,246 = **+237.6% KV capacity** at the same champion KV
+posture (the experts fp8->mxfp4 shrink dominating the non-expert
+tree's fp8->bf16 growth); the temp-0 generations diverged on all 3
+prompts with BOTH cells coherent (the weights-format record; the
+P7.8 faces measure quality). The PLE-store pairing sub-leg GREEN
+(rides `run1_red/`): `/pleoffload_q4a3b-bf16` staged from the base's
+OWN native table (worst cos `+0.99996` vs the fp8-source original's
+`+0.99973`, sizes byte-exact, sha256s recorded) — the per-model
+store pairing is the law.
+NEXT: D3 (r381) the online mxfp8 leg — the SAME vehicle and posture
+law (`ARC_QUANT=online` + `ARC_QUANTCFG='{"moe":"mxfp8"}` ->
+`kMxfp8Dynamic` -> `Mxfp8OnlineMoEMethod`; the BF16 PLE store reused;
+the pool band + the boot-line gate at N=40), then P7.7 MTP k=3
+(lm_head/embed law-unreachable online; the draft names join the
+ignore-list surface only if the lane needs it).
 
 ## Improvement-lane status
 
