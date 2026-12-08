@@ -1,0 +1,84 @@
+=====  =====
+grep: : No such file or directory
+--- interface page-size law ---
+162:    block_size: int
+182:    def page_size_bytes(self) -> int:
+184:        The size of a page with `block_size` tokens in bytes.
+193:        return self.get_num_kernel_states(self.block_size)
+195:    def get_num_kernel_states(self, kernel_block_size: int) -> int:
+197:            return kernel_block_size // self.tokens_per_state
+223:        return cdiv(max_len, self.block_size)
+225:    def copy_with_new_block_size(self, block_size: int) -> Self:
+229:        return replace(self, block_size=block_size)
+292:    kernel_block_size: int | None = None,
+295:    bs = kernel_block_size if kernel_block_size is not None else spec.block_size
+296:    assert spec.block_size % bs == 0, (
+297:        f"Kernel block size {bs} must divide KV cache block size {spec.block_size}."
+299:    blocks_per_page = spec.block_size // bs
+313:    kernel_block_size: int | None = None,
+321:        *compute_layer_kv_cache_shape_bytes(spec, num_blocks, kernel_block_size),
+324:    padded_page_size = getattr(spec, "page_size_padded", None)
+325:    if padded_page_size is not None:
+326:        assert kernel_block_size is None or kernel_block_size == spec.block_size, (
+339:        if padded_page_size is not None and physical_idx == page_grid_end - 1:
+340:            current_stride = max(current_stride, padded_page_size)
+341:            assert current_stride % padded_page_size == 0
+353:    kernel_block_size: int | None = None,
+364:        spec, num_blocks, kernel_block_size
+371:        dense_page_size = prod(compute_layer_kv_cache_shape_bytes(spec, 1)[1:])
+372:        if block_stride != dense_page_size:
+376:                f"{block_stride} != page {dense_page_size}), so a manager "
+378:                f"{kernel_block_size} tokens. Reduce --block-size to "
+379:                f"{kernel_block_size} or set VLLM_KV_CACHE_LAYOUT to a "
+393:        kernel_block_size,
+418:    page_size: int
+426:    def page_size_bytes(self) -> int:
+427:        return self.page_size
+434:        return self.blocks_per_request * self.page_size
+452:    page_size: int
+459:    def page_size_bytes(self) -> int:
+460:        return self.page_size
+466:        return cdiv(num_tokens, self.block_size)
+469:        return cdiv(vllm_config.model_config.max_model_len, self.block_size) * (
+470:            self.page_size
+480:    num_kv_heads: int
+481:    head_size: int
+483:    head_size_v: int = None  # type: ignore[assignment]
+485:    page_size_padded: int | None = None
+498:        if self.head_size_v is None:
+499:            object.__setattr__(self, "head_size_v", self.head_size)
+505:        return self.num_kv_heads
+512:        return (self.head_size + self.head_size_v) * get_dtype_size(self.dtype)
+515:    def unpadded_page_size_bytes(self) -> int:
+519:    def page_size_bytes(self) -> int:
+===== /opt/venv/lib/python3.12/site-packages/vllm/platforms/interface.py =====
+57:def get_assigned_physical_gpu_ids() -> list[int] | None:
+217:    def get_max_output_tokens(self, prompt_len: int) -> int:
+240:    def get_pass_manager_cls(cls) -> str:
+248:    def get_compile_backend(cls) -> str:
+373:    def get_attn_backend_cls(
+383:    def get_supported_vit_attn_backends(cls) -> list["AttentionBackendEnum"]:
+389:    def get_vit_attn_backend(
+391:        head_size: int,
+420:    def get_device_capability(
+496:    def get_device_name(cls, device_id: int = 0) -> str:
+501:    def get_device_uuid(cls, device_id: int = 0) -> str:
+506:    def get_device_total_memory(cls, device_id: int = 0) -> int:
+511:    def get_all_gpu_pci_bus_ids(cls) -> dict[int, str]:
+609:    def update_block_size_for_backend(cls, vllm_config: "VllmConfig") -> None:
+611:        Ensure block_size is compatible with the attention backend.
+612:        For hybrid models, also aligns block_size with mamba page sizes.
+629:        if not cache_config.user_specified_block_size:
+631:                preferred = backend_cls.get_preferred_block_size(
+640:            cache_config.block_size = preferred
+645:            cls._align_hybrid_block_size(vllm_config, backend_cls)
+651:            cls._align_heterogeneous_kv_block_size(vllm_config, backend_cls)
+654:    def _align_heterogeneous_kv_block_size(
+665:        ``unify_kv_cache_spec_page_size`` cannot reconcile them. We do it here
+668:        1. Bump the primary ``block_size`` (kernel-aligned) until the primary
+670:        2. Record that shared page in each padded spec's ``*_page_size_padded``
+676:        and set its ``*_page_size_padded`` hint below.
+693:                block_size=1,
+695:                head_size=model_config.get_head_size(),
+700:            return backend_cls.customize_spec(spec).page_size_bytes
+730:        # block is rounded up to (never below the already-chosen block_size).

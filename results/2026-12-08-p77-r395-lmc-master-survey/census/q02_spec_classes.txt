@@ -1,0 +1,16 @@
+===== /opt/venv/lib/python3.12/site-packages/vllm/v1/kv_cache_interface.py =====
+182:    def page_size_bytes(self) -> int:
+426:    def page_size_bytes(self) -> int:
+459:    def page_size_bytes(self) -> int:
+479:class AttentionSpec(KVCacheSpec):
+519:    def page_size_bytes(self) -> int:
+539:class FullAttentionSpec(AttentionSpec):
+646:class MLAAttentionSpec(FullAttentionSpec):
+807:class SlidingWindowSpec(AttentionSpec):
+1020:    def page_size_bytes(self) -> int:
+1185:class UniformTypeKVCacheSpecs(KVCacheSpec):
+1205:    def page_size_bytes(self) -> int:
+--- FullAttentionSpec body ---
+class FullAttentionSpec(AttentionSpec):
+--- SlidingWindowSpec body ---
+class SlidingWindowSpec(AttentionSpec):

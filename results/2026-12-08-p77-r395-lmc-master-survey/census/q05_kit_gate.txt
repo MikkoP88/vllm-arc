@@ -1,0 +1,375 @@
+--- kit adapter sites ---
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+/build/vllm-arc/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+===== /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py =====
+f080d9121e887058dd26296238112995  /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+--- the p628 uniform-row gate region ---
+        #  not called, we should consider removing it.
+        assert len(self.kv_caches) == 0 and len(kv_caches) > 0
+        self.kv_caches = kv_caches
+        if self.lmcache_engine is not None:
+            # [ARC-P628-LMC-KVGATE] fail-loud uniform-KV-row gate. The
+            # KV_2LTD memory object is single-hidden-size by design, so a
+            # store can only be byte-true when every attention layer's
+            # per-token row width (kv_heads * head_size -- the last axis of
+            # the pool view this kit hands the connector) is the same.
+            # Two-head-size attention hybrids violate that structurally
+            # (gemma-4: 50 sliding hd256 -> 2048/rank + 10 full hd512 ->
+            # 1024/rank): the engine's get_num_kv_heads()/get_head_size()
+            # mix the groups (logged kv shape (60,2,1024,8,512) -- a row
+            # matching neither pool), and the first real store misaddresses
+            # the pool and wedges inside the store lock until the
+            # execute-model watchdog kills EngineCore (r108w wedge-time
+            # py-spy: results/2026-11-06-p628-gemma4/phaseC/cert16_boot/).
+            # Refuse at boot, never at request time. Uniform models are
+            # unaffected; equal-row-width groups (8x256 + 4x512) pass and
+            # are byte-true by construction.
+            _gate_names = (
+                self._attn_layer_names
+                if self._attn_layer_names
+                else list(kv_caches)
+            )
+            _rows = set()
+            for _n in _gate_names:
+                if _n not in kv_caches:
+                    continue
+                _t = kv_caches[_n]
+                for _x in _t if isinstance(_t, (list, tuple)) else (_t,):
+                    if isinstance(_x, torch.Tensor) and _x.dim() > 0:
+                        _rows.add(int(_x.shape[-1]))
+            if len(_rows) > 1:
+                raise ValueError(
+                    "arc p628: LMCache store requires a uniform per-layer "
+                    f"KV row width across attention layers; got {sorted(_rows)}. "
+                    "A two-head-size attention hybrid cannot be addressed by "
+                    "single-hidden-size KV_2LTD memory objects -- boot with "
+                    "ARC_LMC=0 for this model."
+                )
+            if self._mamba_group_idx is not None:
+                # Hybrid: attention tensors in group order (layer count must
+                # match the engine's kv_shape[0]).
+                attn_kvs = [
+                    self._arc_attn_pool_view(kv_caches[n])
+                    for n in self._attn_layer_names
+                    if n in kv_caches
+                ]
+                missing = [
+                    n for n in self._attn_layer_names if n not in kv_caches
+                ]
+                if missing:
+                    logger.warning(
+                        "Attn layer tensors missing from kv_caches: %s", missing
+                    )
+                logger.info(
+                    "Hybrid register_kv_caches: %d attn tensors "
+                    "(engine expects %d layers)",
+                    len(attn_kvs),
+                    self.lmcache_engine.metadata.kv_shape[0],
+--- the walk region ---
+        # fork; fall back to the public name for upstream parity.
+        kv_cache_config = getattr(self._parent, "_kv_cache_config", None) or getattr(
+            self._parent, "kv_cache_config", None
+        )
+        self._fa_group_idx = 0
+        self._mamba_group_idx: int | None = None
+        self._attn_layer_names: list[str] = []
+        self._mamba_layer_names: list[str] = []
+        self._idx_layer_names: list[str] = []
+        # arc r390: (block_size, head_size, tokens_per_state, dtype) of the
+        # compressed idx class -- captured from the first idx layer spec at
+        # walk time (the wheel's MLA merge asserts uniform geometry within
+        # a group; the cross-group check below fails loud if that ever
+        # loosens). Consumed by _init_qsa_idx_engine.
+        self._idx_geom: tuple | None = None
+        self._mamba_page_size_bytes: int | None = None
+        self._mamba_tokens_per_page: int | None = None
+        self._mamba_group_ids: list[int] = []
+        self._attn_kvcaches: list[torch.Tensor] = []
+        self._mamba_kvcaches: list[torch.Tensor] = []
+        self.mamba_engine: LMCacheEngine | None = None
+        # arc r390: the compressed idx class's engine + registered tensors.
+        self._idx_kvcaches: list[torch.Tensor] = []
+        self.qsa_idx_engine: LMCacheEngine | None = None
+        # llm-scaler v136: scheduler-side mamba lookup client (joint clamp)
+        # and worker-side mamba lookup server — a second zmq lookup pair
+        # under engine_id f"{rpc_engine_id}-mamba".
+        self._mamba_lookup_client = None
+        self.mamba_lookup_server = None
+        if kv_cache_config is not None and getattr(
+            kv_cache_config, "has_mamba_layers", False
+        ):
+            from vllm.v1.kv_cache_interface import (
+                FullAttentionSpec,
+                MLAAttentionSpec,
+                MambaSpec,
+                SlidingWindowSpec,
+                UniformTypeKVCacheSpecs,
+            )
+
+            attn_names: list[str] = []
+            mamba_names: list[str] = []
+            idx_names: list[str] = []
+            idx_geom: tuple | None = None
+            mamba_group_ids: list[int] = []
+            fa_group_ids: list[int] = []
+            for g_idx, group in enumerate(kv_cache_config.kv_cache_groups):
+                spec = group.kv_cache_spec
+                if isinstance(spec, UniformTypeKVCacheSpecs):
+                    # arc r389 (P7.7b): the 0.30 hybrid-manager assembly wraps
+                    # each group's spec in UniformTypeKVCacheSpecs, so the raw
+                    # isinstance chain below matched NOTHING on qwen4 (the r388
+                    # wrapper-blind death: attn_names=[], _mamba_group_idx=None,
+                    # the metadata fell back to the dense form and the p628
+                    # uniform-row gate walked every raw tensor -> the five-width
+                    # raise). Walk the per-layer specs -- the wheel's own
+                    # iter_layer_specs() convention -- and classify each layer
+                    # on its own spec.
+                    group_fa = False
+                    group_mamba = False
+                    for layer_name, layer_spec in spec.kv_cache_specs.items():
+                        if isinstance(layer_spec, MambaSpec):
+                            # Uniform-page-size grouping may split the
+                            # recurrent layers across several groups with
+                            # identical specs. Merge them into one logical
+                            # mamba engine; all groups must share the same
+                            # page geometry (GDN + PLE publish the identical
+                            # padded geometry via the platform's
+                            # max->pad->inject).
+                            if self._mamba_page_size_bytes is not None and (
+                                self._mamba_page_size_bytes
+                                != layer_spec.page_size_bytes
+                                or self._mamba_tokens_per_page
+                                != layer_spec.block_size
+                            ):
+                                raise ValueError(
+                                    "Mamba groups with differing page geometry "
+                                    "are not supported"
+                                )
+                            self._mamba_page_size_bytes = layer_spec.page_size_bytes
+                            self._mamba_tokens_per_page = layer_spec.block_size
+                            mamba_names.append(layer_name)
+                            group_mamba = True
+                        elif (
+                            isinstance(layer_spec, MLAAttentionSpec)
+                            and getattr(layer_spec, "tokens_per_state", 1) > 1
+                        ):
+                            # The compressed QSA search index. MLAAttentionSpec
+                            # SUBCLASSES FullAttentionSpec, so this branch MUST
+                            # run before the attn classification -- the
+                            # 128-wide idx rows must never join
+                            # _attn_layer_names or the p628 uniform-row gate
+                            # refires on the width mismatch (the exact r388
+                            # failure via the corrected walk). The idx
+                            # store/retrieve set joins as the third cache
+                            # class (r390, the r388b survey answer: no
+                            # tolerance mechanism exists and idx states are
+                            # not re-derivable on a warm re-hit).
+                            idx_names.append(layer_name)
+                            _g = (
+                                int(layer_spec.block_size),
+                                int(layer_spec.head_size),
+                                int(layer_spec.tokens_per_state),
+                                layer_spec.dtype,
+                            )
+                            if idx_geom is None:
+                                idx_geom = _g
+                            elif idx_geom != _g:
+                                raise ValueError(
+                                    "Compressed idx layers with differing "
+                                    f"geometry are not supported: {idx_geom} "
+                                    f"vs {_g}"
+                                )
+                        elif isinstance(
+                            layer_spec, (FullAttentionSpec, SlidingWindowSpec)
+                        ):
+                            attn_names.append(layer_name)
+                            group_fa = True
+                            if getattr(
+                                getattr(layer_spec, "kv_quant_mode", None),
+                                "is_turboquant",
+===== /build/vllm-arc/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py =====
+9f2927253a83f4547f7dbfcb6e84f734  /build/vllm-arc/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+--- the p628 uniform-row gate region ---
+            )
+            return
+        connector_metadata = self._parent._get_connector_metadata()
+        assert isinstance(connector_metadata, LMCacheConnectorMetadata)
+
+        assert len(self.kv_caches) > 0
+
+        if len(self._attn_kvcaches) > 0:
+            kvcaches = self._attn_kvcaches
+        else:
+            kvcaches = [
+                self._arc_attn_pool_view(t)
+                for t in self.kv_caches.values()
+            ]
+        device = kvcaches[0].device
+        if self.current_layer == 0:
+            self.layerwise_storers = []
+
+            is_first = True
+
+            for idx, request in enumerate(connector_metadata.requests):
+                save_spec = request.save_spec
+                if save_spec is None or not save_spec.can_save:
+                    continue
+
+                token_ids = request.token_ids
+                assert isinstance(token_ids, list)
+
+                slot_mapping = request.slot_mapping
+                assert isinstance(slot_mapping, torch.Tensor)
+                assert len(slot_mapping) == len(token_ids)
+
+                # TODO: have a pre-allocated buffer to hold the slot_mappings
+                slot_mapping = slot_mapping.to(device)
+
+                if self.kv_role == "kv_producer":
+                    skip_leading_tokens = 0
+                else:
+                    skip_leading_tokens = save_spec.skip_leading_tokens
+
+                    if skip_leading_tokens == len(token_ids):
+                        continue  # skip this request
+                    # Align to lmcache chunk size
+                    skip_leading_tokens = (
+                        skip_leading_tokens
+                        // self._lmcache_chunk_size
+                        * self._lmcache_chunk_size
+                    )
+
+                store_mask = torch.ones(len(token_ids), dtype=torch.bool)
+                store_mask[:skip_leading_tokens] = False
+
+                logger.debug(
+                    "Storing KV cache for %d out of %d tokens "
+                    "(skip_leading_tokens=%d) for request %s",
+                    len(token_ids) - skip_leading_tokens,
+                    len(token_ids),
+                    skip_leading_tokens,
+                    request.req_id,
+                )
+
+--- the walk region ---
+        # dp > 1
+        if (
+            vllm_config.parallel_config.data_parallel_size_local == 1
+            or vllm_config.parallel_config.data_parallel_rank_local == 0
+        ):
+            # Start internal API server if enabled
+            # The enabled check is in the InternalAPIServer constructor.
+            # 0.5.5's InternalAPIServer expects an LMCacheManager rather than
+            # the connector; these are auxiliary services, so any mismatch
+            # degrades to disabled instead of failing the engine.
+            self.api_server = None
+            self.plugin_launcher = None
+            try:
+                self.api_server = InternalAPIServer(self)
+                self.api_server.start()
+            except Exception:
+                logger.warning(
+                    "InternalAPIServer unavailable on this lmcache version; "
+                    "continuing without it",
+                    exc_info=True,
+                )
+                self.api_server = None
+            try:
+                # Launch plugins
+                self.plugin_launcher = RuntimePluginLauncher(
+                    self.config,
+                    role,
+                    self.worker_count,
+                    -1
+                    if self.lmcache_engine is None  # scheduler side
+                    else self.lmcache_engine.metadata.worker_id,
+                )
+                self.plugin_launcher.launch_plugins()
+            except Exception:
+                logger.warning(
+                    "RuntimePluginLauncher unavailable; continuing without it",
+                    exc_info=True,
+                )
+                self.plugin_launcher = None
+        else:
+            self.api_server = None  # type: ignore[assignment]
+            self.plugin_launcher = None  # type: ignore[assignment]
+        logger.info(
+            "LMCache initialized for role %s with version %s, "
+            "vllm version %s, lmcache cache_engine metadata: %s",
+            role,
+            utils.get_version(),
+            VLLM_VERSION,
+            getattr(self.lmcache_engine, "metadata", None),
+        )
+
+    def get_inference_info(self) -> dict:
+        """Get inference information including vLLM config and related details.
+
+        Returns:
+            dict: Dictionary containing inference information
+        """
+        # Get vLLM config information
+        vllm_config = self._vllm_config
+
+        # Use vLLM config's string representation and add specific configs
+        inference_info = {
+            "vllm_version": VLLM_VERSION,
+            "lmcache_version": utils.get_version(),
+            "vllm_config": str(vllm_config),
+            "model_config": {
+                "model": getattr(vllm_config.model_config, "model", None),
+                "dtype": str(getattr(vllm_config.model_config, "dtype", None)),
+                "max_model_len": getattr(
+                    vllm_config.model_config, "max_model_len", None
+                ),
+                "vocab_size": vllm_config.model_config.get_vocab_size(),
+                "num_layers": getattr(
+                    vllm_config.model_config, "get_num_layers", lambda _: None
+                )(vllm_config.parallel_config),
+                "num_attention_heads": getattr(
+                    vllm_config.model_config, "get_num_attention_heads", lambda _: None
+                )(vllm_config.parallel_config),
+                "num_kv_heads": getattr(
+                    vllm_config.model_config, "get_num_kv_heads", lambda _: None
+                )(vllm_config.parallel_config),
+                "head_size": getattr(
+                    vllm_config.model_config, "get_head_size", lambda: None
+                )(),
+            },
+            "cache_config": {
+                "block_size": getattr(vllm_config.cache_config, "block_size", None),
+                "cache_dtype": str(
+                    getattr(vllm_config.cache_config, "cache_dtype", None)
+                ),
+                "gpu_memory_utilization": getattr(
+                    vllm_config.cache_config, "gpu_memory_utilization", None
+                ),
+            },
+        }
+
+        return inference_info
+
+    def get_inference_version(self) -> str:
+        """Get vLLM version information.
+
+        Returns:
+            str: vLLM version string
+        """
+        return VLLM_VERSION
+
+    @_lmcache_nvtx_annotate
+    def _init_kv_caches_from_forward_context(self, forward_context: "ForwardContext"):
+        for layer_name in forward_context.no_compile_layers:
+            attn_layer = forward_context.no_compile_layers[layer_name]
+            if not hasattr(attn_layer, "kv_cache"):
+                logger.debug("The layer %s does not have kv_cache, skip it", layer_name)
+                continue
+
+            if layer_name not in self.kv_caches:
+                self.kv_caches[layer_name] = attn_layer.kv_cache
+
+    ####################
+    # Worker side APIs
+    ####################
+    def _arc_attn_pool_view(self, t: torch.Tensor) -> torch.Tensor:

@@ -1,0 +1,25 @@
+--- census files ---
+total 252
+drwxr-xr-x   2 root root   4096 Dec  8 21:05 .
+drwxr-xr-x 446 root root 212992 Dec  8 21:05 ..
+-rw-r--r--   1 root root     21 Dec  8 21:05 census_closeout.txt
+-rw-r--r--   1 root root   1619 Dec  8 21:05 q00_model_config.txt
+-rw-r--r--   1 root root   1087 Dec  8 21:05 q01_gemma_impl.txt
+-rw-r--r--   1 root root   1087 Dec  8 21:05 q02_spec_classes.txt
+-rw-r--r--   1 root root   1087 Dec  8 21:05 q03_group_assembly.txt
+-rw-r--r--   1 root root   1087 Dec  8 21:05 q04_factory_gate.txt
+-rw-r--r--   1 root root   1087 Dec  8 21:05 q05_kit_gate.txt
+-rw-r--r--   1 root root   1087 Dec  8 21:05 q06_kit_md5.txt
+-rw-r--r--   1 root root   1087 Dec  8 21:05 q07_runner_specs.txt
+--- md5s ---
+039f1abcbfdf0348e7be6ab86ce92f2b  /root/build/r395_census/q00_model_config.txt
+d4a56c87766b4a4fc4985c25dac9b3c8  /root/build/r395_census/q01_gemma_impl.txt
+d4a56c87766b4a4fc4985c25dac9b3c8  /root/build/r395_census/q02_spec_classes.txt
+d4a56c87766b4a4fc4985c25dac9b3c8  /root/build/r395_census/q03_group_assembly.txt
+d4a56c87766b4a4fc4985c25dac9b3c8  /root/build/r395_census/q04_factory_gate.txt
+d4a56c87766b4a4fc4985c25dac9b3c8  /root/build/r395_census/q05_kit_gate.txt
+d4a56c87766b4a4fc4985c25dac9b3c8  /root/build/r395_census/q06_kit_md5.txt
+d4a56c87766b4a4fc4985c25dac9b3c8  /root/build/r395_census/q07_runner_specs.txt
+--- W14 health ---
+{"object":"list","data":[{"id":"qwen3.8-flashnext","object":"model","created":1796763912,"owned_by":"vllm","root":"/models/target","parent":null,"max_model_len":32768,"permission":[{"id":"modelperm-8b
+R395_P77C_CENSUS_DONE 2026-12-08T21:05:12Z

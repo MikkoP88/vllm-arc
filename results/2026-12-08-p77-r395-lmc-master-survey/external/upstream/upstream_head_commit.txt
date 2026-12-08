@@ -1,0 +1,11 @@
+cf5f3930faa176aabac6bf6cd550cca152e2db3c [Bugfix][MP][SGLang] Register QSA indexer and quantized MHA scale buffers in SGLangUnifiedKVAdapter (#7227)
+
+ lmcache/integration/sglang/unified_kv_adapter.py   | 253 +++++++++-
+ .../sglang/test_unified_sglang_kv_adapter.py       | 549 +++++++++++++++++++++
+ 2 files changed, 790 insertions(+), 12 deletions(-)
+00f6d71e 2026-10-23 [Feat][MP] Engine-driven multi-group transfers via KVLayerGroupsManager (#4410)
+032e23da 2026-10-21 [Refactor] Isolate vLLM in-process integration (#5831)
+5b9db86f 2026-11-06 [Refactor] Remove in-tree InProcess implementation (#6254)
+32fe4589 2026-11-13 Enable --separate-object-groups as default (#6041)
+f08bf165 2026-08-11 CI: fix gemma4 HMA test by enabling --separate-object-groups explicitly (#4488)
+d2245fff 2026-10-26 [CI][XPU] Add engine-driven sliding-window coverage with Gemma3 (#6017)
