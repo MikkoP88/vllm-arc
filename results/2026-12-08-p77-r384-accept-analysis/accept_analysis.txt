@@ -1,0 +1,30 @@
+# r384 accept-analysis record (all figures re-derived from the
+# banked bytes; every identity asserted, R384_FAIL on any miss)
+R384_WINDOWS run2=4 run1=4
+R384_WINDOW run2 warmup mean=1.00 acc=0/drafted=3 steps=1 pos=[0, 0, 0] rates=0.000,0.000,0.000
+R384_WINDOW run2 generating mean=2.45 acc=32/drafted=66 steps=22 pos=[18, 10, 4] rates=0.818,0.455,0.182
+R384_WINDOW run2 generating mean=2.67 acc=72/drafted=129 steps=43 pos=[38, 21, 13] rates=0.884,0.488,0.302
+R384_WINDOW run2 tail mean=2.14 acc=8/drafted=21 steps=7 pos=[5, 3, 0] rates=0.714,0.429,0.000
+R384_WINDOW run1 warmup mean=1.00 acc=0/drafted=3 steps=1 pos=[0, 0, 0] rates=0.000,0.000,0.000
+R384_WINDOW run1 generating mean=2.62 acc=13/drafted=24 steps=8 pos=[7, 5, 1] rates=0.875,0.625,0.125
+R384_WINDOW run1 generating mean=2.62 acc=68/drafted=126 steps=42 pos=[35, 20, 13] rates=0.833,0.476,0.310
+R384_WINDOW run1 tail mean=2.41 acc=31/drafted=66 steps=22 pos=[19, 9, 3] rates=0.864,0.409,0.136
+R384_RUN2_TOTALS steps=72 accepted=112 per_position=[61, 34, 17] mean_acc_len=2.5556
+R384_RUN1_TOTALS steps=72 accepted=112 per_position=[61, 34, 17] mean_acc_len=2.5556
+R384_DETERMINISM PROVEN identical both runs: 72 steps, per-position [61, 34, 17] of 72 (temp-0 battery; the probabilistic draft sampler degenerates to deterministic under the temp-0 target params -- probability mass collapses to argmax)
+R384_POSITION_DECOMP marginal=0.8472,0.4722,0.2361 conditional=0.8472 0.5574 0.5000 mean_acc_len=2.5556
+R384_DENSE_LANE_REF pos1 0.8472 vs r22a 0.882 (the same band, -3.5 points)
+R384_K_AXIS pos3 marginal +0.236 tokens/step (17 of 72 steps); k=3 CONFIRMED by the record (the recipe's choice)
+R384_DELIVERED spec=184 (accepted 112 + bonus 72 steps) non-spec=8 total=192 = 3x64 EXACT
+R384_MEMORY per_token_A=6545+-16B per_token_B=5643+-16B fixed_spec_cost=1.05 GiB/GPU per_token_delta=+901B
+R384_MEMORY_SPLIT the 251414 token spec cost = the FIXED 1.05 GiB at the champion per-token (200k tokens) + the per-token 901 B growth on the remaining pool (52k) -- closes to the measured delta exactly
+R384_DRAFT_BYTES dense=101.70 MiB expert_w=0.75 GiB scales=0.19 MiB total=0.849 GiB dense_share=11.69%
+R384_W13_SLICE half freed=25.42 MiB/GPU -> 4073 pool tokens = 1.62% of the 251414 spec cost
+R384_W13_SLICE mxfp4 freed=37.34 MiB/GPU -> 5983 pool tokens = 2.38% of the 251414 spec cost
+R384_W13_ROBUSTNESS split-reading 2.38% / replicated-reading 4.76% -- the close holds at both (the draft config inherits parallel_config, mtp.py:163 replace(model_config=...) only, so TP2-split is the live reading)
+R384_FIXED_RESIDUE the fixed 1.05 GiB/GPU vs draft weights 0.849 GiB total: 0.425 GiB/GPU if TP2-split (residue 0.63 GiB spec-side fixed state) or 0.849 GiB if replicated (residue 0.20 GiB) -- the exact draft/speculator split is a CAPTURE POINT for the spec+graph leg (end-to-end telemetry law), not decided here
+R384_EXPERTS_ARM fp8->mxfp4 freed=0.18 GiB/GPU -> 28839 pool tokens = 11.5% of the spec cost (needs NEW repack machinery: the online lane is structurally refused on checkpoint-quantized layers, the r378 composition law; acceptance risk the e2m1-K class ON THE DRAFT'S MAIN COMPUTE PATH)
+R384_W13_DECISION CLOSED -- the dense-arm recovery 2.38% of the measured spec pool cost is dominated by the ~10%-class e2m1-K acceptance risk (the k-precision law): a 2.56x-multiplier lane does not trade a tenth of itself for a hundredth of its memory cost. REOPEN only if the draft dense class grows (a deeper draft, mtp_num_hidden_layers>1) or the KV geometry drops the per-token cost ~10x. The dense-lane W13 arm's ~55 MiB/rank value was qwen3.8's geometry; the qwen4 draft is expert-dominated (block-fp8, checkpoint-native) -- the dense class is 11.7% of the draft weights.
+R384_CAPACITY_GATE the experts-arm (28839 tokens, 11.5%) stays DEFERRED until the P7.8 faces measure whether the 323205-token pool binds on real faces; if it binds, the arm is the candidate rung with acceptance the arbiter -- the vehicle EXISTS in-tree (the fork's mtp.py draft-quant plumbing: get_draft_quant_config + configure_quant_config(draft_config, Qwen4ExpMTP) + the ignored/exclude/quantized-layer remappers) but the block-fp8 -> mxfp4 repack path does not (the online lane is structurally refused on checkpoint-quantized layers, the r378 composition law).
+R384_TIMING_GAP the acceptance->wall-clock mapping is UNMEASURED (the window throughput lines are idle-gap-averaged, not a face): the timed spec-vs-champion face is the P7.7 tuning axis and the P7.8 battery member.
+R384_ANALYSIS_VERDICT GREEN FAILS=0 steps=72 accepted=112 mean_acc_len=2.5556 pos1=0.8472 w13_recovery_pct=2.38

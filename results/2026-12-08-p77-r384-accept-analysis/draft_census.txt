@@ -1,0 +1,38 @@
+R384_CENSUS_START /models/qwen4-35b-a3b-fp8 shards=33
+R384_SHARD_MAP {"model-00031-of-00033.safetensors": 1542, "model-00032-of-00033.safetensors": 9, "model-00033-of-00033.safetensors": 14}
+R384_EXPERT_WEIGHTS n=768 bytes=805306368 (0.750 GiB)
+R384_EXPERT_SCALES n=768 bytes=196608
+R384_DENSE_CLASS n=29 bytes=106636800 (101.697 MiB)
+R384_DENSE_TENSOR mtp.fc_embedding.weight BF16 [2048, 2048] 8388608
+R384_DENSE_TENSOR mtp.fc_hidden.weight BF16 [2048, 2048] 8388608
+R384_DENSE_TENSOR mtp.hyper_connection_mixer.hc_norm.weight BF16 [8192] 16384
+R384_DENSE_TENSOR mtp.hyper_connection_mixer.input_mix_weight_down.weight BF16 [256, 8192] 4194304
+R384_DENSE_TENSOR mtp.hyper_connection_mixer.input_mix_weight_up.weight BF16 [8192, 256] 4194304
+R384_DENSE_TENSOR mtp.layers.0.attn_hyper_connection.block_inject_weight.weight BF16 [4, 8192] 65536
+R384_DENSE_TENSOR mtp.layers.0.attn_hyper_connection.hc_norm.weight BF16 [8192] 16384
+R384_DENSE_TENSOR mtp.layers.0.attn_hyper_connection.input_mix_weight_down.weight BF16 [256, 8192] 4194304
+R384_DENSE_TENSOR mtp.layers.0.attn_hyper_connection.input_mix_weight_up.weight BF16 [8192, 256] 4194304
+R384_DENSE_TENSOR mtp.layers.0.mlp.gate.weight BF16 [256, 2048] 1048576
+R384_DENSE_TENSOR mtp.layers.0.mlp.shared_expert.down_proj.weight BF16 [2048, 512] 2097152
+R384_DENSE_TENSOR mtp.layers.0.mlp.shared_expert.gate_proj.weight BF16 [512, 2048] 2097152
+R384_DENSE_TENSOR mtp.layers.0.mlp.shared_expert.up_proj.weight BF16 [512, 2048] 2097152
+R384_DENSE_TENSOR mtp.layers.0.mlp.shared_expert_gate.weight BF16 [1, 2048] 4096
+R384_DENSE_TENSOR mtp.layers.0.mlp_hyper_connection.block_inject_weight.weight BF16 [4, 8192] 65536
+R384_DENSE_TENSOR mtp.layers.0.mlp_hyper_connection.hc_norm.weight BF16 [8192] 16384
+R384_DENSE_TENSOR mtp.layers.0.mlp_hyper_connection.input_mix_weight_down.weight BF16 [256, 8192] 4194304
+R384_DENSE_TENSOR mtp.layers.0.mlp_hyper_connection.input_mix_weight_up.weight BF16 [8192, 256] 4194304
+R384_DENSE_TENSOR mtp.layers.0.self_attn.indexer.index_qk_proj.weight BF16 [640, 2048] 2621440
+R384_DENSE_TENSOR mtp.layers.0.self_attn.indexer.k_layernorm.weight BF16 [128] 256
+R384_DENSE_TENSOR mtp.layers.0.self_attn.indexer.q_layernorm.weight BF16 [128] 256
+R384_DENSE_TENSOR mtp.layers.0.self_attn.k_norm.weight BF16 [256] 512
+R384_DENSE_TENSOR mtp.layers.0.self_attn.k_proj.weight BF16 [512, 2048] 2097152
+R384_DENSE_TENSOR mtp.layers.0.self_attn.o_proj.weight BF16 [2048, 4096] 16777216
+R384_DENSE_TENSOR mtp.layers.0.self_attn.q_norm.weight BF16 [256] 512
+R384_DENSE_TENSOR mtp.layers.0.self_attn.q_proj.weight BF16 [8192, 2048] 33554432
+R384_DENSE_TENSOR mtp.layers.0.self_attn.v_proj.weight BF16 [512, 2048] 2097152
+R384_DENSE_TENSOR mtp.pre_fc_norm_embedding.weight BF16 [2048] 4096
+R384_DENSE_TENSOR mtp.pre_fc_norm_hidden.weight BF16 [8192] 16384
+R384_DRAFT_TOTAL bytes=912139776 (0.849 GiB) dense_share=0.1169
+R384_SHARED_SURFACE model-00032-of-00033.safetensors lm_head.weight BF16 [248320, 2048] bytes=1017118720
+R384_SHARED_SURFACE model-00032-of-00033.safetensors model.language_model.embed_tokens.weight BF16 [248320, 2048] bytes=1017118720
+R384_CENSUS_DONE mtp_tensors=1565 dense_bytes=106636800 expert_w_bytes=805306368 shared_surface=2

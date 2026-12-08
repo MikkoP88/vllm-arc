@@ -873,6 +873,69 @@ record — the W13 draft-quant decision, acceptance the arbiter; the
 spec+graph lane per the :635-639 draft-cache-hash factor), then
 P7.7b LMCache interop.
 
+**P7.7 r384 — the P7.7 deep analysis GREEN: THE W13 DRAFT-QUANT
+DECISION CLOSED** (`results/2026-12-08-p77-r384-accept-analysis/`,
+2026-12-08): a pure analysis leg — NO GPU, NO serve, NO containers,
+W14 untouched (the r379/r382 survey class) — the acceptance-window
+decomposition over the r383 BANKED bytes + the exact draft-weights
+census from the staged checkpoint's own safetensors headers (the
+HOST python3 per the r379 law; header-authoritative `data_offsets`;
+the tool md5 c58ec986 + the output md5 7ae27d0a verified both sides
+in SEPARATE ssh calls; the honest three-attempt record — v1/v2 RC=1
+on the shared-surface name check, the wrapper path
+`model.language_model.embed_tokens.weight` found by the direct header
+probe, v3 GREEN, the refusal path proven twice, no partial banks).
+**THE DETERMINISM FINDING**: both r383 runs (separate boots,
+different serve-build bytes) produced IDENTICAL acceptance at every
+position — 72 spec steps, [61, 34, 17] accepted at pos 1/2/3, 112 of
+216 drafted — the window SPLITS differ (10-second metric boundaries),
+the per-position totals do not; the probabilistic draft sampler
+degenerates to deterministic under the temp-0 battery. THE CONSEQUENCE
+(the standing instrument law): single-run A/Bs suffice for the spec
+lane — no noise bands needed. **The decomposition**: marginal rates
+0.8472/0.4722/0.2361 (conditionals 0.847/0.557/0.500), mean
+acceptance length 2.5556, pos1 0.847 vs the dense-lane r22a 0.882 (the
+same band, −3.5 points); the delivered arithmetic closes 112 accepted
++ 72 bonus + 8 non-spec = 192 = 3×64 EXACT; **k=3 CONFIRMED** (pos3's
+marginal +0.236 tokens/step at zero marginal draft cost — one MTP
+pass computes all k positions). **The memory decomposition closes
+exactly**: per-token 6545 B spec-on vs 5643 B champion (the ±16 B
+GiB-rounding band; the champion posture both sides — the
+r370-established fp8 main-KV + the r372-established fp8 idx) — the
+−251,414 spec cost = the FIXED 1.05 GiB/GPU (200k tokens at the
+champion per-token) + the per-token +901 B growth (52k on the
+remaining pool). The census: 1565 mtp tensors = dense-bf16 101.70 MiB
++ routed-expert block-fp8 0.75 GiB (inter 512: gate/up [512, 2048] +
+down [2048, 512], the [128,128] scales [4,16]/[16,4]) + scales
+0.19 MiB = 0.849 GiB total, the dense class 11.7% (the r379 fused
+[256, 1024, 2048] view reconciled — the same inter-512 weights,
+2×512-stacked); ZERO mtp.embed_tokens/lm_head tensors — the main
+[248320, 2048] BF16 pair the draft's shared surface at load (the r382
+census corroborated by the memory arithmetic). **THE W13 DECISION
+CLOSED without a GPU leg**: the dense-class arm recovers at most 2.38%
+of the measured spec pool cost (the TP2-split reading — the draft
+config inherits parallel_config, mtp.py:163 replaces model_config
+only; 4.76% at the replicated bound, the close holds at BOTH) against
+the ~10%-class e2m1-K acceptance risk (the k-precision law) — the
+qwen4 draft is EXPERT-DOMINATED; the dense-lane arm's ~55 MiB/rank
+was qwen3.8's all-dense GDN geometry, which does not transfer. REOPEN
+only on a deeper draft (mtp_num_hidden_layers > 1) or a ~10×
+per-token KV-cost drop. The experts-arm (block-fp8→mxfp4: 0.18
+GiB/GPU → 28,839 tokens = 11.5% of the spec cost) DEFERRED to the
+P7.8 capacity evidence (the vehicle EXISTS in-tree — the fork's
+mtp.py draft-quant plumbing; the repack path does NOT, the r378
+composition law). TWO capture points named BEFORE the next legs (the
+telemetry law): the fixed-residue split (1.05 GiB fixed vs draft
+weights 0.425 GiB/GPU TP2-split, the 0.63 GiB residue unattributed —
+the spec+graph leg) + the timed face (acceptance→wall-clock
+UNMEASURED — the P7.7 tuning axis, the P7.8 battery member). Hygiene:
+the bank born-CLEAN (a pure analysis bank — the host-address classes
+cannot arise); W14 health-200 (the qwen3.8-flashnext identity)
+re-verified at close-out.
+NEXT: the spec+graph lane (the :635-639 draft-cache-hash factor + the
+r24 compile law: compile kills acceptance — the fixed-residue capture
+point), then P7.7b LMCache interop.
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

@@ -12,6 +12,39 @@ the fork SHA it was built from.
 Phase labels P0–P6.38 refer to the plan's execution phases; every phase's
 raw evidence is banked under `results/YYYY-MM-DD-<phase>-*/`.
 
+## P7.7 r384 — the P7.7 deep analysis GREEN: THE W13 DRAFT-QUANT DECISION CLOSED on the measured arithmetic — the dense-arm recovers at most **2.38%** of the spec pool cost (the TP2-split reading; 4.76% at the replicated bound — the close holds at BOTH) against the **~10%-class e2m1-K acceptance risk** (the k-precision law): the qwen4 draft is EXPERT-DOMINATED (the dense class is 11.7% of the 0.849 GiB draft weights; the routed experts are checkpoint-native block-fp8 at inter 512 — the dense-lane W13 arm's ~55 MiB/rank value was qwen3.8's all-dense GDN draft geometry, which does not transfer), THE ACCEPTANCE DETERMINISM RECORD (both r383 runs identical at every position: 72 spec steps, 61/34/17 accepted at pos 1/2/3, 112/216 — the probabilistic draft sampler degenerates under the temp-0 battery → single-run A/Bs suffice for the spec lane), the acceptance decomposition (marginals 0.847/0.472/0.236, conditionals 0.847/0.557/0.500, mean acceptance length **2.5556** per-run aggregate, pos1 0.847 vs the dense-lane r22a 0.882 the same band, the delivered arithmetic 112 accepted + 72 bonus + 8 non-spec = 192 = 3×64 EXACT, **k=3 CONFIRMED** at +0.236 tokens/step marginal), and the memory decomposition closing exactly (the −251,414 spec cost = the FIXED 1.05 GiB/GPU = 200k tokens + the per-token +901 B = 52k; per-token 6545 B spec-on vs 5643 B champion at the r370-established fp8 main-KV posture), with the experts-arm DEFERRED (block-fp8→mxfp4 would free 11.5% of the spec cost — the P7.8 faces' capacity evidence decides; the vehicle in-tree via the mtp.py draft-quant plumbing, the repack path NOT: the online lane structurally refused on checkpoint-quantized layers, the r378 composition law) and the two capture points named BEFORE the next leg (the fixed-residue split, the timed face); a PURE analysis leg (no GPU, no serve, W14 untouched) over the r383 banked bytes + a header-authoritative safetensors census of the staged FP8 checkpoint under the host python3 (r384) (2026-12-08)
+
+- **the census record** — 1565 mtp tensors re-proven (the r382 count),
+  the byte classes measured from the safetensors `data_offsets`
+  (header-authoritative, no numel arithmetic): dense-bf16 101.70 MiB
+  (29 tensors: the fc pair, the QSA self_attn incl. the indexer, the
+  HC matrices, the shared expert, the router, the norms) +
+  routed-expert weights 805,306,368 B block-fp8 (768 = 256×3, gate/up
+  [512, 2048] + down [2048, 512], the [128,128] scales [4,16]/[16,4])
+  + scales 0.19 MiB; draft total 0.849 GiB. The shared surface
+  re-proven from the same headers: ZERO mtp.embed_tokens /
+  mtp.lm_head tensors — the main model's [248320, 2048] BF16 pair
+  (1,017,118,720 B each) is the draft's surface at load (a copied pair
+  would overshoot the measured fixed cost). The r379 record's fused
+  gate_up [256, 1024, 2048] is the SAME inter-512 weights in the
+  2×512-stacked view — the records agree.
+- **the honest three-attempt census** — the shared-surface check
+  refused twice on the embed-name form (the exact-name check, then the
+  `model.`-prefix guess; the actual wrapper path is
+  `model.language_model.embed_tokens.weight`, found by a direct header
+  probe, fixed to the suffix match) — the refusal path proven working,
+  no partial banks; the output md5 verified both sides in separate ssh
+  calls; the analysis asserted every window identity (mean =
+  1+accepted/steps, Avg% = accepted/drafted, per-position = rate×steps,
+  the cross-run identity, the memory split closing to the measured
+  delta) — FAILS=0.
+- **the record** — bank `results/2026-12-08-p77-r384-accept-analysis/`
+  (the 28-line analysis record + the census + the two window captures
+  + the two as-run tools); the W13 reopen conditions recorded (a
+  deeper draft `mtp_num_hidden_layers > 1`, or a ~10× per-token
+  KV-cost drop); NEXT the spec+graph lane (the draft-cache-hash
+  factor + the r24 compile law), then P7.7b LMCache.
+
 ## P7.7 r383 — THE FIRST INTEL-GPU qwen4 MTP BOOT GREEN at run 2 (the honest two-run record, run 1 RED preserved verbatim in `run1_red/`): the draft booted through the fork's own `Qwen4ExpMTP` end-to-end on the champion env posture (the r370-established fp8 main-KV + the r372-established fp8 idx + the PLE 15 GiB tier + `--mamba-cache-mode=align`), THE FIRST INTEL DRAFT ACCEPTANCE MEASURED (the generating windows mean acceptance length 2.45–2.67 at k=3, first-position rate 0.818–0.884, both runs agreeing; the 3-prompt battery 3x PROMPT_OK coherent through the draft+verify path), the pool A/B = 323,205 spec-posture tokens (MEASURED IDENTICALLY in both runs) vs the champion identity 574,619 EXACTLY (the EIGHTH consecutive) — the measured spec memory cost −251,414 tokens (−43.7%), the capacity-vs-acceptance trade the P7.7 tuning axis; the serve build = the r372 bytes + ONE default-identical delta (the `ARC_SPEC_INDEX_SHARE` knob, md5 3039353f, +882 bytes, the `${:-}` set -u-safe form, the r372 bytes restorable from `serve_arc_b70.sh.r372bak`), zero fork edits, zero staging (r383) (2026-12-08)
 
 - **the run-1 RED honest record, and the laws it born** — run 1
