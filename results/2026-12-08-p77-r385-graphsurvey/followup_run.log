@@ -1,0 +1,55 @@
+R385B_START 2026-12-08T11:27:56Z
+R385B_T0_CALLER_SITES 6
+R385B_T0_CALLER_LINE /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py:742:            self.speculator.init_cudagraph_manager(cudagraph_mode)
+R385B_T0_CALLER_LINE /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py:127:    def init_cudagraph_manager(self, cudagraph_mode: CUDAGraphMode) -> None:
+R385B_T0_CALLER_LINE /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py:122:    def init_cudagraph_manager(self, cudagraph_mode: CUDAGraphMode) -> None:
+R385B_T0_CALLER_LINE /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/spec_decode/speculator.py:62:    def init_cudagraph_manager(self, cudagraph_mode: CUDAGraphMode) -> None:
+R385B_T0_CALLER_LINE /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/spec_decode/multi_module_mtp/speculator.py:98:    def init_cudagraph_manager(self, cudagraph_mode: CUDAGraphMode) -> None:
+R385B_T0_CALLER_LINE /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/spec_decode/extract_hidden_states.py:81:    def init_cudagraph_manager(self, cudagraph_mode: CUDAGraphMode) -> None:
+R385B_T0_CALLER_FILE /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py
+R385B_T1_CALLER_CAPTURE lines=2345 rel=vllm/v1/worker/gpu/model_runner.py
+R385B_T0_CALLER_CTX 156:    resolve_adaptive_cudagraph_mode,
+R385B_T0_CALLER_CTX 701:            self.compilation_config.cudagraph_mode = resolve_adaptive_cudagraph_mode(
+R385B_T0_CALLER_CTX 702:                self.compilation_config.cudagraph_mode,
+R385B_T0_CALLER_CTX 705:        cudagraph_mode = self.compilation_config.resolve_cudagraph_mode_and_sizes(
+R385B_T0_CALLER_CTX 719:            cudagraph_mode,
+R385B_T0_CALLER_CTX 742:            self.speculator.init_cudagraph_manager(cudagraph_mode)
+R385B_T0_CALLER_CTX 1009:                "to enable decoder capture, ensure `cudagraph_mode` is not `NONE`."
+R385B_T0_CALLER_CTX 1022:                    self.model_state.encoder_runner.capture()
+R385B_T0_CALLER_CTX 1028:                    self.cudagraph_manager.capture(
+R385B_T0_CALLER_CTX 1045:                            self.speculator.capture()
+R385B_T1_CUDAGRAPH_UTILS lines=71
+R385B_T1_CU_LINE 7:from vllm.config.compilation import CUDAGraphMode
+R385B_T1_CU_LINE 20:class SpeculatorCudaGraphManager(CudaGraphManager):
+R385B_T1_CU_LINE 30:    def capture(
+R385B_T1_CU_LINE 40:        def create_forward_fn(
+R385B_T1_CU_LINE 43:        ) -> Callable[[CUDAGraphMode], None]:
+R385B_T1_CU_LINE 59:                full_cudagraph=desc.cg_mode == CUDAGraphMode.FULL,
+R385B_T1_CONFIG_COMPILATION lines=1599
+R385B_T1_CC_LINE 53:class CUDAGraphMode(enum.Enum):
+R385B_T1_CC_LINE 62:    FULL_DECODE_ONLY = (FULL, NONE)
+R385B_T1_CC_LINE 65:    def decode_mode(self) -> "CUDAGraphMode":
+R385B_T1_CC_LINE 84:            return CUDAGraphMode.FULL_DECODE_ONLY
+R385B_T1_CC_LINE 346:    BACKED = "backed"
+R385B_T1_CC_LINE 351:    UNBACKED = "unbacked"
+R385B_T1_CC_LINE 356:    BACKED_SIZE_OBLIVIOUS = "backed_size_oblivious"
+R385B_T1_CC_LINE 470:    cache_dir: str = ""
+R385B_T1_CC_LINE 483:    backend: str = ""
+R385B_T1_CC_LINE 621:    - FULL_DECODE_ONLY.
+R385B_T1_CC_LINE 632:    FULL_DECODE_ONLY mode: Capture full cudagraph for decode batches only.
+R385B_T1_CC_LINE 928:        KEY = "enable_auto_functionalized_v2"
+R385B_T1_CC_LINE 943:            enable_asserts = envs.VLLM_LOGGING_LEVEL == "DEBUG"
+R385B_T1_CC_LINE 961:            module = ".".join(names[:-1])
+R385B_T1_CC_LINE 1073:        if self.backend == "":
+R385B_T1_CC_LINE 1079:        prefix: str = "",
+R385B_T1_CC_LINE 1132:                    assert x == "cudagraph_capture_sizes", (
+R385B_T1_CC_LINE 1214:                        "setting cudagraph_mode to FULL or FULL_DECODE_ONLY "
+R385B_T1_CC_LINE 1248:            all2all_backend == "deepep_high_throughput"
+R385B_T1_CC_LINE 1321:        return self.backend == "inductor" and self.mode != CompilationMode.NONE
+R385B_T1_CC_LINE 1360:                enable_str = "enabling" if op[0] == "+" else "disabling"
+R385B_T1_CC_LINE 1421:                msg += "; setting cudagraph_mode=FULL_AND_PIECEWISE"
+R385B_T1_CC_LINE 1424:                msg += "; setting cudagraph_mode=FULL_DECODE_ONLY"
+R385B_T1_CC_LINE 1425:                cudagraph_mode = CUDAGraphMode.FULL_DECODE_ONLY
+R385B_T1_CC_LINE 1468:                msg += "; setting cudagraph_mode=PIECEWISE"
+R385B_T1_CC_LINE 1471:                msg += "; setting cudagraph_mode=NONE"
+R385B_CUDAGRAPH_UTILS_MISSING (the capture is empty -- image layout changed)

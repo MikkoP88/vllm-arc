@@ -1,0 +1,2 @@
+319:    def supports_draft_decode_metadata_update(self) -> bool:
+320:        return self.get_metadata_builder().supports_draft_decode_metadata_update
