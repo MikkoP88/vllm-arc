@@ -1,0 +1,85 @@
+R389+R390 INSTRUMENTS — the as-run gate record (all commands run 2026-12-08,
+the working tree carrying the +619/-2 kit repair vs HEAD 60fa0592)
+
+===============================================================================
+G1  python -m py_compile vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+===============================================================================
+PY_COMPILE_OK
+
+===============================================================================
+G2  python -m ruff check vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+    (repo ruff face, pinned version) — vs the HEAD baseline file
+===============================================================================
+MODIFIED (12 findings):
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:207:9: SIM108 Use ternary operator ...
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1012:35: F821 Undefined name `MemoryObj`
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1027:37: F821 Undefined name `MemoryObj`
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1214:37: F821 Undefined name `MemoryObj`   [NEW]
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1231:35: F821 Undefined name `MemoryObj`   [NEW]
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1309:5: F841 Local variable `attn_chunk_bytes` is assigned to but never used
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1815:121: E501 Line too long (129 > 120)
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:2565:9: SIM102 Use a single `if` statement instead of nested `if` statements
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:3145:25: UP031 Use format specifiers instead of percent format
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:3301:29: UP031 Use format specifiers instead of percent format
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:3892:9: SIM108 Use ternary operator ...
+vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:4009:18: F821 Undefined name `KVCacheBlocks`
+
+BASELINE (git show HEAD: — 10 findings; base line -> mod line, every shift =
+the insertions above it, every text byte-identical):
+  207:9    SIM108  -> 207:9    (above all insertions)
+  1012:35  F821 MemoryObj -> 1012:35 (the new class sits BELOW, no shift)
+  1027:37  F821 MemoryObj -> 1027:37
+  1158:5   F841 (attn_chunk_bytes = None — the mamba builder's reserved
+           override var) -> 1309:5
+  1441:121 E501 (the sched_num_layer + _calculate_mtp_layers line) -> 1815:121
+  2052:9   SIM102 -> 2565:9
+  2592:25  UP031  -> 3145:25
+  2748:29  UP031  -> 3301:29
+  3275:9   SIM108 -> 3892:9
+  3392:18  F821 KVCacheBlocks -> 4009:18
+
+CLASS-COUNT DELTA (base -> mod): E501 1->1, F821 3->5, F841 1->1,
+SIM102 1->1, SIM108 2->2, UP031 2->2.
+DISPOSITION: every non-F821 finding is the SAME text at the shifted line —
+zero new. The +2 F821s (:1214/:1231) are the "MemoryObj" quoted-annotation
+forward refs in QSAIdxPageConnector.from_gpu/to_gpu — pattern-identical to the
+mamba connector's own established idiom (:1012/:1027, pre-existing; ruff cannot
+resolve the string-annotation convention). ACCEPTED, no change. The one
+genuinely new finding of the first pass (UP031 percent-format in the
+register-tail guard) was FIXED to the kit's f-string idiom before this bank.
+G2: finding set = baseline + the 2 accepted idiom-identical F821s. PASS.
+
+===============================================================================
+G3  python "$LOCALAPPDATA/Temp/r389_r390_structure_probe.py"
+    (banked byte-exact as r389_r390_structure_probe.py, md5 4c4cc713)
+===============================================================================
+QSAIdxPageConnector methods: ['__init__', 'get_shape', 'initialize_kvcaches_ptr', '_block_ids', 'from_gpu', 'to_gpu', 'batched_from_gpu', 'batched_to_gpu']
+impls present: _init_qsa_idx_engine, QSAIdxPageConnector
+walk isinstance seq (line order): ['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'FullAttentionSpec', 'SlidingWindowSpec']
+ORDER_OK: UniformTypeKVCacheSpecs branch first; MLA-compressed before Full/Sliding
+on-disk load-event instrument: count=1
+on-disk register-tail vacuity guard: count=1
+on-disk retrieve equality raise: count=1
+on-disk dedicated engine name: count=1
+on-disk register census: count=1
+on-disk walk census: count=1
+on-disk lag-path i-tuple capture: count=1
+on-disk flush idx replay + consistency law: count=1
+on-disk pool scale-down census: count=1
+ON_DISK_OK: all r390 instruments + guards present
+DENSE_OK: plain-spec elif chains preserved verbatim below the wrapper branch
+PROBE_GREEN
+
+===============================================================================
+G4  the diff record
+===============================================================================
+git diff > r389_r390_kit_repair.diff : 729 lines, 620 '+' lines (619
+insertions + the +++ header), 2 deletions, 1 file changed:
+vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py | 621 ++++++++++++++++++++++-
+md5 r389_r390_kit_repair.diff: 03e6126848ca1a0852259777c325f21d
+md5 r389_r390_structure_probe.py: 4c4cc71372bbb9b0835dfd10f0426b9a
+The full 729-line diff was read end-to-end before banking (the pre-ship
+review that caught the lag-path guard error).
+
+VERDICT: R389_R390_KIT_REPAIR_DONE — all gates green, both located defects
+fixed, the dense lane byte-preserved.
