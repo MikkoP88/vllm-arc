@@ -1,0 +1,160 @@
+R387_START 2026-12-08T16:33:09Z
+R387_IMAGE sha256:d0d649933f5c880e2d997bce6378356f968e6a86b26069905e0b83965776843c
+R387_S0_LMCACHE_VERSION Version: 0.5.6+arc1
+R387_S0_KIT_MD5 8348b5bbf3d1ea1d318594d2e7740ccf  lmcache_hma_connector.py
+R387_S0_KIT_MD5 631473074ec3ac3a4e2ef5c3226f534e  mamba_lmcache_glue.py
+R387_S0_KIT_MD5 fcfd5db732ca318f8b24ff5a2f82e06c  mamba_hybrid_snap_glue.py
+R387_S0_KIT_MD5 04408d2e12cbdd8587cac4633624b7bc  lmc_mx_boot_gate.py
+R387_S0_KIT_MD5 7ca7cff4e1e04d4e0ea73573b1234664  lmcint/vllm_v1_adapter.py
+R387_S0_KIT_MD5 6ecc121ed92f56355948f7d9644552b7  lmcint/lmc_kvfmt_detector.py
+R387_S0_KIT_MD5 51c89c6374d3e47d1fa37e1a73f63f7d  lmcint/lmc_twohs_transfer.py
+R387_S0_KIT_MD5 1f3e97d33cc8c0875c68138ff44b2e4b  lmcint/__init__.py
+R387_S0_KIT_MD5 b5300ee017ce5e3c833b0d438372066b  lmcint/utils.py
+R387_S0_LMCACHE_V1_LS __init__.py
+R387_S0_LMCACHE_V1_LS __pycache__
+R387_S0_LMCACHE_V1_LS api_server
+R387_S0_LMCACHE_V1_LS basic_check.py
+R387_S0_LMCACHE_V1_LS cache_controller
+R387_S0_LMCACHE_V1_LS cache_engine.py
+R387_S0_LMCACHE_V1_LS cache_interface.py
+R387_S0_LMCACHE_V1_LS check
+R387_S0_LMCACHE_V1_LS compute
+R387_S0_LMCACHE_V1_LS config.py
+R387_S0_LMCACHE_V1_LS config_base.py
+R387_S0_LMCACHE_V1_LS distributed
+R387_S0_LMCACHE_V1_LS ec_engine.py
+R387_S0_LMCACHE_V1_LS event_manager.py
+R387_S0_LMCACHE_V1_LS exceptions
+R387_S0_LMCACHE_V1_LS gpu_connector
+R387_S0_LMCACHE_V1_LS health_monitor
+R387_S0_LMCACHE_V1_LS hidden_state_store.py
+R387_S0_LMCACHE_V1_LS internal_api_server
+R387_S0_LMCACHE_V1_LS kv_codec
+R387_S0_DONE
+R387_S1_KV_CACHE_UTILS_PATH /opt/venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_utils.py
+R387_S1_KV_CACHE_UTILS_LINES 2882 path=/opt/venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_utils.py
+R387_S1_DRAFT_SITE 2185:    """Warn when no KV cache group could be identified as the draft model's.
+R387_S1_DRAFT_SITE 1404:            # when another layer (e.g. from a draft model) has a larger page
+R387_S1_DRAFT_SITE 2185:    """Warn when no KV cache group could be identified as the draft model's.
+R387_S1_DRAFT_SITE 2208:        "could be identified as the draft model's.",
+R387_S1_SPEC_SITE 26:    get_hisparse_kv_cache_groups,
+R387_S1_SPEC_SITE 32:    FullAttentionSpec,
+R387_S1_SPEC_SITE 37:    KVCacheGroupSpec,
+R387_S1_SPEC_SITE 41:    MambaSpec,
+R387_S1_SPEC_SITE 42:    MLAAttentionSpec,
+R387_S1_SPEC_SITE 44:    SlidingWindowSpec,
+R387_S1_SPEC_SITE 703:    Draft MLA groups on the sharded DSpark path are ``FullAttentionSpec`` /
+R387_S1_SPEC_SITE 704:    ``MLAAttentionSpec`` and therefore keep the process DCP size. A replicated
+R387_S1_SPEC_SITE 712:    if isinstance(inner, FullAttentionSpec):
+R387_S1_SPEC_SITE 737:    groups = kv_cache_config.kv_cache_groups
+R387_S1_SPEC_SITE 762:        isinstance(spec, MambaSpec) and spec.mamba_cache_mode != "align"
+R387_S1_SPEC_SITE 791:        isinstance(spec, MambaSpec)
+R387_S1_SPEC_SITE 998:        groups = get_kv_cache_groups(vllm_config, dict(kv_cache_spec))
+R387_S1_SPEC_SITE 1014:) -> list[KVCacheGroupSpec]:
+R387_S1_SPEC_SITE 1016:    Create KVCacheGroupSpec object for each kv cache group layer.
+R387_S1_SPEC_SITE 1028:        A list of KVCacheGroupSpec objects, one for each group.
+R387_S1_SPEC_SITE 1030:    kv_cache_groups = []
+R387_S1_SPEC_SITE 1036:        kv_cache_groups.append(
+R387_S1_SPEC_SITE 1037:            KVCacheGroupSpec(layer_names_one_group, merged_layer_spec)
+R387_S1_SPEC_SITE 1039:    return kv_cache_groups
+R387_S1_SPEC_SITE 1045:    Note that we regard FullAttentionSpec with and without sliding window as
+R387_S1_SPEC_SITE 1085:    for group in kv_cache_config.kv_cache_groups:
+R387_S1_SPEC_SITE 1113:def _pool_bytes_per_block(kv_cache_groups: list[KVCacheGroupSpec]) -> int:
+R387_S1_SPEC_SITE 1120:    return _get_kv_cache_bytes_per_block(kv_cache_groups)
+R387_S1_SPEC_SITE 1132:def _get_kv_cache_groups_uniform_spec(
+R387_S1_SPEC_SITE 1134:) -> list[KVCacheGroupSpec]:
+R387_S1_SPEC_SITE 1143:        The generated KVCacheGroupSpecs
+R387_S1_SPEC_SITE 1149:def _get_kv_cache_groups_uniform_type(
+R387_S1_SPEC_SITE 1151:) -> list[KVCacheGroupSpec]:
+R387_S1_SPEC_SITE 1160:        The generated KVCacheGroupSpecs
+R387_S1_SPEC_SITE 1163:    return [KVCacheGroupSpec(list(spec.kv_cache_specs.keys()), spec)]
+R387_S1_SPEC_SITE 1195:def _get_kv_cache_groups_glm5_next(
+R387_S1_SPEC_SITE 1198:) -> list[KVCacheGroupSpec] | None:
+R387_S1_SPEC_SITE 1203:        if isinstance(spec, MambaSpec)
+R387_S1_SPEC_SITE 1213:        if not isinstance(spec, (MambaSpec, KpoolTailSpec))
+R387_S1_SPEC_SITE 1216:        type(spec) is MLAAttentionSpec for spec in attn_specs.values()
+R387_S1_SPEC_SITE 1220:    mla_specs = cast(dict[str, MLAAttentionSpec], attn_specs)
+R387_S1_SPEC_SITE 1236:    tail_group: KVCacheGroupSpec | None = None
+R387_S1_SPEC_SITE 1245:        tail_group = KVCacheGroupSpec(list(padded_tail_specs), tail_uniform)
+R387_S1_SPEC_SITE 1271:        [KVCacheGroupSpec(list(attn_specs), uniform_spec)]
+R387_S1_DONE
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/qsa.py:51:    FullAttentionSpec,
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/qsa.py:68:    """FullAttentionSpec backend used by the merged QSA owner."""
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/qsa.py:319:        return FullAttentionSpec(
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:77:from vllm.v1.kv_cache_interface import MambaSpec
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:786:    ) -> tuple[MambaSpec, ...]:
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:787:        """Return all MambaSpecs for this model (GDN layers + PLE layer).
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:789:        The PLE layer uses a separate short_conv MambaSpec whose page_size_bytes
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:793:            MambaSpec(
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:798:            MambaSpec(
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:1054:    ) -> tuple[MambaSpec, ...]:
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:9:    the compressed owner uses ``MLAAttentionSpec.tokens_per_state`` so its block
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:44:    MLAAttentionSpec,
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:169:    """Build boundary-only slots for an ``MLAAttentionSpec`` QSA cache."""
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:615:        if isinstance(kv_cache_spec, MLAAttentionSpec):
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:867:        return MLAAttentionSpec(
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/qsa.py:47:    FullAttentionSpec,
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/qsa.py:64:    """FullAttentionSpec backend used by the merged QSA owner."""
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/qsa.py:340:        return FullAttentionSpec(
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:76:from vllm.v1.kv_cache_interface import MambaSpec
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:816:    ) -> tuple[MambaSpec, ...]:
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:817:        """Return all MambaSpecs for this model (GDN layers + PLE layer).
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:819:        The PLE layer uses a separate short_conv MambaSpec whose page_size_bytes
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:823:            MambaSpec(
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:828:            MambaSpec(
+R387_S2_QWEN4_SPEC /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:1085:    ) -> tuple[MambaSpec, ...]:
+R387_S2_QSA_CACHE_FULL_LINES 885
+R387_S2_QSA_SPEC 9:    the compressed owner uses ``MLAAttentionSpec.tokens_per_state`` so its block
+R387_S2_QSA_SPEC 44:    MLAAttentionSpec,
+R387_S2_QSA_SPEC 169:    """Build boundary-only slots for an ``MLAAttentionSpec`` QSA cache."""
+R387_S2_QSA_SPEC 615:        if isinstance(kv_cache_spec, MLAAttentionSpec):
+R387_S2_QSA_SPEC 867:        return MLAAttentionSpec(
+R387_S2_QWEN4_LS __init__.py
+R387_S2_QWEN4_LS __pycache__
+R387_S2_QWEN4_LS amd
+R387_S2_QWEN4_LS common
+R387_S2_QWEN4_LS config.py
+R387_S2_QWEN4_LS nvidia
+R387_S2_DONE
+R387_S3_HMA_SITE /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py:175:    is_hma_enabled = not vllm_config.scheduler_config.disable_hybrid_kv_cache_manager
+R387_S3_HMA_SITE /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py:190:        "is_hma_enabled": is_hma_enabled,
+R387_S3_HMA_SITE /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:1917:        hma_enabled = (
+R387_S3_HMA_SITE /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:1923:            if hma_enabled:
+R387_S3_HMA_SITE /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py:171:            if not KVConnectorFactory.supports_hma_config(child_config):
+R387_S3_HMA_SITE /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/factory.py:55:        hma_enabled = not config.scheduler_config.disable_hybrid_kv_cache_manager
+R387_S3_HMA_SITE /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/factory.py:56:        if hma_enabled and not cls.supports_hma_config(kv_transfer_config):
+R387_S3_HMA_SITE /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/factory.py:131:    def supports_hma_config(cls, kv_transfer_config: "KVTransferConfig") -> bool:
+R387_S3_HMA_FILE /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/__pycache__/factory.cpython-312.pyc
+R387_S3_HMA_FACTORY_LINES 2064 path=/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/__pycache__/factory.cpython-312.pyc
+R387_S3_LMC_CONNECTOR_LINES 369
+R387_S3_DONE
+R387_S4_LMC_MAMBA_FILE /opt/venv/lib/python3.12/site-packages/lmcache/v1/__pycache__/kv_layer_groups.cpython-312.pyc
+R387_S4_LMC_MAMBA_FILE /opt/venv/lib/python3.12/site-packages/lmcache/v1/cache_engine.py
+R387_S4_LMC_MAMBA_FILE /opt/venv/lib/python3.12/site-packages/lmcache/v1/kv_layer_groups.py
+R387_S4_LMC_MAMBA_FILE /opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/bitmap_ops/__pycache__/fold.cpython-312.pyc
+R387_S4_LMC_MAMBA_FILE /opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/bitmap_ops/fold.py
+R387_S4_MAMBA_SPEC 993:class MambaSpec(KVCacheSpec):
+R387_S4_MAMBA_SPEC_FIELD 162:    block_size: int
+R387_S4_MAMBA_SPEC_FIELD 182:    def page_size_bytes(self) -> int:
+R387_S4_MAMBA_SPEC_FIELD 184:        The size of a page with `block_size` tokens in bytes.
+R387_S4_MAMBA_SPEC_FIELD 193:        return self.get_num_kernel_states(self.block_size)
+R387_S4_MAMBA_SPEC_FIELD 195:    def get_num_kernel_states(self, kernel_block_size: int) -> int:
+R387_S4_MAMBA_SPEC_FIELD 197:            return kernel_block_size // self.tokens_per_state
+R387_S4_MAMBA_SPEC_FIELD 223:        return cdiv(max_len, self.block_size)
+R387_S4_MAMBA_SPEC_FIELD 225:    def copy_with_new_block_size(self, block_size: int) -> Self:
+R387_S4_MAMBA_SPEC_FIELD 229:        return replace(self, block_size=block_size)
+R387_S4_MAMBA_SPEC_FIELD 292:    kernel_block_size: int | None = None,
+R387_S4_MAMBA_SPEC_FIELD 295:    bs = kernel_block_size if kernel_block_size is not None else spec.block_size
+R387_S4_MAMBA_SPEC_FIELD 296:    assert spec.block_size % bs == 0, (
+R387_S4_MAMBA_SPEC_FIELD 297:        f"Kernel block size {bs} must divide KV cache block size {spec.block_size}."
+R387_S4_MAMBA_SPEC_FIELD 299:    blocks_per_page = spec.block_size // bs
+R387_S4_MAMBA_SPEC_FIELD 313:    kernel_block_size: int | None = None,
+R387_S4_DONE
+R387_S5_REGISTER_CALLER /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py:7474:            kv_transfer_group.register_kv_caches(kv_caches)
+R387_S5_DONE
+R387_S6_MODEL_CONFIG_LINES 970
+R387_S6_NHL "num_hidden_layers": 1
+R387_S6_NHL "num_hidden_layers": 40
+R387_S6_HEAD_DIM "head_dim": 256
+R387_S6_DONE
+R387_LMCSURVEY_DONE 2026-12-08T16:33:26Z LEG_RC=0

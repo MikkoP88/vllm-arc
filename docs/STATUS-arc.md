@@ -1105,6 +1105,76 @@ posture, the timed face the r384/r386 capture points banked), then
 P7.9 cert (the WIDENED all-models precondition), then P7.10 the
 docs-currency final phase (the LAST phase).
 
+**P7.7 r387 — the P7.7b LMCache interop pre-leg survey GREEN — THE
+SERVE-LEG DESIGN DERIVED from recorded values**
+(`results/2026-12-08-p77-r387-lmcsurvey/`, 2026-12-08): the r382/r385
+read-only research class (NO GPU, NO serve, W14 untouched; docker-run
+cat/grep over the pinned p74i wheel + the staged checkpoint, zero
+python execution, the r379 law) — the honest three-leg record (run 1
+RED GATE_FAIL=2 on the hardcoded kv_cache_utils path — the 0.30 wheel
+holds the module at `vllm/v1/core/`, the repair locate-by-content the
+r385 T0 pattern, `run1_red/` preserved verbatim; run 2 GREEN
+R387_LMCSURVEY_DONE 16:33:26Z; the r387b follow-up GREEN
+R387B_FOLLOWUP_DONE 16:35:00Z with its own two instrument defects
+recorded — the run-2 `.pyc` capture, the Q9 wrong-module read — plus
+the three closing captures that finished the chain). THE FINDINGS,
+every value from banked bytes: the installed surface (lmcache
+`0.5.6+arc1`, ALL SEVEN kit md5s byte-identical to the fork tree — the
+kit unchanged since r253 PROVEN on the image the serve leg boots);
+the spec classes (the qwen4 QSA attention publishes FullAttentionSpec,
+`amd/qsa.py:319` — covered by the kit's attn-name walk; the idx cache
+publishes MLAAttentionSpec, `qsa_cache.py:867` — INVISIBLE to the
+kit's Mamba/Full/Sliding classification, never in the uniform-row
+census; ONE attn row width, the r383-banked warmup head=256
+page=1152 — the gemma4 two-head-SIZE refusal does not apply); the
+factory HMA gate (`factory.py:55-56`, the fork connector's
+dense-lane-certified support); the register input
+(`gpu_model_runner.py:7474`, the dense record "17 attn tensors
+(engine expects 17 layers)"); the layer census (10 full_attention +
+30 linear_attention on the 40-layer target, head_dim 256); and THE
+LOAD-BEARING ANSWER — the max->pad->inject chain: `interface.py`
+:868-875 takes ONE max `mamba_page_size` over BOTH spec classes
+("Qwen4Exp has multiple Mamba state layouts with different sizes"),
+align mode sets `mamba_block_size = block_size`, the padding sets
+`mamba_page_size_padded = attn_page_size` (the r383-banked 2.86% line
+fires ONCE for the whole mamba side), and `abstract.py` :69-70 —
+EVERY mamba layer's own `get_kv_cache_spec` injects the padded
+scalar into its MambaSpec, so GDN and PLE both publish page_size_bytes
+= the padded 1152 and the same block_size: IDENTICAL geometry at the
+kit's walk — the kit's "Mamba groups with differing page geometry"
+merge raise CANNOT fire on qwen4; the two-layout problem is solved
+natively by the wheel, and the kit's merge was built for exactly this
+shape ("split the recurrent layers across several groups with
+identical specs — merge them into one logical mamba engine"). THE
+DERIVED DESIGN (zero fork edits): cell A the champion env posture
+(the r370-established fp8 main-KV + the r372-established fp8 idx) +
+the r383 spec flags + IEXP_W13B=1 + the r386 graph posture + ARC_LMC=1
+(the serve script's model-agnostic LMC block, the certified 10-var
+LMCACHE_* chain + the kv-transfer-config JSON with mamba_pool_ratio
+2), cell B the r386 cell-A posture VERBATIM (LMC-off) — the A/B
+isolation; the expected register census: 10 attn tensors + 30 mamba
+tensors -> ONE merged mamba engine + 0 idx-cache tensors visible + 0
+draft tensors (the `:2206` warning, r383-banked); EIGHT capture
+points named BEFORE the leg (the kit register lines, the mamba merge
+construction + chunk-size forcing, the P628 uniform-row gate absent,
+the pool delta vs the r386 323,205, the acceptance windows in the
+r383 band both cells, the W13b banner + capture census holding under
+LMC, the LMC warm re-hit byte-identity — the N2/N4-class law, the
+hygiene + process-environ census ARC_LMC=1). Hygiene: the bank
+born-CLEAN (a pure read-only bank — no serve logs, no engine lines,
+the host-address classes cannot arise, no redaction pass owed; 87
+SUMS members all OK), the tarball md5 `ee1b49e3...` verified both
+sides in SEPARATE ssh calls, the two as-run tools banked byte-exact
+(`0a3aec10` the repaired survey + `b60a6919` the follow-up), W14
+untouched throughout (health-200, the qwen3.8-flashnext identity,
+re-verified at close-out).
+NEXT: the P7.7b LMCache serve leg — cell A the derived posture with
+ARC_LMC=1 on the UNCHANGED p74i image (the FIRST-EVER qwen4 LMCache
+boot), cell B the r386 posture verbatim, the eight capture points;
+then the multimodal + compile-lane rungs, then P7.8 (the faces
+battery), P7.9 cert (the WIDENED all-models precondition), P7.10 the
+docs-currency final phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

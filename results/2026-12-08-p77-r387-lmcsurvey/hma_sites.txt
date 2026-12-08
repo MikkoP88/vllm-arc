@@ -1,0 +1,8 @@
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py:175:    is_hma_enabled = not vllm_config.scheduler_config.disable_hybrid_kv_cache_manager
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py:190:        "is_hma_enabled": is_hma_enabled,
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:1917:        hma_enabled = (
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:1923:            if hma_enabled:
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py:171:            if not KVConnectorFactory.supports_hma_config(child_config):
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/factory.py:55:        hma_enabled = not config.scheduler_config.disable_hybrid_kv_cache_manager
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/factory.py:56:        if hma_enabled and not cls.supports_hma_config(kv_transfer_config):
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/factory.py:131:    def supports_hma_config(cls, kv_transfer_config: "KVTransferConfig") -> bool:

@@ -328,6 +328,7 @@ FROZEN_BLOCKS = {
         ('prose', '**P7.7 r384 — the P7.7 deep analysis GREEN: THE ', '337d9a028bb08b5537e74d7394fa0ddae7ef692ae296f240780880531fb70e7e', 62),
         ('prose', '**P7.7 r385 — the spec+graph lane pre-leg survey', '32d4e04f1132a56cf663c32f0eac2919c5eac11e8ce8b0f225f143ea1e6559c2', 92),
         ('prose', '**P7.7 r386 — THE FIRST INTEL-GPU SPECULATOR CAP', '03dc54707e93adfab70d9f0b496f546e3a7bb0e99d69c0bcb6b14eaa34aeb9ee', 75),
+        ('prose', '**P7.7 r387 — the P7.7b LMCache interop pre-leg ', 'af75bb033a3c1ca2c0f4641b5a4cacfd3e2cdfc936372c0d0cef0776094138f9', 69),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [

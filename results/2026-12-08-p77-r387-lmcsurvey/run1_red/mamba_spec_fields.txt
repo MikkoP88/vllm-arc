@@ -1,0 +1,30 @@
+162:    block_size: int
+182:    def page_size_bytes(self) -> int:
+184:        The size of a page with `block_size` tokens in bytes.
+193:        return self.get_num_kernel_states(self.block_size)
+195:    def get_num_kernel_states(self, kernel_block_size: int) -> int:
+197:            return kernel_block_size // self.tokens_per_state
+223:        return cdiv(max_len, self.block_size)
+225:    def copy_with_new_block_size(self, block_size: int) -> Self:
+229:        return replace(self, block_size=block_size)
+292:    kernel_block_size: int | None = None,
+295:    bs = kernel_block_size if kernel_block_size is not None else spec.block_size
+296:    assert spec.block_size % bs == 0, (
+297:        f"Kernel block size {bs} must divide KV cache block size {spec.block_size}."
+299:    blocks_per_page = spec.block_size // bs
+313:    kernel_block_size: int | None = None,
+321:        *compute_layer_kv_cache_shape_bytes(spec, num_blocks, kernel_block_size),
+326:        assert kernel_block_size is None or kernel_block_size == spec.block_size, (
+353:    kernel_block_size: int | None = None,
+364:        spec, num_blocks, kernel_block_size
+378:                f"{kernel_block_size} tokens. Reduce --block-size to "
+379:                f"{kernel_block_size} or set VLLM_KV_CACHE_LAYOUT to a "
+393:        kernel_block_size,
+426:    def page_size_bytes(self) -> int:
+459:    def page_size_bytes(self) -> int:
+466:        return cdiv(num_tokens, self.block_size)
+469:        return cdiv(vllm_config.model_config.max_model_len, self.block_size) * (
+515:    def unpadded_page_size_bytes(self) -> int:
+519:    def page_size_bytes(self) -> int:
+521:            assert self.page_size_padded >= self.unpadded_page_size_bytes
+523:        return self.unpadded_page_size_bytes

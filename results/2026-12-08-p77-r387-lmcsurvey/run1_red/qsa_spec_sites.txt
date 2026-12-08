@@ -1,0 +1,5 @@
+9:    the compressed owner uses ``MLAAttentionSpec.tokens_per_state`` so its block
+44:    MLAAttentionSpec,
+169:    """Build boundary-only slots for an ``MLAAttentionSpec`` QSA cache."""
+615:        if isinstance(kv_cache_spec, MLAAttentionSpec):
+867:        return MLAAttentionSpec(

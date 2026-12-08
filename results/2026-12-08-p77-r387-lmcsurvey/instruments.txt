@@ -1,0 +1,43 @@
+# R387 instruments
+
+## The as-run tools (byte-identical to the shipped bytes)
+
+- `tools/r387_lmcache_survey_run.sh` — the 7-question main survey
+  (md5 `0a3aec10e232697c6466fc1cb412e652`; the run-1 form
+  `96f873c1...` RED on the hardcoded-path defect, the repair
+  locate-by-content the r385 T0 pattern).
+- `tools/r387b_followup_run.sh` — the 5-question follow-up Q8-Q12
+  (md5 `b60a691965799d3e230632ab1c0a9fc4`).
+
+## The instrument census
+
+- 58 unique R387_*/R387B_* markers / 227 logged occurrences across
+  `logs/leg.log` (run 2) + `logs/followup.log` (r387b).
+- `R387_LMCSURVEY_DONE 2026-12-08T16:33:26Z LEG_RC=0` (run 2 GREEN).
+- `R387B_FOLLOWUP_DONE 2026-12-08T16:35:00Z` (follow-up GREEN).
+- Run 1 RED GATE_FAIL=2 preserved verbatim: `run1_red/` (26 files) +
+  `logs/run1_red_leg.log` (2 R387_GATE_FAIL lines).
+
+## The capture inventory (54 survey-bank files + 26 run1_red + 3 logs)
+
+- The instrument gates (both legs): line-count floors + the
+  pinned-wheel known truths — the lmcache wheel present, >=7 kit md5
+  rows, the kv_cache_utils full-module capture (>1000 lines) + the
+  r383-banked draft warning bytes present, the qsa_cache full capture
+  (>800 lines), the factory source with supports_hma_config, the
+  model config with num_hidden_layers=40 + layer_types. Follow-up:
+  the construction/spec-class/align/factory/kv-layer-groups/register
+  line floors + the FACTORY_HMA_SYMBOL grep gate.
+- The closing captures (no separate runner — three docker-run reads
+  in the same session, recorded in the VERDICT): fu_platform_padding,
+  fu_mamba_abstract, fu_padded_sites.
+
+## The bank integrity
+
+- Tarball md5 `ee1b49e3855e5ba38d2c79335fbd20db` verified both sides
+  in SEPARATE ssh calls (the ssh-ship-race law).
+- 85 pre-SUMS members (54 survey + 26 run1_red + 3 logs + 2 tools);
+  all .err sides EMPTY except the two honest run-1 sides preserved
+  under run1_red/.
+- A pure read-only bank: no serve logs, no engine lines — born-CLEAN
+  (no redaction pass owed; leak_sweep verifies at bank time).

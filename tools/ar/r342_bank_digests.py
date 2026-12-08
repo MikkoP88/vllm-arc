@@ -592,6 +592,7 @@ results/2026-12-08-p77-r383-mtpk3-green|9d6e4361022b86892a7dcff00834b92923529bee
 results/2026-12-08-p77-r384-accept-analysis|70f7d6f9b9a19affd13a5f3b59ead0f65a76f8a3efacfbdab348bc4b9aba504f|1
 results/2026-12-08-p77-r385-graphsurvey|10299ae5e0c0b8cae47f16ddb89016d4d900d88a4d95e820b7d02c21f569abe7|1
 results/2026-12-08-p77-r386-specgraph|c47dc06eadea3d7d9f10e0cc8b67007ab6c3728db8585314632464dba15434aa|1
+results/2026-12-08-p77-r387-lmcsurvey|c35ff534bbb52f5ac4383587cd5e2ae1734e2ee8af2a9674d78ed95b47f6f6a2|1
 """
 
 PRE_CONVENTION = """

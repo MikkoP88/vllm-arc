@@ -1,0 +1,25 @@
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/qsa.py:51:    FullAttentionSpec,
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/qsa.py:68:    """FullAttentionSpec backend used by the merged QSA owner."""
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/qsa.py:319:        return FullAttentionSpec(
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:77:from vllm.v1.kv_cache_interface import MambaSpec
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:786:    ) -> tuple[MambaSpec, ...]:
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:787:        """Return all MambaSpecs for this model (GDN layers + PLE layer).
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:789:        The PLE layer uses a separate short_conv MambaSpec whose page_size_bytes
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:793:            MambaSpec(
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:798:            MambaSpec(
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/model.py:1054:    ) -> tuple[MambaSpec, ...]:
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:9:    the compressed owner uses ``MLAAttentionSpec.tokens_per_state`` so its block
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:44:    MLAAttentionSpec,
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:169:    """Build boundary-only slots for an ``MLAAttentionSpec`` QSA cache."""
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:615:        if isinstance(kv_cache_spec, MLAAttentionSpec):
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py:867:        return MLAAttentionSpec(
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/qsa.py:47:    FullAttentionSpec,
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/qsa.py:64:    """FullAttentionSpec backend used by the merged QSA owner."""
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/qsa.py:340:        return FullAttentionSpec(
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:76:from vllm.v1.kv_cache_interface import MambaSpec
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:816:    ) -> tuple[MambaSpec, ...]:
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:817:        """Return all MambaSpecs for this model (GDN layers + PLE layer).
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:819:        The PLE layer uses a separate short_conv MambaSpec whose page_size_bytes
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:823:            MambaSpec(
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:828:            MambaSpec(
+/opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/nvidia/model.py:1085:    ) -> tuple[MambaSpec, ...]:
