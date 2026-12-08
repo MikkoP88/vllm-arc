@@ -1,0 +1,180 @@
+SIM108 Use ternary operator `request_configs = extract_request_configs(new_request.sampling_params) if new_request.sampling_params else None` instead of `if`-`else`-block
+   --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:207:9
+    |
+205 |           disagg_spec = tmp_disagg_tracker.pop(new_request.req_id, None)
+206 |
+207 | /         if new_request.sampling_params:
+208 | |             request_configs = extract_request_configs(new_request.sampling_params)
+209 | |         else:
+210 | |             request_configs = None
+    | |__________________________________^
+211 |
+212 |           mm_hashes, mm_positions = extract_mm_features(new_request, modify=True)
+    |
+help: Replace `if`-`else`-block with `request_configs = extract_request_configs(new_request.sampling_params) if new_request.sampling_params else None`
+    |
+206 |
+    -         if new_request.sampling_params:
+    -             request_configs = extract_request_configs(new_request.sampling_params)
+    -         else:
+    -             request_configs = None
+207 +         request_configs = extract_request_configs(new_request.sampling_params) if new_request.sampling_params else None
+208 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+F821 Undefined name `MemoryObj`
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1012:35
+     |
+1010 |         )
+1011 |
+1012 |     def to_gpu(self, memory_obj: "MemoryObj", start: int, end: int, **kwargs):
+     |                                   ^^^^^^^^^
+1013 |         """CPU MemoryObj -> mamba pool pages."""
+1014 |         slot_mapping = kwargs["slot_mapping"]
+     |
+
+F821 Undefined name `MemoryObj`
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1027:37
+     |
+1025 |         pool.index_copy_(0, ids, src)
+1026 |
+1027 |     def from_gpu(self, memory_obj: "MemoryObj", start: int, end: int, **kwargs):
+     |                                     ^^^^^^^^^
+1028 |         """Mamba pool pages -> CPU MemoryObj."""
+1029 |         slot_mapping = kwargs["slot_mapping"]
+     |
+
+F821 Undefined name `MemoryObj`
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1214:37
+     |
+1212 |         return ids.to(self.kvcaches[0].device)
+1213 |
+1214 |     def from_gpu(self, memory_obj: "MemoryObj", start: int, end: int, **kwargs):
+     |                                     ^^^^^^^^^
+1215 |         """Idx pool blocks -> CPU MemoryObj (store)."""
+1216 |         slot_mapping = kwargs["slot_mapping"]
+     |
+
+F821 Undefined name `MemoryObj`
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1231:35
+     |
+1229 |             dst[li].copy_(src.to(dst.device, non_blocking=False))
+1230 |
+1231 |     def to_gpu(self, memory_obj: "MemoryObj", start: int, end: int, **kwargs):
+     |                                   ^^^^^^^^^
+1232 |         """CPU MemoryObj -> idx pool blocks (load)."""
+1233 |         slot_mapping = kwargs["slot_mapping"]
+     |
+
+F841 Local variable `attn_chunk_bytes` is assigned to but never used
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1309:5
+     |
+1307 |     mamba_config.enable_async_loading = False
+1308 |
+1309 |     attn_chunk_bytes = None  # reserved for explicit ratio overrides
+     |     ^^^^^^^^^^^^^^^^
+1310 |     ratio = mamba_config.get_extra_config_value("mamba_pool_ratio", None)
+1311 |     if ratio is None:
+     |
+help: Remove assignment to unused variable `attn_chunk_bytes`
+     |
+1308 |
+     -     attn_chunk_bytes = None  # reserved for explicit ratio overrides
+1309 |     ratio = mamba_config.get_extra_config_value("mamba_pool_ratio", None)
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (129 > 120)
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1815:121
+     |
+1813 |                 sched_num_layer = len(self._attn_layer_names)
+1814 |             else:
+1815 |                 sched_num_layer = model_config.get_num_layers(parallel_config) + _calculate_mtp_layers(vllm_config, model_config)
+     |                                                                                                                         ^^^^^^^^^
+1816 |             rpc_engine_id, kv_connector_extra = _get_rpc_identity(vllm_config)
+1817 |             scheduler_metadata = LMCacheEngineMetadata(
+     |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:2573:9
+     |
+2572 |           attn_metadata = forward_context.attn_metadata
+2573 | /         if attn_metadata is None:
+2574 | |             # llm-scaler v133 (async-gate fix, 2026-10-09): the fork's
+2575 | |             # WAITING_FOR_REMOTE_KS handshake drives loads through
+2576 | |             # kv_connector_no_forward, whose pre_forward wraps this call in
+2577 | |             # set_forward_context(None, ...) — attn_metadata is ALWAYS None
+2578 | |             # on that step, yet the load path never reads it (kvcaches are
+2579 | |             # the pre-registered pools, slot mappings come from the ReqMeta).
+2580 | |             # Only bail when no request actually carries a load spec.
+2581 | |             if not any(r.load_spec is not None for r in metadata.requests):
+     | |___________________________________________________________________________^
+2582 |                   logger.debug(
+2583 |                       "In connector.start_load_kv, but the attn_metadata is None"
+     |
+help: Combine `if` statements using `and`
+
+UP031 Use format specifiers instead of percent format
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:3153:25
+     |
+3151 |                 if os.environ.get("ARC_SNAP_PROBE"):
+3152 |                     print(
+3153 |                         "[r31probe mrow req=%s tok=%d last_pf=%s bnd=%s]" % (
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3154 |                             request.req_id,
+3155 |                             len(token_ids),
+     |
+help: Replace with format specifiers
+
+UP031 Use format specifiers instead of percent format
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:3309:29
+     |
+3307 |                       if os.environ.get("ARC_SNAP_PROBE"):
+3308 |                           print(
+3309 | /                             "[r31probe msweep req=%s entries=%s served=%d "
+3310 | |                             "stash=%d]" % (
+     | |_______________________________________^
+3311 |                                   _rid,
+3312 |                                   [b for b, _ in _bnd],
+     |
+help: Replace with format specifiers
+
+SIM108 Use ternary operator `request_configs = extract_request_configs(request.sampling_params) if request.sampling_params else None` instead of `if`-`else`-block
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:3900:9
+     |
+3898 |               token_ids = token_ids_tensor.tolist()
+3899 |
+3900 | /         if request.sampling_params:
+3901 | |             request_configs = extract_request_configs(request.sampling_params)
+3902 | |         else:
+3903 | |             request_configs = None
+     | |__________________________________^
+3904 |
+3905 |           if self.skip_last_n_tokens > 0:
+     |
+help: Replace `if`-`else`-block with `request_configs = extract_request_configs(request.sampling_params) if request.sampling_params else None`
+     |
+3899 |
+     -         if request.sampling_params:
+     -             request_configs = extract_request_configs(request.sampling_params)
+     -         else:
+     -             request_configs = None
+3900 +         request_configs = extract_request_configs(request.sampling_params) if request.sampling_params else None
+3901 |
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+F821 Undefined name `KVCacheBlocks`
+    --> vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:4017:18
+     |
+4015 |         request: "Request",
+4016 |         num_external_tokens: int,
+4017 |         blocks: "KVCacheBlocks | None" = None,
+     |                  ^^^^^^^^^^^^^
+4018 |     ):
+4019 |         """
+     |
+
+Found 12 errors.
+3 unsafe fixes available with `--fix --unsafe-fixes`.
