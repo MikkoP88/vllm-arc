@@ -1,0 +1,1099 @@
+diff --git a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+index 7f9ae6a7..6e08d703 100644
+--- a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
++++ b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+@@ -311,6 +311,18 @@ class ReqMeta:
+     disagg_spec: DisaggSpec | None = None
+     # the configs of the request
+     request_configs: dict | None = None
++    # arc r396 (P7.7c, the all-models LMC directive): per-extra-GROUP
++    # slot mappings for mixed-geometry attention (gemma-4's two-head-size
++    # hybrid: 50 sliding hd256 + 10 global hd512 layers assemble as SIX
++    # plain-spec kv groups on the 0.30 wheel -- equal page sizes after
++    # the heterogeneous align, so each attention type splits into
++    # equal-layer-count groups, every group with its OWN block table).
++    # One mapping per attention group beyond the primary, in group
++    # order; each addresses ITS group's pages with ITS block size.
++    # None on every uniform-geometry lane (dense; qwen4's single attn
++    # group) -- the primary slot_mapping above is the only attn mapping
++    # there, byte-preserved.
++    attn_extra_slot_mappings: list[torch.Tensor] | None = None
+ 
+     @staticmethod
+     def from_request_tracker(
+@@ -325,6 +337,15 @@ class ReqMeta:
+         attn_group_idx: int = 0,
+         mamba_group_idxs: list[int] | None = None,
+         mamba_tail_idx: int | None = None,
++        # arc r396: multi-group attention lanes only (None elsewhere).
++        # The primary attention group's OWN block size (its kv group's
++        # spec block, which differs from cache_config.block_size when
++        # the 0.30 HMA heterogeneous align bumped per-group blocks --
++        # qwen4's attn group runs 1152-token blocks under a
++        # cache_config.block_size of 64), and the (group_idx, block_size)
++        # pair per extra attention group.
++        attn_block_size: int | None = None,
++        attn_extra_groups: list[tuple[int, int]] | None = None,
+     ) -> "ReqMeta | None":
+         """Create the request metadata from a request tracker.
+ 
+@@ -440,14 +461,21 @@ class ReqMeta:
+         # allocated_block_ids[0] is a MAMBA table on this fork's hybrid
+         # layout (mamba groups 0-2, attn group 3), which addressed the
+         # store/load slots at mamba-page ids inside the attn pool.
++        # arc r396: on multi-identity lanes the primary identity's OWN
++        # block size governs its mapping (attn_block_size) -- the 0.30 HMA
++        # heterogeneous align bumps per-GROUP block sizes until page sizes
++        # equalize, so cache_config.block_size no longer matches every
++        # group. None (uniform-geometry lanes) keeps the caller's
++        # block_size exactly as before.
+         attn_block_ids = (
+             tracker.allocated_block_ids[attn_group_idx]
+             if tracker.allocated_block_ids
+             else []
+         )
+         num_blocks = len(attn_block_ids)
++        _attn_bs = attn_block_size if attn_block_size is not None else block_size
+ 
+-        if len(token_ids) > num_blocks * block_size:
++        if len(token_ids) > num_blocks * _attn_bs:
+             logger.error(
+                 "The number of tokens is more than the number of blocks."
+                 "Something might be wrong in scheduling logic!"
+@@ -456,19 +484,49 @@ class ReqMeta:
+                 "Num tokens: %d, num blocks: %d, block size: %d",
+                 len(token_ids),
+                 num_blocks,
+-                block_size,
++                _attn_bs,
+             )
+ 
+         block_ids = torch.tensor(attn_block_ids, dtype=torch.long)
+-        block_offsets = torch.arange(0, block_size, dtype=torch.long)
++        block_offsets = torch.arange(0, _attn_bs, dtype=torch.long)
+         slot_mapping = (
+-            block_offsets.reshape((1, block_size))
+-            + block_ids.reshape((num_blocks, 1)) * block_size
++            block_offsets.reshape((1, _attn_bs))
++            + block_ids.reshape((num_blocks, 1)) * _attn_bs
+         )
+ 
+         slot_mapping = slot_mapping.flatten()[: len(token_ids)]
+         assert slot_mapping.dtype == torch.long
+ 
++        # arc r396: the per-extra-GROUP slot mappings. Group g's blocks
++        # live in its OWN table (allocated_block_ids[g]) with its OWN
++        # block size, so the primary mapping above cannot address them
++        # (a group-g slot is block_g * bs_g + off, never block_0 * bs_0
++        # + off). Built only when the caller passes the extra groups
++        # (multi-group attention lanes; None keeps the field None).
++        attn_extra_slot_mappings = None
++        if attn_extra_groups:
++            attn_extra_slot_mappings = []
++            for _xg, _xbs in attn_extra_groups:
++                _xids = (
++                    tracker.allocated_block_ids[_xg]
++                    if tracker.allocated_block_ids
++                    else []
++                )
++                if len(token_ids) > len(_xids) * _xbs:
++                    logger.error(
++                        "Attention group %d: the number of tokens is "
++                        "more than the number of blocks. Something "
++                        "might be wrong in scheduling logic!",
++                        _xg,
++                    )
++                _xblk = torch.tensor(_xids, dtype=torch.long)
++                _xoff = torch.arange(0, _xbs, dtype=torch.long)
++                _xsm = (
++                    _xoff.reshape((1, _xbs))
++                    + _xblk.reshape((len(_xids), 1)) * _xbs
++                ).flatten()[: len(token_ids)]
++                attn_extra_slot_mappings.append(_xsm)
++
+         # Recurrent-state (mamba) group slot mapping for hybrid models:
+         # page-granular addressing synthesized as page_id * page_tokens + off.
+         mamba_slot_mapping = None
+@@ -541,6 +599,7 @@ class ReqMeta:
+             load_spec=load_spec,
+             disagg_spec=tracker.disagg_spec,
+             request_configs=tracker.request_configs,
++            attn_extra_slot_mappings=attn_extra_slot_mappings,
+         )
+ 
+ 
+@@ -644,6 +703,22 @@ def _init_lmcache_engine(
+     lmcache_config: LMCacheEngineConfig,
+     vllm_config: "VllmConfig",
+     num_layers_override: int | None = None,
++    # arc r396 (P7.7c): per-identity engine construction for
++    # mixed-geometry attention. Extras build {ENGINE_NAME}-attn{group_idx}
++    # (the mamba/qsa_idx multi-engine precedents); the primary (engine_name
++    # None) keeps the bare ENGINE_NAME byte-exactly. Geometry overrides
++    # carry the identity's own spec values -- model_config reports ONE
++    # global num_kv_heads/head_size, wrong on two-head-size models
++    # (gemma-4: 50 sliding hd256 + 10 global hd512); identical values on
++    # uniform-geometry models, so every existing lane is unchanged.
++    engine_name: str | None = None,
++    num_kv_heads_override: int | None = None,
++    head_size_override: int | None = None,
++    # CPU pool split for extra identities: scale max_local_cpu_size down
++    # by this ratio (the mamba/qsa horizon law -- the floored ratio keeps
++    # every extra horizon >= the primary's, so the primary stays the
++    # lookup authority). None = unscaled (the primary).
++    pool_scale_ratio: int | None = None,
+ ) -> LMCacheEngine:
+     """Initialize the LMCache engine by the given model config and parallel
+     config. This function will check the environment variable
+@@ -657,11 +732,17 @@ def _init_lmcache_engine(
+     :param num_layers_override: On hybrid models, the number of layers in
+         the full-attention kv-cache groups (the engine only addresses the
+         attention tensors, not the recurrent-state pool).
++    :param engine_name: Builder-registry name; None -> ENGINE_NAME (the
++        primary engine, byte-identical to the pre-r396 path).
++    :param num_kv_heads_override: The identity's spec num_kv_heads.
++    :param head_size_override: The identity's spec head_size.
++    :param pool_scale_ratio: CPU pool scale-down divisor for extras.
+ 
+     :return: The initialized LMCache engine
+     :rtype: LMCacheEngine
+     """
+-    if curr_engine := LMCacheEngineBuilder.get(ENGINE_NAME):
++    _lm_name = engine_name or ENGINE_NAME
++    if curr_engine := LMCacheEngineBuilder.get(_lm_name):
+         return curr_engine
+ 
+     model_config = vllm_config.model_config
+@@ -715,19 +796,27 @@ def _init_lmcache_engine(
+     # b 512 at dim 3) on the lagged from_gpu path while the sync path
+     # stored byte-true (the re-hit A/A passed).
+     _packed = _tq or bool(_mx_fmt)
++    # arc r396: resolve the geometry BEFORE the packed branches -- the
++    # identity's spec head_size drives the turboquant preset + the MX slot
++    # width on mixed-geometry models (they are head-size-dependent). On
++    # override-less calls (the primary / every uniform-geometry lane) this
++    # is exactly model_config.get_head_size() as before.
++    head_size = (
++        head_size_override
++        if head_size_override is not None
++        else model_config.get_head_size()
++    )
+     if _tq:
+         from vllm.model_executor.layers.quantization.turboquant.config import (
+             TurboQuantConfig,
+         )
+ 
+-        _tq_cfg = TurboQuantConfig.from_cache_dtype(
+-            _tq_cache_dtype, model_config.get_head_size()
+-        )
++        _tq_cfg = TurboQuantConfig.from_cache_dtype(_tq_cache_dtype, head_size)
+         kv_dtype = torch.uint8
+     elif _mx_fmt:
+         from vllm_gaudi.xpu.patches.mx_kv.mx_layout import slot_bytes as _mx_slot_bytes
+ 
+-        _mx_slot = _mx_slot_bytes(int(model_config.get_head_size()), _mx_fmt)
++        _mx_slot = _mx_slot_bytes(int(head_size), _mx_fmt)
+         kv_dtype = torch.uint8
+     else:
+         kv_dtype = get_kv_cache_torch_dtype(
+@@ -751,8 +840,14 @@ def _init_lmcache_engine(
+     else:
+         num_layer = model_config.get_num_layers(parallel_config) + num_mtp_layers
+     chunk_size = lmcache_config.chunk_size
+-    num_kv_head = model_config.get_num_kv_heads(parallel_config)
+-    head_size = model_config.get_head_size()
++    # arc r396: identity spec geometry when overridden (identical values
++    # on uniform-geometry models -- the spec IS what model_config reports
++    # there).
++    num_kv_head = (
++        num_kv_heads_override
++        if num_kv_heads_override is not None
++        else model_config.get_num_kv_heads(parallel_config)
++    )
+     if _tq:
+         # arc p614: per-token packed row = H_kv * slot bytes, split across
+         # the KV_2LTD 2-axis (row halves, not K/V); slot_size_aligned is
+@@ -801,7 +896,49 @@ def _init_lmcache_engine(
+     local_rank = parallel_config.rank % num_gpus
+     torch.accelerator.set_device_index(local_rank)
+     device = torch.device(f"{current_platform.device_type}:{local_rank}")
++    # arc r396: extra-engine config prep. Every extra attention group
++    # engine gets the qsa_idx/mamba sync flavor: a deepcopy of the shared
++    # config with async loading off (the kit's start_load_kv drives the
++    # extras synchronously inline, like the idx retrieve) and no disk
++    # backend (the fork's certified LMC posture is CPU-pool-only; the
++    # primary keeps the user's config untouched). pool_scale_ratio,
++    # when > 1, additionally divides max_local_cpu_size by the floored
++    # primary/extra chunk-byte ratio -- NOT passed on equal-cost lanes
++    # (gemma's groups share one page size, so equal per-chunk cost means
++    # an unscaled pool is what keeps every extra horizon synchronized
++    # with the primary's; a diverged extra horizon surfaces as the
++    # load-time mask equality check, fail-loud). The primary
++    # (engine_name None) passes the shared config object through
++    # untouched -- byte-identical to before.
++    _build_cfg = lmcache_config
++    if engine_name is not None:
++        import copy as _copy
++
++        _build_cfg = _copy.deepcopy(lmcache_config)
++        _build_cfg.enable_async_loading = False
++        _build_cfg.local_disk = None
++        if (
++            pool_scale_ratio is not None
++            and int(pool_scale_ratio) > 1
++            and _build_cfg.max_local_cpu_size > 0
++        ):
++            _scaled_mb = max(
++                1, int(_build_cfg.max_local_cpu_size / int(pool_scale_ratio))
++            )
++            logger.info(
++                "Attn extra engine CPU pool scaled %d GB -> %d GB "
++                "(ratio=%s)",
++                _build_cfg.max_local_cpu_size,
++                _scaled_mb,
++                pool_scale_ratio,
++            )
++            _build_cfg.max_local_cpu_size = _scaled_mb
+     rpc_engine_id, kv_connector_extra = _get_rpc_identity(vllm_config)
++    if engine_name is not None and rpc_engine_id is not None:
++        # arc r396: the extra engines' lookup identity mirrors the mamba
++        # pair's suffix law: engine_name "{ENGINE_NAME}-attn{g}" maps to
++        # rpc engine_id "{rpc}-attn{g}".
++        rpc_engine_id = engine_name.replace(ENGINE_NAME, rpc_engine_id, 1)
+     metadata = LMCacheEngineMetadata(
+         model_name=model_config.model,
+         world_size=parallel_config.world_size,
+@@ -880,8 +1017,11 @@ def _init_lmcache_engine(
+             )
+     tpg = get_tp_group()
+     engine = LMCacheEngineBuilder.get_or_create(
+-        ENGINE_NAME,
+-        lmcache_config,
++        # arc r396: identity-keyed (extras use "{ENGINE_NAME}-attn{g}") --
++        # the registry key, NOT the primary name, or every extra engine
++        # would collide with the primary builder entry.
++        _lm_name,
++        _build_cfg,
+         metadata,
+         vllm_gpu_connector,
+         tpg.broadcast,
+@@ -1574,6 +1714,30 @@ class LMCacheConnectorV1Impl:
+         self._fa_group_idx = 0
+         self._mamba_group_idx: int | None = None
+         self._attn_layer_names: list[str] = []
++        # arc r396 (P7.7c, the all-models LMC directive): per-GROUP
++        # attention bookkeeping for mixed-geometry attention. gemma-4's
++        # two head sizes assemble on the 0.30 wheel as SIX plain-spec
++        # attention groups (equal page sizes after
++        # _align_heterogeneous_kv_block_size, so the packed path returns
++        # None -- it needs MIXED page sizes -- and
++        # _get_kv_cache_groups_uniform_page_size splits each attention
++        # type into equal-layer-count groups), each with its OWN block
++        # table. One engine per attention GROUP beyond the primary:
++        # identity (block_size, num_kv_heads, head_size, dtype) is
++        # uniform WITHIN a group (assembly law) and may repeat ACROSS
++        # groups (gemma's five sliding groups share geometry but never
++        # block ids), so a per-identity engine could not address its
++        # groups' independent tables with one slot mapping. The FIRST
++        # attention group is the primary (the zmq lookup authority);
++        # every later group gets its own "{ENGINE_NAME}-attn{g}" engine
++        # with no lookup pair (the lockstep store + the load-time mask
++        # equality checks enforce attn-hit-implies-extra-hit per group).
++        self._attn_groups: list[dict] = []
++        self._attn_primary_geom: tuple | None = None
++        self._attn_block_size: int | None = None
++        self._attn_extra_groups: list[tuple[int, int]] = []
++        self._attn_extra_engines: list = []
++        self._attn_extra_kvcaches: list = []
+         self._mamba_layer_names: list[str] = []
+         self._idx_layer_names: list[str] = []
+         # arc r390: (block_size, head_size, tokens_per_state, dtype) of the
+@@ -1596,9 +1760,18 @@ class LMCacheConnectorV1Impl:
+         # under engine_id f"{rpc_engine_id}-mamba".
+         self._mamba_lookup_client = None
+         self.mamba_lookup_server = None
+-        if kv_cache_config is not None and getattr(
+-            kv_cache_config, "has_mamba_layers", False
+-        ):
++        # arc r396: the walk also runs for pure-attention multi-group
++        # models (gemma-4 has NO mamba layers, so the has_mamba-only gate
++        # below never fired there -- the connector fell back to the dense
++        # single-geometry chains and the first real store misaddressed
++        # the pool, the r108w wedge). Dense/single-group models keep the
++        # legacy skip: the walk sets no bookkeeping there, byte-preserving
++        # the certified dense chains.
++        _walk_needed = kv_cache_config is not None and (
++            getattr(kv_cache_config, "has_mamba_layers", False)
++            or len(getattr(kv_cache_config, "kv_cache_groups", [])) > 1
++        )
++        if _walk_needed:
+             from vllm.v1.kv_cache_interface import (
+                 FullAttentionSpec,
+                 MLAAttentionSpec,
+@@ -1613,6 +1786,12 @@ class LMCacheConnectorV1Impl:
+             idx_geom: tuple | None = None
+             mamba_group_ids: list[int] = []
+             fa_group_ids: list[int] = []
++            # arc r396: the per-GROUP attention census (see the
++            # _attn_groups field comment). group_attn_names/geom are
++            # per-group accumulators reset for every group iteration.
++            attn_groups: list[dict] = []
++            group_attn_names: list[str] = []
++            group_attn_geom: tuple | None = None
+             for g_idx, group in enumerate(kv_cache_config.kv_cache_groups):
+                 spec = group.kv_cache_spec
+                 if isinstance(spec, UniformTypeKVCacheSpecs):
+@@ -1627,6 +1806,8 @@ class LMCacheConnectorV1Impl:
+                     # on its own spec.
+                     group_fa = False
+                     group_mamba = False
++                    group_attn_names = []
++                    group_attn_geom = None
+                     for layer_name, layer_spec in spec.kv_cache_specs.items():
+                         if isinstance(layer_spec, MambaSpec):
+                             # Uniform-page-size grouping may split the
+@@ -1685,6 +1866,20 @@ class LMCacheConnectorV1Impl:
+                         ):
+                             attn_names.append(layer_name)
+                             group_fa = True
++                            # arc r396: per-group census. The packed-path
++                            # wrapper mixes spec TYPES (mamba + idx + attn)
++                            # but its attention members all come from one
++                            # uniform-type bucket, so the first attn
++                            # layer's spec geometry describes the group's
++                            # attn class exactly.
++                            group_attn_names.append(layer_name)
++                            if group_attn_geom is None:
++                                group_attn_geom = (
++                                    int(layer_spec.block_size),
++                                    int(layer_spec.num_kv_heads),
++                                    int(layer_spec.head_size),
++                                    layer_spec.dtype,
++                                )
+                             if getattr(
+                                 getattr(layer_spec, "kv_quant_mode", None),
+                                 "is_turboquant",
+@@ -1703,6 +1898,17 @@ class LMCacheConnectorV1Impl:
+                         mamba_group_ids.append(g_idx)
+                     if group_fa:
+                         fa_group_ids.append(g_idx)
++                        assert group_attn_geom is not None
++                        attn_groups.append(
++                            {
++                                "group_idx": g_idx,
++                                "block_size": group_attn_geom[0],
++                                "num_kv_heads": group_attn_geom[1],
++                                "head_size": group_attn_geom[2],
++                                "dtype": group_attn_geom[3],
++                                "layer_names": group_attn_names,
++                            }
++                        )
+                 elif isinstance(spec, MambaSpec):
+                     # Uniform-page-size grouping may split the recurrent
+                     # layers across several groups with identical specs.
+@@ -1720,9 +1926,49 @@ class LMCacheConnectorV1Impl:
+                     mamba_names.extend(group.layer_names)
+                     self._mamba_page_size_bytes = spec.page_size_bytes
+                     self._mamba_tokens_per_page = spec.block_size
++                elif (
++                    isinstance(spec, MLAAttentionSpec)
++                    and getattr(spec, "tokens_per_state", 1) > 1
++                ):
++                    # arc r396: the r389 subclass-trap law extended to the
++                    # plain-spec branch. MLAAttentionSpec SUBCLASSES
++                    # FullAttentionSpec, so the compressed idx class must
++                    # be classified BEFORE the attn arm here too or the
++                    # 128-width idx rows join _attn_layer_names and the
++                    # p628 uniform-row gate refires (the exact r388
++                    # failure mode). Not exercised by our lanes (qwen4's
++                    # idx rides a wrapper group); a plain idx group taking
++                    # this arm stays correct by the same r390 machinery.
++                    idx_names.extend(group.layer_names)
++                    _g = (
++                        int(spec.block_size),
++                        int(spec.head_size),
++                        int(spec.tokens_per_state),
++                        spec.dtype,
++                    )
++                    if idx_geom is None:
++                        idx_geom = _g
++                    elif idx_geom != _g:
++                        raise ValueError(
++                            "Compressed idx layers with differing geometry "
++                            f"are not supported: {idx_geom} vs {_g}"
++                        )
+                 elif isinstance(spec, (FullAttentionSpec, SlidingWindowSpec)):
+                     attn_names.extend(group.layer_names)
+                     fa_group_ids.append(g_idx)
++                    # arc r396: the per-group census for plain-spec groups
++                    # (gemma-4's six attention groups land here -- the
++                    # group spec IS the per-layer spec).
++                    attn_groups.append(
++                        {
++                            "group_idx": g_idx,
++                            "block_size": int(spec.block_size),
++                            "num_kv_heads": int(spec.num_kv_heads),
++                            "head_size": int(spec.head_size),
++                            "dtype": spec.dtype,
++                            "layer_names": list(group.layer_names),
++                        }
++                    )
+                     # arc p614: the spec's own geometry is the allocator's
+                     # source of truth (state_content_bytes = the preset's
+                     # slot_size_aligned; block_size = the manager PAGE in
+@@ -1743,7 +1989,30 @@ class LMCacheConnectorV1Impl:
+             self._mamba_layer_names = mamba_names
+             if mamba_group_ids:
+                 self._mamba_group_idx = mamba_group_ids[0]
+-            self._attn_layer_names = attn_names
++            # arc r396: the primary engine covers the FIRST attention
++            # group ONLY -- every existing _attn_layer_names consumer
++            # (the scheduler metadata's layer count, the register's
++            # primary views, the p628 gate) must describe the PRIMARY
++            # engine's object, and the extras carry their own groups.
++            # Single-attn-group lanes (qwen4) are unchanged: the primary
++            # IS the whole attention class.
++            self._attn_groups = attn_groups
++            self._attn_layer_names = (
++                attn_groups[0]["layer_names"]
++                if attn_groups
++                else attn_names
++            )
++            if attn_groups:
++                _pg = attn_groups[0]
++                self._attn_primary_geom = (
++                    _pg["num_kv_heads"],
++                    _pg["head_size"],
++                )
++                self._attn_block_size = _pg["block_size"]
++                self._attn_extra_groups = [
++                    (g["group_idx"], g["block_size"])
++                    for g in attn_groups[1:]
++                ]
+             self._idx_layer_names = idx_names
+             self._idx_geom = idx_geom
+             if idx_names:
+@@ -1795,6 +2064,53 @@ class LMCacheConnectorV1Impl:
+                     self._mamba_page_size_bytes,
+                     self._mamba_tokens_per_page,
+                 )
++            # arc r396: the chunk LCM law, fail-loud at boot. Every
++            # attention group's table is addressed as
++            # block_id * group_block_size + off, and lmcache stores/
++            # retrieves chunk-aligned token spans -- a chunk that is not
++            # a multiple of EVERY group's block size would silently
++            # shrink the misaligned groups' stored pages (upstream's
++            # gemma halving class: "stored 440 KiB/token where the
++            # model's own geometry says 880, the retrieved KV decoded
++            # to garbage", SILENT because every chunk divides cleanly).
++            # The mamba forcing above runs first (qwen4: chunk
++            # 1024 -> 1152 == the attn group's aligned block), so this
++            # check sees the final chunk.
++            for _ag in attn_groups:
++                if config.chunk_size % int(_ag["block_size"]) != 0:
++                    raise ValueError(
++                        "arc r396: lmcache chunk_size "
++                        f"{config.chunk_size} is not a multiple of "
++                        f"attention group {_ag['group_idx']}'s block "
++                        f"size {_ag['block_size']} -- the chunk LCM law "
++                        "blocks the mixed-geometry chunk-shrink class; "
++                        "set the chunk to a common multiple of every "
++                        "attention group's block size"
++                    )
++            if len(attn_groups) > 1:
++                # The layerwise/blending paths know one attn engine; the
++                # extras ride the paged lag/immediate chains only.
++                if config.use_layerwise or config.enable_blending:
++                    logger.warning(
++                        "Multi-group attention models do not support "
++                        "layerwise/blending LMCache paths yet; disabling "
++                        "for correctness."
++                    )
++                    config.use_layerwise = False
++                    config.enable_blending = False
++                logger.info(
++                    "LMCache multi-group attention: %d groups, primary "
++                    "g=%d bs=%d kvh=%d hs=%d dtype=%s (%d layers), "
++                    "extras=%s",
++                    len(attn_groups),
++                    attn_groups[0]["group_idx"],
++                    attn_groups[0]["block_size"],
++                    attn_groups[0]["num_kv_heads"],
++                    attn_groups[0]["head_size"],
++                    attn_groups[0]["dtype"],
++                    len(attn_groups[0]["layer_names"]),
++                    self._attn_extra_groups,
++                )
+ 
+         self.async_loading = config.enable_async_loading
+         self.layerwise_retrievers: list[Generator[torch.Tensor | None, None, None]] = []
+@@ -1809,10 +2125,22 @@ class LMCacheConnectorV1Impl:
+             kv_dtype = get_kv_cache_torch_dtype(
+                 vllm_config.cache_config.cache_dtype, model_config.dtype
+             )
+-            if self._mamba_group_idx is not None:
++            if self._attn_layer_names or self._mamba_group_idx is not None:
++                # The walk ran: the lookup pair's metadata must mirror the
++                # PRIMARY engine's kv_shape (chain hashes match it), so the
++                # layer count is the primary group's and the geometry is
++                # the primary group's spec (on single-group hybrids this
++                # equals the model_config values the old code read).
+                 sched_num_layer = len(self._attn_layer_names)
+             else:
+                 sched_num_layer = model_config.get_num_layers(parallel_config) + _calculate_mtp_layers(vllm_config, model_config)
++            # arc r396: primary-group geometry when the walk recorded it;
++            # model_config otherwise (the dense fallback, unchanged).
++            if self._attn_primary_geom is not None:
++                _sched_kvh, _sched_hs = self._attn_primary_geom
++            else:
++                _sched_kvh = model_config.get_num_kv_heads(parallel_config)
++                _sched_hs = model_config.get_head_size()
+             rpc_engine_id, kv_connector_extra = _get_rpc_identity(vllm_config)
+             scheduler_metadata = LMCacheEngineMetadata(
+                 model_name=model_config.model,
+@@ -1825,8 +2153,8 @@ class LMCacheConnectorV1Impl:
+                     sched_num_layer,
+                     2,
+                     config.chunk_size,
+-                    model_config.get_num_kv_heads(parallel_config),
+-                    model_config.get_head_size(),
++                    _sched_kvh,
++                    _sched_hs,
+                 ),
+                 use_mla=mla_enabled(model_config),
+                 role="vllm",
+@@ -1894,9 +2222,29 @@ class LMCacheConnectorV1Impl:
+                 vllm_config,
+                 num_layers_override=(
+                     # `is not None`: the mamba group index can be 0, which is
+-                    # falsy but must still select the hybrid path.
++                    # falsy but must still select the hybrid path. arc
++                    # r396: widened to the walk-ran condition -- a
++                    # pure-attention multi-group model (gemma-4) has no
++                    # mamba group, but its primary engine still covers
++                    # only the primary group's layers.
+                     len(self._attn_layer_names)
+-                    if self._mamba_group_idx is not None
++                    if (self._attn_layer_names or self._mamba_group_idx is not None)
++                    else None
++                ),
++                # arc r396: the primary group's spec geometry when the
++                # walk recorded it (gemma-4: the sliding group's kvh/256;
++                # model_config's global get_head_size() publishes one
++                # head size for a two-head-size model). Single-group
++                # lanes: the overrides equal the model_config values the
++                # engine would have read anyway.
++                num_kv_heads_override=(
++                    self._attn_primary_geom[0]
++                    if self._attn_primary_geom is not None
++                    else None
++                ),
++                head_size_override=(
++                    self._attn_primary_geom[1]
++                    if self._attn_primary_geom is not None
+                     else None
+                 ),
+             )
+@@ -1950,6 +2298,36 @@ class LMCacheConnectorV1Impl:
+                     attn_chunk_bytes=_attn_chunk_bytes,
+                 )
+ 
++            # arc r396: one engine per EXTRA attention group (gemma-4's
++            # six-group assembly -> five extras). Each is a full
++            # attention engine over its OWN group's layers and geometry,
++            # named "{ENGINE_NAME}-attn{g}" (the mamba/qsa_idx multi-
++            # engine precedent); no lookup server/pair is created for
++            # extras -- the primary engine is the lookup authority and
++            # the lockstep store + the load-time mask equality checks
++            # enforce attn-hit-implies-extra-hit per group.
++            self._attn_extra_engines = []
++            for _xg in self._attn_groups[1:]:
++                _xeng = _init_lmcache_engine(
++                    config,
++                    vllm_config,
++                    num_layers_override=len(_xg["layer_names"]),
++                    engine_name=f"{ENGINE_NAME}-attn{_xg['group_idx']}",
++                    num_kv_heads_override=_xg["num_kv_heads"],
++                    head_size_override=_xg["head_size"],
++                )
++                self._attn_extra_engines.append((_xg, _xeng))
++                logger.info(
++                    "LMCache attn extra engine built: g=%d bs=%d kvh=%d "
++                    "hs=%d dtype=%s (%d layers)",
++                    _xg["group_idx"],
++                    _xg["block_size"],
++                    _xg["num_kv_heads"],
++                    _xg["head_size"],
++                    _xg["dtype"],
++                    len(_xg["layer_names"]),
++                )
++
+             self.use_layerwise = config.use_layerwise
+             self.enable_blending = config.enable_blending
+ 
+@@ -2236,7 +2614,24 @@ class LMCacheConnectorV1Impl:
+         # lmcint/lmc_kvfmt_detector.py) maps to NL_X_NB_BS_NH_TWO_HS:
+         # slot s -> block s//BS, within token two*HS + hs. Byte-true.
+         if t.dim() == 4 and int(t.shape[1]) == 2:
+-            return t.permute(0, 2, 1, 3).reshape(
++            # arc r396: the p614 TQ branch's layout-drift law, extended to
++            # the r43 branch. The permute of the interleaved pool IS
++            # contiguous on every proven lane (strides (2*bs*kvd, 2*kvd,
++            # kvd, 1)), but reshape of a NON-contiguous permute silently
++            # COPIES -- the store would write the copy and never reach the
++            # pool (the silent no-op class). A padded page_size_padded
++            # pool (the heterogeneous-align class the gemma lane rides)
++            # or any layout drift must refuse loudly at register, not
++            # corrupt silently at request time.
++            _perm = t.permute(0, 2, 1, 3)
++            if not _perm.is_contiguous():
++                raise ValueError(
++                    "arc r396: attn pool view permute is not contiguous "
++                    f"(shape {tuple(t.shape)}, strides {tuple(t.stride())})"
++                    " -- refusing to reshape a silent copy (a store would "
++                    "never reach the pool)"
++                )
++            return _perm.reshape(
+                 int(t.shape[0]), int(t.shape[2]), 1, 2, int(t.shape[3])
+             )
+         return t
+@@ -2249,44 +2644,103 @@ class LMCacheConnectorV1Impl:
+         assert len(self.kv_caches) == 0 and len(kv_caches) > 0
+         self.kv_caches = kv_caches
+         if self.lmcache_engine is not None:
+-            # [ARC-P628-LMC-KVGATE] fail-loud uniform-KV-row gate. The
+-            # KV_2LTD memory object is single-hidden-size by design, so a
+-            # store can only be byte-true when every attention layer's
+-            # per-token row width (kv_heads * head_size -- the last axis of
+-            # the pool view this kit hands the connector) is the same.
+-            # Two-head-size attention hybrids violate that structurally
+-            # (gemma-4: 50 sliding hd256 -> 2048/rank + 10 full hd512 ->
+-            # 1024/rank): the engine's get_num_kv_heads()/get_head_size()
+-            # mix the groups (logged kv shape (60,2,1024,8,512) -- a row
+-            # matching neither pool), and the first real store misaddresses
+-            # the pool and wedges inside the store lock until the
+-            # execute-model watchdog kills EngineCore (r108w wedge-time
+-            # py-spy: results/2026-11-06-p628-gemma4/phaseC/cert16_boot/).
+-            # Refuse at boot, never at request time. Uniform models are
+-            # unaffected; equal-row-width groups (8x256 + 4x512) pass and
+-            # are byte-true by construction.
+-            _gate_names = (
+-                self._attn_layer_names
+-                if self._attn_layer_names
+-                else list(kv_caches)
+-            )
+-            _rows = set()
+-            for _n in _gate_names:
+-                if _n not in kv_caches:
+-                    continue
+-                _t = kv_caches[_n]
+-                for _x in _t if isinstance(_t, (list, tuple)) else (_t,):
+-                    if isinstance(_x, torch.Tensor) and _x.dim() > 0:
+-                        _rows.add(int(_x.shape[-1]))
+-            if len(_rows) > 1:
+-                raise ValueError(
+-                    "arc p628: LMCache store requires a uniform per-layer "
+-                    f"KV row width across attention layers; got {sorted(_rows)}. "
+-                    "A two-head-size attention hybrid cannot be addressed by "
+-                    "single-hidden-size KV_2LTD memory objects -- boot with "
+-                    "ARC_LMC=0 for this model."
++            # [ARC-P628-LMC-KVGATE] fail-loud uniform-KV-row gate, arc
++            # r396 repurposed PER GROUP. The KV_2LTD memory object is
++            # single-hidden-size by design, so a store into ONE engine
++            # can only be byte-true when every layer THAT ENGINE covers
++            # has the same per-token row width (kv_heads * head_size --
++            # the last axis of the pool view the kit hands the
++            # connector). Within one attention group the width is
++            # uniform by construction (the 0.30 assembly law), so the
++            # gate's real purpose is catching a CROSS-GROUP mixup
++            # corrupting one engine's register set before a store
++            # misaddresses the pool and wedges inside the store lock
++            # until the execute-model watchdog kills EngineCore (r108w
++            # wedge-time py-spy: results/2026-11-06-p628-gemma4/phaseC/
++            # cert16_boot/). The WHOLE-POOL two-head-size refusal is
++            # RETIRED per the owner all-models LMC directive
++            # (2026-12-08): mixed-geometry attention now gets ONE
++            # ENGINE PER GROUP (r396), each internally uniform. The
++            # walk-less lane (dense) keeps the historical whole-pool
++            # form verbatim -- uniform by construction there.
++            if self._attn_groups:
++                for _gd in self._attn_groups:
++                    _rows = set()
++                    for _n in _gd["layer_names"]:
++                        if _n not in kv_caches:
++                            continue
++                        _t = kv_caches[_n]
++                        for _x in (
++                            _t if isinstance(_t, (list, tuple)) else (_t,)
++                        ):
++                            if isinstance(_x, torch.Tensor) and _x.dim() > 0:
++                                _rows.add(int(_x.shape[-1]))
++                    if len(_rows) > 1:
++                        raise ValueError(
++                            "arc p628: attention group "
++                            f"{_gd['group_idx']} carries mixed per-layer "
++                            f"KV row widths {sorted(_rows)} -- the 0.30 "
++                            "assembly guarantees a uniform row width "
++                            "within a group, so this is a kit/assembly "
++                            "bug, not a model limitation; refusing to "
++                            "boot"
++                        )
++            else:
++                _gate_names = (
++                    self._attn_layer_names
++                    if self._attn_layer_names
++                    else list(kv_caches)
+                 )
+-            if self._mamba_group_idx is not None:
++                _rows = set()
++                for _n in _gate_names:
++                    if _n not in kv_caches:
++                        continue
++                    _t = kv_caches[_n]
++                    for _x in _t if isinstance(_t, (list, tuple)) else (_t,):
++                        if isinstance(_x, torch.Tensor) and _x.dim() > 0:
++                            _rows.add(int(_x.shape[-1]))
++                if len(_rows) > 1:
++                    raise ValueError(
++                        "arc p628: LMCache store requires a uniform "
++                        "per-layer KV row width across attention layers; "
++                        f"got {sorted(_rows)}. "
++                        "A two-head-size attention hybrid cannot be "
++                        "addressed by single-hidden-size KV_2LTD memory "
++                        "objects -- boot with ARC_LMC=0 for this model."
++                    )
++            if self._attn_layer_names and self._mamba_group_idx is None:
++                # arc r396: the pure-attention multi-group lane (gemma-4:
++                # six attention groups, no mamba layers, no idx class --
++                # the packed path needs MIXED page sizes, so an
++                # equal-page-size two-head-size model never produces a
++                # wrapper group). The walk ran, so the primary engine
++                # covers the FIRST attention group's layers only; the
++                # extras register below the branch chain. The primary's
++                # register mirrors the mamba-hybrid branch's attn part.
++                attn_kvs = [
++                    self._arc_attn_pool_view(kv_caches[n])
++                    for n in self._attn_layer_names
++                    if n in kv_caches
++                ]
++                missing = [
++                    n for n in self._attn_layer_names if n not in kv_caches
++                ]
++                if missing:
++                    logger.warning(
++                        "Attn layer tensors missing from kv_caches: %s", missing
++                    )
++                logger.info(
++                    "Multi-group register_kv_caches: %d primary attn "
++                    "tensors (engine expects %d layers)",
++                    len(attn_kvs),
++                    self.lmcache_engine.metadata.kv_shape[0],
++                )
++                self._attn_kvcaches = attn_kvs
++                self.lmcache_engine.post_init(kvcaches=attn_kvs)
++                self.lmcache_engine.gpu_connector.initialize_kvcaches_ptr(
++                    kvcaches=attn_kvs
++                )
++            elif self._mamba_group_idx is not None:
+                 # Hybrid: attention tensors in group order (layer count must
+                 # match the engine's kv_shape[0]).
+                 attn_kvs = [
+@@ -2521,6 +2975,34 @@ class LMCacheConnectorV1Impl:
+                 self.lmcache_engine.gpu_connector.initialize_kvcaches_ptr(
+                     kvcaches=kvcaches
+                 )
++        # arc r396: the extras registration (any walk-ran lane, hoisted
++        # out of the branch chain above -- it depends only on the extra
++        # engines + the raw pool). Every extra attention group's layers
++        # are viewed + post_init'd + pointer-wired into ITS engine, and
++        # every one of its layers MUST be present (a missing tensor is a
++        # boot-time structural error, not a warning: the engine's
++        # kv_shape counts them).
++        if self._attn_extra_engines:
++            for _xg, _xeng in self._attn_extra_engines:
++                _xmiss = [n for n in _xg["layer_names"] if n not in kv_caches]
++                if _xmiss:
++                    raise ValueError(
++                        "arc r396: extra attention group "
++                        f"{_xg['group_idx']}'s tensors missing from "
++                        f"kv_caches: {_xmiss}"
++                    )
++                _xkvs = [
++                    self._arc_attn_pool_view(kv_caches[n])
++                    for n in _xg["layer_names"]
++                ]
++                _xeng.post_init(kvcaches=_xkvs)
++                _xeng.gpu_connector.initialize_kvcaches_ptr(kvcaches=_xkvs)
++                self._attn_extra_kvcaches.append(_xkvs)
++                logger.info(
++                    "LMCache extra attn register: g=%d %d tensors",
++                    _xg["group_idx"],
++                    len(_xkvs),
++                )
+         if len(self._attn_kvcaches) == 0 and self.lmcache_engine is not None:
+             self._attn_kvcaches = [
+                 self._arc_attn_pool_view(t)
+@@ -2535,6 +3017,18 @@ class LMCacheConnectorV1Impl:
+                 "arc r390: QSA idx engine built but no idx tensors "
+                 f"registered (idx layers: {self._idx_layer_names})"
+             )
++        # arc r396: every extra engine must have its tensors wired (the
++        # r390 idx vacuity law generalized per group -- an engine built
++        # but never registered means every store/load site silently
++        # no-ops, the exact class r388b located).
++        if self._attn_extra_engines and len(self._attn_extra_kvcaches) != len(
++            self._attn_extra_engines
++        ):
++            raise ValueError(
++                "arc r396: extra attention engines built but not all "
++                f"registered ({len(self._attn_extra_kvcaches)}/"
++                f"{len(self._attn_extra_engines)})"
++            )
+ 
+     @_lmcache_nvtx_annotate
+     def start_load_kv(self, forward_context: "ForwardContext", **kwargs) -> None:
+@@ -2710,18 +3204,61 @@ class LMCacheConnectorV1Impl:
+                             "lockstep-store invariant broke (an attn hit "
+                             "must imply an idx hit)"
+                         )
++                # arc r396: the extra attention groups join the retrieve
++                # set -- same tokens, same mask, each group's OWN slot
++                # mapping. No lookup pair exists per extra (the primary
++                # engine is the lookup authority and the lockstep store
++                # makes an attn hit imply an extra hit), so the equality
++                # check fails loud when that invariant breaks (the r390
++                # idx law generalized per group).
++                extras_served = 0
++                if self._attn_extra_engines and self._attn_extra_kvcaches:
++                    _xms = request.attn_extra_slot_mappings
++                    for _xi, (_xg, _xeng) in enumerate(self._attn_extra_engines):
++                        if not _xms or _xi >= len(_xms):
++                            raise RuntimeError(
++                                f"Req {request.req_id} has load_spec but "
++                                f"no slot mapping for extra attention "
++                                f"group {_xg['group_idx']}"
++                            )
++                        with self._lmc_lock_guard():
++                            x_ret = _xeng.retrieve(
++                                tokens[:lmcache_cached_tokens],
++                                token_mask[:lmcache_cached_tokens],
++                                kvcaches=self._attn_extra_kvcaches[_xi],
++                                slot_mapping=_xms[_xi].to(device)[
++                                    :lmcache_cached_tokens
++                                ],
++                                request_configs=request.request_configs,
++                                req_id=request.req_id,
++                            )
++                        _x_n = int(x_ret.sum().item())
++                        if _x_n != num_retrieved_tokens:
++                            raise RuntimeError(
++                                f"Extra attn retrieve mismatch for req "
++                                f"{request.req_id} (group "
++                                f"{_xg['group_idx']}): {_x_n} vs attn="
++                                f"{num_retrieved_tokens} tokens -- the "
++                                "lockstep-store invariant broke (an attn "
++                                "hit must imply an extra-group hit)"
++                            )
++                        extras_served += 1
+                 if num_retrieved_tokens > 0:
+                     # arc r390: the non-vacuity instrument -- lmcache
+                     # 0.5.6 logs STORE events but has no INFO-level
+                     # retrieval event, and the 'etriev' pattern collides
+                     # with the Creating-LMCacheEngine config dumps (the
+                     # r388b dense-lane vacuity proof). This line fires
+-                    # only when a load actually landed rows.
++                    # only when a load actually landed rows. arc r396:
++                    # extras= counts the extra attention groups that
++                    # served the same token range this load.
+                     logger.info(
+-                        "LMCache load event: req=%s attn=%d idx=%d tokens",
++                        "LMCache load event: req=%s attn=%d idx=%d "
++                        "extras=%d tokens",
+                         request.req_id,
+                         num_retrieved_tokens,
+                         max(idx_num_retrieved, 0),
++                        extras_served,
+                     )
+ 
+         # Recurrent-state (mamba) engine retrieve. llm-scaler v136: the
+@@ -3489,6 +4026,35 @@ class LMCacheConnectorV1Impl:
+                             None,
+                         )
+                     )
++                if (
++                    self._attn_extra_engines
++                    and request.attn_extra_slot_mappings
++                ):
++                    # arc r396: the extra groups' rows join the lag path
++                    # in lockstep -- same chunk range, same mask, each
++                    # group's OWN slot mapping (its block table, its
++                    # block size). The flush replays mamba -> idx ->
++                    # extras -> primary LAST: any extra failure drops the
++                    # primary store (no primary row may be banked without
++                    # its extra rows -- the attn-hit-implies-extra-hit
++                    # invariant); extra rows without the primary row are
++                    # harmless dead bytes (the scheduler looks up the
++                    # primary only). Tuple element 7 carries the extra
++                    # index (the mamba replay reads pmap for kind "m"
++                    # only, so the int is invisible to it).
++                    for _xi, _xsm in enumerate(request.attn_extra_slot_mappings):
++                        self._lmc_pending_stores.append(
++                            (
++                                "ax",
++                                request.req_id,
++                                _tok,
++                                store_mask,
++                                _xsm[: len(slot_mapping)].to(device),
++                                skip_leading_tokens,
++                                request.request_configs,
++                                _xi,
++                            )
++                        )
+             else:
+                 # arc p620 L3: under the store lock (non-lag immediate
+                 # path — not the certified chain, guarded regardless).
+@@ -3510,6 +4076,42 @@ class LMCacheConnectorV1Impl:
+                             offset=skip_leading_tokens,
+                             request_configs=request.request_configs,
+                         )
++                    # arc r396: the extras BEFORE the primary (same law as
++                    # idx-first: an extra failure stays at store time with
++                    # the miss clean -- nothing banked, later lookups
++                    # recompute -- never a request-time load death). Extras
++                    # are not disagg participants (no transfer_spec).
++                    _extra_imm_failed = False
++                    for _xi, (_xg, _xeng) in enumerate(self._attn_extra_engines):
++                        _xms = request.attn_extra_slot_mappings
++                        if not _xms or _xi >= len(_xms):
++                            raise RuntimeError(
++                                "arc r396: req %s has no slot mapping for "
++                                "extra attention group %d"
++                                % (request.req_id, _xg["group_idx"])
++                            )
++                        try:
++                            _xeng.store(
++                                token_ids,
++                                mask=store_mask,
++                                kvcaches=self._attn_extra_kvcaches[_xi],
++                                slot_mapping=_xms[_xi][
++                                    : len(slot_mapping)
++                                ].to(device),
++                                offset=skip_leading_tokens,
++                                request_configs=request.request_configs,
++                            )
++                        except Exception:
++                            logger.exception(
++                                "Immediate extra attn store failed for "
++                                "req %s (group %d); dropping its primary "
++                                "attn store (consistency law)",
++                                request.req_id,
++                                _xg["group_idx"],
++                            )
++                            _extra_imm_failed = True
++                    if _extra_imm_failed:
++                        continue
+                     self.lmcache_engine.store(
+                         token_ids,
+                         mask=store_mask,
+@@ -3757,6 +4359,43 @@ class LMCacheConnectorV1Impl:
+                         rid,
+                     )
+                     idx_failed.add(rid)
++        # arc r396: the extras replay -- after mamba/idx, BEFORE the
++        # primary attn store (primary LAST: an extra failure drops the
++        # primary store so no primary row is ever banked without its
++        # extra rows -- the attn-hit-implies-extra-hit invariant
++        # generalized per group; extra rows without the primary row are
++        # harmless dead bytes, the scheduler looks up the primary only).
++        # Tuple element 7 carries the extra index on "ax" rows.
++        extra_failed: set[str] = set()
++        if self._attn_extra_engines and self._attn_extra_kvcaches:
++            for kind, rid, token_ids, mask, slot, offset, cfg, xidx in pending:
++                if kind != "ax" or rid in failed or rid in idx_failed:
++                    continue
++                if (
++                    not isinstance(xidx, int)
++                    or not 0 <= xidx < len(self._attn_extra_engines)
++                    or xidx >= len(self._attn_extra_kvcaches)
++                ):
++                    continue
++                _xg, _xeng = self._attn_extra_engines[xidx]
++                try:
++                    _xeng.store(
++                        token_ids,
++                        mask=mask,
++                        kvcaches=self._attn_extra_kvcaches[xidx],
++                        slot_mapping=slot,
++                        offset=offset,
++                        request_configs=cfg,
++                    )
++                except Exception:
++                    logger.exception(
++                        "Lagged extra attn store failed for req %s "
++                        "(group %d); dropping its pending primary attn "
++                        "store (consistency law)",
++                        rid,
++                        _xg["group_idx"],
++                    )
++                    extra_failed.add(rid)
+         if len(self._attn_kvcaches) > 0:
+             kvcaches = self._attn_kvcaches
+         else:
+@@ -3779,7 +4418,12 @@ class LMCacheConnectorV1Impl:
+         _slice_budget = int(os.environ.get("LMC_STORE_SLICE_TOKENS", "0") or 0)
+         for entry in pending:
+             kind, rid, token_ids, mask, slot, offset, cfg, _pmap = entry
+-            if kind != "a" or rid in failed or rid in idx_failed:
++            if (
++                kind != "a"
++                or rid in failed
++                or rid in idx_failed
++                or rid in extra_failed
++            ):
+                 continue
+             piece = None
+             if _slice_budget > 0:
+@@ -4141,6 +4785,10 @@ class LMCacheConnectorV1Impl:
+                 mamba_block_size=self._mamba_tokens_per_page,
+                 attn_group_idx=self._fa_group_idx,
+                 mamba_group_idxs=self._mamba_group_ids,
++                # arc r396: the primary attention group's OWN block size
++                # (spec block, post-HMA-align) + the extra groups.
++                attn_block_size=self._attn_block_size,
++                attn_extra_groups=(self._attn_extra_groups or None),
+                 # Tail (running-state) page for the load's boundary->tail
+                 # mirror; boundary = the loaded region's end (vllm cached
+                 # + external), same formula as the scheduled branch.
+@@ -4235,6 +4883,10 @@ class LMCacheConnectorV1Impl:
+                 mamba_block_size=self._mamba_tokens_per_page,
+                 attn_group_idx=self._fa_group_idx,
+                 mamba_group_idxs=self._mamba_group_ids,
++                # arc r396: the primary attention group's OWN block size
++                # (spec block, post-HMA-align) + the extra groups.
++                attn_block_size=self._attn_block_size,
++                attn_extra_groups=(self._attn_extra_groups or None),
+                 # llm-scaler LMC fix: tail (running-state) page for the
+                 # load's boundary->tail mirror. Only loads need it; index
+                 # mirrors preprocess_mamba's curr_state_idx (spec cancels).
+@@ -4273,6 +4925,10 @@ class LMCacheConnectorV1Impl:
+                     mamba_block_size=self._mamba_tokens_per_page,
+                     attn_group_idx=self._fa_group_idx,
+                     mamba_group_idxs=self._mamba_group_ids,
++                    # arc r396: the primary attention group's OWN block
++                    # size (spec block, post-HMA-align) + the extras.
++                    attn_block_size=self._attn_block_size,
++                    attn_extra_groups=(self._attn_extra_groups or None),
+                 )
+                 if req_meta is not None:
+                     meta.add_request(req_meta)
+@@ -4306,6 +4962,10 @@ class LMCacheConnectorV1Impl:
+                 mamba_block_size=self._mamba_tokens_per_page,
+                 attn_group_idx=self._fa_group_idx,
+                 mamba_group_idxs=self._mamba_group_ids,
++                # arc r396: the primary attention group's OWN block size
++                # (spec block, post-HMA-align) + the extra groups.
++                attn_block_size=self._attn_block_size,
++                attn_extra_groups=(self._attn_extra_groups or None),
+             )
+             if req_meta is not None:
+                 meta.add_request(req_meta)

@@ -1,0 +1,73 @@
+== r396 structure probe: vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+[OK] ReqMeta field attn_extra_slot_mappings: 1/1
+[OK] factory param attn_block_size: 1/1
+[OK] factory param attn_extra_groups: 1/1
+[OK] factory _attn_bs resolution: 1/1
+[OK] factory extra mapping loop: 1/1
+[OK] factory extra sm append: 1/1
+[OK] factory extra size error: 1/1
+[OK] constructor pass-through: 1/1
+[OK] init signature engine_name: 1/1
+[OK] init signature kvh override: 1/1
+[OK] init signature hs override: 1/1
+[OK] init signature pool ratio: 1/1
+[OK] identity-keyed builder name: 1/1
+[OK] extras config deepcopy: 1/1
+[OK] extras async loading off: 1/1
+[OK] extras no disk: 1/1
+[OK] extras pool scale log: 1/1
+[OK] engine_id suffix law: 1/1
+[OK] builder call keyed name: 1/1
+[OK] head_size override resolution: 1/1
+[OK] num_kv_head override resolution: 1/1
+[OK] bookkeeping _attn_groups: 1/1
+[OK] bookkeeping primary geom: 1/1
+[OK] bookkeeping attn block size: 1/1
+[OK] bookkeeping extra groups: 1/1
+[OK] bookkeeping extra engines: 1/1
+[OK] bookkeeping extra kvcaches: 1/1
+[OK] walk-entry widening: 1/1
+[OK] walk needed gate: 1/1
+[OK] per-group census append: 2/2
+[OK] wrapper census geom capture: 1/1
+[OK] primary layer names law: 2/2
+[OK] extra groups derived: 1/1
+[OK] chunk LCM law raise: 1/1
+[OK] chunk LCM modulo check: 1/1
+[OK] multi-group layerwise disable: 1/1
+[OK] multi-group census log: 1/1
+[OK] plain-arm idx subclass guard: 1/1
+[OK] scheduler primary mirror: 1/1
+[OK] worker init extras loop: 1/1
+[OK] extra engine built log: 1/1
+[OK] per-group p628 gate: 1/1
+[OK] per-group gate new raise text: 1/1
+[OK] walk-less else gate verbatim: 1/1
+[OK] pure-attention register branch: 1/1
+[OK] multi-group register log: 1/1
+[OK] extras registration block: 1/1
+[OK] extras registration log: 1/1
+[OK] extras missing raise: 1/1
+[OK] generalized vacuity guard: 1/1
+[OK] lag ax tuple kind: 1/1
+[OK] flush extras replay set: 1/1
+[OK] flush attn skip law: 1/1
+[OK] immediate extras-first flag: 1/1
+[OK] immediate consistency law: 1/1
+[OK] flush consistency law: 1/1
+[OK] load extras retrieve: 1/1
+[OK] load extras slot slice: 1/1
+[OK] load equality raise: 1/1
+[OK] load extras served counter: 1/1
+[OK] instrument extras arg: 1/1
+[OK] instrument extras form: 1/1
+[OK] call-site attn_block_size x4: 4/4
+[OK] call-site attn_extra_groups x4: 4/4
+[OK] r43 layout-drift guard: 1/1
+[OK] r43 guard refusal law: 1/1
+[OK] flush order: extras AFTER idx replay: 4340 < 4368
+[OK] flush order: extras BEFORE primary attn loop: 4368 < 4417
+[OK] immediate order: extras BEFORE primary store: 4083 < 4112
+[OK] walk order: census BEFORE bookkeeping: 1998 < 2011
+[OK] register order: gate BEFORE branch chain: 2710 < 2999
+== probe done: 71 checks, 0 fails

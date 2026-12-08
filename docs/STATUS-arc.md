@@ -1557,6 +1557,95 @@ churn-cell gate under the gemma skin law), then the multimodal +
 compile-lane rungs, P7.8/P7.9 (the WIDENED cert precondition now +
 the gemma LMC lane once green)/P7.10 (the LAST phase).
 
+**P7.7 r396 — the P7.7c gemma two-head-size fix WRITTEN: the
+arc p628 whole-pool two-head-size boot refusal RETIRED per the
+owner all-models LMC directive — ONE LMCache engine per ATTENTION
+GROUP in the fork kit** (`results/2026-12-09-p77-r396-gemma-
+twohead-fix/`, 2026-12-09): the NO-GPU code-repair increment (the
+r389/r390/r393 class — NO rig contact, W14 untouched, runtime
+proof owed at the legs), ONE file (`vllm_gaudi/xpu/patches/lmcint/
+vllm_v1_adapter.py`, +724/-64 vs main `a93d6567`), the full
+1099-line diff read end-to-end before banking. **THE DESIGN
+CORRECTION honest-recorded** (per-IDENTITY became per-GROUP): the
+r395-derived design said one engine per identity; the banked wheel
+evidence proves gemma-4 assembles as SIX plain-spec attention groups
+(equal page sizes after the heterogeneous align — the packed path
+returns None when `len(page_sizes) <= 1` — so
+`_get_kv_cache_groups_uniform_page_size` splits 5× sliding hd256 +
+1× full hd512 into 10-layer groups), EACH WITH ITS OWN BLOCK TABLE,
+and identity REPEATS across groups (the five sliding groups share
+one geometry yet never share block ids) — a per-identity engine
+could not address its groups' independent tables with one slot
+mapping. The FIRST attention group is the PRIMARY (the zmq lookup
+authority, the bare `ENGINE_NAME`); every later group gets
+`{ENGINE_NAME}-attn{g}` with no lookup pair (the lockstep store +
+the load-time mask-equality checks enforce attn-hit-implies-extra-
+hit per group). **THE LATENT QWEN4 MAPPING DEFECT found + fixed
+structurally**: pre-r396 the factory computed the primary attn
+slot mapping with `block_size` = cache_config.block_size (64) while
+the attn group's blocks are 1152-token pages post-`_align_hybrid_
+block_size` — misaligned by construction, never runtime-exercised
+(both qwen4 LMC boots died at register-time defects BEFORE the
+first store); the new `attn_block_size` param governs the mapping
+with the primary group's OWN spec block (None = the walk-less
+dense lane byte-identical). **THE INVENTORY**: the walk entry
+widened to `has_mamba_layers OR len(kv_cache_groups) > 1` (gemma
+has NO mamba layers — the old gate never fired, the connector fell
+back to the dense chains, the r108w wedge); per-group census in
+both arms + the r389 subclass-trap guard extended to the plain
+arm; the chunk LCM law fail-loud at boot (chunk % every group's
+block == 0 — the upstream 440-vs-880 KiB/token halving class
+cannot fire; the mamba forcing runs first so the check sees the
+final chunk; multi-group lanes get layerwise/blending disabled);
+scheduler metadata mirroring the PRIMARY engine's kv_shape; the
+extras engine loop (deepcopy config, async loading off, no disk —
+the qsa_idx/mamba sync flavor; pool scaling only when the ratio is
+explicit, gemma's equal page sizes mean unscaled pools keep
+horizons synchronized); the p628 gate repurposed PER GROUP (the
+walk-less lane keeps the historical whole-pool text verbatim);
+the pure-attention multi-group register branch (gemma never
+produces a wrapper group); extras registration with a
+missing-tensor boot raise + the generalized VACUITY guard; **the
+r43 VIEW GUARD** (the p614 layout-drift law extended: reshape of a
+non-contiguous permute silently COPIES — a padded
+`page_size_padded` pool or any layout drift refuses loudly at
+register, never corrupts silently; every proven lane permutes
+contiguous); the store paths (lag "ax" tuples in lockstep, element
+7 = the extra index, the "a"/"i" rows carry None there; the flush
+replays mamba → idx → EXTRAS → primary LAST, any extra failure
+drops the primary store; the immediate path stores extras before
+the primary); the load path (per-extra retrieve with each group's
+OWN slot mapping + a mask-equality raise per extra + the instrument
+extended to `extras=`); all four call sites wired. **THE DENSE LANE
+BYTE-PRESERVED** (the walk never runs: `_attn_groups` [],
+`_attn_block_size` None, every new consumer gated on the new
+bookkeeping being truthy — the certified ARC_LMC=0 path unchanged).
+Gates all green: py_compile OK; ruff the HEAD baseline set
+identical (12/12, ZERO new — one UP031 percent-format found at the
+first run fixed in-file); the structure probe 71/71 (66
+presence/multiplicity + 5 ordering laws, banked as-run). Hygiene
+born-CLEAN (a pure local-code bank — no serve logs, no
+host-address classes arise, no redaction pass owed). NEXT: the
+p74k CONVERGED image build (r393 + r396, the improvement-
+convergence law; the r391 ship tool refuses a dirty kit — this
+landing IS the fix's landing), then the r394 qwen4 re-leg (the
+churn-cell gate: pass 1 store → CHURN until native-GPU-prefix
+eviction → pass 2 local hit 0, external full, THE LOAD FIRES — the
+first actual LMC retrieval on any lane) + the NEW mixed-source arm
+(local prefix + deeper external tail, MTP-enabled retrieve the
+sharpest probe, completion_tokens == max_tokens the salad
+discriminator) + the four re-derived census forms (11/31/11) + the
+STORES1 guard + the acceptance windows in the r383 band (the r384
+determinism law) on the champion env posture unchanged (the
+r370-established fp8 main-KV + the r372-established fp8 idx + the
+PLE 15 GiB tier + mamba align + the r386 graph posture), then the
+dense qwen3.8 churn-cell load proof, then the NEW gemma LMC leg
+(first-ever ARC_LMC=1 boot + the churn-cell gate under the gemma
+skin law), then the multimodal + compile-lane rungs, P7.8 (the
+faces battery), P7.9 cert (the WIDENED all-models precondition —
+the gemma LMC lane joins the set once green), P7.10 the
+docs-currency final phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
