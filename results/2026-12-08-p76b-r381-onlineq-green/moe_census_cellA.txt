@@ -1,0 +1,7 @@
+63:(APIServer pid=14) INFO 12-08 00:30:18 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+153:(Worker pid=740) INFO 12-08 00:30:47 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+161:(Worker pid=741) INFO 12-08 00:30:47 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)
+181:(Worker_TP0 pid=740) INFO 12-08 00:30:50 [mxfp8.py:137] Using 'XPU' MxFp8 MoE backend.
+187:(Worker_TP0 pid=740) INFO 12-08 00:30:51 [base_loader.py:121] Quantized 40 layers of types: mlp.experts: 40 (from moe: mxfp8)
+191:(Worker_TP1 pid=741) INFO 12-08 00:30:51 [base_loader.py:121] Quantized 40 layers of types: mlp.experts: 40 (from moe: mxfp8)
+329:(EngineCore pid=497) INFO 12-08 00:40:33 [mxfp8_w8a16.py:120] ArcXpuPlatform: mxfp8 w8a16 reroute ACTIVE — XPUMxFp8LinearKernel.apply_weights -> _xpu_C.fp8_gemm_w8a16_mxfp8 (no per-call activation quant; stock w8a8 via ARC_MXFP8_MODE=w8a8)

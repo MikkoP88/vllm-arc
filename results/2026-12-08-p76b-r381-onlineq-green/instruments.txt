@@ -1,0 +1,107 @@
+# instruments — the r381 D3 online-mxfp8 close-out (all RC=0 unless noted)
+
+Run at bank time (2026-12-08) over the bank bytes + the tree:
+
+- bash -n r381_online_mxfp8_ab.sh — RC=0 (the leg runner, as-run md5
+  3f40579a7e535ced7276e8344abaf047 = the rig bytes = the banked copy,
+  banked with the bundle per the r380 trio convention, 888 lines,
+  zero CR bytes)
+- The bank pull: tarball md5 b7646a4372177b9cb3415a0e7ec6d0f2 verified
+  BOTH sides (rig + local) in SEPARATE ssh calls; the 33-file
+  SHA256SUMS cut over the REDACTED bytes, sha256sum -c all-OK (then
+  re-cut over 35 files at the close-out: the banked runner + this
+  instruments file join per the convention)
+- leak_sweep (the full pattern set): clean at bank time in ONE pass
+  (tracked + untracked + staged) — the REDACTION note written in the
+  r377a/r380 precedent form at first draft (describe the form, never
+  transcribe); zero hits, no iteration needed this rung (the D2
+  self-catch lesson applied proactively)
+- validate_docs: 0 error(s), 0 advisory(ies) across 29 fork docs —
+  after the doc-class catch: the first run flagged the close-out's own
+  MIGRATION_HISTORY row-split defect (the history-row Edit had glued
+  the D2 content as a spurious 4th cell onto the D3 row and left a
+  2-cell stub at line 60: "table column count 2 != 3 / 4 != 3"), the
+  repair byte-exact via the byte-script (the rebuilt D2 row
+  byte-identical to HEAD — the git diff = exactly ONE added D3 row),
+  re-run 0/0 — the validate-docs gate working as designed
+- check_currency: clean rel/v0.30.0-b70-cert32 at the final tree (the
+  r348 re-pins completing the chain; the span rule satisfied AT WRITE
+  TIME this rung — the D3 section carrying the truthful
+  r370-established champion-posture mention per the D1/D2 precedent,
+  no span-fix re-freeze needed)
+
+The leg-time gates are the leg's own 42 R381 gate markers (45 unique
+_OK incl. the battery PROMPT_OK + the W14 restore pair, 51 logged
+occurrences; leg.log + markers.txt, banked): GATE_FAIL=0 — the verdict line
+R381_ONLINEQ_VERDICT GREEN GATE_FAIL=0
+CELL_A=bf16base_mxfp8experts_tokens_541065
+CELL_B=fp8champion_tokens_574619_pool_delta_-33554
+2026-12-08T00:54:02Z. A SINGLE run (the r380-proven posture law
+holding on the first boot — the honest two-run record class NOT
+triggered this rung).
+
+The close-out instrument set (2026-12-08, at the post-freeze tree):
+
+$ the bankchain fixed point (the r380-class chain, the freeze blocks
+  spliced byte-exact; the Windows CRLF-capture class normalized to LF
+  at splice — the known r342 trap held: every freeze output
+  CRLF-normalized before the byte compare, every splice verified
+  NON-VACUOUSLY by pin-grep + the moved-sha proof + the gate):
+  - r342: +2 this close-out (FROZEN_SUMS +1 the bank manifest pin at
+    272; FROZEN_RESIDUE +1 the note's sha at 577) — the manifest pin
+    first spliced at the 33-file SUMS sha, then RE-FROZEN to the final
+    35-file SUMS after the banked runner + this instruments file
+    joined — clean at the fixed point
+  - r346: the three moved doc-block shas in-span (STATUS-arc +
+    README + TESTING-arc, 350 lines stable, no new block born) —
+    clean at 268 figure-bearing blocks
+  - r347: the born CHANGELOG block-0 pin + the three moved
+    history-table pins (102 -> 103 blocks) + the MIGRATION re-freeze
+    after the row-split repair (the table bytes changed under the
+    first splice's pin; the re-freeze delta = exactly ONE moved pin,
+    the non-vacuous proof) — clean at 103 blocks
+  - r348: the three moved tool shas re-pinned via sha-line Edits
+    (FROZEN_WIRING untouched byte-identical, member count stable 4) —
+    clean, fixed point OK
+[RC 0]
+
+$ r293 truthcheck
+R293_TRUTHCHECK_OK: 16 reports, every traced value re-derives from the banked artifacts
+[RC 0]
+
+$ r318 fix-reverify
+R318_FIXREVERIFY_OK: 12/12 pass-1 fixes re-verified against their artifacts
+[RC 0]
+
+$ r319 form census
+TOTAL_KINDS=3
+[RC 0]
+
+$ bash -n on the standing shell pair (leak_sweep + check_currency)
+PAIR_OK
+[RC 0]
+
+$ bash -n on the r381 rung tool (the banked runner copy)
+RUNG_OK
+[RC 0]
+
+$ python -m py_compile on the four law tools (r342/r346/r347/r348)
+PYCOMPILE_OK
+[RC 0]
+
+$ ruff on the four law tools (the repo face, pyproject pinned version)
+All checks passed!
+[RC 0]
+
+$ CR-byte check on the re-spliced law tools + the runner
+(binary-mode count: 1891/632/445/254/888 lines, zero CR)
+CR_CLEAN
+[RC 0]
+
+$ the fixed-point verify (fresh --freeze AFTER the sha Edits vs the
+  spliced bytes, CRLF-normalized; FROZEN_WIRING never re-assembled —
+  sha-line Edits only, the 3x-bite law)
+R381_FIXED_POINT_OK
+[RC 0]
+
+R381_INSTRUMENTS_OK
