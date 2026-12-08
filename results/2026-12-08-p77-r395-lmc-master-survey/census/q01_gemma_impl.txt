@@ -1,0 +1,159 @@
+--- gemma model files ---
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4_mm.py
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4.py
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4_unified.py
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4_mtp.py
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4_dspark.py
+/opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/rotary_embedding/gemma4_rope.py
+===== /opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4_mm.py =====
+134:class Gemma4ImagePixelInputs(TensorSchema):
+161:class Gemma4AudioInputs(TensorSchema):
+181:class Gemma4VideoInputs(TensorSchema):
+205:class Gemma4ProcessingInfo(BaseProcessingInfo):
+206:    def get_hf_config(self):
+209:    def get_default_tok_params(self):
+228:    def get_hf_processor(self, **kwargs: object) -> Gemma4Processor:
+253:    def get_supported_mm_limits(self) -> Mapping[str, int | None]:
+260:    def get_mm_max_tokens_per_item(
+289:    def get_data_parser(self) -> MultiModalDataParser:
+334:    def get_image_repl(
+390:    def get_audio_repl(
+417:    def get_video_repl(
+482:class Gemma4DummyInputsBuilder(BaseDummyInputsBuilder[Gemma4ProcessingInfo]):
+483:    def get_dummy_text(self, mm_counts: Mapping[str, int]) -> str:
+499:    def get_dummy_mm_data(
+592:class Gemma4MultiModalProcessor(BaseMultiModalProcessor[Gemma4ProcessingInfo]):
+857:            def get_replacement_image(item_idx: int):
+893:            def get_replacement_video(item_idx: int):
+935:            def get_replacement_audio(item_idx: int):
+957:    # EOI), so the base class implementations work correctly as-is.
+965:class Gemma4MultimodalEmbedder(nn.Module):
+1030:class Gemma4ForConditionalGeneration(
+1040:    # Gemma4 clamps mm_prefix bidirectional ranges to the sliding window
+1041:    # in-kernel (HF's (causal OR blockwise) AND sliding_window). The model
+1044:    # causal-only for images larger than the sliding window).
+1045:    mm_prefix_clamp_sliding_window: bool = True
+1183:            layer_types = getattr(text_config, "layer_types", None)
+1184:            if layer_types:
+1186:                    i for i, lt in enumerate(layer_types) if lt != "sliding_attention"
+1661:    def get_encoder_cudagraph_config(self) -> "EncoderCudaGraphConfig":
+1689:    def get_encoder_cudagraph_budget_range(
+1700:    def get_input_modality(self, mm_kwargs: dict[str, Any]) -> str:
+1707:    def get_max_frames_per_video(self) -> int:
+1710:    def get_encoder_cudagraph_item_specs(
+2180:        """Clear mm_prefix_range for non-sliding layers.
+2183:        bidirectional attention only to sliding_attention layers.
+2251:    def get_mm_mapping(self) -> MultiModelKeys:
+2265:    def get_mm_lora_token_counts(
+2332:    def get_placeholder_str(cls, modality: str, i: int) -> str | None:
+===== /opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4.py =====
+225:class Gemma4MLP(nn.Module):
+258:class Gemma4Router(nn.Module):
+308:class Gemma4MoE(nn.Module):
+312:    external (Gemma4Router) — this class only handles expert dispatch.
+379:class Gemma4Attention(nn.Module):
+386:        head_dim: int,
+408:        self.head_dim = head_dim
+409:        self.q_size = self.num_heads * self.head_dim
+410:        self.kv_size = self.num_kv_heads * self.head_dim
+428:                self.total_num_heads * self.head_dim,
+439:                self.head_dim,
+446:            self.k_norm = RMSNorm(self.head_dim, eps=config.rms_norm_eps)
+449:                self.head_dim, eps=config.rms_norm_eps, has_weight=False
+452:            self.total_num_heads * self.head_dim,
+460:        self.q_norm = RMSNorm(self.head_dim, eps=config.rms_norm_eps)
+462:        # Determine layer type and sliding window
+463:        layer_type = config.layer_types[layer_idx]
+464:        self.is_sliding = layer_type == "sliding_attention"
+465:        sliding_window = config.sliding_window if self.is_sliding else None
+468:        # Gemma4 uses different RoPE parameters for sliding vs full attention.
+473:            # attention, 1.0 for sliding). Do NOT override with
+480:            if self.is_sliding:
+490:            prev_layers = config.layer_types[:first_kv_shared_layer_idx]
+491:            current_layer_type = config.layer_types[layer_idx]
+509:            self.head_dim,
+517:            self.head_dim,
+523:            per_layer_sliding_window=sliding_window,
+525:            # Gemma4 vision bidi: on sliding layers the bidirectional image
+526:            # block must stay within the sliding window, matching HF's
+527:            # (causal OR blockwise) AND sliding_window. Without this the image
+531:            mm_prefix_clamp_sliding_window=self.is_sliding,
+544:            q = q.unflatten(-1, (self.num_heads, self.head_dim))
+555:            q = q.unflatten(-1, (self.num_heads, self.head_dim))
+559:            k = k.unflatten(-1, (self.num_kv_heads, self.head_dim))
+564:            v = v.unflatten(-1, (self.num_kv_heads, self.head_dim))
+574:class Gemma4DecoderLayer(nn.Module):
+591:        # Gemma4 uses different head dimensions for sliding vs full attention
+593:        head_dim = layer_config.head_dim
+601:            head_dim=head_dim,
+813:class Gemma4SelfDecoderLayers(nn.Module):
+===== /opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4_unified.py =====
+75:class Gemma4UnifiedVisionEmbedder(nn.Module):
+142:class Gemma4UnifiedProcessingInfo(Gemma4ProcessingInfo):
+153:    def get_hf_config(self):
+156:    def get_hf_processor(self, **kwargs: object) -> Gemma4UnifiedProcessor:
+162:    def get_mm_max_tokens_per_item(
+222:class Gemma4UnifiedForConditionalGeneration(Gemma4ForConditionalGeneration):
+327:            layer_types = getattr(text_config, "layer_types", None)
+328:            if layer_types:
+330:                    i for i, lt in enumerate(layer_types) if lt != "sliding_attention"
+459:    def get_mm_mapping(self) -> MultiModelKeys:
+===== /opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4_mtp.py =====
+62:class Gemma4MTPMaskedEmbedder(nn.Module):
+139:    def get_top_tokens(
+149:class Gemma4MTPAttention(nn.Module):
+163:        head_dim: int,
+179:        self.head_dim = head_dim
+180:        self.q_size = self.num_heads * self.head_dim
+185:            self.total_num_heads * self.head_dim,
+191:            self.total_num_heads * self.head_dim,
+197:        self.q_norm = RMSNorm(self.head_dim, eps=config.rms_norm_eps)
+200:        layer_type = config.layer_types[layer_idx]
+201:        self.is_sliding = layer_type == "sliding_attention"
+202:        sliding_window = config.sliding_window if self.is_sliding else None
+208:            if self.is_sliding:
+214:            self.head_dim,
+225:            self.head_dim,
+231:            per_layer_sliding_window=sliding_window,
+243:        q = q.unflatten(-1, (self.num_heads, self.head_dim))
+255:class Gemma4MTPDecoderLayer(nn.Module):
+268:        head_dim = layer_config.head_dim
+276:            head_dim=head_dim,
+336:class Gemma4MultiTokenPredictor(nn.Module):
+440:class Gemma4MTP(nn.Module):
+579:    def get_top_tokens(
+===== /opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/gemma4_dspark.py =====
+31:class Gemma4DSparkAttention(Gemma4MTPAttention):
+42:        layer_type = config.layer_types[layer_idx]
+48:        head_dim = layer_config.head_dim
+55:            head_dim=head_dim,
+64:        self.kv_size = self.num_kv_heads * self.head_dim
+68:            self.total_num_kv_heads * self.head_dim,
+78:                self.total_num_kv_heads * self.head_dim,
+84:        self.k_norm = RMSNorm(self.head_dim, eps=config.rms_norm_eps)
+85:        self.v_norm = RMSNorm(self.head_dim, eps=config.rms_norm_eps, has_weight=False)
+91:        k_normed = self.k_norm(k.unflatten(-1, (self.num_kv_heads, self.head_dim)))
+97:        v_normed = self.v_norm(v_src.unflatten(-1, (self.num_kv_heads, self.head_dim)))
+104:        q = self.q_norm(q.unflatten(-1, (self.num_heads, self.head_dim))).flatten(
+114:class Gemma4DSparkDecoderLayer(Gemma4MTPDecoderLayer):
+136:class Gemma4DSparkModel(DFlashQwen3Model):
+201:        self._rope_head_size = attn0.rotary_emb.head_size
+206:        self._head_dim = attn0.head_dim
+225:            layers_attn[0].head_dim,
+236:        head_dim: int,
+246:            all_k_flat.view(num_ctx, num_layers, num_kv_heads, head_dim)
+268:class Gemma4DSparkForCausalLM(Qwen3DSparkForCausalLM):
+===== /opt/venv/lib/python3.12/site-packages/vllm/model_executor/layers/rotary_embedding/gemma4_rope.py =====
+6:by head_dim (not rotary_dim), and zero-pads for non-rotated dimensions when
+16:class Gemma4RotaryEmbedding(RotaryEmbedding):
+22:    - Frequency exponents use head_dim (not rotary_dim) as denominator
+27:    head_dim-scaled frequencies.
+32:        head_size: int,
+42:        self.nope_angles = (head_size // 2) - self.rope_angles
+44:        # Important: set rotary_dim = head_size so the base class's
+49:            head_size,
+50:            head_size,  # rotary_dim = head_size (full application)
+60:        Key difference from base: exponent denominator is head_size (not
+63:        # HF formula: base ** (arange(0, 2*rope_angles, 2) / head_dim)
+65:            torch.arange(0, 2 * self.rope_angles, 2, dtype=torch.float) / self.head_size
+80:        s = f"head_size={self.head_size}, rotary_dim={self.rotary_dim}"

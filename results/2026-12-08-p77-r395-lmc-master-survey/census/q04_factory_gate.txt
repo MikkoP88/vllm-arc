@@ -1,0 +1,274 @@
+--- factories ---
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/lookup_client/factory.py
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/multiprocess/transport/factory.py
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/l2_adapters/factory.py
+===== /opt/venv/lib/python3.12/site-packages/lmcache/v1/lookup_client/factory.py =====
+# SPDX-License-Identifier: Apache-2.0
+# Standard
+from typing import TYPE_CHECKING, Optional, Union
+
+# First Party
+from lmcache.logging import init_logger
+from lmcache.v1.cache_engine import LMCacheEngine
+from lmcache.v1.config import LMCacheEngineConfig
+from lmcache.v1.lookup_client.abstract_client import LookupClientInterface
+from lmcache.v1.lookup_client.chunk_statistics_lookup_client import (
+    ChunkStatisticsLookupClient,
+)
+from lmcache.v1.lookup_client.hit_limit_lookup_client import HitLimitLookupClient
+from lmcache.v1.lookup_client.lmcache_lookup_client_bypass import (
+    LMCacheBypassLookupClient,
+)
+from lmcache.v1.lookup_client.mooncake_lookup_client import MooncakeLookupClient
+from lmcache.v1.metadata import LMCacheMetadata
+from lmcache.v1.rpc.zmq_transport import (
+    SocketParams,
+    ZmqReqRepClientTransport,
+    ZmqRouterServerTransport,
+)
+from lmcache.v1.rpc_utils import get_zmq_rpc_path_lmcache
+
+if TYPE_CHECKING:
+    # First Party
+    from lmcache.v1.lookup_client.lmcache_async_lookup_client import (
+        LMCacheAsyncLookupServer,
+    )
+    from lmcache.v1.lookup_client.lmcache_lookup_client import LMCacheLookupServer
+
+logger = init_logger(__name__)
+
+
+class LookupClientFactory:
+    """Factory for creating lookup clients and servers based on configuration."""
+
+    @staticmethod
+    def create_lookup_client(
+        config: LMCacheEngineConfig,
+        metadata: LMCacheMetadata,
+        lmcache_engine: Optional[LMCacheEngine] = None,
+    ) -> LookupClientInterface:
+        """
+        Create a lookup client based on the configuration.
+
+        Args:
+            config: The LMCache engine configuration
+            metadata: The LMCache engine metadata (includes engine_id,
+                world_size, kv_connector_extra_config)
+            lmcache_engine: Optional LMCacheEngine instance for
+                bypass lookup client
+
+        Returns:
+            A lookup client instance
+        """
+
+        client: LookupClientInterface
+        # Check if external_lookup_client is configured
+        if config.external_lookup_client is not None:
+            if config.enable_async_loading:
+                raise ValueError(
+                    "Asynchronous loading is not supported for external lookup clients."
+                )
+            client = LookupClientFactory._create_external_lookup_client(
+                config.external_lookup_client, config, metadata
+            )
+        else:
+            # First Party
+            from lmcache.v1.lookup_client.lmcache_async_lookup_client import (
+                LMCacheAsyncLookupClient,
+            )
+            from lmcache.v1.lookup_client.lmcache_lookup_client import (
+                LMCacheLookupClient,
+            )
+
+            # Check if bypass lookup is enabled and lmcache_engine is provided
+            if config.enable_scheduler_bypass_lookup and lmcache_engine is not None:
+                client = LMCacheBypassLookupClient(config, metadata, lmcache_engine)
+            elif config.enable_async_loading:
+                client = LMCacheAsyncLookupClient(config, metadata)
+            else:
+                transport = LookupClientFactory._create_zmq_client_transport(
+                    config, metadata
+                )
+                client = LMCacheLookupClient(config, metadata, transport)
+
+        if config.hit_miss_ratio is not None and 0 <= config.hit_miss_ratio <= 1:
+            client = HitLimitLookupClient(client, config)
+===== /opt/venv/lib/python3.12/site-packages/lmcache/v1/multiprocess/transport/factory.py =====
+# SPDX-License-Identifier: Apache-2.0
+"""Request client factory selected by endpoint URL scheme."""
+
+# Standard
+from typing import Any
+
+# First Party
+from lmcache.v1.multiprocess.transport.base import RequestClient
+
+_ZMQ_SCHEMES = frozenset({"inproc", "ipc", "tcp"})
+_GRPC_SCHEMES = frozenset({"grpc", "grpc+unix"})
+
+
+def _normalize_server_url(server_url: str) -> tuple[str, str]:
+    url = server_url.strip()
+    if not url:
+        raise ValueError("Request client server URL must not be empty")
+    if "://" not in url:
+        return "tcp", f"tcp://{url}"
+
+    scheme, target = url.split("://", 1)
+    scheme = scheme.lower()
+    if not scheme or not target:
+        raise ValueError(f"Invalid request client server URL: {server_url!r}")
+    return scheme, f"{scheme}://{target}"
+
+
+class RequestClientFactory:
+    """Create a transport-specific request client from a server URL."""
+
+    @staticmethod
+    def create(
+        server_url: str,
+        *,
+        context: Any | None = None,
+    ) -> RequestClient:
+        """Create a request client selected by ``server_url`` scheme.
+
+        Bare ``host:port`` endpoints retain the existing behavior and default
+        to ``tcp://``. ZMQ handles ``tcp://``, ``ipc://``, and ``inproc://``;
+        gRPC handles ``grpc://`` and ``grpc+unix://``.
+
+        Args:
+            server_url: Multiprocess server endpoint, optionally without a
+                scheme for the legacy ZMQ TCP default.
+            context: Optional transport context. ZMQ accepts a ``zmq.Context``;
+                transports that do not need a context may ignore it.
+
+        Returns:
+            A method-oriented request client for the selected transport.
+
+        Raises:
+            ValueError: If the URL is empty, malformed, or uses an unsupported
+                scheme.
+        """
+        scheme, normalized_url = _normalize_server_url(server_url)
+        if scheme in _ZMQ_SCHEMES:
+            # First Party
+            from lmcache.v1.multiprocess.transport import zmq_impl
+
+            return zmq_impl.create_request_client(
+                normalized_url,
+                context=context,
+            )
+        if scheme in _GRPC_SCHEMES:
+            # First Party
+            from lmcache.v1.multiprocess.transport import grpc_impl
+
+            return grpc_impl.create_request_client(
+                normalized_url,
+                context=context,
+            )
+
+        supported = sorted(_ZMQ_SCHEMES | _GRPC_SCHEMES)
+        raise ValueError(
+            f"Unsupported request client URL scheme {scheme!r}; "
+            f"supported schemes: {supported}"
+        )
+===== /opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/l2_adapters/factory.py =====
+# SPDX-License-Identifier: Apache-2.0
+"""
+Factory registry for L2 adapters.
+
+Each adapter module self-registers a factory callable via
+``register_l2_adapter_factory`` at import time.  The factory
+signature is
+``(L2AdapterConfigBase, Optional[L1MemoryDesc]) -> L2AdapterInterface``.
+
+Built-in adapters are discovered via ``pkgutil`` but only
+imported on demand -- their modules (and third-party
+dependencies) are loaded only when the adapter type is
+actually requested.
+"""
+
+# Future
+from __future__ import annotations
+
+# Standard
+from typing import TYPE_CHECKING, Callable, Optional
+import importlib
+
+if TYPE_CHECKING:
+    from lmcache.v1.distributed.internal_api import (
+        L1MemoryDesc,
+    )
+    from lmcache.v1.distributed.l2_adapters.base import (
+        L2AdapterInterface,
+    )
+    from lmcache.v1.distributed.l2_adapters.config import (
+        L2AdapterConfigBase,
+    )
+
+# First Party
+from lmcache.logging import init_logger
+
+logger = init_logger(__name__)
+
+# Type alias for factory callables:
+#   (config, l1_memory_desc) -> L2AdapterInterface
+L2AdapterFactory = Callable[
+    ["L2AdapterConfigBase", "Optional[L1MemoryDesc]"],
+    "L2AdapterInterface",
+]
+
+# -----------------------------------------------------------------
+# Registry: adapter type name -> factory callable
+# -----------------------------------------------------------------
+
+_L2_ADAPTER_FACTORY_REGISTRY: dict[str, L2AdapterFactory] = {}
+
+# -----------------------------------------------------------------
+# Pending modules: fully-qualified module paths that have
+# been discovered (e.g. via pkgutil) but not yet imported.
+# When a type name is not found in the eager registry we
+# import these one-by-one until the name appears.
+# -----------------------------------------------------------------
+
+_PENDING_MODULES: list[str] = []
+
+
+def register_l2_adapter_factory(
+    name: str,
+    factory: L2AdapterFactory,
+) -> None:
+    """Register an adapter factory for the given type
+    name.
+
+    Each adapter module should call this at import time
+    **after** its config class has been registered via
+    ``register_l2_adapter_type``.
+
+    Args:
+        name: Adapter type name (must match the name used
+            in ``register_l2_adapter_type``).
+        factory: ``(config, l1_memory_desc)``
+            -> ``L2AdapterInterface``.
+    """
+    if name in _L2_ADAPTER_FACTORY_REGISTRY:
+        raise ValueError("L2 adapter factory already registered: %s" % name)
+    _L2_ADAPTER_FACTORY_REGISTRY[name] = factory
+
+
+def add_pending_module(module_path: str) -> None:
+    """Register a module path for deferred import.
+
+    The module will only be imported when a type name
+    lookup misses the eager registry.  Importing the
+    module triggers its ``register_l2_adapter_type``
+    and ``register_l2_adapter_factory`` calls.
+--- supports_hma_config sites ---
+/opt/venv/lib/python3.12/site-packages/vllm/engine/arg_utils.py:655:    disable_hybrid_kv_cache_manager: bool | None = (
+/opt/venv/lib/python3.12/site-packages/vllm/engine/arg_utils.py:656:        SchedulerConfig.disable_hybrid_kv_cache_manager
+/opt/venv/lib/python3.12/site-packages/vllm/engine/arg_utils.py:1641:            **scheduler_kwargs["disable_hybrid_kv_cache_manager"],
+/opt/venv/lib/python3.12/site-packages/vllm/engine/arg_utils.py:2447:            disable_hybrid_kv_cache_manager=self.disable_hybrid_kv_cache_manager,
+/llm-scaler/vllm/vllm/vllm/engine/arg_utils.py:620:    disable_hybrid_kv_cache_manager: bool | None = (
+/llm-scaler/vllm/vllm/vllm/engine/arg_utils.py:621:        SchedulerConfig.disable_hybrid_kv_cache_manager
+/llm-scaler/vllm/vllm/vllm/engine/arg_utils.py:1483:            **scheduler_kwargs["disable_hybrid_kv_cache_manager"],
+/llm-scaler/vllm/vllm/vllm/engine/arg_utils.py:2199:            disable_hybrid_kv_cache_manager=self.disable_hybrid_kv_cache_manager,

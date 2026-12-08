@@ -1,0 +1,82 @@
+dflash2
+drafter
+drafter-fp8-v5
+flash-next-fp8
+flash-next-mxfp4-gptq
+flash-next-mxfp4-gptq-plefix
+gemma4-31b
+gemma4-31b-it
+gemma4-31b-mxfp8fp8kv
+kv_cache_scales.json
+qwen3.8-27b
+qwen3.8-27b-dflash2
+qwen3.8-27b-fp8
+qwen38-27b-int4-ov
+qwen3.8-27b-mxfp4xfp8
+qwen3.8-27b-mxfp8
+qwen3.8-27b-quark-awq-mxfp4
+qwen4-35b-a3b-bf16
+qwen4-35b-a3b-fp8
+swift-qwen3.8-27b
+target
+--- GDIR=/models/gemma4-31b ---
+    "global_head_dim": 512
+    "head_dim": 256
+    "hidden_activation": "gelu_pytorch_tanh"
+    "hidden_size": 5376
+    "hidden_size_per_layer_input": 0
+    "layer_types": [
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+      "sliding_attention"
+    "num_attention_heads": 32
+    "num_global_key_value_heads": 4
+    "num_hidden_layers": 60
+    "num_key_value_heads": 16

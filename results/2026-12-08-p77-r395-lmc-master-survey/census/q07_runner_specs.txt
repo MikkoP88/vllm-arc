@@ -1,0 +1,51 @@
+===== /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py =====
+161:    FullAttentionSpec,
+166:    SlidingWindowSpec,
+245:    prepare_kernel_block_sizes,
+733:        # in `initialize_kv_cache` if the block_sizes here is different from
+734:        # the block_sizes in the kv cache config.
+739:        placeholder_block_size = (
+740:            self.cache_config.block_size or CacheConfig.DEFAULT_BLOCK_SIZE
+743:            max(self.max_model_len, self.max_encoder_len), placeholder_block_size
+745:        self._init_block_sizes = [placeholder_block_size]
+746:        self._init_kernel_block_sizes = [placeholder_block_size]
+761:            block_sizes=[placeholder_block_size],
+762:            kernel_block_sizes=[placeholder_block_size],
+1171:            kernel_block_sizes=self._kernel_block_sizes,
+2391:        # By default, ranges exceeding sliding_window are skipped to prevent
+2394:        # needs HF's (causal OR blockwise) AND sliding_window on sliding layers)
+2401:            _bidi_sw = getattr(hf_text_config, "sliding_window", None)
+2403:                self.model, "mm_prefix_clamp_sliding_window", False
+2404:            ) or getattr(hf_text_config, "mm_prefix_clamp_sliding_window", False)
+2518:                kv_cache_spec = kv_cache_spec.kv_cache_specs[attn_group.layer_names[0]]
+2712:        common_prefix_len = num_common_prefix_blocks * kv_cache_spec.block_size
+2759:            common_prefix_len // kv_cache_spec.block_size * kv_cache_spec.block_size
+2761:        use_sliding_window = isinstance(kv_cache_spec, SlidingWindowSpec) or (
+2762:            isinstance(kv_cache_spec, FullAttentionSpec)
+2763:            and kv_cache_spec.sliding_window is not None
+2766:            isinstance(kv_cache_spec, FullAttentionSpec)
+2776:            use_sliding_window=use_sliding_window,
+3932:            block_size = block_table.block_size
+3934:            start = computed // block_size
+3935:            stop = (computed + query_lens + block_size - 1) // block_size
+3948:                whole = computed[reader] // block_size
+7089:                    layer_kv_cache_spec = layer_kv_cache_spec.kv_cache_specs[layer_name]
+7144:        self, kv_cache_config: KVCacheConfig, kernel_block_sizes: list[int]
+7154:                    kernel_block_sizes[kv_cache_group_id]
+7155:                    if kv_cache_group_id < len(kernel_block_sizes)
+7175:            self.drafter.initialize_attn_backend(kv_cache_config, kernel_block_sizes)
+7257:        self, kv_cache_config: KVCacheConfig, kernel_block_sizes: list[int]
+7268:            kernel_block_sizes: The kernel block sizes for each KV cache group.
+7270:        block_sizes = []
+7279:            block_size = kv_cache_spec.block_size
+7280:            block_sizes.append(block_size)
+7291:            block_sizes != self._init_block_sizes
+7292:            or kernel_block_sizes != self._init_kernel_block_sizes
+7298:            self._init_block_sizes = block_sizes
+7299:            self._init_kernel_block_sizes = kernel_block_sizes
+7313:                    block_sizes=block_sizes,
+7314:                    kernel_block_sizes=kernel_block_sizes,
+7326:        assert self._init_block_sizes == block_sizes, (
+7327:            f"InputBatch block_sizes {self._init_block_sizes} != "
+7328:            f"kv_cache block_sizes {block_sizes}"
+7330:        assert self._init_kernel_block_sizes == kernel_block_sizes, (

@@ -1475,6 +1475,88 @@ align + the r386 graph posture); then the multimodal + compile-lane
 rungs, P7.8 (the faces battery), P7.9 cert (the WIDENED all-models
 precondition), P7.10 the docs-currency final phase (the LAST phase).
 
+**P7.7 r395 — the P7.7c all-models LMC master survey GREEN: the
+consolidated issue ledger + the gemma fix design derived (the owner
+major directive 2026-12-08 answered)** (`results/2026-12-08-p77-r395-
+lmc-master-survey/`, 2026-12-08): the read-only research class (the
+r379 law — NO GPU, NO serve, W14 untouched, docker-run cat/grep only,
+ZERO python execution; the upstream LMCache repo CLONED for end-to-end
+inspection at `C:\Projects\lmcache-upstream` — READ-ONLY per the
+fork-model law, never a donor remote, extraction with provenance
+only). **THE CONSOLIDATED LEDGER**: four root issues FIXED + proven
+(r388→r389 the wrapper-blind walk — externally validated by
+upstream's own wrapper-unwrap-first convention; r388b→r390 the
+compressed idx store-set — externally validated by upstream serving
+the same `compress_ratio`/`tq_slot_size` compressed class AND by
+upstream HEAD cf5f3930 now REGISTERING QSA indexer buffers (#7227);
+r392→r393 the dtype itemsize — externally validated by upstream
+8452df01 carrying the engine KV dtype in request tags; r43 the
+interleaved-pool transfer order); four OWED with derived paths (the
+load-path vacuity — the churn-cell gate, external template upstream's
+`hma-lm-eval.sh` with upstream's own recorded false-pass trap "a run
+without external hits proves nothing"; the MIXED local+external
+prefix corruption class — NEW r394 capture point from upstream #4247's
+ext>0 saga: GDN hybrids corrupt when a nonzero local APC prefix is
+extended by a deeper external tail, the deterministic matrix
+0/46k-ext stable vs 36,864-local+9,216-ext corrupted, MTP multi-step
+the sharpest probe (upstream #4984: 0/10 identical) and the qwen4
+lane IS MTP-enabled; the mixed-geometry chunk-shrink bug — upstream's
+own gemma halving "stored 440 KiB/token where the geometry says 880,
+retrieved KV decoded to garbage", the fix the LCM chunk law +
+divisibility asserts; the gemma two-head-size refusal — THE
+HEADLINE, see below); two context items (upstream #4247's MP chain
+is NOT our architecture but its lessons transfer; the fork kit is
+now SOLELY fork-owned — upstream v0.5.6 is the LAST in-process tag,
+isolated 032e23da 2026-10-21, deleted 5b9db86f 2026-11-06, so the
+upstream templates live in the MP path and are ported fork-native).
+**THE GEMMA ROOT ISSUE located three layers deep** (the wheel census
+run 2 GREEN, run 1 honest RED — the image ENTRYPOINT trap, the
+transient-probe law: `--entrypoint /bin/bash` required): (1) the
+kit's single-geometry assumption is upstream-inherited (the 0.5.6
+V1 adapter's own `model_config.get_num_kv_heads()/get_head_size()`
+design) while gemma-4-31b publishes per-layer specs — 50 sliding at
+head_dim 256 + 10 full at global_head_dim 512 (config.json +
+gemma4.py :591) — and the 0.30 wheel ALREADY solves the pool side
+natively (`_align_heterogeneous_kv_block_size`, interface.py :654:
+bump per-group block sizes until page sizes equalize + record
+`page_size_padded`; the runner carries per-group `block_sizes`
+lists); (2) the p628 gate's uniform-row scope is one group too wide
+(within a group the width IS uniform by construction); (3) the
+r108w wedge beneath (a wrong-geometry store misaddresses the pool →
+the stock-lmcache python fallback's blocking cross-device copy under
+`_lmc_store_lock` → watchdog — a WEDGE, not an error, which is why
+the gate exists and stays, scoped per group). **THE FIX DESIGN
+(r396, fork kit, NO-GPU)**: per-identity attention groups — the
+upstream object-group blueprint (`LayerGroupIdentity` = kv_size,
+num_heads, head_size, block_size, dtype; `group_layers_by_identity`;
+object buckets by (recurrent, sw_size_chunks); the chunk
+divisibility laws) ported fork-native into the in-process kit: the
+r389 walk buckets attention layers by (num_kv_heads, head_size,
+block_size, dtype) per layer spec → ONE LMCache engine per identity
+(`{ENGINE_NAME}-attn{g}`, the mamba-merge + qsa_idx precedents) with
+its own kv_shape/register/store/retrieve → the failure-propagation
+laws generalized per group → the chunk LCM law fail-loud at boot →
+the p628 gate repurposed INTRA-group (dense = exactly one identity =
+the certified path byte-preserved) → the sliding-window rows stored
+as-is with the wheel's own window eviction (upstream's XPU CI
+precedent `hma_swa_correctness`). Upstream EXTERNAL VALIDATION that
+the target is solved there: gemma-4-31B-it is upstream's validated
+HMA correctness model ("full layers have a larger head_dim, so vLLM
+gives the KV cache groups different block sizes"), validated with
+MTP via separate assistant checkpoints; the validated-models table
+includes Qwen3.8-Flash-Next (the rig incumbent's own class). NEXT:
+r396 the gemma fix (NO-GPU kit increment), then the p74k CONVERGED
+build (r393 + r396 — the improvement-convergence law), then the r394
+re-leg (churn-cell + the NEW mixed-source arm + the LCM assertion +
+the census forms 11/31/11 + the STORES1 guard) on the champion env
+posture unchanged (the r370-established fp8 main-KV + the
+r372-established fp8 idx + the PLE 15 GiB tier + mamba align + the
+r386 graph posture), then the dense qwen3.8 churn-cell load proof,
+then the NEW gemma LMC leg (first-ever ARC_LMC=1 boot + the
+churn-cell gate under the gemma skin law), then the multimodal +
+compile-lane rungs, P7.8/P7.9 (the WIDENED cert precondition now +
+the gemma LMC lane once green)/P7.10 (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
