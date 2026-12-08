@@ -1,0 +1,10 @@
+== online-mxfp8 A/B temp-0 comparison (BF16 base + online mxfp8 experts vs the FP8-checkpoint champion), 3 prompts ==
+1,2c1,2
+< PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the European Parliament (partial seat). Geographically, it is situated in the north-central part of the country along the Seine River. Therefore"
+< PROMPT_FULL '\n\nThe iterative approach to computing the n-th Fibonacci number uses a loop to build up the sequence from the base cases. The function `fib(n)` first checks if `n` is 0 or 1, returning `n` directly since F(0) = 0 and F(1) = 1'
+---
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, economic, and cultural center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris.\n\nFinal answer: Paris."
+> PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+COMPARE: DIVERGED (see the diff above -- the per-prompt online-mxfp8-vs-checkpoint-fp8 divergence record, expected from the weights-format difference; the P7.8 faces measure the quality properly)
+kv_tokens cellA(bf16base+mxfp8experts)=541065 cellB(fp8champion)=574619
+ab_pool_delta=-33554 tokens (cell A minus cell B -- the MEASURED weights-footprint record: the experts fp8->mxfp8 ~equal-value bytes + the per-32-group scale overhead vs the non-expert tree fp8->bf16 growth, the finding-7c NOT-a-byte-win lane measured honestly; the r372 champion baseline 574,619)

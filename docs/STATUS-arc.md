@@ -725,12 +725,55 @@ P7.8 faces measure quality). The PLE-store pairing sub-leg GREEN
 OWN native table (worst cos `+0.99996` vs the fp8-source original's
 `+0.99973`, sizes byte-exact, sha256s recorded) — the per-model
 store pairing is the law.
-NEXT: D3 (r381) the online mxfp8 leg — the SAME vehicle and posture
-law (`ARC_QUANT=online` + `ARC_QUANTCFG='{"moe":"mxfp8"}` ->
-`kMxfp8Dynamic` -> `Mxfp8OnlineMoEMethod`; the BF16 PLE store reused;
-the pool band + the boot-line gate at N=40), then P7.7 MTP k=3
-(lm_head/embed law-unreachable online; the draft names join the
-ignore-list surface only if the lane needs it).
+D3 (r381) the online mxfp8 leg is GREEN (a SINGLE run under the
+r380-proven posture law — the honest two-run record's product; bank
+`results/2026-12-08-p76b-r381-onlineq-green/`) — the online-quant
+parity menu's mxfp8 entry LANDED and **THE ONLINE-QUANT PARITY MENU
+COMPLETE** (the quant-parity directive satisfied on the online side:
+fp8 = the live checkpoint-fp8 posture, mxfp4 = r380, mxfp8 = this leg,
+mxk8v4 = CLOSED-BY-FINDING the KV-only role, nvfp4 = CLOSED
+unconditionally; the KV-cache quant half completed r370–r377a). The
+posture `ARC_QUANT=online` + `ARC_QUANTCFG='{"moe":"mxfp8"}'` on the
+UNCHANGED p74i image + the UNCHANGED r372 serve build, the BF16 PLE
+store REUSED from the r380 staging (preflight byte-exact sizes, no
+staging step). **The tail-NAME mechanism CONFIRMED from the recorded
+boot line**: `Quantized 40 layers of types: mlp.experts: 40 (from
+moe: mxfp8)` x2 TP ranks — derived BEFORE the leg from the banked
+r378 survey (`QuantSpec.__str__` s4:86-100 the first-match
+`QUANT_KEY_NAMES` reverse lookup; `kMxfp8Dynamic` HAS the name
+"mxfp8" s4:40 — the NAME render where r380's name-less
+`kMxfp4Static` rendered the `str()` constructor form),
+`exact=2 moe_form=2 total=2`, zero linear-sourced records (the 40
+RoutedExperts ONLINE-QUANTIZED; attention/GDN/PLE/shared/
+hyper-connections structurally unquantized). The machinery census
+banked: `Using 'XPU' MxFp8 MoE backend.` (the native recipe path,
+the r378 prediction) + the fork's mxfp8 w8a16 reroute banner x4 (the
+MODULE-INSTALL record — the hook registers; INERT on the lane: zero
+linear layers quantize, no weight reaches the reroute,
+`ARC_MXFP8_MODE` UNSET). **Cell A pool 541,065 tokens — the
+finding-7c NOT-a-byte-win record MEASURED: -33,554 = -5.8% vs the
+champion's 574,619** (the experts keep ~8-bit values but gain
+per-32-group E8M0 scales vs the checkpoint's [128,128] block scales,
+the non-expert tree grows fp8->bf16 2x — the lane's value format
+fidelity + the parity claim); the battery 3x PROMPT_OK (348/225/291,
+LP_N 64/64/64, LP_NAN 0) through the online-quantized experts. Cell
+B **574,619 EXACTLY — the SEVENTH consecutive exact reproduction**
+(r372/r375/r376/r377-run1/r377a/r380/r381) at the SAME champion KV
+posture (the r370-established fp8 main-KV + the r372-established
+fp8 idx); `qcfg=` EMPTY + ZERO Quantized lines (the overlay inert
+mode-off). THE A/B RECORD (the r369 law, never the gate): the
+parity-menu byte summary checkpoint-fp8 574,619 / online mxfp4
+1,939,865 (+237.6%) / online mxfp8 541,065 (-5.8%); the temp-0
+generations DIVERGED on 2 of 3 prompts and were BYTE-IDENTICAL on
+the third (noble gases — the mxfp8 experts reproduced the champion's
+generation exactly once; the P7.8 faces measure quality). Hygiene:
+zero oom/kernel-fault/traceback lines both cells; the EXIT-trap r262
+W14 CLEAN restore rc=0 (HEALTH_OK 00:58:29Z + GEN_OK); born-redacted
+(the two serve-log `mq_connect_ip` literals,
+`results/REDACTION-2026-12-08-p76b-r381.md`).
+NEXT: P7.7 MTP k=3 (the qwen4 speculative lane — the P7.7 legs per
+the plan; lm_head/embed law-unreachable online; the draft names join
+the ignore-list surface only if the lane needs it).
 
 ## Improvement-lane status
 
