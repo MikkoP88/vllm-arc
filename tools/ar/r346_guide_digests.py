@@ -330,6 +330,7 @@ FROZEN_BLOCKS = {
         ('prose', '**P7.7 r386 — THE FIRST INTEL-GPU SPECULATOR CAP', '03dc54707e93adfab70d9f0b496f546e3a7bb0e99d69c0bcb6b14eaa34aeb9ee', 75),
         ('prose', '**P7.7 r387 — the P7.7b LMCache interop pre-leg ', 'af75bb033a3c1ca2c0f4641b5a4cacfd3e2cdfc936372c0d0cef0776094138f9', 69),
         ('prose', '**P7.7 r388 — the P7.7b LMCache serve leg run 1 ', '32f86d9de330c37e59d29184c4ce838f93cfb19b5f50006edeb378770d0737bd', 87),
+        ('prose', '**P7.7 r388b — the P7.7b idx-cache root-issue su', 'a9f5ccb800469b819bc66c308e682a8db168f6ac03bbf8209a0d76eeed9be444', 72),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [

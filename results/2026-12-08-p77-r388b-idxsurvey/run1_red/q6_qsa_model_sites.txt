@@ -1,0 +1,34 @@
+23:    QSACompressedKeyCache,
+25:    QSAKeyStateCache,
+77:    ``prefix`` must be the checkpoint's indexer prefix, normally
+79:    ``index_qk_proj``, ``q_layernorm`` and ``k_layernorm`` under that prefix.
+90:        prefix: str = "",
+103:        self.compress_ratio = int(config.indexer_compress_ratio)
+105:        self.prefix = prefix
+115:            prefix=f"{prefix}.index_qk_proj" if prefix else "index_qk_proj",
+127:        cache_prefix = f"{prefix}." if prefix else ""
+128:        self.raw_key_cache = QSAKeyStateCache(
+132:            prefix=f"{cache_prefix}raw_key_cache",
+134:            compress_ratio=self.compress_ratio,
+137:        self.compressed_key_cache = QSACompressedKeyCache(
+140:            compress_ratio=self.compress_ratio,
+141:            prefix=f"{cache_prefix}compressed_key_cache",
+148:        return self.token_topk + self.compress_ratio - 1
+198:        raw = cast(QSAForwardMetadata, metadata[self.raw_key_cache.prefix])
+200:            QSAForwardMetadata, metadata[self.compressed_key_cache.prefix]
+210:    def _update_and_compress(
+218:        raw_key_cache = self.raw_key_cache.key_cache
+219:        rope_position_cache = self.raw_key_cache.rope_position_cache
+220:        from .ops.qsa import qsa_compress_groups_with_ratio, qsa_store_cache_rows
+228:                device=raw_key_cache.device
+230:        pooled, first_positions = qsa_compress_groups_with_ratio(
+233:            raw_key_cache,
+239:            self.compress_ratio,
+243:        qsa_store_cache_rows(
+244:            self.compressed_key_cache.kv_cache,
+248:        qsa_store_cache_rows(
+249:            raw_key_cache,
+254:            qsa_store_cache_rows(
+270:            self.compressed_key_cache.kv_cache,
+276:            self.compress_ratio,
+308:        self._update_and_compress(

@@ -1,0 +1,34 @@
+118:        assert isinstance(kv_transfer_params, dict)
+186:        if not isinstance(new_request.block_ids[0], list):
+230:        elif isinstance(new_block_ids, tuple):
+237:        elif isinstance(new_block_ids, list) and new_block_ids and isinstance(
+241:        elif isinstance(new_block_ids, list):
+574:    assert isinstance(lmcache_config, LMCacheEngineConfig), (
+772:                    if isinstance(t, list):
+1014:        assert isinstance(config, LMCacheEngineConfig), (
+1047:        self._attn_layer_names: list[str] = []
+1064:                FullAttentionSpec,
+1065:                MambaSpec,
+1066:                SlidingWindowSpec,
+1075:                if isinstance(spec, MambaSpec):
+1092:                elif isinstance(spec, (FullAttentionSpec, SlidingWindowSpec)):
+1099:            self._attn_layer_names = attn_names
+1130:                    len(self._attn_layer_names),
+1153:                sched_num_layer = len(self._attn_layer_names)
+1236:                    len(self._attn_layer_names)
+1287:                assert isinstance(self.lookup_server, LMCacheAsyncLookupServer)
+1462:    def register_kv_caches(self, kv_caches: dict[str, torch.Tensor]):
+1474:                    for n in self._attn_layer_names
+1478:                    n for n in self._attn_layer_names if n not in kv_caches
+1507:                if isinstance(mamba_tensor, list):
+1525:                # come from the layer tensors THEMSELVES. MambaSpec's
+1536:                _mtl = _mt if isinstance(_mt, list) else [_mt]
+1600:    def start_load_kv(self, forward_context: "ForwardContext", **kwargs) -> None:
+1621:        assert isinstance(metadata, LMCacheConnectorMetadata)
+1905:        assert isinstance(connector_metadata, LMCacheConnectorMetadata)
+1925:                assert isinstance(token_ids, list)
+1928:                assert isinstance(slot_mapping, torch.Tensor)
+1984:        assert isinstance(connector_metadata, LMCacheConnectorMetadata)
+2251:            assert isinstance(slot_mapping, torch.Tensor)
+2456:    def get_num_new_matched_tokens(
+2846:        if isinstance(cached_reqs, list):

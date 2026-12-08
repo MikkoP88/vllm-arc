@@ -1,0 +1,49 @@
+1592-                self.lmcache_engine.post_init(kvcaches=kvcaches)
+1593-                self.lmcache_engine.gpu_connector.initialize_kvcaches_ptr(
+1594-                    kvcaches=kvcaches
+1595-                )
+1596-        if len(self._attn_kvcaches) == 0 and self.lmcache_engine is not None:
+1597-            self._attn_kvcaches = list(self.kv_caches.values())
+1598-
+1599-    @_lmcache_nvtx_annotate
+1600:    def start_load_kv(self, forward_context: "ForwardContext", **kwargs) -> None:
+1601-        """Start loading the KV cache from the connector buffer to vLLM's
+1602-        paged KV buffer.
+1603-
+1604-        Non-layerwise synchronous loads release each request's lookup pins
+1605-        before loading the next request, allowing CPU cache space to be
+1606-        reused.
+1607-
+1608-        Args:
+1609-            forward_context (ForwardContext): the forward context.
+1610-
+1611-        Note:
+1612-            The number of elements in kv_caches and layer_names should be
+1613-            the same.
+1614-        """
+1615-        self.current_layer = 0
+1616-
+1617-        if len(self.kv_caches) == 0:
+1618-            self._init_kv_caches_from_forward_context(forward_context)
+1619-
+1620-        metadata = self._parent._get_connector_metadata()
+1621-        assert isinstance(metadata, LMCacheConnectorMetadata)
+1622-
+1623-        assert len(self.kv_caches) > 0
+1624-        if len(self._attn_kvcaches) > 0:
+1625-            kvcaches = self._attn_kvcaches
+1626-        else:
+1627-            kvcaches = list(self.kv_caches.values())
+1628-        device = kvcaches[0].device
+1629-
+1630-        attn_metadata = forward_context.attn_metadata
+1631-        if attn_metadata is None:
+1632-            # llm-scaler v133 (async-gate fix, 2026-10-09): the fork's
+1633-            # WAITING_FOR_REMOTE_KS handshake drives loads through
+1634-            # kv_connector_no_forward, whose pre_forward wraps this call in
+1635-            # set_forward_context(None, ...) — attn_metadata is ALWAYS None
+1636-            # on that step, yet the load path never reads it (kvcaches are
+1637-            # the pre-registered pools, slot mappings come from the ReqMeta).
+1638-            # Only bail when no request actually carries a load spec.
+1639-            if not any(r.load_spec is not None for r in metadata.requests):
+1640-                logger.debug(

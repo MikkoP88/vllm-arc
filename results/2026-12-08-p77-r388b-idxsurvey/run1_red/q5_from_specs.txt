@@ -1,0 +1,33 @@
+1245-        first_spec = next(iter(kv_cache_specs.values()))
+1246-        return first_spec.is_uniform_with_collection(kv_cache_specs)
+1247-
+1248-    @classmethod
+1249:    def from_specs(cls, kv_cache_specs: dict[str, KVCacheSpec]) -> Self | None:
+1250-        """
+1251-        Return a SameTypeKVCacheSpecs object if all layers have the same type
+1252-        of KV cache spec. Return None if not.
+1253-        """
+1254-        if cls.is_uniform_type(kv_cache_specs):
+1255-            block_size = next(iter(kv_cache_specs.values())).block_size
+1256-            return cls(block_size=block_size, kv_cache_specs=kv_cache_specs)
+1257-        else:
+1258-            return None
+1259-
+1260-    def get_max_layers_per_page_size(self) -> int:
+1261-        """Max number of layers sharing a page size. For a balanced bucket
+1262-        this equals the number of repetitions of the layer pattern."""
+1263-        return Counter(
+1264-            spec.page_size_bytes for spec in self.kv_cache_specs.values()
+1265-        ).most_common(1)[0][1]
+1266-
+1267-    def max_memory_usage_pages(self, vllm_config: VllmConfig) -> int:
+1268-        return max(
+1269-            cdiv(spec.max_memory_usage_bytes(vllm_config), spec.page_size_bytes)
+1270-            for spec in self.kv_cache_specs.values()
+1271-        )
+1272-
+1273-    @property
+1274-    def uses_slot_mapping(self) -> bool:
+1275-        return self.first_spec.uses_slot_mapping
+1276-
+1277-

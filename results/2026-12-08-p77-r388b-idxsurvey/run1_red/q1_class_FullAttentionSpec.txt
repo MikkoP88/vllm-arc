@@ -1,0 +1,101 @@
+539:class FullAttentionSpec(AttentionSpec):
+540-    """
+541-    When hybrid allocator is disabled and the model contains both full
+542-    attention layers and sliding window attention layers, sliding
+543-    window attention are regarded as full attention in KV cache manager
+544-    (blocks are allocated for all tokens), while computed as sliding window
+545-    attention in model runner.
+546-    In this case, we use FullAttentionSpec and record the sliding window size.
+547-    """
+548-
+549-    sliding_window: int | None = None
+550-    """
+551-    Default to None for not using sliding window attention.
+552-    """
+553-    attention_chunk_size: int | None = None
+554-
+555-    non_causal: bool = False
+556-    """
+557-    Whether the layer attends non-causally (e.g. Prefix LM). Carried on the
+558-    spec so the engine core, which collects specs from all workers before the
+559-    scheduler is built, can adjust scheduling policy (chunked prefill / prefix
+560-    caching) regardless of tensor-parallel layout. It does not affect the KV
+561-    cache layout itself.
+562-    """
+563-
+564-    def max_memory_usage_bytes(self, vllm_config: VllmConfig) -> int:
+565-        max_model_len = vllm_config.model_config.max_model_len
+566-        dcp_world_size = vllm_config.parallel_config.decode_context_parallel_size
+567-        if dcp_world_size > 1:
+568-            max_model_len = cdiv(max_model_len, dcp_world_size)
+569-        return cdiv(max_model_len, self.block_size) * self.page_size_bytes
+570-
+571-    @classmethod
+572-    def merge_window_sizes(cls, window_sizes: set[int]) -> int | None:
+573-        if len(window_sizes) == 0:
+574-            return None
+575-        elif len(window_sizes) == 1:
+576-            return window_sizes.pop()
+577-        else:
+578-            raise ValueError(
+579-                "All attention layers in the same KV cache group must have the "
+580-                "same window size."
+581-            )
+582-
+583-    @classmethod
+584-    def merge(cls, specs: list[Self]) -> Self:
+585-        """
+586-        Merge a list of FullAttentionSpec objects into a single
+587-        FullAttentionSpec object.
+588-        """
+589-        assert all(isinstance(spec, FullAttentionSpec) for spec in specs), (
+590-            "All attention layers in the same KV cache group must be FullAttentionSpec."
+591-        )
+592-
+593-        sliding_window = set(
+594-            spec.sliding_window for spec in specs if spec.sliding_window is not None
+595-        )
+596-        attention_chunk_size = set(
+597-            spec.attention_chunk_size
+598-            for spec in specs
+599-            if spec.attention_chunk_size is not None
+600-        )
+601-        assert not any(isinstance(spec, MLAAttentionSpec) for spec in specs), (
+602-            "MLAAttentionSpec should be merged in MLAAttentionSpec.merge"
+603-        )
+604-        merged_spec = cls(
+605-            block_size=specs[0].block_size,
+606-            num_kv_heads=specs[0].num_kv_heads,
+607-            head_size=specs[0].head_size,
+608-            head_size_v=specs[0].head_size_v,
+609-            dtype=specs[0].dtype,
+610-            kv_quant_mode=specs[0].kv_quant_mode,
+611-            page_size_padded=specs[0].page_size_padded,
+612-            num_head_slots=specs[0].num_head_slots,
+613-            state_content_bytes=specs[0].state_content_bytes,
+614-            tokens_per_state=specs[0].tokens_per_state,
+615-            sliding_window=cls.merge_window_sizes(sliding_window),
+616-            attention_chunk_size=cls.merge_window_sizes(attention_chunk_size),
+617-            # If any layer in the group is non-causal, treat the group as
+618-            # non-causal so the engine core disables incompatible scheduling.
+619-            non_causal=any(spec.non_causal for spec in specs),
+620-        )
+621-        for spec in specs:
+622-            for f in fields(AttentionSpec):
+623-                assert getattr(spec, f.name) == getattr(merged_spec, f.name), (
+624-                    "All attention layers in the same KV cache group must have "
+625-                    "the same attention spec."
+626-                )
+627-        assert (merged_spec.sliding_window is not None) + (
+628-            merged_spec.attention_chunk_size is not None
+629-        ) <= 1, (
+630-            "Model with both sliding window layers and chunked local attention "
+631-            "layers is not supported."
+632-        )
+633-        return merged_spec
+634-
+635-
+636-def _apply_alignment_padding(spec: MLAAttentionSpec | SlidingWindowMLASpec):
+637-    if spec.alignment is None:
+638-        return
+639-    actual_page_size = spec.real_page_size_bytes

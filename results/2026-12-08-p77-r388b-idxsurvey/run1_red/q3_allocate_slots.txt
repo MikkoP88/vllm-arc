@@ -1,0 +1,52 @@
+364-
+365-        num_local = per_group_hits[fa_group_id]
+366-        blocks = self.create_kv_cache_blocks(computed)
+367-        # Per-group lookups do not detect an uncached shared prefix (boundary 0).
+368-        return blocks, num_local, 0, min(per_group_hits) < num_local
+369-
+370:    def allocate_slots(
+371-        self,
+372-        request: Request,
+373-        num_new_tokens: int,
+374-        num_new_computed_tokens: int = 0,
+375-        new_computed_blocks: KVCacheBlocks | None = None,
+376-        num_lookahead_tokens: int = 0,
+377-        num_external_computed_tokens: int = 0,
+378-        delay_cache_blocks: bool = False,
+379-        num_encoder_tokens: int = 0,
+380-        full_sequence_must_fit: bool = False,
+381-        reserved_blocks: int = 0,
+382-        has_scheduled_reqs: bool = True,
+383-    ) -> KVCacheBlocks | None:
+384-        """Add slots for a request with new tokens to append.
+385-
+386-        Args:
+387-            request: The request to allocate slots.
+388-            num_new_tokens: The number of new tokens to be allocated and computed.
+389-            num_new_computed_tokens: The number of new computed tokens just
+390-                hitting the prefix caching, excluding external tokens.
+391-            new_computed_blocks: The cached blocks for the above new computed
+392-                tokens, grouped as a tuple by kv cache groups.
+393-            num_lookahead_tokens: The number of speculative tokens to allocate.
+394-                This is used by spec decode proposers with kv-cache such
+395-                as eagle.
+396-            num_external_computed_tokens: The number of tokens that their
+397-                KV caches are not cached by vLLM but cached by the connector.
+398-            delay_cache_blocks: Whether to skip caching the blocks. This is
+399-                used by P/D when allocating blocks used in a KV transfer
+400-                which will complete in a future step.
+401-            num_encoder_tokens: The number of encoder tokens to allocate for
+402-                cross-attention in encoder-decoder models(e.g., Whisper).
+403-                For decoder-only models, this should be 0.
+404-            full_sequence_must_fit: Only allocate blocks if the KV cache has enough
+405-                free blocks to hold the full sequence, accounting for prefix cache hits
+406-                and sliding window. Used as an admission gate to prevent over-admitting
+407-                requests when chunked prefill would otherwise only check the first chunk
+408-            reserved_blocks: Number of free blocks that must be left available for
+409-                other in-flight sequences to complete. The actual allocation is only
+410-                made if it fits within (free blocks - reserved_blocks). Used to gate
+411-                async KV-connector loads so their initial allocation cannot consume
+412-                blocks an already in-flight (prefilling) sequence is relying on.
+413-            has_scheduled_reqs: Whether any requests are already scheduled to run
+414-                this step, controls whether watermark is applied.
+415-

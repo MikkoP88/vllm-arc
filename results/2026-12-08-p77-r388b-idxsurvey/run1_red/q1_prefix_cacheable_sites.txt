@@ -1,0 +1,11 @@
+165:    def prefix_cacheable(self) -> bool:
+422:    def prefix_cacheable(self) -> bool:
+455:    def prefix_cacheable(self) -> bool:
+896:    def prefix_cacheable(self) -> bool:
+988:    def prefix_cacheable(self) -> bool:
+1196:    def prefix_cacheable(self) -> bool:
+1197:        return all(spec.prefix_cacheable for spec in self.kv_cache_specs.values())
+1454:    def prefix_cacheable_group_ids(self) -> tuple[int, ...]:
+1459:            if self.kv_cache_groups[group_id].kv_cache_spec.prefix_cacheable
+1463:    def prefix_cacheable_groups(self) -> tuple[KVCacheGroupSpec, ...]:
+1467:            for group_id in self.prefix_cacheable_group_ids

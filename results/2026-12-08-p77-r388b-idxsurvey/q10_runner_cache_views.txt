@@ -1,0 +1,75 @@
+34-    KVCacheGroupSpec,
+35-    KVCacheLayout,
+36-    KVCacheSpec,
+37-    MambaSpec,
+38-    MLAAttentionSpec,
+39-    UniformTypeKVCacheSpecs,
+40:    create_kv_cache_views,
+41-)
+42-from vllm.v1.worker.block_table import get_block_table_width
+43-
+44-logger = init_logger(__name__)
+45-
+46-
+47-def raise_if_nan_logits(num_nans_in_logits: Mapping[str, int]) -> None:
+48-    if not any(num_nans_in_logits.values()):
+49-        return
+50-
+51-    corrupted_requests = {
+52-        req_id: num_nans
+53-        for req_id, num_nans in num_nans_in_logits.items()
+54-        if num_nans > 0
+55-    }
+56-    raise RuntimeError(f"NaNs detected in logits: {corrupted_requests}")
+57-
+58-
+59-@triton.jit
+60-def _zero_kv_blocks_kernel(
+61-    seg_addrs_ptr,
+62-    seg_block_strides_ptr,
+63-    seg_page_sizes_ptr,
+64-    block_ids_ptr,
+65-    BLOCK_SIZE: tl.constexpr,
+66-):
+67-    """Zero KV cache blocks across all segments in a single launch.
+68-
+69-    Each segment is a contiguous region of one block's data.  Layer-compact
+70-    layouts have one segment per layer buffer; dimensions physically outside
+--
+440-        kernel_block_size = None
+441-        if kernel_block_sizes is not None and group_id < len(kernel_block_sizes):
+442-            kernel_block_size = kernel_block_sizes[group_id]
+443-        if isinstance(spec, MLAAttentionSpec) and spec.storage_block_size is not None:
+444-            kernel_block_size = spec.storage_block_size
+445-
+446:        views = create_kv_cache_views(
+447-            buf,
+448-            spec,
+449-            num_blocks,
+450-            layout,
+451-            tensor,
+452-            kernel_block_size=kernel_block_size,
+453-        )
+454-        kv_caches.update(zip(tensor.layers, views))
+455-    return kv_caches
+456-
+457-
+458-def prepare_kernel_block_sizes(
+459-    kv_cache_config: KVCacheConfig, attn_groups: list[list[AttentionGroup]]
+460-) -> list[int]:
+461-    """
+462-    Generate kernel_block_sizes that matches each block_size.
+463-
+464-    For attention backends that support virtual block splitting,
+465-    use the supported block sizes from the backend.
+466-    For other backends (like Mamba), use the same block size (no splitting).
+467-
+468-    Args:
+469-        kv_cache_config: The KV cache configuration.
+470-        attn_groups: Attention groups indexed by KV cache group id.
+471-
+472-    Returns:
+473-        List of kernel block sizes for each cache group.
+474-    """
+475-    kernel_block_sizes = []
+476-    for kv_cache_gid, kv_cache_group in enumerate(kv_cache_config.kv_cache_groups):

@@ -1,0 +1,40 @@
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/manager.py:382:        num_external_tokens: int,
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/manager.py:403:        if num_external_tokens == 0:
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/manager.py:418:                "for req_id=%s with num_external_tokens=%d but no pending "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/manager.py:421:                num_external_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/manager.py:434:        assert num_external_tokens % self.hash_block_size == 0, (
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/manager.py:435:            f"num_external_tokens={num_external_tokens} is not aligned to "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/manager.py:442:        # Take only the leading N blocks per group matching num_external_tokens;
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/manager.py:447:            n_take_g = cdiv(num_external_tokens, g_block_size)
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_scheduler.py:129:        self, request: Request, blocks: KVCacheBlocks, num_external_tokens: int
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_scheduler.py:137:            "num_external_tokens=%s, kv_transfer_params=%s",
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_scheduler.py:138:            num_external_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_scheduler.py:160:        if num_external_tokens <= 0:
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py:521:        self, request: "Request", blocks: "KVCacheBlocks", num_external_tokens: int
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py:176:        self, request: "Request", blocks: "KVCacheBlocks", num_external_tokens: int
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py:180:            request, blocks, num_external_tokens
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py:71:            # - Receive completion must not be reported: num_external_tokens == 0,
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py:110:        self, request: "Request", blocks: "KVCacheBlocks", num_external_tokens: int
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py:115:            "num_external_tokens=%s, kv_transfer_params=%s",
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py:116:            num_external_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py:146:                    # If remote_blocks and num_external_tokens = 0, we have
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py:152:                        if num_external_tokens > 0
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py:177:                        num_external_tokens > 0,
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py:187:                assert num_external_tokens == 0
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py:1238:    def update_state_after_alloc(self, request: "Request", num_external_tokens: int):
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py:1278:        if num_external_tokens == 0:
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py:1289:                num_external_tokens > 0
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py:1290:                and num_external_tokens
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py:1294:                f"Mismatch in number of tokens: {num_external_tokens} vs "
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:275:        self, request: "Request", blocks: "KVCacheBlocks", num_external_tokens: int
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:279:            request, blocks, num_external_tokens, self.connector_worker
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:697:        num_external_tokens: int,
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:755:                        if num_external_tokens > 0:
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:769:                            # If remote_blocks and num_external_tokens = 0, we have
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:866:                    # num_external_tokens == 0: nothing to push, so don't tell
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:869:                        blocks.get_block_ids()[0] if num_external_tokens > 0 else []
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/hf3fs/hf3fs_connector.py:756:        self, request: "Request", blocks: "KVCacheBlocks", num_external_tokens: int
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/hf3fs/hf3fs_connector.py:762:        if num_external_tokens <= 0 or not state.needs_loading():
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/hf3fs/hf3fs_connector.py:768:        actual_blocks = num_external_tokens // self._block_size
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py:433:        self, request: "Request", blocks: "KVCacheBlocks", num_external_tokens: int
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py:439:                c.update_state_after_alloc(request, blocks, num_external_tokens)

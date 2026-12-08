@@ -1,0 +1,42 @@
+597-            request.num_tokens,
+598-        )
+599-        self.coordinator.cache_blocks(request, num_tokens_to_cache)
+600-
+601-        return self.create_kv_cache_blocks(new_blocks)
+602-
+603:    def free(self, request: Request) -> None:
+604-        """Free the blocks allocated for the request.
+605-        We free the blocks in reverse order so that the tail blocks are evicted
+606-        first when caching is enabled.
+607-
+608-        Args:
+609-            request: The request to free the blocks.
+610-        """
+611-        self.coordinator.free(request.request_id)
+612-
+613-    def remove_skipped_blocks(
+614-        self,
+615-        request_id: str,
+616-        processed_computed_tokens: int,
+617-        num_prompt_tokens: int | None = None,
+618-    ) -> None:
+619-        """Remove the blocks that are no longer needed from `blocks` and replace
+620-        the removed blocks with null_block.
+621-
+622-        Args:
+623-            request_id: The request ID.
+624-            processed_computed_tokens: Computed-token prefix length covering
+625-                fully processed and committed tokens only (safe to free).
+626-            num_prompt_tokens: Optional prompt length for R-SWA gap eviction.
+627-        """
+628-        self.coordinator.remove_skipped_blocks(
+629-            request_id, processed_computed_tokens, num_prompt_tokens
+630-        )
+631-
+632-    def pop_blocks_for_free(self, request: Request) -> list[KVCacheBlock]:
+633-        """Pop the request's bookkeeping and return its blocks without
+634-        returning them to the block pool. The caller must eventually free
+635-        them in reverse order (so that tail blocks are evicted first).
+636-
+637-        Args:
+638-            request: The request to pop the blocks for.

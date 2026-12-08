@@ -1,0 +1,40 @@
+/opt/venv/lib/python3.12/site-packages/vllm/v1/pool/late_interaction.py:108:        q_batch = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/pool/late_interaction.py:111:        d_batch = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/pool/late_interaction.py:114:        q_mask = torch.zeros((batch_size, max_q), dtype=torch.bool, device=device)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/pool/late_interaction.py:115:        d_mask = torch.zeros((batch_size, max_d), dtype=torch.bool, device=device)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/pool/metadata.py:147:            cumsum = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/pool/late_interaction_runner.py:97:                outputs[i] = torch.zeros((), device=output.device, dtype=torch.float32)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/ops/flydsl_turboquant_decode.py:269:                # tensor. On ROCm, fresh torch.empty / matmul-result allocations
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/flash_attn.py:725:            self._dcp_context_kv_lens = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/sparse_utils.py:529:            alloc = torch.empty if single_tile else torch.zeros
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/sparse_utils.py:653:        alloc = torch.empty if single_tile else torch.zeros
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/rocm_aiter_mla_sparse.py:471:        self.paged_kv_indices = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/rocm_aiter_mla_sparse.py:476:        self.paged_kv_indptr = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/flashinfer_mla.py:112:        _fi_multi_ctas_kv_counter = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/rocm_aiter_mla.py:542:        self.paged_kv_indices = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/rocm_aiter_mla.py:641:            self.paged_kv_indptr = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/flashinfer_mla_sparse_sm90.py:189:        self.kv_indices = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/flashinfer_mla_sparse_sm90.py:198:            kv_indptr=torch.zeros(max_tokens + 1, dtype=torch.int32, device=device),
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/mla/flashinfer_mla_sparse_sm90.py:206:        self._kv_cpu = torch.empty(self.max_tokens + 1, dtype=torch.int32)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/cpu_attn.py:241:            encoder_cache_tensor = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/flashinfer.py:254:    mock_kv_cache = torch.empty(new_s, dtype=dequant_dtype, device=kv_cache.device)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/flashinfer.py:922:        self.paged_kv_indices = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/flex_attention.py:907:        self.persistent_kv_num_blocks = torch.empty(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/flex_attention.py:910:        self.persistent_rswa_kv_num_blocks = torch.empty(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/flex_attention.py:1065:            self.persistent_kv_indices = torch.empty(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/triton_attn_diffkv.py:57:        self.softmax_segm_output = torch.empty(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/attention/backends/b12x.py:762:        kv_cache = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/utils.py:721:            blocks = torch.empty(0, dtype=torch.uint8, device=cache.device)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/pool/pooling_runner.py:113:            prompt_token_ids_cpu = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/pool/pooling_runner.py:178:            prompt_token_ids_cpu = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/sample/thinking_budget.py:65:        self.cached_scan_pos = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/spec_decode/multi_module_mtp/speculator.py:55:        self.cached_draft_input_ids = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/spec_decode/multi_module_mtp/speculator.py:62:        self.cached_target_hidden_states = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/spec_decode/multi_module_mtp/speculator.py:90:        self.cached_draft_input_embeds = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py:129:        self._cached_candidate_ids = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_states/encoder_only.py:65:            layer.kv_cache = torch.empty(0, dtype=kv_cache_dtype, device=device)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py:900:            self.kv_sharing_fast_prefill_logits_indices = torch.zeros(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/kv_offload/cpu/gpu_worker.py:230:        torch.empty(num_copy_ops, dtype=ptr_dtype, pin_memory=pin),
+/opt/venv/lib/python3.12/site-packages/vllm/v1/kv_offload/cpu/gpu_worker.py:231:        torch.empty(num_copy_ops, dtype=ptr_dtype, pin_memory=pin),
+/opt/venv/lib/python3.12/site-packages/vllm/v1/kv_offload/cpu/gpu_worker.py:232:        torch.empty(num_copy_ops, dtype=ptr_dtype, pin_memory=pin),
+/opt/venv/lib/python3.12/site-packages/vllm/v1/kv_offload/cpu/gpu_worker.py:792:                cpu_tensor = torch.zeros(

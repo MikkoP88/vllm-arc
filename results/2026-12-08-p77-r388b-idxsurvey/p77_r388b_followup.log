@@ -1,0 +1,64 @@
+R388B2_START 2026-12-08T18:05:14Z
+R388B2_IMAGE sha256:d0d649933f5c880e2d997bce6378356f968e6a86b26069905e0b83965776843c
+R388B2_RUN1_PRESERVED 55
+R388B2_Q8_CAPTURE q8_base_prefix_body1 lines=26
+R388B2_Q8_CAPTURE q8_base_prefix_body2 lines=61
+R388B2_Q8_DONE
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py:336:        self.needs_kv_cache_zeroing = kv_cache_config.needs_kv_cache_zeroing
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py:1229:                    if self.needs_kv_cache_zeroing:
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py:1467:        if not self.needs_kv_cache_zeroing:
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py:2935:                if self.needs_kv_cache_zeroing:
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/core/single_type_kv_cache_manager.py:81:        needs_kv_cache_zeroing: bool = False,
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/core/single_type_kv_cache_manager.py:92:            needs_kv_cache_zeroing: Whether worker-side KV cache zeroing needs
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/core/single_type_kv_cache_manager.py:118:            needs_kv_cache_zeroing
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_coordinator.py:150:                needs_kv_cache_zeroing=self.kv_cache_config.needs_kv_cache_zeroing,
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py:966:        if kv_cache_config.needs_kv_cache_zeroing and hasattr(
+R388B2_Q9_SITE /opt/venv/lib/python3.12/site-packages/vllm/v1/kv_cache_interface.py:1535:    def needs_kv_cache_zeroing(self) -> bool:
+R388B2_Q9_ZEROING body=13 sites=10
+R388B2_Q9_DONE
+R388B2_Q10_RUNNER_PATH /opt/venv/lib/python3.12/site-packages/vllm/v1/worker/utils.py
+R388B2_Q10_IFACE_SITES 0
+R388B2_Q10_DONE
+R388B2_Q11_SCHED_FLOW lines=400
+R388B2_Q11_DONE
+R388B2_Q12_SITE 118:        assert isinstance(kv_transfer_params, dict)
+R388B2_Q12_SITE 186:        if not isinstance(new_request.block_ids[0], list):
+R388B2_Q12_SITE 230:        elif isinstance(new_block_ids, tuple):
+R388B2_Q12_SITE 237:        elif isinstance(new_block_ids, list) and new_block_ids and isinstance(
+R388B2_Q12_SITE 241:        elif isinstance(new_block_ids, list):
+R388B2_Q12_SITE 574:    assert isinstance(lmcache_config, LMCacheEngineConfig), (
+R388B2_Q12_SITE 772:                    if isinstance(t, list):
+R388B2_Q12_SITE 1014:        assert isinstance(config, LMCacheEngineConfig), (
+R388B2_Q12_SITE 1047:        self._attn_layer_names: list[str] = []
+R388B2_Q12_SITE 1064:                FullAttentionSpec,
+R388B2_Q12_SITE 1065:                MambaSpec,
+R388B2_Q12_SITE 1066:                SlidingWindowSpec,
+R388B2_Q12_SITE 1075:                if isinstance(spec, MambaSpec):
+R388B2_Q12_SITE 1092:                elif isinstance(spec, (FullAttentionSpec, SlidingWindowSpec)):
+R388B2_Q12_SITE 1099:            self._attn_layer_names = attn_names
+R388B2_Q12_SITE 1130:                    len(self._attn_layer_names),
+R388B2_Q12_SITE 1153:                sched_num_layer = len(self._attn_layer_names)
+R388B2_Q12_SITE 1236:                    len(self._attn_layer_names)
+R388B2_Q12_SITE 1287:                assert isinstance(self.lookup_server, LMCacheAsyncLookupServer)
+R388B2_Q12_SITE 1462:    def register_kv_caches(self, kv_caches: dict[str, torch.Tensor]):
+R388B2_Q12_SITE 1474:                    for n in self._attn_layer_names
+R388B2_Q12_SITE 1478:                    n for n in self._attn_layer_names if n not in kv_caches
+R388B2_Q12_SITE 1507:                if isinstance(mamba_tensor, list):
+R388B2_Q12_SITE 1525:                # come from the layer tensors THEMSELVES. MambaSpec's
+R388B2_Q12_SITE 1536:                _mtl = _mt if isinstance(_mt, list) else [_mt]
+R388B2_Q12_SITE 1600:    def start_load_kv(self, forward_context: "ForwardContext", **kwargs) -> None:
+R388B2_Q12_SITE 1621:        assert isinstance(metadata, LMCacheConnectorMetadata)
+R388B2_Q12_SITE 1905:        assert isinstance(connector_metadata, LMCacheConnectorMetadata)
+R388B2_Q12_SITE 1925:                assert isinstance(token_ids, list)
+R388B2_Q12_SITE 1928:                assert isinstance(slot_mapping, torch.Tensor)
+R388B2_Q12_SITE 1984:        assert isinstance(connector_metadata, LMCacheConnectorMetadata)
+R388B2_Q12_SITE 2251:            assert isinstance(slot_mapping, torch.Tensor)
+R388B2_Q12_SITE 2456:    def get_num_new_matched_tokens(
+R388B2_Q12_SITE 2846:        if isinstance(cached_reqs, list):
+R388B2_Q12_UPSTREAM_SITES 34
+R388B2_Q12_CAPTURE q12_upstream_register_body lines=56
+R388B2_Q12_CAPTURE q12_upstream_load_body lines=49
+R388B2_Q12_DONE
+R388B2_FILES 132
+R388B2_GATE_FAIL 0
+R388B_FOLLOWUP_DONE 2026-12-08T18:05:23Z

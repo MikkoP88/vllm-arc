@@ -1,0 +1,23 @@
+373-        num_new_tokens: int,
+374-        num_new_computed_tokens: int = 0,
+375-        new_computed_blocks: KVCacheBlocks | None = None,
+376-        num_lookahead_tokens: int = 0,
+377-        num_external_computed_tokens: int = 0,
+378-        delay_cache_blocks: bool = False,
+379-        num_encoder_tokens: int = 0,
+380-        full_sequence_must_fit: bool = False,
+381-        reserved_blocks: int = 0,
+382-        has_scheduled_reqs: bool = True,
+383-    ) -> KVCacheBlocks | None:
+384-        """Add slots for a request with new tokens to append.
+385-
+386-        Args:
+387-            request: The request to allocate slots.
+388-            num_new_tokens: The number of new tokens to be allocated and computed.
+389-            num_new_computed_tokens: The number of new computed tokens just
+390-                hitting the prefix caching, excluding external tokens.
+391-            new_computed_blocks: The cached blocks for the above new computed
+392-                tokens, grouped as a tuple by kv cache groups.
+393-            num_lookahead_tokens: The number of speculative tokens to allocate.
+394-                This is used by spec decode proposers with kv-cache such
+395-                as eagle.

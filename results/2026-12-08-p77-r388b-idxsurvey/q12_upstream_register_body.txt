@@ -1,0 +1,56 @@
+1452-                logger.debug("The layer %s does not have kv_cache, skip it", layer_name)
+1453-                continue
+1454-
+1455-            if layer_name not in self.kv_caches:
+1456-                self.kv_caches[layer_name] = attn_layer.kv_cache
+1457-
+1458-    ####################
+1459-    # Worker side APIs
+1460-    ####################
+1461-    @_lmcache_nvtx_annotate
+1462:    def register_kv_caches(self, kv_caches: dict[str, torch.Tensor]):
+1463-        logger.info("Registering KV caches")
+1464-        # TODO(chunxiaozheng): `_init_kv_caches_from_forward_context` is
+1465-        #  not called, we should consider removing it.
+1466-        assert len(self.kv_caches) == 0 and len(kv_caches) > 0
+1467-        self.kv_caches = kv_caches
+1468-        if self.lmcache_engine is not None:
+1469-            if self._mamba_group_idx is not None:
+1470-                # Hybrid: attention tensors in group order (layer count must
+1471-                # match the engine's kv_shape[0]).
+1472-                attn_kvs = [
+1473-                    kv_caches[n]
+1474-                    for n in self._attn_layer_names
+1475-                    if n in kv_caches
+1476-                ]
+1477-                missing = [
+1478-                    n for n in self._attn_layer_names if n not in kv_caches
+1479-                ]
+1480-                if missing:
+1481-                    logger.warning(
+1482-                        "Attn layer tensors missing from kv_caches: %s", missing
+1483-                    )
+1484-                logger.info(
+1485-                    "Hybrid register_kv_caches: %d attn tensors "
+1486-                    "(engine expects %d layers)",
+1487-                    len(attn_kvs),
+1488-                    self.lmcache_engine.metadata.kv_shape[0],
+1489-                )
+1490-                self._attn_kvcaches = attn_kvs
+1491-                self.lmcache_engine.post_init(kvcaches=attn_kvs)
+1492-                # post_init only builds the StorageManager; the gpu
+1493-                # connector's pool pointers must be wired explicitly or
+1494-                # every store/load dies on kvcaches=None.
+1495-                self.lmcache_engine.gpu_connector.initialize_kvcaches_ptr(
+1496-                    kvcaches=attn_kvs
+1497-                )
+1498-
+1499-                # Mamba pool: all recurrent layers share one storage; build a
+1500-                # [num_pages, page_size_bytes] uint8 view over the raw pool.
+1501-                assert self.mamba_engine is not None
+1502-                mamba_tensor = None
+1503-                for n in self._mamba_layer_names:
+1504-                    if n in kv_caches:
+1505-                        mamba_tensor = kv_caches[n]
+1506-                        break
+1507-                if isinstance(mamba_tensor, list):

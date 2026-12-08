@@ -1,0 +1,101 @@
+807:class SlidingWindowSpec(AttentionSpec):
+808-    sliding_window: int
+809-    # The trailing edge of the window is extended by ``extra_retained_tokens``
+810-    # so that those extra trailing tokens' blocks are retained (but not
+811-    # attended). This is needed for multi-module spec decoding which can
+812-    # re-prefill the last num_spec_prefill_tokens - 1 tokens from the end
+813-    # of the sequence, and thus needs to delay freeing/caching of blocks.
+814-    extra_retained_tokens: int = 0
+815-
+816-    def max_admission_blocks_per_request(
+817-        self, max_in_flight_tokens: int, max_model_len: int
+818-    ) -> int:
+819-        """Per-request admission cap, in blocks.
+820-
+821-        Single source of truth for both startup pool sizing
+822-        (`max_memory_usage_bytes`) and the runtime admission gate. Per-request
+823-        real-held blocks plateau at this bound because
+824-        `SlidingWindowManager.remove_skipped_blocks` runs from `allocate_slots`
+825-        before each chunk's `get_num_blocks_to_allocate`.
+826-
+827-        `max_in_flight_tokens` is the max tokens scheduled but not yet settled
+828-        (one batch per concurrent step); see `VllmConfig.max_in_flight_tokens`.
+829-        """
+830-        # During chunked prefill, we hold KV for the last `sliding_window-1`
+831-        # computed tokens plus the in-flight tokens (frees happen on the
+832-        # processed-token basis); never more than `max_model_len`. An additional
+833-        # `extra_retained_tokens` trailing tokens are kept alive below the
+834-        # window for multi-module spec decoding, and must be accounted here too.
+835-        num_tokens = min(
+836-            self.sliding_window - 1 + self.extra_retained_tokens + max_in_flight_tokens,
+837-            max_model_len,
+838-        )
+839-        # +1 because the sliding window may not start from the beginning of
+840-        # the block. E.g. block size 4 and num_token 4 needs two blocks
+841-        # [XXCD][EF] to store the 6-token window [CDEF].
+842-        return cdiv(num_tokens, self.block_size) + 1
+843-
+844-    def max_memory_usage_bytes(self, vllm_config: VllmConfig) -> int:
+845-        assert vllm_config.parallel_config.decode_context_parallel_size == 1, (
+846-            "DCP not support sliding window."
+847-        )
+848-        max_blocks = self.max_admission_blocks_per_request(
+849-            max_in_flight_tokens=vllm_config.max_in_flight_tokens,
+850-            max_model_len=vllm_config.model_config.max_model_len,
+851-        )
+852-        return max_blocks * self.page_size_bytes
+853-
+854-    def is_uniform_with_collection(
+855-        self, kv_cache_specs: dict[str, KVCacheSpec]
+856-    ) -> bool:
+857-        return all(
+858-            isinstance(spec, SlidingWindowSpec)
+859-            and spec.sliding_window == self.sliding_window
+860-            for spec in kv_cache_specs.values()
+861-        )
+862-
+863-
+864-@dataclass(frozen=True, kw_only=True)
+865-class CircularBufferSpec(AttentionSpec):
+866-    """One block per request holding the raw keys of the token group that
+867-    is still being compressed.
+868-
+869-    ``block_size`` is the ring capacity. It must exceed the compression ratio
+870-    by the speculative lookahead: a speculative step stores all of its rows,
+871-    drafts included, before acceptance is known, while the next step still
+872-    reads the open group's committed keys from the ring.
+873-    """
+874-
+875-    @property
+876-    def block_table_token_alignment(self) -> int | None:
+877-        return None
+878-
+879-    def max_memory_usage_bytes(self, vllm_config: VllmConfig) -> int:
+880-        # The ring occupies one block per request for its whole lifetime.
+881-        del vllm_config
+882-        return self.page_size_bytes
+883-
+884-    def max_num_blocks_per_req(self, vllm_config: VllmConfig, max_len: int) -> int:
+885-        del vllm_config, max_len
+886-        return 1
+887-
+888-    def is_uniform_with_collection(
+889-        self, kv_cache_specs: dict[str, KVCacheSpec]
+890-    ) -> bool:
+891-        return all(
+892-            isinstance(spec, CircularBufferSpec) for spec in kv_cache_specs.values()
+893-        )
+894-
+895-    @property
+896-    def prefix_cacheable(self) -> bool:
+897-        return False
+898-
+899-    @property
+900-    def uses_slot_mapping(self) -> bool:
+901-        return False
+902-
+903-
+904-@dataclass(frozen=True, kw_only=True)
+905-class SlidingWindowMLASpec(SlidingWindowSpec):
+906-    """Sliding window attention with MLA cache format."""
+907-

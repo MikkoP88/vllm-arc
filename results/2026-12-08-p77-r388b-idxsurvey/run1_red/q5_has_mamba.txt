@@ -1,0 +1,27 @@
+1509-        assert self.hisparse_host_num_blocks is not None
+1510-        return self.hisparse_host_num_blocks
+1511-
+1512-    @property
+1513:    def has_mamba_layers(self) -> bool:
+1514-        return any(
+1515-            isinstance(spec, MambaSpec)
+1516-            for group in self.kv_cache_groups
+1517-            for spec in iter_layer_specs(group.kv_cache_spec)
+1518-        )
+1519-
+1520-    @property
+1521-    def has_mixed_precision_kv_cache(self) -> bool:
+1522-        """Whether device attention caches use more than one precision."""
+1523-        kv_cache_precisions: set[tuple[torch.dtype, KVQuantMode]] = set()
+1524-        for group in self.kv_cache_groups:
+1525-            if group.host_resident:
+1526-                continue
+1527-            kv_cache_precisions.update(
+1528-                (spec.dtype, spec.kv_quant_mode)
+1529-                for spec in iter_layer_specs(group.kv_cache_spec)
+1530-                if isinstance(spec, AttentionSpec)
+1531-            )
+1532-        return len(kv_cache_precisions) > 1
+1533-
+1534-    @property
+1535-    def needs_kv_cache_zeroing(self) -> bool:
