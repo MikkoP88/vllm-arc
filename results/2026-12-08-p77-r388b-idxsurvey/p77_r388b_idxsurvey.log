@@ -1,0 +1,131 @@
+R388B_START 2026-12-08T18:01:23Z
+R388B_IMAGE sha256:d0d649933f5c880e2d997bce6378356f968e6a86b26069905e0b83965776843c
+R388B_S0_KV_CACHE_INTERFACE_PATH /opt/venv/lib/python3.12/site-packages/vllm/v1/kv_cache_interface.py
+R388B_S0_SCHEDULER_PATH /opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py
+R388B_S0_CONNECTOR_MGR_PATH /opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/manager.py
+R388B_S0_RUNNER_PATH MISSING
+R388B_S0_QSA_MODEL_PATH /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/amd/indexer_qsa.py
+R388B_S0_CACHE_MANAGER_PATH /opt/venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_manager.py
+R388B_S0_PREFIX_CACHE_PATH /opt/venv/lib/python3.12/site-packages/vllm/v1/core/block_pool.py
+R388B_S0_GATE_FAIL RUNNER not located
+R388B_S0_DONE
+R388B_S1_SITE 165:    def prefix_cacheable(self) -> bool:
+R388B_S1_SITE 422:    def prefix_cacheable(self) -> bool:
+R388B_S1_SITE 455:    def prefix_cacheable(self) -> bool:
+R388B_S1_SITE 896:    def prefix_cacheable(self) -> bool:
+R388B_S1_SITE 988:    def prefix_cacheable(self) -> bool:
+R388B_S1_SITE 1196:    def prefix_cacheable(self) -> bool:
+R388B_S1_SITE 1197:        return all(spec.prefix_cacheable for spec in self.kv_cache_specs.values())
+R388B_S1_SITE 1454:    def prefix_cacheable_group_ids(self) -> tuple[int, ...]:
+R388B_S1_SITE 1459:            if self.kv_cache_groups[group_id].kv_cache_spec.prefix_cacheable
+R388B_S1_SITE 1463:    def prefix_cacheable_groups(self) -> tuple[KVCacheGroupSpec, ...]:
+R388B_S1_SITE 1467:            for group_id in self.prefix_cacheable_group_ids
+R388B_S1_CLASS FullAttentionSpec lines=101
+R388B_S1_CLASS MLAAttentionSpec lines=101
+R388B_S1_CLASS SlidingWindowSpec lines=101
+R388B_S1_CLASS MambaSpec lines=101
+R388B_S1_CLASS CircularBufferSpec lines=101
+R388B_S1_CLASS KpoolTailSpec lines=101
+R388B_S1_DONE
+R388B_S2_EXTERNAL_CENSUS 40
+R388B_S2_CAPTURE q2_sched_matched_sites lines=42
+R388B_S2_CAPTURE q2_sched_external_sites lines=0
+R388B_S2_GATE_FAIL q2_sched_external_sites short (0)
+R388B_S2_CAPTURE q2_connmgr_matched_sites lines=220
+R388B_S2_CAPTURE q2_connmgr_external_sites lines=114
+R388B_S2_DONE
+R388B_S3_CAPTURE q3_allocate_slots lines=52
+R388B_S3_CAPTURE q3_free_sites lines=42
+R388B_S3_CAPTURE q3_prefix_cache_sites lines=121
+R388B_S3_DONE
+R388B_S4_POOL_INIT_CENSUS 40
+R388B_S4_DONE
+R388B_S5_CAPTURE q5_iter_layer_specs lines=41
+R388B_S5_CAPTURE q5_uniform_class lines=131
+R388B_S5_CAPTURE q5_from_specs lines=33
+R388B_S5_CAPTURE q5_has_mamba lines=27
+R388B_S5_DONE
+R388B_S6_SITE 23:    QSACompressedKeyCache,
+R388B_S6_SITE 25:    QSAKeyStateCache,
+R388B_S6_SITE 77:    ``prefix`` must be the checkpoint's indexer prefix, normally
+R388B_S6_SITE 79:    ``index_qk_proj``, ``q_layernorm`` and ``k_layernorm`` under that prefix.
+R388B_S6_SITE 90:        prefix: str = "",
+R388B_S6_SITE 103:        self.compress_ratio = int(config.indexer_compress_ratio)
+R388B_S6_SITE 105:        self.prefix = prefix
+R388B_S6_SITE 115:            prefix=f"{prefix}.index_qk_proj" if prefix else "index_qk_proj",
+R388B_S6_SITE 127:        cache_prefix = f"{prefix}." if prefix else ""
+R388B_S6_SITE 128:        self.raw_key_cache = QSAKeyStateCache(
+R388B_S6_SITE 132:            prefix=f"{cache_prefix}raw_key_cache",
+R388B_S6_SITE 134:            compress_ratio=self.compress_ratio,
+R388B_S6_SITE 137:        self.compressed_key_cache = QSACompressedKeyCache(
+R388B_S6_SITE 140:            compress_ratio=self.compress_ratio,
+R388B_S6_SITE 141:            prefix=f"{cache_prefix}compressed_key_cache",
+R388B_S6_SITE 148:        return self.token_topk + self.compress_ratio - 1
+R388B_S6_SITE 198:        raw = cast(QSAForwardMetadata, metadata[self.raw_key_cache.prefix])
+R388B_S6_SITE 200:            QSAForwardMetadata, metadata[self.compressed_key_cache.prefix]
+R388B_S6_SITE 210:    def _update_and_compress(
+R388B_S6_SITE 218:        raw_key_cache = self.raw_key_cache.key_cache
+R388B_S6_SITE 219:        rope_position_cache = self.raw_key_cache.rope_position_cache
+R388B_S6_SITE 220:        from .ops.qsa import qsa_compress_groups_with_ratio, qsa_store_cache_rows
+R388B_S6_SITE 228:                device=raw_key_cache.device
+R388B_S6_SITE 230:        pooled, first_positions = qsa_compress_groups_with_ratio(
+R388B_S6_SITE 233:            raw_key_cache,
+R388B_S6_SITE 239:            self.compress_ratio,
+R388B_S6_SITE 243:        qsa_store_cache_rows(
+R388B_S6_SITE 244:            self.compressed_key_cache.kv_cache,
+R388B_S6_SITE 248:        qsa_store_cache_rows(
+R388B_S6_SITE 249:            raw_key_cache,
+R388B_S6_SITE 254:            qsa_store_cache_rows(
+R388B_S6_SITE 270:            self.compressed_key_cache.kv_cache,
+R388B_S6_SITE 276:            self.compress_ratio,
+R388B_S6_SITE 308:        self._update_and_compress(
+R388B_S6_QSA_SITES 34
+R388B_S6_CAPTURE q6_qsa_cache_construction lines=56
+R388B_S6_CAPTURE q6_qsa_write_path lines=69
+R388B_S6_DONE
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/ec_engine.py:168:        logger.info("EC put: stored %d bytes for mm_hash=%s", nbytes, mm_hash)
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/nixl_storage_backend.py:1628:            logger.debug(f"Cache hit: {self.hit_counter} vs {self.total_counter}")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/maru_backend.py:400:                logger.debug("[Maru] batch_store %d/%d ok", sum(results), len(results))
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/maru_backend.py:520:        logger.debug("[Maru] batch_retrieve %d/%d hits", hits, len(results))
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/plugins/dax_backend.py:654:                logger.warning("Failed to free DAX retrieve slab: %s", exc)
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_adapter.py:27:        logger.info("Creating Infinistore connector for URL: %s", context.url)
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:99:        logger.info("Using dict-based setup API (new)")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:103:        logger.info(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:360:            logger.info("Mooncake Configuration loaded. config: %s", self.config)
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:365:                logger.info(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:370:            logger.info(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:386:                    logger.info(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:395:                            logger.info(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:400:                            logger.info(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:404:                        logger.warning(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:408:                    logger.info("NUMA mapping unavailable or disabled")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:410:                logger.warning(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:415:            logger.info("Mooncake store setup completed successfully")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:439:        logger.info("MooncakeConnector initialized successfully.")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:452:                    logger.info(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:456:                    logger.warning(f"Buffer registration failed: error={result}")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:469:                logger.info(f"Unregistered buffer: {hex(self.registered_buffer_ptr)}")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:471:                logger.warning(f"Buffer unregistration failed: error={result}")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:539:        logger.debug(f"Using batch_get_into for {len(keys)} keys (zero-copy mode)")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:563:            logger.warning("Batch-get aborted: unable to allocate any buffers.")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:568:            logger.debug(f"Calling batch_get_into with {len(key_strs)} keys")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:572:            logger.debug(f"batch_get_into returned: {bytes_read_list}")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:579:                    logger.warning(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:621:                logger.warning(f"Buffer {i} is None for key {key_strs[i]}")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:664:            logger.warning("Failed to allocate memory during remote receive")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:742:            logger.warning(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:775:            logger.warning(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:810:            logger.warning(
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:830:        logger.info("Closed the mooncake store connection")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_adapter.py:36:        logger.info("Creating Mooncakestore connector")
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:100:            logger.warning("get failed: %s", e)
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:128:        logger.debug("get key: %s done, %s", key_str, memory_obj.get_shape())
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:163:            logger.warning("exception happens in rdma_write_cache_async kv_bytes %s", e)
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:168:        logger.debug("put key: %s, %s", key.to_string(), memory_obj.get_shape())
+R388B_S7_LOGFORM /opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:177:        logger.info("Closed the infinistore connection")
+R388B_S7_LOG_FORMS 40
+R388B_S7_EVENT_STRINGS 8
+R388B_S7_DONE
+R388B_FILES 54
+R388B_GATE_FAIL 2
+R388B_IDXSURVEY_RED 2026-12-08T18:01:48Z

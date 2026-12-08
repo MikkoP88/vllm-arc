@@ -1,0 +1,88 @@
+# instruments — the r388b idx-cache survey (2026-12-08)
+
+## The run record (the honest multi-run law)
+
+- RUN 1 (18:01:23Z-18:01:48Z): RED GATE_FAIL=2 — both INSTRUMENT-location
+  defects, zero finding-loss:
+  1. RUNNER not located: `grep -rln 'def initialize_kv_caches'
+     $SP/vllm/v1/worker/` returned nothing — not the 0.30 symbol. The
+     r387-proven runner surface is `vllm/v1/worker/gpu/model_runner.py`
+     (located by content `create_kv_cache_views`; the helper lives in
+     `vllm/v1/worker/utils.py`).
+  2. `q2_sched_external_sites` empty: the scheduler file does not contain
+     the connector-protocol name `num_external_tokens` — the
+     scheduler-side symbol is `num_external_computed_tokens`
+     (allocate_slots's parameter name; census-confirmed 40 sites module-
+     wide). The connector-manager locate also mis-landed on
+     `simple_kv_offload/manager.py` — a DIFFERENT connector's manager
+     that turned out to be the wheel's own external-hit REFERENCE
+     (kept in the bank for exactly that value).
+  - Run 1's substance: all 7 question sets captured, 54 files; preserved
+    VERBATIM in `run1_red/` (55 incl. the run-1 log).
+- RUN 2 (18:05:14Z-18:05:23Z): GREEN R388B_GATE_FAIL=0 — the follow-up
+  probe (the r385b/r387b class): Q8 the base-class prefix_cacheable
+  defaults, Q9 the zeroing law, Q10 the runner + interface allocation
+  bytes, Q11 the corrected scheduler external flow (400 lines), Q12 the
+  UPSTREAM lmcache adapter (34 census sites + the register/load bodies).
+  Run 1 preserved by the probe itself (R388B2_RUN1_PRESERVED 55).
+
+## The capture inventory (bank top level = run 2; run1_red/ = run 1)
+
+- q8_base_prefix_body1/2.txt — KVCacheSpec.prefix_cacheable default True
+  (:165), the HiSparse False overrides (:422/:455).
+- q9_zeroing_body.txt + q9_zeroing_sites.txt — needs_kv_cache_zeroing
+  (:1535-1543) + 10 consumption sites (scheduler :336/:1229/:1467/:2935,
+  single_type_kv_cache_manager, kv_cache_coordinator, gpu_worker :966).
+- q10_runner_cache_views.txt — worker/utils.py: create_kv_cache_views +
+  the `_zero_kv_blocks_kernel` (zero KV blocks "across all segments").
+- q10_interface_alloc_sites.txt — 0 torch.zeros/empty in
+  kv_cache_interface.py (the pool tensor creation lives elsewhere; the
+  zeroing LAW is config-level and consumption-proven, which is the
+  decision-relevant fact).
+- q11_sched_external_flow.txt — the scheduler's num_external_computed_
+  tokens flow incl. the async-load zeroing exemption (:1229-1238) and
+  the mamba block-aligned split.
+- q12_upstream_adapter_sites/register_body/load_body — the UPSTREAM
+  lmcache adapter's identical classification walk + store set (the
+  upstream-inheritance proof).
+- run1_red/ — Q1 the six spec-class bodies + the five prefix_cacheable
+  sites; Q2 the external census + scheduler matched-sites + the
+  simple_kv_offload reference; Q3 allocate_slots/free/cache_full_blocks;
+  Q4 the pool-init census; Q5 iter_layer_specs + UniformTypeKVCacheSpecs
+  + from_specs + has_mamba; Q6 the QSA model-side sites + write path +
+  cache construction; Q7 the lmcache log forms + event strings.
+
+## The local derivation sources (banked bytes, cross-referenced not copied)
+
+- results/2026-10-28-p3-r30-lmcache-first-leg/ — the r30 record: the 4/4
+  config-dump "etriev" lines (grep -ic etriev = 4, zero non-config), the
+  5/5 warm gate, the "churn -> N/A" honest cell.
+- results/2026-12-01-p649-cert32-battery-r301/lmc/ — posture.txt
+  (store_lines=168 retrieve_lines=4), aa_times.txt
+  (retrieve_before=4 retrieve_after=4), the 4/4 config-dump lines,
+  aa1.text == aa2.text (md5 a4ebe10dcd3788559f2f0d1d7b405b7c), the
+  min_retrieve_tokens:1024 + enable_prefix_caching=True config.
+- results/2026-12-08-p77-r387-lmcsurvey/ — qsa_cache_full.txt (the side
+  cache classes), kv_cache_utils.txt (the alignment law :768-803, the
+  MLA layout group assembly, the state-bucket grouping), model_config.
+  json (compress_ratio=4, indexer_head_dim=128, kv_heads=1, budget=2048).
+- results/2026-12-08-p77-r388-lmc-red/ — the r388 record: the five-width
+  set, the register walk death, the open question this survey answers.
+- tools/ar/r249_lmc_mx_interop_e2e.sh:328 — `gcount 'etriev'`: the
+  pattern-collision instrument defect (delta vacuous both banks).
+- vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py + qwen4/ (qsa.py,
+  indexer_qsa.py, ops/qsa.py) — the fork-side chain (read in-session,
+  the r388 VERDICT's citations).
+
+## The byte-exact pins
+
+- Image: vllm-arc:v0.30.0-b70-p74i, sha256:d0d649933f5c880e2d997bce6378
+  356f968e6a86b26069905e0b83965776843c (both runs, identical).
+- as-run tools: r388b_idx_survey_run.sh md5 dcfe7385efef7c5bd7c4ba7f
+  2e612cf4; r388b_followup_run.sh md5 944e772a08f69df211d98c94ff241a26
+  (shipped, md5-verified both sides, launched from these exact bytes).
+- Tarballs (pull path, SEPARATE ssh calls both sides): run1
+  c55f2e2e8c06bbc1ab117c82b401d82c; run2
+  cb69bace6e8105bf1ec9775dbb0d5977.
+- Zero python execution on the arc image (the r379 law) — every capture
+  is docker-run cat/grep/sed over the pinned wheel.

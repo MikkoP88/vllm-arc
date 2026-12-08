@@ -1,0 +1,400 @@
+410-        # async KV loads). Their remaining-block reservation gates async loads.
+411-        self._inflight_prefills: set[Request] = set()
+412-
+413-    def _mamba_block_aligned_split(
+414-        self,
+415-        request: Request,
+416-        num_new_tokens: int,
+417-        num_new_local_computed_tokens: int = 0,
+418:        num_external_computed_tokens: int = 0,
+419-    ) -> int:
+420-        """Clip a prefill chunk so it ends where Mamba state must be cached.
+421-
+422-        In "align" cache mode reusable SSM states are materialized at block
+423-        boundaries, plus mandatory early stops (the prompt's partial-tail hash
+424-        boundary, a detected shared-prefix junction). If a block is larger
+425-        than the configured prefill chunk limit, intermediate chunks keep
+426-        private running state until they reach the next cacheable position.
+427-        """
+428-        start = (
+429-            request.num_computed_tokens
+430-            + num_new_local_computed_tokens
+431:            + num_external_computed_tokens
+432-        )
+433-        # Split only during prefill: `request.num_tokens - 1` extends this to
+434-        # resumed requests replaying their output tokens.
+435-        prefill_end = max(request.num_prompt_tokens, request.num_tokens - 1)
+436-        if start >= prefill_end:
+437-            return num_new_tokens
+438-
+439-        block_size = self.cache_config.block_size
+440-        # The last block-aligned position whose state can be cached. With
+441-        # Eagle, FullAttn prunes the last matching block, so back off one
+442-        # block to avoid a Mamba cache miss.
+443-        last_cache_position = request.num_tokens - request.num_tokens % block_size
+444-        if self.use_eagle_block_drop:
+445-            last_cache_position = max(last_cache_position - block_size, 0)
+446-
+447-        end = start + num_new_tokens
+448-        checkpoint_position = get_mamba_prefill_checkpoint_position(
+449-            prefill_end,
+450-            self.hash_block_size,
+451-            drop_eagle_block=self.use_eagle_block_drop,
+452-        )
+453-        use_internal_checkpoint = (
+454-            self.mamba_has_prefill_checkpoint_blocks
+455-            and end >= prefill_end
+456-            and is_mamba_prefill_checkpoint_valid(
+457-                query_start=start,
+458-                query_end=end,
+459-                checkpoint_position=checkpoint_position,
+460-                hash_block_size=self.hash_block_size,
+461-                mamba_block_size=block_size,
+462-                checkpoint_alignment=self.mamba_prefill_checkpoint_alignment,
+463-            )
+464-        )
+465-        if use_internal_checkpoint:
+466-            last_cache_position = 0
+467-        # Invariant: slot p holds the state after exactly (p + 1) * block_size
+468-        # tokens. State is written at chunk ends, so chunk ends must be block
+469-        # aligned. Exempt: the prompt's last chunk, whose slot decode advances
+470-        # to the boundary. A block too wide for one chunk advances sub-block
+471-        # and re-aligns at the next boundary.
+--
+904-                        and request.lora_request.lora_int_id not in scheduled_loras
+905-                    )
+906-                ):
+907-                    # Scheduling would exceed max_loras, skip.
+908-                    request_queue.pop_request()
+909-                    step_skipped_waiting.prepend_request(request)
+910-                    continue
+911-
+912:                num_external_computed_tokens = 0
+913-                load_kv_async = False
+914-                connector_prefix_cache_queries, connector_prefix_cache_hits = 0, 0
+915-                did_prefix_cache_lookup = False
+916-
+917-                # Get already-cached tokens.
+918-                if request.num_computed_tokens == 0:
+919-                    did_prefix_cache_lookup = True
+920-                    (
+921-                        new_computed_blocks,
+922-                        num_new_local_computed_tokens,
+923-                        request.shared_prefix_boundary,
+924-                        hit_diverged,
+925-                    ) = self._get_local_prefix_cache_hit(request)
+926-
+927-                    # Get externally-cached tokens if using a KVConnector.
+928-                    if self.connector is not None:
+929-                        # Present a block-aligned local hit to the connector so
+930-                        # a strictly longer remote hit can supersede a local
+931-                        # sub-block tail without racing its copy-on-write.
+932-                        partial_tail = num_new_local_computed_tokens % self.block_size
+933-                        block_aligned_local = (
+934-                            num_new_local_computed_tokens - partial_tail
+935-                        )
+936-                        ext_tokens, load_kv_async = (
+937-                            self.connector.get_num_new_matched_tokens(
+938-                                request, block_aligned_local
+939-                            )
+940-                        )
+941-
+942-                        if ext_tokens is None:
+943-                            # The request cannot be scheduled because
+944-                            # the KVConnector couldn't determine
+945-                            # the number of matched tokens.
+946-                            request_queue.pop_request()
+947-                            step_skipped_waiting.prepend_request(request)
+948-                            continue
+949-
+950-                        if partial_tail and ext_tokens > partial_tail:
+951-                            # Remote strictly exceeds the full local hit: drop the
+952-                            # sub-block tail so no CoW is needed, and let the load
+953-                            # cover it. Trim the partial block out of the local
+954-                            # computed blocks so it is not adopted from the cache.
+955-                            new_computed_blocks = (
+956-                                self.kv_cache_manager.truncate_computed_blocks(
+957-                                    new_computed_blocks, block_aligned_local
+958-                                )
+959-                            )
+960-                            num_new_local_computed_tokens = block_aligned_local
+961:                            num_external_computed_tokens = ext_tokens
+962-                        elif partial_tail:
+963-                            # Remote does not exceed the full local hit: keep the
+964-                            # local sub-block tail and load nothing external.
+965:                            num_external_computed_tokens = 0
+966-                            # Nothing to load remotely -> not an async-load step;
+967-                            # clearing avoids the `load_kv_async` assert below.
+968-                            load_kv_async = False
+969-                        else:
+970:                            num_external_computed_tokens = ext_tokens
+971-
+972:                        if hit_diverged and num_external_computed_tokens == 0:
+973-                            # No external tokens back the deeper local hit, so its
+974-                            # resume boundary would have no valid Mamba state.
+975-                            # Reconcile to the boundary every group agrees on.
+976-                            (
+977-                                new_computed_blocks,
+978-                                num_new_local_computed_tokens,
+979-                                request.shared_prefix_boundary,
+980-                            ) = self.kv_cache_manager.get_computed_blocks(request)
+981-
+982-                        connector_prefix_cache_queries = (
+983-                            request.num_tokens - num_new_local_computed_tokens
+984-                        )
+985:                        connector_prefix_cache_hits = num_external_computed_tokens
+986-
+987-                    # Total computed tokens (local + external).
+988-                    num_computed_tokens = (
+989:                        num_new_local_computed_tokens + num_external_computed_tokens
+990-                    )
+991-                    assert num_computed_tokens <= request.num_tokens
+992-
+993-                    # Skip request with pending mm encoding prefetches
+994-                    if self._ec_transfer_pending(request, num_computed_tokens):
+995-                        request_queue.pop_request()
+996-                        step_skipped_waiting.prepend_request(request)
+997-                        continue
+998-
+999-                    # Track first scheduled prefill, not post-preemption repeat prefills
+1000-                    if request.prefill_stats and request.num_preemptions <= 0:
+1001-                        assert num_computed_tokens <= request.num_prompt_tokens
+1002-                        request.prefill_stats.set(
+1003-                            num_prompt_tokens=request.num_prompt_tokens,
+1004-                            num_local_cached_tokens=num_new_local_computed_tokens,
+1005:                            num_external_cached_tokens=num_external_computed_tokens,
+1006-                        )
+1007-                else:
+1008-                    # KVTransfer: WAITING reqs have num_computed_tokens > 0
+1009-                    # after async KV recvs are completed. A streaming-input
+1010-                    # session resumes here too, carrying whatever media its
+1011-                    # latest chunk added, so this branch needs the same gate.
+1012-                    new_computed_blocks = self.kv_cache_manager.empty_kv_cache_blocks
+1013-                    num_new_local_computed_tokens = 0
+1014-                    num_computed_tokens = request.num_computed_tokens
+1015-
+1016-                    if self._ec_transfer_pending(request, num_computed_tokens):
+1017-                        request_queue.pop_request()
+1018-                        step_skipped_waiting.prepend_request(request)
+1019-                        continue
+1020-
+1021-                encoder_inputs_to_schedule = None
+1022-                external_load_encoder_input = []
+1023-                new_encoder_compute_budget = encoder_compute_budget
+1024-                pad_spec_decode = False
+1025-
+1026-                if load_kv_async:
+1027-                    # KVTransfer: loading remote KV, do not allocate for new work.
+1028:                    assert num_external_computed_tokens > 0
+1029-                    num_new_tokens = 0
+1030-                elif defer_prefills and num_computed_tokens < request.num_tokens - 1:
+1031-                    # DP prefill balancing: defer this step's local prefill
+1032-                    # compute to a cadence-aligned step.
+1033-                    break
+1034-                else:
+1035-                    request_token_budget = min(token_budget, input_budget - draft_slots)
+1036-                    # Number of tokens to be scheduled.
+1037-                    # We use `request.num_tokens` instead of
+1038-                    # `request.num_prompt_tokens` to consider the resumed
+1039-                    # requests, which have output tokens.
+1040-                    num_new_tokens = request.num_tokens - num_computed_tokens
+1041-
+1042-                    # Pad new decode requests to uniform spec decoding size to
+1043-                    # preserve full cudagraph for this step.
+1044-                    # Not for diffusion where draft tokens can't be padded.
+1045-                    if (
+1046-                        (self.num_spec_tokens > 0 and self.dynamic_sd_lookup is None)
+1047-                        and self.num_sampled_tokens_per_step > 0
+1048-                        and num_new_tokens == 1
+1049-                        and not prefill_scheduled
+1050-                        and (scheduled_running_reqs or num_computed_tokens > 0)
+1051-                    ):
+1052-                        padded_num_tokens = 1 + self.num_spec_tokens
+1053-                        # Pad only when there is room for the sampled token(s).
+1054-                        if (
+1055-                            num_computed_tokens
+1056-                            + padded_num_tokens
+1057-                            + self.num_sampled_tokens_per_step
+1058-                            <= self.max_model_len
+1059-                        ):
+1060-                            if padded_num_tokens > request_token_budget:
+1061-                                # Prefer to not schedule than schedule un-padded.
+1062-                                break
+1063-                            num_new_tokens = padded_num_tokens
+1064-                            pad_spec_decode = True
+1065-
+1066-                    threshold = self.scheduler_config.long_prefill_token_threshold
+1067-                    if 0 < threshold < num_new_tokens:
+1068-                        num_new_tokens = threshold
+--
+1081-                    assert num_new_tokens > 0
+1082-
+1083-                    # Apply Mamba alignment before encoder caps.
+1084-                    if self.need_mamba_block_aligned_split:
+1085-                        num_new_tokens = self._mamba_block_aligned_split(
+1086-                            request,
+1087-                            num_new_tokens,
+1088-                            num_new_local_computed_tokens,
+1089:                            num_external_computed_tokens,
+1090-                        )
+1091-                        if num_new_tokens == 0:
+1092-                            break
+1093-                        if (
+1094-                            pad_spec_decode
+1095-                            and num_new_tokens != 1 + self.num_spec_tokens
+1096-                        ):
+1097-                            # Alignment clipped the placeholder rows. The split
+1098-                            # aligns prefill chunks, but the padded tail rows are
+1099-                            # speculative positions, not prefill tokens. A padded
+1100-                            # request must keep all 1 + num_spec rows or the
+1101-                            # sampler's row count stops matching its query rows,
+1102-                            # so drop the padding instead of shortening it.
+1103-                            num_new_tokens = 1
+1104-                            pad_spec_decode = False
+1105-
+1106-                    # Schedule encoder inputs.
+1107-                    if request.has_encoder_inputs:
+1108-                        (
+1109-                            encoder_inputs_to_schedule,
+1110-                            num_new_tokens,
+1111-                            new_encoder_compute_budget,
+1112-                            external_load_encoder_input,
+1113-                        ) = self._try_schedule_encoder_inputs(
+1114-                            request,
+1115-                            num_computed_tokens,
+1116-                            num_new_tokens,
+1117-                            encoder_compute_budget,
+1118-                            shift_computed_tokens=self.num_prefill_lookahead,
+1119-                        )
+1120-
+1121-                    # Multi-module MTP: avoid ending a prefill chunk within
+1122-                    # num_prefill_lookahead of the prefill end.
+1123-                    num_new_tokens = self._reserve_prefill_lookahead(
+1124-                        request, num_computed_tokens, num_new_tokens
+1125-                    )
+1126-
+1127-                    if num_new_tokens == 0:
+1128-                        # The request cannot be scheduled.
+1129-                        break
+--
+1157-                    reserved_blocks = self._inflight_prefill_reserved_blocks()
+1158-
+1159-                new_blocks = self.kv_cache_manager.allocate_slots(
+1160-                    request,
+1161-                    num_new_tokens,
+1162-                    num_new_computed_tokens=num_new_local_computed_tokens,
+1163-                    new_computed_blocks=new_computed_blocks,
+1164-                    num_lookahead_tokens=effective_lookahead_tokens,
+1165:                    num_external_computed_tokens=num_external_computed_tokens,
+1166-                    delay_cache_blocks=load_kv_async,
+1167-                    num_encoder_tokens=num_encoder_tokens,
+1168-                    full_sequence_must_fit=self.scheduler_reserve_full_isl,
+1169-                    reserved_blocks=reserved_blocks,
+1170-                    has_scheduled_reqs=bool(self.running),
+1171-                )
+1172-
+1173-                if new_blocks is None:
+1174-                    # The request cannot be scheduled.
+1175-
+1176-                    # NOTE: we need to untouch the request from the encode cache
+1177-                    # manager
+1178-                    if request.has_encoder_inputs:
+1179-                        self.encoder_cache_manager.free(request)
+1180-                    break
+1181-
+1182-                # KVTransfer: the connector uses this info to determine
+1183-                # if a load is needed. Note that
+1184-                # This information is used to determine if a load is
+1185-                # needed for this request.
+1186-                if self.connector is not None:
+1187-                    self.connector.update_state_after_alloc(
+1188-                        request,
+1189-                        self.kv_cache_manager.get_blocks(request_id),
+1190:                        num_external_computed_tokens,
+1191-                    )
+1192-                    if (
+1193-                        self.connector_prefix_cache_stats is not None
+1194-                        and connector_prefix_cache_queries != 0
+1195-                    ):
+1196-                        self.connector_prefix_cache_stats.record(
+1197-                            num_tokens=connector_prefix_cache_queries,
+1198-                            num_hits=connector_prefix_cache_hits,
+1199-                            preempted=request.num_preemptions > 0,
+1200-                        )
+1201-
+1202-                # Record at admission so unscheduled lookups are not counted.
+1203-                if did_prefix_cache_lookup:
+1204-                    self.kv_cache_manager.record_prefix_cache_stats(
+1205-                        request, num_new_local_computed_tokens
+1206-                    )
+1207-
+1208-                request = request_queue.pop_request()
+1209-                if load_kv_async:
+1210-                    # If loading async, allocate memory and put request
+1211-                    # into the WAITING_FOR_REMOTE_KV state.
+1212-                    request.status = RequestStatus.WAITING_FOR_REMOTE_KVS
+1213-                    step_skipped_waiting.prepend_request(request)
+1214-                    # Set num_computed_tokens even though KVs are not yet loaded.
+1215-                    # request.num_computed_tokens will not be used anywhere until
+1216-                    # the request finished the KV transfer.
+1217-                    #
+1218-                    # If a transfer error is reported by the connector,
+1219-                    # request.num_computed_tokens will be re-set accordingly in
+1220-                    # _update_requests_with_invalid_blocks.
+1221-                    #
+1222-                    # When the transfer is finished, either successfully or not,
+1223-                    # request.num_computed_tokens will correctly reflect the number
+1224-                    # of computed tokens.
+1225-                    # _update_waiting_for_remote_kv will then cache
+1226-                    # only the successfully loaded tokens.
+1227-                    request.num_computed_tokens = num_computed_tokens
+1228-                    self._inflight_prefills.add(request)
+1229-                    if self.needs_kv_cache_zeroing:
+1230-                        # Skip zeroing of the blocks the async load will
+--
+1234-                                request.request_id,
+1235-                                num_new_local_computed_tokens,
+1236-                                num_computed_tokens,
+1237-                            )
+1238-                        )
+1239-                    continue
+1240-
+1241-                self.running.append(request)
+1242:                if num_external_computed_tokens > 0:
+1243-                    # load_kv_async is False here
+1244-                    has_sync_kv_loads = True
+1245-                if self.log_stats:
+1246-                    request.record_event(
+1247-                        EngineCoreEventType.SCHEDULED, scheduled_timestamp
+1248-                    )
+1249-                if request.status == RequestStatus.WAITING:
+1250-                    scheduled_new_reqs.append(request)
+1251-                elif request.status == RequestStatus.PREEMPTED:
+1252-                    scheduled_resumed_reqs.append(request)
+1253-                else:
+1254-                    raise RuntimeError(f"Invalid request status: {request.status}")
+1255-
+1256-                if self.lora_config and request.lora_request:
+1257-                    scheduled_loras.add(request.lora_request.lora_int_id)
+1258-                req_to_new_blocks[request_id] = self.kv_cache_manager.get_blocks(
+1259-                    request_id
+1260-                )
+1261-                num_scheduled_tokens[request_id] = num_new_tokens
+1262-                token_budget -= num_new_tokens
+1263-                input_budget -= num_new_tokens + draft_slots
+1264-                request.status = RequestStatus.RUNNING
+1265-                request.num_computed_tokens = num_computed_tokens
+1266-                if pad_spec_decode:
+1267-                    assert num_new_tokens == 1 + self.num_spec_tokens
+1268-                    scheduled_spec_decode_tokens[request_id] = [
+1269-                        -1
+1270-                    ] * self.num_spec_tokens
+1271-                # Only track requests that will still be prefilling after this chunk.
+1272-                if num_computed_tokens + num_new_tokens < request.num_tokens:
+1273-                    self._inflight_prefills.add(request)
+1274-                # Encoder-related.
+1275-                if encoder_inputs_to_schedule:
+1276-                    scheduled_encoder_inputs[request_id] = encoder_inputs_to_schedule
+1277-                    # Allocate the encoder cache.
+1278-                    for i in encoder_inputs_to_schedule:
+1279-                        self.encoder_cache_manager.allocate(request, i)

@@ -1,0 +1,101 @@
+865:class CircularBufferSpec(AttentionSpec):
+866-    """One block per request holding the raw keys of the token group that
+867-    is still being compressed.
+868-
+869-    ``block_size`` is the ring capacity. It must exceed the compression ratio
+870-    by the speculative lookahead: a speculative step stores all of its rows,
+871-    drafts included, before acceptance is known, while the next step still
+872-    reads the open group's committed keys from the ring.
+873-    """
+874-
+875-    @property
+876-    def block_table_token_alignment(self) -> int | None:
+877-        return None
+878-
+879-    def max_memory_usage_bytes(self, vllm_config: VllmConfig) -> int:
+880-        # The ring occupies one block per request for its whole lifetime.
+881-        del vllm_config
+882-        return self.page_size_bytes
+883-
+884-    def max_num_blocks_per_req(self, vllm_config: VllmConfig, max_len: int) -> int:
+885-        del vllm_config, max_len
+886-        return 1
+887-
+888-    def is_uniform_with_collection(
+889-        self, kv_cache_specs: dict[str, KVCacheSpec]
+890-    ) -> bool:
+891-        return all(
+892-            isinstance(spec, CircularBufferSpec) for spec in kv_cache_specs.values()
+893-        )
+894-
+895-    @property
+896-    def prefix_cacheable(self) -> bool:
+897-        return False
+898-
+899-    @property
+900-    def uses_slot_mapping(self) -> bool:
+901-        return False
+902-
+903-
+904-@dataclass(frozen=True, kw_only=True)
+905-class SlidingWindowMLASpec(SlidingWindowSpec):
+906-    """Sliding window attention with MLA cache format."""
+907-
+908-    cache_dtype_str: str | None = None
+909-    # DeepseekV4-only: see MLAAttentionSpec.model_version.
+910-    alignment: int | None = None  # Default to None for no padding.
+911-    model_version: str | None = None
+912-
+913-    # MLA stores a single latent vector per state; there is no separate V.
+914-    head_size_v: int = 0
+915-
+916-    def __post_init__(self):
+917-        assert self.model_version in (None, "deepseek_v4"), (
+918-            f"Unsupported model version: {self.model_version}"
+919-        )
+920-        super().__post_init__()
+921-        _apply_alignment_padding(self)
+922-
+923-    @classmethod
+924-    def merge(cls, specs: list[Self]) -> Self:
+925-        assert all(isinstance(spec, SlidingWindowMLASpec) for spec in specs), (
+926-            "All attention layers in the same KV cache group must be "
+927-            "SlidingWindowMLASpec."
+928-        )
+929-        cache_dtype_str_set = set(spec.cache_dtype_str for spec in specs)
+930-        tokens_per_state_set = set(spec.tokens_per_state for spec in specs)
+931-        model_version_set = set(spec.model_version for spec in specs)
+932-        sliding_window_set = set(spec.sliding_window for spec in specs)
+933-        extra_retained_set = set(spec.extra_retained_tokens for spec in specs)
+934-        assert (
+935-            len(cache_dtype_str_set) == 1
+936-            and len(tokens_per_state_set) == 1
+937-            and len(model_version_set) == 1
+938-            and len(sliding_window_set) == 1
+939-            and len(extra_retained_set) == 1
+940-        ), (
+941-            "All attention layers in the same KV cache group must use the same "
+942-            "quantization method, tokens per state, model version, sliding "
+943-            "window size, and retained token count."
+944-        )
+945-        return cls(
+946-            block_size=specs[0].block_size,
+947-            num_kv_heads=specs[0].num_kv_heads,
+948-            head_size=specs[0].head_size,
+949-            dtype=specs[0].dtype,
+950-            page_size_padded=specs[0].page_size_padded,
+951-            num_head_slots=specs[0].num_head_slots,
+952-            state_content_bytes=specs[0].state_content_bytes,
+953-            sliding_window=sliding_window_set.pop(),
+954-            extra_retained_tokens=extra_retained_set.pop(),
+955-            cache_dtype_str=cache_dtype_str_set.pop(),
+956-            tokens_per_state=tokens_per_state_set.pop(),
+957-            model_version=model_version_set.pop(),
+958-        )
+959-
+960-    def is_uniform_with_collection(
+961-        self, kv_cache_specs: dict[str, KVCacheSpec]
+962-    ) -> bool:
+963-        return all(
+964-            isinstance(spec, SlidingWindowMLASpec)
+965-            and spec.sliding_window == self.sliding_window

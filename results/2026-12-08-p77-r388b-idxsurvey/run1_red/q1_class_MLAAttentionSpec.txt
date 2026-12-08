@@ -1,0 +1,101 @@
+646:class MLAAttentionSpec(FullAttentionSpec):
+647-    # TODO(Lucas/Chen): less hacky way to do this
+648-    cache_dtype_str: str | None = None
+649-    # DeepseekV4 only fields. Non-DeepseekV4 MLA models leave these at defaults.
+650-    alignment: int | None = None  # Default to None for no padding.
+651-    model_version: str | None = None
+652-    cache_role: SparseCacheRole = SparseCacheRole.SPARSE
+653-    is_index_group_leader: bool = False
+654-    storage_block_size: int | None = None
+655-    """Token width used to view storage when it differs from the kernel block."""
+656-    # Group capability enabled when any member flattens a non-causal query block
+657-    # into decode rows. Runtime metadata still selects causal vs. non-causal mode.
+658-    non_causal_multi_token_decode: bool = False
+659-    # MLA stores a single latent vector per state; there is no separate V.
+660-    head_size_v: int = 0
+661-
+662-    def __post_init__(self):
+663-        super().__post_init__()
+664-        _apply_alignment_padding(self)
+665-
+666-    @classmethod
+667-    def merge(cls, specs: list[Self]) -> Self:
+668-        assert all(isinstance(spec, MLAAttentionSpec) for spec in specs), (
+669-            "All attention layers in the same KV cache group must be MLAAttentionSpec."
+670-        )
+671-        cache_dtype_str_set = set(spec.cache_dtype_str for spec in specs)
+672-        tokens_per_state_set = set(spec.tokens_per_state for spec in specs)
+673-        model_version_set = set(spec.model_version for spec in specs)
+674-        cache_role_set = {spec.cache_role for spec in specs}
+675-        index_group_leader_set = {spec.is_index_group_leader for spec in specs}
+676-        storage_block_size_set = set(spec.storage_block_size for spec in specs)
+677-        assert (
+678-            len(cache_dtype_str_set) == 1
+679-            and len(tokens_per_state_set) == 1
+680-            and len(model_version_set) == 1
+681-            and len(cache_role_set) == 1
+682-            and len(index_group_leader_set) == 1
+683-            and len(storage_block_size_set) == 1
+684-        ), (
+685-            "All attention layers in the same KV cache group must use the same "
+686-            "quantization method, tokens per state, model version, cache role, "
+687-            "index-sharing role, and storage block size."
+688-        )
+689-        merged_spec = cls(
+690-            block_size=specs[0].block_size,
+691-            num_kv_heads=specs[0].num_kv_heads,
+692-            head_size=specs[0].head_size,
+693-            dtype=specs[0].dtype,
+694-            kv_quant_mode=specs[0].kv_quant_mode,
+695-            page_size_padded=specs[0].page_size_padded,
+696-            num_head_slots=specs[0].num_head_slots,
+697-            state_content_bytes=specs[0].state_content_bytes,
+698-            cache_dtype_str=cache_dtype_str_set.pop(),
+699-            tokens_per_state=tokens_per_state_set.pop(),
+700-            model_version=model_version_set.pop(),
+701-            cache_role=cache_role_set.pop(),
+702-            is_index_group_leader=index_group_leader_set.pop(),
+703-            storage_block_size=storage_block_size_set.pop(),
+704-            non_causal_multi_token_decode=any(
+705-                spec.non_causal_multi_token_decode for spec in specs
+706-            ),
+707-        )
+708-        for spec in specs:
+709-            for f in fields(AttentionSpec):
+710-                assert getattr(spec, f.name) == getattr(merged_spec, f.name), (
+711-                    "All attention layers in the same KV cache group must have "
+712-                    "the same attention spec."
+713-                )
+714-        return merged_spec
+715-
+716-
+717-@dataclass(frozen=True, kw_only=True)
+718-class HiddenStateCacheSpec(MLAAttentionSpec):
+719-    """Marker for hidden-state cache layers used by extract_hidden_states."""
+720-
+721-    pass
+722-
+723-
+724-@dataclass(frozen=True, kw_only=True)
+725-class RSWASpec(FullAttentionSpec):
+726-    """KV cache spec for Reference Sliding Window Attention (R-SWA).
+727-
+728-    Prefill (image + text prompt) tokens are always globally visible.
+729-    Only the last ``rswa_window`` generated tokens are kept in the KV cache;
+730-    gap blocks (between the prefill tail and the current decode window) are
+731-    evicted during each decode step to bound memory at
+732-    O(prefix_blocks + window_blocks).
+733-    """
+734-
+735-    rswa_window: int
+736-
+737-    @classmethod
+738-    def merge(cls, specs: list[RSWASpec]) -> RSWASpec:
+739-        assert all(isinstance(spec, RSWASpec) for spec in specs), (
+740-            "All attention layers in the same KV cache group must be RSWASpec."
+741-        )
+742-        rswa_windows = {spec.rswa_window for spec in specs}
+743-        assert len(rswa_windows) == 1, (
+744-            f"All R-SWA layers must share the same rswa_window, got {rswa_windows}"
+745-        )
+746-        # Delegate common field merging to the parent, then reattach rswa_window.

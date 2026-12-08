@@ -1,0 +1,42 @@
+931-                        # sub-block tail without racing its copy-on-write.
+932-                        partial_tail = num_new_local_computed_tokens % self.block_size
+933-                        block_aligned_local = (
+934-                            num_new_local_computed_tokens - partial_tail
+935-                        )
+936-                        ext_tokens, load_kv_async = (
+937:                            self.connector.get_num_new_matched_tokens(
+938-                                request, block_aligned_local
+939-                            )
+940-                        )
+941-
+942-                        if ext_tokens is None:
+943-                            # The request cannot be scheduled because
+944-                            # the KVConnector couldn't determine
+945-                            # the number of matched tokens.
+946-                            request_queue.pop_request()
+947-                            step_skipped_waiting.prepend_request(request)
+948-                            continue
+949-
+950-                        if partial_tail and ext_tokens > partial_tail:
+951-                            # Remote strictly exceeds the full local hit: drop the
+952-                            # sub-block tail so no CoW is needed, and let the load
+953-                            # cover it. Trim the partial block out of the local
+954-                            # computed blocks so it is not adopted from the cache.
+955-                            new_computed_blocks = (
+956-                                self.kv_cache_manager.truncate_computed_blocks(
+957-                                    new_computed_blocks, block_aligned_local
+958-                                )
+959-                            )
+960-                            num_new_local_computed_tokens = block_aligned_local
+961-                            num_external_computed_tokens = ext_tokens
+962-                        elif partial_tail:
+963-                            # Remote does not exceed the full local hit: keep the
+964-                            # local sub-block tail and load nothing external.
+965-                            num_external_computed_tokens = 0
+966-                            # Nothing to load remotely -> not an async-load step;
+967-                            # clearing avoids the `load_kv_async` assert below.
+968-                            load_kv_async = False
+969-                        else:
+970-                            num_external_computed_tokens = ext_tokens
+971-
+972-                        if hit_diverged and num_external_computed_tokens == 0:

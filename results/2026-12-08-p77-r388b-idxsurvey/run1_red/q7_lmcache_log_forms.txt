@@ -1,0 +1,40 @@
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/ec_engine.py:168:        logger.info("EC put: stored %d bytes for mm_hash=%s", nbytes, mm_hash)
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/nixl_storage_backend.py:1628:            logger.debug(f"Cache hit: {self.hit_counter} vs {self.total_counter}")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/maru_backend.py:400:                logger.debug("[Maru] batch_store %d/%d ok", sum(results), len(results))
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/maru_backend.py:520:        logger.debug("[Maru] batch_retrieve %d/%d hits", hits, len(results))
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/plugins/dax_backend.py:654:                logger.warning("Failed to free DAX retrieve slab: %s", exc)
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_adapter.py:27:        logger.info("Creating Infinistore connector for URL: %s", context.url)
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:99:        logger.info("Using dict-based setup API (new)")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:103:        logger.info(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:360:            logger.info("Mooncake Configuration loaded. config: %s", self.config)
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:365:                logger.info(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:370:            logger.info(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:386:                    logger.info(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:395:                            logger.info(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:400:                            logger.info(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:404:                        logger.warning(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:408:                    logger.info("NUMA mapping unavailable or disabled")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:410:                logger.warning(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:415:            logger.info("Mooncake store setup completed successfully")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:439:        logger.info("MooncakeConnector initialized successfully.")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:452:                    logger.info(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:456:                    logger.warning(f"Buffer registration failed: error={result}")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:469:                logger.info(f"Unregistered buffer: {hex(self.registered_buffer_ptr)}")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:471:                logger.warning(f"Buffer unregistration failed: error={result}")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:539:        logger.debug(f"Using batch_get_into for {len(keys)} keys (zero-copy mode)")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:563:            logger.warning("Batch-get aborted: unable to allocate any buffers.")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:568:            logger.debug(f"Calling batch_get_into with {len(key_strs)} keys")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:572:            logger.debug(f"batch_get_into returned: {bytes_read_list}")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:579:                    logger.warning(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:621:                logger.warning(f"Buffer {i} is None for key {key_strs[i]}")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:664:            logger.warning("Failed to allocate memory during remote receive")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:742:            logger.warning(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:775:            logger.warning(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:810:            logger.warning(
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_connector.py:830:        logger.info("Closed the mooncake store connection")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/mooncakestore_adapter.py:36:        logger.info("Creating Mooncakestore connector")
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:100:            logger.warning("get failed: %s", e)
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:128:        logger.debug("get key: %s done, %s", key_str, memory_obj.get_shape())
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:163:            logger.warning("exception happens in rdma_write_cache_async kv_bytes %s", e)
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:168:        logger.debug("put key: %s, %s", key.to_string(), memory_obj.get_shape())
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:177:        logger.info("Closed the infinistore connection")

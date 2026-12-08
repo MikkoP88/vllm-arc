@@ -1,0 +1,13 @@
+1531-            )
+1532-        return len(kv_cache_precisions) > 1
+1533-
+1534-    @property
+1535:    def needs_kv_cache_zeroing(self) -> bool:
+1536-        """Whether newly allocated KV cache blocks must be zeroed before use.
+1537-
+1538-        Required for Mamba layers, whose state is read before it is fully written
+1539-        (#35219), and for mixed-precision caches, where a block reused across
+1540-        groups can be reinterpreted under a different precision and decode stale
+1541-        bytes to NaN/Inf. Uniform-precision caches skip zeroing.
+1542-        """
+1543-        return self.has_mamba_layers or self.has_mixed_precision_kv_cache

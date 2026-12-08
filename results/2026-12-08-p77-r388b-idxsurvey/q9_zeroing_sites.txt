@@ -1,0 +1,10 @@
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py:336:        self.needs_kv_cache_zeroing = kv_cache_config.needs_kv_cache_zeroing
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py:1229:                    if self.needs_kv_cache_zeroing:
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py:1467:        if not self.needs_kv_cache_zeroing:
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py:2935:                if self.needs_kv_cache_zeroing:
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/single_type_kv_cache_manager.py:81:        needs_kv_cache_zeroing: bool = False,
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/single_type_kv_cache_manager.py:92:            needs_kv_cache_zeroing: Whether worker-side KV cache zeroing needs
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/single_type_kv_cache_manager.py:118:            needs_kv_cache_zeroing
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_coordinator.py:150:                needs_kv_cache_zeroing=self.kv_cache_config.needs_kv_cache_zeroing,
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py:966:        if kv_cache_config.needs_kv_cache_zeroing and hasattr(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/kv_cache_interface.py:1535:    def needs_kv_cache_zeroing(self) -> bool:

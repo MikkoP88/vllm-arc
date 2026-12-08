@@ -1,0 +1,114 @@
+374-        return 0, False
+375-
+376-    # TODO(yifan): this API now only matches the suffix part of the prefix cache. A more
+377-    # general API should scan blocks in both GPU and CPU block pool in a single pass.
+378-    def update_state_after_alloc(
+379-        self,
+380-        request: "Request",
+381-        blocks: "KVCacheBlocks",
+382:        num_external_tokens: int,
+383-    ) -> None:
+384-        req_id = request.request_id
+385-        block_ids_by_group = blocks.get_block_ids()
+386-        num_groups = len(block_ids_by_group)
+387-
+388-        # Store tracking (eager mode only). Register the request;
+389-        # block IDs are accumulated from scheduler_output in
+390-        # _prepare_eager_store_specs via yield_req_data.
+391-        if not self._lazy_mode and req_id not in self._reqs_to_store:
+392-            self._reqs_to_store[req_id] = StoreRequestState(
+393-                request=request,
+394-                block_ids=tuple([] for _ in range(num_groups)),
+395-                num_stored_blocks=[0] * num_groups,
+396-            )
+397-
+398-        # Pop the CPU hit cached by get_num_new_matched_tokens(). The
+399-        # found blocks were pinned there to survive LRU eviction in the window
+400-        # between get_num_new_matched_tokens() and this matching call.
+401-        pending = self._pending_cpu_hits.pop(req_id, None)
+402-
+403:        if num_external_tokens == 0:
+404-            if pending is not None:
+405-                logger.warning(
+406-                    "SimpleCPUOffloadScheduler: update_state_after_alloc "
+407-                    "called for req_id=%s with no external tokens but "
+408-                    "get_num_new_matched_tokens() unexpectedly recorded "
+409-                    "a pending CPU hit; releasing the stale pin.",
+410-                    req_id,
+411-                )
+412-                self._free_pending_cpu_hit(pending)
+413-            return
+414-
+415-        if pending is None:
+416-            logger.warning(
+417-                "SimpleCPUOffloadScheduler: update_state_after_alloc called "
+418:                "for req_id=%s with num_external_tokens=%d but no pending "
+419-                "CPU hit from get_num_new_matched_tokens(); skipping load.",
+420-                req_id,
+421:                num_external_tokens,
+422-            )
+423-            return
+424-
+425-        cpu_hit_blocks_full, _, num_computed_tokens = pending
+426-
+427-        assert num_computed_tokens % self.block_size == 0, (
+428-            "SimpleCPU external loads must start at a scheduler-block boundary"
+429-        )
+430-        # Fine-grained hits are hash-block aligned, not group-block aligned, so
+431-        # the per-group block count below rounds up instead of dividing exactly.
+432-        # Hash alignment is still required: it is what makes the accepted
+433-        # external suffix start on a boundary every group can address.
+434:        assert num_external_tokens % self.hash_block_size == 0, (
+435:            f"num_external_tokens={num_external_tokens} is not aligned to "
+436-            f"hash_block_size={self.hash_block_size}"
+437-        )
+438-
+439-        # The scheduler may have accepted fewer blocks than
+440-        # get_num_new_matched_tokens() reported.
+441-        # (e.g. due to token budget in test_partial_gpu_prefix_plus_cpu_load).
+442:        # Take only the leading N blocks per group matching num_external_tokens;
+443-        # the rest will be released along with the temp pin below.
+444-        cpu_hit_blocks: list[list[KVCacheBlock]] = []
+445-        for g in range(num_groups):
+446-            g_block_size = self.group_block_sizes[g]
+447:            n_take_g = cdiv(num_external_tokens, g_block_size)
+448-            cpu_hit_blocks.append(cpu_hit_blocks_full[g][:n_take_g])
+449-
+450-        gpu_block_ids: list[int] = []
+451-        cpu_block_ids: list[int] = []
+452-        cpu_blocks_to_touch: list[KVCacheBlock] = []
+453-
+454-        for g in range(num_groups):
+455-            cpu_blocks_g = cpu_hit_blocks[g]
+456-            n_ext_g = len(cpu_blocks_g)
+457-            if n_ext_g == 0:
+458-                continue
+459-
+460-            g_block_size = self.group_block_sizes[g]
+461-            gpu_ext_start = num_computed_tokens // g_block_size
+462-            group_gpu_ids = block_ids_by_group[g]
+463-
+464-            for i, cpu_blk in enumerate(cpu_blocks_g):
+465-                # Skip null blocks (e.g. sliding window or mamba padding).
+466-                if cpu_blk.is_null:
+467-                    continue
+468-                gpu_block_ids.append(group_gpu_ids[gpu_ext_start + i])
+469-                cpu_block_ids.append(cpu_blk.block_id)
+470-                cpu_blocks_to_touch.append(cpu_blk)
+471-
+472-        # Touch CPU blocks to prevent eviction during async load.
+473-        self.cpu_block_pool.touch(cpu_blocks_to_touch)
+474-        # Release the temporary pin held since get_num_new_matched_tokens().
+475-        self._free_pending_cpu_hit(pending)
+476-
+477-        # Touch GPU blocks to prevent freeing during async load
+478-        assert self._gpu_block_pool is not None
+479-        self._gpu_block_pool.touch(
+480-            [self._gpu_block_pool.blocks[bid] for bid in gpu_block_ids]
+481-        )
+482-
+483-        assert self._reqs_to_load.get(req_id) is None
+484-        self._reqs_to_load[req_id] = LoadRequestState(
+485-            request=request, transfer_meta=TransferMeta(gpu_block_ids, cpu_block_ids)
+486-        )
+487-

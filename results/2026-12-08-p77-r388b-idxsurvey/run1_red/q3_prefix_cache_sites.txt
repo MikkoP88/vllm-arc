@@ -1,0 +1,121 @@
+225-            )
+226-            if not block:
+227-                return None
+228-            cached_blocks.append(block)
+229-        return cached_blocks
+230-
+231:    def cache_full_blocks(
+232-        self,
+233-        request: Request,
+234-        blocks: list[KVCacheBlock],
+235-        num_cached_blocks: int,
+236-        num_full_blocks: int,
+237-        block_size: int,
+238-        kv_cache_group_id: int,
+239-        block_mask: list[bool] | None = None,
+240-    ) -> None:
+241-        """Cache a list of full blocks for prefix caching.
+242-        This function takes a list of blocks that will have their block hash
+243-        metadata to be updated and cached. Given a request, it updates the
+244-        metadata for each block and caching it in the
+245-        `cached_block_hash_to_block`.
+246-        The block hashes values are computed by the Request object immediately
+247-        when it is created and when new tokens are appended.
+248-
+249-        Args:
+250-            request: The request to cache the blocks.
+251-            blocks: All blocks in the request.
+252-            num_cached_blocks: The number of blocks that are already cached.
+253-            num_full_blocks: The number of blocks that are full and should
+254-                be cached after this function.
+255-            block_size: Number of tokens in each block.
+256-            kv_cache_group_id: The id of the KV cache group.
+257-            block_mask: Optional mask aligned with
+258-                ``blocks[num_cached_blocks:num_full_blocks]``. When provided,
+259-                blocks where the mask is False are skipped (treated like null
+260-                blocks). Used by groups whose ``find_longest_cache_hit`` only
+261-                consults a subset of blocks (e.g. SWA tail-window), so blocks
+262-                that can never serve a hit stay out of the prefix-cache hash
+263-                map.
+264-        """
+265-        if num_cached_blocks >= num_full_blocks:
+266-            return
+267-        new_full_blocks = blocks[num_cached_blocks:num_full_blocks]
+268-        assert block_mask is None or len(block_mask) == len(new_full_blocks)
+269-        block_hashes = resolve_block_hashes(
+270-            request.block_hashes, self.hash_block_size, block_size
+271-        )
+--
+357-        block_size: int,
+358-        kv_cache_group_id: int,
+359-        extra_keys_list: list[tuple[Any, ...] | None],
+360-    ) -> BlockStored:
+361-        """Build a ``BlockStored`` KV event for ``request``.
+362-
+363:        Shared by ``cache_full_blocks`` (newly cached blocks) and
+364-        ``emit_cached_block_events`` (prefix-cache-reused blocks) so both emit
+365-        identical event shapes for downstream consumers.
+366-        """
+367-        return BlockStored(
+368-            block_hashes=block_hashes,
+369-            parent_block_hash=parent_block_hash,
+370-            token_ids=request.all_token_ids[start_token_idx:end_token_idx],
+371-            block_size=block_size,
+372-            lora_id=request.lora_request.adapter_id if request.lora_request else None,
+373-            medium=self.medium,
+374-            lora_name=request.lora_request.name if request.lora_request else None,
+375-            extra_keys=extra_keys_list if extra_keys_list else None,
+376-            group_idx=kv_cache_group_id,
+377-            session_id=request.session_id,
+378-        )
+379-
+380-    def emit_cached_block_events(
+381-        self,
+382-        request: Request,
+383-        num_cached_blocks: int,
+384-        block_size: int,
+385-        kv_cache_group_id: int,
+386-    ) -> None:
+387-        """Generate BlockStored events for blocks reused from prefix cache.
+388-
+389:        Unlike cache_full_blocks(), this does NOT modify block state —
+390-        the blocks are already cached. It only generates events so that
+391-        external consumers (e.g. gateway) can learn about reused blocks.
+392-
+393-        Args:
+394-            request: The request whose prefix cache blocks were reused.
+395-            num_cached_blocks: Number of blocks that were cache hits.
+396-            block_size: Number of tokens per block.
+397-            kv_cache_group_id: The KV cache group ID.
+398-        """
+399-        if not self.enable_kv_cache_events or num_cached_blocks == 0:
+400-            return
+401-
+402-        block_hashes = resolve_block_hashes(
+403-            request.block_hashes, self.hash_block_size, block_size
+404-        )
+405-
+406-        # Collect external hashes and extra_keys for cached blocks.
+407-        cached_hashes: list[ExternalBlockHash] = []
+408-        extra_keys_list: list[tuple[Any, ...] | None] = []
+409-        curr_mm_idx = 0
+410-        for i in range(num_cached_blocks):
+411-            block_start = i * block_size
+412-            block_end = block_start + block_size
+413-            cached_hashes.append(maybe_convert_block_hash(block_hashes[i]))
+414-            extra_keys, curr_mm_idx = generate_block_hash_extra_keys(
+415-                request, block_start, block_end, curr_mm_idx
+416-            )
+417-            extra_keys_list.append(extra_keys)
+418-
+419-        if not cached_hashes:
+420-            return
+421-
+422-        # Prefix-cache hits always form a contiguous prefix starting at block 0,
+423-        # so the first (and thus the whole group's) parent block hash is None.
+424-        parent_block_hash: ExternalBlockHash | None = None
+425-        start_token_idx = 0
+426-        end_token_idx = num_cached_blocks * block_size
+427-
+428-        logger.debug(
+429-            "EmitCachedBlock event: block_size=%d, "

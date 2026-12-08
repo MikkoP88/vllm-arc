@@ -1263,6 +1263,79 @@ compile-lane rungs, then P7.8 (the faces battery), P7.9 cert (the
 WIDENED all-models precondition), P7.10 the docs-currency final
 phase (the LAST phase).
 
+**P7.7 r388b — the P7.7b idx-cache root-issue survey GREEN — THE
+ANSWER: the compressed idx cache MUST join the store/retrieve set**
+(`results/2026-12-08-p77-r388b-idxsurvey/`, 2026-12-08): the read-only
+research leg answering the r388 VERDICT's open question (NO GPU, NO
+serve, W14 untouched; docker-run cat/grep over the pinned p74i wheel,
+zero python execution, the r379 law; the honest two-run record —
+run 1 RED GATE_FAIL=2, both INSTRUMENT-location defects, preserved
+verbatim in `run1_red/` 55 files; run 2 GREEN GATE_FAIL=0). THE
+MECHANISM CHAIN, every link a banked byte: the two idx caches (the
+ring → `CircularBufferSpec`, capacity 8 tokens/block on qwen4, width
+140; the compressed search index → `MLAAttentionSpec`
+`tokens_per_state=4`, width 128 — the r388 five-width set decodes
+fully); `KVCacheSpec.prefix_cacheable` defaults True — the compressed
+rows ARE native prefix-hash participants (only the ring/KpoolTail/
+HiSparse override False; `UniformTypeKVCacheSpecs` delegates
+per-layer) — a native hit hands the SAME block ids back: attn +
+compressed + mamba restored intact; UPSTREAM-INHERITANCE PROVEN —
+the upstream lmcache adapter carries the IDENTICAL wrapper-blind
+walk and the identical attn+mamba-only store set (the fork kit is
+upstream-faithful on both defects; the wheel itself documents the
+class and ships the fix pattern: `is_full_attention_spec()` "a bare
+isinstance check misses groups that carry the wrapper",
+`iter_layer_specs()`); **THE DENSE-LANE VACUITY DISCOVERED** — ZERO
+actual LMC retrievals have EVER fired on ANY lane: every recorded
+"retrieval" line is a config-dump substring collision (cert32 lmc
+`retrieve_before=4 retrieve_after=4`, all 4 config dumps; r30
+identical), and the wheel's preemption law (scheduler :931-972 —
+local hit computed first; remote ≤ local → `num_external_computed_
+tokens = 0`, "loads nothing external") makes same-process re-hits
+structurally unable to fire a load; the store path is real
+(store_lines=168) and the recorded byte-identities prove the NATIVE
+path — the LMC LOAD path is untested on EVERY lane; WHEN A LOAD
+FIRES (external > local): the external region's GPU blocks are
+freshly allocated for EVERY group, the kit fills attn+mamba only,
+and the scheduler EXEMPTS the async-load range from the pool zeroing
+(:1229-1238, positional across all groups) — the region's idx rows
+hold ARBITRARY FREED-BLOCK RESIDUE, UNZEROED: residue scores real
+positive values, can WIN topk slots, the QSA attention gathers VALID
+main-KV rows at WRONGLY-SELECTED positions → silent quality
+corruption — never NaN, never a crash, the exact class the NaN
+gates cannot catch; the ring is safe by construction (prefix_cacheable
+False + the alignment law forces hit boundaries onto compress_ratio
+boundaries — the boundary group starts fresh). THE DERIVED FIX: r389
+the per-layer `(name, spec)` walk (the wheel-shipped pattern,
+plain-spec groups byte-preserved; the compressed MLAAttentionSpec
+classified as a THIRD class — it must NOT join `_attn_layer_names` or
+the p628 gate fires again on the 128-width rows) + r390 the
+store/retrieve-set extension (the compressed caches as the third
+cache class, chunk→row = tokens/4, 1600-token chunk = 400 rows) +
+the kit's fail-loud INFO load-event line (lmcache 0.5.6 has NO
+INFO-level retrieval event) + the four located defects recorded (the
+r249 `gcount 'etriev'` pattern-collision gate — the re-leg gates
+replace it with the load-event form; the r388 KVTC/KVTIB gate
+forms). THE RE-LEG CHURN-CELL GATE (the non-vacuous LMC-only gate —
+the end-to-end telemetry law): pass 1 store, CHURN until the
+probe's blocks evict from the native GPU prefix cache (the LMC CPU
+store survives), pass 2 — local hit 0, external full, the load
+FIRES: the store events, the load-event line, the eviction proof,
+the LMC-served byte-identity vs the native-path record, the
+acceptance windows in the r383 band, hygiene + environ census — the
+champion env posture unchanged. Hygiene: the bank born-CLEAN (a
+pure read-only bank, no host-address classes arise, no redaction
+pass owed; 81 SUMS members all OK), both as-run tools banked
+byte-exact (md5 `dcfe7385`/`944e772a`), the two tarballs md5-verified
+both sides in SEPARATE ssh calls, W14 untouched throughout.
+NEXT: the r389 classification repair + the r390 store-set extension
+(the fork kit, both against the banked wheel bytes), then the re-leg
+on a NEW image build (the improvement-convergence law) with the
+churn-cell gate, then the multimodal + compile-lane rungs, then
+P7.8 (the faces battery), P7.9 cert (the WIDENED all-models
+precondition), P7.10 the docs-currency final phase (the LAST
+phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

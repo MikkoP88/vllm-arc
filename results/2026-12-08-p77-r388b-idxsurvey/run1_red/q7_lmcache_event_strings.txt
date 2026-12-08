@@ -1,0 +1,8 @@
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/local_disk_backend.py:604:            "lookup_id: %s; Prefetching %s keys from disk.", lookup_id, len(keys)
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/local_disk_backend.py:644:            logger.debug("Prefetching %s from disk.", key)
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/storage_manager.py:502:                        "Storing %s objects from %s to LocalCPUBackend",
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/internal_api_server/vllm/cache_api.py:491:            "Storing %d tokens with slot_mapping on device %s",
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/internal_api_server/vllm/cache_api.py:551:            "Retrieving %d tokens with slot_mapping on device %s",
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/multiprocess/http_apis/dependencies.py:6:in the server lifespan (after the engine is initialized). Retrieving it is the
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/vllm_v1_adapter.py:1952:                    "Storing KV cache for %d out of %d tokens "
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/vllm_v1_adapter.py:2278:                "Storing KV cache for %d out of %d tokens "

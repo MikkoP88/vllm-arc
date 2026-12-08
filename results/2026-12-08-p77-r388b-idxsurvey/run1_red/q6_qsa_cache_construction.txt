@@ -1,0 +1,56 @@
+122-            self.index_head_dim,
+123-            eps=float(getattr(config, "rms_norm_eps", 1e-6)),
+124-        )
+125-
+126-        cache_config = vllm_config.cache_config
+127-        cache_prefix = f"{prefix}." if prefix else ""
+128:        self.raw_key_cache = QSAKeyStateCache(
+129-            head_size=self.index_head_dim,
+130-            dtype=torch.bfloat16,
+131-            cache_rope_positions=vllm_config.model_config.uses_mrope,
+132-            prefix=f"{cache_prefix}raw_key_cache",
+133-            cache_config=cache_config,
+134-            compress_ratio=self.compress_ratio,
+135-            vllm_config=vllm_config,
+136-        )
+137:        self.compressed_key_cache = QSACompressedKeyCache(
+138-            head_size=self.index_head_dim,
+139-            dtype=torch.bfloat16,
+140-            compress_ratio=self.compress_ratio,
+141-            prefix=f"{cache_prefix}compressed_key_cache",
+142-            cache_config=cache_config,
+143-            vllm_config=vllm_config,
+144-        )
+145-
+146-    @property
+147-    def output_width(self) -> int:
+148-        return self.token_topk + self.compress_ratio - 1
+149-
+150-    def project_qk(
+151-        self,
+152-        hidden_states: torch.Tensor,
+153-        positions: torch.Tensor,
+154-    ) -> tuple[torch.Tensor, torch.Tensor]:
+155-        """Project replicated Q/K, normalize+rotate Q, and preserve raw K."""
+156-
+157-        qk, _ = self.index_qk_proj(hidden_states)
+158-        q_raw, token_k = qk.split(
+159-            (
+160-                self.index_n_heads * self.index_head_dim,
+161-                self.index_kv_heads * self.index_head_dim,
+162-            ),
+163-            dim=-1,
+164-        )
+165-        q = q_raw.reshape(-1, self.index_n_heads, self.index_head_dim)
+166-        q = apply_qsa_rmsnorm(
+167-            self.q_layernorm,
+168-            q.reshape(-1, self.index_head_dim),
+169-        ).reshape_as(q)
+170-        q = apply_qsa_rope(self.rotary_emb, positions, q)
+171-        return q, token_k.reshape(-1, 1, self.index_head_dim)
+172-
+173-    def normalize_compressed_keys(
+174-        self,
+175-        compressed_keys: torch.Tensor,
+176-        first_rope_positions: torch.Tensor,
+177-    ) -> torch.Tensor:

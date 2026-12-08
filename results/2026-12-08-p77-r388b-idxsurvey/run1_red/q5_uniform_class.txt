@@ -1,0 +1,131 @@
+1185:class UniformTypeKVCacheSpecs(KVCacheSpec):
+1186-    """
+1187-    A KV cache spec for multiple layers with the same type of attention. Here,
+1188-    same types means always need the same number of token slots. For example,
+1189-    sliding window attentions with different window sizes are not the same type
+1190-    and should not be merged into one UniformTypeKVCacheSpecs.
+1191-    """
+1192-
+1193-    kv_cache_specs: dict[str, KVCacheSpec]
+1194-
+1195-    @property
+1196-    def prefix_cacheable(self) -> bool:
+1197-        return all(spec.prefix_cacheable for spec in self.kv_cache_specs.values())
+1198-
+1199-    @property
+1200-    def first_spec(self) -> KVCacheSpec:
+1201-        """Return the first spec in the group."""
+1202-        return next(iter(self.kv_cache_specs.values()))
+1203-
+1204-    @property
+1205-    def page_size_bytes(self) -> int:
+1206-        return sum(spec.page_size_bytes for spec in self.kv_cache_specs.values())
+1207-
+1208-    @property
+1209-    def block_table_token_alignment(self) -> int | None:
+1210-        return self.first_spec.block_table_token_alignment
+1211-
+1212-    def max_memory_usage_bytes(self, vllm_config: VllmConfig) -> int:
+1213-        max_num_pages = max(
+1214-            cdiv(spec.max_memory_usage_bytes(vllm_config), spec.page_size_bytes)
+1215-            for spec in self.kv_cache_specs.values()
+1216-        )
+1217-        return max_num_pages * self.page_size_bytes
+1218-
+1219-    def max_num_blocks_per_req(self, vllm_config: VllmConfig, max_len: int) -> int:
+1220-        # Metadata builders are constructed from the per-layer spec, so the base
+1221-        # cdiv(max_len, block_size) would drop its DCP sharding and size the
+1222-        # block table wider than those builders expect.
+1223-        widths = {
+1224-            spec.max_num_blocks_per_req(vllm_config, max_len)
+1225-            for spec in self.kv_cache_specs.values()
+1226-        }
+1227-        assert len(widths) == 1, (
+1228-            "All layers in the same KV cache group must need the same number "
+1229-            f"of block table entries, got {sorted(widths)}."
+1230-        )
+1231-        return next(iter(widths))
+1232-
+1233-    @classmethod
+1234-    def is_uniform_type(cls, kv_cache_specs: dict[str, KVCacheSpec]) -> bool:
+1235-        """
+1236-        Whether all layers have the same type of KV cache spec.
+1237-
+1238-        Uses the registry to determine grouping base classes, so custom specs
+1239-        that inherit from FullAttentionSpec are treated as full attention.
+1240-        """
+1241-        block_sizes = set(spec.block_size for spec in kv_cache_specs.values())
+1242-        if len(block_sizes) > 1:
+1243-            # Different block sizes, not uniform.
+1244-            return False
+1245-        first_spec = next(iter(kv_cache_specs.values()))
+1246-        return first_spec.is_uniform_with_collection(kv_cache_specs)
+1247-
+1248-    @classmethod
+1249-    def from_specs(cls, kv_cache_specs: dict[str, KVCacheSpec]) -> Self | None:
+1250-        """
+1251-        Return a SameTypeKVCacheSpecs object if all layers have the same type
+1252-        of KV cache spec. Return None if not.
+1253-        """
+1254-        if cls.is_uniform_type(kv_cache_specs):
+1255-            block_size = next(iter(kv_cache_specs.values())).block_size
+1256-            return cls(block_size=block_size, kv_cache_specs=kv_cache_specs)
+1257-        else:
+1258-            return None
+1259-
+1260-    def get_max_layers_per_page_size(self) -> int:
+1261-        """Max number of layers sharing a page size. For a balanced bucket
+1262-        this equals the number of repetitions of the layer pattern."""
+1263-        return Counter(
+1264-            spec.page_size_bytes for spec in self.kv_cache_specs.values()
+1265-        ).most_common(1)[0][1]
+1266-
+1267-    def max_memory_usage_pages(self, vllm_config: VllmConfig) -> int:
+1268-        return max(
+1269-            cdiv(spec.max_memory_usage_bytes(vllm_config), spec.page_size_bytes)
+1270-            for spec in self.kv_cache_specs.values()
+1271-        )
+1272-
+1273-    @property
+1274-    def uses_slot_mapping(self) -> bool:
+1275-        return self.first_spec.uses_slot_mapping
+1276-
+1277-
+1278-def iter_layer_specs(kv_cache_spec: KVCacheSpec) -> Collection[KVCacheSpec]:
+1279-    """The per-layer specs a KV cache group spec covers.
+1280-
+1281-    ``UniformTypeKVCacheSpecs`` groups keep one spec per layer; every other
+1282-    spec describes its group on its own. Returns the layer specs either way so
+1283-    callers do not have to special-case the wrapper.
+1284-    """
+1285-    if isinstance(kv_cache_spec, UniformTypeKVCacheSpecs):
+1286-        return kv_cache_spec.kv_cache_specs.values()
+1287-    return (kv_cache_spec,)
+1288-
+1289-
+1290-def is_full_attention_spec(kv_cache_spec: KVCacheSpec) -> bool:
+1291-    """Whether a KV cache group spec is (or wraps) full attention.
+1292-
+1293-    ``UniformTypeKVCacheSpecs`` is not itself a ``FullAttentionSpec``, so a bare
+1294-    isinstance check misses groups that carry the wrapper -- DeepSeek-V4's MLA
+1295-    layers, or any model taking the ``UniformTypeKVCacheSpecs.from_specs`` path.
+1296-
+1297-    Every layer must be full attention: a group holding a recycling
+1298-    (sliding-window) layer has no stable slot layout, so callers that key data
+1299-    by slot cannot use it.
+1300-    """
+1301-    layer_specs = iter_layer_specs(kv_cache_spec)
+1302-    return len(layer_specs) > 0 and all(
+1303-        isinstance(spec, FullAttentionSpec) for spec in layer_specs
+1304-    )
+1305-
+1306-
+1307-def get_kv_cache_spec_kind(kv_cache_spec: KVCacheSpec) -> KVCacheSpecKind:
+1308-    if isinstance(kv_cache_spec, UniformTypeKVCacheSpecs):
+1309-        inner_kinds = {
+1310-            get_kv_cache_spec_kind(spec)
+1311-            for spec in kv_cache_spec.kv_cache_specs.values()
+1312-        }
+1313-        if len(inner_kinds) == 1:
+1314-            return next(iter(inner_kinds))
+1315-        # A group is only formed when all members share one registered

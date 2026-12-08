@@ -1,0 +1,41 @@
+1273-    @property
+1274-    def uses_slot_mapping(self) -> bool:
+1275-        return self.first_spec.uses_slot_mapping
+1276-
+1277-
+1278:def iter_layer_specs(kv_cache_spec: KVCacheSpec) -> Collection[KVCacheSpec]:
+1279-    """The per-layer specs a KV cache group spec covers.
+1280-
+1281-    ``UniformTypeKVCacheSpecs`` groups keep one spec per layer; every other
+1282-    spec describes its group on its own. Returns the layer specs either way so
+1283-    callers do not have to special-case the wrapper.
+1284-    """
+1285-    if isinstance(kv_cache_spec, UniformTypeKVCacheSpecs):
+1286-        return kv_cache_spec.kv_cache_specs.values()
+1287-    return (kv_cache_spec,)
+1288-
+1289-
+1290-def is_full_attention_spec(kv_cache_spec: KVCacheSpec) -> bool:
+1291-    """Whether a KV cache group spec is (or wraps) full attention.
+1292-
+1293-    ``UniformTypeKVCacheSpecs`` is not itself a ``FullAttentionSpec``, so a bare
+1294-    isinstance check misses groups that carry the wrapper -- DeepSeek-V4's MLA
+1295-    layers, or any model taking the ``UniformTypeKVCacheSpecs.from_specs`` path.
+1296-
+1297-    Every layer must be full attention: a group holding a recycling
+1298-    (sliding-window) layer has no stable slot layout, so callers that key data
+1299-    by slot cannot use it.
+1300-    """
+1301-    layer_specs = iter_layer_specs(kv_cache_spec)
+1302-    return len(layer_specs) > 0 and all(
+1303-        isinstance(spec, FullAttentionSpec) for spec in layer_specs
+1304-    )
+1305-
+1306-
+1307-def get_kv_cache_spec_kind(kv_cache_spec: KVCacheSpec) -> KVCacheSpecKind:
+1308-    if isinstance(kv_cache_spec, UniformTypeKVCacheSpecs):
+1309-        inner_kinds = {
+1310-            get_kv_cache_spec_kind(spec)
+1311-            for spec in kv_cache_spec.kv_cache_specs.values()
+1312-        }
+1313-        if len(inner_kinds) == 1:
