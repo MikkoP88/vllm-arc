@@ -1646,6 +1646,84 @@ faces battery), P7.9 cert (the WIDENED all-models precondition —
 the gemma LMC lane joins the set once green), P7.10 the
 docs-currency final phase (the LAST phase).
 
+**P7.7 r397 — the p74k CONVERGED image build GREEN: the validation
+image carrying ALL the landed LMC fixes** (`results/2026-12-09-
+p77-r397-p74k-build/`, 2026-12-09): `vllm-arc:v0.30.0-b70-p74k` =
+p74j + the 1-file lmcint kit overlay of the 3d367f82 content commit
+(PR #379 — the r393 itemsize fix + the r396 per-attention-group
+fix, the ONLY vllm_gaudi bytes that differ from the p74j content
+commit 12c3fd7c), installed kit md5 `df6127f9fc6c9fea6673ed98b0c
+dbf9c` (4995 lines, +724/-64 vs the p74j kit), manifest
+`p74k_fork_sha=3d367f82` / `p74k_built_by=r397` / parent p74j
+`12c3fd7c` / grandparent p74i `62e9c60c` / great-grandparent p74g
+`7c6bdf08` — a re-leg on p74j would die at the same register
+defect the r392 leg already located (p74j carries r389+r390 only),
+the improvement-convergence law satisfied. **THE SHIP**: the 1-file
+delta law proven on the committed bytes (the vllm_gaudi delta
+p74j→3d367f82 names EXACTLY the kit adapter; the 8 inherited kit
+files gated byte-unchanged); the 58-form needle set (the r363b law
+— the r389 walk + the r390 third-cache-class + the r393 itemsize +
+the 38 r396 per-attention-group anchors, each at its expected
+count) with the stale-kit discrimination (the 3 p74j-era forms
+GONE — the one-line load-event instrument now split+extended to
+`extras=`, the dtype `element_size()` calls; the 2 TENSOR calls
+stay BY DESIGN); the needle derivation PROVEN against BOTH kit
+generations pre-ship (58/58 — the set discriminates the
+generations by construction); the serve vehicle VERIFIED IN PLACE
+(the r386 build `c02fa7a2`, never re-shipped); tarball + sidecar +
+build runner md5-verified in SEPARATE ssh calls. **THE HONEST
+TWO-RUN BUILD**: attempt 1 RED at the in-image assert's OWN
+namespace defect — `assert "_arc_attn_pool_view" in funcs` checked
+the MODULE namespace, the symbol is a METHOD of
+`LMCacheConnectorV1Impl` (kit :2540) — with the first THREE
+sections already GREEN (BYTES/INHERITED/KIT_FORM on the INSTALLED
+bytes; the kit was never in question, the defect was in the
+generated gate); located→fixed→proven BEFORE the relaunch (the AST
+census re-pointed at the impl class body, the import-smoke hasattr
+re-pointed at the class, the extracted assert's sections 1-5
+DRY-RUN locally against the real kit bytes — GREEN; an AST-parse of
+an embedded assert proves SYNTAX, never NAMESPACE), the excerpt
+banked at `attempt1_red/` (the relaunch's `>` clobbered the full
+attempt-1 log — the r391 launch form, the multi-attempt story told
+in the VERDICT, the FINAL log banked); attempt 2 GREEN
+end-to-end (the corrected runner md5 `72c8021a` re-shipped
+md5-verified). **THE GREEN BUILD**: all TEN in-image markers on the
+image's OWN installed bytes — BYTES / INHERITED / KIT_FORM (the 58
+forms + the 3 stale forms GONE — the stale-image refusal) / AST
+(the connector's 8 methods, the module-level engine builders, the
+`_arc_attn_pool_view` METHOD on the impl class, the walk isinstance
+LINE order in BOTH arms — wrapper FIRST, MLA before Full/Sliding,
+the subclass trap) / PYCOMPILE / ITEMSIZE (the r393 law re-proven
+on THIS image: `torch.uint8.itemsize == 1` not callable, fp8_e4m3fn
+=1, bfloat16=2) / REGISTRATION (the 4 qwen4 lazy paths) / ADAPTER
+(qwen4_moe in _CONFIG_REGISTRY) / IMPORT (the ENGINE path,
+src-override finder first) / IDXDTYPE (the r372 resolver) — then
+`R397_DONE 2026-12-08T22:37:22Z`; WORKING CANDIDATE, not a
+certificate (law 11). Hygiene: the build log born-CLEAN (zero
+rig-address/credential hits, no redaction pass owed; no container
+stopped or started, W14 health 200 before and after), the as-run
+tool pair banked byte-exact, the tool-pair consistency gate GREEN
+(the needle set IDENTICAL in all three places — ship bash, build
+preflight, in-image FORMS, 55 positive + 3 GONE). NEXT: the r394
+qwen4 re-leg on THIS image — the runner (the r392 form + the p74k
+pins) + the four re-derived census forms (11/31/11) + the
+`${STORES1:-NA}` guard + THE CHURN-CELL GATE (pass 1 store → CHURN
+until native-GPU-prefix eviction → pass 2 local hit 0, external
+full, THE LOAD FIRES — the first actual LMC retrieval on any lane)
++ the NEW mixed-source arm (local hit at depth X + a deeper
+external tail, MTP-enabled retrieve the sharpest probe,
+completion_tokens == max_tokens the salad discriminator) + the LCM
+assertion + the acceptance windows in the r383 band (the r384
+determinism law) on the champion env posture unchanged (the
+r370-established fp8 main-KV + the r372-established fp8 idx + the
+PLE 15 GiB tier + mamba align + the r386 graph posture), then the
+dense qwen3.8 churn-cell load proof, then the NEW gemma LMC leg
+(first-ever ARC_LMC=1 boot under the fixed kit + the gemma skin
+law), then the multimodal + compile-lane rungs, P7.8 (the faces
+battery), P7.9 cert (the WIDENED all-models precondition — the
+gemma LMC lane joins the set once green), P7.10 the docs-currency
+final phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
