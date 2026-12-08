@@ -1,0 +1,8 @@
+576:class QSAForwardMetadata(AttentionMetadata):
+599:class QSAMetadataBuilder(AttentionMetadataBuilder[QSAForwardMetadata]):
+602:    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.UNIFORM_BATCH
+727:class QSAStateBackend(AttentionBackend):
+741:        return "QWEN4_EXP_EXP_QSA_STATE"
+759:class _QSAStateCache(nn.Module, AttentionLayerBase):
+811:class QSAKeyStateCache(_QSAStateCache):
+862:class QSACompressedKeyCache(_QSAStateCache):

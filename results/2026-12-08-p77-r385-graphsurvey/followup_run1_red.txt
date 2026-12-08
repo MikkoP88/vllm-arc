@@ -1,0 +1,18 @@
+R385B_RUN1_RED (2026-12-08T11:27:56Z, GATE_FAIL=1):
+  R385B_CUDAGRAPH_UTILS_MISSING -- the [ -gt 100 ] instrument threshold
+  tripped on a SUCCESSFUL 71-line capture: the pinned wheel's
+  autoregressive/cudagraph_utils.py is a THIN SUBCLASS
+  (SpeculatorCudaGraphManager(CudaGraphManager) -- capture() builds fresh
+  dummy inputs per warmup/capture pass via prepare_inputs_to_capture,
+  then super().capture(); the parent class in
+  vllm/v1/worker/gpu/cudagraph_utils.py holds the machinery:
+  use_breakable_cg, run_fullgraph, captured_token_counts, the mode
+  branches). Every run-1 capture banked verbatim:
+    caller_grep.txt (6 sites: model_runner.py:742 the init_cudagraph_manager
+      CALLER + :1045 speculator.capture() + the 4 other speculator
+      definitions), caller_file.txt (model_runner.py 2345 lines),
+    cudagraph_utils.txt (71 lines, the subclass),
+    config_compilation.txt (1599 lines, CUDAGraphMode :53,
+      FULL_DECODE_ONLY=(FULL,NONE) :62, decode_mode() :65).
+  The gates after the threshold never ran (honest cascade). Run 2 = the
+  corrected instrument + the parent capture.

@@ -936,6 +936,99 @@ NEXT: the spec+graph lane (the :635-639 draft-cache-hash factor + the
 r24 compile law: compile kills acceptance — the fixed-residue capture
 point), then P7.7b LMCache interop.
 
+**P7.7 r385 — the spec+graph lane pre-leg survey GREEN: THE
+P7.7 SPEC+GRAPH SERVE-LEG DESIGN DERIVED from recorded values**
+(`results/2026-12-08-p77-r385-graphsurvey/`, 2026-12-08): a pure
+read-only research leg — NO GPU, NO serve, W14 untouched (the
+r382 survey class; docker-run cat/grep over the pinned p74i wheel,
+zero python execution, the r379 law) — the honest four-run
+instrument record (run A the main survey GREEN 11:18:04Z with
+R385_FALLBACK_SITE_OK + R385_SUPPORTFLAG_READ_OK +
+R385_W13B_SYMBOLS_OK; follow-up run 1 RED 11:27:56Z on its OWN
+instrument — the `[ -gt 100 ]` threshold tripped on a SUCCESSFUL
+71-line capture: the wheel's autoregressive/cudagraph_utils.py is a
+THIN SUBCLASS whose parent `CudaGraphManager`
+(v1/worker/gpu/cudagraph_utils.py, 1026 lines) holds the machinery;
+every capture banked verbatim, the honest cascade preserved in
+followup_run1_red.txt; run 2 GREEN 14:47:10Z with the parent captured
++ the run-1 gates re-run honest; the cg-support probe GREEN
+14:48:45Z). **THE FUSED-PATH LAW** (speculator.py :101-126, the
+1006-line capture): standard MTP (advance_draft_positions=True)
+requires EVERY attn group's builder
+`supports_draft_decode_metadata_update` — any missing → the
+:120 fallback (the r383-banked warning) + per-step host metadata
+rebuild (the W13a v2 finding's ~81% draft share); the fused loop
+(:605-645) builds metadata ONCE then per-step
+`attn_group.update_draft_decode_metadata(attn_metadata)` INSIDE one
+captured FULL graph — the wheel's own reference pattern banked at
+triton_attn.py:102 ("step-dependent fields reference persistent
+input buffers directly"). **THE CELL-C LAW** (model_runner.py :1001/
+:1009/:1045, the 2345-line capture): `capture_decoder =
+self.cudagraph_manager.needs_capture()` — the target's mode NONE →
+the capture block returns 0 early → `speculator.capture()` NEVER
+RUNS: target graphs off = speculator graphs nonexistent; the
+posture is all-or-nothing through `VLLM_XPU_ENABLE_XPU_GRAPH`.
+**THE LOAD-BEARING cg-support ANSWER** (the b3 probe): the qwen4
+composite min = `AttentionCGSupport.UNIFORM_BATCH` (the enum's own
+spec-decode class — "decodes are 1 + num_speculative_tokens") —
+QSAMetadataBuilder :602 declares it, TritonAttentionMetadataBuilder
+declares ALWAYS + the update flag (:101-102), gdn_attn :84 +
+mamba_attn :93 UNIFORM_BATCH; the r383 warning named exactly ONE
+unsupported backend (QWEN4_EXP_EXP_QSA_STATE, the QSAMetadataBuilder
+group) → **IEXP_W13B=1 empties the unsupported set → the fused path
+engages**; `resolve_cudagraph_mode_and_sizes` (compilation.py
+:1382-) does NOT downgrade FULL_DECODE_ONLY at UNIFORM_BATCH (the
+r383 leg never exercised the resolution — the env flag off → mode
+None → the :1397 early-return; the spec+graph cell resolves it
+first, the recorded expectation: FULL_DECODE_ONLY SURVIVES). The XPU
+"experimental ... single-GPU execution" line (:309) is a WARNING
+ONLY, never a gate — the TP2 proof is the dense lane's banked r26
+record (mode_in=FULL_DECODE_ONLY at TP2, 27 decode sizes captured,
+pos1 0.9122 GREEN; the fused decode replay 9.99 ms for steps 1-3 in
+ONE graph). The enum semantics:
+`CUDAGraphMode.FULL_DECODE_ONLY = (FULL, NONE)` — decode FULL,
+prefill NONE (the target prefill stays eager, the r364-lawful
+posture); `use_breakable_cg` False on this posture. **The derived
+design**: ZERO fork edits (the in-tree IEXP_W13B vehicle —
+draft_quant.py `_install_fused_draft()` patches QSAMetadataBuilder:
+the flag + the per-metadata relaunch closure + the armed banner; the
+arm INDEPENDENT of the r384-closed W13 draft-quant, its own
+`if _W13B:` branch); the r383-class serve-script delta (an env-gated
+`--compilation-config '{"mode":"none","cudagraph_mode":
+"FULL_DECODE_ONLY","cudagraph_capture_sizes":[...the r26 107-size
+ladder...]}'` + `VLLM_XPU_ENABLE_XPU_GRAPH=1` — the r372 champion
+build has NO --compilation-config; `mode` stays `none`, the r24/p32
+compile law NOT reopened: capture-replay changes no kernels); the
+cell posture = the champion env (the r370-established fp8 main-KV +
+the r372-established fp8 idx) + the r383 spec flags (ARC_SPEC=3 +
+ARC_SPEC_INDEX_SHARE=1) + IEXP_W13B=1 + the graph flag; cell B = the
+r383 spec posture VERBATIM (the A/B axis isolates the graph cost +
+the fused-vs-fallback draft cost). SEVEN capture points named
+BEFORE the leg (the telemetry law): (1) the ArcXpuPlatform posture
+line FULL_DECODE_ONLY + flag True (the resolution-survived proof);
+(2) the W13b armed banner x2 TP ranks; (3) "Capturing model for
+speculator..." + the two capture progress bars + the captured-sizes
+census (the p33 probe class); (4) the :120 fallback warning ABSENT —
+its absence IS the gate (its presence = the W13B arm failed = RED);
+(5) the acceptance windows in the r383 band (mean 2.45-2.67, pos1
+0.818-0.884; the r384 determinism law: single-run A/Bs suffice; a
+drop = the wrong-logits family = RED); (6) THE r384-named
+FIXED-RESIDUE SPLIT re-attributed against the NEW graph-pool
+consumer (the 0.63 GiB unattributed residue vs the pools + 107 sizes
+× target/speculator captures); (7) THE r384-named TIMED FACE
+(acceptance→wall-clock, the P7.8 battery member — the fused graph's
+step-wall A/B vs the r383 fallback posture). Hygiene: the bank
+born-CLEAN (52 wheel-source captures + the four as-run tools, all
+.err sides EMPTY, no serve logs — the host-address classes cannot
+arise; leak_sweep clean at bank time tracked+untracked+staged); the
+tarball md5s verified both sides in SEPARATE ssh calls (the final
+3b831a72f008e1ba42b50074f55f4139, 52 files); W14 untouched
+throughout, health-200 at close-out.
+NEXT: the r386 spec+graph SERVE leg — the derived posture on the
+UNCHANGED p74i image (the r383-class serve-script delta: backup +
+md5 + bash -n + the default-identical proof), the boot + the seven
+capture points, then P7.7b LMCache interop.
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

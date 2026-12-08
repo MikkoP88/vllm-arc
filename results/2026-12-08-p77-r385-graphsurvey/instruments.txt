@@ -1,0 +1,51 @@
+# instruments — r385 (the P7.7 spec+graph lane pre-leg survey)
+
+## The as-run tools (banked byte-exact, the r380 convention)
+
+- r385_graph_survey_run.sh — md5 0709c01609514ee904acfeada59d88dd (the main
+  survey: T0 locate + T1 captures + the instrument gates). Run A GREEN
+  2026-12-08T11:18:04Z: R385_FALLBACK_SITE_OK + R385_SUPPORTFLAG_READ_OK +
+  R385_W13B_SYMBOLS_OK + R385_SURVEY_DONE (the run-A stdout lives in the
+  session transcript; the markers re-derive from the banked bytes — the
+  gates grep the captures, non-vacuous by construction).
+- r385b_graph_survey_followup.sh — md5 d6fc3fb852e863d09ea389aac8fad545
+  (the follow-up: the caller census + the subclass + the enum). Run B1 RED
+  2026-12-08T11:27:56Z on its own [ -gt 100 ] threshold (the 71-line thin
+  subclass) — the honest cascade preserved verbatim in
+  followup_run1_red.txt + followup_run.log; every capture SUCCEEDED.
+- r385b2_parent_capture.sh — md5 5d6ba977c77cd1a8ea17a24b8efce729 (the
+  corrected instrument: the PARENT CudaGraphManager + the caller regions +
+  the enum region + the honest re-run of the B1 gates). Run B2 GREEN
+  2026-12-08T14:47:10Z: R385B2_PARENT_CLASS_OK + R385B2_BREAKABLE_OK +
+  R385B2_RUNFULLGRAPH_OK + R385B2_RUN1_CAPTURES_OK + R385B2_DECODE_MODE_OK +
+  R385B2_ENUM_TUPLE_OK + R385B2_CALLER_SITE_OK + R385B2_FOLLOWUP2_DONE.
+- r385b3_cgsupport_probe.sh — md5 0a2a4ea1896fa2bc3a16c19326911ad7 (the
+  cg-support declaration surface: the attn_cg_support builder + the QSA
+  state sites). Run C GREEN 2026-12-08T14:48:45Z:
+  R385B3_SURVEY_INSTRUMENTS_OK + R385B3_FOLLOWUP3_DONE.
+
+## The bank tarballs (rig homes, the >=100 MB law does not bite: 52 files, ~1 MB)
+
+- /root/build/p77_r385_graphsurvey/ — the live bank (52 files)
+- /root/build/p77_r385_graphsurvey.tgz — md5 1c4f595871fa810a0bb4df1f8927a238 (run A state)
+- /root/build/p77_r385_graphsurvey_v2.tgz — md5 10b86a9081513b73a45e4771605fd4e4
+- /root/build/p77_r385_graphsurvey_final.tgz — md5 3b831a72f008e1ba42b50074f55f4139
+  (the FINAL 52-file state; pulled + md5-verified both sides in SEPARATE
+  ssh calls; extracted locally with --force-local — the MSYS tar C:-host trap)
+
+## The verification greps run at read time (recorded in VERDICT.md)
+
+The QSA support declaration (:602) + the TritonAttn pair (:101-102) + the
+gdn/mamba UNIFORM_BATCH declarations + the base :591 default + the enum
+:564-572 + the resolver :1382- — captured via one-off docker-run reads
+appended to the session record; the T1/b2/b3 captures carry the load-bearing
+files whole (speculator.txt, cudagraph_utils_parent.txt, qsa_cache.txt,
+config_compilation.txt, caller_file.txt).
+
+## Gate posture at bank time
+
+- Born-CLEAN class: cat/grep captures of wheel source — zero serve logs, the
+  host-address classes cannot arise; leak_sweep clean at bank time
+  (tracked+untracked+staged).
+- bash -n on all four as-run tools: PASS. CR-byte scan: NONE.
+- No containers touched; W14 radiance-test healthy before + at close-out.
