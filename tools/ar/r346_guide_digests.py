@@ -332,6 +332,7 @@ FROZEN_BLOCKS = {
         ('prose', '**P7.7 r388 — the P7.7b LMCache serve leg run 1 ', '32f86d9de330c37e59d29184c4ce838f93cfb19b5f50006edeb378770d0737bd', 87),
         ('prose', '**P7.7 r388b — the P7.7b idx-cache root-issue su', 'a9f5ccb800469b819bc66c308e682a8db168f6ac03bbf8209a0d76eeed9be444', 72),
         ('prose', '**P7.7 r389+r390 — the P7.7b KIT REPAIR WRITTEN ', '99dfe719bbdba77efd0f0ea57eb532f3004f4d767f6f92099e01a17d236bca6d', 83),
+        ('prose', '**P7.7 r391+r392+r393 — the P7.7b re-leg: the re', 'f3b75870a24d8481072c8a807e9d7896ffc119f6511ca74c231566f08bc1ea29', 54),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [

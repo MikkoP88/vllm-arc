@@ -1,0 +1,12 @@
+== LMC RE-LEG A/B (cell A: +ARC_LMC=1 on the REPAIRED kit vs cell B: the r386 cell-A posture verbatim), 3 prompts ==
+0a1,3
+> PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+> PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+> PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+COMPARE: DIVERGED (the LMC-on vs LMC-off divergence record; identity is never a gate; the P7.8 faces measure quality)
+kv_tokens cellA(LMC)=316888 cellB(LMC-off)=323205
+ab_pool_delta=-6317 tokens (cell A minus cell B -- THE LMC MEMORY COST: the r388 record -6,317)
+acceptance cellA: PARSE lines=0 mean_len=NA rates_n=0 accepted=NA drafted=NA avg_pct=NA pos1=NA
+acceptance cellB: PARSE lines=3 mean_len=2.59 rates_n=3 accepted=94 drafted=177 avg_pct=53.1 pos1=0.8640
+register census: cellA=Hybrid register_kv_caches: 10 attn tensors x0 + LMCache compressed idx layers: 10 x0 + QSA idx register: 10 tensors x0 / cellB register lines=0
+/root/build/r392_lmc_releg_ab.sh: line 1348: STORES1: unbound variable

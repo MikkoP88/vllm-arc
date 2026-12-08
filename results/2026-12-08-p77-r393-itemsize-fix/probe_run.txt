@@ -1,0 +1,22 @@
+# the two CPU-only probes on the p74j image (docker run --rm --entrypoint
+# python3), 2026-12-08 — the fix-form evidence, captured from the session
+# transcript verbatim
+$ docker run --rm --entrypoint python3 -v /root/build:/root/build \
+    vllm-arc:v0.30.0-b70-p74j /root/build/r393_dtype_bytes_probe.py
+torch 2.13.0+xpu
+hasattr_dtype_element_size: False
+hasattr_dtype_itemsize: True
+TENSOR_FORM_OK uint8 1
+TENSOR_FORM_OK bfloat16 2
+TENSOR_FORM_OK float16 2
+TENSOR_FORM_OK float32 4
+TENSOR_FORM_OK fp8_e4m3fn 1
+TENSOR_FORM_OK fp8_e5m2 1
+PROBE_DONE
+
+$ docker run --rm --entrypoint python3 vllm-arc:v0.30.0-b70-p74j -c '<itemsize call-form probe>'
+itemsize_attr: 1 int
+itemsize_not_callable: TypeError("'int' object is not callable")
+bf16_itemsize: 2
+fp8_e4m3fn_itemsize: 1
+PROBE2_DONE
