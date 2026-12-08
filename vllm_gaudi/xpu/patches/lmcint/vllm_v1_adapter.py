@@ -1105,6 +1105,157 @@ class MambaPageConnector(GPUConnectorInterface):
                 self.to_gpu(memory_obj, start, end, **kwargs)
 
 
+class QSAIdxPageConnector(GPUConnectorInterface):
+    """Block-granular GPU connector for the compressed QSA search-index
+    (idx) cache class of hybrid models -- the third cache class (arc r390).
+
+    One engine chunk covers exactly one attention block (the align law:
+    chunk_size == mamba tokens_per_page == the attention block size), and
+    the idx rows are index-shared with the attention pool's block ids -- the
+    QSA slot law (physical_block * storage_block_size + row) rides the SAME
+    block table, and the QSA pages are packed beside the main KV pages
+    within each block. So one chunk's payload is the whole-block row slice
+    of every idx layer: [num_layers, 1, states_per_block, width] gathered/
+    scattered at the chunk's block id, derived from the attention slot
+    mapping the adapter already hands the store/retrieve paths
+    (slots // block_size; a single block-id space, so no per-chunk page
+    table is needed -- unlike the mamba groups).
+
+    r388b's answer: externally hit tokens are never re-processed, so idx
+    states cannot be re-derived -- the external region's idx rows MUST be
+    loaded with the hit (no tolerance mechanism exists), or the unzeroed
+    freed-block residue the scheduler leaves in the async-load range can
+    win topk slots over valid rows (silent quality corruption, never a
+    NaN, invisible to every fp8/mx NaN gate).
+    """
+
+    def __init__(
+        self,
+        num_layers: int,
+        block_size: int,
+        chunk_size: int,
+        compress_ratio: int,
+        width_elems: int,
+        row_bytes: int,
+    ):
+        assert chunk_size == block_size, (
+            "QSAIdxPageConnector requires chunk_size == block_size "
+            f"({chunk_size} != {block_size}); one engine chunk must cover "
+            "exactly one attention block (the align law)."
+        )
+        assert block_size % compress_ratio == 0, (
+            f"QSA idx block size {block_size} must divide by the "
+            f"compression ratio {compress_ratio}"
+        )
+        self.num_layers = num_layers
+        self.block_size = block_size
+        self.chunk_size = chunk_size
+        self.compress_ratio = compress_ratio
+        self.states_per_block = block_size // compress_ratio
+        self.width_elems = width_elems
+        self.row_bytes = row_bytes
+        _payload = num_layers * self.states_per_block * row_bytes
+        assert chunk_size > 0 and _payload % chunk_size == 0, (
+            f"QSA idx chunk payload {_payload} bytes is not a multiple of "
+            f"the chunk size {chunk_size}"
+        )
+        self.bytes_per_token = _payload // chunk_size
+        self.kvcaches: list[torch.Tensor] | None = None
+        self.device: torch.device | None = None
+
+    def get_shape(self, num_tokens: int) -> torch.Size:
+        # MemoryObj layout: [1, 1, num_tokens, bytes_per_token] uint8 (the
+        # mamba-connector form) -- one full chunk flattens to every idx
+        # layer's whole-block rows, layer-major then block-major.
+        return torch.Size((1, 1, num_tokens, self.bytes_per_token))
+
+    def initialize_kvcaches_ptr(self, **kwargs) -> None:
+        if "kvcaches" in kwargs:
+            kvs = kwargs["kvcaches"]
+            self.kvcaches = kvs
+            self.device = kvs[0].device
+            # Shape law (the QSA bind form): [blocks, 1, states, width] --
+            # fail loud at boot, never at store time.
+            for _t in kvs:
+                _tt = _t[0] if isinstance(_t, (list, tuple)) else _t
+                if (
+                    _tt.ndim != 4
+                    or _tt.shape[1] != 1
+                    or int(_tt.shape[2]) != self.states_per_block
+                    or int(_tt.shape[3]) != self.width_elems
+                    or _tt.element_size() * self.width_elems != self.row_bytes
+                ):
+                    raise ValueError(
+                        f"arc r390: QSA idx tensor shape {tuple(_tt.shape)} "
+                        f"does not match the idx class geometry (states="
+                        f"{self.states_per_block} width={self.width_elems} "
+                        f"row_bytes={self.row_bytes})"
+                    )
+
+    def _block_ids(
+        self, slot_mapping: torch.Tensor, start: int, end: int
+    ) -> torch.Tensor:
+        # One chunk == one attention block (normally exactly one id); chunk
+        # boundaries sit at block multiples from the request start, so every
+        # block_size-th slot names one block and no token may straddle: a
+        # mismatch means the alignment law broke and every gather/scatter
+        # after it would address the wrong rows -- fail loud.
+        all_ids = slot_mapping[start:end].to(torch.long) // self.block_size
+        ids = all_ids[:: self.block_size]
+        if not torch.equal(ids, torch.unique_consecutive(all_ids)):
+            raise ValueError(
+                "arc r390: QSA idx chunk/block alignment broke: ids "
+                f"{ids.tolist()} vs the slot walk "
+                f"{torch.unique_consecutive(all_ids).tolist()} "
+                f"(chunk span {start}:{end}, block_size {self.block_size})"
+            )
+        return ids.to(self.kvcaches[0].device)
+
+    def from_gpu(self, memory_obj: "MemoryObj", start: int, end: int, **kwargs):
+        """Idx pool blocks -> CPU MemoryObj (store)."""
+        slot_mapping = kwargs["slot_mapping"]
+        ids = self._block_ids(slot_mapping, start, end)
+        n = len(ids)
+        dst = memory_obj.tensor.view(torch.uint8).reshape(
+            self.num_layers, n, self.states_per_block, self.row_bytes
+        )
+        for li, t in enumerate(self.kvcaches):
+            _tt = t[0] if isinstance(t, (list, tuple)) else t
+            src = (
+                _tt.index_select(0, ids)
+                .view(torch.uint8)
+                .reshape(n, self.states_per_block, self.row_bytes)
+            )
+            dst[li].copy_(src.to(dst.device, non_blocking=False))
+
+    def to_gpu(self, memory_obj: "MemoryObj", start: int, end: int, **kwargs):
+        """CPU MemoryObj -> idx pool blocks (load)."""
+        slot_mapping = kwargs["slot_mapping"]
+        ids = self._block_ids(slot_mapping, start, end)
+        n = len(ids)
+        src = memory_obj.tensor.view(torch.uint8).reshape(
+            self.num_layers, n, self.states_per_block, self.row_bytes
+        )
+        for li, t in enumerate(self.kvcaches):
+            _tt = t[0] if isinstance(t, (list, tuple)) else t
+            rows = (
+                src[li]
+                .to(_tt.device, non_blocking=False)
+                .reshape(n * self.states_per_block, self.row_bytes)
+                .view(_tt.dtype)
+                .reshape(n, 1, self.states_per_block, self.width_elems)
+            )
+            _tt.index_copy_(0, ids, rows)
+
+    def batched_from_gpu(self, memory_objs, starts, ends, **kwargs):
+        for memory_obj, start, end in zip(memory_objs, starts, ends, strict=False):
+            self.from_gpu(memory_obj, start, end, **kwargs)
+
+    def batched_to_gpu(self, memory_objs, starts=None, ends=None, **kwargs):
+        for memory_obj, start, end in zip(memory_objs, starts, ends, strict=False):
+            self.to_gpu(memory_obj, start, end, **kwargs)
+
+
 def _init_mamba_engine(
     lmcache_config: LMCacheEngineConfig,
     vllm_config: "VllmConfig",
@@ -1230,6 +1381,114 @@ def _init_mamba_engine(
     )
     return engine
 
+
+def _init_qsa_idx_engine(
+    lmcache_config: LMCacheEngineConfig,
+    vllm_config: "VllmConfig",
+    num_layers: int,
+    block_size: int,
+    chunk_size: int,
+    compress_ratio: int,
+    width_elems: int,
+    row_bytes: int,
+    attn_chunk_bytes: int,
+) -> LMCacheEngine:
+    """Initialize the LMCache engine backing the compressed QSA search-index
+    (idx) cache class of a hybrid model -- the third cache class (arc r390).
+
+    Mirrors the mamba engine: a dedicated engine name so the storage pool is
+    separate from the attention engine, CPU-only (no disk tier), and the
+    SYNC flavor (the load path is the fork's no-forward handshake). The CPU
+    pool is sized down from the attention engine's pool by the idx/attn
+    chunk byte ratio (floored -- an underestimated ratio keeps the idx
+    horizon >= the attention horizon so joint hits stay bounded by the
+    attention engine, the lookup authority). No lookup pair is needed:
+    the idx store runs in lockstep with the attention store over the same
+    chunk ranges, so an attention hit implies an idx hit, and the load-time
+    attn/idx mask equality check fails loud if that invariant ever breaks.
+    """
+    engine_name = f"{ENGINE_NAME}-qsa_idx"
+    if curr_engine := LMCacheEngineBuilder.get(engine_name):
+        return curr_engine
+
+    import copy as _copy
+
+    model_config = vllm_config.model_config
+    parallel_config = vllm_config.parallel_config
+
+    idx_config = _copy.deepcopy(lmcache_config)
+    idx_config.local_disk = None
+    idx_config.max_local_disk_size = 0
+    idx_config.enable_async_loading = False
+
+    ratio = idx_config.get_extra_config_value("qsa_idx_pool_ratio", None)
+    idx_chunk_bytes = num_layers * (block_size // compress_ratio) * row_bytes
+    if ratio is None:
+        # Floor keeps the divisor <= the true byte ratio, so the idx pool
+        # holds >= as many chunks as the attention pool (horizon >= attn).
+        ratio = max(1, attn_chunk_bytes // max(1, idx_chunk_bytes))
+    if idx_config.max_local_cpu_size > 0:
+        idx_mb = max(1, int(idx_config.max_local_cpu_size / max(1, int(ratio))))
+        logger.info(
+            "QSA idx engine CPU pool scaled %d GB -> %d GB (ratio=%s, "
+            "idx_chunk_bytes=%d, attn_chunk_bytes=%d, layers=%d, "
+            "block=%d, tokens_per_state=%d)",
+            idx_config.max_local_cpu_size,
+            idx_mb,
+            ratio,
+            idx_chunk_bytes,
+            attn_chunk_bytes,
+            num_layers,
+            block_size,
+            compress_ratio,
+        )
+        idx_config.max_local_cpu_size = idx_mb
+
+    num_gpus = torch.accelerator.device_count()
+    local_rank = parallel_config.rank % num_gpus
+    torch.accelerator.set_device_index(local_rank)
+
+    _payload = num_layers * (block_size // compress_ratio) * row_bytes
+    assert _payload % chunk_size == 0, (
+        f"QSA idx chunk payload {_payload} is not a multiple of the "
+        f"chunk size {chunk_size}"
+    )
+    kv_shape = (1, 1, chunk_size, _payload // chunk_size, 1)
+    rpc_engine_id, kv_connector_extra = _get_rpc_identity(vllm_config)
+    metadata = LMCacheEngineMetadata(
+        model_name=model_config.model,
+        world_size=parallel_config.world_size,
+        local_world_size=parallel_config.world_size,
+        worker_id=parallel_config.rank,
+        local_worker_id=parallel_config.rank,
+        kv_dtype=torch.uint8,
+        kv_shape=kv_shape,
+        use_mla=False,
+        role="vllm",
+        served_model_name=model_config.served_model_name,
+        chunk_size=chunk_size,
+        engine_id=f"{rpc_engine_id}-qsa_idx" if rpc_engine_id is not None else None,
+        kv_connector_extra_config=kv_connector_extra,
+    )
+    connector = QSAIdxPageConnector(
+        num_layers,
+        block_size,
+        chunk_size,
+        compress_ratio,
+        width_elems,
+        row_bytes,
+    )
+    tpg = get_tp_group()
+    engine = LMCacheEngineBuilder.get_or_create(
+        engine_name,
+        idx_config,
+        metadata,
+        connector,
+        tpg.broadcast,
+        tpg.broadcast_object,
+    )
+    return engine
+
 @dataclass
 class LMCacheConnectorMetadata(KVConnectorMetadata):
     requests: list[ReqMeta] = field(default_factory=list)
@@ -1316,12 +1575,22 @@ class LMCacheConnectorV1Impl:
         self._mamba_group_idx: int | None = None
         self._attn_layer_names: list[str] = []
         self._mamba_layer_names: list[str] = []
+        self._idx_layer_names: list[str] = []
+        # arc r390: (block_size, head_size, tokens_per_state, dtype) of the
+        # compressed idx class -- captured from the first idx layer spec at
+        # walk time (the wheel's MLA merge asserts uniform geometry within
+        # a group; the cross-group check below fails loud if that ever
+        # loosens). Consumed by _init_qsa_idx_engine.
+        self._idx_geom: tuple | None = None
         self._mamba_page_size_bytes: int | None = None
         self._mamba_tokens_per_page: int | None = None
         self._mamba_group_ids: list[int] = []
         self._attn_kvcaches: list[torch.Tensor] = []
         self._mamba_kvcaches: list[torch.Tensor] = []
         self.mamba_engine: LMCacheEngine | None = None
+        # arc r390: the compressed idx class's engine + registered tensors.
+        self._idx_kvcaches: list[torch.Tensor] = []
+        self.qsa_idx_engine: LMCacheEngine | None = None
         # llm-scaler v136: scheduler-side mamba lookup client (joint clamp)
         # and worker-side mamba lookup server — a second zmq lookup pair
         # under engine_id f"{rpc_engine_id}-mamba".
@@ -1332,17 +1601,109 @@ class LMCacheConnectorV1Impl:
         ):
             from vllm.v1.kv_cache_interface import (
                 FullAttentionSpec,
+                MLAAttentionSpec,
                 MambaSpec,
                 SlidingWindowSpec,
+                UniformTypeKVCacheSpecs,
             )
 
             attn_names: list[str] = []
             mamba_names: list[str] = []
+            idx_names: list[str] = []
+            idx_geom: tuple | None = None
             mamba_group_ids: list[int] = []
             fa_group_ids: list[int] = []
             for g_idx, group in enumerate(kv_cache_config.kv_cache_groups):
                 spec = group.kv_cache_spec
-                if isinstance(spec, MambaSpec):
+                if isinstance(spec, UniformTypeKVCacheSpecs):
+                    # arc r389 (P7.7b): the 0.30 hybrid-manager assembly wraps
+                    # each group's spec in UniformTypeKVCacheSpecs, so the raw
+                    # isinstance chain below matched NOTHING on qwen4 (the r388
+                    # wrapper-blind death: attn_names=[], _mamba_group_idx=None,
+                    # the metadata fell back to the dense form and the p628
+                    # uniform-row gate walked every raw tensor -> the five-width
+                    # raise). Walk the per-layer specs -- the wheel's own
+                    # iter_layer_specs() convention -- and classify each layer
+                    # on its own spec.
+                    group_fa = False
+                    group_mamba = False
+                    for layer_name, layer_spec in spec.kv_cache_specs.items():
+                        if isinstance(layer_spec, MambaSpec):
+                            # Uniform-page-size grouping may split the
+                            # recurrent layers across several groups with
+                            # identical specs. Merge them into one logical
+                            # mamba engine; all groups must share the same
+                            # page geometry (GDN + PLE publish the identical
+                            # padded geometry via the platform's
+                            # max->pad->inject).
+                            if self._mamba_page_size_bytes is not None and (
+                                self._mamba_page_size_bytes
+                                != layer_spec.page_size_bytes
+                                or self._mamba_tokens_per_page
+                                != layer_spec.block_size
+                            ):
+                                raise ValueError(
+                                    "Mamba groups with differing page geometry "
+                                    "are not supported"
+                                )
+                            self._mamba_page_size_bytes = layer_spec.page_size_bytes
+                            self._mamba_tokens_per_page = layer_spec.block_size
+                            mamba_names.append(layer_name)
+                            group_mamba = True
+                        elif (
+                            isinstance(layer_spec, MLAAttentionSpec)
+                            and getattr(layer_spec, "tokens_per_state", 1) > 1
+                        ):
+                            # The compressed QSA search index. MLAAttentionSpec
+                            # SUBCLASSES FullAttentionSpec, so this branch MUST
+                            # run before the attn classification -- the
+                            # 128-wide idx rows must never join
+                            # _attn_layer_names or the p628 uniform-row gate
+                            # refires on the width mismatch (the exact r388
+                            # failure via the corrected walk). The idx
+                            # store/retrieve set joins as the third cache
+                            # class (r390, the r388b survey answer: no
+                            # tolerance mechanism exists and idx states are
+                            # not re-derivable on a warm re-hit).
+                            idx_names.append(layer_name)
+                            _g = (
+                                int(layer_spec.block_size),
+                                int(layer_spec.head_size),
+                                int(layer_spec.tokens_per_state),
+                                layer_spec.dtype,
+                            )
+                            if idx_geom is None:
+                                idx_geom = _g
+                            elif idx_geom != _g:
+                                raise ValueError(
+                                    "Compressed idx layers with differing "
+                                    f"geometry are not supported: {idx_geom} "
+                                    f"vs {_g}"
+                                )
+                        elif isinstance(
+                            layer_spec, (FullAttentionSpec, SlidingWindowSpec)
+                        ):
+                            attn_names.append(layer_name)
+                            group_fa = True
+                            if getattr(
+                                getattr(layer_spec, "kv_quant_mode", None),
+                                "is_turboquant",
+                                False,
+                            ):
+                                self._arc_tq_attn = True
+                                if layer_spec.state_content_bytes is not None:
+                                    self._arc_tq_slot_bytes = int(
+                                        layer_spec.state_content_bytes
+                                    )
+                                self._arc_tq_page_tokens = int(layer_spec.block_size)
+                        # Anything else -- CircularBufferSpec (the raw-key
+                        # ring, never a native hash participant) or other
+                        # state buckets -- is not a store participant: skip.
+                    if group_mamba:
+                        mamba_group_ids.append(g_idx)
+                    if group_fa:
+                        fa_group_ids.append(g_idx)
+                elif isinstance(spec, MambaSpec):
                     # Uniform-page-size grouping may split the recurrent
                     # layers across several groups with identical specs.
                     # Merge them into one logical mamba engine; all groups
@@ -1383,6 +1744,19 @@ class LMCacheConnectorV1Impl:
             if mamba_group_ids:
                 self._mamba_group_idx = mamba_group_ids[0]
             self._attn_layer_names = attn_names
+            self._idx_layer_names = idx_names
+            self._idx_geom = idx_geom
+            if idx_names:
+                _bs, _hs, _tps, _dt = idx_geom  # type: ignore[misc]
+                logger.info(
+                    "LMCache compressed idx layers: %d (third cache class; "
+                    "block=%d head=%d tokens_per_state=%d dtype=%s)",
+                    len(idx_names),
+                    _bs,
+                    _hs,
+                    _tps,
+                    _dt,
+                )
             # llm-scaler LMC fix (2026-10-09): the full-attention group is
             # NOT necessarily group 0 — this fork's hybrid layout orders the
             # mamba groups first (fa_gidxs=[3], mamba_gidxs=[0,1,2]). The
@@ -1535,6 +1909,37 @@ class LMCacheConnectorV1Impl:
                     self._mamba_tokens_per_page,
                     num_groups=len(self._mamba_group_ids),
                     num_layers=len(self._mamba_layer_names),
+                )
+            if self._idx_layer_names and self._idx_geom is not None:
+                # arc r390: build the third-class engine. Needs the main
+                # engine's metadata (already built above) for the pool
+                # ratio. Geometry from the walk's spec capture; the
+                # register-time dtype-true override below re-points every
+                # consumer if the registered tensors disagree (the v136b
+                # lesson: spec constants can lie about dtype-true bytes).
+                assert self.lmcache_engine is not None
+                _ibs, _ihs, _itps, _idt = self._idx_geom
+                _kv_shape = tuple(self.lmcache_engine.metadata.kv_shape)
+                _kv_dtype = self.lmcache_engine.metadata.kv_dtype
+                if not hasattr(_kv_dtype, "element_size"):
+                    raise ValueError(
+                        "arc r390: cannot size the idx pool: the main "
+                        f"engine kv_dtype {_kv_dtype!r} carries no "
+                        "element_size"
+                    )
+                _attn_chunk_bytes = _kv_dtype.element_size()
+                for _d in _kv_shape:
+                    _attn_chunk_bytes *= int(_d)
+                self.qsa_idx_engine = _init_qsa_idx_engine(
+                    config,
+                    vllm_config,
+                    num_layers=len(self._idx_layer_names),
+                    block_size=_ibs,
+                    chunk_size=config.chunk_size,
+                    compress_ratio=_itps,
+                    width_elems=_ihs,
+                    row_bytes=int(_ihs * _idt.element_size()),
+                    attn_chunk_bytes=_attn_chunk_bytes,
                 )
 
             self.use_layerwise = config.use_layerwise
@@ -2000,6 +2405,105 @@ class LMCacheConnectorV1Impl:
                 self.mamba_engine.gpu_connector.initialize_kvcaches_ptr(
                     kvcaches=[pool_view]
                 )
+
+                # arc r390 (P7.7b): register the compressed QSA idx tensors
+                # -- the third cache class joins the store/retrieve set
+                # (the r388b survey answer: no tolerance mechanism exists,
+                # externally hit tokens are never re-processed so idx
+                # states cannot be re-derived, and the unloaded external
+                # region holds unzeroed freed-block residue in its idx
+                # rows -- residue can win topk slots, silent corruption).
+                if self._idx_layer_names:
+                    assert self.qsa_idx_engine is not None
+                    missing_idx = [
+                        n for n in self._idx_layer_names if n not in kv_caches
+                    ]
+                    if missing_idx:
+                        raise ValueError(
+                            "arc r390: QSA idx layer tensors missing from "
+                            f"kv_caches: {missing_idx}"
+                        )
+                    idx_tensors = [kv_caches[n] for n in self._idx_layer_names]
+                    if not attn_kvs:
+                        raise ValueError(
+                            "arc r390: QSA idx registration requires the "
+                            "attn pool view (no attn tensors registered)"
+                        )
+                    _i0 = idx_tensors[0]
+                    _i0 = _i0[0] if isinstance(_i0, (list, tuple)) else _i0
+                    _c = self.qsa_idx_engine.gpu_connector
+                    _meas_states = int(_i0.shape[2])
+                    _meas_width = int(_i0.shape[3])
+                    _meas_row = _meas_width * _i0.element_size()
+                    # Structural law: the states axis is the index-share
+                    # geometry (block_size // tokens_per_state) and the
+                    # width is the spec's head_size -- a mismatch means
+                    # the registered view is NOT the pool-block form the
+                    # QSA slot law addresses (e.g. a kernel-block
+                    # subdivision); fail at boot, never at store time.
+                    if (
+                        _meas_states != _c.states_per_block
+                        or _meas_width != _c.width_elems
+                    ):
+                        raise ValueError(
+                            "arc r390: QSA idx tensor geometry mismatch: "
+                            f"states {_meas_states} (want "
+                            f"{_c.states_per_block}), width {_meas_width} "
+                            f"(want {_c.width_elems}) -- the registered "
+                            "view must be the pool-block form"
+                        )
+                    # Dtype-true override (the v136b mamba law): under the
+                    # fp8-idx posture the spec's bf16 row bytes lie --
+                    # measure the real element size and re-point every
+                    # consumer BEFORE any store/retrieve allocates.
+                    if _meas_row != _c.row_bytes:
+                        _pl = len(idx_tensors) * _meas_states * _meas_row
+                        assert _pl % _c.chunk_size == 0, (
+                            f"QSA idx measured payload {_pl} bytes is not a "
+                            f"multiple of the chunk size {_c.chunk_size}"
+                        )
+                        logger.info(
+                            "QSA idx dtype override: row_bytes %d -> %d "
+                            "(states=%d width=%d)",
+                            _c.row_bytes,
+                            _meas_row,
+                            _meas_states,
+                            _meas_width,
+                        )
+                        _c.row_bytes = _meas_row
+                        _c.bytes_per_token = _pl // _c.chunk_size
+                        self.qsa_idx_engine.metadata.kv_shape = (
+                            1,
+                            1,
+                            _c.chunk_size,
+                            _pl // _c.chunk_size,
+                            1,
+                        )
+                    # Index-share law: the QSA pages are packed beside the
+                    # main KV pages within each block -- one block-id space.
+                    _a0 = attn_kvs[0]
+                    _a0 = _a0[0] if isinstance(_a0, (list, tuple)) else _a0
+                    if int(_i0.shape[0]) != int(_a0.shape[0]):
+                        raise ValueError(
+                            "arc r390: QSA idx pool blocks "
+                            f"{int(_i0.shape[0])} != attn pool blocks "
+                            f"{int(_a0.shape[0])} -- the index-share law "
+                            "requires one block-id space"
+                        )
+                    logger.info(
+                        "QSA idx register: %d tensors (blocks=%d, "
+                        "states_per_block=%d, width=%d, row_bytes=%d)",
+                        len(idx_tensors),
+                        int(_i0.shape[0]),
+                        _c.states_per_block,
+                        _c.width_elems,
+                        _c.row_bytes,
+                    )
+                    self._idx_kvcaches = idx_tensors
+                    self.qsa_idx_engine.post_init(kvcaches=idx_tensors)
+                    self.qsa_idx_engine.gpu_connector.initialize_kvcaches_ptr(
+                        kvcaches=idx_tensors
+                    )
             else:
                 kvcaches = [
                 self._arc_attn_pool_view(t)
@@ -2014,6 +2518,15 @@ class LMCacheConnectorV1Impl:
                 self._arc_attn_pool_view(t)
                 for t in self.kv_caches.values()
             ]
+        # arc r390: the idx engine exists but its tensors were never wired
+        # (a classified idx class on a register path that skipped the hybrid
+        # block) -- every store/load site would silently no-op, the exact
+        # vacuity defect class r388b located. Fail at boot.
+        if self.qsa_idx_engine is not None and not self._idx_kvcaches:
+            raise ValueError(
+                "arc r390: QSA idx engine built but no idx tensors "
+                f"registered (idx layers: {self._idx_layer_names})"
+            )
 
     @_lmcache_nvtx_annotate
     def start_load_kv(self, forward_context: "ForwardContext", **kwargs) -> None:
@@ -2161,6 +2674,46 @@ class LMCacheConnectorV1Impl:
                         f"Attention engine retrieve shortfall for req "
                         f"{request.req_id}: {num_retrieved_tokens} < "
                         f"{num_expected_tokens}"
+                    )
+
+                # arc r390 (P7.7b): the idx rows join the retrieve set --
+                # same tokens, same mask, same attn slot mapping (the
+                # connector derives the shared block ids). No idx lookup
+                # pair exists (the attn engine is the lookup authority and
+                # the lockstep store makes an attn hit imply an idx hit),
+                # so there are no lookup pins to release on this engine.
+                idx_num_retrieved = -1
+                if self.qsa_idx_engine is not None and self._idx_kvcaches:
+                    with self._lmc_lock_guard():
+                        idx_ret_mask = self.qsa_idx_engine.retrieve(
+                            tokens[:lmcache_cached_tokens],
+                            token_mask[:lmcache_cached_tokens],
+                            kvcaches=self._idx_kvcaches,
+                            slot_mapping=slot_mapping[:lmcache_cached_tokens],
+                            request_configs=request.request_configs,
+                            req_id=request.req_id,
+                        )
+                    idx_num_retrieved = int(idx_ret_mask.sum().item())
+                    if idx_num_retrieved != num_retrieved_tokens:
+                        raise RuntimeError(
+                            f"QSA idx retrieve mismatch for req "
+                            f"{request.req_id}: idx={idx_num_retrieved} vs "
+                            f"attn={num_retrieved_tokens} tokens -- the "
+                            "lockstep-store invariant broke (an attn hit "
+                            "must imply an idx hit)"
+                        )
+                if num_retrieved_tokens > 0:
+                    # arc r390: the non-vacuity instrument -- lmcache
+                    # 0.5.6 logs STORE events but has no INFO-level
+                    # retrieval event, and the 'etriev' pattern collides
+                    # with the Creating-LMCacheEngine config dumps (the
+                    # r388b dense-lane vacuity proof). This line fires
+                    # only when a load actually landed rows.
+                    logger.info(
+                        "LMCache load event: req=%s attn=%d idx=%d tokens",
+                        request.req_id,
+                        num_retrieved_tokens,
+                        max(idx_num_retrieved, 0),
                     )
 
         # Recurrent-state (mamba) engine retrieve. llm-scaler v136: the
@@ -2908,10 +3461,47 @@ class LMCacheConnectorV1Impl:
                         None,
                     )
                 )
+                if self.qsa_idx_engine is not None and self._idx_kvcaches:
+                    # arc r390: the idx rows join the lag path in lockstep
+                    # with the attn rows -- same chunk range, same mask,
+                    # same slot mapping (the connector derives the shared
+                    # block ids). The flush replays mamba -> idx -> attn;
+                    # an idx failure drops this request's attn store so no
+                    # attn row is ever banked without its idx row (the
+                    # attn-hit-implies-idx-hit invariant).
+                    self._lmc_pending_stores.append(
+                        (
+                            "i",
+                            request.req_id,
+                            _tok,
+                            store_mask,
+                            slot_mapping,
+                            skip_leading_tokens,
+                            request.request_configs,
+                            None,
+                        )
+                    )
             else:
                 # arc p620 L3: under the store lock (non-lag immediate
                 # path — not the certified chain, guarded regardless).
                 with self._lmc_lock_guard():
+                    # arc r390: idx rows join the store set BEFORE the
+                    # attn rows -- an attn row banked without its idx row
+                    # makes a later attn hit fire a load whose idx
+                    # retrieve comes up short (a request-time death);
+                    # idx-first keeps a store failure at store time with
+                    # the miss clean (nothing banked, later lookups
+                    # recompute). No transfer_spec: the idx engine is
+                    # not a disagg participant.
+                    if self.qsa_idx_engine is not None and self._idx_kvcaches:
+                        self.qsa_idx_engine.store(
+                            token_ids,
+                            mask=store_mask,
+                            kvcaches=self._idx_kvcaches,
+                            slot_mapping=slot_mapping,
+                            offset=skip_leading_tokens,
+                            request_configs=request.request_configs,
+                        )
                     self.lmcache_engine.store(
                         token_ids,
                         mask=store_mask,
@@ -3132,6 +3722,33 @@ class LMCacheConnectorV1Impl:
             # snapshot loop only emits them when the engine exists), so
             # nothing to fail.
             pass
+        # arc r390 (P7.7b): the idx replay -- after mamba (a mamba failure
+        # drops this request's idx rows too: the joint participants stay
+        # consistent), before attn (an idx failure must drop the attn
+        # store: no attn row may be banked without its idx row, or a later
+        # attn hit fires a load whose idx retrieve comes up short -- a
+        # request-time death instead of this clean store-time miss).
+        idx_failed: set[str] = set()
+        if self.qsa_idx_engine is not None and self._idx_kvcaches:
+            for kind, rid, token_ids, mask, slot, offset, cfg, _pmap in pending:
+                if kind != "i" or rid in failed or rid in idx_failed:
+                    continue
+                try:
+                    self.qsa_idx_engine.store(
+                        token_ids,
+                        mask=mask,
+                        kvcaches=self._idx_kvcaches,
+                        slot_mapping=slot,
+                        offset=offset,
+                        request_configs=cfg,
+                    )
+                except Exception:
+                    logger.exception(
+                        "Lagged QSA idx store failed for req %s; dropping "
+                        "its pending attn store (consistency law)",
+                        rid,
+                    )
+                    idx_failed.add(rid)
         if len(self._attn_kvcaches) > 0:
             kvcaches = self._attn_kvcaches
         else:
@@ -3154,7 +3771,7 @@ class LMCacheConnectorV1Impl:
         _slice_budget = int(os.environ.get("LMC_STORE_SLICE_TOKENS", "0") or 0)
         for entry in pending:
             kind, rid, token_ids, mask, slot, offset, cfg, _pmap = entry
-            if kind != "a" or rid in failed:
+            if kind != "a" or rid in failed or rid in idx_failed:
                 continue
             piece = None
             if _slice_budget > 0:

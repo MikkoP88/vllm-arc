@@ -1336,6 +1336,90 @@ P7.8 (the faces battery), P7.9 cert (the WIDENED all-models
 precondition), P7.10 the docs-currency final phase (the LAST
 phase).
 
+**P7.7 r389+r390 — the P7.7b KIT REPAIR WRITTEN — both r388b-located
+defects FIXED in the fork kit**
+(`results/2026-12-08-p77-r389-r390-kitrepair/`, 2026-12-08): the
+code-repair increment — the fork kit
+`vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py` **+619/−2** (the
+full 729-line diff banked), NO
+GPU, NO serve, W14 untouched (no rig contact), every design input a
+banked byte (the r388b/r387 survey banks), both defects discharged
+per the owner's locate-and-fix directive. **THE R389 REPAIR (the
+wrapper-blind walk healed)**: the `UniformTypeKVCacheSpecs` branch
+comes FIRST and iterates `kv_cache_specs.items()` — the wheel's own
+`iter_layer_specs()` convention — with per-layer classification:
+`MambaSpec` → the existing geometry-merge bookkeeping (GDN+PLE
+identical padded geometry), **`MLAAttentionSpec` with
+`tokens_per_state>1` → the idx THIRD class, classified BEFORE the
+Full/Sliding branch** (`MLAAttentionSpec` SUBCLASSES
+`FullAttentionSpec` — the wrong order refires the p628 uniform-row
+gate on the 128-width rows, the exact r388 failure via the corrected
+walk), Full/Sliding → attn + turboquant capture, anything else (the
+`CircularBufferSpec` ring — prefix_cacheable False) → skip;
+cross-layer idx-geometry uniformity enforced at classification; the
+plain-spec chains kept VERBATIM below the wrapper branch (the dense
+lane's certified ARC_LMC=0 path byte-preserved). **THE R390 REPAIR
+(the third cache class joins the store/retrieve set)**:
+`QSAIdxPageConnector` — block-granular (one engine chunk == one
+attention block, the align law asserted), block ids derived from the
+attn slot mapping `slots//block_size` (the index-share law: ONE
+block-id space, the QSA pages packed beside the main KV pages), a
+`unique_consecutive` straddle check fail-loud, the registered-tensor
+shape law `[blocks, 1, states, width]` enforced at boot;
+`_init_qsa_idx_engine` — the mamba-pattern dedicated engine
+(`{ENGINE_NAME}-qsa_idx`, CPU-only, sync flavor, the pool sized down
+by the FLOORED attn/idx chunk-byte ratio so the idx horizon ≥ the
+attn horizon — the attn engine the lookup authority; the
+`qsa_idx_pool_ratio` override knob); the register three laws (the
+structural states/width match, the dtype-true row-bytes override —
+the v136b law, under the fp8-idx posture the spec's bf16 row bytes
+lie, re-pointed before `post_init`; the index-share block-count law)
++ the register-tail VACUITY guard (engine built but tensors unwired =
+boot raise — the exact silent-no-op class r388b located); the store
+set on BOTH paths — the lag path (the certified chain: kv_both +
+LMC_STORE_LAG default 1) captures the `"i"` tuple in lockstep with
+`"a"` and the flush replays **mamba → idx → attn** with the
+failure-propagation consistency laws (an idx failure drops the
+request's attn store — no attn row ever banked without its idx row);
+the immediate path stores idx FIRST (a failure stays at store time —
+a clean miss, never a request-time load death); the retrieve set
+rides the same tokens/mask/slots under the lock guard with the
+equality check (idx ≠ attn retrieved → RuntimeError — the
+lockstep-store invariant); **THE LOAD-EVENT INSTRUMENT**
+`LMCache load event: req=%s attn=%d idx=%d tokens` — fires only when
+rows actually landed, the non-vacuity proof (lmcache 0.5.6 logs
+STORE events but has NO INFO-level retrieval event; the r388b
+dense-lane vacuity showed the 'etriev' pattern-collision gate cannot
+see a never-fired load). **THE LAG-PATH LAW — the self-caught design
+error honestly recorded**: the first draft raised a guard on the
+`_lag` path as "out of scope", but `_lag` gates on
+`kv_role == "kv_both"` — the DEFAULT role — so the lag path IS the
+certified chain and the guard would have killed every qwen4 boot;
+caught in the pre-ship diff review, rewired to the lockstep design.
+**THE PRESERVATION PROOF**: plain groups take the old chains
+verbatim; `_idx_layer_names == []` on dense → no idx engine, every
+new site gates on the engine existing; the only dense-visible delta =
+two import names inside the never-entered `has_mamba_layers` block +
+the additive load-event line (the instrument the dense lane itself
+lacked). GATES: py_compile OK; ruff = the HEAD baseline finding set
++ exactly 2 new F821s (the `"MemoryObj"` quoted-annotation forward
+refs in the new connector, pattern-identical to the mamba
+connector's own idiom :1012/:1027); the structure probe GREEN (the
+connector's 8 methods, the walk isinstance line-order
+Uniform→Mamba→MLA→Full/Sliding→plain chains, all nine r390
+instruments+guards on disk count=1). NEXT: the NEW image build
+carrying the repaired kit, then the re-leg with the churn-cell gate
+(pass 1 store → CHURN until native-GPU-prefix eviction → pass 2
+local hit 0, external full, THE LOAD FIRES — the load-event line =
+the FIRST actual LMC retrieval on any lane) + the repaired
+KVTC/KVTIB gate forms + the acceptance windows in the r383 band
+(the r384 determinism law) — the champion env posture unchanged
+(the r370-established fp8 main-KV + the r372-established fp8 idx +
+the PLE 15 GiB tier + mamba align + the r386 graph posture); then
+the multimodal + compile-lane rungs, then P7.8 (the faces battery),
+P7.9 cert (the WIDENED all-models precondition), P7.10 the
+docs-currency final phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
