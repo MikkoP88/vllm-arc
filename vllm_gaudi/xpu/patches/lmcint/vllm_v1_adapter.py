@@ -1056,6 +1056,7 @@ class MambaPageConnector(GPUConnectorInterface):
         chunk_size: int,
         num_layers: int = 1,
         num_groups: int = 1,
+        seed_page_bytes_sum: int | None = None,
     ):
         assert chunk_size == tokens_per_page, (
             "MambaPageConnector requires chunk_size == tokens_per_page "
@@ -1066,6 +1067,12 @@ class MambaPageConnector(GPUConnectorInterface):
         self.tokens_per_page = tokens_per_page
         self.chunk_size = chunk_size
         self.num_layers = num_layers
+        # arc r402 (P7.7b): the per-chunk TRUE page-byte SUM across all
+        # mamba layers (measured at register time, one first-block read
+        # per layer, exactly the way _lmc_snap_boundary gathers). None
+        # until the register walk measures it; get_shape falls back to
+        # the legacy page_size_bytes * num_layers form until then.
+        self.seed_page_bytes_sum = seed_page_bytes_sum
         if os.environ.get("ARC_SNAP_PROBE"):  # r31 diagnostic (silent off)
             print(
                 f"[r31probe MambaPageConnector init id={id(self)} "
@@ -1098,15 +1105,26 @@ class MambaPageConnector(GPUConnectorInterface):
         # num_layers is not a tokens_per_page multiple (our 0.30 spec:
         # 858112 * 48 = 896*45970 + 256; floor dropped the deepest
         # layer's last 256 state bytes on every store/load round trip).
+        # arc r402 (P7.7b): size the row from the per-LAYER true page
+        # SUM, not page_size_bytes * num_layers. The two agree byte-for-
+        # byte on uniform recurrent pools (every certified dense-GDN
+        # lane), but on qwen4's hybrid pool the PLE singleton's short-
+        # conv page is 376,832 B smaller than a GDN page, so the legacy
+        # form over-allocated every chunk's object by 377,856 B and the
+        # store guard refused all mamba stores ("Mamba store seed size
+        # mismatch: 17399808 vs obj 17777664", the r394c leg). The sum
+        # is measured at register time exactly the way _lmc_snap_boundary
+        # gathers, so the object and the seed share sizing terms by
+        # construction.
+        _bpt = self.seed_page_bytes_sum
+        if _bpt is None:
+            _bpt = self.page_size_bytes * self.num_layers
         return torch.Size(
             (
                 1,
                 1,
                 num_tokens,
-                -(
-                    -self.page_size_bytes * self.num_layers
-                    // self.tokens_per_page
-                ),
+                -(-_bpt // self.tokens_per_page),
             )
         )
 
@@ -1226,6 +1244,25 @@ class MambaPageConnector(GPUConnectorInterface):
                         f" obj={tuple(memory_obj.tensor.shape)} "
                         f"src={src.numel()} dst={dst.numel()} span=({start},{end})]",
                         flush=True,
+                    )
+                # arc r402 (P7.7b): the drift canary. A FULL-chunk seed is
+                # the per-layer page sum measured at registration — one
+                # page per mamba layer, by construction (the snapshot and
+                # the register walk gather the same terms). A mismatch
+                # means the pool layout drifted after registration; refuse
+                # here rather than let the tolerance guard below absorb a
+                # systematic corruption into its <chunk pad allowance.
+                if (
+                    self.seed_page_bytes_sum is not None
+                    and (end - start) == self.tokens_per_page
+                    and src.numel() != self.seed_page_bytes_sum
+                ):
+                    raise RuntimeError(
+                        "arc r402: full-chunk seed "
+                        f"{src.numel()} B != the register-time per-layer "
+                        f"page sum {self.seed_page_bytes_sum} B -- the pool "
+                        "layout drifted since registration; refusing the "
+                        "store (re-register before caching this pool)"
                     )
                 # arc r31 fork delta (2026-10-29): the C v136 object sizing
                 # FLOORS page_size_bytes*num_layers into chunk_size units,
@@ -2861,17 +2898,60 @@ class LMCacheConnectorV1Impl:
                 # layer's state tensors of the first block's raw bytes) and
                 # re-point every consumer BEFORE any store/retrieve
                 # allocates.
-                _mt = kv_caches.get(self._mamba_layer_names[0])
-                _mtl = _mt if isinstance(_mt, list) else [_mt]
+                # arc r402 (P7.7b): measure EVERY mamba layer, not just
+                # layer[0] — the register-time twin of _lmc_snap_boundary's
+                # own page collection (each layer's first block, raw
+                # bytes), summed across layers. On uniform recurrent pools
+                # the sum equals page_size_bytes * L (every certified
+                # dense-GDN lane, byte-identical sizing); on qwen4's hybrid
+                # pool the PLE singleton's short-conv page (196,608 B) is
+                # 376,832 B smaller than a GDN page (573,440 B), so the
+                # layer[0]-times-L form over-allocated every chunk's
+                # MemoryObj by 377,856 B (row 15,432 vs 15,104 B/token) and
+                # the r394c leg's store guard refused all 64 mamba stores
+                # ("Mamba store seed size mismatch: 17399808 vs obj
+                # 17777664"). The seed and the object now share sizing
+                # terms by construction; a future layout drift still dies
+                # loudly at the first store (the full-chunk canary in
+                # batched_from_gpu).
+                _seed_sum = 0
+                _layer_pages: list[int] = []
+                layer_page_bytes = self._mamba_page_size_bytes
                 try:
-                    layer_page_bytes = 0
-                    for _t in _mtl:
-                        _pg0 = _t[0] if _t.dim() > 1 else _t
-                        layer_page_bytes += (
-                            _pg0.reshape(-1).view(torch.uint8).numel()
-                        )
+                    for _ln in self._mamba_layer_names:
+                        _mt = kv_caches.get(_ln)
+                        _mtl = _mt if isinstance(_mt, list) else [_mt]
+                        _lbytes = 0
+                        for _t in _mtl:
+                            _pg0 = _t[0] if _t.dim() > 1 else _t
+                            _lbytes += (
+                                _pg0.reshape(-1).view(torch.uint8).numel()
+                            )
+                        _layer_pages.append(_lbytes)
+                        _seed_sum += _lbytes
+                    if _layer_pages:
+                        layer_page_bytes = _layer_pages[0]
                 except Exception:
+                    _seed_sum = 0
+                    _layer_pages = []
                     layer_page_bytes = self._mamba_page_size_bytes
+                _legacy_bpt = max(
+                    1,
+                    -(
+                        -self._mamba_page_size_bytes
+                        * len(self._mamba_layer_names)
+                        // self._mamba_tokens_per_page
+                    ),
+                )
+                _sum_bpt = (
+                    max(1, -(-_seed_sum // self._mamba_tokens_per_page))
+                    if _seed_sum > 0
+                    else _legacy_bpt
+                )
+                if _seed_sum > 0:
+                    self.mamba_engine.gpu_connector.seed_page_bytes_sum = (
+                        _seed_sum
+                    )
                 if (
                     layer_page_bytes > 0
                     and layer_page_bytes != self._mamba_page_size_bytes
@@ -2886,26 +2966,37 @@ class LMCacheConnectorV1Impl:
                         num_blocks,
                     )
                     self._mamba_page_size_bytes = layer_page_bytes
-                    # arc r31 fork delta (2026-10-29): CEIL, not floor —
-                    # 858112 * 48 = 896*45970 + 256; the floor form dropped
-                    # the deepest layer's last 256 state bytes from every
-                    # stored/loaded object (matches get_shape/_init above).
+                if _sum_bpt != _legacy_bpt or (
+                    layer_page_bytes > 0
+                    and layer_page_bytes != self._mamba_page_size_bytes
+                ):
+                    # arc r31 fork delta (2026-10-29) applied to the r402
+                    # terms: CEIL, not floor — 858112 * 48 = 896*45970 +
+                    # 256; the floor form dropped the deepest layer's last
+                    # 256 state bytes from every stored/loaded object
+                    # (matches get_shape/_init above). Re-point every
+                    # consumer BEFORE any store/retrieve allocates. On
+                    # uniform pools _sum_bpt == the legacy row and this
+                    # block only fires on the dtype drift alone.
                     self.mamba_engine.metadata.kv_shape = (
                         1,
                         1,
                         self._mamba_tokens_per_page,
-                        max(
-                            1,
-                            -(
-                                -layer_page_bytes
-                                * len(self._mamba_layer_names)
-                                // self._mamba_tokens_per_page
-                            ),
-                        ),
+                        _sum_bpt,
                         1,
                     )
                     self.mamba_engine.gpu_connector.page_size_bytes = (
                         layer_page_bytes
+                    )
+                    logger.info(
+                        "arc r402 seed sizing: %d mamba layers, per-chunk "
+                        "true page sum %d B (layer0 page %d, distinct "
+                        "pages %s), obj row %d -> %d B/token",
+                        len(self._mamba_layer_names),
+                        _seed_sum,
+                        layer_page_bytes,
+                        sorted(set(_layer_pages)),
+                        _legacy_bpt, _sum_bpt,
                     )
                 # arc r398 (P7.7b): the legacy whole-storage
                 # [num_blocks, page_bytes] view assumed a DEDICATED,
