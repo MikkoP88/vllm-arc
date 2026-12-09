@@ -2029,6 +2029,64 @@ compile-lane rungs, P7.8 (the faces battery), P7.9 cert (the WIDENED
 all-models precondition), P7.10 the docs-currency final phase (the
 LAST phase).
 
+**P7.7 r401 — the p74m CONVERGED image build GREEN ON THE FIRST ATTEMPT (the
+validation image carrying the r400 block-outermost stride-law kit — the
+improvement-convergence law: the r394b leg PROVED a re-leg on p74l dies at
+the r398 page-stride guard)** (bank
+`results/2026-12-09-p77-r401-p74m-build/` 5 SUMS members, 2026-12-09):
+`vllm-arc:v0.30.0-b70-p74m` = p74l + the 1-file lmcint kit overlay of the
+`9f644424` content commit (PR #383, the ONLY `vllm_gaudi` bytes that differ
+from the p74l content commit `50c4f075`; installed kit md5 `ee107df6`,
+5230 lines; manifest `p74m_fork_sha=9f644424` / `p74m_built_by=r401` /
+parent p74l `50c4f075` / grandparent p74k `3d367f82` / great-grandparent
+p74j `12c3fd7c`, `R401_DONE 2026-12-09T03:02:58Z`) — WORKING CANDIDATE,
+not a certificate (law 11). The needle set DERIVED NOT ASSERTED against
+the actual `9f644424` bytes (118 positive forms — 102 carried from the
+r399 set at identical counts + 1 r398 backbone anchor from the r400
+structure probe + 15 new r400 forms; 10 stale forms GONE — 3 p74j-era +
+3 p74k-era + 4 p74l-era), the stale-kit discrimination PROVEN against
+BOTH prior generations pre-ship (p74l fails 15 missing + 4 stale; p74k
+fails 62 missing + 3 stale — the stale-image refusal), the needle
+corrections recorded (the structure probe's wrong-prefix GONE form
+matched NOTHING in any generation — the byte-true vanished r399
+positive is `dense (B,L) page-grid law broke on group `; and a python
+real-newline needle cannot transfer to a bash double-quoted need line —
+the no-newline form discriminates), the tool-pair consistency gate
+GREEN (the needle block byte-identical across the ship preflight + the
+build preflight + the in-image FORMS/GONE_FORMS + the generated blocks,
+118 + 10 in each), and the embedded-assert LOCAL DRY-RUN sections 1-5
+against the REAL committed bytes BEFORE shipping (BYTES + INHERITED
+the 8 kit md5s + KIT_FORM 128 forms + AST + R398_ORDER + the NEW
+R400_ORDER + PYCOMPILE — the r397 lesson applied, an AST-parse proves
+syntax never semantics; the MSYS md5sum binary-mode catch recorded,
+the local overlay.md5 regenerated in the rig's two-space text-mode
+form) — THE REASON the rig build passed on the FIRST attempt (the r399
+one-attempt record repeated). The build itself: all THIRTEEN in-image
+assert markers on the image's OWN installed bytes
+(P74M_BYTES/INHERITED/KIT_FORM/AST/R398_ORDER/R400_ORDER/PYCOMPILE/
+ITEMSIZE the r393 law re-proven on this image/REGISTRATION/ADAPTER/
+IMPORT the ENGINE path src-override first/IDXDTYPE/IMAGE_ASSERTS);
+hygiene: NO container stopped or started (docker build only; W14
+health 200 before and after the leg), the build log born-CLEAN, the
+banked derivation records identity-scrubbed + born-LF, the as-run tool
+pair first-ever tracked this PR. NEXT: the r394c qwen4 re-leg on THIS
+image — the churn-cell gate (pass 1 store → CHURN until
+native-GPU-prefix eviction → pass 2 local hit 0, external full, THE
+LOAD FIRES + byte-identity — the first actual LMC retrieval on any
+lane) + the NEW mixed-source arm (local hit at depth X + a deeper
+external tail, MTP-enabled retrieve the sharpest probe,
+completion_tokens == max_tokens the salad discriminator) + the LCM
+assertion + the four re-derived census forms (11/31/11) + the LMCINIT
+gate + the STORES1 guard + the acceptance windows in the r383 band
+(the r384 determinism law) on the champion env posture unchanged (the
+r370-established fp8 main-KV + the r372-established fp8 idx + the PLE
+15 GiB tier + mamba align + the r386 graph posture), then the dense
+qwen3.8 churn-cell load proof, then the NEW gemma LMC leg (first-ever
+ARC_LMC=1 boot under the fixed kit + the gemma skin law), then the
+multimodal + compile-lane rungs, P7.8 (the faces battery), P7.9 cert
+(the WIDENED all-models precondition), P7.10 the docs-currency final
+phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
