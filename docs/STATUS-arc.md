@@ -1724,6 +1724,99 @@ battery), P7.9 cert (the WIDENED all-models precondition — the
 gemma LMC lane joins the set once green), P7.10 the docs-currency
 final phase (the LAST phase).
 
+**P7.7 r394+r398 — the qwen4 churn-cell re-leg HONEST RED at the
+THIRD first-execution register defect (the mamba whole-pool view on
+the HMA shared buffer) + the r398 fix written (the per-group
+page-region pool views)** (`results/2026-12-09-p77-r394-lmc-releg/`
+150 SUMS members + `results/2026-12-09-p77-r398-mamba-pool-view/`
+5 SUMS members, 2026-12-09): the r394 leg ran the churn-cell
+re-leg on the p74k CONVERGED kit — both TP workers died at
+23:23:09Z ~3 min into cell A's boot with `RuntimeError: shape
+'[3517, 589981]' is invalid for input of size 2074963968` at the
+kit's mamba pool view, and the live numbers name the defect
+completely: the shared hybrid buffer 2,074,963,968 B ≈ the whole
+1.94 GiB KV budget (on qwen4's HMA wheel ALL pool classes share
+ONE raw buffer; a mamba layer's `untyped_storage()` spans the
+ENTIRE buffer), `num_blocks=3517` PRIME, `page_bytes=589,981` the
+floor artifact NOT the padded page 589,824, off by 791 — the
+legacy whole-storage `[num_blocks, page_bytes]` view cannot exist
+on this pool by construction. The register chain: r388 (the
+wrapper-blind walk, fixed r389) → r392 (the dtype `element_size`
+death, fixed r393) → r394 (the whole-storage pool view, fixed
+r398) — each defect died exactly ONE register site further; this
+boot reached DEEPER than any prior qwen4 LMC boot. **Cell A's
+GREEN deliverables (live ×2 TP ranks)**: the census set
+REPRODUCED LIVE — hybrid mode `attn layers=11 mamba layers=31
+(fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824
+tpp=1152)`, `Hybrid register_kv_caches: 11 attn tensors`,
+`LMCache compressed idx layers: 11`, the chunk clamp 1024 → 1152,
+the mamba CPU pool 16 → 8 GB, the QSA idx pool 16 → 1 GB, the
+v136b override line (`spec 589824 -> true 573440`), the whole
+r396 fail-loud set QUIET (zero raises), the r388 dense-fallback
+banner GONE, `eagle_detect` ×2, the engine banner
+`kv_shape=(11, 2, 1152, 1, 256)`; the IDXREG census absence is
+DEATH-ORDER (the idx register site sits after the mamba pool
+view); the LMCINSTALL gate FAIL re-located as a STALE FORM (the
+llm-scaler-era r30/r31 install print; the kit binds via the
+src-override finder before that print — the r392 leg recorded the
+IDENTICAL FAIL; the r394b runner re-points the gate to the LMCINIT
+binding form). **Cell B the LMC-off control GREEN end-to-end**:
+pool 323,205 tokens EXACTLY the r386/r388/r392 record, the
+knob-off identity (all LMC-absence proofs zero), the 3-prompt
+battery BYTE-COUNT-IDENTICAL (Paris 262 / Fibonacci 225 /
+noble-gases 287, LP_NAN 0 — the r384 determinism law across BOTH
+the image AND run deltas), acceptance IN the r383 band (mean
+2.50 pos1 0.8000 avg 50.0%), zero kernel faults — the A/B axis
+isolates the defect to LMC. Verdict `R394_LMC_VERDICT RED
+GATE_FAIL=12 CELL_A=lmc_tokens_316888 CELL_B=lmcoff_tokens_323205
+00:10:51Z` (every FAIL the cell-A death cascade; the LMC-on pool
+316,888 the exact r388/r392 record). **THE R398 FIX (+200/-15,
+the kit adapter)**: the legacy view survives GATED (exact AND
+`page_bytes == _psb_padded` — the dense lanes byte-preserved,
+proven on banked dense live numbers: 6035 × 917504 = 5537136640
+exact, the dense page_bytes IS the padded spec page); otherwise
+per-GROUP page-REGION views derived from the tensors THEMSELVES
+(storage_offset × element_size → region start; the second
+layer's offset delta → `_g_psb` cross-checked vs the walk capture
+— a layout drift REFUSES at boot; `stride(0) ∈ {L×psb, psb}`;
+bounds-checked; `[pages×layers, psb_padded]` uint8, one view per
+group); the seed-path law (both live mamba store/load paths ride
+the v136 boundary SEEDS and never touch pool pages — the views
+serve ptr/device role only; the seedless single-view
+`to_gpu`/`from_gpu` now REFUSE LOUDLY on multi-view pools); the
+connector dedup trap fixed (bare `data_ptr()` would collapse the
+4 distinct per-group views of the one shared buffer — the key is
+now the tuple `(data_ptr, storage_offset, shape)`); new walk
+captures `_mamba_group_layers` + `_mamba_page_size_padded`.
+Gates all GREEN locally: py_compile OK; ruff 12/12 ZERO-NEW
+byte-identical signatures; the structure probe 44/44; the full
+305-line diff read end-to-end (the r389/r390 law). Hygiene: the
+EXIT-trap W14 restore GREEN rc=0 00:15:24Z (health + a real
+generation; the rig left on the incumbent), the tarball +
+as-run runner md5-verified in SEPARATE ssh calls, born-redacted
+(3 `<rig-addr>`, residue zero, `results/REDACTION-2026-12-09-
+p77-r394.md`), the banked `*.log` members force-added. NEXT: the
+p74l CONVERGED image build carrying the r398 kit (the improvement-
+convergence law — a re-leg on p74k dies at this same view), then
+the r394b re-leg — the runner with the p74l pins + the LMCINSTALL
+gate re-pointed to the LMCINIT form + the four re-derived census
+forms (11/31/11) + the `${STORES1:-NA}` guard + THE CHURN-CELL
+GATE (pass 1 store → CHURN until native-GPU-prefix eviction →
+pass 2 local hit 0, external full, THE LOAD FIRES — the first
+actual LMC retrieval on any lane) + the mixed-source arm (local
+hit at depth X + a deeper external tail, MTP-enabled retrieve the
+sharpest probe, completion_tokens == max_tokens the salad
+discriminator) + the LCM assertion + the acceptance windows in
+the r383 band (the r384 determinism law) on the champion env
+posture unchanged (the r370-established fp8 main-KV + the
+r372-established fp8 idx + the PLE 15 GiB tier + mamba align +
+the r386 graph posture), then the dense qwen3.8 churn-cell load
+proof, then the NEW gemma LMC leg (first-ever ARC_LMC=1 boot
+under the fixed kit + the gemma skin law), then the multimodal +
+compile-lane rungs, P7.8 (the faces battery), P7.9 cert (the
+WIDENED all-models precondition), P7.10 the docs-currency final
+phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

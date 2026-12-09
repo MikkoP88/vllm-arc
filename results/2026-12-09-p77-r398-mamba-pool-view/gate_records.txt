@@ -1,0 +1,102 @@
+r398 local gate records -- vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+(the r396-landing kit + the r398 edit, working tree)
+
+(Redaction note: the ruff output's scratch-copy path prefix carried the
+operator's local username -- the leak_sweep identity class -- replaced with
+the bare scratch name `kit_head.py` at bank-time, pre-commit; the finding
+lines are verbatim otherwise. 12 occurrences, residue zero.)
+
+== py_compile ==
+
+$ python -m py_compile vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+(no output -- OK)
+
+== ruff (the pinned repo rule set, pyproject) ==
+
+The zero-new law: the r398 edit must leave the HEAD baseline finding set
+byte-identical (the r396 landing recorded "identical 12/12 zero-new").
+
+HEAD baseline (git show HEAD:...vllm_v1_adapter.py, 4995 lines):
+
+  kit_head.py:207:9: SIM108 Use ternary operator `request_configs = extract_request_configs(new_request.sampling_params) if new_request.sampling_params else None` instead of `if`-`else`-block
+  kit_head.py:1152:35: F821 Undefined name `MemoryObj`
+  kit_head.py:1167:37: F821 Undefined name `MemoryObj`
+  kit_head.py:1354:37: F821 Undefined name `MemoryObj`
+  kit_head.py:1371:35: F821 Undefined name `MemoryObj`
+  kit_head.py:1449:5: F841 Local variable `attn_chunk_bytes` is assigned to but never used
+  kit_head.py:2136:121: E501 Line too long (129 > 120)
+  kit_head.py:3067:9: SIM102 Use a single `if` statement instead of nested `if` statements
+  kit_head.py:3690:25: UP031 Use format specifiers instead of percent format
+  kit_head.py:3846:29: UP031 Use format specifiers instead of percent format
+  kit_head.py:4544:9: SIM108 Use ternary operator `request_configs = extract_request.sampling_params ...` instead of `if`-`else`-block
+  kit_head.py:4661:18: F821 Undefined name `KVCacheBlocks`
+  Found 12 errors.
+
+(The 4544 message text abbreviated here only; the signature comparison
+below used the verbatim ruff output.)
+
+Working tree (the r398 edit, 5180 lines):
+
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:207:9: SIM108 ... (identical text)
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1163:35: F821 Undefined name `MemoryObj`
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1192:37: F821 Undefined name `MemoryObj`
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1386:37: F821 Undefined name `MemoryObj`
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1403:35: F821 Undefined name `MemoryObj`
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:1481:5: F841 Local variable `attn_chunk_bytes` is assigned to but never used
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:2191:121: E501 Line too long (129 > 120)
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:3252:9: SIM102 Use a single `if` statement instead of nested `if` statements
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:3875:25: UP031 Use format specifiers instead of percent format
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:4031:29: UP031 Use format specifiers instead of percent format
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:4729:9: SIM108 ... (identical text)
+  vllm_gaudi\xpu\patches\lmcint\vllm_v1_adapter.py:4846:18: F821 Undefined name `KVCacheBlocks`
+  Found 12 errors.
+
+Signature comparison (path:line:col stripped, message text sorted and
+diffed):
+
+  12 /tmp/ruff_head.sig  12 /tmp/ruff_new.sig
+  diff /tmp/ruff_head.sig /tmp/ruff_new.sig && echo RUFF_SIGNATURES_IDENTICAL_ZERO_NEW
+  -> RUFF_SIGNATURES_IDENTICAL_ZERO_NEW
+
+Pairwise code+column sequence identical: SIM108(9) / F821(35) / F821(37)
+/ F821(37) / F821(35) / F841(5) / E501(121) / SIM102(9) / UP031(25) /
+UP031(29) / SIM108(9) / F821(18); every line-number shift is a pure
+insertion offset (non-decreasing with position: +11/+25/+32/+32/+32/+55,
+then +185 for every finding at or past the register site). ZERO-NEW
+PROVEN.
+
+== structure probe ==
+
+results/2026-12-09-p77-r398-mamba-pool-view/probe_r398_structure.py
+-> probe_r398_structure.out: R398_PROBE_OK 44/44 checks
+(43 form/multiplicity pins + 4 ordering chains + 1 guard-order law)
+
+== full diff read ==
+
+The full 305-line kit_r398.diff read end-to-end before banking (the
+r389/r390 law). +200/-15, the ONLY modified tracked file.
+
+== dense-lane preservation check (the banked live evidence) ==
+
+The exact-branch gate (`num_blocks * page_bytes == storage.nbytes()` AND
+`page_bytes == _psb_padded`) was verified against the banked DENSE-lane
+boot logs (the class the r392 lesson demands: prove the gate on recorded
+live numbers, not on a derivation). Every banked dense mamba-pool record
+shows the legacy invariants EXACT:
+
+  Mamba pool: storage 5537136640, num_blocks 6035, page_bytes 917504
+    -> 6035 * 917504 = 5537136640 exact
+  Mamba pool: storage 10963976192, num_blocks 12869, page_bytes 851968
+    -> exact
+  (and every other banked instance; the dense page_bytes IS the PADDED
+  spec page -- the pool storage is padded to the spec page on dense too,
+  the v136b override only re-points the CONTENT page used by the
+  MemoryObj sizing, never page_bytes)
+
+So on the dense lane: page_bytes == spec page_size_bytes == the walk's
+_mamba_page_size_padded capture -> the legacy exact branch fires ->
+byte-identical behavior. On qwen4's HMA shared buffer the floor artifact
+breaks BOTH conditions by construction (589981 != 589824; 3517 prime)
+-> the per-group path. The two pool classes are discriminated by their
+own recorded numbers, not by model names.
+

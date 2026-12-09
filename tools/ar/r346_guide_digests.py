@@ -336,6 +336,7 @@ FROZEN_BLOCKS = {
         ('prose', '**P7.7 r395 — the P7.7c all-models LMC master su', 'f1052c482ff655b58636fda567f59d14bea8e5df338f542a7e05cf13c2b1fe22', 81),
         ('prose', '**P7.7 r396 — the P7.7c gemma two-head-size fix ', '4afd26a42c7e4113d99d4bb98659c057a918031e4473664f3a37807415386f42', 88),
         ('prose', '**P7.7 r397 — the p74k CONVERGED image build GRE', 'c7c8fc66cab1fd2d1bd454dd75722da91bc0d05d2611073e1ec1368f88444a7b', 77),
+        ('prose', '**P7.7 r394+r398 — the qwen4 churn-cell re-leg H', '5ec6ddec568afe87c1f54e3d5bf52174bdd6149b20a19e50dc023e0942eba06b', 92),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [
