@@ -1,0 +1,227 @@
+r401 derivation records -- the p74m CONVERGED-image build leg.
+All outputs AS-RUN locally on the Windows python 3.12 host,
+2026-12-09. Local scratch paths scrubbed to <local-tmp> at
+file-write time (the leak-sweep identity class, the r398 bank
+precedent). The four blocks below are the complete local proof
+chain that preceded the rig-side ship + build.
+
+==============================================================================
+A) THE NEEDLE-SET DERIVATION (r401_derive_needles.py, executed
+   against the ACTUAL 9f644424 bytes -- the r397
+   derived-not-asserted law: exec-parse the prior build tool's
+   FORMS/GONE_FORMS blocks, re-count every form against the new
+   bytes, classify KEEP/RECOUNT/VANISHED, prove the new r400
+   forms ABSENT from both prior generations, prove every stale
+   form PRESENT in the era it discriminates, re-prove the AST
+   census + every ordering chain at text-offset level):
+   NOTE on the count line: the derivation script's own summary
+   says 117 positive because it classifies the r399 carried set
+   (102) + the new r400 forms (15); the shipped tools carry 118
+   need lines -- the +1 is the r398 backbone anchor
+   'int(_t1.storage_offset()) * _eb - _off0_b' added from the
+   r400 structure probe after the derivation ran (its count
+   unchanged at 1 across p74l/p74k/p74m, so it belongs to the
+   carried set in substance; the needle-accounting correction
+   is recorded in the r401 tool-pair commit message).
+
+r399 form set parsed: 103 positive + 6 gone
+
+== KEEP (unchanged count): 102
+
+== RECOUNT (count changed p74l -> p74m): 0
+
+== VANISHED (positive in p74l, absent in p74m -> p74l-era GONE): 1
+  r398 stride law text: p74l=1 -> p74m=0  form='dense (B,L) page-grid law broke on group '
+
+== old GONE set still gone in p74m?
+  OK  the p74j one-line load-event instrument: p74m=0
+  OK  the p74j dtype element_size call (the r392 death): p74m=0
+  OK  the p74j idt element_size call (the r393 latent twin): p74m=0
+  OK  the p74k unconditional legacy view (the r394 death): p74m=0
+  OK  the p74k bare data_ptr dedup key: p74m=0
+  OK  the p74k single-view wiring: p74m=0
+
+== NEW r400 forms: present in p74m at count, absent from p74l AND p74k
+  OK  comment: two pool classes: p74m=1 p74l=0 p74k=0
+  OK  comment: block-outermost law head: p74m=1 p74l=0 p74k=0
+  OK  assert: strided span: p74m=1 p74l=0 p74k=0
+  OK  assert: stride law: p74m=1 p74l=0 p74k=0
+  OK  assert: region bound: p74m=1 p74l=0 p74k=0
+  OK  form: as_strided: p74m=1 p74l=0 p74k=0
+  OK  form: strided shape: p74m=1 p74l=0 p74k=0
+  OK  form: strided strides: p74m=1 p74l=0 p74k=0
+  OK  form: _pool_bpb deriv: p74m=1 p74l=0 p74k=0
+  OK  form: nbytes // npages: p74m=1 p74l=0 p74k=0
+  OK  form: nbytes % npages: p74m=1 p74l=0 p74k=0
+  OK  form: span head: p74m=1 p74l=0 p74k=0
+  OK  form: span block term: p74m=1 p74l=0 p74k=0
+  OK  form: span layer term: p74m=1 p74l=0 p74k=0
+  OK  form: span bound check: p74m=1 p74l=0 p74k=0
+
+== p74l-era GONE forms: present in p74l, absent in p74m
+  OK  old stride-law text: p74m=0 p74l=1 p74k=0
+  OK  old r398 stride assert: p74m=0 p74l=1 p74k=0
+  OK  old r398 region assert: p74m=0 p74l=1 p74k=0
+  OK  old leading comment: p74m=0 p74l=1 p74k=0
+
+== the r398 ordering chains still hold on p74m bytes
+  OK  @138779 < @139049 (ok)
+  OK  @139049 < @139742 (ok)
+  OK  @139742 < @139875 (ok)
+  OK  @139875 < @146731 (ok)
+  OK  @146731 < @147222 (ok)
+  OK  @50545 < @51579 (ok)
+  OK  @48128 < @48423 (ok)
+  OK  @48423 < @48584 (ok)
+  OK  @78941 < @89745 (ok)
+  OK  @89745 < @138779 (ok)
+
+== the r400 ordering chains on p74m bytes
+  OK  @139049 < @142449 (ok)
+  OK  @137847 < @143891 (ok)
+  OK  @143891 < @144898 (ok)
+  OK  @144479 < @144898 (ok)
+  OK  @144898 < @145444 (ok)
+  OK  @145444 < @146023 (ok)
+  OK  @146023 < @146604 (ok)
+  OK  @144898 < @146731 (ok)
+
+== AST census: connector methods ['__init__', 'get_shape', 'initialize_kvcaches_ptr', '_block_ids', 'from_gpu', 'to_gpu', 'batched_from_gpu', 'batched_to_gpu']
+  OK  connector methods
+  OK  module-level engine builders
+  OK  _arc_attn_pool_view on the impl class
+
+DERIVATION: keep=102 recount=0 vanished=1 old_gone=6 new400=15 gone_p74l=4
+p74m needle set: 117 positive (102 carried + 0 recounted + 15 new r400) + 10 GONE (6 prior-era + 4 p74l-era)
+R401_DERIVATION_ALL_GREEN
+
+==============================================================================
+B) THE STALE-KIT DISCRIMINATION vs p74l (r401_ship_verify.py on
+   the extracted p74l-era kit -- the stale kit MUST FAIL: a
+   p74l tarball cannot pass the ship gate at R401_PIN_KIT_OK
+   nor the build preflight / the in-image census):
+
+NEED-FAIL 'the r400 two-pool-classes comment': 0 != 1
+NEED-FAIL 'the r400 block-outermost law head': 0 != 1
+NEED-FAIL 'the r400 strided span assert': 0 != 1
+NEED-FAIL 'the r400 stride-law assert': 0 != 1
+NEED-FAIL 'the r400 region-bound assert': 0 != 1
+NEED-FAIL 'the r400 as_strided window': 0 != 1
+NEED-FAIL 'the r400 strided shape': 0 != 1
+NEED-FAIL 'the r400 strided strides': 0 != 1
+NEED-FAIL 'the r400 pool pitch deriv': 0 != 1
+NEED-FAIL 'the r400 pool pitch division': 0 != 1
+NEED-FAIL 'the r400 pool pitch exactness gate': 0 != 1
+NEED-FAIL 'the r400 span head': 0 != 1
+NEED-FAIL 'the r400 span block term': 0 != 1
+NEED-FAIL 'the r400 span layer term (the newline tail form: bash-literal)': 0 != 1
+NEED-FAIL 'the r400 span bound check': 0 != 1
+GONE-FAIL 'the p74l stride-law text (the r394b death assert tail)': present 1
+GONE-FAIL 'the p74l r398 stride assert (the r394b death)': present 1
+GONE-FAIL 'the p74l r398 region assert': present 1
+GONE-FAIL 'the p74l region-branch leading comment': present 1
+need lines checked: 118 (fails 15)  GONE lines checked: 10 (stale-present 4)
+R401_DISCRIMINATION_OK (stale kit <local-tmp>\p74l_kit.py fails: 15 missing forms + 4 stale forms)
+
+==============================================================================
+C) THE STALE-KIT DISCRIMINATION vs p74k (same, the p74k-era
+   kit):
+
+NEED-FAIL 'the r398 group-layers field': 0 != 1
+NEED-FAIL 'the r398 padded-page field': 0 != 1
+NEED-FAIL 'the r398 walk local group lists (field+local)': 0 != 2
+NEED-FAIL 'the r398 walk group_mamba_names': 0 != 1
+NEED-FAIL 'the r398 uniform-arm append': 0 != 1
+NEED-FAIL 'the r398 mambaspec-arm append': 0 != 1
+NEED-FAIL 'the r398 walk assign group layers': 0 != 1
+NEED-FAIL 'the r398 mambaspec-arm padded assign': 0 != 1
+NEED-FAIL 'the r398 padded-page bare count': 0 != 4
+NEED-FAIL 'the r398 group-layers bare count': 0 != 3
+NEED-FAIL 'the r398 walk append count': 0 != 2
+NEED-FAIL 'the r398 exact-branch storage gate': 0 != 1
+NEED-FAIL 'the r398 exact-branch padded gate': 0 != 1
+NEED-FAIL 'the r398 padded capture read': 0 != 1
+NEED-FAIL 'the r398 padded capture assert': 0 != 1
+NEED-FAIL 'the r398 region-views init': 0 != 1
+NEED-FAIL 'the r398 raw u8 base': 0 != 1
+NEED-FAIL 'the r398 register group loop': 0 != 1
+NEED-FAIL 'the r398 empty-group assert': 0 != 1
+NEED-FAIL 'the r398 group-head missing assert': 0 != 1
+NEED-FAIL 'the r398 head element_size': 0 != 1
+NEED-FAIL 'the r398 head npages': 0 != 1
+NEED-FAIL 'the r398 head stride0 bytes': 0 != 1
+NEED-FAIL 'the r398 head offset bytes': 0 != 1
+NEED-FAIL 'the r398 second-tensor assert': 0 != 1
+NEED-FAIL 'the r398 psb seed': 0 != 1
+NEED-FAIL 'the r398 psb cross-check': 0 != 1
+NEED-FAIL 'the r398 psb cross-check arithmetic': 0 != 1
+NEED-FAIL 'the r398 page-grid law text (carried into the r400 assert)': 0 != 1
+NEED-FAIL 'the r398 npages assert': 0 != 1
+NEED-FAIL 'the else-branch stride law frame': 0 != 1
+NEED-FAIL 'the else-branch stride L*psb form': 0 != 1
+NEED-FAIL 'the else-branch region bytes': 0 != 1
+NEED-FAIL 'the else-branch bounds assert': 0 != 1
+NEED-FAIL 'the else-branch region view': 0 != 1
+NEED-FAIL 'the r398 region census log': 0 != 1
+NEED-FAIL 'the r398 kvcaches assign': 0 != 1
+NEED-FAIL 'the r398 post_init views': 0 != 1
+NEED-FAIL 'the r398 views wiring count': 0 != 2
+NEED-FAIL 'the r398 tuple dedup decl': 0 != 1
+NEED-FAIL 'the r398 tuple key offset': 0 != 1
+NEED-FAIL 'the r398 tuple key shape': 0 != 1
+NEED-FAIL 'the r398 seedless store guard': 0 != 1
+NEED-FAIL 'the r398 seedless load guard': 0 != 1
+NEED-FAIL 'the r398 seedless single-view law': 0 != 2
+NEED-FAIL 'the r398 seed law text count': 0 != 2
+NEED-FAIL 'the span-bounds law text (carried: the r400 span assert reuses it)': 0 != 1
+NEED-FAIL 'the r400 two-pool-classes comment': 0 != 1
+NEED-FAIL 'the r400 block-outermost law head': 0 != 1
+NEED-FAIL 'the r400 strided span assert': 0 != 1
+NEED-FAIL 'the r400 stride-law assert': 0 != 1
+NEED-FAIL 'the r400 region-bound assert': 0 != 1
+NEED-FAIL 'the r400 as_strided window': 0 != 1
+NEED-FAIL 'the r400 strided shape': 0 != 1
+NEED-FAIL 'the r400 strided strides': 0 != 1
+NEED-FAIL 'the r400 pool pitch deriv': 0 != 1
+NEED-FAIL 'the r400 pool pitch division': 0 != 1
+NEED-FAIL 'the r400 pool pitch exactness gate': 0 != 1
+NEED-FAIL 'the r400 span head': 0 != 1
+NEED-FAIL 'the r400 span block term': 0 != 1
+NEED-FAIL 'the r400 span layer term (the newline tail form: bash-literal)': 0 != 1
+NEED-FAIL 'the r400 span bound check': 0 != 1
+GONE-FAIL 'the p74k unconditional legacy view (the r394 death)': present 1
+GONE-FAIL 'the p74k bare data_ptr dedup key': present 1
+GONE-FAIL 'the p74k single-view wiring': present 3
+need lines checked: 118 (fails 62)  GONE lines checked: 10 (stale-present 3)
+R401_DISCRIMINATION_OK (stale kit <local-tmp>\p74k_kit.py fails: 62 missing forms + 3 stale forms)
+
+==============================================================================
+D) THE LOCAL EMBEDDED-ASSERT DRY-RUN (r401_dryrun.py -- the r397
+   lesson applied: an AST-parse proves SYNTAX, never semantics;
+   the build tool's in-image assert extracted VERBATIM from the
+   heredoc, ONLY the two pathlib path constants re-pointed at a
+   materialized git-archive 9f644424 tree, sections 1-5 run
+   against the REAL committed bytes; section 6 skipped locally
+   [needs torch] -- the image proves it at build time):
+   ENVIRONMENT CATCH during the materialization: MSYS md5sum
+   emits BINARY-mode lines ('<hash> *<path>', one space) while
+   the rig's Linux coreutils emits text-mode ('<hash>  <path>',
+   two spaces) -- the assert's partition('  ') parser expects
+   the rig form, so the local overlay.md5 was regenerated in
+   the rig's exact format before the run. The rig-side build
+   then passed this section on the FIRST attempt.
+
+HEREDOC_EXTRACT_OK 26027 chars, ast-parses
+PAIR_PREFLIGHT_OK the needle block byte-identical: 118 need + 10 GONE
+TRIPLE_CONSISTENCY_OK 118 FORMS + 10 GONE_FORMS identical across ship preflight, build preflight, in-image blocks, and the generated blocks (same order, same forms, same counts)
+P74M_BYTES_OK 1 file installed byte-identical (the r400 lmcint/vllm_v1_adapter.py, md5 ee107df6fba88ec104a9370f94ea395c)
+P74M_INHERITED_OK the 8 inherited kit files byte-identical to the r387-proven set (the overlay is 1 file)
+P74M_KIT_FORM_OK the converged set lives in the installed kit (128 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end, the r398 mamba pool-view fix end-to-end, the r400 block-outermost stride-law fix end-to-end; the 10 stale forms GONE -- 3 p74j-era + 3 p74k-era + 4 p74l-era)
+P74M_AST_OK the connector's 8 methods + the module-level engine builders + the walk isinstance LINE order (['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec']): the wrapper branch FIRST, the MLA-compressed class before every Full/Sliding classification
+P74M_R398_ORDER_OK the r398 ordering chains live (the register chain: padded capture -> exact gate -> region loop -> census log -> wiring; the store guard before the load guard; the tuple key before the dedup collapse; the field decls before the walk capture before the register read)
+P74M_R400_ORDER_OK the r400 ordering chains live (the exact gate before the r400 law head; the two-pool-classes comment before the pool-pitch derivation before the span assert before the strided append; the strided branch BEFORE the else stride law; the else region bound BEFORE the .view append; the loop closes BEFORE the census log)
+P74M_PYCOMPILE_OK the r400 kit + the whole lmcint tree + the inherited patch files
+SECTION_6_SKIPPED (needs torch -- the image proves it at build time)
+R401_LOCAL_DRYRUN_ALL_GREEN (sections 1-5 on the real 9f644424 bytes: BYTES + INHERITED + KIT_FORM + AST + R398_ORDER + R400_ORDER + PYCOMPILE; tool-pair + triple needle consistency)
+
+R401_LOCAL_RECORDS_ALL_GREEN (A + B + C + D)

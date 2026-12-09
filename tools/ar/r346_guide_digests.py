@@ -339,6 +339,7 @@ FROZEN_BLOCKS = {
         ('prose', '**P7.7 r394+r398 — the qwen4 churn-cell re-leg H', '5ec6ddec568afe87c1f54e3d5bf52174bdd6149b20a19e50dc023e0942eba06b', 92),
         ('prose', '**P7.7 r399 — the p74l CONVERGED image build GRE', 'b2c519bd252a672a86724080b12429625d8ec1b5066fd85b92283854ddb2ef49', 110),
         ('prose', '**P7.7 r394b+r400 — the qwen4 churn-cell re-leg ', '2fb89629aaa673b43eb6025575dadd4f8c292f4703ebdb16fa24d41b84e7d2e4', 100),
+        ('prose', '**P7.7 r401 — the p74m CONVERGED image build GRE', 'fec3e67c0b2014caa5807af27504f163c52666afa59d3474c86f7652aa86b255', 57),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [
