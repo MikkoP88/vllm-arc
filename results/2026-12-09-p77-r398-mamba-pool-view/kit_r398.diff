@@ -1,0 +1,305 @@
+diff --git a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+index b5fb8eb1..6019a756 100644
+--- a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
++++ b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+@@ -1114,13 +1114,24 @@ class MambaPageConnector(GPUConnectorInterface):
+         if "kvcaches" in kwargs:
+             kvs = kwargs["kvcaches"]
+             # kvcaches may arrive per-layer (shared storage); dedup to the
+-            # single pool view.
++            # single pool view. arc r398: the dedup key is (storage ptr,
++            # byte offset, shape) -- a bare storage-ptr key would collapse
++            # the DISTINCT per-group region views of a shared HMA buffer
++            # (qwen4: four mamba group regions in one storage) down to the
++            # first, silently losing three pools.
+             if len(kvs) > 1:
+-                seen: dict[int, torch.Tensor] = {}
++                seen: dict[tuple, torch.Tensor] = {}
+                 for t in kvs:
+                     if isinstance(t, list):
+                         t = t[0]
+-                    seen.setdefault(t.untyped_storage().data_ptr(), t)
++                    seen.setdefault(
++                        (
++                            t.untyped_storage().data_ptr(),
++                            int(t.storage_offset()),
++                            tuple(t.shape),
++                        ),
++                        t,
++                    )
+                 kvs = list(seen.values())
+             self.kvcaches = kvs
+             self.device = kvs[0].device
+@@ -1153,6 +1164,20 @@ class MambaPageConnector(GPUConnectorInterface):
+         """CPU MemoryObj -> mamba pool pages."""
+         slot_mapping = kwargs["slot_mapping"]
+         ids = self._page_ids(slot_mapping, start, end)
++        # arc r398: a padded multi-group pool (one region view per group;
++        # rows are psb_PADDED while self.page_size_bytes is the TRUE
++        # content page post-v136b) cannot be addressed by this legacy
++        # single-view row op -- the seedless pool path is unsupported on
++        # that class. Both live paths (store/load) ride the v136 boundary
++        # seeds and never touch the pool; refuse loudly here so a future
++        # seedless boot names this class instead of corrupting pages.
++        if len(self.kvcaches or []) != 1:
++            raise RuntimeError(
++                "arc r398: seedless mamba store on a padded multi-group "
++                f"pool is unsupported ({len(self.kvcaches or [])} region "
++                f"views, psb={self.page_size_bytes}); the v136 boundary-"
++                "seed path is the supported store on this pool class"
++            )
+         pool = self.kvcaches[0]  # [num_pages, page_size_bytes] uint8
+         src = (
+             memory_obj.tensor.view(torch.uint8)
+@@ -1168,6 +1193,13 @@ class MambaPageConnector(GPUConnectorInterface):
+         """Mamba pool pages -> CPU MemoryObj."""
+         slot_mapping = kwargs["slot_mapping"]
+         ids = self._page_ids(slot_mapping, start, end)
++        if len(self.kvcaches or []) != 1:
++            raise RuntimeError(
++                "arc r398: seedless mamba load on a padded multi-group "
++                f"pool is unsupported ({len(self.kvcaches or [])} region "
++                f"views, psb={self.page_size_bytes}); the v136 boundary-"
++                "seed path is the supported load on this pool class"
++            )
+         pool = self.kvcaches[0]
+         gathered = pool.index_select(0, ids)
+         memory_obj.tensor.view(torch.uint8).reshape(
+@@ -1749,6 +1781,16 @@ class LMCacheConnectorV1Impl:
+         self._mamba_page_size_bytes: int | None = None
+         self._mamba_tokens_per_page: int | None = None
+         self._mamba_group_ids: list[int] = []
++        # arc r398: the per-GROUP mamba layer lists (walk order) and the
++        # SPEC's padded page bytes captured at classification time -- the
++        # register-time pool-view derivation needs the padded value even
++        # after the v136b override re-points _mamba_page_size_bytes to the
++        # TRUE (content) page. On a padded shared-storage pool (qwen4's
++        # HMA wheel: attn+mamba+idx in ONE raw buffer, mamba pages padded
++        # 573440 -> 589824) the historical whole-storage
++        # [num_blocks, page_bytes] view cannot exist -- see register_kv_caches.
++        self._mamba_group_layers: list[list[str]] = []
++        self._mamba_page_size_padded: int | None = None
+         self._attn_kvcaches: list[torch.Tensor] = []
+         self._mamba_kvcaches: list[torch.Tensor] = []
+         self.mamba_engine: LMCacheEngine | None = None
+@@ -1785,6 +1827,10 @@ class LMCacheConnectorV1Impl:
+             idx_names: list[str] = []
+             idx_geom: tuple | None = None
+             mamba_group_ids: list[int] = []
++            # arc r398: per-group mamba layer lists, parallel to
++            # mamba_group_ids (the register-time pool-view derivation walks
++            # one region per group).
++            mamba_group_layers: list[list[str]] = []
+             fa_group_ids: list[int] = []
+             # arc r396: the per-GROUP attention census (see the
+             # _attn_groups field comment). group_attn_names/geom are
+@@ -1806,6 +1852,7 @@ class LMCacheConnectorV1Impl:
+                     # on its own spec.
+                     group_fa = False
+                     group_mamba = False
++                    group_mamba_names: list[str] = []
+                     group_attn_names = []
+                     group_attn_geom = None
+                     for layer_name, layer_spec in spec.kv_cache_specs.items():
+@@ -1828,8 +1875,12 @@ class LMCacheConnectorV1Impl:
+                                     "are not supported"
+                                 )
+                             self._mamba_page_size_bytes = layer_spec.page_size_bytes
++                            self._mamba_page_size_padded = (
++                                layer_spec.page_size_bytes
++                            )
+                             self._mamba_tokens_per_page = layer_spec.block_size
+                             mamba_names.append(layer_name)
++                            group_mamba_names.append(layer_name)
+                             group_mamba = True
+                         elif (
+                             isinstance(layer_spec, MLAAttentionSpec)
+@@ -1896,6 +1947,7 @@ class LMCacheConnectorV1Impl:
+                         # state buckets -- is not a store participant: skip.
+                     if group_mamba:
+                         mamba_group_ids.append(g_idx)
++                        mamba_group_layers.append(list(group_mamba_names))
+                     if group_fa:
+                         fa_group_ids.append(g_idx)
+                         assert group_attn_geom is not None
+@@ -1924,7 +1976,9 @@ class LMCacheConnectorV1Impl:
+                         )
+                     mamba_group_ids.append(g_idx)
+                     mamba_names.extend(group.layer_names)
++                    mamba_group_layers.append(list(group.layer_names))
+                     self._mamba_page_size_bytes = spec.page_size_bytes
++                    self._mamba_page_size_padded = spec.page_size_bytes
+                     self._mamba_tokens_per_page = spec.block_size
+                 elif (
+                     isinstance(spec, MLAAttentionSpec)
+@@ -1986,6 +2040,7 @@ class LMCacheConnectorV1Impl:
+                             self._arc_tq_slot_bytes = int(spec.state_content_bytes)
+                         self._arc_tq_page_tokens = int(spec.block_size)
+             self._mamba_group_ids = mamba_group_ids
++            self._mamba_group_layers = mamba_group_layers
+             self._mamba_layer_names = mamba_names
+             if mamba_group_ids:
+                 self._mamba_group_idx = mamba_group_ids[0]
+@@ -2852,20 +2907,150 @@ class LMCacheConnectorV1Impl:
+                     self.mamba_engine.gpu_connector.page_size_bytes = (
+                         layer_page_bytes
+                     )
+-                logger.info(
+-                    "Mamba pool: storage %d bytes, num_blocks %d, "
+-                    "page_bytes %d (spec page_size_bytes %d, tpp %d)",
+-                    storage.nbytes(),
+-                    num_blocks,
+-                    page_bytes,
+-                    self._mamba_page_size_bytes,
+-                    self._mamba_tokens_per_page,
++                # arc r398 (P7.7b): the legacy whole-storage
++                # [num_blocks, page_bytes] view assumed a DEDICATED,
++                # UNPADDED, single-geometry mamba storage -- true on the
++                # dense-GDN lane (the r383/r386 green legs: storage =
++                # rows x 858112 exactly, the fallback derivation was
++                # exact), FALSE on qwen4's HMA wheel by construction: every
++                # pool shares ONE raw buffer (attn+mamba+idx; the r394 boot:
++                # storage 2074963968 B ~ the whole 1.94 GiB KV budget), the
++                # mamba pages are PADDED (573440 true + 16384 pad = 589824,
++                # interface.py "Padding mamba page size by 2.86%"), and the
++                # 31 recurrent layers ride FOUR interleave groups at
++                # different buffer offsets -- so kv_cache_config.num_blocks
++                # (3517, prime) can never divide the storage and the
++                # floored page_bytes (589981 != 589824) made the view raise
++                # "shape '[3517, 589981]' is invalid" (the r394 register
++                # death, the third first-execution defect in the chain).
++                # Take the legacy view ONLY when it is exact AND matches the
++                # spec page (the proven lanes keep byte-identical behavior);
++                # otherwise build per-GROUP dense page-REGION views: the
++                # wheel's own compute_layout_strides page-grid assert makes
++                # each group's (B, L) page grid dense at the padded page, so
++                # every group's region is one contiguous
++                # [pages x layers x psb_padded] slice -- viewable as
++                # [pages*layers, psb_padded] uint8. Both live store/load
++                # paths ride the v136 boundary SEEDS (never the pool), so
++                # the views serve the ptr/device role; the seedless pool
++                # ops refuse loudly on the padded multi-group class
++                # (MambaPageConnector.to_gpu/from_gpu).
++                _psb_padded = self._mamba_page_size_padded
++                assert _psb_padded is not None, (
++                    "arc r398: mamba pool view reached without the walk's "
++                    "padded-page capture"
+                 )
+-                pool_view = raw.view(torch.uint8).view(num_blocks, page_bytes)
+-                self._mamba_kvcaches = [pool_view]
+-                self.mamba_engine.post_init(kvcaches=[pool_view])
++                if (
++                    num_blocks * page_bytes == storage.nbytes()
++                    and page_bytes == _psb_padded
++                ):
++                    logger.info(
++                        "Mamba pool: storage %d bytes, num_blocks %d, "
++                        "page_bytes %d (spec page_size_bytes %d, tpp %d)",
++                        storage.nbytes(),
++                        num_blocks,
++                        page_bytes,
++                        _psb_padded,
++                        self._mamba_tokens_per_page,
++                    )
++                    pool_views = [
++                        raw.view(torch.uint8).view(num_blocks, page_bytes)
++                    ]
++                else:
++                    pool_views = []
++                    _g_pages: list[int] = []
++                    _raw_u8 = raw.view(torch.uint8)
++                    for g_layers in self._mamba_group_layers:
++                        assert g_layers, (
++                            "arc r398: empty mamba group layer list"
++                        )
++                        _t0 = kv_caches.get(g_layers[0])
++                        if isinstance(_t0, list):
++                            _t0 = _t0[0]
++                        assert _t0 is not None, (
++                            "arc r398: mamba group head tensor missing "
++                            f"from kv_caches: {g_layers[0]}"
++                        )
++                        _eb = _t0.element_size()
++                        _npages = int(_t0.shape[0])
++                        _g_pages.append(_npages)
++                        _stride0_b = int(_t0.stride(0)) * _eb
++                        _off0_b = int(_t0.storage_offset()) * _eb
++                        _g_psb = _psb_padded
++                        if len(g_layers) > 1:
++                            _t1 = kv_caches.get(g_layers[1])
++                            if isinstance(_t1, list):
++                                _t1 = _t1[0]
++                            assert _t1 is not None, (
++                                "arc r398: mamba group second tensor "
++                                f"missing from kv_caches: {g_layers[1]}"
++                            )
++                            # BLNHC puts the layer dim inner in the dense
++                            # (B, L) page grid, so adjacent layers of one
++                            # group sit one PADDED page apart; derive the
++                            # page from the tensors themselves (never from
++                            # the config) and cross-check against the
++                            # walk's spec capture.
++                            _g_psb = (
++                                int(_t1.storage_offset()) * _eb - _off0_b
++                            )
++                        assert (
++                            _g_psb == _psb_padded
++                        ), (
++                            "arc r398: derived mamba padded page "
++                            f"{_g_psb} != spec {_psb_padded} (group head "
++                            f"{g_layers[0]}) -- the page-grid layout law "
++                            "(dense (B,L) at the padded page) broke; read "
++                            "the boot census"
++                        )
++                        assert _npages > 0, (
++                            f"arc r398: non-positive page count ({_npages}) "
++                            f"on mamba group head {g_layers[0]}"
++                        )
++                        # The page-row stride must be the group's layer
++                        # count x the padded page in EITHER page-grid order
++                        # (B-major: layers inner; L-major: pages inner) --
++                        # anything else means the assumed dense grid does
++                        # not hold for this pool and the boot must refuse
++                        # here, not corrupt at first store.
++                        assert _stride0_b in (
++                            len(g_layers) * _g_psb,
++                            _g_psb,
++                        ), (
++                            "arc r398: mamba layer page stride "
++                            f"{_stride0_b} B is neither L*psb "
++                            f"({len(g_layers)}*{_g_psb}) nor psb -- the "
++                            f"dense (B,L) page-grid law broke on group "
++                            f"head {g_layers[0]}"
++                        )
++                        _region = _npages * len(g_layers) * _g_psb
++                        assert _off0_b + _region <= storage.nbytes(), (
++                            "arc r398: mamba group region "
++                            f"[{_off0_b}, {_off0_b + _region}) exceeds the "
++                            f"shared storage {storage.nbytes()} (group "
++                            f"head {g_layers[0]}) -- the derived geometry "
++                            "does not describe this pool"
++                        )
++                        pool_views.append(
++                            _raw_u8[
++                                _off0_b : _off0_b + _region
++                            ].view(_npages * len(g_layers), _g_psb)
++                        )
++                    logger.info(
++                        "Mamba pool (arc r398 per-group regions): storage "
++                        "%d bytes, %d groups, psb_padded %d (v136b page "
++                        "%d), pages/group %s, regions %s",
++                        storage.nbytes(),
++                        len(pool_views),
++                        _psb_padded,
++                        self._mamba_page_size_bytes,
++                        _g_pages,
++                        [tuple(v.shape) for v in pool_views],
++                    )
++                self._mamba_kvcaches = pool_views
++                self.mamba_engine.post_init(kvcaches=pool_views)
+                 self.mamba_engine.gpu_connector.initialize_kvcaches_ptr(
+-                    kvcaches=[pool_view]
++                    kvcaches=pool_views
+                 )
+ 
+                 # arc r390 (P7.7b): register the compressed QSA idx tensors
