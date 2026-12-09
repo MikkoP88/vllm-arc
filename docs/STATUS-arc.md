@@ -1928,6 +1928,107 @@ the multimodal + compile-lane rungs, P7.8 (the faces battery),
 P7.9 cert (the WIDENED all-models precondition), P7.10 the
 docs-currency final phase (the LAST phase).
 
+**P7.7 r394b+r400 — the qwen4 churn-cell re-leg on p74l HONEST RED at
+the FOURTH first-execution register defect (the page-row stride on the
+BLOCK-OUTERMOST shared pool) + the r400 fix written (the
+block-outermost stride law)** (banks
+`results/2026-12-09-p77-r394b-lmc-releg/` 150 SUMS members +
+`results/2026-12-09-p77-r400-block-outermost-stride/` 10 SUMS
+members, 2026-12-09): the verdict
+`R394B_LMC_VERDICT RED GATE_FAIL=11
+CELL_A=lmc_tokens_316888_loads_NA_MIX_m1_NA_m2_NA
+CELL_B=lmcoff_tokens_323205 2026-12-09T02:13:00Z` — the
+improvement-convergence law proven LIVE a second time (a re-leg on
+p74k dies at the whole-pool view, a re-leg on p74l dies ONE register
+site deeper at the r398 page-stride guard), both TP workers dying at
+01:25:19Z with `arc r398: mamba layer page stride 6893568 B is
+neither L*psb (10*589824) nor psb` on group head
+`language_model.model.layers.0.linear_attn` — the fail-loud design
+doing its work (refusing at boot, never corrupting at first store);
+the register chain reads r388 (wrapper-blind walk, fixed r389) → r392
+(dtype element_size death, fixed r393) → r394 (whole-storage pool
+view, fixed r398) → r394b (the page-row stride, fixed r400). Cell A's
+green deliverables, past the r394 site: the 11/31/11 census set
+REPRODUCED ×2 TP ranks, `kv_tokens_cellA=316888` EXACTLY the
+r388/r392/r394 record, `R394B_A_LMCINSTALL_OK` — the gate RE-POINTED
+to the LMCINIT binding form GREEN ×2 (the stale llm-scaler-era
+install-print FAIL class of r392/r394 CLOSED), LMCINIT ×2,
+eagle_detect ×2, the r396 fail-loud set QUIET; `idx_register_census=0`
+is DEATH-ORDER not a defect (the idx register site sits AFTER the
+mamba pool view; the boot died one site before it). Cell B the
+LMC-off control GREEN end-to-end: pool 323,205 tokens EXACTLY the
+four-generation invariant, the knob-off identity at BOTH the log and
+the process-env level, the r386 spec+graph posture reproduced
+verbatim, acceptance IN the r383 band (`R394B_B_PARSE mean_len=2.56
+pos1=0.8470 avg_pct=51.9`, `R394B_B_ACCEPT_OK`),
+`ab_pool_delta=-6317` EXACTLY the r388 record, RAM oom 0, kernel
+faults 0 — the death is LMC-register-specific. **The root cause
+proven EMPIRICALLY** — the r400 layout probe (CPU-only in the p74l
+image, as-run output banked) reconstructs the qwen4 TP2 spec topology
+and runs the WHEEL'S OWN grouping+assembly: 5 groups,
+`bytes_per_block=6893568 num_blocks=301 buffer=2074963968` (the live
+allocation TO THE BYTE), EVERY group's tensor at offset 0 with
+bstride 6,893,568, `TOTAL_PAIRWISE_OVERLAPS=64` — THE
+BLOCK-OUTERMOST STRIDE LAW: the live layout is BLNHC, on which
+`interleaved_block_stride = bytes_per_block` (the widest group's
+per-block sum) and the groups alias from byte 0 of each block pitch,
+runtime safety being EXCLUSIVE BLOCK-ID OWNERSHIP across groups
+(`KVCacheConfig.num_blocks_of` shared 301; `needs_kv_cache_zeroing`'s
+docstring names the cross-group reuse hazard — the aliasing is
+by-design); the r398 guard encoded only the layer-outer/dense forms
+and its `_g_psb` cross-check PASSED live (layers psb-pitch inner
+within each block). **The r400 fix** (+50 net lines, the kit adapter
+5,180 → 5,230 lines, the ONLY modified tracked file, the 143-line
+diff read end-to-end): THREE accepted stride forms — the POOL PITCH
+(`_pool_bpb = storage.nbytes() // _npages` on exact division → the
+byte-true per-group view a STRIDED window
+`torch.as_strided(_raw_u8, (_npages, L, _g_psb), (_stride0_b,
+_g_psb, 1), _off0_b)` with a span bounds assert), L×psb (dense
+B-major, byte-unchanged), psb (layer-outer, byte-unchanged) — anything
+else refuses loudly, every new assert text named r400; the exact/
+legacy branch gates FIRST untouched; the seed-path law re-proven
+(both live mamba store/load paths ride the v136 boundary SEEDS, the
+views serve only the ptr/device role, the seedless refuse stays
+armed); the DEDUP CONSEQUENCE correct by construction (the three GDN
+groups' byte-identical strided views collapse under the r398 tuple
+key — they address the same bytes, true aliases — while the PLE
+(301,1,589824) stays distinct → 2 pool_views → the seedless refuse
+armed). **The semantic dry-run GREEN** (the r397 lesson applied —
+prove SEMANTICS, not syntax): the REAL 2,074,963,968-byte pool
+allocated on CPU in the image, the fix's exact code path —
+`ALIAS_OK` (6 (b,l) probes incl. (300,9) both directions),
+`IDX_ISOLATION_OK` (the fa idx pages invisible to every view page),
+`NONCONTIG_OK`, `DEDUP_OK` (4 → 2 views), `PLE_OK`, `DENSE_FORM_OK`,
+`R400_DRYRUN_ALL_GREEN`. Gates: py_compile OK; CR-byte 0; ruff the
+HEAD baseline byte-identical 12/12 ZERO-NEW (pure +50 offsets); the
+structure probe 38/38 (30 pins + 8 ordering chains — the p74m
+needle-set derivation input, the r397 derived-not-asserted law).
+Hygiene: the EXIT-trap W14 restore GREEN rc=0 (`W14_HEALTH_OK` +
+`W14_GEN_OK`, W14 restored 02:17:34Z, the rig left on the incumbent,
+no arc container running), the bank born-redacted (3 `<rig-addr>`
+occurrences in the oneCCL DP-group banner lines, byte-exact
+binary-mode, residue zero, `results/REDACTION-2026-12-09-p77-r394b.md`),
+the banked `*.log` members force-added, the r394b runner first-ever
+tracked this PR. NEXT: the p74m CONVERGED image build carrying the
+r400 kit (the improvement-convergence law: a re-leg on p74l dies at
+this same stride defect) with the needle set RE-DERIVED against the
+new bytes, then the r394c re-leg on p74m — the churn-cell gate (pass
+1 store → CHURN until native-GPU-prefix eviction → pass 2 local hit
+0, external full, THE LOAD FIRES + byte-identity — the first actual
+LMC retrieval on any lane) + the mixed-source arm (local hit at
+depth X + a deeper external tail, MTP-enabled retrieve the sharpest
+probe, completion_tokens == max_tokens the salad discriminator) +
+the LCM assertion + the four re-derived census forms (11/31/11) + the
+acceptance windows in the r383 band (the r384 determinism law) on the
+champion env posture unchanged (the r370-established fp8 main-KV +
+the r372-established fp8 idx + the PLE 15 GiB tier + mamba align +
+the r386 graph posture), then the dense qwen3.8 churn-cell load
+proof, then the NEW gemma LMC leg (first-ever ARC_LMC=1 boot under
+the fixed kit + the gemma skin law), then the multimodal +
+compile-lane rungs, P7.8 (the faces battery), P7.9 cert (the WIDENED
+all-models precondition), P7.10 the docs-currency final phase (the
+LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

@@ -1,0 +1,6 @@
+import py_compile
+py_compile.compile("vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py", doraise=True)
+print("PYCOMPILE_OK")
+CR_BYTES 0
+BYTES 250027
+LINES 5230

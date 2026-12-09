@@ -1,0 +1,7 @@
+ALIAS_OK: 6 (b,l) probes map the true pool bytes
+IDX_ISOLATION_OK: the idx pages are outside every view page
+NONCONTIG_OK: expected and accepted (seedless paths refuse)
+DEDUP_OK: 4 groups -> 2 views (3 byte-identical GDN regions collapse; PLE L=1 distinct); seedless refuse still fires (len != 1)
+PLE_OK: L=1 view maps the true single-page rows
+DENSE_FORM_OK: the layer-outer contiguous branch unchanged
+R400_DRYRUN_ALL_GREEN

@@ -1,0 +1,86 @@
+INFO 12-09 02:23:49 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-09 02:23:49 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-09 02:23:49 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-09 02:23:49 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-09 02:23:58 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-09 02:23:58 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+GROUPS: 5
+  g0: 22 layers spec=UniformTypeKVCacheSpecs head=model.layers.0.self_attn page_b=6893568
+  g1: 10 layers spec=UniformTypeKVCacheSpecs head=model.layers.0.linear_attn page_b=5898240
+  g2: 10 layers spec=UniformTypeKVCacheSpecs head=model.layers.1.linear_attn page_b=5898240
+  g3: 10 layers spec=UniformTypeKVCacheSpecs head=model.layers.2.linear_attn page_b=5898240
+  g4:  1 layers spec=UniformTypeKVCacheSpecs head=model.layers.30.linear_attn page_b=589824
+bytes_per_block=6893568 num_blocks=301 tensors=6 buffer=2074963968
+  g0 tensor: nlay=11 head=model.layers.0.self_attn off=0 lstride=589824 bstride=6893568 size=2074963968
+  g0 tensor: nlay=11 head=model.layers.0.qsa_idx off=6488064 lstride=36864 bstride=6893568 size=2074963968
+  g1 tensor: nlay=10 head=model.layers.0.linear_attn off=0 lstride=589824 bstride=6893568 size=2074963968
+  g2 tensor: nlay=10 head=model.layers.1.linear_attn off=0 lstride=589824 bstride=6893568 size=2074963968
+  g3 tensor: nlay=10 head=model.layers.2.linear_attn off=0 lstride=589824 bstride=6893568 size=2074963968
+  g4 tensor: nlay=1 head=model.layers.30.linear_attn off=0 lstride=589824 bstride=6893568 size=2074963968
+BLOCK-0 REGIONS (addr ranges [start, end) per group):
+  g0 model.layers.0.self_attn: [0, 589824)
+  g1 model.layers.0.linear_attn: [0, 589824)
+  g2 model.layers.1.linear_attn: [0, 589824)
+  g3 model.layers.2.linear_attn: [0, 589824)
+  g4 model.layers.30.linear_attn: [0, 589824)
+  g0 model.layers.1.self_attn: [589824, 1179648)
+  g1 model.layers.3.linear_attn: [589824, 1179648)
+  g2 model.layers.4.linear_attn: [589824, 1179648)
+  g3 model.layers.5.linear_attn: [589824, 1179648)
+  g0 model.layers.2.self_attn: [1179648, 1769472)
+  g1 model.layers.6.linear_attn: [1179648, 1769472)
+  g2 model.layers.7.linear_attn: [1179648, 1769472)
+  g3 model.layers.8.linear_attn: [1179648, 1769472)
+  g0 model.layers.3.self_attn: [1769472, 2359296)
+  g1 model.layers.9.linear_attn: [1769472, 2359296)
+  g2 model.layers.10.linear_attn: [1769472, 2359296)
+  g3 model.layers.11.linear_attn: [1769472, 2359296)
+  g0 model.layers.4.self_attn: [2359296, 2949120)
+  g1 model.layers.12.linear_attn: [2359296, 2949120)
+  g2 model.layers.13.linear_attn: [2359296, 2949120)
+  g3 model.layers.14.linear_attn: [2359296, 2949120)
+  g0 model.layers.5.self_attn: [2949120, 3538944)
+  g1 model.layers.15.linear_attn: [2949120, 3538944)
+  g2 model.layers.16.linear_attn: [2949120, 3538944)
+  g3 model.layers.17.linear_attn: [2949120, 3538944)
+  g0 model.layers.6.self_attn: [3538944, 4128768)
+  g1 model.layers.18.linear_attn: [3538944, 4128768)
+  g2 model.layers.19.linear_attn: [3538944, 4128768)
+  g3 model.layers.20.linear_attn: [3538944, 4128768)
+  g0 model.layers.7.self_attn: [4128768, 4718592)
+  g1 model.layers.21.linear_attn: [4128768, 4718592)
+  g2 model.layers.22.linear_attn: [4128768, 4718592)
+  g3 model.layers.23.linear_attn: [4128768, 4718592)
+  g0 model.layers.8.self_attn: [4718592, 5308416)
+  g1 model.layers.24.linear_attn: [4718592, 5308416)
+  g2 model.layers.25.linear_attn: [4718592, 5308416)
+  g3 model.layers.26.linear_attn: [4718592, 5308416)
+  g0 model.layers.9.self_attn: [5308416, 5898240)
+  g1 model.layers.27.linear_attn: [5308416, 5898240)
+  g2 model.layers.28.linear_attn: [5308416, 5898240)
+  g3 model.layers.29.linear_attn: [5308416, 5898240)
+  g0 model.layers.10.self_attn: [5898240, 6488064)
+  g0 model.layers.0.qsa_idx: [6488064, 6524928)
+  g0 model.layers.1.qsa_idx: [6524928, 6561792)
+  g0 model.layers.2.qsa_idx: [6561792, 6598656)
+  g0 model.layers.3.qsa_idx: [6598656, 6635520)
+  g0 model.layers.4.qsa_idx: [6635520, 6672384)
+  g0 model.layers.5.qsa_idx: [6672384, 6709248)
+  g0 model.layers.6.qsa_idx: [6709248, 6746112)
+  g0 model.layers.7.qsa_idx: [6746112, 6782976)
+  g0 model.layers.8.qsa_idx: [6782976, 6819840)
+  g0 model.layers.9.qsa_idx: [6819840, 6856704)
+  g0 model.layers.10.qsa_idx: [6856704, 6893568)
+  OVERLAP: g0 model.layers.0.self_attn [0,589824) x g1 model.layers.0.linear_attn [0,589824)
+  OVERLAP: g0 model.layers.0.self_attn [0,589824) x g2 model.layers.1.linear_attn [0,589824)
+  OVERLAP: g0 model.layers.0.self_attn [0,589824) x g3 model.layers.2.linear_attn [0,589824)
+  OVERLAP: g0 model.layers.0.self_attn [0,589824) x g4 model.layers.30.linear_attn [0,589824)
+  OVERLAP: g1 model.layers.0.linear_attn [0,589824) x g2 model.layers.1.linear_attn [0,589824)
+  OVERLAP: g1 model.layers.0.linear_attn [0,589824) x g3 model.layers.2.linear_attn [0,589824)
+  OVERLAP: g1 model.layers.0.linear_attn [0,589824) x g4 model.layers.30.linear_attn [0,589824)
+  OVERLAP: g2 model.layers.1.linear_attn [0,589824) x g3 model.layers.2.linear_attn [0,589824)
+  OVERLAP: g2 model.layers.1.linear_attn [0,589824) x g4 model.layers.30.linear_attn [0,589824)
+  OVERLAP: g3 model.layers.2.linear_attn [0,589824) x g4 model.layers.30.linear_attn [0,589824)
+  OVERLAP: g0 model.layers.1.self_attn [589824,1179648) x g1 model.layers.3.linear_attn [589824,1179648)
+  OVERLAP: g0 model.layers.1.self_attn [589824,1179648) x g2 model.layers.4.linear_attn [589824,1179648)
+TOTAL_PAIRWISE_OVERLAPS=64
