@@ -2132,8 +2132,11 @@ below-band CONTROL reading — mean 2.27 vs floor 2.30, drafted=45 vs A's
 261, byte-identical outputs, the battery widens on a recurrence); cell B
 the LMC-off control GREEN end-to-end (323,205 the five-generation
 invariant; delta −6,317 EXACTLY the r388 record); THE R402 FIX
-(+116/−24, four sites, the kit adapter 5,230 → 5,322 lines, the ONLY
-modified tracked file): the register-time per-layer measurement (the
+(+115/−24, four sites, the kit adapter 5,230 → 5,321 lines /
+255,284 B — figures re-derived at r403 against the committed
+9e0cbbe1 bytes; the original record's +116/5,322 were
+header-inclusive — the ONLY modified tracked file): the
+register-time per-layer measurement (the
 register-time twin of `_lmc_snap_boundary`'s own page collection —
 object and seed share sizing terms BY CONSTRUCTION), get_shape
 `ceil(sum/tpp)` with the byte-identical legacy fallback, the kv_shape
@@ -2177,6 +2180,87 @@ proof, then the NEW gemma LMC leg (first-ever ARC_LMC=1 boot under the
 fixed kit + the gemma skin law), then the multimodal + compile-lane
 rungs, P7.8 (the faces battery), P7.9 cert (the WIDENED all-models
 precondition), P7.10 the docs-currency final phase (the LAST phase).
+
+**P7.7 r403 — the p74n CONVERGED image build GREEN ON THE FIRST ATTEMPT
+(the validation image carrying the r402 per-layer seed-sizing kit — the
+improvement-convergence law: the r394c leg PROVED a re-leg on p74m dies
+at the mamba store guard, 232 refusals banked) + the byte-truth figure
+corrections banked** (bank
+`results/2026-12-09-p77-r403-p74n-build/` 5 SUMS members, 2026-12-09):
+`vllm-arc:v0.30.0-b70-p74n` = p74m + the 1-file lmcint kit overlay of
+the `9e0cbbe1` content commit (PR #385, the ONLY `vllm_gaudi` bytes
+that differ from the p74m content commit `9f644424`; installed kit md5
+`0365d6e4`, 5,321 lines / 255,284 B; manifest `p74n_fork_sha=9e0cbbe1`
+/ `p74n_built_by=r403` / parent p74m `9f644424` / grandparent p74l
+`50c4f075` / great-grandparent p74k `3d367f82`, `R403_DONE
+2026-12-09T12:04:28Z`) — WORKING CANDIDATE, not a certificate (law 11).
+The needle set DERIVED NOT ASSERTED against the actual `9e0cbbe1` bytes
+(143 positive forms — 118 carried from the r401 set at identical
+counts + 25 new r402 bash forms: 23 single-line probe forms + 2
+bash-literal tails standing in for the probe's python-newline
+exception-wipe pair, the bash-literal newline law; 13 stale forms GONE
+— 3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era, the 4th p74m-era
+GONE needle [the old multi-line row head] SUBSUMED by the
+`-layer_page_bytes` operand form), the stale-image refusal arithmetic
+derived (p74m bytes fail 25 missing + 3 stale-present; p74l bytes fail
+40 missing + 7 stale-present), the tool-pair consistency gate GREEN
+(the 143+13 needle lines byte-identical across the ship + build tools;
+the GONE() function bodies differ BY DESIGN — the needle DATA never
+diverges), and the embedded-assert LOCAL DRY-RUN sections 1-5 against
+the REAL committed bytes BEFORE shipping (BYTES + INHERITED the 8 kit
+md5s + KIT_FORM 156 forms + AST + R398_ORDER + R400_ORDER + the NEW
+R402_ORDER + PYCOMPILE; the local overlay.md5 regenerated in the rig's
+two-space text-mode form) — the dry-run CAUGHT a lone-comma SyntaxError
+in the FORMS/GONE insert joins, a defect `bash -n` cannot see, the
+exact class the law exists for, fixed and re-proven BEFORE any rig
+contact — THE REASON the rig build passed on the FIRST attempt (the
+third consecutive one-attempt build: r399, r401, r403). The build
+itself: all FOURTEEN in-image assert markers on the image's OWN
+installed bytes (P74N_BYTES/INHERITED/KIT_FORM 156/AST/R398_ORDER/
+R400_ORDER/the NEW R402_ORDER/PYCOMPILE/ITEMSIZE the r393 law re-proven
+on this image/REGISTRATION/ADAPTER/IMPORT the ENGINE path src-override
+first/IDXDTYPE/IMAGE_ASSERTS). THE BYTE-TRUTH FIGURE CORRECTIONS: the
+landed r394c/r402 records claimed +116/−24 and 5,230→5,322 lines —
+header-inclusive diff counts recorded before a final logger-rewrap
+edit, never re-derived; re-derived at r403 against the committed
+`9e0cbbe1` bytes (numstat + wc + md5): **+115/−24, 5,230 → 5,321
+lines / 255,284 B**; the prior banks are immutable, the corrections
+land forward in the five tracked docs (the two canonical narrative
+sites — CHANGELOG + this file — carry the full correction clause; the
+three history tables carry the corrected figures), the post-edit sweeps
+green (zero residual `+116/−24`/`5,322` sites outside `results/`,
+validate_docs 0/0 across 29 fork docs, the awk per-row cell census
+uniform). Hygiene: NO container stopped or started (docker build only;
+W14 health 200 before and after the leg), the build log born-CLEAN
+(zero rig-address/credential/username hits, NO redaction pass owed —
+residue stable 584, no new REDACTION note), the build log md5
+`452e7184` verified BOTH sides in separate ssh calls, the tarball
+`p74n_delta_r403.tar` cut from the COMMITTED bytes via `git archive`
+(the r300 content-pin law), the build runner md5-verified rig-side in
+separate ssh calls (the ssh-ship-race law), the as-run tool pair
+first-ever tracked this PR. The bankchain fixed point: r342 +1 the
+bank manifest pin at 295 SUMS files (10586 lines, 295 manifests / 207
+complete) / residue stable 584 / 24 working dirs + the r346/r347/r348
+re-freezes after this docs pass. NEXT: the r394d qwen4 re-leg on THIS
+image — the churn-cell gate with **THE LOAD FIRES** (pass 1 store →
+CHURN until native-GPU-prefix eviction → pass 2 local hit 0, external
+full — the first actual LMC retrieval on any lane, the mamba tier now
+stores under the r402 fix) + the native-vs-native identity control
+pair (the CHURNIDENT lesson) + the STOREWORKER gate read re-pointed
+post-battery (the lazy-worker timing lesson) + the acceptance battery
+widened on a B_ACCEPT recurrence (the small-sample lesson) + the NEW
+mixed-source arm (local hit at depth X + a deeper external tail,
+MTP-enabled retrieve the sharpest probe, completion_tokens ==
+max_tokens the salad discriminator) + the LCM assertion + the four
+re-derived census forms 11/31/11 + the LMCINIT gate + the acceptance
+windows in the r383 band on the champion env posture unchanged (the
+r370-established fp8 main-KV + the r372-established fp8 idx + the PLE
+15 GiB tier + mamba align + the r386 graph posture), then the dense
+qwen3.8 churn-cell load proof, then the NEW gemma LMC leg (first-ever
+ARC_LMC=1 boot under the fixed kit + the gemma skin law), then the
+multimodal + compile-lane rungs, P7.8 (the faces battery), P7.9 cert
+(the WIDENED all-models precondition), P7.10 the docs-currency final
+phase (the LAST phase). (r403) (2026-12-09)
 
 ## Improvement-lane status
 
