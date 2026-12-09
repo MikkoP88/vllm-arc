@@ -1,0 +1,137 @@
+R399_STAGE_OK tarball md5-verified (65e66f1a73d3523011bc36f0dbf1ec63)
+R399_CONTEXT_OK (1 file extracted, md5 c3d6c9973fbee61ae74b9e89e611ba81 = the r398 kit; the r389+r390+r393+r396+r398 forms at expected counts -- 103 positive, the 6 stale forms GONE)
+=== [r399] building vllm-arc:v0.30.0-b70-p74l FORK_SHA=50c4f0758467bf39210a939633817255dd2a9326 BUILT=2026-12-09T00:48:24Z (docker build only -- W14 undisturbed) ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 5.32kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/vllm-arc:v0.30.0-b70-p74k
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74k@sha256:2a34e924d172842e870bd4107d5e109b9240080b592c0d0272b1d82fe0e80305
+#5 resolve docker.io/library/vllm-arc:v0.30.0-b70-p74k@sha256:2a34e924d172842e870bd4107d5e109b9240080b592c0d0272b1d82fe0e80305 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 270.16kB 0.0s done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74k@sha256:2a34e924d172842e870bd4107d5e109b9240080b592c0d0272b1d82fe0e80305
+#5 DONE 0.7s
+
+#6 [2/4] COPY vllm_gaudi /tmp/p74lst/vllm_gaudi
+#6 DONE 0.0s
+
+#7 [3/4] COPY overlay.md5 p74l_image_assert.py /tmp/p74lst/
+#7 DONE 0.0s
+
+#8 [4/4] RUN set -euxo pipefail;     SP=/opt/venv/lib/python3.12/site-packages;     cp /tmp/p74lst/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py        $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py;     find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true;     export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib;     /opt/venv/bin/python /tmp/p74lst/p74l_image_assert.py;     { cat /etc/vllm-arc/IMAGE_MANIFEST;       echo "p74l=P7.7b R398-KIT CANDIDATE -- p74k + the 1-file lmcint kit overlay of the 50c4f0758467bf39210a939633817255dd2a9326 content commit (PR #381, the r398 mamba pool-view fix): the legacy whole-storage [num_blocks, page_bytes] mamba view raised on qwen4's HMA wheel (ALL pool classes share ONE raw buffer there, mamba pages PADDED 573440 -> 589824 while the floored page_bytes was 589981, num_blocks 3517 PRIME -- the view cannot exist on that pool by construction; the third first-execution register defect in the chain r388 -> r392 -> r394, each dying exactly ONE register site further); the fix: the legacy view survives GATED (taken ONLY when exact AND page_bytes == the walk's padded-page capture -- every proven dense-GDN lane byte-preserved, the gate proven on banked dense live numbers 6035 x 917504 = 5537136640 exact), otherwise per-GROUP dense page-REGION views derived from the tensors THEMSELVES never from config counts (storage_offset x element_size -> region start, the second layer's offset delta -> _g_psb cross-checked against the walk capture -- a layout drift REFUSES at boot never corrupts at first store, stride(0) in {L*psb, psb} both page-grid orders, the region bounds-checked, one view per group); the connector dedup key now the tuple (data_ptr, storage_offset, shape) -- a bare data_ptr() key would collapse the FOUR distinct per-group region views of the one shared buffer down to the first, silently losing three pools; the seedless single-view to_gpu/from_gpu REFUSE LOUDLY on multi-view pools (both live store/load paths ride the v136 boundary SEEDS and never touch the pool pages); new walk captures _mamba_group_layers + _mamba_page_size_padded (the SPEC's padded page at classification time -- the register-time derivation needs it after the v136b override re-points _mamba_page_size_bytes to the TRUE content page). In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 109 forms at expected counts (103 positive + 6 stale GONE -- the stale-image refusal); the AST structure census + the r398 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on THIS image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).";       echo "p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326";       echo "p74l_built=2026-12-09T00:48:24Z";       echo "p74l_built_by=r399";       echo "p74l_parent=p74k_fork_sha=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44";       echo "p74l_grandparent=p74j_fork_sha=12c3fd7cc6f43d5565e4adedafab7583c038b758";       echo "p74l_greatgrandparent=p74i_fork_sha=62e9c60c0ce5166ebdab8fad7b583169481490fa";     } > /etc/vllm-arc/IMAGE_MANIFEST.p74l;     mv /etc/vllm-arc/IMAGE_MANIFEST.p74l /etc/vllm-arc/IMAGE_MANIFEST;     rm -rf /tmp/p74lst;     tail -8 /etc/vllm-arc/IMAGE_MANIFEST
+#8 0.226 + SP=/opt/venv/lib/python3.12/site-packages
+#8 0.226 + cp /tmp/p74lst/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+#8 0.234 + find /opt/venv/lib/python3.12/site-packages/vllm_gaudi -name __pycache__ -type d -exec rm -rf '{}' +
+#8 0.248 + export LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.248 + LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.248 + /opt/venv/bin/python /tmp/p74lst/p74l_image_assert.py
+#8 2.468 P74L_BYTES_OK 1 file installed byte-identical (the r398 lmcint/vllm_v1_adapter.py, md5 c3d6c9973fbee61ae74b9e89e611ba81)
+#8 2.468 P74L_INHERITED_OK the 8 inherited kit files byte-identical to the r387-proven set (the overlay is 1 file)
+#8 2.468 P74L_KIT_FORM_OK the converged set lives in the installed kit (109 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end, the r398 mamba pool-view fix end-to-end; the 6 stale forms GONE -- 3 p74j-era + 3 p74k-era)
+#8 2.468 P74L_AST_OK the connector's 8 methods + the module-level engine builders + the walk isinstance LINE order (['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec']): the wrapper branch FIRST, the MLA-compressed class before every Full/Sliding classification
+#8 2.468 P74L_R398_ORDER_OK the r398 ordering chains live (the register chain: padded capture -> exact gate -> region loop -> census log -> wiring; the store guard before the load guard; the tuple key before the dedup collapse; the field decls before the walk capture before the register read)
+#8 2.468 P74L_PYCOMPILE_OK the r398 kit + the whole lmcint tree + the inherited patch files
+#8 2.468 P74L_ITEMSIZE_OK the dtype itemsize INT attribute probe-proven on THIS image (uint8=1 bfloat16=2 float16=2 float32=4 fp8_e4m3fn=1 fp8_e5m2=1, none callable)
+#8 2.468 INFO 12-09 00:48:28 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+#8 2.468 INFO 12-09 00:48:28 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+#8 2.468 INFO 12-09 00:48:28 [__init__.py:54] - hpu -> vllm_gaudi:register
+#8 2.468 INFO 12-09 00:48:28 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+#8 2.701 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 2.701   return _enum_zes_device_infos(visible_mask)
+#8 2.790 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+#8 2.790   count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+#8 8.656 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 8.656   return _enum_zes_device_infos(visible_mask)
+#8 10.93 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 10.93   return _enum_zes_device_infos(visible_mask)
+#8 10.94 INFO 12-09 00:48:36 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+#8 10.94 INFO 12-09 00:48:36 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+#8 11.47 WARNING 12-09 00:48:37 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+#8 13.33 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 13.33   return _enum_zes_device_infos(visible_mask)
+#8 13.33 [32;20m[2026-12-09 00:48:39,274] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+#8 13.54 [32;20m[2026-12-09 00:48:39,480] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-09 00:48:39,504] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-09 00:48:39,505] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-09 00:48:39,508] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-09 00:48:39,509] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-09 00:48:39,511] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.58 [32;20m[2026-12-09 00:48:39,519] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.58 [32;20m[2026-12-09 00:48:39,520] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-09 00:48:39,527] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.60 [32;20m[2026-12-09 00:48:39,535] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.60 [32;20m[2026-12-09 00:48:39,537] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.60 [32;20m[2026-12-09 00:48:39,538] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.60 [32;20m[2026-12-09 00:48:39,539] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.60 [32;20m[2026-12-09 00:48:39,541] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.61 [32;20m[2026-12-09 00:48:39,545] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.61 [32;20m[2026-12-09 00:48:39,547] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.61 [32;20m[2026-12-09 00:48:39,548] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.62 [32;20m[2026-12-09 00:48:39,562] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.63 [32;20m[2026-12-09 00:48:39,565] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.65 P74L_REGISTRATION_OK 4 lazy paths live in ModelRegistry
+#8 13.65 P74L_ADAPTER_OK qwen4_moe registered
+#8 13.65 [utils@lmcint] src-override OK (pid=10)
+#8 13.65 [vllm_v1_adapter@lmcint] src-override OK (pid=10)
+#8 13.65 [lmcache_integration@lmcint] src-override OK (pid=10)
+#8 13.66 P74L_IMPORT_OK the r398 kit imports through the ENGINE path (src-override finder first, the lmcint sources swapped in -- QSAIdxPageConnector + _init_qsa_idx_engine + _init_lmcache_engine + _arc_attn_pool_view live)
+#8 13.66 P74L_IDXDTYPE_OK the r372 resolver still resolves (unset -> bfloat16/auto; fp8 -> float8_e4m3fn)
+#8 13.66 P74L_IMAGE_ASSERTS_OK
+#8 16.09 + cat /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.09 + echo 'p74l=P7.7b R398-KIT CANDIDATE -- p74k + the 1-file lmcint kit overlay of the 50c4f0758467bf39210a939633817255dd2a9326 content commit (PR #381, the r398 mamba pool-view fix): the legacy whole-storage [num_blocks, page_bytes] mamba view raised on qwen4'\''s HMA wheel (ALL pool classes share ONE raw buffer there, mamba pages PADDED 573440 -> 589824 while the floored page_bytes was 589981, num_blocks 3517 PRIME -- the view cannot exist on that pool by construction; the third first-execution register defect in the chain r388 -> r392 -> r394, each dying exactly ONE register site further); the fix: the legacy view survives GATED (taken ONLY when exact AND page_bytes == the walk'\''s padded-page capture -- every proven dense-GDN lane byte-preserved, the gate proven on banked dense live numbers 6035 x 917504 = 5537136640 exact), otherwise per-GROUP dense page-REGION views derived from the tensors THEMSELVES never from config counts (storage_offset x element_size -> region start, the second layer'\''s offset delta -> _g_psb cross-checked against the walk capture -- a layout drift REFUSES at boot never corrupts at first store, stride(0) in {L*psb, psb} both page-grid orders, the region bounds-checked, one view per group); the connector dedup key now the tuple (data_ptr, storage_offset, shape) -- a bare data_ptr() key would collapse the FOUR distinct per-group region views of the one shared buffer down to the first, silently losing three pools; the seedless single-view to_gpu/from_gpu REFUSE LOUDLY on multi-view pools (both live store/load paths ride the v136 boundary SEEDS and never touch the pool pages); new walk captures _mamba_group_layers + _mamba_page_size_padded (the SPEC'\''s padded page at classification time -- the register-time derivation needs it after the v136b override re-points _mamba_page_size_bytes to the TRUE content page). In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 109 forms at expected counts (103 positive + 6 stale GONE -- the stale-image refusal); the AST structure census + the r398 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on THIS image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).'
+#8 16.09 + echo p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326
+#8 16.09 + echo p74l_built=2026-12-09T00:48:24Z
+#8 16.09 + echo p74l_built_by=r399
+#8 16.09 + echo p74l_parent=p74k_fork_sha=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44
+#8 16.09 + echo p74l_grandparent=p74j_fork_sha=12c3fd7cc6f43d5565e4adedafab7583c038b758
+#8 16.09 + echo p74l_greatgrandparent=p74i_fork_sha=62e9c60c0ce5166ebdab8fad7b583169481490fa
+#8 16.09 + mv /etc/vllm-arc/IMAGE_MANIFEST.p74l /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.10 + rm -rf /tmp/p74lst
+#8 16.10 + tail -8 /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.10 p74k_greatgrandparent=p74g_fork_sha=7c6bdf08aac14f544ae3f4d5441831132932d268
+#8 16.10 p74l=P7.7b R398-KIT CANDIDATE -- p74k + the 1-file lmcint kit overlay of the 50c4f0758467bf39210a939633817255dd2a9326 content commit (PR #381, the r398 mamba pool-view fix): the legacy whole-storage [num_blocks, page_bytes] mamba view raised on qwen4's HMA wheel (ALL pool classes share ONE raw buffer there, mamba pages PADDED 573440 -> 589824 while the floored page_bytes was 589981, num_blocks 3517 PRIME -- the view cannot exist on that pool by construction; the third first-execution register defect in the chain r388 -> r392 -> r394, each dying exactly ONE register site further); the fix: the legacy view survives GATED (taken ONLY when exact AND page_bytes == the walk's padded-page capture -- every proven dense-GDN lane byte-preserved, the gate proven on banked dense live numbers 6035 x 917504 = 5537136640 exact), otherwise per-GROUP dense page-REGION views derived from the tensors THEMSELVES never from config counts (storage_offset x element_size -> region start, the second layer's offset delta -> _g_psb cross-checked against the walk capture -- a layout drift REFUSES at boot never corrupts at first store, stride(0) in {L*psb, psb} both page-grid orders, the region bounds-checked, one view per group); the connector dedup key now the tuple (data_ptr, storage_offset, shape) -- a bare data_ptr() key would collapse the FOUR distinct per-group region views of the one shared buffer down to the first, silently losing three pools; the seedless single-view to_gpu/from_gpu REFUSE LOUDLY on multi-view pools (both live store/load paths ride the v136 boundary SEEDS and never touch the pool pages); new walk captures _mamba_group_layers + _mamba_page_size_padded (the SPEC's padded page at classification time -- the register-time derivation needs it after the v136b override re-points _mamba_page_size_bytes to the TRUE content page). In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 109 forms at expected counts (103 positive + 6 stale GONE -- the stale-image refusal); the AST structure census + the r398 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on THIS image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).
+#8 16.10 p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326
+#8 16.10 p74l_built=2026-12-09T00:48:24Z
+#8 16.10 p74l_built_by=r399
+#8 16.10 p74l_parent=p74k_fork_sha=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44
+#8 16.10 p74l_grandparent=p74j_fork_sha=12c3fd7cc6f43d5565e4adedafab7583c038b758
+#8 16.10 p74l_greatgrandparent=p74i_fork_sha=62e9c60c0ce5166ebdab8fad7b583169481490fa
+#8 DONE 16.2s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:7d454f8b42eb31bd7db2bd4fd33b6d0e08ec93b570416a88f6596c3b7f96ed61 done
+#9 exporting config sha256:6447cb932320bd5e3f14fe526eaa04bdc747f32e7f28d60a90e2d669642715eb done
+#9 exporting attestation manifest sha256:57f8a9132b095edfe1e8fc6746e97ba36a5ce2a2ec4b3ed6a26faf11bdec3302 done
+#9 exporting manifest list sha256:ccb03401a571e56636711048c51b1eff60321b0232e1d50f55a107623c0f139d done
+#9 naming to docker.io/library/vllm-arc:v0.30.0-b70-p74l done
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74l
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74l 0.2s done
+#9 DONE 0.7s
+R399_P74L_BUILT 2026-12-09T00:48:43Z
+p74l=P7.7b R398-KIT CANDIDATE -- p74k + the 1-file lmcint kit overlay of the 50c4f0758467bf39210a939633817255dd2a9326 content commit (PR #381, the r398 mamba pool-view fix): the legacy whole-storage [num_blocks, page_bytes] mamba view raised on qwen4's HMA wheel (ALL pool classes share ONE raw buffer there, mamba pages PADDED 573440 -> 589824 while the floored page_bytes was 589981, num_blocks 3517 PRIME -- the view cannot exist on that pool by construction; the third first-execution register defect in the chain r388 -> r392 -> r394, each dying exactly ONE register site further); the fix: the legacy view survives GATED (taken ONLY when exact AND page_bytes == the walk's padded-page capture -- every proven dense-GDN lane byte-preserved, the gate proven on banked dense live numbers 6035 x 917504 = 5537136640 exact), otherwise per-GROUP dense page-REGION views derived from the tensors THEMSELVES never from config counts (storage_offset x element_size -> region start, the second layer's offset delta -> _g_psb cross-checked against the walk capture -- a layout drift REFUSES at boot never corrupts at first store, stride(0) in {L*psb, psb} both page-grid orders, the region bounds-checked, one view per group); the connector dedup key now the tuple (data_ptr, storage_offset, shape) -- a bare data_ptr() key would collapse the FOUR distinct per-group region views of the one shared buffer down to the first, silently losing three pools; the seedless single-view to_gpu/from_gpu REFUSE LOUDLY on multi-view pools (both live store/load paths ride the v136 boundary SEEDS and never touch the pool pages); new walk captures _mamba_group_layers + _mamba_page_size_padded (the SPEC's padded page at classification time -- the register-time derivation needs it after the v136b override re-points _mamba_page_size_bytes to the TRUE content page). In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 109 forms at expected counts (103 positive + 6 stale GONE -- the stale-image refusal); the AST structure census + the r398 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on THIS image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).
+p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326
+p74l_built=2026-12-09T00:48:24Z
+p74l_built_by=r399
+p74l_parent=p74k_fork_sha=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44
+p74l_grandparent=p74j_fork_sha=12c3fd7cc6f43d5565e4adedafab7583c038b758
+p74l_greatgrandparent=p74i_fork_sha=62e9c60c0ce5166ebdab8fad7b583169481490fa
+R399_IMAGE_OK vllm-arc:v0.30.0-b70-p74l p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326 (1 file verified installed, md5 c3d6c9973fbee61ae74b9e89e611ba81: the r389 walk + the r390 third class + the r393 itemsize law + the r396 per-attention-group engines end-to-end + the r398 mamba pool-view fix, the 6 stale forms GONE, the 8 inherited kit files byte-identical, the r398 ordering laws + the itemsize probe green on this image)
+R399_DONE 2026-12-09T00:48:45Z -- P7.7b r398-kit candidate cut; NEXT: the r394b qwen4 re-leg on THIS image (a separate leg -- the churn-cell gate [pass 1 store -> CHURN until native-GPU-prefix eviction -> pass 2 local hit 0, external full, THE LOAD FIRES] + the NEW mixed-source arm [local hit at depth X + a deeper external tail, MTP-enabled retrieve the sharpest probe, completion_tokens == max_tokens the salad discriminator] + the LCM assertion + the four re-derived census forms 11/31/11 + the LMCINIT gate + the STORES1 guard + the acceptance windows in the r383 band) on the champion env posture unchanged, then the dense qwen3.8 churn-cell load proof, then the NEW gemma LMC leg (first-ever ARC_LMC=1 boot under the fixed kit + the gemma skin law)

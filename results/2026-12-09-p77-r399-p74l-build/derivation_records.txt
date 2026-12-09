@@ -1,0 +1,141 @@
+r399 derivation records -- the local gates as-run at authoring time
+(the needle-set census on BOTH generations + the embedded-assert
+dry-run + the tool-pair consistency gate)
+
+(Redaction note: the dry-run SP line printed the operator's local scratch path -- the leak_sweep identity class -- the username prefix replaced with <local-tmp> at file-write time, pre-commit; 1 occurrence, residue zero.)
+
+===== r399_needle_census.py (both kit generations) =====
+== POSITIVE needle census (expect NEW==count; OLD column = discrimination proof)
+OK  NEW=1 want=1 OLD=1  r389 wrapper branch  [if isinstance(spec, UniformTypeKVCacheSpecs):]
+OK  NEW=1 want=1 OLD=1  r389 idx third class  [isinstance(layer_spec, MLAAttentionSpec)]
+OK  NEW=1 want=1 OLD=1  r389 compressed discriminator  [getattr(layer_spec, "tokens_per_state", 1) > 1]
+OK  NEW=1 want=1 OLD=1  r389 plain mamba chain  [elif isinstance(spec, MambaSpec):]
+OK  NEW=1 want=1 OLD=1  r389 plain attn chain  [elif isinstance(spec, (FullAttentionSpec, SlidingWindowSpec)):]
+OK  NEW=1 want=1 OLD=1  r390 connector  [class QSAIdxPageConnector(GPUConnectorInterface):]
+OK  NEW=1 want=1 OLD=1  r390 idx engine builder  [def _init_qsa_idx_engine(]
+OK  NEW=1 want=1 OLD=1  r390 dedicated engine name  [engine_name = f"{ENGINE_NAME}-qsa_idx"]
+OK  NEW=1 want=1 OLD=1  r390 register census  [QSA idx register: %d tensors (blocks=%d, ]
+OK  NEW=1 want=1 OLD=1  r390 dtype override census  [QSA idx dtype override: row_bytes %d -> %d ]
+OK  NEW=1 want=1 OLD=1  r390 pool census  [QSA idx engine CPU pool scaled %d GB -> %d GB (ratio=%s, ]
+OK  NEW=1 want=1 OLD=1  r390 vacuity guard  [arc r390: QSA idx engine built but no idx tensors ]
+OK  NEW=1 want=1 OLD=1  r390 retrieve equality  [QSA idx retrieve mismatch for req ]
+OK  NEW=1 want=1 OLD=1  r393 itemsize guard  [if not hasattr(_kv_dtype, "itemsize"):]
+OK  NEW=1 want=1 OLD=1  r393 chunk-bytes itemsize  [_attn_chunk_bytes = int(_kv_dtype.itemsize)]
+OK  NEW=1 want=1 OLD=1  r393 row-bytes itemsize  [row_bytes=int(_ihs * _idt.itemsize)]
+OK  NEW=1 want=1 OLD=1  r396 walk-entry widening  [len(getattr(kv_cache_config, "kv_cache_groups", [])) > 1]
+OK  NEW=1 want=1 OLD=1  r396 walk gate  [if _walk_needed:]
+OK  NEW=2 want=2 OLD=2  r396 per-group census append  [attn_groups.append(]
+OK  NEW=2 want=2 OLD=2  r396 primary layer-names law  [attn_groups[0]["layer_names"]]
+OK  NEW=1 want=1 OLD=1  r396 chunk LCM raise  [chunk-shrink class]
+OK  NEW=1 want=1 OLD=1  r396 chunk LCM modulo  [config.chunk_size % int(_ag["block_size"]) != 0]
+OK  NEW=1 want=1 OLD=1  r396 layerwise disable  [Multi-group attention models do not support]
+OK  NEW=1 want=1 OLD=1  r396 census log  [LMCache multi-group attention:]
+OK  NEW=1 want=1 OLD=1  r396 scheduler mirror  [_sched_kvh, _sched_hs = self._attn_primary_geom]
+OK  NEW=1 want=1 OLD=1  r396 worker extras loop  [f"{ENGINE_NAME}-attn{_xg['group_idx']}"]
+OK  NEW=1 want=1 OLD=1  r396 extra engine log  [LMCache attn extra engine built:]
+OK  NEW=1 want=1 OLD=1  r396 per-group gate raise  [carries mixed per-layer ]
+OK  NEW=1 want=1 OLD=1  r396 per-group gate bug text  [bug, not a model limitation]
+OK  NEW=1 want=1 OLD=1  walk-less gate (historical, kept)  [boot with ARC_LMC=0 for this model.]
+OK  NEW=1 want=1 OLD=1  r396 pure-attn register branch  [if self._attn_layer_names and self._mamba_group_idx is None:]
+OK  NEW=1 want=1 OLD=1  r396 multi-group register log  [Multi-group register_kv_caches: %d primary attn ]
+OK  NEW=1 want=1 OLD=1  r396 extras registration block  [self._attn_extra_kvcaches.append(_xkvs)]
+OK  NEW=1 want=1 OLD=1  r396 extras registration log  [LMCache extra attn register:]
+OK  NEW=1 want=1 OLD=1  r396 extras missing raise  ['s tensors missing from ]
+OK  NEW=1 want=1 OLD=1  r396 generalized vacuity  [extra attention engines built but not all]
+OK  NEW=1 want=1 OLD=1  r396 lag ax tuple  ["ax",]
+OK  NEW=1 want=1 OLD=1  r396 flush extra_failed set  [extra_failed: set[str] = set()]
+OK  NEW=1 want=1 OLD=1  r396 flush attn skip law  [or rid in extra_failed]
+OK  NEW=1 want=1 OLD=1  r396 immediate extras flag  [_extra_imm_failed = False]
+OK  NEW=1 want=1 OLD=1  r396 immediate consistency law  [Immediate extra attn store failed]
+OK  NEW=1 want=1 OLD=1  r396 flush consistency law  [dropping its pending primary attn]
+OK  NEW=1 want=1 OLD=1  r396 load extras retrieve  [x_ret = _xeng.retrieve(]
+OK  NEW=1 want=1 OLD=1  r396 load extras slot slice  [slot_mapping=_xms[_xi].to(device)[]
+OK  NEW=1 want=1 OLD=1  r396 load equality raise  [Extra attn retrieve mismatch]
+OK  NEW=1 want=1 OLD=1  r396 extras served counter  [extras_served = 0]
+OK  NEW=1 want=1 OLD=1  r396 instrument extras form  ["extras=%d tokens",]
+OK  NEW=1 want=1 OLD=1  r396 r43 guard  [attn pool view permute is not contiguous]
+OK  NEW=1 want=1 OLD=1  r396 r43 refusal law  [refusing to reshape a silent copy]
+OK  NEW=1 want=1 OLD=1  r396 factory attn_bs resolve  [_attn_bs = attn_block_size if attn_block_size is not None else block_s]
+OK  NEW=1 want=1 OLD=1  r396 factory extra mapping loop  [enumerate(request.attn_extra_slot_mappings)]
+OK  NEW=4 want=4 OLD=4  r396 call-site attn_block_size  [attn_block_size=self._attn_block_size,]
+OK  NEW=4 want=4 OLD=4  r396 call-site extra groups  [attn_extra_groups=(self._attn_extra_groups or None),]
+OK  NEW=1 want=1 OLD=1  kept tensor element_size  [_tt.element_size() * self.width_elems != self.row_bytes]
+OK  NEW=1 want=1 OLD=1  kept meas tensor element_size  [_meas_row = _meas_width * _i0.element_size()]
+OK  NEW=1 want=1 OLD=0  r398 group-layers field  [self._mamba_group_layers: list[list[str]] = []]
+OK  NEW=1 want=1 OLD=0  r398 padded-page field  [self._mamba_page_size_padded: int | None = None]
+OK  NEW=2 want=2 OLD=0  r398 walk local group lists (field+local)  [mamba_group_layers: list[list[str]] = []]
+OK  NEW=1 want=1 OLD=0  r398 walk group_mamba_names  [group_mamba_names: list[str] = []]
+OK  NEW=1 want=1 OLD=0  r398 uniform-arm append  [mamba_group_layers.append(list(group_mamba_names))]
+OK  NEW=1 want=1 OLD=0  r398 mambaspec-arm append  [mamba_group_layers.append(list(group.layer_names))]
+OK  NEW=1 want=1 OLD=0  r398 walk assign group layers  [self._mamba_group_layers = mamba_group_layers]
+OK  NEW=1 want=1 OLD=0  r398 mambaspec-arm padded assign  [self._mamba_page_size_padded = spec.page_size_bytes]
+OK  NEW=4 want=4 OLD=0  r398 padded-page bare count  [self._mamba_page_size_padded]
+OK  NEW=3 want=3 OLD=0  r398 group-layers bare count  [self._mamba_group_layers]
+OK  NEW=2 want=2 OLD=0  r398 walk append count  [mamba_group_layers.append(]
+OK  NEW=1 want=1 OLD=0  r398 exact-branch storage gate  [num_blocks * page_bytes == storage.nbytes()]
+OK  NEW=1 want=1 OLD=0  r398 exact-branch padded gate  [page_bytes == _psb_padded]
+OK  NEW=1 want=1 OLD=0  r398 padded capture read  [_psb_padded = self._mamba_page_size_padded]
+OK  NEW=1 want=1 OLD=0  r398 padded capture assert  [arc r398: mamba pool view reached without the walk's ]
+OK  NEW=1 want=1 OLD=1  r398 legacy view now gated  [raw.view(torch.uint8).view(num_blocks, page_bytes)]
+OK  NEW=1 want=1 OLD=0  r398 region-views init  [pool_views = []]
+OK  NEW=1 want=1 OLD=0  r398 raw u8 base  [_raw_u8 = raw.view(torch.uint8)]
+OK  NEW=1 want=1 OLD=0  r398 register group loop  [for g_layers in self._mamba_group_layers:]
+OK  NEW=1 want=1 OLD=0  r398 empty-group assert  [arc r398: empty mamba group layer list]
+OK  NEW=1 want=1 OLD=0  r398 group-head missing assert  [arc r398: mamba group head tensor missing ]
+OK  NEW=1 want=1 OLD=0  r398 head element_size  [_eb = _t0.element_size()]
+OK  NEW=1 want=1 OLD=0  r398 head npages  [_npages = int(_t0.shape[0])]
+OK  NEW=1 want=1 OLD=0  r398 head stride0 bytes  [_stride0_b = int(_t0.stride(0)) * _eb]
+OK  NEW=1 want=1 OLD=0  r398 head offset bytes  [_off0_b = int(_t0.storage_offset()) * _eb]
+OK  NEW=1 want=1 OLD=0  r398 second-tensor assert  [arc r398: mamba group second tensor ]
+OK  NEW=1 want=1 OLD=0  r398 psb seed  [_g_psb = _psb_padded]
+OK  NEW=1 want=1 OLD=0  r398 psb cross-check  [_g_psb == _psb_padded]
+OK  NEW=1 want=1 OLD=0  r398 page-grid law text  [the page-grid layout law]
+OK  NEW=1 want=1 OLD=0  r398 npages assert  [assert _npages > 0]
+OK  NEW=1 want=1 OLD=0  r398 stride law  [assert _stride0_b in (]
+OK  NEW=1 want=1 OLD=0  r398 stride L*psb form  [len(g_layers) * _g_psb,]
+OK  NEW=1 want=1 OLD=0  r398 stride law text  [dense (B,L) page-grid law broke on group ]
+OK  NEW=1 want=1 OLD=0  r398 region bytes  [_region = _npages * len(g_layers) * _g_psb]
+OK  NEW=1 want=1 OLD=0  r398 bounds assert  [assert _off0_b + _region <= storage.nbytes()]
+OK  NEW=1 want=1 OLD=0  r398 bounds law text  [does not describe this pool]
+OK  NEW=1 want=1 OLD=0  r398 region view  [.view(_npages * len(g_layers), _g_psb)]
+OK  NEW=1 want=1 OLD=0  r398 region census log  [Mamba pool (arc r398 per-group regions): storage ]
+OK  NEW=1 want=1 OLD=0  r398 kvcaches assign  [self._mamba_kvcaches = pool_views]
+OK  NEW=1 want=1 OLD=0  r398 post_init views  [self.mamba_engine.post_init(kvcaches=pool_views)]
+OK  NEW=2 want=2 OLD=0  r398 views wiring count  [kvcaches=pool_views]
+OK  NEW=1 want=1 OLD=0  r398 tuple dedup decl  [seen: dict[tuple, torch.Tensor] = {}]
+OK  NEW=1 want=1 OLD=0  r398 tuple key offset  [int(t.storage_offset()),]
+OK  NEW=1 want=1 OLD=0  r398 tuple key shape  [tuple(t.shape),]
+OK  NEW=1 want=1 OLD=0  r398 seedless store guard  [arc r398: seedless mamba store on a padded multi-group ]
+OK  NEW=1 want=1 OLD=0  r398 seedless load guard  [arc r398: seedless mamba load on a padded multi-group ]
+OK  NEW=2 want=2 OLD=0  r398 seedless single-view law  [if len(self.kvcaches or []) != 1:]
+OK  NEW=2 want=2 OLD=0  r398 seed law text count  [the v136 boundary-]
+
+== GONE census (expect NEW==0; OLD must be >0 for the r398-class forms)
+OK  NEW=0 OLD=0  p74j one-line load-event instrument  [LMCache load event: req=%s attn=%d idx=%d tokens",]
+OK  NEW=0 OLD=0  p74j dtype element_size call (the r392 death)  [_kv_dtype.element_size()]
+OK  NEW=0 OLD=0  p74j idt element_size call (the r393 latent twin)  [_idt.element_size()]
+OK  NEW=0 OLD=1  p74k unconditional legacy view assignment  [pool_view = raw.view(torch.uint8).view(num_blocks, page_bytes)]
+OK  NEW=0 OLD=1  p74k bare data_ptr dedup key  [seen.setdefault(t.untyped_storage().data_ptr(), t)]
+OK  NEW=0 OLD=3  p74k single-view wiring  [[pool_view]]
+
+NEW md5   c3d6c9973fbee61ae74b9e89e611ba81 5180 lines 50c4f0758467bf39210a939633817255dd2a9326
+OLD md5   df6127f9fc6c9fea6673ed98b0cdbf9c 4995 lines 3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44
+
+NEED forms: 103  GONE forms: 6
+R399_CENSUS_OK
+
+===== r399_assert_dryrun.py (sections 1-4b on the real kit bytes) =====
+dry-run SP=<local-tmp>\r399_dryrun_9bavyopx\sp
+dry-run kit md5=c3d6c9973fbee61ae74b9e89e611ba81 (want c3d6c9973fbee61ae74b9e89e611ba81)
+P74L_BYTES_OK 1 file installed byte-identical (the r398 lmcint/vllm_v1_adapter.py, md5 c3d6c9973fbee61ae74b9e89e611ba81)
+P74L_INHERITED_OK the 8 inherited kit files byte-identical to the r387-proven set (the overlay is 1 file)
+P74L_KIT_FORM_OK the converged set lives in the installed kit (109 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end, the r398 mamba pool-view fix end-to-end; the 6 stale forms GONE -- 3 p74j-era + 3 p74k-era)
+P74L_AST_OK the connector's 8 methods + the module-level engine builders + the walk isinstance LINE order (['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec']): the wrapper branch FIRST, the MLA-compressed class before every Full/Sliding classification
+P74L_R398_ORDER_OK the r398 ordering chains live (the register chain: padded capture -> exact gate -> region loop -> census log -> wiring; the store guard before the load guard; the tuple key before the dedup collapse; the field decls before the walk capture before the register read)
+R399_ASSERT_DRYRUN_OK sections 1-4b green on the real kit bytes (BYTES + INHERITED + KIT_FORM 109 + AST + R398_ORDER)
+
+===== r399_consistency_gate.py (the three-way needle-set identity) =====
+ship  need forms: 103  gone: 6
+build need forms: 103  gone: 6
+py    need forms: 103  gone: 6
+R399_CONSISTENCY_OK the needle set is IDENTICAL in all three places (103 positive forms + 6 GONE forms, same order, same counts)
