@@ -2262,6 +2262,77 @@ multimodal + compile-lane rungs, P7.8 (the faces battery), P7.9 cert
 (the WIDENED all-models precondition), P7.10 the docs-currency final
 phase (the LAST phase). (r403) (2026-12-09)
 
+**P7.7 r404 — the comprehensive LMCache best-practices audit GREEN (the
+owner research directive: the local READ-ONLY `lmcache-upstream` mirror,
+every doc + the latest commits)** (bank
+`results/2026-12-09-p77-r404-lmc-audit/` — VERDICT + EVIDENCE with 13
+citation sections, every quoted fragment path+tag-pinned, 2026-12-09):
+**GREEN — the kit is best-practice ALIGNED at the era-matched release**
+with SIX convergence confirmations, the CHURNIDENT law confirmed TWICE
+upstream, 0 canon violations, both era divergences dispositioned (v1
+in-process vs the MP path — stay v1 through P7.9, reopen conditions
+recorded; the flat metadata with kit-internal group machinery — conscious,
+drift-covered). **The era pin**: the banked boot logs prove lmcache
+0.5.6-NA on the v1 in-process path; the v0.5.6 tag carries the kit's
+entire import surface, HEAD restructured past it. **The architecture
+map**: the era-matched v1 sibling (1,945 lines) has ZERO mamba/hybrid
+support — the fork's 5,321-line kit is a fork-side EXTENSION of the path
+upstream had not yet extended. **The five-defect convergence table**:
+every register defect maps to a canon law (the per-layer wrapper walk,
+per-group block addressing, tensor-derived slots, and the design doc's
+core principle "Derived from real tensors — never the API contract") —
+the chain was the migration cost of converging spec-derived to
+tensor-derived, now law-for-law aligned; the r402 seed sum is
+STORAGE-EQUIVALENT to upstream's object-group layout. **The strongest
+convergence — upstream #7215 (Dec 7)**: upstream independently re-derived
+the fork's p41c exact-boundary law (`boundary % chunk == 0`, the
+mid-chunk stale-page refusal) — their fix PINS the checkpoint blocks; the
+fork's D2H-FREEZE registry has no window at all (same law, the stronger
+mechanism). **CHURNIDENT confirmed twice**: the canon Caveat (not
+bit-exact under GDN; score-level comparison) + **upstream's own XPU CI
+lane #7186 (Dec 8): "On XPU, full and cached prefill can choose different
+greedy tokens. RR_COMPARE_COMPLETIONS: 0"** — the same call the r394d
+runner consequence makes, on the same hardware class. The env-knob canon
+all-green (every knob resolves; the 1024→1152 clamp IS the upstream
+chunk-negotiation law). The mamba engine-side alignment green (the live
+V2-path anchor with banked 0-calls probe evidence on the dead site). The
+latest-upstream census: 13 validated hybrid recipes at HEAD, NO
+Qwen4-35B-A3B recipe anywhere (the fork's lane the first), upstream's
+Flash-Next recipe marks MTP+LMCache "not yet validated" (the fork's
+banked ACCEPT-green record ahead of upstream), #7227 the QSA-idx register
+class, the Rust raw-block substrate the watch item. The update-to-latest
+evaluation (the owner option): v0.5.7 already removes `xpu_connectors` +
+the v1 adapter; v0.5.9+ removes the whole v1 path — the update = a full
+MP port, and NOTHING currently broken would be fixed by it; disposition:
+STAY at 0.5.6 through P7.9, revisit as its OWN post-cert rung. **FIVE
+binding consequences wired into the next legs**: (1) the r394d identity
+gate on the native-vs-native pair + score-level equality (the
+`hma_lm_eval` pattern); (2) the mamba retrieve consumes the
+LAST-MATCHED-BLOCK page per boundary; (3) the align-mode args assert;
+(4) the gemma register census — sharing layers EXCLUDED, no pool_view
+above the cache-owning groups (the block-id corruption class);
+heterogeneous block sizes first-class; the gemma4 recipe validates 31B
+@TP2 incl. MTP assistants (draft-layer KV stored/retrieved together);
+(5) the dense qwen3.8 ring: ZERO traffic expected ("a 0 entry in
+group_tokens_per_block, which is expected"). Hygiene: the bank born-LF +
+identity-scrubbed, the donor repo untouched (READ-ONLY, the fork-model
+law); the r342 fixed point +1 pin at 296 SUMS files / residue stable
+584. NEXT: the r394d qwen4 re-leg on p74n — the churn-cell gate with
+**THE LOAD FIRES** (the first actual LMC retrieval on any lane, the
+mamba tier now stores under the r402 fix) with the audit's consequences
+wired (the native-vs-native identity control pair, the STOREWORKER gate
+re-pointed post-battery, the widened acceptance battery on a recurrence,
+the mixed-source arm, the LCM assertion, the census forms 11/31/11, the
+LMCINIT gate, the align-mode assert) + the acceptance windows in the
+r383 band on the champion env posture unchanged (the r370-established
+fp8 main-KV + the r372-established fp8 idx + the PLE 15 GiB tier + mamba
+align + the r386 graph posture), then the dense qwen3.8 churn-cell load
+proof (the scratch-ring no-traffic expectation), then the NEW gemma LMC
+leg (the excluded-layer register census + the gemma skin law), then the
+multimodal + compile-lane rungs, P7.8 the faces battery, P7.9 cert (the
+WIDENED all-models precondition), P7.10 the docs-currency final phase
+(the LAST phase). (r404) (2026-12-09)
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
