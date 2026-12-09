@@ -1,0 +1,298 @@
+R394C_LMC_BEGIN 2026-12-09T06:14:57Z image=vllm-arc:v0.30.0-b70-p74m cellA=/models/qwen4-35b-a3b-fp8+ARC_SPEC=3+ARC_SPEC_INDEX_SHARE=1+IEXP_W13B=1+ARC_GRAPH=1+ARC_LMC=1 (the CONVERGED KIT p74m: r393 itemsize + r396 per-attention-group + r398 mamba pool-view + r400 block-outermost stride forms) cellB=the-r386-cellA-posture(LMC-off) kv=fp8_e4m3 idx=fp8 bank=/root/build/p77_r394c_lmc_releg (the P7.7b LMCache RE-LEG: the re-derived 11/31/11 censuses + THE r400 POOL-VIEW WINDOW + THE CHURN-CELL GATE [pass 1 store, CHURN to LRU eviction, pass 2 THE LOAD FIRES + the byte-identity; the first actual LMC retrieval on any lane] + THE MIXED-SOURCE ARM [local + external in one request -- the #4247 class probed])
+kernel_mark=321521
+R394C_MANIFEST_OK (p74m @ 9f64442479d0bea3efdcfd8b4abb4f010683e9fd, the r401 build, p74l parent, p74k grandparent, p74j great-grandparent; the lane's installed-byte dependencies re-proven: the r383 trio + THE W13B ARM SET + THE LMC KIT SET [the converged adapter ee107df6fba88ec104a9370f94ea395c + the HMA connector 8348b5bbf3d1ea1d318594d2e7740ccf])
+R394C_SERVESCRIPT_OK (c02fa7a2ea0b999eb6c74b3316e53ecc the rig's r386 build + the r383 backup restorable @ 3039353f870d7912c489d1ee00357833 -- ZERO serve delta this leg: the LMC block is the base script's own ARC_LMC-gated model-agnostic path)
+R394C_NLAYERS_OK (text_config.num_hidden_layers=40, host python3)
+R394C_MTPCFG_OK (the mtp layer count=1 -- the 1-layer draft)
+R394C_FACOUNT_OK (the staged config's own layer_types: full_attention=10 -> the register census expects 10 attn tensors)
+R394C_PLESTORE_OK (/pleoffload_q4a3b: int6 15360344064 B + scales 1280028672 B)
+radiance-test
+R394C_W14_STOPPED 06:15:19Z
+R394C_A_P7LINE_OK (bootA: compile=graph)
+R394C_A_KVD_BOOT_OK (bootA: kvdtype=fp8_e4m3)
+R394C_A_LAUNCH_OK (bootA: graph=1 spec=3 + ARC_LMC=1 [the runner env -- the LMC knob is the ONLY delta vs the r386 cell A])
+R394C_A_QCFG_BOOT_OK (the unset-quant posture under LMC)
+R394C_A_MODEL_OK (the champion FP8 checkpoint dir in the launch echo)
+R394C_A_BOOT_OK (cell A health-200 -- the champion + the draft under FULL_DECODE_ONLY graphs + the W13b fused-draft arm + ARC_LMC=1 ON THE REPAIRED KIT: the walk survived the register, the third cache class live) 06:28:54Z
+R394C_A_IDENTITY_OK (qwen4-35b-a3b-fp8)
+R394C_A_LMCINSTALL_OK (the kit BINDING x3 via the src-override finder -- the LMCINIT binding form; the stale llm-scaler-era print RETIRED, the r392/r394 FAIL class closed)
+R394C_A_LMCINIT_OK (the engine init x3 -- role/version/metadata banner)
+R394C_A_REGISTER_OK (Registering KV caches x2)
+register_census_11_lines=2 (the r392 census correction: 10 full_attention + the draft attn = 11 attn tensors; the dense-lane form was '17 attn tensors (engine expects 17 layers)')
+R394C_A_CENSUS_OK (Hybrid register_kv_caches: 11 attn tensors x2 -- THE CENSUS-CORRECTED REGISTER CENSUS MEASURED LIVE ON THE CONVERGED KIT)
+mamba_census_lines=2 (expect >= 1: attn layers=11 mamba layers=31 -- the r392-recorded live form; the two mamba spec classes walked into ONE merged engine at the SAME padded page, AND the wrapper-group walk classified the full set incl. the draft + PLE riders)
+R394C_A_MAMBA_CENSUS_OK (LMCache hybrid mode: attn layers=11 mamba layers=31 -- THE r392-RECORDED LIVE FORM REPRODUCED ON THE CONVERGED KIT: the r392 leg's 10/30 pin was the stale one, this is the honest census)
+idx_walk_census_lines=2 (expect >= 1: 11 compressed idx layers -- the MLAAttentionSpec third class classified BEFORE the Full/Sliding branch; the r392 LIVE form said 11, its 10-pin was form-stale)
+R394C_A_IDXWALK_OK (LMCache compressed idx layers: 11 x2 -- THE THIRD-CLASS WALK CENSUS: the compressed QSA idx cache classified incl. the draft's own indexer, the r388 wrapper-blind death mode's exact missing observable)
+idx_register_census_lines=2 (expect >= 1: 11 idx tensors under the index-share law -- ONE block-id space, the QSA pages packed beside the main KV pages)
+R394C_A_IDXREG_OK (QSA idx register: 11 tensors x2 -- THE R390 REGISTER CENSUS: the third cache class wired into the store/retrieve set, the register-tail vacuity guard passed)
+idx_pool_scale_lines=2 (expect >= 1: the dedicated CPU-only sync engine, the FLOORED attn/idx ratio -- the idx horizon >= the attn horizon)
+R394C_A_IDXPOOL_OK (the idx engine CPU pool scale line x2 -- the third engine built, the attn engine the lookup authority)
+idx_dtype_override_lines=0 (banked, never gated -- fires only when the spec's declared row bytes LIE about the registered tensor dtype; the register census's row_bytes value is the dtype-true record either way)
+dense_fallback_banner_lines=0 (must be 0 -- the r388 metadata fallback form)
+R394C_A_DENSEFALLBACK_GONE (ZERO r388 dense-fallback banners -- the metadata carries the TRUE hybrid walk, the wrapper-blind signature absent)
+mamba_poolview_lines=2 (expect >= 1: the per-group STRIDED regions record -- carries the 2-view shapes [the 3 GDN groups' byte-identical strided views dedup to ONE + the PLE singleton distinct]; the r400 path live on the pool class the r394b leg died on)
+R394C_A_POOLVIEW_OK (the per-group regions record x2 -- THE r400 STRIDED PATH LIVE: the register PASSED the exact site the r394b leg died at, the three-form stride law accepted the pool-pitch form)
+470:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:18,311] LMCache INFO:[0m Mamba pool (arc r398 per-group regions): storage 2074963968 bytes, 4 groups, psb_padded 589824 (v136b page 573440), pages/group [301, 301, 301, 301], regions [(301, 10, 589824), (301, 10, 589824), (301, 10, 589824), (301, 1, 589824)] [3m(vllm_v1_adapter.py:3089:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+478:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:18,562] LMCache INFO:[0m Mamba pool (arc r398 per-group regions): storage 2074963968 bytes, 4 groups, psb_padded 589824 (v136b page 573440), pages/group [301, 301, 301, 301], regions [(301, 10, 589824), (301, 10, 589824), (301, 10, 589824), (301, 1, 589824)] [3m(vllm_v1_adapter.py:3089:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+mamba_legacy_pool_lines=0 (must be 0 on this pool -- the exact branch is the dense-GDN lanes' byte-preserved form)
+R394C_A_LEGACYBRANCH_GONE (ZERO legacy exact-branch pool lines -- the per-group STRIDED path is the one this pool class takes; the dense lanes' byte-identical behavior preserved by the exact gate elsewhere)
+R394C_A_R398_QUIET (ZERO arc r398 raises -- the whole r398 fail-loud set quiet: the padded-page capture, the group tensors, the derived-page cross-check, the page count, AND BOTH seedless refuses [store + load] -- the live store/load paths ride the v136 boundary seeds as designed, never the pool pages)
+R394C_A_R400_QUIET (ZERO arc r400 raises -- the three-form stride law held: the pool-pitch strided window accepted, the span bounds assert + the region bounds assert passed)
+R394C_A_OLDSTRIDE_GONE (ZERO old two-form stride-raise texts -- the r394b DEATH SIGNATURE absent from the log: the p74l-era kit text is GONE from this image's bytes, the stale-image refusal proven at the LOG level too)
+R394C_A_CHUNK_OK (the chunk-size forcing to mamba tokens_per_page x3)
+R394C_A_GEOMETRY_OK (ZERO differing-page-geometry raises -- the max->pad->inject chain held: GDN + PLE one geometry at the walk)
+R394C_A_IDXGEOM_OK (ZERO idx differing-geometry raises -- the cross-layer idx uniformity held)
+R394C_A_P628_OK (ZERO p628 row-width raises -- BOTH forms quiet: the r396 per-group gate AND the historical whole-pool text; the uniform hd256 attn rows passed the fail-loud gate THE R388 BOOT DIED AT)
+R394C_A_LCM_QUIET (ZERO chunk-LCM raises -- the chunk clamp 1024->1152 satisfies chunk % tokens_per_block == 0 on every group; the 440-vs-880 mixed-geometry chunk-shrink class cannot fire)
+R394C_A_R43VIEW_QUIET (ZERO r43 view-guard raises -- the registered pool views permute contiguous, a store's reshape writes the REAL pool not a silent copy)
+R394C_A_XMISS_QUIET (ZERO extras missing-tensors raises)
+R394C_A_XVAC_QUIET (ZERO extras vacuity raises)
+multigroup_layerwise_disable_lines=0 (banked, never gated -- qwen4 carries ONE attention group so the r396 layerwise/blending disable must NOT fire here; its firing would mean the group census changed)
+R394C_A_VACGUARD_QUIET (ZERO vacuity-guard raises -- the idx engine's tensors wired)
+R394C_A_RETMIS_QUIET (ZERO retrieve-mismatch raises -- the lockstep invariant held through every retrieval)
+extras_register_lines=0 (BANKED, never gated: expect 0 on qwen4 -- the single-attn-group record; nonzero = the group census changed, re-read the assembly)
+extras_engine_id_lines=0 (BANKED, never gated: expect 0 on qwen4 -- no '-attn1' engine ids in the engine banner)
+R394C_A_STOREWORKER: FAIL (no store-worker line)
+mamba_dtype_page_override_lines=2 (banked, never gated -- the v136b raw-storage view record; the lmc_window captures it)
+eagle_detect_lines=2 (banked, never gated -- the draft-layer detection record under LMC)
+448:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:16,930] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.WORKER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: LMCacheMetadata(model_name='/models/target', world_size=2, local_world_size=2, worker_id=1, local_worker_id=1, kv_dtype=torch.uint8, kv_shape=(11, 2, 1152, 1, 256), use_mla=False, role='vllm', served_model_name='qwen4-35b-a3b-fp8', chunk_size=1152, kv_layer_groups_manager=None, engine_id='arc-p40', kv_connector_extra_config={'use_native': True, 'lmcache.extra_config': {'mamba_pool_ratio': 2}}) [3m(vllm_v1_adapter.py:2517:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+452:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:16,939] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.WORKER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: LMCacheMetadata(model_name='/models/target', world_size=2, local_world_size=2, worker_id=0, local_worker_id=0, kv_dtype=torch.uint8, kv_shape=(11, 2, 1152, 1, 256), use_mla=False, role='vllm', served_model_name='qwen4-35b-a3b-fp8', chunk_size=1152, kv_layer_groups_manager=None, engine_id='arc-p40', kv_connector_extra_config={'use_native': True, 'lmcache.extra_config': {'mamba_pool_ratio': 2}}) [3m(vllm_v1_adapter.py:2517:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+646:(EngineCore pid=719) [32;20m[2026-12-09 06:28:42,299] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2517:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+453:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:16,989] LMCache INFO:[0m Registering KV caches [3m(vllm_v1_adapter.py:2696:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+457:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:16,990] LMCache INFO:[0m Registering KV caches [3m(vllm_v1_adapter.py:2696:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+454:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:16,989] LMCache INFO:[0m Hybrid register_kv_caches: 11 attn tensors (engine expects 11 layers) [3m(vllm_v1_adapter.py:2813:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+458:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:16,990] LMCache INFO:[0m Hybrid register_kv_caches: 11 attn tensors (engine expects 11 layers) [3m(vllm_v1_adapter.py:2813:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+370:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:15,306] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2110:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+388:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:15,312] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2110:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+634:(EngineCore pid=719) [32;20m[2026-12-09 06:28:42,297] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2110:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+369:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:15,305] LMCache INFO:[0m Hybrid model: forcing lmcache chunk_size 1024 -> 1152 (mamba tokens_per_page) [3m(vllm_v1_adapter.py:2096:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+387:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:15,312] LMCache INFO:[0m Hybrid model: forcing lmcache chunk_size 1024 -> 1152 (mamba tokens_per_page) [3m(vllm_v1_adapter.py:2096:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+633:(EngineCore pid=719) [32;20m[2026-12-09 06:28:42,297] LMCache INFO:[0m Hybrid model: forcing lmcache chunk_size 1024 -> 1152 (mamba tokens_per_page) [3m(vllm_v1_adapter.py:2096:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+469:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:18,310] LMCache INFO:[0m Mamba dtype page override: spec page_size_bytes 589824 -> true 573440 (pool padded 589981, storage 2074963968 / 3517 blocks) [3m(vllm_v1_adapter.py:2879:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+477:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:18,561] LMCache INFO:[0m Mamba dtype page override: spec page_size_bytes 589824 -> true 573440 (pool padded 589981, storage 2074963968 / 3517 blocks) [3m(vllm_v1_adapter.py:2879:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+470:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:18,311] LMCache INFO:[0m Mamba pool (arc r398 per-group regions): storage 2074963968 bytes, 4 groups, psb_padded 589824 (v136b page 573440), pages/group [301, 301, 301, 301], regions [(301, 10, 589824), (301, 10, 589824), (301, 10, 589824), (301, 1, 589824)] [3m(vllm_v1_adapter.py:3089:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+478:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:18,562] LMCache INFO:[0m Mamba pool (arc r398 per-group regions): storage 2074963968 bytes, 4 groups, psb_padded 589824 (v136b page 573440), pages/group [301, 301, 301, 301], regions [(301, 10, 589824), (301, 10, 589824), (301, 10, 589824), (301, 1, 589824)] [3m(vllm_v1_adapter.py:3089:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+409:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:15,847] LMCache INFO:[0m Mamba engine CPU pool scaled 16 GB -> 8 GB (ratio=2, page_bytes=589824, tokens_per_page=1152 layers=31) [3m(vllm_v1_adapter.py:1491:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+418:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:15,855] LMCache INFO:[0m Mamba engine CPU pool scaled 16 GB -> 8 GB (ratio=2, page_bytes=589824, tokens_per_page=1152 layers=31) [3m(vllm_v1_adapter.py:1491:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+368:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:15,305] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2075:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+386:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:15,312] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2075:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+632:(EngineCore pid=719) [32;20m[2026-12-09 06:28:42,296] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2075:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+485:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:18,940] LMCache INFO:[0m QSA idx register: 11 tensors (blocks=301, states_per_block=288, width=128, row_bytes=128) [3m(vllm_v1_adapter.py:3190:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+494:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:19,262] LMCache INFO:[0m QSA idx register: 11 tensors (blocks=301, states_per_block=288, width=128, row_bytes=128) [3m(vllm_v1_adapter.py:3190:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+427:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:16,395] LMCache INFO:[0m QSA idx engine CPU pool scaled 16 GB -> 1 GB (ratio=16, idx_chunk_bytes=405504, attn_chunk_bytes=6488064, layers=11, block=1152, tokens_per_state=4) [3m(vllm_v1_adapter.py:1604:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+432:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:16,395] LMCache INFO:[0m QSA idx engine CPU pool scaled 16 GB -> 1 GB (ratio=16, idx_chunk_bytes=405504, attn_chunk_bytes=6488064, layers=11, block=1152, tokens_per_state=4) [3m(vllm_v1_adapter.py:1604:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+428:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:16,395] LMCache INFO:[0m Creating LMCacheEngine instance vllm-instance-qsa_idx [3m(cache_engine.py:2175:lmcache.v1.cache_engine)[0m
+429:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:16,395] LMCache INFO:[0m NUMA mapping for instance vllm-instance-qsa_idx: None [3m(cache_engine.py:2178:lmcache.v1.cache_engine)[0m
+434:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:16,396] LMCache INFO:[0m Creating LMCacheEngine instance vllm-instance-qsa_idx [3m(cache_engine.py:2175:lmcache.v1.cache_engine)[0m
+435:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:16,396] LMCache INFO:[0m NUMA mapping for instance vllm-instance-qsa_idx: None [3m(cache_engine.py:2178:lmcache.v1.cache_engine)[0m
+373:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:18:15,306] LMCache INFO:[0m EAGLE detected 1 extra layer(s) [3m(vllm_v1_adapter.py:678:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+390:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:18:15,313] LMCache INFO:[0m EAGLE detected 1 extra layer(s) [3m(vllm_v1_adapter.py:678:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+graph_posture_FULL_lines=4 (expect >= 2)
+R394C_A_POSTURE_OK (the graph posture line x4: FULL_DECODE_ONLY held under LMC)
+w13b_banner_lines=2 (expect >= 2)
+R394C_A_W13B_ARMED_OK (the armed banner x2)
+fused_fallback_lines_cellA=0 (must be 0 -- the fused path holds under LMC + the idx engine)
+R394C_A_FUSEDPATH_OK (ZERO :120 fallback lines under LMC)
+speculator_capture_lines=2 (expect >= 2)
+R394C_A_SPECCAP_OK (the speculator capture x2 under LMC)
+capture_bars_cellA: target_FULL_bars=2 spec_prefill=5 spec_decode=3
+R394C_A_BARS_OK (all three capture surfaces present)
+76:(APIServer pid=13) INFO 12-09 06:16:22 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+242:(Worker_TP0 pid=963) INFO 12-09 06:17:46 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+252:(Worker_TP1 pid=1075) INFO 12-09 06:17:46 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+672:(EngineCore pid=719) INFO 12-09 06:28:49 [platform.py:626] ArcXpuPlatform: graph posture cudagraph_mode=FULL_DECODE_ONLY capture_sizes=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 45, 48, 50, 55, 60, 64, 65, 70, 75, 80, 85, 90, 95, 96, 100, 105, 110, 112, 115, 120, 125, 128, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 192, 195, 200, 205, 210, 215, 220, 224, 225, 230, 235, 240, 245, 250, 255, 256, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320) (VLLM_XPU_ENABLE_XPU_GRAPH=True).
+562-Capturing CUDA graphs [arc-db] (FULL):  65%|██████▍   | 35/54 [00:17<00:08,  2.28it/s]Capturing CUDA graphs [arc-db] (FULL):  67%|██████▋   | 36/54 [00:17<00:07,  2.31it/s]Capturing CUDA graphs [arc-db] (FULL):  69%|██████▊   | 37/54 [00:18<00:07,  2.31it/s]Capturing CUDA graphs [arc-db] (FULL):  70%|███████   | 38/54 [00:18<00:06,  2.34it/s]Capturing CUDA graphs [arc-db] (FULL):  72%|███████▏  | 39/54 [00:19<00:06,  2.36it/s]Capturing CUDA graphs [arc-db] (FULL):  74%|███████▍  | 40/54 [00:19<00:05,  2.36it/s]Capturing CUDA graphs [arc-db] (FULL):  76%|███████▌  | 41/54 [00:19<00:05,  2.37it/s]Capturing CUDA graphs [arc-db] (FULL):  78%|███████▊  | 42/54 [00:20<00:05,  2.39it/s]Capturing CUDA graphs [arc-db] (FULL):  80%|███████▉  | 43/54 [00:20<00:04,  2.45it/s]Capturing CUDA graphs [arc-db] (FULL):  81%|████████▏ | 44/54 [00:21<00:04,  2.49it/s]Capturing CUDA graphs [arc-db] (FULL):  83%|████████▎ | 45/54 [00:21<00:03,  2.53it/s]Capturing CUDA graphs [arc-db] (FULL):  85%|████████▌ | 46/54 [00:21<00:03,  2.56it/s]Capturing CUDA graphs [arc-db] (FULL):  87%|████████▋ | 47/54 [00:22<00:02,  2.59it/s]Capturing CUDA graphs [arc-db] (FULL):  89%|████████▉ | 48/54 [00:22<00:02,  2.60it/s]Capturing CUDA graphs [arc-db] (FULL):  91%|█████████ | 49/54 [00:22<00:01,  2.61it/s]Capturing CUDA graphs [arc-db] (FULL):  93%|█████████▎| 50/54 [00:23<00:01,  2.62it/s]Capturing CUDA graphs [arc-db] (FULL):  94%|█████████▍| 51/54 [00:23<00:01,  2.64it/s]Capturing CUDA graphs [arc-db] (FULL):  96%|█████████▋| 52/54 [00:24<00:00,  2.64it/s]Capturing CUDA graphs [arc-db] (FULL):  98%|█████████▊| 53/54 [00:24<00:00,  2.60it/s](Worker_TP1 pid=1075) INFO 12-09 06:28:28 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 54 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+563:(Worker_TP1 pid=1075) INFO 12-09 06:28:28 [speculator.py:151] Capturing model for speculator...
+564-Capturing CUDA graphs [arc-db] (FULL): 100%|██████████| 54/54 [00:24<00:00,  2.62it/s]Capturing CUDA graphs [arc-db] (FULL): 100%|██████████| 54/54 [00:24<00:00,  2.17it/s]
+565-(Worker_TP0 pid=963) INFO 12-09 06:28:28 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 54 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+566:(Worker_TP0 pid=963) INFO 12-09 06:28:28 [speculator.py:151] Capturing model for speculator...
+567-(Worker_TP0 pid=963) Capturing prefill CUDA graphs (FULL):   0%|          | 0/54 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):   2%|▏         | 1/54 [00:00<00:28,  1.86it/s]Capturing prefill CUDA graphs (FULL):   6%|▌         | 3/54 [00:00<00:09,  5.18it/s]Capturing prefill CUDA graphs (FULL):   7%|▋         | 4/54 [00:00<00:11,  4.29it/s]Capturing prefill CUDA graphs (FULL):  11%|█         | 6/54 [00:01<00:06,  6.87it/s]Capturing prefill CUDA graphs (FULL):  15%|█▍        | 8/54 [00:01<00:04,  9.26it/s]Capturing prefill CUDA graphs (FULL):  19%|█▊        | 10/54 [00:01<00:03, 11.52it/s]Capturing prefill CUDA graphs (FULL):  22%|██▏       | 12/54 [00:01<00:03, 13.48it/s]Capturing prefill CUDA graphs (FULL):  26%|██▌       | 14/54 [00:01<00:02, 14.94it/s]Capturing prefill CUDA graphs (FULL):  30%|██▉       | 16/54 [00:01<00:02, 16.10it/s]Capturing prefill CUDA graphs (FULL):  33%|███▎      | 18/54 [00:01<00:02, 17.12it/s](Worker_TP0 pid=963) INFO 12-09 06:28:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=768 p50=0.50ms p90=0.70ms max=1.35ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+568-(Worker_TP1 pid=1075) INFO 12-09 06:28:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=768 p50=0.51ms p90=0.68ms max=1.37ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+569-Capturing prefill CUDA graphs (FULL):  39%|███▉      | 21/54 [00:01<00:01, 18.57it/s]Capturing prefill CUDA graphs (FULL):  43%|████▎     | 23/54 [00:01<00:01, 18.89it/s]Capturing prefill CUDA graphs (FULL):  48%|████▊     | 26/54 [00:02<00:01, 20.13it/s]Capturing prefill CUDA graphs (FULL):  54%|█████▎    | 29/54 [00:02<00:01, 20.83it/s]Capturing prefill CUDA graphs (FULL):  59%|█████▉    | 32/54 [00:02<00:01, 21.58it/s]Capturing prefill CUDA graphs (FULL):  65%|██████▍   | 35/54 [00:02<00:00, 22.57it/s]Capturing prefill CUDA graphs (FULL):  70%|███████   | 38/54 [00:02<00:00, 23.37it/s]Capturing prefill CUDA graphs (FULL):  76%|███████▌  | 41/54 [00:02<00:00, 23.91it/s]Capturing prefill CUDA graphs (FULL):  81%|████████▏ | 44/54 [00:02<00:00, 24.83it/s]Capturing prefill CUDA graphs (FULL):  87%|████████▋ | 47/54 [00:02<00:00, 25.52it/s]Capturing prefill CUDA graphs (FULL):  93%|█████████▎| 50/54 [00:03<00:00, 26.66it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 54/54 [00:03<00:00, 28.63it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 54/54 [00:03<00:00, 17.05it/s]
+2
+Capturing CUDA graphs (FULL):  98%|█████████▊| 53/54
+Capturing CUDA graphs (FULL): 100%|██████████| 54/54
+Capturing CUDA graphs (FULL): 100%|██████████| 54/54
+567:(Worker_TP0 pid=963) Capturing prefill CUDA graphs (FULL):   0%|          | 0/54 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):   2%|▏         | 1/54 [00:00<00:28,  1.86it/s]Capturing prefill CUDA graphs (FULL):   6%|▌         | 3/54 [00:00<00:09,  5.18it/s]Capturing prefill CUDA graphs (FULL):   7%|▋         | 4/54 [00:00<00:11,  4.29it/s]Capturing prefill CUDA graphs (FULL):  11%|█         | 6/54 [00:01<00:06,  6.87it/s]Capturing prefill CUDA graphs (FULL):  15%|█▍        | 8/54 [00:01<00:04,  9.26it/s]Capturing prefill CUDA graphs (FULL):  19%|█▊        | 10/54 [00:01<00:03, 11.52it/s]Capturing prefill CUDA graphs (FULL):  22%|██▏       | 12/54 [00:01<00:03, 13.48it/s]Capturing prefill CUDA graphs (FULL):  26%|██▌       | 14/54 [00:01<00:02, 14.94it/s]Capturing prefill CUDA graphs (FULL):  30%|██▉       | 16/54 [00:01<00:02, 16.10it/s]Capturing prefill CUDA graphs (FULL):  33%|███▎      | 18/54 [00:01<00:02, 17.12it/s](Worker_TP0 pid=963) INFO 12-09 06:28:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=768 p50=0.50ms p90=0.70ms max=1.35ms fallbacks=12 {'zero-spec': 9, 'mixed': 3}
+569:Capturing prefill CUDA graphs (FULL):  39%|███▉      | 21/54 [00:01<00:01, 18.57it/s]Capturing prefill CUDA graphs (FULL):  43%|████▎     | 23/54 [00:01<00:01, 18.89it/s]Capturing prefill CUDA graphs (FULL):  48%|████▊     | 26/54 [00:02<00:01, 20.13it/s]Capturing prefill CUDA graphs (FULL):  54%|█████▎    | 29/54 [00:02<00:01, 20.83it/s]Capturing prefill CUDA graphs (FULL):  59%|█████▉    | 32/54 [00:02<00:01, 21.58it/s]Capturing prefill CUDA graphs (FULL):  65%|██████▍   | 35/54 [00:02<00:00, 22.57it/s]Capturing prefill CUDA graphs (FULL):  70%|███████   | 38/54 [00:02<00:00, 23.37it/s]Capturing prefill CUDA graphs (FULL):  76%|███████▌  | 41/54 [00:02<00:00, 23.91it/s]Capturing prefill CUDA graphs (FULL):  81%|████████▏ | 44/54 [00:02<00:00, 24.83it/s]Capturing prefill CUDA graphs (FULL):  87%|████████▋ | 47/54 [00:02<00:00, 25.52it/s]Capturing prefill CUDA graphs (FULL):  93%|█████████▎| 50/54 [00:03<00:00, 26.66it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 54/54 [00:03<00:00, 28.63it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 54/54 [00:03<00:00, 17.05it/s]
+576:(Worker_TP0 pid=963) Capturing decode CUDA graphs (FULL):   0%|          | 0/27 [00:00<?, ?it/s](Worker_TP1 pid=1075) INFO 12-09 06:28:34 [graph_exec_doublebuffer.py:106] ArcXpuPlatform: graph-exec double-buffer captured 54 graphs x2 (shared pool; same-exec replay blocking avoided — P6.35 D1).
+577:Capturing decode CUDA graphs (FULL):   7%|▋         | 2/27 [00:00<00:02, 12.34it/s]Capturing decode CUDA graphs (FULL):  15%|█▍        | 4/27 [00:00<00:01, 13.00it/s]Capturing decode CUDA graphs (FULL):  22%|██▏       | 6/27 [00:00<00:01, 11.29it/s]Capturing decode CUDA graphs (FULL):  30%|██▉       | 8/27 [00:00<00:01, 11.36it/s]Capturing decode CUDA graphs (FULL):  37%|███▋      | 10/27 [00:00<00:01, 11.81it/s]Capturing decode CUDA graphs (FULL):  44%|████▍     | 12/27 [00:00<00:01, 13.42it/s]Capturing decode CUDA graphs (FULL):  52%|█████▏    | 14/27 [00:01<00:00, 13.94it/s]Capturing decode CUDA graphs (FULL):  59%|█████▉    | 16/27 [00:01<00:00, 13.74it/s]Capturing decode CUDA graphs (FULL):  67%|██████▋   | 18/27 [00:01<00:00, 13.26it/s]Capturing decode CUDA graphs (FULL):  74%|███████▍  | 20/27 [00:01<00:00, 12.98it/s]Capturing decode CUDA graphs (FULL):  81%|████████▏ | 22/27 [00:01<00:00, 12.69it/s]Capturing decode CUDA graphs (FULL):  89%|████████▉ | 24/27 [00:01<00:00, 12.72it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 27/27 [00:03<00:00,  4.56it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 27/27 [00:03<00:00,  8.47it/s]
+spec_args_echo_fields=4/4
+R394C_A_ARGS_SPEC_OK (the args echo 4/4)
+R394C_A_ECHO_SPEC_OK (the EngineCore echo pair)
+draft_resolution: draft=Qwen4ExpMTP:1 target=Qwen4MoeForConditionalGeneration:1
+R394C_A_DRAFTRES_OK (the fork's own resolution pair)
+R394C_A_DRAFTLEN_OK (the draft max-len clamp x1)
+R394C_A_KWARN_OK (the k>1 warning x1)
+spec_posture_records_cellA: draft_kv_group_warn=1 (banked, never gated -- the r383 :2206 class: the draft rides the target groups, adds NO tensor to the register walk)
+R394C_A_KVTC_OK (the kv-transfer-config OBJECT form in the args echo x1 -- LMCacheConnectorV1 + kv_both + mamba_pool_ratio; the REPAIRED gate form, the r388 dict-form blind spot closed)
+R394C_A_COMPILE_OK (CompilationMode.NONE under LMC)
+R394C_A_DTYPE_OK (dtype=torch.bfloat16 x1)
+R394C_A_KVD_ECHO_OK (kv_cache_dtype=fp8_e4m3 x1)
+R394C_A_KVD_STORE_OK (the fp8 store line x1)
+R394C_A_MXOFF_OK (ZERO main-KV records)
+quantlines_cellA: total_lines=0 (must be 0)
+R394C_A_QUANTOFF_OK (ZERO Quantized lines)
+R394C_A_MAMBA_OK (mamba dtype + the SPEC-posture geometry 1152/2.86% under LMC)
+R394C_A_LAYERLOG_OK (the 15 GiB tier x2 + zero 8 GB defaults)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+R394C_A_IDXD_RECORD_OK (the champion idx posture)
+R394C_A_IDXD_ENVWARN_OK (x1)
+== pid 13 comm=vllm
+VLLM_PLE_CACHE_GB=15
+LMCACHE_LOG_LEVEL=INFO
+LMCACHE_LOCAL_CPU=True
+VLLM_QSA_INDEXER_KV_DTYPE=fp8
+IEXP_QSA_FUSED_TOPK=1
+VLLM_XPU_ENABLE_XPU_GRAPH=1
+LMCACHE_MAX_LOCAL_CPU_SIZE=16
+IEXP_W13B=1
+LMCACHE_CHUNK_SIZE=1024
+== pid 719 comm=VLLM::EngineCor
+== pid 2642 comm=
+bash: line 1: /proc/2642/environ: No such file or directory
+== pid 2643 comm=
+bash: line 1: /proc/2643/environ: No such file or directory
+cellA_environ_census: pids=4 w13b_env=1 xpu_graph_env=1 idx_env=1 lmc_localcpu=1 lmc_chunk=1 lmc_loglevel=1 lmc_maxcpusize=1
+R394C_A_ENV_OK (4 processes censused: IEXP_W13B=1 + VLLM_XPU_ENABLE_XPU_GRAPH=1 + the idx env + THE LMCACHE_* CHAIN present in the serve process environ -- ARC_LMC=1 reached the engine)
+== cell A KV pool arithmetic (bank) ==
+304:(Worker_TP0 pid=963) INFO 12-09 06:18:14 [gpu_worker.py:839] Available KV cache memory: 1.94 GiB
+306:(EngineCore pid=719) INFO 12-09 06:18:14 [kv_cache_utils.py:2395] XPU KV cache size: 316,888 tokens, Maximum concurrency for 262,144 tokens per request: 1.21x
+306:(EngineCore pid=719) INFO 12-09 06:18:14 [kv_cache_utils.py:2395] XPU KV cache size: 316,888 tokens, Maximum concurrency for 262,144 tokens per request: 1.21x
+270:(Worker_TP0 pid=963) INFO 12-09 06:17:54 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+272:(Worker_TP1 pid=1075) INFO 12-09 06:17:54 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+271:(Worker_TP0 pid=963) INFO 12-09 06:17:54 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+273:(Worker_TP1 pid=1075) INFO 12-09 06:17:54 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellA=316888 (the r388 LMC-on record 316,888 -- the third cache class is CPU-side, the GPU pool should reproduce it; the A/B delta vs cell B IS the LMC memory cost)
+R394C_A_POOL_OK (cell A: 316888 tokens >= the 250,000 floor)
+churn_target=pool*5/4=396110 tokens (the LRU eviction margin)
+PROMPT_OK 262 "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national ins" LP_N 52 LP_NAN 0
+PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+PROMPT_OK 225 ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, ' LP_N 64 LP_NAN 0
+PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+PROMPT_OK 287 '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by havin' LP_N 64 LP_NAN 0
+PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+WARM_OK 262 LP_N 52 LP_NAN 0
+WARM_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+723:(APIServer pid=13) INFO 12-09 06:29:11 [loggers.py:315] Engine 000: Avg prompt throughput: 9.7 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+727:(APIServer pid=13) INFO 12-09 06:29:21 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+762:(APIServer pid=13) INFO 12-09 06:29:41 [loggers.py:315] Engine 000: Avg prompt throughput: 821.1 tokens/s, Avg generation throughput: 1.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 6.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+754:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:29:40,750] LMCache INFO:[0m [req_id=unspecified] Stored 6912 out of total 6912 tokens. size: 0.0023 GB, cost 134.1598 ms, throughput: 0.0169 GB/s; offload_time: 133.9992 ms, put_time: 0.0907 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+756:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:29:40,753] LMCache INFO:[0m [req_id=unspecified] Stored 6912 out of total 6912 tokens. size: 0.0023 GB, cost 136.6952 ms, throughput: 0.0166 GB/s; offload_time: 136.5175 ms, put_time: 0.0971 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+758:(Worker_TP1 pid=1075) [32;20m[2026-12-09 06:29:40,974] LMCache INFO:[0m [req_id=unspecified] Stored 6912 out of total 6912 tokens. size: 0.0363 GB, cost 223.0687 ms, throughput: 0.1625 GB/s; offload_time: 222.9671 ms, put_time: 0.0627 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+759:(Worker_TP0 pid=963) [32;20m[2026-12-09 06:29:40,999] LMCache INFO:[0m [req_id=unspecified] Stored 6912 out of total 6912 tokens. size: 0.0363 GB, cost 246.0344 ms, throughput: 0.1474 GB/s; offload_time: 245.9196 ms, put_time: 0.0704 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+R394C_A_WARMREHIT_OK (the warm re-send BYTE-IDENTICAL to the cold Paris generation -- the native cache-hit path changes NOTHING; the N2/N4-class integrity law)
+724:(APIServer pid=13) INFO 12-09 06:29:11 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.00, Accepted throughput: 0.00 tokens/s, Drafted throughput: 0.13 tokens/s, Accepted: 0 tokens, Drafted: 3 tokens, Per-position acceptance rate: 0.000, 0.000, 0.000, Avg Draft acceptance rate: 0.0%
+763:(APIServer pid=13) INFO 12-09 06:29:41 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.67, Accepted throughput: 0.33 tokens/s, Drafted throughput: 0.60 tokens/s, Accepted: 10 tokens, Drafted: 18 tokens, Per-position acceptance rate: 0.833, 0.667, 0.167, Avg Draft acceptance rate: 55.6%
+771:(APIServer pid=13) INFO 12-09 06:29:51 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.52, Accepted throughput: 13.20 tokens/s, Drafted throughput: 26.10 tokens/s, Accepted: 132 tokens, Drafted: 261 tokens, Per-position acceptance rate: 0.839, 0.448, 0.230, Avg Draft acceptance rate: 50.6%
+R394C_A_PARSE lines=3 mean_len=2.52 rates_n=3 accepted=132 drafted=261 avg_pct=50.6 pos1=0.8390
+R394C_A_ACCEPT_OK (THE ACCEPTANCE GATE GREEN: lines=3 accepted=132 rates_n=3 mean=2.52 pos1=0.8390 -- IN the r383 band [mean 2.45-2.67, pos1 0.818-0.884]; the r384 law: deterministic under temp-0 -- the LMC path + the third cache class left the draft acceptance UNDISTURBED = the correctness proof; a collapse fails MASSIVELY, these floors never tune)
+R394C_CHURN_BEGIN (target=396110 tokens vs pool=316888 -- the LRU eviction arithmetic; corpus=110 prompts)
+CHURN1_OK prompt_tokens 14931 completion_tokens 64 LP_N 64 LP_NAN 0
+CHURN1_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nFor example: `juliet-0-429`, `india-1-213`, etc.\n\nEach line represents one item. The task is to **count the total number of'
+churn_pass1_store_lines=8 (expect >= 1: the probe's prefix chunks stored to the CPU tier)
+R394C_A_CHURNSTORE_OK (the STORE events fired x8 -- the lag-path capture + the mamba -> idx -> attn flush replay through the repaired walk)
+CHURN i=23 prompt_tokens=14930 cum=357838 dt=18s
+CHURN i=24 prompt_tokens=14912 cum=372750 dt=19s
+CHURN i=25 prompt_tokens=14883 cum=387633 dt=18s
+CHURN i=26 prompt_tokens=14933 cum=402566 dt=19s
+churn_total_tokens=402566 (target 396110; the GPU pool 316888 -- the probe's blocks are LRU-evicted once cum exceeds the pool)
+load_events_pre_pass2=0 (must be 0 -- the instrument's vacuity control)
+R394C_A_LOADVACUITY_OK (ZERO load events through the whole native phase -- the instrument is not vacuous; it fires ONLY when the external path actually serves)
+CHURN2_OK prompt_tokens 14931 completion_tokens 64 LP_N 64 LP_NAN 0
+CHURN2_FULL '\n\nBased solely on the provided manifest, the total item count is 1400. The items are sequentially numbered from 0 to 1399, inclusive. This can be verified by observing that the first entry is "juliet-0-429" and the final entry before the "'
+load_events_after_pass2=0 (expect >= 1 -- THE FIRST ACTUAL LMC RETRIEVAL ON ANY LANE)
+R394C_A_CHURNLOAD: FAIL (the load never fired: cum=402566 vs pool=316888 -- either the eviction fell short [honest: record + raise the churn target] or the external path broke; read /root/build/p77_r394c_lmc_releg/churn_cum.txt + the serve log)
+R394C_A_LOADEQ_OK (every fired load event carries idx == attn -- the lockstep store/retrieve invariant held)
+R394C_A_CHURNIDENT: FAIL (the LMC-served generation diverged from the native-path record: native='CHURN1_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nFor example: `juliet-0-429`, `india-1-213`, etc.\n\nEach line represents one item. The task is to **count the total number of'' lmc='CHURN2_FULL '\n\nBased solely on the provided manifest, the total item count is 1400. The items are sequentially numbered from 0 to 1399, inclusive. This can be verified by observing that the first entry is "juliet-0-429" and the final entry before the "'' -- the loaded rows corrupted the output = RED; read /root/build/p77_r394c_lmc_releg/churn_pass1.out /root/build/p77_r394c_lmc_releg/churn_pass2.out)
+2309:(APIServer pid=13) INFO 12-09 06:38:31 [loggers.py:315] Engine 000: Avg prompt throughput: 1492.9 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2341:(APIServer pid=13) INFO 12-09 06:38:41 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 12.7%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2369:(APIServer pid=13) INFO 12-09 06:38:51 [loggers.py:315] Engine 000: Avg prompt throughput: 1491.1 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2401:(APIServer pid=13) INFO 12-09 06:39:01 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 12.7%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2429:(APIServer pid=13) INFO 12-09 06:39:11 [loggers.py:315] Engine 000: Avg prompt throughput: 1488.3 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2488:(APIServer pid=13) INFO 12-09 06:39:21 [loggers.py:315] Engine 000: Avg prompt throughput: 1493.1 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2490:(APIServer pid=13) INFO 12-09 06:39:31 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 11.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2549:(APIServer pid=13) INFO 12-09 06:39:41 [loggers.py:315] Engine 000: Avg prompt throughput: 1493.1 tokens/s, Avg generation throughput: 3.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+R394C_MIX_BEGIN (mix_base_loads=0 target=396110 tokens -- evicts the probe's pass-2-loaded GPU blocks; corpus2=110 fresh-seed prompts; the probe's CPU chunks LRU-fresh from pass 2's pinned lookup)
+MIXCHURN i=23 prompt_tokens=14909 cum=357845 dt=19s
+MIXCHURN i=24 prompt_tokens=14913 cum=372758 dt=18s
+MIXCHURN i=25 prompt_tokens=14881 cum=387639 dt=19s
+MIXCHURN i=26 prompt_tokens=14925 cum=402564 dt=18s
+mix_churn_total_tokens=402564 (target 396110 -- everything GPU-resident from pass 2 evicted)
+MIX1_OK prompt_tokens 6176 completion_tokens 64 LP_N 64 LP_NAN 0
+MIX1_FULL ' india-600-4222 india-601-9572 india-602-5222 india-603-9222 india-604-5222 india-605-9222 india-60'
+mix1_load_events=0 (expect >= 1: the prefix's external load -- the shallow layer)
+R394C_A_MIX1LOAD: FAIL (0 loads for MIX1 -- the probe's CPU chunks evicted under the mix-churn [the CPU-LRU class: the refresh derivation broke] OR the local layer swallowed the prefix [the N-class blocks not evicted]); read /root/build/p77_r394c_lmc_releg/mix_churn_cum.txt + /root/build/p77_r394c_lmc_releg/load_event_all.txt
+R394C_A_FUSED_KERNEL_LINES=1
+R394C_CELLB_BEGIN (the r386 cell-A posture VERBATIM: ARC_SPEC=3 + ARC_SPEC_INDEX_SHARE=1 + IEXP_W13B=1 + ARC_GRAPH=1, ARC_LMC=0 -- the A/B axis is LMC ONLY)
+R394C_B_P7LINE_OK (bootB: compile=graph)
+R394C_B_LAUNCH_OK (bootB: graph=1 spec=3 -- the r386 cell-A posture verbatim)
+R394C_B_QCFG_BOOT_OK (the unset-quant posture on the control)
+R394C_B_BOOT_OK (cell B health-200 -- the r386 cell-A posture: the LMC-off control) 07:01:45Z
+R394C_B_IDENTITY_OK
+register_lines_cellB=0 (must be 0 -- the knob-off proof)
+R394C_B_LMC_ABSENT_OK (ZERO Registering lines -- no connector under ARC_LMC=0)
+R394C_B_LMC_ABSENT_OK (no connector, no hybrid-mode, no idx census lines, no load events, no LMCacheConnectorV1, no store worker -- the knob-off identity proven with the REPAIRED KVTIB form)
+w13b_banner_lines_cellB=2 (expect >= 2 -- the r386 record)
+R394C_B_W13B_OK (the armed banner x2 -- the r386 record reproduced)
+fused_fallback_lines_cellB=0 (must be 0 -- the r386 cell-A record)
+R394C_B_FUSEDPATH_OK (ZERO fallback lines -- the r386 fused posture reproduced)
+speculator_capture_lines_cellB=2 (expect >= 2 -- the r386 record)
+R394C_B_SPECCAP_OK (the speculator capture x2)
+R394C_B_POSTURE_OK (the FULL posture line x4)
+spec_args_echo_fields_cellB=4/4
+R394C_B_ARGS_SPEC_OK (4/4 -- the composed CLI JSON on the control)
+R394C_B_QUANTOFF_OK (ZERO Quantized lines)
+R394C_B_MXOFF_OK (ZERO main-KV records)
+R394C_B_MAMBA_OK (the spec geometry 1152 reproduced)
+cellB_environ_census: pids=4 lmc_env_lines=0 idx_env=1
+R394C_B_ENV_OK (4 processes censused: ZERO LMCACHE_* lines -- the knob-off proof at the process level + the idx env present)
+== cell B KV pool arithmetic (bank) ==
+276:(Worker_TP0 pid=962) INFO 12-09 06:51:02 [gpu_worker.py:839] Available KV cache memory: 1.97 GiB
+278:(EngineCore pid=707) INFO 12-09 06:51:02 [kv_cache_utils.py:2395] XPU KV cache size: 323,205 tokens, Maximum concurrency for 262,144 tokens per request: 1.23x
+278:(EngineCore pid=707) INFO 12-09 06:51:02 [kv_cache_utils.py:2395] XPU KV cache size: 323,205 tokens, Maximum concurrency for 262,144 tokens per request: 1.23x
+253:(Worker_TP1 pid=1068) INFO 12-09 06:50:48 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+258:(Worker_TP0 pid=962) INFO 12-09 06:50:48 [interface.py:933] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+254:(Worker_TP1 pid=1068) INFO 12-09 06:50:48 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+259:(Worker_TP0 pid=962) INFO 12-09 06:50:48 [interface.py:957] Padding mamba page size by 2.86% to ensure that mamba page size and attention page size are exactly equal.
+kv_tokens_cellB=323205 (the r386/r388 LMC-off record 323,205 -- the A/B delta IS the LMC memory cost)
+R394C_B_POOL_OK (cell B: 323205 tokens >= the 250,000 floor; the r386 record 323,205)
+PROMPT_OK 262 "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national ins" LP_N 52 LP_NAN 0
+PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+PROMPT_OK 225 ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, ' LP_N 64 LP_NAN 0
+PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+PROMPT_OK 287 '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by havin' LP_N 64 LP_NAN 0
+PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+444:(APIServer pid=13) INFO 12-09 07:01:59 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.00, Accepted throughput: 0.00 tokens/s, Drafted throughput: 0.14 tokens/s, Accepted: 0 tokens, Drafted: 3 tokens, Per-position acceptance rate: 0.000, 0.000, 0.000, Avg Draft acceptance rate: 0.0%
+451:(APIServer pid=13) INFO 12-09 07:02:29 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.63, Accepted throughput: 3.10 tokens/s, Drafted throughput: 5.70 tokens/s, Accepted: 93 tokens, Drafted: 171 tokens, Per-position acceptance rate: 0.860, 0.509, 0.263, Avg Draft acceptance rate: 54.4%
+454:(APIServer pid=13) INFO 12-09 07:02:39 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.27, Accepted throughput: 1.90 tokens/s, Drafted throughput: 4.50 tokens/s, Accepted: 19 tokens, Drafted: 45 tokens, Per-position acceptance rate: 0.800, 0.333, 0.133, Avg Draft acceptance rate: 42.2%
+R394C_B_PARSE lines=3 mean_len=2.27 rates_n=3 accepted=19 drafted=45 avg_pct=42.2 pos1=0.8000
+R394C_B_ACCEPT: FAIL (lines='3' accepted='19' rates_n='3' mean='2.27' pos1='0.8000')
+== LMC RE-LEG A/B (cell A: +ARC_LMC=1 on the CONVERGED kit p74m vs cell B: the r386 cell-A posture verbatim), 3 prompts ==
+COMPARE: BYTE-IDENTICAL generations on all 3 prompts across LMC-on and LMC-off -- LMC CHANGES NOTHING (the strongest neutrality signal, deterministic per the r384 law)
+kv_tokens cellA(LMC)=316888 cellB(LMC-off)=323205
+ab_pool_delta=-6317 tokens (cell A minus cell B -- THE LMC MEMORY COST: the r388 record -6,317)
+acceptance cellA: PARSE lines=3 mean_len=2.52 rates_n=3 accepted=132 drafted=261 avg_pct=50.6 pos1=0.8390
+acceptance cellB: PARSE lines=3 mean_len=2.27 rates_n=3 accepted=19 drafted=45 avg_pct=42.2 pos1=0.8000
+register census: cellA=Hybrid register_kv_caches: 11 attn tensors x2 + LMCache compressed idx layers: 11 x2 + QSA idx register: 11 tensors x2 (the r392 census correction 11/31/11) / cellB register lines=0
+extras facts: register_lines=0 engine_id_lines=0 (expect 0/0 -- the qwen4 single-attn-group record)
+churn cell: cum=402566 tokens (target 396110) store_lines=8 load_events_pre_pass2=0 load_events_post_pass2=0
+mixed arm: churn_cum=NA mix1_loads=NA mix2_loads=NA arithmetic pass2_attn=NA mix2_attn=NA mix1_attn=NA (the mask-depth law)
+warm-rehit: BYTE-IDENTICAL (the native cache-hit path left the cold generation unchanged -- the N2/N4-class integrity law)
+churn-pass2: see /root/build/p77_r394c_lmc_releg/churn_pass1.out + /root/build/p77_r394c_lmc_releg/churn_pass2.out + /root/build/p77_r394c_lmc_releg/load_event_lines.txt (the as-run churn-cell gate record)
+mixed-pass: see /root/build/p77_r394c_lmc_releg/mix1_pass.out + /root/build/p77_r394c_lmc_releg/mix2_pass.out + /root/build/p77_r394c_lmc_releg/mix_load_events.txt (the as-run mixed-arm gate record)
+ab_pool_delta=-6317 tokens (A=316888 LMC vs B=323205 LMC-off; the LMC memory cost record) -- the r388 record -6,317
+R394C_A_TRACEBACK: FAIL (232 in cell A serve log -- the LMC register window is the re-leg's surface)
+RAM: oom_lines=0
+R394C_RAM_OK (zero oom/kill lines at/after the leg mark)
+KHEALTH: lmc_releg_ab kernel_fault_lines=0 (label lmc_releg_ab)
+R394C_KHEALTH_OK
+R394C_LMC_VERDICT RED GATE_FAIL=6 CELL_A=lmc_tokens_316888_loads_0_MIX_m1_NA_m2_NA CELL_B=lmcoff_tokens_323205 2026-12-09T07:02:53Z
+R394C_NEXT: read /root/build/p77_r394c_lmc_releg/serve.log + /root/build/p77_r394c_lmc_releg/serveA_final.log + /root/build/p77_r394c_lmc_releg/serveB.log + /root/build/p77_r394c_lmc_releg/bootA.txt + /root/build/p77_r394c_lmc_releg/bootB.txt + /root/build/p77_r394c_lmc_releg/lmc_window_cellA.txt + /root/build/p77_r394c_lmc_releg/load_event_lines.txt + /root/build/p77_r394c_lmc_releg/load_event_all.txt + /root/build/p77_r394c_lmc_releg/churn_cum.txt + /root/build/p77_r394c_lmc_releg/mix_churn_cum.txt + /root/build/p77_r394c_lmc_releg/mix1_pass.out + /root/build/p77_r394c_lmc_releg/mix2_pass.out + /root/build/p77_r394c_lmc_releg/markers.txt, fix boot-loud, re-leg (the honest record; the capture points name the class)
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-09T07:03:00Z log=/root/build/logs/w14_restore_20261209_070254/w14_serve_only.out
+W14_HEALTH_OK 2026-12-09T07:07:20Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261209_070254
+W14_RESTORE rc=0 2026-12-09T07:07:27Z log=/root/build/p77_r394c_lmc_releg/w14_restore.log

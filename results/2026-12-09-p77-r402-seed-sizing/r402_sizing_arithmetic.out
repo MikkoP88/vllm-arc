@@ -1,0 +1,8 @@
+== r402 sizing arithmetic (the fifth defect closed to the byte) ==
+qwen4 live: seed 17399808 B == the r394c live seed 17399808: True
+  obj rows: spec-era 15872 | old post-override 15432 (the observed 15432) | r402 15104
+  full-chunk obj numel 17399808 == seed 17399808: True (guard dst==src, no tolerance slack)
+  distinct pages [196608, 573440] (30 GDN @573440 + PLE @196608)
+  per-chunk over-allocation closed: 377856 B -> 0
+dense fp8-GDN lane (r383): sum == psb*L: True | row 24906 both forms BYTE-IDENTICAL
+r31 ceil lane: 858112*48 = 896*45970 + 256 (the r31 record 896*45970+256) | floor drops the deepest layer's last 256 B | ceil row 897 keeps them

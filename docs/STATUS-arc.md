@@ -2087,6 +2087,97 @@ multimodal + compile-lane rungs, P7.8 (the faces battery), P7.9 cert
 (the WIDENED all-models precondition), P7.10 the docs-currency final
 phase (the LAST phase).
 
+**P7.7 r394c+r402 — the qwen4 churn-cell re-leg on p74m ran to an HONEST
+RED at the FIFTH first-execution register defect (the mamba MemoryObj row
+sizing) and the r402 per-layer seed-sizing fix WRITTEN — THE FIRST
+FULLY-BOOTED qwen4 LMC CELL EVER** (banks
+`results/2026-12-09-p77-r394c-lmc-releg/` 273 SUMS members +
+`results/2026-12-09-p77-r402-seed-sizing/` 5 SUMS members, 2026-12-09):
+verdict `R394C_LMC_VERDICT RED GATE_FAIL=6` 07:02:53Z — the
+improvement-convergence law proven live a third time (the p74m r400 kit
+PASSED the register chain the r394b leg died at: the strided pool-view
+LIVE-PROVEN ×2 TP ranks at the exact r394b death site ~3 min into boot),
+cell A BOOTED to health-200 06:29Z ~14 min in (the first qwen4 LMC-on
+cell ever to reach health, any image any leg; identity + the 4-process
+environ census GREEN, the full LMCACHE_* chain present), the full census
+set live ×2 (11/31/11 — and the idx register site ran for the FIRST
+time), `kv_tokens_cellA=316888` the five-generation record, LMCINSTALL_OK
+on the LMCINIT binding form ×3 (the stale install-print class CLOSED),
+TEXTBATTERY + WARMREHIT byte-identical, ACCEPT GREEN IN the r383 band
+(mean 2.52 pos1 0.8390 — the MTP draft acceptance UNDISTURBED under
+LMC), CHURNSTORE ×8 on the attn+idx tiers + zero load events (the
+vacuity instrument not vacuous); THE FIFTH DEFECT: 232 guarded refusals,
+`Mamba store seed size mismatch: 17399808 vs obj 17777664` — get_shape
+sized the obj row `ceil(573,440 × 31/1152) = 15,432` B/token while the
+boundary seed is the per-LAYER page sum 30 × 573,440 (GDN) + 196,608
+(PLE) = 17,399,808 B/chunk (15,104 B/token); delta 377,856 = the PLE
+undercount 376,832 + 1,024 ceil slack; the spec walk cannot see it (GDN +
+PLE publish the IDENTICAL padded page 589,824 via max→pad→inject; the
+v136b override re-points psb to the GDN true page then multiplies by ALL
+31 layers); the kit's own consistency guard refused every store and the
+lockstep handler skipped the matching attn store — ZERO corruption,
+serving continued at full correctness (the A/B battery byte-identical);
+consequence chain: the mamba CPU tier EMPTY → the scheduler's joint
+prefix lookup never authorized a retrieval → the load never fired (the
+eviction margin WAS MET: cum 402,566 > pool 316,888) → the mixed arm
+vacuous; the CHURNIDENT NEW CLASS: pass 2 diverged from pass 1 WITH
+loads=0 → a NATIVE temp-0 recompute → native-under-churn nondeterminism
+on the 8K probe class (the r384 determinism law held for the SHORT
+battery only; the corruption parenthetical DISCHARGED; the identity gate
+needs a native-vs-native control pair); the six FAILs all root-caused
+(STOREWORKER a gate-timing artifact — the worker starts lazily, the
+banner fired 06:29:06 ×2 ranks after the gate's post-boot_wait read, the
+r394d runner re-points the read post-battery; B_ACCEPT a marginal
+below-band CONTROL reading — mean 2.27 vs floor 2.30, drafted=45 vs A's
+261, byte-identical outputs, the battery widens on a recurrence); cell B
+the LMC-off control GREEN end-to-end (323,205 the five-generation
+invariant; delta −6,317 EXACTLY the r388 record); THE R402 FIX
+(+116/−24, four sites, the kit adapter 5,230 → 5,322 lines, the ONLY
+modified tracked file): the register-time per-layer measurement (the
+register-time twin of `_lmc_snap_boundary`'s own page collection —
+object and seed share sizing terms BY CONSTRUCTION), get_shape
+`ceil(sum/tpp)` with the byte-identical legacy fallback, the kv_shape
+re-point (fires on the row drift 15,432 → 15,104 OR the v136b dtype
+drift alone; the scheduler mirror UNCHANGED, the honest-risks note), and
+the full-chunk drift canary (a future layout drift can never ride the
+r31 tolerance into silent truncation); dense preservation PROVEN on
+banked numbers (the r383 fp8 row 24,906 both forms; the r31 ceil law
+897); gates: py_compile, CR-byte 0, ruff the HEAD baseline 12/12
+ZERO-NEW, the structure probe R402_STRUCTURE_ALL_GREEN (23 new + 12
+preserved + 4 GONE + 10 ordering chains — the p74n needle derivation
+input, the r397 derived-not-asserted law), the 202-line diff read
+end-to-end; hygiene: the EXIT-trap W14 restore GREEN rc=0 07:07:27Z
+(the leg owned host port 8000; W14 restored, the rig left on the
+incumbent, no arc container running), born-redacted 31 occurrences in
+three classes (mq_connect_ip ×3 + the APIServer HTTP access-log client
+class ×28 — the rig host recorded at BOTH its source addresses: the main
+LAN form ×14 → `<rig-addr>` + the docker-network host form ×14 →
+`<rig-addr2>`, the second form caught by the staged leak_sweep re-run
+and redacted in the same byte-exact pass; residue 0 for BOTH address
+forms, `results/REDACTION-2026-12-09-p77-r394c.md`), the
+`*.log` members `git add -f`'d, the as-run runner first-ever tracked
+(md5 `16d9f02e`); the bankchain fixed point r342 +2 pins at 294 SUMS
+files (10581 lines, 294 manifests / 206 complete) / 584 residue files
+(the +1 the new REDACTION note) + the r346/r347/r348 re-freezes after
+this docs pass. NEXT: the p74n CONVERGED image build carrying the r402
+kit (a re-leg on p74m dies at the mamba store guard — 232 refusals
+banked; the needle set derived from the structure probe + the stale-kit
+discrimination against BOTH prior generations + the local embedded-
+assert dry-run against the real committed bytes — the r397/r399/r401
+law), then the r394d re-leg on p74n — the churn-cell gate with THE LOAD
+FIRES (the first actual LMC retrieval on any lane, the mamba tier now
+stores) + the native-vs-native identity control (the CHURNIDENT lesson) +
+the STOREWORKER gate re-pointed post-battery (the timing lesson) + the
+acceptance battery widened on a recurrence (the B_ACCEPT lesson) + the
+mixed-source arm + the LCM assertion + the acceptance windows in the
+r383 band on the champion env posture unchanged (the r370-established
+fp8 main-KV + the r372-established fp8 idx + the PLE 15 GiB tier + mamba
+align + the r386 graph posture), then the dense qwen3.8 churn-cell load
+proof, then the NEW gemma LMC leg (first-ever ARC_LMC=1 boot under the
+fixed kit + the gemma skin law), then the multimodal + compile-lane
+rungs, P7.8 (the faces battery), P7.9 cert (the WIDENED all-models
+precondition), P7.10 the docs-currency final phase (the LAST phase).
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice
