@@ -1,0 +1,139 @@
+R403_STAGE_OK tarball md5-verified (46034124141e4a1a0a9d12568a942bd8)
+R403_CONTEXT_OK (1 file extracted, md5 0365d6e4f3b0e272391fd96a94a91b25 = the r402 kit; the r389+r390+r393+r396+r398+r400+r402 forms at expected counts -- 143 positive, the 13 stale forms GONE [3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era])
+=== [r403] building vllm-arc:v0.30.0-b70-p74n FORK_SHA=9e0cbbe10dbe9c635cfd5b861c141529a06671e8 BUILT=2026-12-09T12:04:07Z (docker build only -- W14 undisturbed) ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 5.42kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/vllm-arc:v0.30.0-b70-p74m
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74m@sha256:fbdc9032148511dd8173d2599ade59f05806d3b07ac87160e3af712d812d9b63
+#5 resolve docker.io/library/vllm-arc:v0.30.0-b70-p74m@sha256:fbdc9032148511dd8173d2599ade59f05806d3b07ac87160e3af712d812d9b63 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 285.82kB 0.0s done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74m@sha256:fbdc9032148511dd8173d2599ade59f05806d3b07ac87160e3af712d812d9b63
+#5 DONE 0.7s
+
+#6 [2/4] COPY vllm_gaudi /tmp/p74nst/vllm_gaudi
+#6 DONE 0.0s
+
+#7 [3/4] COPY overlay.md5 p74n_image_assert.py /tmp/p74nst/
+#7 DONE 0.0s
+
+#8 [4/4] RUN set -euxo pipefail;     SP=/opt/venv/lib/python3.12/site-packages;     cp /tmp/p74nst/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py        $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py;     find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true;     export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib;     /opt/venv/bin/python /tmp/p74nst/p74n_image_assert.py;     { cat /etc/vllm-arc/IMAGE_MANIFEST;       echo "p74n=P7.7b R402-KIT CANDIDATE -- p74m + the 1-file lmcint kit overlay of the 9e0cbbe10dbe9c635cfd5b861c141529a06671e8 content commit (PR #385, the r402 per-layer seed-sizing fix): the r394c cell-A finding -- THE FIRST FULLY-BOOTED qwen4 LMC CELL EVER (health-200 06:29Z), then EVERY mamba store refused by the kit's own consistency guard: Mamba store seed size mismatch 17399808 vs obj 17777664 x232, ZERO corruptions -- the FIFTH first-execution register defect in the chain r388 -> r392 -> r394 -> r394b -> r394c, each dying exactly ONE register site further; the root cause: MambaPageConnector.get_shape sized the chunk object's row as ceil(psb x L / tpp) = 15,432 B/token while the boundary seed is the per-LAYER true page sum 30 x 573,440 GDN + 196,608 PLE short-conv = 17,399,808 B/chunk = 15,104 B/token -- the PLE singleton's page is 376,832 B smaller than a GDN page and the spec walk CANNOT see this (GDN + PLE publish the IDENTICAL PADDED spec page 589,824 via the platform's max->pad->inject; the v136b override re-points psb to the GDN true page then multiplies it by ALL 31 layers), over-allocation 377,856 B/chunk; the fix: FOUR sites -- the register-time per-layer measurement (the register-time twin of _lmc_snap_boundary's own page collection, object and seed share sizing terms BY CONSTRUCTION), get_shape ceil(sum/tpp) with the byte-identical legacy fallback (the dense-GDN lanes byte-preserved: row 24,906 on the r383 fp8 lane both forms), the metadata.kv_shape re-point (fires on the row drift 15,432 -> 15,104 OR the v136b dtype drift alone), and the full-chunk drift canary in batched_from_gpu (a full-chunk seed != the register-time sum refuses loudly); kit 5,230 -> 5,321 lines (255,284 B), +115/-24. In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 156 forms at expected counts (143 positive + 13 stale GONE -- the stale-image refusal); the AST structure census + the r398 + r400 + r402 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on this image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).";       echo "p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8";       echo "p74n_built=2026-12-09T12:04:07Z";       echo "p74n_built_by=r403";       echo "p74n_parent=p74m_fork_sha=9f64442479d0bea3efdcfd8b4abb4f010683e9fd";       echo "p74n_grandparent=p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326";       echo "p74n_greatgrandparent=p74k_fork_sha=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44";     } > /etc/vllm-arc/IMAGE_MANIFEST.p74n;     mv /etc/vllm-arc/IMAGE_MANIFEST.p74n /etc/vllm-arc/IMAGE_MANIFEST;     rm -rf /tmp/p74nst;     tail -8 /etc/vllm-arc/IMAGE_MANIFEST
+#8 0.212 + SP=/opt/venv/lib/python3.12/site-packages
+#8 0.212 + cp /tmp/p74nst/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+#8 0.219 + find /opt/venv/lib/python3.12/site-packages/vllm_gaudi -name __pycache__ -type d -exec rm -rf '{}' +
+#8 0.232 + export LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.232 + LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.232 + /opt/venv/bin/python /tmp/p74nst/p74n_image_assert.py
+#8 2.468 P74N_BYTES_OK 1 file installed byte-identical (the r402 lmcint/vllm_v1_adapter.py, md5 0365d6e4f3b0e272391fd96a94a91b25)
+#8 2.468 P74N_INHERITED_OK the 8 inherited kit files byte-identical to the r387-proven set (the overlay is 1 file)
+#8 2.468 P74N_KIT_FORM_OK the converged set lives in the installed kit (156 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end, the r398 mamba pool-view fix end-to-end, the r400 block-outermost stride-law fix end-to-end, the r402 per-layer seed-sizing fix end-to-end; the 13 stale forms GONE -- 3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era)
+#8 2.468 P74N_AST_OK the connector's 8 methods + the module-level engine builders + the walk isinstance LINE order (['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec']): the wrapper branch FIRST, the MLA-compressed class before every Full/Sliding classification
+#8 2.468 P74N_R398_ORDER_OK the r398 ordering chains live (the register chain: padded capture -> exact gate -> region loop -> census log -> wiring; the store guard before the load guard; the tuple key before the dedup collapse; the field decls before the walk capture before the register read)
+#8 2.468 P74N_R400_ORDER_OK the r400 ordering chains live (the exact gate before the r400 law head; the two-pool-classes comment before the pool-pitch derivation before the span assert before the strided append; the strided branch BEFORE the else stride law; the else region bound BEFORE the .view append; the loop closes BEFORE the census log)
+#8 2.468 P74N_R402_ORDER_OK the r402 ordering chains live (the get_shape law comment before the sum read; the canary before the r31 tolerance guard; the register comment before the measurement before the row derivs before the connector field set before the row block before the census log; the census before the r400 regions code)
+#8 2.468 P74N_PYCOMPILE_OK the r402 kit + the whole lmcint tree + the inherited patch files
+#8 2.468 P74N_ITEMSIZE_OK the dtype itemsize INT attribute probe-proven on THIS image (uint8=1 bfloat16=2 float16=2 float32=4 fp8_e4m3fn=1 fp8_e5m2=1, none callable)
+#8 2.468 INFO 12-09 12:04:11 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+#8 2.468 INFO 12-09 12:04:11 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+#8 2.468 INFO 12-09 12:04:11 [__init__.py:54] - hpu -> vllm_gaudi:register
+#8 2.468 INFO 12-09 12:04:11 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+#8 2.702 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 2.702   return _enum_zes_device_infos(visible_mask)
+#8 2.794 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+#8 2.794   count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+#8 8.587 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 8.587   return _enum_zes_device_infos(visible_mask)
+#8 10.87 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 10.87   return _enum_zes_device_infos(visible_mask)
+#8 10.87 INFO 12-09 12:04:19 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+#8 10.87 INFO 12-09 12:04:19 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+#8 11.44 WARNING 12-09 12:04:20 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+#8 13.32 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 13.32   return _enum_zes_device_infos(visible_mask)
+#8 13.32 [32;20m[2026-12-09 12:04:22,208] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+#8 13.53 [32;20m[2026-12-09 12:04:22,414] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.55 [32;20m[2026-12-09 12:04:22,439] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.55 [32;20m[2026-12-09 12:04:22,439] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.56 [32;20m[2026-12-09 12:04:22,443] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.56 [32;20m[2026-12-09 12:04:22,443] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.56 [32;20m[2026-12-09 12:04:22,445] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-09 12:04:22,453] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-09 12:04:22,454] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-09 12:04:22,461] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.58 [32;20m[2026-12-09 12:04:22,469] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.58 [32;20m[2026-12-09 12:04:22,471] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-09 12:04:22,473] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-09 12:04:22,474] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-09 12:04:22,475] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-09 12:04:22,479] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-09 12:04:22,481] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-09 12:04:22,482] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.61 [32;20m[2026-12-09 12:04:22,497] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.61 [32;20m[2026-12-09 12:04:22,500] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.64 P74N_REGISTRATION_OK 4 lazy paths live in ModelRegistry
+#8 13.64 P74N_ADAPTER_OK qwen4_moe registered
+#8 13.64 [utils@lmcint] src-override OK (pid=10)
+#8 13.64 [vllm_v1_adapter@lmcint] src-override OK (pid=10)
+#8 13.64 [lmcache_integration@lmcint] src-override OK (pid=10)
+#8 13.65 P74N_IMPORT_OK the r402 kit imports through the ENGINE path (src-override finder first, the lmcint sources swapped in -- QSAIdxPageConnector + _init_qsa_idx_engine + _init_lmcache_engine + _arc_attn_pool_view live)
+#8 13.65 P74N_IDXDTYPE_OK the r372 resolver still resolves (unset -> bfloat16/auto; fp8 -> float8_e4m3fn)
+#8 13.65 P74N_IMAGE_ASSERTS_OK
+#8 16.05 + cat /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.06 + echo 'p74n=P7.7b R402-KIT CANDIDATE -- p74m + the 1-file lmcint kit overlay of the 9e0cbbe10dbe9c635cfd5b861c141529a06671e8 content commit (PR #385, the r402 per-layer seed-sizing fix): the r394c cell-A finding -- THE FIRST FULLY-BOOTED qwen4 LMC CELL EVER (health-200 06:29Z), then EVERY mamba store refused by the kit'\''s own consistency guard: Mamba store seed size mismatch 17399808 vs obj 17777664 x232, ZERO corruptions -- the FIFTH first-execution register defect in the chain r388 -> r392 -> r394 -> r394b -> r394c, each dying exactly ONE register site further; the root cause: MambaPageConnector.get_shape sized the chunk object'\''s row as ceil(psb x L / tpp) = 15,432 B/token while the boundary seed is the per-LAYER true page sum 30 x 573,440 GDN + 196,608 PLE short-conv = 17,399,808 B/chunk = 15,104 B/token -- the PLE singleton'\''s page is 376,832 B smaller than a GDN page and the spec walk CANNOT see this (GDN + PLE publish the IDENTICAL PADDED spec page 589,824 via the platform'\''s max->pad->inject; the v136b override re-points psb to the GDN true page then multiplies it by ALL 31 layers), over-allocation 377,856 B/chunk; the fix: FOUR sites -- the register-time per-layer measurement (the register-time twin of _lmc_snap_boundary'\''s own page collection, object and seed share sizing terms BY CONSTRUCTION), get_shape ceil(sum/tpp) with the byte-identical legacy fallback (the dense-GDN lanes byte-preserved: row 24,906 on the r383 fp8 lane both forms), the metadata.kv_shape re-point (fires on the row drift 15,432 -> 15,104 OR the v136b dtype drift alone), and the full-chunk drift canary in batched_from_gpu (a full-chunk seed != the register-time sum refuses loudly); kit 5,230 -> 5,321 lines (255,284 B), +115/-24. In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 156 forms at expected counts (143 positive + 13 stale GONE -- the stale-image refusal); the AST structure census + the r398 + r400 + r402 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on this image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).'
+#8 16.06 + echo p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8
+#8 16.06 + echo p74n_built=2026-12-09T12:04:07Z
+#8 16.06 + echo p74n_built_by=r403
+#8 16.06 + echo p74n_parent=p74m_fork_sha=9f64442479d0bea3efdcfd8b4abb4f010683e9fd
+#8 16.06 + echo p74n_grandparent=p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326
+#8 16.06 + echo p74n_greatgrandparent=p74k_fork_sha=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44
+#8 16.06 + mv /etc/vllm-arc/IMAGE_MANIFEST.p74n /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.06 + rm -rf /tmp/p74nst
+#8 16.06 + tail -8 /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.06 p74m_greatgrandparent=p74j_fork_sha=12c3fd7cc6f43d5565e4adedafab7583c038b758
+#8 16.06 p74n=P7.7b R402-KIT CANDIDATE -- p74m + the 1-file lmcint kit overlay of the 9e0cbbe10dbe9c635cfd5b861c141529a06671e8 content commit (PR #385, the r402 per-layer seed-sizing fix): the r394c cell-A finding -- THE FIRST FULLY-BOOTED qwen4 LMC CELL EVER (health-200 06:29Z), then EVERY mamba store refused by the kit's own consistency guard: Mamba store seed size mismatch 17399808 vs obj 17777664 x232, ZERO corruptions -- the FIFTH first-execution register defect in the chain r388 -> r392 -> r394 -> r394b -> r394c, each dying exactly ONE register site further; the root cause: MambaPageConnector.get_shape sized the chunk object's row as ceil(psb x L / tpp) = 15,432 B/token while the boundary seed is the per-LAYER true page sum 30 x 573,440 GDN + 196,608 PLE short-conv = 17,399,808 B/chunk = 15,104 B/token -- the PLE singleton's page is 376,832 B smaller than a GDN page and the spec walk CANNOT see this (GDN + PLE publish the IDENTICAL PADDED spec page 589,824 via the platform's max->pad->inject; the v136b override re-points psb to the GDN true page then multiplies it by ALL 31 layers), over-allocation 377,856 B/chunk; the fix: FOUR sites -- the register-time per-layer measurement (the register-time twin of _lmc_snap_boundary's own page collection, object and seed share sizing terms BY CONSTRUCTION), get_shape ceil(sum/tpp) with the byte-identical legacy fallback (the dense-GDN lanes byte-preserved: row 24,906 on the r383 fp8 lane both forms), the metadata.kv_shape re-point (fires on the row drift 15,432 -> 15,104 OR the v136b dtype drift alone), and the full-chunk drift canary in batched_from_gpu (a full-chunk seed != the register-time sum refuses loudly); kit 5,230 -> 5,321 lines (255,284 B), +115/-24. In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 156 forms at expected counts (143 positive + 13 stale GONE -- the stale-image refusal); the AST structure census + the r398 + r400 + r402 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on this image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).
+#8 16.06 p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8
+#8 16.06 p74n_built=2026-12-09T12:04:07Z
+#8 16.06 p74n_built_by=r403
+#8 16.06 p74n_parent=p74m_fork_sha=9f64442479d0bea3efdcfd8b4abb4f010683e9fd
+#8 16.06 p74n_grandparent=p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326
+#8 16.06 p74n_greatgrandparent=p74k_fork_sha=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44
+#8 DONE 16.2s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:b5609f30cf339ad2a5138014ec34040821dfdcf602418c2670b09531263d0503 done
+#9 exporting config sha256:c93b2044e2941b408d17c526721d0c57f262ce91c46651acbe04f8a79572e18c done
+#9 exporting attestation manifest sha256:7c1e19f5e511a9249a105555406402c4c4ca1ab471f3444ea554465ea7879c25 done
+#9 exporting manifest list sha256:3896e329715ee6914d53b8384f50a4976981541b574ccd72a0cca8fa3a6ae828 done
+#9 naming to docker.io/library/vllm-arc:v0.30.0-b70-p74n done
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74n
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74n 0.2s done
+#9 DONE 0.7s
+R403_P74N_BUILT 2026-12-09T12:04:26Z
+p74n=P7.7b R402-KIT CANDIDATE -- p74m + the 1-file lmcint kit overlay of the 9e0cbbe10dbe9c635cfd5b861c141529a06671e8 content commit (PR #385, the r402 per-layer seed-sizing fix): the r394c cell-A finding -- THE FIRST FULLY-BOOTED qwen4 LMC CELL EVER (health-200 06:29Z), then EVERY mamba store refused by the kit's own consistency guard: Mamba store seed size mismatch 17399808 vs obj 17777664 x232, ZERO corruptions -- the FIFTH first-execution register defect in the chain r388 -> r392 -> r394 -> r394b -> r394c, each dying exactly ONE register site further; the root cause: MambaPageConnector.get_shape sized the chunk object's row as ceil(psb x L / tpp) = 15,432 B/token while the boundary seed is the per-LAYER true page sum 30 x 573,440 GDN + 196,608 PLE short-conv = 17,399,808 B/chunk = 15,104 B/token -- the PLE singleton's page is 376,832 B smaller than a GDN page and the spec walk CANNOT see this (GDN + PLE publish the IDENTICAL PADDED spec page 589,824 via the platform's max->pad->inject; the v136b override re-points psb to the GDN true page then multiplies it by ALL 31 layers), over-allocation 377,856 B/chunk; the fix: FOUR sites -- the register-time per-layer measurement (the register-time twin of _lmc_snap_boundary's own page collection, object and seed share sizing terms BY CONSTRUCTION), get_shape ceil(sum/tpp) with the byte-identical legacy fallback (the dense-GDN lanes byte-preserved: row 24,906 on the r383 fp8 lane both forms), the metadata.kv_shape re-point (fires on the row drift 15,432 -> 15,104 OR the v136b dtype drift alone), and the full-chunk drift canary in batched_from_gpu (a full-chunk seed != the register-time sum refuses loudly); kit 5,230 -> 5,321 lines (255,284 B), +115/-24. In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 156 forms at expected counts (143 positive + 13 stale GONE -- the stale-image refusal); the AST structure census + the r398 + r400 + r402 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on this image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).
+p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8
+p74n_built=2026-12-09T12:04:07Z
+p74n_built_by=r403
+p74n_parent=p74m_fork_sha=9f64442479d0bea3efdcfd8b4abb4f010683e9fd
+p74n_grandparent=p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326
+p74n_greatgrandparent=p74k_fork_sha=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44
+R403_IMAGE_OK vllm-arc:v0.30.0-b70-p74n p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8 (1 file verified installed, md5 0365d6e4f3b0e272391fd96a94a91b25: the r389 walk + the r390 third class + the r393 itemsize law + the r396 per-attention-group engines end-to-end + the r398 mamba pool-view fix + the r400 block-outermost stride-law fix + the r402 per-layer seed-sizing fix, the 13 stale forms GONE, the 8 inherited kit files byte-identical, the r398 + r400 + r402 ordering laws + the itemsize probe green on this image)
+R403_DONE 2026-12-09T12:04:28Z -- P7.7b r402-kit candidate cut; NEXT: the r394d qwen4 re-leg on THIS image (a separate leg -- the churn-cell gate [pass 1 store -> CHURN until native-GPU-prefix eviction -> pass 2 local hit 0, external full, THE LOAD FIRES + byte-identity -- the first actual LMC retrieval on any lane, the mamba tier now stores] + the native-vs-native identity control pair [the CHURNIDENT lesson: an identity gate can only claim corruption against a measured native divergence baseline, never against byte-equality-to-pass-1] + the STOREWORKER gate read re-pointed post-battery [the lazy-worker timing lesson] + the acceptance battery widened on a B_ACCEPT recurrence [the small-sample lesson: cell B mean 2.27 pos1 0.8000 over drafted=45] + the NEW mixed-source arm [local hit at depth X + a deeper external tail, MTP-enabled retrieve the sharpest probe, completion_tokens == max_tokens the salad discriminator] + the LCM assertion + the four re-derived census forms 11/31/11 + the LMCINIT gate) on the champion env posture unchanged (the r370-established fp8 main-KV + the r372-established fp8 idx + the PLE 15 GiB tier + mamba align + the r386 graph posture), then the dense qwen3.8 churn-cell load proof, then the NEW gemma LMC leg (first-ever ARC_LMC=1 boot under the fixed kit + the gemma skin law)
