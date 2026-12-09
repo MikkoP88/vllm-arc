@@ -1,0 +1,14 @@
+ruff gate (the repo ruff face, pinned version, --no-cache):
+
+HEAD kit (r398 content, the p74l kit baseline): 12 findings
+  207 SIM108 / 1163 F821 / 1192 F821 / 1386 F821 / 1403 F821 / 1481 F841
+  / 2191 E501 / 3252 SIM102 / 3875 UP031 / 4031 UP031 / 4729 SIM108
+  / 4846 F821
+TREE kit (the r400 patch applied): 12 findings
+  207 SIM108 / 1163 F821 / 1192 F821 / 1386 F821 / 1403 F821 / 1481 F841
+  / 2191 E501 / 3302 SIM102 / 3925 UP031 / 4081 UP031 / 4779 SIM108
+  / 4896 F821
+VERDICT: byte-identical finding sets -- same 12 codes in the same order;
+every finding at/after the edited region (>=3252) shifted by the same pure
+insertion offset (+50); every finding before the region unchanged.
+ZERO-NEW. ruff on the .py kit only (bash -n gates the .sh tools).

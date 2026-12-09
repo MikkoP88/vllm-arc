@@ -105,9 +105,9 @@ FROZEN_TOOLS = {
     'tools/ar/r293_truthcheck.py': '3dfe000f1e2bc847cba56acfaceee515ff8d4bf7fd89603f2fa4b7c82ec54ef0',
     'tools/ar/r318_reverify.py': '43ce33f861dc71dc240fc3723723b3fef7b3a04499f28a068773d567cc9e538e',
     'tools/ar/r319_form_census.py': '9f05c839888bc2c7880077310f295fc668361d961ec305f8e3b616746bbbc149',
-    'tools/ar/r342_bank_digests.py': 'c60325c94b1fafc643fea1335706ffce3b86633661be3b4acb4679d61c7173d0',
-    'tools/ar/r346_guide_digests.py': '6a1b9a9d55aa30b9e26cb9e645c53adec4708918cb91af21a75518918f4a2913',
-    'tools/ar/r347_history_digests.py': '80ce7ace33fdd30e1f261e2ff55e01b07803026a177b48a7a1ed83134161aa7a',
+    'tools/ar/r342_bank_digests.py': '2596219e2df1bb3722fef64c91551d220518aa779037a3389515adbfab16cd62',
+    'tools/ar/r346_guide_digests.py': '60db61d094a32d70fe8c7ac4d275a657288338022d0738b1d339b3f62ba90d47',
+    'tools/ar/r347_history_digests.py': 'd512ad6d43564e5e8ea59db3a43e13f57b11f2e316a85f7d693e8d76bb1507b0',
 }
 
 # the wiring decomposition: (invoked tool path, argv tokens) parsed

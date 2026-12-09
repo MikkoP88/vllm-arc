@@ -1,0 +1,143 @@
+diff --git a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+index 6019a756..451e9952 100644
+--- a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
++++ b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+@@ -2925,15 +2925,21 @@ class LMCacheConnectorV1Impl:
+                 # death, the third first-execution defect in the chain).
+                 # Take the legacy view ONLY when it is exact AND matches the
+                 # spec page (the proven lanes keep byte-identical behavior);
+-                # otherwise build per-GROUP dense page-REGION views: the
+-                # wheel's own compute_layout_strides page-grid assert makes
+-                # each group's (B, L) page grid dense at the padded page, so
+-                # every group's region is one contiguous
+-                # [pages x layers x psb_padded] slice -- viewable as
+-                # [pages*layers, psb_padded] uint8. Both live store/load
+-                # paths ride the v136 boundary SEEDS (never the pool), so
+-                # the views serve the ptr/device role; the seedless pool
+-                # ops refuse loudly on the padded multi-group class
++                # otherwise build per-GROUP page-REGION views, one per
++                # mamba group, from the tensors THEMSELVES (never from
++                # config counts). Two pool classes (arc r400, the r394b
++                # honest RED): on layer-outer/dense grids each group's
++                # (B, L) region is one contiguous [pages x layers x
++                # psb_padded] slice -- viewable as [pages*layers,
++                # psb_padded] uint8; on BLOCK-OUTERMOST HMA pools
++                # (qwen4's shared BLNHC buffer) every group's per-layer
++                # views stride(0) at the pool's bytes-per-block and the
++                # groups alias from byte 0 of each block pitch, so the
++                # byte-true view is a STRIDED [pages, layers, psb_padded]
++                # window. Both live store/load paths ride the v136
++                # boundary SEEDS (never the pool), so the views serve the
++                # ptr/device role; the seedless pool ops refuse loudly on
++                # the padded multi-group class
+                 # (MambaPageConnector.to_gpu/from_gpu).
+                 _psb_padded = self._mamba_page_size_padded
+                 assert _psb_padded is not None, (
+@@ -3007,35 +3013,79 @@ class LMCacheConnectorV1Impl:
+                             f"arc r398: non-positive page count ({_npages}) "
+                             f"on mamba group head {g_layers[0]}"
+                         )
+-                        # The page-row stride must be the group's layer
+-                        # count x the padded page in EITHER page-grid order
+-                        # (B-major: layers inner; L-major: pages inner) --
+-                        # anything else means the assumed dense grid does
+-                        # not hold for this pool and the boot must refuse
+-                        # here, not corrupt at first store.
+-                        assert _stride0_b in (
+-                            len(g_layers) * _g_psb,
+-                            _g_psb,
+-                        ), (
+-                            "arc r398: mamba layer page stride "
+-                            f"{_stride0_b} B is neither L*psb "
+-                            f"({len(g_layers)}*{_g_psb}) nor psb -- the "
+-                            f"dense (B,L) page-grid law broke on group "
+-                            f"head {g_layers[0]}"
+-                        )
+-                        _region = _npages * len(g_layers) * _g_psb
+-                        assert _off0_b + _region <= storage.nbytes(), (
+-                            "arc r398: mamba group region "
+-                            f"[{_off0_b}, {_off0_b + _region}) exceeds the "
+-                            f"shared storage {storage.nbytes()} (group "
+-                            f"head {g_layers[0]}) -- the derived geometry "
+-                            "does not describe this pool"
+-                        )
+-                        pool_views.append(
+-                            _raw_u8[
+-                                _off0_b : _off0_b + _region
+-                            ].view(_npages * len(g_layers), _g_psb)
++                        # arc r400 (the r394b honest RED): the page-row
++                        # stride law extended to the BLOCK-OUTERMOST HMA
++                        # layout. On qwen4's shared BLNHC pool every
++                        # group's per-layer views stride(0) at the POOL's
++                        # bytes-per-block -- the widest group's per-block
++                        # sum (the fa wrapper: 11 attn pages + 11 idx
++                        # pages = 6893568 B) -- NOT at L*psb: groups
++                        # alias from byte 0 of each block pitch (the
++                        # wheel's own assembly comment) and runtime safety
++                        # is exclusive block-id ownership across groups
++                        # (the shared free list; see KVCacheConfig.
++                        # needs_kv_cache_zeroing), so the byte-true
++                        # per-group view is a STRIDED [pages, layers,
++                        # psb_padded] window, never a contiguous slice.
++                        # Accept three forms: the pool pitch
++                        # (block-outermost), L*psb (dense B-major grid:
++                        # layers inner), psb (layer-outer pools /
++                        # single-layer groups); anything else means the
++                        # assumed grid does not hold for this pool and
++                        # the boot must refuse here, not corrupt at first
++                        # store.
++                        _pool_bpb = (
++                            storage.nbytes() // _npages
++                            if storage.nbytes() % _npages == 0
++                            else -1
+                         )
++                        if _pool_bpb > 0 and _stride0_b == _pool_bpb:
++                            _span = (
++                                _off0_b
++                                + (_npages - 1) * _stride0_b
++                                + len(g_layers) * _g_psb
++                            )
++                            assert _span <= storage.nbytes(), (
++                                "arc r400: mamba strided region spans "
++                                f"{_span} B > the shared storage "
++                                f"{storage.nbytes()} (group head "
++                                f"{g_layers[0]}) -- the derived geometry "
++                                "does not describe this pool"
++                            )
++                            pool_views.append(
++                                torch.as_strided(
++                                    _raw_u8,
++                                    (_npages, len(g_layers), _g_psb),
++                                    (_stride0_b, _g_psb, 1),
++                                    _off0_b,
++                                )
++                            )
++                        else:
++                            assert _stride0_b in (
++                                len(g_layers) * _g_psb,
++                                _g_psb,
++                            ), (
++                                "arc r400: mamba layer page stride "
++                                f"{_stride0_b} B is neither the pool "
++                                f"pitch ({_pool_bpb}) nor L*psb "
++                                f"({len(g_layers)}*{_g_psb}) nor psb -- "
++                                "the page-grid law broke on group head "
++                                f"{g_layers[0]}"
++                            )
++                            _region = _npages * len(g_layers) * _g_psb
++                            assert _off0_b + _region <= storage.nbytes(), (
++                                "arc r400: mamba group region "
++                                f"[{_off0_b}, {_off0_b + _region}) exceeds "
++                                f"the shared storage {storage.nbytes()} "
++                                f"(group head {g_layers[0]}) -- the "
++                                "derived geometry does not describe this "
++                                "pool"
++                            )
++                            pool_views.append(
++                                _raw_u8[
++                                    _off0_b : _off0_b + _region
++                                ].view(_npages * len(g_layers), _g_psb)
++                            )
+                     logger.info(
+                         "Mamba pool (arc r398 per-group regions): storage "
+                         "%d bytes, %d groups, psb_padded %d (v136b page "
