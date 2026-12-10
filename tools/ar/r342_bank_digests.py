@@ -618,6 +618,7 @@ results/2026-12-10-p77-r394e-lmc-releg|a17a5688159f97b529358ffeffffc8e1ced7e811c
 results/2026-12-10-p77-r407-seed-expect|0aefb7b81d72a8cfbc3909bfaae70fe0af7211403d4a5672a862c37e8caa1c70|1
 results/2026-12-10-p77-r408-p74p-build|adb15f5313375bc2984eb2d5cae7d1989025dcd642f2ff5b960bec5e8de366ed|1
 results/2026-12-10-p77-r394f-lmc-releg|f8fab9d753fbf0a0378a4849fc3cf5106d4d7712913e3a571d5e467d89a730f9|1
+results/2026-12-10-p77-r409-xferpath-analysis|9845572ce1bd84e185035e09289ccd5f53504c4fb66e59fd16c25cc1afd12a09|1
 """
 
 PRE_CONVENTION = """
