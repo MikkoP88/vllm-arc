@@ -1,0 +1,40 @@
+[r410proof] torch 2.13.0+xpu geometry NB=301 BS=1152 row=512 HS=256 page_pitch=6893568 layer_span=589824 backing=2074558464 B
+[r410proof] PASS 11 per-layer views alias ONE backing at bases L*589824
+[r410proof] PASS raw pool class matches the r409b banked facts
+[r410proof] PASS view-ness: data_ptr + storage identity (no silent copy)
+[r410proof] PASS view shape + semantic strides (NB, BS, 1, TWO, HS; s0/s1/s3/s4)
+[r410proof] PASS detector r410 triple accepts the strided view
+[r410proof] PASS the OLD is_contiguous gate would reject this class (the r409b [r409disc] conviction, arithmetic replay)
+[r410proof] PASS detector canonicalization is a no-op for the r410 form (NH at dim 2, bs at dim 1)
+[r410proof] PASS dense r43 view still passes the triple (contiguity subsumed)
+[r410proof] PASS shadow squeeze reshape is a view on the strided pool
+[r410proof] PASS advanced-index gather reads the true bytes for every slot (64 x 512 bytes, exact)
+[r410proof] PASS scatter changes EXACTLY the addressed ranges (full ghost diff)
+[r410proof] PASS scatter writes the exact payload bytes (64 x 512, exact)
+[r410proof] PASS D2H->H2D round-trip byte-identical (64 slots, full rows)
+[r410proof] PASS round-trip wrote the exact addressed bytes into the fresh pool
+[r410proof] PASS K/V order: two=0 writes the row's first half (K), two=1 the second (V) -- full-range, the wheel's split law
+[r410proof] lmcache tree: /opt/venv/lib/python3.12/site-packages/lmcache
+[r410proof] vllm_gaudi tree: /opt/venv/lib/python3.12/site-packages/vllm_gaudi
+[r410proof] vllm tree: /opt/venv/lib/python3.12/site-packages/vllm
+[r410census] lmcache/v1/gpu_connector/kv_format/detection.py:25: def extract_kv
+[r410census] lmcache/v1/platform/torch_ops.py:81: def _tensor_from_ptr
+[r410census] lmcache/v1/platform/torch_ops.py:598: def multi_layer_kv_transfer
+[r410census] lmcache/v1/platform/torch_ops.py:732: def multi_layer_kv_transfer
+[r410census] lmcache/v1/platform/torch_ops/_tensor_from_ptr.py:47: def _tensor_from_ptr
+[r410census] lmcache/v1/platform/torch_ops/mem_kernels.py:22: def multi_layer_kv_transfer
+[r410census] lmcache/v1/platform/torch_ops/mem_kernels.py:160: def multi_layer_kv_transfer
+[r410census] lmcache/v1/platform/base/device_ops.py:219: def multi_layer_kv_transfer
+[r410census] lmcache/v1/platform/base/device_ops.py:222: def multi_layer_kv_transfer
+[r410census] lmcache/v1/gpu_connector/utils.py: NL_X_NB_BS_NH_CS x2
+[r410census] lmcache/v1/gpu_connector/kv_format/specs/nl_x_nb_bs_nh_cs.py: NL_X_NB_BS_NH_CS x2
+[r410census] lmcache/v1/gpu_connector/kv_format/specs/nl_x_nb_bs_nh_two_hs.py: NL_X_NB_BS_NH_CS x2
+[r410census] lmcache/v1/gpu_connector/kv_format/detectors/vllm.py: NL_X_NB_BS_NH_CS x1
+[r410census] lmcache/v1/platform/torch_ops.py: NL_X_NB_BS_NH_CS x1
+[r410census] vllm/distributed/kv_transfer/kv_connector/v1/example_connector.py:225: def extract_kv
+[r410proof] PASS seam census recorded (transfer-op defs + CS-format consumers)
+[r410wheel] flash_attn.py:1233: the K/V split site (key FIRST, value SECOND)
+[r410wheel] flash_attn.py:1454: the K/V split site (key FIRST, value SECOND)
+[r410wheel] flash_attn.py:1185: the [NB, H, BS, 2*head_size] pool docstring
+[r410proof] PASS installed wheel carries the FA K/V split law (>=2 split sites + the pool docstring)
+[r410proof] tally: 0 FAIL / 17 PASS of 17

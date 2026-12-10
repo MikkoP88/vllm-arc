@@ -2740,7 +2740,79 @@ class LMCacheConnectorV1Impl:
             return _perm.reshape(
                 int(t.shape[0]), int(t.shape[2]), 1, 2, int(t.shape[3])
             )
-        return t
+        # arc r410 (2026-12-10): the FlashAttention wrapper pool class (the
+        # qwen4 lane's eighth-defect fix). The wheel's FlashAttentionImpl
+        # hands its kernel a pool of shape [num_blocks, num_kv_heads,
+        # block_size, 2 * head_size] (flash_attn.py:1184 -- the docstring
+        # the r409b banked geometry matches exactly: (301, 1, 1152, 512)
+        # uint8, strides (6893568, 512, 512, 1)) and splits the row as
+        # kv_cache.transpose(1, 2).split(head_size, dim=-1) -> key FIRST,
+        # value SECOND (flash_attn.py:1233 the attention read side, :1454
+        # the reshape_and_cache_flash write side -- the definitive K/V byte
+        # order, both directions). At TP2 num_kv_heads == 1, so the raw
+        # pool is (NB, 1, BS, 2*HS) and BOTH prior branches reject it (the
+        # r43 guard wants shape[1] == 2; the TQ branch is flag-gated off on
+        # this lane) -- the old silent fall-through handed the RAW pool to
+        # stock discovery -> NL_X_NB_BS_NH_CS, a transfer self-consistent
+        # over an addressing the engine never reads: every mechanical load
+        # instrument green, the served record multilingual salad (the
+        # r409b live conviction, results/2026-12-10-p77-r409b-lmc-probe).
+        # The byte-true view: unflatten the pair row (a pure view op on a
+        # stride-1 axis) then park the singleton head axis third --
+        # (NB, 1, BS, 2, HS) -> permute(0, 2, 1, 3, 4) -> (NB, BS, 1,
+        # TWO=2, HS): element (P, N, 0, two, hs) addresses byte P*stride0 +
+        # N*row + two*HS + hs, exactly the kernel's own [K(HS) | V(HS)]
+        # slot row. Two register-time proofs (the r396 law, view form):
+        # data_ptr identity -- a silent unflatten/permute copy can never
+        # pass it -- and the stride triple (the pair-row addressing).
+        # Non-contiguity is EXPECTED here: the FA2 wrapper aliases ONE
+        # BLNHC backing across all 11 attn layers (per-layer bases 589,824
+        # B apart, page stride the wrapper group's full pitch 6,893,568),
+        # so the r410 guard in the kit detector (lmc_kvfmt_detector.py)
+        # admits exactly this strided class and the r43 shadow transfer
+        # (lmc_twohs_transfer.py) moves rows through advanced indexing --
+        # stride-true for any page pitch, contiguous or not.
+        if (
+            t.dim() == 4
+            and int(t.shape[1]) == 1
+            and int(t.shape[3]) >= 256
+            and int(t.shape[3]) % 2 == 0
+        ):
+            _hs = int(t.shape[3]) // 2
+            _view = t.unflatten(3, (2, _hs)).permute(0, 2, 1, 3, 4)
+            _vs = _view.stride()
+            if (
+                _view.data_ptr() != t.data_ptr()
+                or int(_vs[4]) != 1
+                or int(_vs[3]) != _hs
+                or int(_vs[1]) != 2 * _hs
+            ):
+                raise ValueError(
+                    "arc r410: FA2 attn pool view is not byte-true "
+                    f"(shape {tuple(t.shape)}, strides {tuple(t.stride())}"
+                    f" -> view strides {tuple(_vs)}, data_ptr "
+                    f"{_view.data_ptr()} != {t.data_ptr()}) -- refusing to "
+                    "register LMCache over a layout-wrong pool (the "
+                    "r394f/r409b salad class)"
+                )
+            return _view
+        # arc r410: the fail-loud refusal for unknown pool classes (the
+        # r409b conviction: the OLD silent `return t` here fed unviewed
+        # pools to stock discovery, and the store/load stayed
+        # self-consistent over bytes the engine never reads -- every
+        # mechanical instrument green, the load-served generation salad).
+        # Every caller passes an attn pool (the connector's kv_caches hold
+        # attn layers only; idx and mamba pools register through their own
+        # engines), so a class no branch recognizes must refuse at
+        # REGISTER (the r396 posture), never corrupt at request time --
+        # the same fail-loud pattern that made the dense lane byte-true
+        # at r43.
+        raise ValueError(
+            "arc r410: unrecognized attn pool class -- refusing to "
+            "register LMCache over an unviewed pool (the r394f/r409b "
+            f"corruption class): dim={t.dim()} dtype={t.dtype} "
+            f"shape={tuple(t.shape)} strides={tuple(t.stride())}"
+        )
 
     @_lmcache_nvtx_annotate
     def register_kv_caches(self, kv_caches: dict[str, torch.Tensor]):
