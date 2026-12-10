@@ -1,0 +1,18 @@
+# r409 control census: banks where the r43 machinery DID fire (any marker)
+# (this analysis bank excluded -- its header quotes the marker literally)
+
+total banks (dirs) with markers: 295
+
+# latest 6 (the qwen3.8-27b dense lane, most recent 2026-12-04):
+results/2026-12-01-p649-r299-fp8cont/launch4/out/serve.log
+results/2026-12-01-p649-r299-fp8cont/launch5/out/serve.log
+results/2026-12-01-p649-r303-t1census/ctrl/serve.log
+results/2026-12-01-p649-r303-t1census/fpc/serve.log
+results/2026-12-04-p652-r351-sigpipe-census/census.txt
+results/2026-12-04-p652-r352-manual-triage/census.txt
+
+# a working-lane detector announce (shape class proven byte-true there):
+(Worker_TP1 pid=1138) [r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=493 BS=1600 TWO=2 HS=272)
+
+# the same lane's transfer announce:
+(Worker_TP1 pid=1138) [r43xfer] TWO_HS interleaved branch live: NB=493 BS=1600 L=17 H=272 nslots=1600 dir=D2H

@@ -1,0 +1,16 @@
+# r409 census: r43 byte-true-path markers across EVERY qwen4 LMC leg bank
+# (the announce prints: [r43kvfmt] at detector discover, [r43xfer] at the
+#  TWO_HS transfer branch; both are raw print(flush=True) lines)
+
+bank results/2026-12-08-p77-r388-lmc-red: r43-markers=0 src-override-prints=1
+bank results/2026-12-08-p77-r388b-idxsurvey: r43-markers=0 src-override-prints=0
+bank results/2026-12-08-p77-r392-lmc-releg: r43-markers=0 src-override-prints=2
+bank results/2026-12-08-p77-r394-lmc-releg: r43-markers=0 src-override-prints=0
+bank results/2026-12-09-p77-r394b-lmc-releg: r43-markers=0 src-override-prints=2
+bank results/2026-12-09-p77-r394c-lmc-releg: r43-markers=0 src-override-prints=2
+bank results/2026-12-09-p77-r394d-lmc-releg: r43-markers=0 src-override-prints=2
+bank results/2026-12-10-p77-r394e-lmc-releg: r43-markers=0 src-override-prints=2
+bank results/2026-12-10-p77-r394f-lmc-releg: r43-markers=0 src-override-prints=2
+
+# interpretation: src-override OK lines (also raw print) ARE captured in these
+# banks, so the print channel is proven live -- the r43 marker absence is real.

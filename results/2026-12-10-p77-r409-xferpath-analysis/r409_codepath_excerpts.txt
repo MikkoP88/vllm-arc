@@ -1,0 +1,357 @@
+# r409 code-path evidence - the attn-tier dispatch chain (byte-exact sed extracts)
+# provenance: the committed p74p kit (main HEAD 568f8a5f, the r407 content, installed-kit md5 7454b639)
+#             - the exact bytes the nine qwen4 legs ran
+
+===== 1. vllm_v1_adapter.py:2646-2743 - _arc_attn_pool_view: the TQ branch (flag-gated,
+# OFF on this lane) then the r43 branch (dim==4 AND shape[1]==2), else the SILENT
+# fall-through 'return t' at :2743 - the raw pool handed to stock discovery
+    def _arc_attn_pool_view(self, t: torch.Tensor) -> torch.Tensor:
+        # arc p614 (2026-11-02): TurboQuant packed pool -- checked FIRST
+        # because @TP2 H_kv == 2, so the TQ pool (NB, H_kv=2, N, slot)
+        # also satisfies the r43 fp8 guard (shape[1] == 2) below and the
+        # fp8 branch would swallow it (the L1 debug-boot finding: the
+        # accidental view was byte-correct but 128-token-granular, and
+        # the kit detector's BS >= 256 bound rejected it -- the
+        # "unsupported kv_caches structure" storm of
+        # results/2026-11-02-p65-tq4-ab and the first p614c1 leg). Under
+        # any turboquant_* dtype the attn pool per layer is a uint8
+        # LBNHC view (NB, H_kv, N, slot_bytes): the packed [key|value]
+        # slot lives INSIDE the last axis and there is no K/V axis.
+        # LBNHC physical order is (B, N, H, C): permute(0,2,1,3) of the
+        # logical (B, H, N, C) pool IS the physical order, so the
+        # per-(block, token) row of H_kv*slot bytes is contiguous and
+        # the 5-D reshape is a zero-copy view (NB_pages, N, 1, TWO=2,
+        # HS=row//2) that reuses the SAME NL_X_NB_BS_NH_TWO_HS detector
+        # + torch-baseline transfer branch as the fp8 path (per-token
+        # contiguous row of TWO*HS elements; slot_size_aligned is even
+        # by construction, so the row always splits exactly; HS = row//2
+        # derived at runtime -- live head 256 / H_kv 2 per rank @TP2 ->
+        # slot 262 -> HS 262 for 4bit_nc; every preset clears the
+        # detector's HS >= 128 guard). The per-layer pool arrives as
+        # 128-token KERNEL blocks (create_kv_cache_views subdivides
+        # dense pages for the TQ kernel; live shape (6500, 2, 128, 262),
+        # strides (67072, 262, 524, 1) -- L1 debug boot 2026-11-02), and
+        # the kit detector's BS >= 256 bound rejects a 128-token block
+        # face, so merge the kernel blocks back to manager-PAGE
+        # granularity (13 x 128 = 1664 here) before handing lmcache the
+        # view -- a zero-copy reshape of the contiguous permuted tensor,
+        # and exactly the page geometry the engine's chunked KV_2LTD
+        # objs use. A non-contiguous permute (layout drift) refuses
+        # loudly rather than reshaping a silent copy. fp8/fp16 postures
+        # never enter (flag gate) and keep the untouched r43 branch.
+        if (
+            self._arc_tq_attn
+            and t.dim() == 4
+            and t.dtype == torch.uint8
+            and (
+                self._arc_tq_slot_bytes == 0
+                or int(t.shape[3]) == self._arc_tq_slot_bytes
+            )
+        ):
+            nb, h_kv, n, c = (int(x) for x in t.shape)
+            row = h_kv * c
+            if row % 2 == 0:
+                permuted = t.permute(0, 2, 1, 3)
+                if not permuted.is_contiguous():
+                    raise ValueError(
+                        "arc p614: TurboQuant pool is not LBNHC-contiguous "
+                        f"(shape {tuple(t.shape)}, strides {tuple(t.stride())})"
+                        " -- refusing to reshape a copy"
+                    )
+                page_n = self._arc_tq_page_tokens
+                if (
+                    page_n > n
+                    and page_n % n == 0
+                    and (nb * n) % page_n == 0
+                ):
+                    return permuted.reshape(
+                        nb * n // page_n, page_n, 1, 2, row // 2
+                    )
+                return permuted.reshape(nb, n, 1, 2, row // 2)
+        # arc r43 (2026-10-29): this engine's hybrid FA-XPU pool is a single
+        # stacked (num_blocks, 2=K/V, block_size, kv_heads*head_size) tensor
+        # whose PHYSICAL order is (num_blocks, block_size tokens, K/V,
+        # kvdim) -- per-token K/V interleaving, strides (2*bs*kvd, kvd,
+        # 2*kvd, 1). The raw rank-4 pool lands on lmcache's fused-CS
+        # branch, whose slot model counts K/V as separate slot units and
+        # folds every page P onto page P//2 (the N4-class warm re-hit
+        # integrity break, root-caused this leg). permute(0,2,1,3) of this
+        # non-contiguous pool IS contiguous in (NB, BS, K/V, kvdim) order,
+        # so the 5-D reshape below is a zero-copy view (same storage, same
+        # data_ptr) that the arc detector override (kit file
+        # lmcint/lmc_kvfmt_detector.py) maps to NL_X_NB_BS_NH_TWO_HS:
+        # slot s -> block s//BS, within token two*HS + hs. Byte-true.
+        if t.dim() == 4 and int(t.shape[1]) == 2:
+            # arc r396: the p614 TQ branch's layout-drift law, extended to
+            # the r43 branch. The permute of the interleaved pool IS
+            # contiguous on every proven lane (strides (2*bs*kvd, 2*kvd,
+            # kvd, 1)), but reshape of a NON-contiguous permute silently
+            # COPIES -- the store would write the copy and never reach the
+            # pool (the silent no-op class). A padded page_size_padded
+            # pool (the heterogeneous-align class the gemma lane rides)
+            # or any layout drift must refuse loudly at register, not
+            # corrupt silently at request time.
+            _perm = t.permute(0, 2, 1, 3)
+            if not _perm.is_contiguous():
+                raise ValueError(
+                    "arc r396: attn pool view permute is not contiguous "
+                    f"(shape {tuple(t.shape)}, strides {tuple(t.stride())})"
+                    " -- refusing to reshape a silent copy (a store would "
+                    "never reach the pool)"
+                )
+            return _perm.reshape(
+                int(t.shape[0]), int(t.shape[2]), 1, 2, int(t.shape[3])
+            )
+        return t
+
+===== 2. vllm_v1_adapter.py:993-1017 - the attn connector build (lmcache 0.5.6
+# VLLMPagedMemXPUConnectorV2 - the connector whose _initialize_pointers runs
+# normalize_kv_and_discover_format -> VLLM_Detector.discover, the kit-overridden entry)
+        if current_platform.is_xpu():
+            # XPU-native paged connector (torch.xpu streams, no cuda asserts)
+            from lmcache.v1.gpu_connector.xpu_connectors import (
+                VLLMPagedMemXPUConnectorV2,
+            )
+
+            vllm_gpu_connector = VLLMPagedMemXPUConnectorV2(
+                hidden_dim_size,
+                num_layer,
+                use_gpu=use_gpu,
+                chunk_size=chunk_size,
+                dtype=kv_dtype,
+                device=device,
+                use_mla=use_mla,
+            )
+        else:
+            vllm_gpu_connector = VLLMPagedMemGPUConnectorV2(
+                hidden_dim_size,
+                num_layer,
+                use_gpu=use_gpu,
+                chunk_size=chunk_size,
+                dtype=kv_dtype,
+                device=device,
+                use_mla=use_mla,
+            )
+
+===== 3. lmc_kvfmt_detector.py (whole, 86 lines) - the r43 detector override: the dim-5
+# guard (shape[3]==2, shape[4]>=128, contiguous, NB>=16) + the [r43kvfmt] announce - a raw
+# 4-D pool or a dim-5 pool with NH!=2 fails the guard and falls to STOCK discovery
+# arc r43 (2026-10-29): lmcache kv-format detector override.
+#
+# This engine's hybrid FA-XPU attention pool is a single stacked tensor
+# (num_blocks, 2=K/V, block_size, kv_heads*head_size) whose PHYSICAL memory
+# order is (num_blocks, block_size tokens, K/V, kvdim) -- per-token K/V
+# interleaving (strides (2*bs*kvd, kvd, 2*kvd, 1)).
+#
+# Upstream lmcache's VLLM detector cannot express that layout: the raw
+# rank-4 pool lands on the fused-CS branch whose kernel slot model counts
+# K/V as separate slot units, folding every page P onto page P//2 (the
+# N2/N4-class warm re-hit integrity break root-caused this leg), and no
+# 5-D discover() branch places TWO on axis 3.
+#
+# The byte-true fix (adapter hands a contiguous zero-copy 5-D view
+# (NB, BS, 1, TWO, kvdim), same storage/data_ptr as the pool): map it to
+# NL_X_NB_BS_NH_TWO_HS with NH=1, HS=kvdim. That format's kernel
+# addressing -- slot s -> block s//BS, within token nh*TWO*HS + two*HS +
+# hs -- is exactly the pool's physical stride math, one slot per token,
+# both K and V moved per slot. The singleton NH axis may sit on dim 1 or
+# dim 2 depending on the contiguity recovery's stride sort, so the guard
+# accepts either and canonicalizes via reshape (contiguous => view).
+#
+# Source-override kit file (p41b exec_module pattern); the installed
+# lmcache tree is never edited.
+
+# Third Party
+import torch
+
+# First Party
+import lmcache.lmcache_native as lmcache_native
+
+_ORIG_DISCOVER = None
+_ORIG_IS_STATIC = False
+
+
+def _arc_discover(self, kv_caches, layout_hints):
+    try:
+        if (isinstance(kv_caches, list) and kv_caches and isinstance(kv_caches[0], torch.Tensor)):
+            t = kv_caches[0]
+            if (t.dim() == 5 and t.is_contiguous() and int(t.shape[0]) >= 16 and int(t.shape[3]) == 2
+                    and int(t.shape[4]) >= 128):
+                # BS floor is the vLLU block-size minimum (16), not the
+                # r43 model's page size: the original >= 256 bound was
+                # overfit and rejected every small-block engine (gemma-4
+                # boots block_size 64), which dropped uniform hybrids into
+                # stock discovery and the mem_kernels fallback wedge
+                # (r108w: results/2026-11-06-p628-gemma4/phaseC/
+                # cert16_boot/).
+                if int(t.shape[2]) == 1 and int(t.shape[1]) >= 16:
+                    bs = int(t.shape[1])
+                elif int(t.shape[1]) == 1 and int(t.shape[2]) >= 16:
+                    bs = int(t.shape[2])
+                else:
+                    bs = 0
+                if bs:
+                    kv_caches = [
+                        x.reshape(x.shape[0], bs, 1, 2, x.shape[4])
+                        if int(x.shape[2]) != 1 or int(x.shape[1]) != bs else x for x in kv_caches
+                    ]
+                    print(
+                        "[r43kvfmt] arc interleaved attn pool -> "
+                        "NL_X_NB_BS_NH_TWO_HS "
+                        f"(NB={int(t.shape[0])} BS={bs} TWO=2 HS={int(t.shape[4])})",
+                        flush=True,
+                    )
+                    return (
+                        lmcache_native.EngineKVFormat.NL_X_NB_BS_NH_TWO_HS,
+                        kv_caches,
+                    )
+    except Exception:  # noqa: BLE001
+        pass
+    if _ORIG_IS_STATIC:
+        return _ORIG_DISCOVER(kv_caches, layout_hints)
+    return _ORIG_DISCOVER(self, kv_caches, layout_hints)
+
+
+def _install(mod):
+    global _ORIG_DISCOVER, _ORIG_IS_STATIC
+    raw = vars(mod.VLLM_Detector)["discover"]
+    if isinstance(raw, staticmethod):
+        _ORIG_IS_STATIC = True
+        _ORIG_DISCOVER = raw.__func__
+    else:
+        _ORIG_DISCOVER = raw
+    mod.VLLM_Detector.discover = _arc_discover
+
+===== 4. lmc_twohs_transfer.py (whole, 131 lines) - the r43 transfer shadow: the TWO_HS
+# branch + the [r43xfer] announce + the _ORIG passthrough for every other format (the
+# self-consistent wrong-layout route)
+# arc r43 (2026-10-29): TWO_HS interleaved-pool branch for the torch-baseline
+# multi_layer_kv_transfer.
+#
+# The engine's hybrid FA-XPU attention pool is one stacked tensor per layer,
+# (num_blocks, 2=K/V, block_size, kv_heads*head_size), whose PHYSICAL order
+# is (num_blocks, block_size, K/V, kvdim) -- per-token K/V interleaving.
+# The adapter hands lmcache a contiguous zero-copy 5-D view (NB, BS, 1, TWO,
+# kvdim) and the arc detector override (lmc_kvfmt_detector.py) maps it to
+# NL_X_NB_BS_NH_TWO_HS. But NEITHER transfer backend can execute that
+# format on XPU today:
+#   - the native lmcache.xpu_ops multi_layer_kv_transfer only implements
+#     NB_NL_TWO_BS_NH_HS / NL_X_TWO_NB_BS_NH_HS / NL_X_NB_TWO_BS_NH_HS
+#     (+ MLA) and raises "Unsupported non-MLA EngineKVFormat" -- which is
+#     exactly why p40d keeps the four KV-transfer ops on the torch baseline;
+#   - the torch fallback (torch_ops.py multi_layer_kv_transfer) has no
+#     TWO_HS branch either: the format falls into the generic else-branch,
+#     which reinterprets the pool as (2, page_buffer_size, hidden) K/V
+#     half-planes. On this interleaved pool that view folds every page P
+#     onto page P//2 (slot s -> physical element s*hidden -> page s//1792),
+#     storing/loading garbage while remaining self-consistent -- the
+#     N2/N4-class warm re-hit integrity break root-caused this leg
+#     (r43: warm sha d4735e3a265e16ee != cold 9c1623f0d38e28e9).
+#
+# This overlay wraps torch_ops.multi_layer_kv_transfer and, for
+# NL_X_NB_BS_NH_TWO_HS only, performs the transfer against the pool's true
+# physical (NB, BS, TWO, HS) geometry with vectorized advanced indexing:
+#   D2H: key_value[:, l, valid, :] = pool[bidx, boff, :, :].T
+#   H2D: pool[bidx, boff, :, :] = key_value[:, l, valid, :].T
+# byte-true per token (two*HS + hs), one slot per token. All other formats
+# pass through to the original implementation unchanged.
+#
+# Source-override kit file (p41b exec_module pattern); the installed
+# lmcache tree is never edited.
+
+from __future__ import annotations
+
+import torch
+
+# First Party
+from lmcache.lmcache_native import EngineKVFormat, TransferDirection
+
+_TWO_HS = int(EngineKVFormat.NL_X_NB_BS_NH_TWO_HS)
+_H2D = int(TransferDirection.H2D)
+
+_ORIG = None
+_ANNOUNCED = False
+
+
+def _arc_multi_layer_kv_transfer(
+    key_value,
+    key_value_ptrs,
+    slot_mapping,
+    paged_memory_device,
+    page_buffer_size,
+    direction,
+    engine_kv_format,
+    block_size=0,
+    head_size=0,
+    skip_prefix_n_tokens=0,
+    block_stride_elems=0,
+):
+    global _ANNOUNCED
+    try:
+        fmt = int(engine_kv_format)
+    except Exception:  # noqa: BLE001
+        fmt = -1
+    if fmt != _TWO_HS or block_size <= 0:
+        return _ORIG(
+            key_value,
+            key_value_ptrs,
+            slot_mapping,
+            paged_memory_device,
+            page_buffer_size,
+            direction,
+            engine_kv_format,
+            block_size,
+            head_size,
+            skip_prefix_n_tokens,
+            block_stride_elems,
+        )
+
+    # --- arc NL_X_NB_BS_NH_TWO_HS: per-token K/V interleaved pool ---
+    kv_device = key_value.device
+    slots_kv = slot_mapping.to(dtype=torch.long).to(kv_device)
+    valid_mask_kv = slots_kv >= 0
+    if skip_prefix_n_tokens > 0:
+        valid_mask_kv[:skip_prefix_n_tokens] = False
+    if not bool(valid_mask_kv.any()):
+        return
+    valid_slots = slots_kv[valid_mask_kv].to(paged_memory_device)
+
+    num_layers = key_value.size(1)
+    hidden_size = key_value.size(3)
+    num_blocks = page_buffer_size // block_size
+    layer_shape = (num_blocks, block_size, 2, hidden_size)
+    block_indices = valid_slots // block_size
+    block_offsets = valid_slots % block_size
+    h2d = int(direction) == _H2D
+
+    if not _ANNOUNCED:
+        _ANNOUNCED = True
+        print(
+            "[r43xfer] TWO_HS interleaved branch live: "
+            f"NB={num_blocks} BS={block_size} L={num_layers} "
+            f"H={hidden_size} nslots={int(valid_slots.numel())} "
+            f"dir={'H2D' if h2d else 'D2H'}",
+            flush=True,
+        )
+
+    for layer_id in range(num_layers):
+        if isinstance(key_value_ptrs, list):
+            paged = key_value_ptrs[layer_id]
+            if tuple(paged.shape) != layer_shape:
+                paged = paged.reshape(layer_shape)
+        else:
+            ptr = int(key_value_ptrs[layer_id].item())
+            paged = _TENSOR_FROM_PTR(ptr, layer_shape, key_value.dtype, paged_memory_device)
+        if h2d:
+            src = key_value[:, layer_id, valid_mask_kv, :].transpose(0, 1)
+            paged[block_indices, block_offsets, :, :] = src.to(paged_memory_device, non_blocking=False)
+        else:
+            gathered = paged[block_indices, block_offsets, :, :].to(kv_device, non_blocking=False)
+            key_value[:, layer_id, valid_mask_kv, :] = gathered.transpose(0, 1)
+
+
+def _install(mod):
+    global _ORIG, _TENSOR_FROM_PTR
+    _ORIG = mod.multi_layer_kv_transfer
+    _TENSOR_FROM_PTR = mod._tensor_from_ptr
+    mod.multi_layer_kv_transfer = _arc_multi_layer_kv_transfer
