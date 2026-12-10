@@ -1,0 +1,15 @@
+== pid 13 comm=vllm
+VLLM_PLE_CACHE_GB=15
+LMCACHE_LOG_LEVEL=INFO
+LMCACHE_LOCAL_CPU=True
+VLLM_QSA_INDEXER_KV_DTYPE=fp8
+IEXP_QSA_FUSED_TOPK=1
+VLLM_XPU_ENABLE_XPU_GRAPH=1
+LMCACHE_MAX_LOCAL_CPU_SIZE=16
+IEXP_W13B=1
+LMCACHE_CHUNK_SIZE=1024
+== pid 718 comm=VLLM::EngineCor
+== pid 2650 comm=
+bash: line 1: /proc/2650/environ: No such file or directory
+== pid 2651 comm=
+bash: line 1: /proc/2651/environ: No such file or directory

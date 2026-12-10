@@ -1,0 +1,9 @@
+== pid 13 comm=vllm
+VLLM_QSA_INDEXER_KV_DTYPE=fp8
+VLLM_XPU_ENABLE_XPU_GRAPH=1
+IEXP_W13B=1
+== pid 706 comm=VLLM::EngineCor
+== pid 1921 comm=
+bash: line 1: /proc/1921/environ: No such file or directory
+== pid 1922 comm=
+bash: line 1: /proc/1922/environ: No such file or directory
