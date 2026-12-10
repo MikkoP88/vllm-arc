@@ -11,14 +11,17 @@
 # N2/N4-class warm re-hit integrity break root-caused this leg), and no
 # 5-D discover() branch places TWO on axis 3.
 #
-# The byte-true fix (adapter hands a contiguous zero-copy 5-D view
-# (NB, BS, 1, TWO, kvdim), same storage/data_ptr as the pool): map it to
-# NL_X_NB_BS_NH_TWO_HS with NH=1, HS=kvdim. That format's kernel
+# The byte-true fix (adapter hands a zero-copy 5-D view (NB, BS, 1, TWO,
+# kvdim), same storage/data_ptr as the pool -- contiguous on the dense
+# r43/TQ lanes, BLNHC-strided on the r410 FlashAttention-wrapper lane):
+# map it to NL_X_NB_BS_NH_TWO_HS with NH=1, HS=kvdim. That format's kernel
 # addressing -- slot s -> block s//BS, within token nh*TWO*HS + two*HS +
 # hs -- is exactly the pool's physical stride math, one slot per token,
 # both K and V moved per slot. The singleton NH axis may sit on dim 1 or
 # dim 2 depending on the contiguity recovery's stride sort, so the guard
-# accepts either and canonicalizes via reshape (contiguous => view).
+# accepts either and canonicalizes via reshape (contiguous => view; the
+# r410 strided class always arrives with NH already at dim 2, so the
+# reshape never runs on a non-contiguous tensor).
 #
 # Source-override kit file (p41b exec_module pattern); the installed
 # lmcache tree is never edited.
@@ -37,36 +40,61 @@ def _arc_discover(self, kv_caches, layout_hints):
     try:
         if (isinstance(kv_caches, list) and kv_caches and isinstance(kv_caches[0], torch.Tensor)):
             t = kv_caches[0]
-            if (t.dim() == 5 and t.is_contiguous() and int(t.shape[0]) >= 16 and int(t.shape[3]) == 2
+            if (t.dim() == 5 and int(t.shape[0]) >= 16 and int(t.shape[3]) == 2
                     and int(t.shape[4]) >= 128):
-                # BS floor is the vLLU block-size minimum (16), not the
-                # r43 model's page size: the original >= 256 bound was
-                # overfit and rejected every small-block engine (gemma-4
-                # boots block_size 64), which dropped uniform hybrids into
-                # stock discovery and the mem_kernels fallback wedge
-                # (r108w: results/2026-11-06-p628-gemma4/phaseC/
-                # cert16_boot/).
-                if int(t.shape[2]) == 1 and int(t.shape[1]) >= 16:
-                    bs = int(t.shape[1])
-                elif int(t.shape[1]) == 1 and int(t.shape[2]) >= 16:
-                    bs = int(t.shape[2])
-                else:
-                    bs = 0
-                if bs:
-                    kv_caches = [
-                        x.reshape(x.shape[0], bs, 1, 2, x.shape[4])
-                        if int(x.shape[2]) != 1 or int(x.shape[1]) != bs else x for x in kv_caches
-                    ]
-                    print(
-                        "[r43kvfmt] arc interleaved attn pool -> "
-                        "NL_X_NB_BS_NH_TWO_HS "
-                        f"(NB={int(t.shape[0])} BS={bs} TWO=2 HS={int(t.shape[4])})",
-                        flush=True,
-                    )
-                    return (
-                        lmcache_native.EngineKVFormat.NL_X_NB_BS_NH_TWO_HS,
-                        kv_caches,
-                    )
+                # arc r410: the OLD t.is_contiguous() gate here rejected
+                # the qwen4 FlashAttention wrapper's BLNHC strided views
+                # (the r409b banked geometry: (301, 1152, 1, 2, 256)
+                # strides (6893568, 512, 512, 256, 1) -- the page stride
+                # is the wrapper group's full 11-layer pitch, never the
+                # contiguous 589,824) and dropped the lane back onto stock
+                # NL_X_NB_BS_NH_CS discovery: the self-consistent
+                # layout-wrong transfer the r394f/r409b salad class
+                # convicted live. Admit instead the pair-row class the
+                # adapter's r410 view certifies: bytes within a head
+                # contiguous (stride4 == 1), the TWO axis steps exactly
+                # one head (stride3 == HS), token rows abut inside a page
+                # (stride1 == 2*HS). A contiguous tensor of this shape
+                # satisfies all three, so the dense r43 and TQ views pass
+                # unchanged; the page pitch (stride0) stays free -- the
+                # shadow transfer's advanced indexing is stride-true for
+                # any pitch. The canonicalizing reshape below never runs
+                # on a strided tensor (every kit view carries the
+                # singleton head axis at dim 2 with shape[1] == bs), so
+                # the r396 silent-copy law cannot fire here.
+                _s = t.stride()
+                _hs = int(t.shape[4])
+                if int(_s[4]) == 1 and int(_s[3]) == _hs and int(_s[1]) == 2 * _hs:
+                    # BS floor is the vLLU block-size minimum (16), not the
+                    # r43 model's page size: the original >= 256 bound was
+                    # overfit and rejected every small-block engine
+                    # (gemma-4 boots block_size 64), which dropped uniform
+                    # hybrids into stock discovery and the mem_kernels
+                    # fallback wedge (r108w: results/2026-11-06-p628-gemma4/
+                    # phaseC/cert16_boot/).
+                    if int(t.shape[2]) == 1 and int(t.shape[1]) >= 16:
+                        bs = int(t.shape[1])
+                    elif int(t.shape[1]) == 1 and int(t.shape[2]) >= 16:
+                        bs = int(t.shape[2])
+                    else:
+                        bs = 0
+                    if bs:
+                        kv_caches = [
+                            x.reshape(x.shape[0], bs, 1, 2, x.shape[4])
+                            if int(x.shape[2]) != 1 or int(x.shape[1]) != bs else x for x in kv_caches
+                        ]
+                        print(
+                            "[r43kvfmt] arc interleaved attn pool -> "
+                            "NL_X_NB_BS_NH_TWO_HS "
+                            f"(NB={int(t.shape[0])} BS={bs} TWO=2 "
+                            f"HS={int(t.shape[4])} "
+                            f"strided={not t.is_contiguous()})",
+                            flush=True,
+                        )
+                        return (
+                            lmcache_native.EngineKVFormat.NL_X_NB_BS_NH_TWO_HS,
+                            kv_caches,
+                        )
     except Exception:  # noqa: BLE001
         pass
     if _ORIG_IS_STATIC:

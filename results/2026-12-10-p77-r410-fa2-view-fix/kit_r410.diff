@@ -1,0 +1,202 @@
+diff --git a/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py b/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py
+index 8772fefb..f3cd4543 100644
+--- a/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py
++++ b/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py
+@@ -11,14 +11,17 @@
+ # N2/N4-class warm re-hit integrity break root-caused this leg), and no
+ # 5-D discover() branch places TWO on axis 3.
+ #
+-# The byte-true fix (adapter hands a contiguous zero-copy 5-D view
+-# (NB, BS, 1, TWO, kvdim), same storage/data_ptr as the pool): map it to
+-# NL_X_NB_BS_NH_TWO_HS with NH=1, HS=kvdim. That format's kernel
++# The byte-true fix (adapter hands a zero-copy 5-D view (NB, BS, 1, TWO,
++# kvdim), same storage/data_ptr as the pool -- contiguous on the dense
++# r43/TQ lanes, BLNHC-strided on the r410 FlashAttention-wrapper lane):
++# map it to NL_X_NB_BS_NH_TWO_HS with NH=1, HS=kvdim. That format's kernel
+ # addressing -- slot s -> block s//BS, within token nh*TWO*HS + two*HS +
+ # hs -- is exactly the pool's physical stride math, one slot per token,
+ # both K and V moved per slot. The singleton NH axis may sit on dim 1 or
+ # dim 2 depending on the contiguity recovery's stride sort, so the guard
+-# accepts either and canonicalizes via reshape (contiguous => view).
++# accepts either and canonicalizes via reshape (contiguous => view; the
++# r410 strided class always arrives with NH already at dim 2, so the
++# reshape never runs on a non-contiguous tensor).
+ #
+ # Source-override kit file (p41b exec_module pattern); the installed
+ # lmcache tree is never edited.
+@@ -37,36 +40,61 @@ def _arc_discover(self, kv_caches, layout_hints):
+     try:
+         if (isinstance(kv_caches, list) and kv_caches and isinstance(kv_caches[0], torch.Tensor)):
+             t = kv_caches[0]
+-            if (t.dim() == 5 and t.is_contiguous() and int(t.shape[0]) >= 16 and int(t.shape[3]) == 2
++            if (t.dim() == 5 and int(t.shape[0]) >= 16 and int(t.shape[3]) == 2
+                     and int(t.shape[4]) >= 128):
+-                # BS floor is the vLLU block-size minimum (16), not the
+-                # r43 model's page size: the original >= 256 bound was
+-                # overfit and rejected every small-block engine (gemma-4
+-                # boots block_size 64), which dropped uniform hybrids into
+-                # stock discovery and the mem_kernels fallback wedge
+-                # (r108w: results/2026-11-06-p628-gemma4/phaseC/
+-                # cert16_boot/).
+-                if int(t.shape[2]) == 1 and int(t.shape[1]) >= 16:
+-                    bs = int(t.shape[1])
+-                elif int(t.shape[1]) == 1 and int(t.shape[2]) >= 16:
+-                    bs = int(t.shape[2])
+-                else:
+-                    bs = 0
+-                if bs:
+-                    kv_caches = [
+-                        x.reshape(x.shape[0], bs, 1, 2, x.shape[4])
+-                        if int(x.shape[2]) != 1 or int(x.shape[1]) != bs else x for x in kv_caches
+-                    ]
+-                    print(
+-                        "[r43kvfmt] arc interleaved attn pool -> "
+-                        "NL_X_NB_BS_NH_TWO_HS "
+-                        f"(NB={int(t.shape[0])} BS={bs} TWO=2 HS={int(t.shape[4])})",
+-                        flush=True,
+-                    )
+-                    return (
+-                        lmcache_native.EngineKVFormat.NL_X_NB_BS_NH_TWO_HS,
+-                        kv_caches,
+-                    )
++                # arc r410: the OLD t.is_contiguous() gate here rejected
++                # the qwen4 FlashAttention wrapper's BLNHC strided views
++                # (the r409b banked geometry: (301, 1152, 1, 2, 256)
++                # strides (6893568, 512, 512, 256, 1) -- the page stride
++                # is the wrapper group's full 11-layer pitch, never the
++                # contiguous 589,824) and dropped the lane back onto stock
++                # NL_X_NB_BS_NH_CS discovery: the self-consistent
++                # layout-wrong transfer the r394f/r409b salad class
++                # convicted live. Admit instead the pair-row class the
++                # adapter's r410 view certifies: bytes within a head
++                # contiguous (stride4 == 1), the TWO axis steps exactly
++                # one head (stride3 == HS), token rows abut inside a page
++                # (stride1 == 2*HS). A contiguous tensor of this shape
++                # satisfies all three, so the dense r43 and TQ views pass
++                # unchanged; the page pitch (stride0) stays free -- the
++                # shadow transfer's advanced indexing is stride-true for
++                # any pitch. The canonicalizing reshape below never runs
++                # on a strided tensor (every kit view carries the
++                # singleton head axis at dim 2 with shape[1] == bs), so
++                # the r396 silent-copy law cannot fire here.
++                _s = t.stride()
++                _hs = int(t.shape[4])
++                if int(_s[4]) == 1 and int(_s[3]) == _hs and int(_s[1]) == 2 * _hs:
++                    # BS floor is the vLLU block-size minimum (16), not the
++                    # r43 model's page size: the original >= 256 bound was
++                    # overfit and rejected every small-block engine
++                    # (gemma-4 boots block_size 64), which dropped uniform
++                    # hybrids into stock discovery and the mem_kernels
++                    # fallback wedge (r108w: results/2026-11-06-p628-gemma4/
++                    # phaseC/cert16_boot/).
++                    if int(t.shape[2]) == 1 and int(t.shape[1]) >= 16:
++                        bs = int(t.shape[1])
++                    elif int(t.shape[1]) == 1 and int(t.shape[2]) >= 16:
++                        bs = int(t.shape[2])
++                    else:
++                        bs = 0
++                    if bs:
++                        kv_caches = [
++                            x.reshape(x.shape[0], bs, 1, 2, x.shape[4])
++                            if int(x.shape[2]) != 1 or int(x.shape[1]) != bs else x for x in kv_caches
++                        ]
++                        print(
++                            "[r43kvfmt] arc interleaved attn pool -> "
++                            "NL_X_NB_BS_NH_TWO_HS "
++                            f"(NB={int(t.shape[0])} BS={bs} TWO=2 "
++                            f"HS={int(t.shape[4])} "
++                            f"strided={not t.is_contiguous()})",
++                            flush=True,
++                        )
++                        return (
++                            lmcache_native.EngineKVFormat.NL_X_NB_BS_NH_TWO_HS,
++                            kv_caches,
++                        )
+     except Exception:  # noqa: BLE001
+         pass
+     if _ORIG_IS_STATIC:
+diff --git a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+index 84483c16..fdb3e3a1 100644
+--- a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
++++ b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+@@ -2740,7 +2740,79 @@ class LMCacheConnectorV1Impl:
+             return _perm.reshape(
+                 int(t.shape[0]), int(t.shape[2]), 1, 2, int(t.shape[3])
+             )
+-        return t
++        # arc r410 (2026-12-10): the FlashAttention wrapper pool class (the
++        # qwen4 lane's eighth-defect fix). The wheel's FlashAttentionImpl
++        # hands its kernel a pool of shape [num_blocks, num_kv_heads,
++        # block_size, 2 * head_size] (flash_attn.py:1184 -- the docstring
++        # the r409b banked geometry matches exactly: (301, 1, 1152, 512)
++        # uint8, strides (6893568, 512, 512, 1)) and splits the row as
++        # kv_cache.transpose(1, 2).split(head_size, dim=-1) -> key FIRST,
++        # value SECOND (flash_attn.py:1233 the attention read side, :1454
++        # the reshape_and_cache_flash write side -- the definitive K/V byte
++        # order, both directions). At TP2 num_kv_heads == 1, so the raw
++        # pool is (NB, 1, BS, 2*HS) and BOTH prior branches reject it (the
++        # r43 guard wants shape[1] == 2; the TQ branch is flag-gated off on
++        # this lane) -- the old silent fall-through handed the RAW pool to
++        # stock discovery -> NL_X_NB_BS_NH_CS, a transfer self-consistent
++        # over an addressing the engine never reads: every mechanical load
++        # instrument green, the served record multilingual salad (the
++        # r409b live conviction, results/2026-12-10-p77-r409b-lmc-probe).
++        # The byte-true view: unflatten the pair row (a pure view op on a
++        # stride-1 axis) then park the singleton head axis third --
++        # (NB, 1, BS, 2, HS) -> permute(0, 2, 1, 3, 4) -> (NB, BS, 1,
++        # TWO=2, HS): element (P, N, 0, two, hs) addresses byte P*stride0 +
++        # N*row + two*HS + hs, exactly the kernel's own [K(HS) | V(HS)]
++        # slot row. Two register-time proofs (the r396 law, view form):
++        # data_ptr identity -- a silent unflatten/permute copy can never
++        # pass it -- and the stride triple (the pair-row addressing).
++        # Non-contiguity is EXPECTED here: the FA2 wrapper aliases ONE
++        # BLNHC backing across all 11 attn layers (per-layer bases 589,824
++        # B apart, page stride the wrapper group's full pitch 6,893,568),
++        # so the r410 guard in the kit detector (lmc_kvfmt_detector.py)
++        # admits exactly this strided class and the r43 shadow transfer
++        # (lmc_twohs_transfer.py) moves rows through advanced indexing --
++        # stride-true for any page pitch, contiguous or not.
++        if (
++            t.dim() == 4
++            and int(t.shape[1]) == 1
++            and int(t.shape[3]) >= 256
++            and int(t.shape[3]) % 2 == 0
++        ):
++            _hs = int(t.shape[3]) // 2
++            _view = t.unflatten(3, (2, _hs)).permute(0, 2, 1, 3, 4)
++            _vs = _view.stride()
++            if (
++                _view.data_ptr() != t.data_ptr()
++                or int(_vs[4]) != 1
++                or int(_vs[3]) != _hs
++                or int(_vs[1]) != 2 * _hs
++            ):
++                raise ValueError(
++                    "arc r410: FA2 attn pool view is not byte-true "
++                    f"(shape {tuple(t.shape)}, strides {tuple(t.stride())}"
++                    f" -> view strides {tuple(_vs)}, data_ptr "
++                    f"{_view.data_ptr()} != {t.data_ptr()}) -- refusing to "
++                    "register LMCache over a layout-wrong pool (the "
++                    "r394f/r409b salad class)"
++                )
++            return _view
++        # arc r410: the fail-loud refusal for unknown pool classes (the
++        # r409b conviction: the OLD silent `return t` here fed unviewed
++        # pools to stock discovery, and the store/load stayed
++        # self-consistent over bytes the engine never reads -- every
++        # mechanical instrument green, the load-served generation salad).
++        # Every caller passes an attn pool (the connector's kv_caches hold
++        # attn layers only; idx and mamba pools register through their own
++        # engines), so a class no branch recognizes must refuse at
++        # REGISTER (the r396 posture), never corrupt at request time --
++        # the same fail-loud pattern that made the dense lane byte-true
++        # at r43.
++        raise ValueError(
++            "arc r410: unrecognized attn pool class -- refusing to "
++            "register LMCache over an unviewed pool (the r394f/r409b "
++            f"corruption class): dim={t.dim()} dtype={t.dtype} "
++            f"shape={tuple(t.shape)} strides={tuple(t.stride())}"
++        )
+ 
+     @_lmcache_nvtx_annotate
+     def register_kv_caches(self, kv_caches: dict[str, torch.Tensor]):
