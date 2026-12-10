@@ -616,6 +616,7 @@ results/2026-12-09-p77-r405-byte-view|8bc38ffdf67c12571a94c0cb1ce39b269003f85d55
 results/2026-12-10-p77-r406-p74o-build|7b070edd28e9b43c5df95da062d35840aebff8da80b60f9466d7551bfc89571a|1
 results/2026-12-10-p77-r394e-lmc-releg|a17a5688159f97b529358ffeffffc8e1ced7e811ce7e6ea814b7120a3562bdea|1
 results/2026-12-10-p77-r407-seed-expect|0aefb7b81d72a8cfbc3909bfaae70fe0af7211403d4a5672a862c37e8caa1c70|1
+results/2026-12-10-p77-r408-p74p-build|adb15f5313375bc2984eb2d5cae7d1989025dcd642f2ff5b960bec5e8de366ed|1
 """
 
 PRE_CONVENTION = """

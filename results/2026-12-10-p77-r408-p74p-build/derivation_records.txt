@@ -1,0 +1,19 @@
+<local-tmp>/r408_derive.py:626: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(tree)
+NEEDLE_LINES_BYTE_IDENTICAL 169 16
+stale-image refusal: p74o missing=17 stale-present=1; p74n missing=26 stale-present=3
+kit numstat p74o->c95a9744: 25	1	vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+WROTE C:/Projects/vllm-arc/tools/ar/r408_ship_p74p.sh 28993
+WROTE C:/Projects/vllm-arc/tools/ar/r408_build_p74p.sh 66855
+P74P_BYTES_OK 1 file installed byte-identical (the r407 lmcint/vllm_v1_adapter.py, md5 7454b6392fc3825c4317a7a6e44d6d2b)
+P74P_INHERITED_OK the 8 inherited kit files byte-identical to the r387-proven set (the overlay is 1 file)
+P74P_KIT_FORM_OK the converged set lives in the installed kit (185 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end, the r398 mamba pool-view fix end-to-end, the r400 block-outermost stride-law fix end-to-end, the r402 per-layer seed-sizing fix end-to-end, the r405 load-path byte-view fix end-to-end, the r407 load-side seed-expectation fix end-to-end; the 16 stale forms GONE -- 3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era + 2 p74n-era + 1 p74o-era)
+P74P_AST_OK the connector's 8 methods + the module-level engine builders + the walk isinstance LINE order (['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec']): the wrapper branch FIRST, the MLA-compressed class before every Full/Sliding classification
+P74P_R398_ORDER_OK the r398 ordering chains live (the register chain: padded capture -> exact gate -> region loop -> census log -> wiring; the store guard before the load guard; the tuple key before the dedup collapse; the field decls before the walk capture before the register read)
+P74P_R400_ORDER_OK the r400 ordering chains live (the exact gate before the r400 law head; the two-pool-classes comment before the pool-pitch derivation before the span assert before the strided append; the strided branch BEFORE the else stride law; the else region bound BEFORE the .view append; the loop closes BEFORE the census log)
+P74P_R402_ORDER_OK the r402 ordering chains live (the get_shape law comment before the sum read; the canary before the r31 tolerance guard; the register comment before the measurement before the row derivs before the connector field set before the row block before the census log; the census before the r400 regions code)
+P74P_R405_ORDER_OK the r405 ordering chains live (the sixth-defect comment before the byte rows deriv before the byte-view write -- the load-path route cannot silently reorder)
+P74P_R407_ORDER_OK the r407 ordering chains live (the assignment head before the seventh-defect comment before the nested getattr before the sum read; the fixed expectation lands BEFORE the guard pair that consumes it -- the sizing term cannot silently move)
+P74P_PYCOMPILE_OK the r407 kit + the whole lmcint tree + the inherited patch files
+R408_DRYRUN_ALL_GREEN (kit md5 7454b6392fc3825c4317a7a6e44d6d2b verified; sections 1-5 incl. the NEW R407_ORDER chain)
+R408_DERIVE_ALL_GREEN
