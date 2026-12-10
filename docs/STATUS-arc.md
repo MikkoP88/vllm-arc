@@ -2333,6 +2333,69 @@ multimodal + compile-lane rungs, P7.8 the faces battery, P7.9 cert (the
 WIDENED all-models precondition), P7.10 the docs-currency final phase
 (the LAST phase). (r404) (2026-12-09)
 
+**P7.7 r394d+r405 — the qwen4 churn-cell re-leg on p74n ran to an HONEST
+RED at the SIXTH first-execution defect (the load-path fp8 pool write —
+the LOAD path's first runtime execution on any lane) and the r405
+byte-view fix WRITTEN + probe-proven XPU-live** (banks
+`results/2026-12-09-p77-r394d-lmc-releg/` 299 SUMS members +
+`results/2026-12-09-p77-r405-byte-view/` 4 SUMS members, 2026-12-09):
+verdict `R394D_LMC_VERDICT RED GATE_FAIL=4` 22:47:28Z — **the fifth
+fix PASSED LIVE** (the r402 seed-sizing census ×2 TP ranks, ZERO
+seed-size mismatches, **the mamba tier stored for the first time: 32
+store events, the 232-refusal era closed**) and the first AUTHORIZED
+external lookup of any lane ran the load path's first runtime
+execution, where both TP workers died at the kit's `to_gpu` pool write
+with `NotImplementedError: "index_copy_xpu" not implemented for
+'Float8_e4m3fn'` — the fp8-typed idx pool under the r372 champion idx
+posture (the main-attn tier uint8-typed, the mamba tier on the seed
+path: only the idx tier died; the store side reads work on any dtype,
+only the load-side write hit the missing torch-XPU kernel — a defect
+that could not surface before the register chain and the empty-tier
+era stood down). THE WIDENED PROBE + THE SCORE-LEVEL CONTRACT both
+worked exactly as designed (the pass-1 native record COMPLETED: 172
+tokens, the KNOWN ANSWER 1400 present — the r394c record was cut
+mid-reasoning at 64; the 512 cap fixed the instrument). CELL A the
+deepest-ever green set: health-200 22:19:55Z, pool 316,888 the
+six-generation record, the battery + warm-rehit byte-identical,
+acceptance IN the r383 band (mean 2.61 pos1 0.778 — the 24-prompt
+widener held), the vacuity control through the whole 402,566-token
+churn, the STOREWORKER read green first-try (the post-churn re-point),
+the ALIGNMODE assert (the audit law) both cells. THE FOUR FAILs every
+one the death cascade (CHURNLOAD loads=0 — the engine died AT the first
+authorized load; CHURNSCORE the empty 500 body; MIX1 the dead engine,
+m1/m2 NA; TRACEBACK 6 — every one the NotImplementedError class). CELL B
+the LMC-off control GREEN end-to-end (pool 323,205 the r386 record,
+acceptance identical to cell A, the A/B axis LMC ONLY). **THE R405 FIX**
+(one site, +19/−5, kit md5 `ecddffc9`, 5,335 lines): the idx-tier
+`to_gpu` write routes through the **uint8 byte view** for every dtype —
+`row_bytes == width_elems × itemsize`, the byte view shape-identical,
+the same bytes moved; fp8 + bf16 (the unset lane) + every MX lane
+inherit the route — **dtype-general by construction (the all-MX-and-fp8
+directive)**. **THE PROBE R405_PROBE_ALL_GREEN as-run on the p74n image
+XPU-live** (the probe law): the banked death reproduced on-command +
+the uint8 kernel proven + the fp8/bf16 view routes + the exact kit
+shape path + the itemsize law. Gates all green locally (py_compile,
+CR 0, ruff the r402 baseline 12/12 ZERO-NEW, the full diff read
+end-to-end). Hygiene: the EXIT-trap W14 restore GREEN, the bank
+born-redacted (17 occurrences, three classes — the banner ×3 + the
+access-log client class at BOTH source addresses: the main-LAN form ×7
++ the docker-network host form ×7, the second CAUGHT BY THE STAGED
+leak_sweep re-run after `git add -f`, the exact r394c lesson repeated;
+residue 0 for BOTH forms, `results/REDACTION-2026-12-09-p77-r394d.md`),
+the as-run runner first-ever tracked (md5 `09fdb8df`). **THE
+REGISTER→LOAD CHAIN, now six, the terminal class located** — each
+defect one site deeper; the load path now end-to-end exercised. NEXT:
+the p74o CONVERGED image build carrying the r405 kit (a re-leg on p74n
+dies at this same write — the banked traceback the proof), then the
+r394e re-leg with THE LOAD FIRES the target (every r394d gate stays),
+then the per-lane LMC matrix (the MX menu — the fix dtype-general so
+every lane inherits it), then the dense qwen3.8 load proof (the
+zero-ring expectation), then the NEW gemma LMC leg (the excluded-layer
+census + the gemma skin law), then the multimodal + compile-lane rungs,
+P7.8 the faces battery, P7.9 cert (the WIDENED all-models
+precondition), P7.10 the docs-currency final phase (the LAST phase).
+(r394d/r405) (2026-12-09)
+
 ## Improvement-lane status
 
 Prefill: the in-scope ledger was CLOSED at P6.4x — every device slice

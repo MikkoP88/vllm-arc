@@ -1,0 +1,38 @@
+diff --git a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+index 63626ac2..94ec6bab 100644
+--- a/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
++++ b/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+@@ -1447,14 +1447,28 @@ class QSAIdxPageConnector(GPUConnectorInterface):
+         )
+         for li, t in enumerate(self.kvcaches):
+             _tt = t[0] if isinstance(t, (list, tuple)) else t
+-            rows = (
++            # arc r405 (P7.7b): torch-XPU ships no index_copy_xpu kernel
++            # for float8_e4m3fn -- the r394d SIXTH defect (both TP workers
++            # died at this exact write on the FIRST authorized external
++            # load of any lane; the fp8-typed idx pool under the r372
++            # champion idx posture; the main-attn + mamba tiers ride
++            # uint8 bytes, which is why only this tier died). Route the
++            # pool write through the uint8 BYTE VIEW for every dtype:
++            # row_bytes == width_elems x itemsize, so the pool's byte
++            # view is shape-identical to the byte rows and the copy
++            # moves the same bytes -- fp8 (itemsize 1, the r393 law),
++            # bfloat16 (itemsize 2, the unset lane), and every MX lane
++            # inherit the same route (the all-MX-and-fp8 directive).
++            # Probe-proven on the p74n image XPU-live (R405_PROBE_ALL_
++            # GREEN): the dtype-typed form raises exactly as banked,
++            # the byte-view form writes correct bytes through the exact
++            # kit shape path.
++            rows_u8 = (
+                 src[li]
+                 .to(_tt.device, non_blocking=False)
+-                .reshape(n * self.states_per_block, self.row_bytes)
+-                .view(_tt.dtype)
+-                .reshape(n, 1, self.states_per_block, self.width_elems)
++                .reshape(n, 1, self.states_per_block, self.row_bytes)
+             )
+-            _tt.index_copy_(0, ids, rows)
++            _tt.view(torch.uint8).index_copy_(0, ids, rows_u8)
+ 
+     def batched_from_gpu(self, memory_objs, starts, ends, **kwargs):
+         for memory_obj, start, end in zip(memory_objs, starts, ends, strict=False):
