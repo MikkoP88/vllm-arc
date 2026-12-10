@@ -1,0 +1,4 @@
+(Worker_TP0 pid=991) [r409disc] GUARD-IN dim=4 shape=(301, 1152, 1, 512) strides=(6893568, 512, 512, 1) dtype=torch.uint8 contig=False ptr=0xffffd55d4f663000 n=11
+(Worker_TP0 pid=991) [r409disc] STOCK fmt=EngineKVFormat.NL_X_NB_BS_NH_CS n=11 first=[((301, 1152, 1, 512), (6893568, 512, 512, 1), False), ((301, 1152, 1, 512), (6893568, 512, 512, 1), False)]
+(Worker_TP1 pid=1103) [r409disc] GUARD-IN dim=4 shape=(301, 1152, 1, 512) strides=(6893568, 512, 512, 1) dtype=torch.uint8 contig=False ptr=0xffffeab1fa063000 n=11
+(Worker_TP1 pid=1103) [r409disc] STOCK fmt=EngineKVFormat.NL_X_NB_BS_NH_CS n=11 first=[((301, 1152, 1, 512), (6893568, 512, 512, 1), False), ((301, 1152, 1, 512), (6893568, 512, 512, 1), False)]
