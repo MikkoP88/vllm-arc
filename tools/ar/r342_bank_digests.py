@@ -617,6 +617,7 @@ results/2026-12-10-p77-r406-p74o-build|7b070edd28e9b43c5df95da062d35840aebff8da8
 results/2026-12-10-p77-r394e-lmc-releg|a17a5688159f97b529358ffeffffc8e1ced7e811ce7e6ea814b7120a3562bdea|1
 results/2026-12-10-p77-r407-seed-expect|0aefb7b81d72a8cfbc3909bfaae70fe0af7211403d4a5672a862c37e8caa1c70|1
 results/2026-12-10-p77-r408-p74p-build|adb15f5313375bc2984eb2d5cae7d1989025dcd642f2ff5b960bec5e8de366ed|1
+results/2026-12-10-p77-r394f-lmc-releg|f8fab9d753fbf0a0378a4849fc3cf5106d4d7712913e3a571d5e467d89a730f9|1
 """
 
 PRE_CONVENTION = """
@@ -1319,6 +1320,7 @@ results/REDACTION-2026-12-09-p77-r394b.md|46c7ae6af67b522c4ee05fc92ead7677e87f0e
 results/REDACTION-2026-12-09-p77-r394c.md|0619f8a075cc3b83b97173c5bddf636c5db054c515960e85abfbeb53fc1685d2
 results/REDACTION-2026-12-09-p77-r394d.md|c9e6fcea39c572cf2713ed451e6628bfd0daedfea04df9950ea0dd4a1380433b
 results/REDACTION-2026-12-10-p77-r394e.md|d1d46ec891a812731fab86e7645edaf619c48f93ba68614c06477d6a319c05d1
+results/REDACTION-2026-12-10-p77-r394f.md|31f438e85faa3717014b1a100dfb29654a2547e958e2fc80694940195ef9f9d6
 """
 
 # r350: the unpinned pre-convention non-VERDICT working dirs (the C
