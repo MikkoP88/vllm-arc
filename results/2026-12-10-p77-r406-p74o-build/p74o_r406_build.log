@@ -1,0 +1,140 @@
+R406_STAGE_OK tarball md5-verified (72526196dd82277fa89f8b6947cbc2a0)
+R406_CONTEXT_OK (1 file extracted, md5 ecddffc99a178f4b9c4484169279e90a = the r405 kit; the r389+r390+r393+r396+r398+r400+r402+r405 forms at expected counts -- 152 positive, the 15 stale forms GONE [3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era + 2 p74n-era])
+=== [r406] building vllm-arc:v0.30.0-b70-p74o FORK_SHA=6281109abd73a764179be7429bb4136c20d39298 BUILT=2026-12-10T08:03:53Z (docker build only -- W14 undisturbed) ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 5.12kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/vllm-arc:v0.30.0-b70-p74n
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74n@sha256:3896e329715ee6914d53b8384f50a4976981541b574ccd72a0cca8fa3a6ae828
+#5 resolve docker.io/library/vllm-arc:v0.30.0-b70-p74n@sha256:3896e329715ee6914d53b8384f50a4976981541b574ccd72a0cca8fa3a6ae828 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 288.65kB 0.0s done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74n@sha256:3896e329715ee6914d53b8384f50a4976981541b574ccd72a0cca8fa3a6ae828
+#5 DONE 0.7s
+
+#6 [2/4] COPY vllm_gaudi /tmp/p74ost/vllm_gaudi
+#6 DONE 0.0s
+
+#7 [3/4] COPY overlay.md5 p74o_image_assert.py /tmp/p74ost/
+#7 DONE 0.0s
+
+#8 [4/4] RUN set -euxo pipefail;     SP=/opt/venv/lib/python3.12/site-packages;     cp /tmp/p74ost/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py        $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py;     find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true;     export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib;     /opt/venv/bin/python /tmp/p74ost/p74o_image_assert.py;     { cat /etc/vllm-arc/IMAGE_MANIFEST;       echo "p74o=P7.7b R405-KIT CANDIDATE -- p74n + the 1-file lmcint kit overlay of the 6281109abd73a764179be7429bb4136c20d39298 content commit (PR #388, the r405 load-path byte-view fix): the r394d cell-A finding -- THE DEEPEST qwen4 LMC CELL EVER (the r402 fix PASSED LIVE, the mamba tier STORED for the first time: 32 events, ZERO refusals), then the first AUTHORIZED external lookup of any lane ran the LOAD path's first runtime execution and both TP workers died at the kit's to_gpu pool write: index_copy_xpu not implemented for Float8_e4m3fn -- the SIXTH first-execution defect in the chain r388 -> r392 -> r394 -> r394b -> r394c -> r394d, each dying exactly ONE site further; the root cause: the fp8-TYPED idx pool under the r372 champion idx posture hit the missing torch-XPU kernel on the load-side write -- the main-attn tier is uint8-typed and the mamba tier rides the seed path, so ONLY the idx tier died; the store side gathers OUT of the pool (index_select reads work on any dtype), only the load-side write needs the fix; the fix: ONE site -- the idx-tier to_gpu pool write routes through the uint8 BYTE VIEW for every dtype (row_bytes == width_elems x itemsize, the byte view shape-identical to the byte rows, the same bytes moved; fp8 [itemsize 1, the r393 law] + bfloat16 [itemsize 2, the unset-lane idx posture] + every MX lane inherit the same route -- dtype-general by construction, the owner all-MX-and-fp8 directive), probe-proven XPU-live on the p74n image (R405_PROBE_ALL_GREEN); kit 5,321 -> 5,335 lines, +19/-5. In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 167 forms at expected counts (152 positive + 15 stale GONE -- the stale-image refusal); the AST structure census + the r398 + r400 + r402 + r405 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on this image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).";       echo "p74o_fork_sha=6281109abd73a764179be7429bb4136c20d39298";       echo "p74o_built=2026-12-10T08:03:53Z";       echo "p74o_built_by=r406";       echo "p74o_parent=p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8";       echo "p74o_grandparent=p74m_fork_sha=9f64442479d0bea3efdcfd8b4abb4f010683e9fd";       echo "p74o_greatgrandparent=p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326";     } > /etc/vllm-arc/IMAGE_MANIFEST.p74o;     mv /etc/vllm-arc/IMAGE_MANIFEST.p74o /etc/vllm-arc/IMAGE_MANIFEST;     rm -rf /tmp/p74ost;     tail -8 /etc/vllm-arc/IMAGE_MANIFEST
+#8 0.233 + SP=/opt/venv/lib/python3.12/site-packages
+#8 0.233 + cp /tmp/p74ost/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+#8 0.241 + find /opt/venv/lib/python3.12/site-packages/vllm_gaudi -name __pycache__ -type d -exec rm -rf '{}' +
+#8 0.256 + export LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.256 + LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.256 + /opt/venv/bin/python /tmp/p74ost/p74o_image_assert.py
+#8 2.492 P74O_BYTES_OK 1 file installed byte-identical (the r405 lmcint/vllm_v1_adapter.py, md5 ecddffc99a178f4b9c4484169279e90a)
+#8 2.492 P74O_INHERITED_OK the 8 inherited kit files byte-identical to the r387-proven set (the overlay is 1 file)
+#8 2.492 P74O_KIT_FORM_OK the converged set lives in the installed kit (167 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end, the r398 mamba pool-view fix end-to-end, the r400 block-outermost stride-law fix end-to-end, the r402 per-layer seed-sizing fix end-to-end, the r405 load-path byte-view fix end-to-end; the 15 stale forms GONE -- 3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era + 2 p74n-era)
+#8 2.492 P74O_AST_OK the connector's 8 methods + the module-level engine builders + the walk isinstance LINE order (['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec']): the wrapper branch FIRST, the MLA-compressed class before every Full/Sliding classification
+#8 2.492 P74O_R398_ORDER_OK the r398 ordering chains live (the register chain: padded capture -> exact gate -> region loop -> census log -> wiring; the store guard before the load guard; the tuple key before the dedup collapse; the field decls before the walk capture before the register read)
+#8 2.492 P74O_R400_ORDER_OK the r400 ordering chains live (the exact gate before the r400 law head; the two-pool-classes comment before the pool-pitch derivation before the span assert before the strided append; the strided branch BEFORE the else stride law; the else region bound BEFORE the .view append; the loop closes BEFORE the census log)
+#8 2.492 P74O_R402_ORDER_OK the r402 ordering chains live (the get_shape law comment before the sum read; the canary before the r31 tolerance guard; the register comment before the measurement before the row derivs before the connector field set before the row block before the census log; the census before the r400 regions code)
+#8 2.492 P74O_R405_ORDER_OK the r405 ordering chains live (the sixth-defect comment before the byte rows deriv before the byte-view write -- the load-path route cannot silently reorder)
+#8 2.492 P74O_PYCOMPILE_OK the r405 kit + the whole lmcint tree + the inherited patch files
+#8 2.492 P74O_ITEMSIZE_OK the dtype itemsize INT attribute probe-proven on THIS image (uint8=1 bfloat16=2 float16=2 float32=4 fp8_e4m3fn=1 fp8_e5m2=1, none callable)
+#8 2.492 INFO 12-10 08:03:57 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+#8 2.492 INFO 12-10 08:03:57 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+#8 2.492 INFO 12-10 08:03:57 [__init__.py:54] - hpu -> vllm_gaudi:register
+#8 2.492 INFO 12-10 08:03:57 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+#8 2.725 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 2.725   return _enum_zes_device_infos(visible_mask)
+#8 2.819 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+#8 2.819   count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+#8 8.641 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 8.641   return _enum_zes_device_infos(visible_mask)
+#8 10.90 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 10.90   return _enum_zes_device_infos(visible_mask)
+#8 10.91 INFO 12-10 08:04:05 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+#8 10.91 INFO 12-10 08:04:05 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+#8 11.44 WARNING 12-10 08:04:05 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+#8 13.35 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 13.35   return _enum_zes_device_infos(visible_mask)
+#8 13.35 [32;20m[2026-12-10 08:04:07,874] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+#8 13.56 [32;20m[2026-12-10 08:04:08,085] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.58 [32;20m[2026-12-10 08:04:08,109] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.58 [32;20m[2026-12-10 08:04:08,110] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-10 08:04:08,113] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-10 08:04:08,114] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-10 08:04:08,116] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.60 [32;20m[2026-12-10 08:04:08,124] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.60 [32;20m[2026-12-10 08:04:08,125] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.61 [32;20m[2026-12-10 08:04:08,131] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.61 [32;20m[2026-12-10 08:04:08,140] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.62 [32;20m[2026-12-10 08:04:08,142] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.62 [32;20m[2026-12-10 08:04:08,143] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.62 [32;20m[2026-12-10 08:04:08,144] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.62 [32;20m[2026-12-10 08:04:08,145] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.62 [32;20m[2026-12-10 08:04:08,150] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.63 [32;20m[2026-12-10 08:04:08,151] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.63 [32;20m[2026-12-10 08:04:08,152] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.64 [32;20m[2026-12-10 08:04:08,167] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.64 [32;20m[2026-12-10 08:04:08,170] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.67 P74O_REGISTRATION_OK 4 lazy paths live in ModelRegistry
+#8 13.67 P74O_ADAPTER_OK qwen4_moe registered
+#8 13.67 [utils@lmcint] src-override OK (pid=10)
+#8 13.67 [vllm_v1_adapter@lmcint] src-override OK (pid=10)
+#8 13.67 [lmcache_integration@lmcint] src-override OK (pid=10)
+#8 13.68 P74O_IMPORT_OK the r405 kit imports through the ENGINE path (src-override finder first, the lmcint sources swapped in -- QSAIdxPageConnector + _init_qsa_idx_engine + _init_lmcache_engine + _arc_attn_pool_view live)
+#8 13.68 P74O_IDXDTYPE_OK the r372 resolver still resolves (unset -> bfloat16/auto; fp8 -> float8_e4m3fn)
+#8 13.68 P74O_IMAGE_ASSERTS_OK
+#8 16.11 + cat /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.11 + echo 'p74o=P7.7b R405-KIT CANDIDATE -- p74n + the 1-file lmcint kit overlay of the 6281109abd73a764179be7429bb4136c20d39298 content commit (PR #388, the r405 load-path byte-view fix): the r394d cell-A finding -- THE DEEPEST qwen4 LMC CELL EVER (the r402 fix PASSED LIVE, the mamba tier STORED for the first time: 32 events, ZERO refusals), then the first AUTHORIZED external lookup of any lane ran the LOAD path'\''s first runtime execution and both TP workers died at the kit'\''s to_gpu pool write: index_copy_xpu not implemented for Float8_e4m3fn -- the SIXTH first-execution defect in the chain r388 -> r392 -> r394 -> r394b -> r394c -> r394d, each dying exactly ONE site further; the root cause: the fp8-TYPED idx pool under the r372 champion idx posture hit the missing torch-XPU kernel on the load-side write -- the main-attn tier is uint8-typed and the mamba tier rides the seed path, so ONLY the idx tier died; the store side gathers OUT of the pool (index_select reads work on any dtype), only the load-side write needs the fix; the fix: ONE site -- the idx-tier to_gpu pool write routes through the uint8 BYTE VIEW for every dtype (row_bytes == width_elems x itemsize, the byte view shape-identical to the byte rows, the same bytes moved; fp8 [itemsize 1, the r393 law] + bfloat16 [itemsize 2, the unset-lane idx posture] + every MX lane inherit the same route -- dtype-general by construction, the owner all-MX-and-fp8 directive), probe-proven XPU-live on the p74n image (R405_PROBE_ALL_GREEN); kit 5,321 -> 5,335 lines, +19/-5. In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 167 forms at expected counts (152 positive + 15 stale GONE -- the stale-image refusal); the AST structure census + the r398 + r400 + r402 + r405 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on this image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).'
+#8 16.11 + echo p74o_fork_sha=6281109abd73a764179be7429bb4136c20d39298
+#8 16.11 + echo p74o_built=2026-12-10T08:03:53Z
+#8 16.11 + echo p74o_built_by=r406
+#8 16.11 + echo p74o_parent=p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8
+#8 16.11 + echo p74o_grandparent=p74m_fork_sha=9f64442479d0bea3efdcfd8b4abb4f010683e9fd
+#8 16.11 + echo p74o_greatgrandparent=p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326
+#8 16.11 + mv /etc/vllm-arc/IMAGE_MANIFEST.p74o /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.12 + rm -rf /tmp/p74ost
+#8 16.12 + tail -8 /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.12 p74n_greatgrandparent=p74k_fork_sha=3d367f824f265ccf91f0cf4cf2ba86b5b3a3da44
+#8 16.12 p74o=P7.7b R405-KIT CANDIDATE -- p74n + the 1-file lmcint kit overlay of the 6281109abd73a764179be7429bb4136c20d39298 content commit (PR #388, the r405 load-path byte-view fix): the r394d cell-A finding -- THE DEEPEST qwen4 LMC CELL EVER (the r402 fix PASSED LIVE, the mamba tier STORED for the first time: 32 events, ZERO refusals), then the first AUTHORIZED external lookup of any lane ran the LOAD path's first runtime execution and both TP workers died at the kit's to_gpu pool write: index_copy_xpu not implemented for Float8_e4m3fn -- the SIXTH first-execution defect in the chain r388 -> r392 -> r394 -> r394b -> r394c -> r394d, each dying exactly ONE site further; the root cause: the fp8-TYPED idx pool under the r372 champion idx posture hit the missing torch-XPU kernel on the load-side write -- the main-attn tier is uint8-typed and the mamba tier rides the seed path, so ONLY the idx tier died; the store side gathers OUT of the pool (index_select reads work on any dtype), only the load-side write needs the fix; the fix: ONE site -- the idx-tier to_gpu pool write routes through the uint8 BYTE VIEW for every dtype (row_bytes == width_elems x itemsize, the byte view shape-identical to the byte rows, the same bytes moved; fp8 [itemsize 1, the r393 law] + bfloat16 [itemsize 2, the unset-lane idx posture] + every MX lane inherit the same route -- dtype-general by construction, the owner all-MX-and-fp8 directive), probe-proven XPU-live on the p74n image (R405_PROBE_ALL_GREEN); kit 5,321 -> 5,335 lines, +19/-5. In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 167 forms at expected counts (152 positive + 15 stale GONE -- the stale-image refusal); the AST structure census + the r398 + r400 + r402 + r405 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on this image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).
+#8 16.12 p74o_fork_sha=6281109abd73a764179be7429bb4136c20d39298
+#8 16.12 p74o_built=2026-12-10T08:03:53Z
+#8 16.12 p74o_built_by=r406
+#8 16.12 p74o_parent=p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8
+#8 16.12 p74o_grandparent=p74m_fork_sha=9f64442479d0bea3efdcfd8b4abb4f010683e9fd
+#8 16.12 p74o_greatgrandparent=p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326
+#8 DONE 16.3s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:3b9f9d0bf0abfa0124984ee679a939a979a9769f53c2f02c065a26808968dae4 done
+#9 exporting config sha256:0f84f3cd6e6162aa8411e60dff25cf5bc65b1b6be7a73d957210752da40c7362 done
+#9 exporting attestation manifest sha256:e3b38d60214c5c2c89aec21c29ce41aab5c3dfb183cb3d8852e80ab001ed3949 done
+#9 exporting manifest list sha256:c76fd1c7551689fdd19a419bed3e0975d945f0851eaf0187271c4d3e0d0440f2 done
+#9 naming to docker.io/library/vllm-arc:v0.30.0-b70-p74o done
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74o
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74o 0.2s done
+#9 DONE 0.7s
+R406_P74O_BUILT 2026-12-10T08:04:11Z
+p74o=P7.7b R405-KIT CANDIDATE -- p74n + the 1-file lmcint kit overlay of the 6281109abd73a764179be7429bb4136c20d39298 content commit (PR #388, the r405 load-path byte-view fix): the r394d cell-A finding -- THE DEEPEST qwen4 LMC CELL EVER (the r402 fix PASSED LIVE, the mamba tier STORED for the first time: 32 events, ZERO refusals), then the first AUTHORIZED external lookup of any lane ran the LOAD path's first runtime execution and both TP workers died at the kit's to_gpu pool write: index_copy_xpu not implemented for Float8_e4m3fn -- the SIXTH first-execution defect in the chain r388 -> r392 -> r394 -> r394b -> r394c -> r394d, each dying exactly ONE site further; the root cause: the fp8-TYPED idx pool under the r372 champion idx posture hit the missing torch-XPU kernel on the load-side write -- the main-attn tier is uint8-typed and the mamba tier rides the seed path, so ONLY the idx tier died; the store side gathers OUT of the pool (index_select reads work on any dtype), only the load-side write needs the fix; the fix: ONE site -- the idx-tier to_gpu pool write routes through the uint8 BYTE VIEW for every dtype (row_bytes == width_elems x itemsize, the byte view shape-identical to the byte rows, the same bytes moved; fp8 [itemsize 1, the r393 law] + bfloat16 [itemsize 2, the unset-lane idx posture] + every MX lane inherit the same route -- dtype-general by construction, the owner all-MX-and-fp8 directive), probe-proven XPU-live on the p74n image (R405_PROBE_ALL_GREEN); kit 5,321 -> 5,335 lines, +19/-5. In-image asserts: the overlay installed byte-identical; the 8 inherited kit md5s (the r387-proven set); the 167 forms at expected counts (152 positive + 15 stale GONE -- the stale-image refusal); the AST structure census + the r398 + r400 + r402 + r405 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + THE ITEMSIZE PROBE (the r393 law re-proven on this image). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).
+p74o_fork_sha=6281109abd73a764179be7429bb4136c20d39298
+p74o_built=2026-12-10T08:03:53Z
+p74o_built_by=r406
+p74o_parent=p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8
+p74o_grandparent=p74m_fork_sha=9f64442479d0bea3efdcfd8b4abb4f010683e9fd
+p74o_greatgrandparent=p74l_fork_sha=50c4f0758467bf39210a939633817255dd2a9326
+R406_IMAGE_OK vllm-arc:v0.30.0-b70-p74o p74o_fork_sha=6281109abd73a764179be7429bb4136c20d39298 (1 file verified installed, md5 ecddffc99a178f4b9c4484169279e90a: the r389 walk + the r390 third class + the r393 itemsize law + the r396 per-attention-group engines end-to-end + the r398 mamba pool-view fix + the r400 block-outermost stride-law fix + the r402 per-layer seed-sizing fix + the r405 load-path byte-view fix, the 15 stale forms GONE, the 8 inherited kit files byte-identical, the r398 + r400 + r402 + r405 ordering laws + the itemsize probe green on this image)
+R406_DONE 2026-12-10T08:04:14Z -- P7.7b r405-kit candidate cut; NEXT: the r394e qwen4 re-leg on THIS image (a separate leg -- the churn-cell gate [pass 1 store -> CHURN until native-GPU-prefix eviction -> pass 2 local hit 0, external full, THE LOAD FIRES] + the score-level identity contract [the native record carries the KNOWN ANSWER 1400; the r394c byte gate banked per the twice-confirmed not-bit-exact law] + the STOREWORKER gate read post-churn + the mixed-source arm [the #4247 class probed; the score-level salad discriminator] + the LCM assertion + the four re-derived census forms 11/31/11 + the LMCINIT gate + the align-mode assert) on the champion env posture unchanged (the r370-established fp8 main-KV + the r372-established fp8 idx + the PLE 15 GiB tier + mamba align + the r386 graph posture), then the per-lane LMC matrix (the MX menu -- the r405 fix dtype-general so every lane inherits it), then the dense qwen3.8 churn-cell load proof, then the NEW gemma LMC leg (first-ever ARC_LMC=1 boot under the fixed kit + the gemma skin law)

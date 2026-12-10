@@ -1,0 +1,98 @@
+r406 derivation records -- the p74o CONVERGED-image build leg.
+All outputs AS-RUN locally on the Windows python 3.12 host,
+2026-12-09/10. Local scratch paths scrubbed to <local-tmp> at
+file-write time (the leak-sweep identity class, the r398/r401/r403
+bank precedent). The four blocks below are the complete local proof
+chain that preceded the rig-side ship + build. The build passed ON
+THE FIRST ATTEMPT (the fourth consecutive: r399, r401, r403, r406) --
+the local embedded-assert dry-run against the real committed bytes is
+the reason (the r397 law: an AST-parse proves syntax, never
+semantics).
+
+==============================================================================
+A) THE NEEDLE-SET DERIVATION (r406_needle_derivation.py, executed
+   against the ACTUAL 6281109a bytes -- the r397 derived-not-asserted
+   law: re-count every carried r403 form against the new bytes,
+   classify KEEP/CHANGED/VANISHED, prove the new r405 forms ABSENT
+   from both prior generations, prove every stale form PRESENT in the
+   era it discriminates, re-prove the 2 r405 ordering chains at
+   text-offset level, derive the stale-image refusal arithmetic).
+   Shipped set: 152 positive (143 carried + 9 new r405) + 15 GONE
+   (3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era + 2 p74n-era).
+
+B) THE TOOL-PAIR CONSISTENCY GATE (the 152+15 needle lines
+   byte-identical across the ship tool and the build tool; the
+   surrounding comments and the GONE() function bodies differ BY
+   DESIGN -- the needle DATA must never diverge).
+
+C) THE EMBEDDED-ASSERT LOCAL DRY-RUN (r406_dryrun.py -- the r397/
+   r399/r401/r403 law applied: the build tool's in-image assert
+   extracted VERBATIM from the heredoc, only the two path constants
+   re-pointed at a materialized git-archive 6281109a tree, sections
+   1-5 run against the REAL committed bytes BEFORE any rig contact;
+   the kit md5 verified + the local overlay.md5 regenerated in the
+   rig's two-space text-mode form).
+
+D) THE KIT BYTE FIGURES (the git numstat + wc + md5 against the
+   committed 6281109a bytes: +19/-5, 5,335 lines, md5
+   ecddffc99a178f4b9c4484169279e90a).
+==============================================================================
+
+== A) AS-RUN: the needle-set derivation ==
+== r403-era positive forms vs the r405 bytes (143 parsed)
+carried=143 changed=0 vanished=0
+== r403-era GONE forms vs the r405 bytes (13 parsed)
+old GONE set still fully absent
+== the NEW r405 forms vs the r405 + p74n + p74m bytes
+OK  the r405 comment head                  r405=1(p74n=0,p74m=0) want=1  'arc r405 (P7.7b): torch-XPU ships no index_copy_xpu kernel'
+OK  the sixth-defect naming                r405=1(p74n=0,p74m=0) want=1  'died at this exact write on the FIRST authorized external'
+OK  the tier analysis line                 r405=1(p74n=0,p74m=0) want=1  'champion idx posture; the main-attn + mamba tiers ride'
+OK  the route law line                     r405=1(p74n=0,p74m=0) want=1  'moves the same bytes -- fp8 (itemsize 1, the r393 law),'
+OK  the MX-inheritance line                r405=1(p74n=0,p74m=0) want=1  'inherit the same route (the all-MX-and-fp8 directive).'
+OK  the probe-proof line                   r405=1(p74n=0,p74m=0) want=1  'GREEN): the dtype-typed form raises exactly as banked,'
+OK  the byte-view route                    r405=1(p74n=0,p74m=0) want=1  '_tt.view(torch.uint8).index_copy_(0, ids, rows_u8)'
+OK  the byte rows deriv head               r405=1(p74n=0,p74m=0) want=1  'rows_u8 = ('
+OK  the byte rows reshape                  r405=1(p74n=0,p74m=0) want=1  '.reshape(n, 1, self.states_per_block, self.row_bytes)'
+new r405 forms: 9 checked, 0 fail
+== the NEW GONE p74n-era forms (must be 0 in r405, present in p74n)
+OK  the p74n dtype-viewed rows chain tail  r405=0 p74n=1  '.reshape(n, 1, self.states_per_block, self.width_elems)'
+OK  the p74n dtype-typed pool write        r405=0 p74n=1  '_tt.index_copy_(0, ids, rows)'
+new GONE forms: 2 checked, 0 fail
+== the r405 ORDER chains on the r405 bytes
+OK  ORDER comment < rows deriv               @64855 < @65944
+OK  ORDER rows deriv < byte-view write       @65944 < @66128
+order chains: 2 checked, 0 fail
+== stale-image refusal arithmetic
+p74n bytes vs the r406 set: missing r405 forms = 9, present GONE-forms = 2 (must both be > 0)
+== the r405 kit byte figures: 5336 lines
+R406_DERIVATION_ALL_GREEN
+
+== B) AS-RUN: the tool-pair consistency gate ==
+NEEDLE_LINES_BYTE_IDENTICAL
+152
+15
+
+== C) AS-RUN: the embedded-assert local dry-run ==
+<local-tmp>\r406_dryrun.py:42: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(tree)
+extracted assert: 31890 chars
+kit md5: ecddffc99a178f4b9c4484169279e90a
+SP assignments in the assert: 1
+ST line: ST = pathlib.Path("/tmp/p74ost")
+P74O_BYTES_OK 1 file installed byte-identical (the r405 lmcint/vllm_v1_adapter.py, md5 ecddffc99a178f4b9c4484169279e90a)
+P74O_INHERITED_OK the 8 inherited kit files byte-identical to the r387-proven set (the overlay is 1 file)
+P74O_KIT_FORM_OK the converged set lives in the installed kit (167 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end, the r398 mamba pool-view fix end-to-end, the r400 block-outermost stride-law fix end-to-end, the r402 per-layer seed-sizing fix end-to-end, the r405 load-path byte-view fix end-to-end; the 15 stale forms GONE -- 3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era + 2 p74n-era)
+P74O_AST_OK the connector's 8 methods + the module-level engine builders + the walk isinstance LINE order (['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec']): the wrapper branch FIRST, the MLA-compressed class before every Full/Sliding classification
+P74O_R398_ORDER_OK the r398 ordering chains live (the register chain: padded capture -> exact gate -> region loop -> census log -> wiring; the store guard before the load guard; the tuple key before the dedup collapse; the field decls before the walk capture before the register read)
+P74O_R400_ORDER_OK the r400 ordering chains live (the exact gate before the r400 law head; the two-pool-classes comment before the pool-pitch derivation before the span assert before the strided append; the strided branch BEFORE the else stride law; the else region bound BEFORE the .view append; the loop closes BEFORE the census log)
+P74O_R402_ORDER_OK the r402 ordering chains live (the get_shape law comment before the sum read; the canary before the r31 tolerance guard; the register comment before the measurement before the row derivs before the connector field set before the row block before the census log; the census before the r400 regions code)
+P74O_R405_ORDER_OK the r405 ordering chains live (the sixth-defect comment before the byte rows deriv before the byte-view write -- the load-path route cannot silently reorder)
+P74O_PYCOMPILE_OK the r405 kit + the whole lmcint tree + the inherited patch files
+
+R406_DRYRUN_ALL_GREEN
+
+== D) AS-RUN: the kit byte figures ==
+== the kit byte figures (the r405 kit at the 6281109a content commit) ==
+19	5	vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+5335
+ecddffc99a178f4b9c4484169279e90a *-
