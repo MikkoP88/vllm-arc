@@ -1,0 +1,52 @@
+register_census_11_lines=2 (the r392 census correction: 10 full_attention + the draft attn = 11 attn tensors; the dense-lane form was '17 attn tensors (engine expects 17 layers)')
+mamba_census_lines=2 (expect >= 1: attn layers=11 mamba layers=31 -- the r392-recorded live form; the two mamba spec classes walked into ONE merged engine at the SAME padded page, AND the wrapper-group walk classified the full set incl. the draft + PLE riders)
+idx_walk_census_lines=2 (expect >= 1: 11 compressed idx layers -- the MLAAttentionSpec third class classified BEFORE the Full/Sliding branch; the r392 LIVE form said 11, its 10-pin was form-stale)
+idx_register_census_lines=2 (expect >= 1: 11 idx tensors under the index-share law -- ONE block-id space, the QSA pages packed beside the main KV pages)
+idx_pool_scale_lines=2 (expect >= 1: the dedicated CPU-only sync engine, the FLOORED attn/idx ratio -- the idx horizon >= the attn horizon)
+idx_dtype_override_lines=0 (banked, never gated -- fires only when the spec's declared row bytes LIE about the registered tensor dtype; the register census's row_bytes value is the dtype-true record either way)
+dense_fallback_banner_lines=0 (must be 0 -- the r388 metadata fallback form)
+mamba_poolview_lines=2 (expect >= 1: the per-group STRIDED regions record -- carries the 2-view shapes [the 3 GDN groups' byte-identical strided views dedup to ONE + the PLE singleton distinct]; the r400 path live on the pool class the r394b leg died on)
+mamba_legacy_pool_lines=0 (must be 0 on this pool -- the exact branch is the dense-GDN lanes' byte-preserved form)
+r402_seed_census_lines=2 (expect >= 2 -- x2 TP ranks; the register-time per-layer measurement ran)
+lockstep_skip_lines=0 (BANKED, never gated -- 232 on r394c [every refusal's consequence]; 0 expected now that the mamba stores succeed, but a skip WITHOUT a mismatch raise would name a NEW failure class)
+multigroup_layerwise_disable_lines=0 (banked, never gated -- qwen4 carries ONE attention group so the r396 layerwise/blending disable must NOT fire here; its firing would mean the group census changed)
+extras_register_lines=0 (BANKED, never gated: expect 0 on qwen4 -- the single-attn-group record; nonzero = the group census changed, re-read the assembly)
+extras_engine_id_lines=0 (BANKED, never gated: expect 0 on qwen4 -- no '-attn1' engine ids in the engine banner)
+mamba_dtype_page_override_lines=2 (banked, never gated -- the v136b raw-storage view record; the lmc_window captures it)
+eagle_detect_lines=2 (banked, never gated -- the draft-layer detection record under LMC)
+graph_posture_FULL_lines=4 (expect >= 2)
+w13b_banner_lines=2 (expect >= 2)
+fused_fallback_lines_cellA=0 (must be 0 -- the fused path holds under LMC + the idx engine)
+speculator_capture_lines=2 (expect >= 2)
+capture_bars_cellA: target_FULL_bars=2 spec_prefill=5 spec_decode=3
+spec_args_echo_fields=4/4
+draft_resolution: draft=Qwen4ExpMTP:1 target=Qwen4MoeForConditionalGeneration:1
+spec_posture_records_cellA: draft_kv_group_warn=1 (banked, never gated -- the r383 :2206 class: the draft rides the target groups, adds NO tensor to the register walk)
+quantlines_cellA: total_lines=0 (must be 0)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+cellA_environ_census: pids=4 w13b_env=1 xpu_graph_env=1 idx_env=1 lmc_localcpu=1 lmc_chunk=1 lmc_loglevel=1 lmc_maxcpusize=1
+kv_tokens_cellA=316888 (the r388 LMC-on record 316,888 -- the third cache class is CPU-side, the GPU pool should reproduce it; the A/B delta vs cell B IS the LMC memory cost)
+churn_target=pool*5/4=396110 tokens (the LRU eviction margin)
+accept_traffic_A: 24/24 completions (the acceptance sample widener -- BANKED)
+R394E_A_PARSE lines=10 mean_len=2.56 rates_n=3 accepted=67 drafted=129 avg_pct=51.9 pos1=0.7670
+churn_pass1_store_lines=32 (expect >= 1: the probe's prefix chunks stored to the CPU tier)
+churn_total_tokens=402566 (target 396110; the GPU pool 316888 -- the probe's blocks are LRU-evicted once cum exceeds the pool)
+load_events_pre_pass2=0 (must be 0 -- the instrument's vacuity control)
+load_events_after_pass2=2 (expect >= 1 -- THE FIRST ACTUAL LMC RETRIEVAL ON ANY LANE)
+churn_identity: byte-diverged (BANKED never gated -- the twice-confirmed not-bit-exact law; native='CHURN1_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nFor example: `juliet-0-429`, `india-1-213`, etc.\n\nEach line appears to be one item, and the format is consistent:\n- A NATO phonetic alphabet word (e.g., "juliet", "india")\n- Followed by a hyphen\n- Then a number (which seems to be an index or position)\n- Then another hyphen\n- Then another number\n\nBut note: the first number after the word is **sequential** — it starts at 0 and increases by 1 for each entry.\n\nLet’s verify this pattern:\n\n- `juliet-0-429` → index 0\n- `india-1-213` → index 1\n- `hotel-2-5900` → index 2\n- ...\n- `hotel-1000-1565` → index 1000\n- ...\n- `hotel-1400-...`? Wait — let\'s check the last few entries.\n\nLooking at the end:\n\n```\nmike-1399-3347\nEND OF MANIFEST.\n```\n\nSo the last item is `mike-1399-3347`.\n\nThat means the indices go from **0 to 1399**, inclusive.\n\nTherefore, the total number of items is:\n\n> 1399 - 0 + 1 = **1400**\n\n✅ The sequence starts at 0 and ends at 1399 → that’s 1400 items.\n\nNo duplicates or missing numbers are indicated in the list — it\'s presented as a continuous sequence.\n\nThus, based solely on the manifest, the total item count is:\n\n**1400**\n\n---\n\n**Final Answer:**  \n1400'' lmc='CHURN2_FULL ''')
+churn_completion_tokens: native=429 lmc= (BANKED -- lengths may differ natively; the salad gate is the lmc run to the 512 cap)
+R394E_MIX_BEGIN (mix_base_loads=2 target=396110 tokens -- evicts the probe's pass-2-loaded GPU blocks; corpus2=110 fresh-seed prompts; the probe's CPU chunks LRU-fresh from pass 2's pinned lookup)
+mix_churn_total_tokens=0 (target 396110 -- everything GPU-resident from pass 2 evicted)
+R394E_A_FUSED_KERNEL_LINES=1
+register_lines_cellB=0 (must be 0 -- the knob-off proof)
+w13b_banner_lines_cellB=2 (expect >= 2 -- the r386 record)
+fused_fallback_lines_cellB=0 (must be 0 -- the r386 cell-A record)
+speculator_capture_lines_cellB=2 (expect >= 2 -- the r386 record)
+spec_args_echo_fields_cellB=4/4
+cellB_environ_census: pids=4 lmc_env_lines=0 idx_env=1
+kv_tokens_cellB=323205 (the r386/r388 LMC-off record 323,205 -- the A/B delta IS the LMC memory cost)
+accept_traffic_B: 24/24 completions (the acceptance sample widener -- BANKED)
+R394E_B_PARSE lines=9 mean_len=2.48 rates_n=3 accepted=86 drafted=174 avg_pct=49.4 pos1=0.7590
+ab_pool_delta=-6317 tokens (A=316888 LMC vs B=323205 LMC-off; the LMC memory cost record) -- the r388 record -6,317
+oom_lines=0
+kernel_fault_lines=0

@@ -1,0 +1,20 @@
+R407_SITE_COMMENT_OK  the r407 comment block present exactly once at the load site
+R407_SITE_NESTED_GETATTR_OK  the defensive nested getattr (a missing connector falls to legacy, never raises)
+R407_SITE_SUM_READ_OK  the sum read with the 0 default
+R407_SITE_FALLBACK_OK  the legacy product survives exactly once -- as the fallback inside the r407 expression
+R407_SITE_NO_BARE_LEGACY_AT_LOAD_OK  the bare legacy assignment at the load site is GONE
+R407_SITE_GUARD_INTACT_OK  the r31 fork-delta guard pair (undersized = hard error; oversized = ceil-pad slice) unchanged
+R407_ARITH_STORED_OK  the stored seed = 30 x 573,440 + 196,608 = 17399808 B
+R407_ARITH_LEGACY_OK  the legacy product = 573,440 x 31 = 17776640 B (the banked error number, byte-exact)
+R407_ARITH_DELTA_OK  the over-count = exactly the PLE page delta 376,832 B
+R407_AS_BANKED_RAISE_OK  the OLD form raises on the banked numbers: seed 17399808 < expected 17776640 -- the reproduced death
+R407_FIXED_EXPECT_OK  the fixed expectation = the parked register sum 17399808 -- the guard passes (==, no slice)
+R407_FIXED_GUARD_PASS_OK  seed == expected: neither the undersized raise nor the ceil-pad clone fires
+R407_FALLBACK_NOCONN_OK  no gpu_connector attribute -> the legacy product 17776640
+R407_FALLBACK_NONE_OK  sum parked as None -> the legacy product 17776640
+R407_FALLBACK_ZERO_OK  sum parked as 0 -> the legacy product 17776640
+R407_UNIFORM_BYTE_IDENTICAL_OK  uniform pool: the sum == the product == 41189376 -- the fix is a no-op on every dense-GDN lane (the r402 byte-preservation law)
+R407_CONSUMER_EXACT_OK  the per-layer slice consumes off=17399808 == the parked seed == the fixed expectation -- no short slice (a silent wrong-page write), no over-read (a short last slice raising at copy_)
+R407_GUARD_OVERSIZE_SLICE_OK  an oversized seed (a future ceil-pad drift, +256 B) still takes the exact slice -- the r31 CEIL law's tail preserved
+R407_GUARD_UNDERSIZED_RAISES_OK  an undersized seed (a real truncation) still raises -- the guard keeps its fail-loud edge; only the SIZING TERM moved
+R407_PROBE_GREEN GATE_FAIL=0

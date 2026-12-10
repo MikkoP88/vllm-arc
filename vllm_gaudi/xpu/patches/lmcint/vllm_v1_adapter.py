@@ -3612,7 +3612,31 @@ class LMCacheConnectorV1Impl:
             from vllm.v1.worker.mamba_utils import _LMC_SEED_OVERRIDE
 
             _seed_bytes_expected = (
-                self._mamba_page_size_bytes * len(self._mamba_layer_names)
+                # arc r407 (P7.7b): the load-side expected seed size shares
+                # the r402 register-time sizing terms BY CONSTRUCTION -- the
+                # per-layer TRUE page sum the register walk measured and
+                # parked on the connector (seed_page_bytes_sum), with the
+                # legacy uniform product kept as the exact fallback when
+                # that measurement never ran (the r402 exception path) and
+                # byte-identical on uniform pools where the sum EQUALS the
+                # product (every dense-GDN lane). The r394e leg located the
+                # asymmetry live on qwen4: the PLE singleton's 196,608 B page
+                # vs a GDN's 573,440 B left the legacy product over-counting
+                # by 376,832 B (17,776,640 vs the stored 17,399,808), so the
+                # first load event any lane ever fired -- one site past the
+                # r405 byte-view write -- died at the guard below ("Mamba
+                # seed size 17399808 != expected 17776640" x2 TP ranks). The
+                # store side seeds by the measured sum; the load side now
+                # expects the same bytes.
+                getattr(
+                    getattr(self.mamba_engine, "gpu_connector", None),
+                    "seed_page_bytes_sum",
+                    0,
+                )
+                or (
+                    self._mamba_page_size_bytes
+                    * len(self._mamba_layer_names)
+                )
             )
             for request in metadata.requests:
                 if request.load_spec is None or not request.load_spec.can_load:
