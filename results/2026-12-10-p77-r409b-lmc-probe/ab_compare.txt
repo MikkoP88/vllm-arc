@@ -1,0 +1,13 @@
+== LMC RE-LEG A/B (cell A: +ARC_LMC=1+the r409b probe overlay on the CONVERGED kit p74p vs cell B: the r386 cell-A posture verbatim), 3 prompts ==
+COMPARE: BYTE-IDENTICAL generations on all 3 prompts across LMC-on and LMC-off -- LMC CHANGES NOTHING (the strongest neutrality signal, deterministic per the r384 law)
+kv_tokens cellA(LMC)=316888 cellB(LMC-off)=323205
+ab_pool_delta=-6317 tokens (cell A minus cell B -- THE LMC MEMORY COST: the r388 record -6,317)
+acceptance cellA: PARSE lines=10 mean_len=2.53 rates_n=3 accepted=23 drafted=45 avg_pct=51.1 pos1=0.7330
+acceptance cellB: PARSE lines=10 mean_len=2.61 rates_n=3 accepted=29 drafted=54 avg_pct=53.7 pos1=0.7780
+register census: cellA=Hybrid register_kv_caches: 11 attn tensors x2 + LMCache compressed idx layers: 11 x2 + QSA idx register: 11 tensors x2 (the r392 census correction 11/31/11) / cellB register lines=0
+extras facts: register_lines=0 engine_id_lines=0 (expect 0/0 -- the qwen4 single-attn-group record)
+churn cell: cum=402566 tokens (target 396110) store_lines=30 load_events_pre_pass2=0 load_events_post_pass2=2 seed_guard_raises=0
+mixed arm: churn_cum=NA mix1_loads=NA mix2_loads=NA arithmetic pass2_attn=NA mix2_attn=NA mix1_attn=NA (the mask-depth law)
+warm-rehit: BYTE-IDENTICAL (the native cache-hit path left the cold generation unchanged -- the N2/N4-class integrity law)
+churn-pass2: see /root/build/p77_r409b_lmc_probe/churn_pass1.out + /root/build/p77_r409b_lmc_probe/churn_pass2.out + /root/build/p77_r409b_lmc_probe/load_event_lines.txt (the as-run churn-cell gate record)
+mixed-pass: see /root/build/p77_r409b_lmc_probe/mix1_pass.out + /root/build/p77_r409b_lmc_probe/mix2_pass.out + /root/build/p77_r409b_lmc_probe/mix_load_events.txt (the as-run mixed-arm gate record)

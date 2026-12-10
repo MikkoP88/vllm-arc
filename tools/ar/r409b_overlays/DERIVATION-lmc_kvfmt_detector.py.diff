@@ -1,0 +1,60 @@
+--- <committed kit>
++++ <r409b overlay>
+@@ -32,11 +32,26 @@
+ _ORIG_DISCOVER = None
+ _ORIG_IS_STATIC = False
+ 
++def _r409_discmark(t, n):
++    """arc r409b probe: R409_DISCOVER -- the guard's incoming pool facts."""
++    try:
++        print(
++            f"[r409disc] GUARD-IN dim={t.dim()} "
++            f"shape={tuple(int(x) for x in t.shape)} "
++            f"strides={tuple(int(x) for x in t.stride())} "
++            f"dtype={t.dtype} contig={bool(t.is_contiguous())} "
++            f"ptr={hex(t.data_ptr())} n={n}",
++            flush=True,
++        )
++    except Exception as e:  # noqa: BLE001
++        print(f"[r409disc] GUARD-IN CAPTURE-FAIL {e!r}", flush=True)
++
+ 
+ def _arc_discover(self, kv_caches, layout_hints):
+     try:
+         if (isinstance(kv_caches, list) and kv_caches and isinstance(kv_caches[0], torch.Tensor)):
+             t = kv_caches[0]
++            _r409_discmark(t, len(kv_caches))  # r409b probe overlay
+             if (t.dim() == 5 and t.is_contiguous() and int(t.shape[0]) >= 16 and int(t.shape[3]) == 2
+                     and int(t.shape[4]) >= 128):
+                 # BS floor is the vLLU block-size minimum (16), not the
+@@ -70,8 +85,28 @@
+     except Exception:  # noqa: BLE001
+         pass
+     if _ORIG_IS_STATIC:
+-        return _ORIG_DISCOVER(kv_caches, layout_hints)
+-    return _ORIG_DISCOVER(self, kv_caches, layout_hints)
++        r409_ret = _ORIG_DISCOVER(kv_caches, layout_hints)
++    else:
++        r409_ret = _ORIG_DISCOVER(self, kv_caches, layout_hints)
++    try:
++        r409_shapes = []
++        for r409_t in r409_ret[1]:
++            if hasattr(r409_t, "shape"):
++                r409_shapes.append(
++                    (
++                        tuple(int(x) for x in r409_t.shape),
++                        tuple(int(x) for x in r409_t.stride()),
++                        bool(r409_t.is_contiguous()),
++                    )
++                )
++        print(
++            f"[r409disc] STOCK fmt={r409_ret[0]} n={len(r409_shapes)} "
++            f"first={r409_shapes[:2]}",
++            flush=True,
++        )
++    except Exception as r409_e:  # noqa: BLE001
++        print(f"[r409disc] STOCK CAPTURE-FAIL {r409_e!r}", flush=True)
++    return r409_ret
+ 
+ 
+ def _install(mod):
