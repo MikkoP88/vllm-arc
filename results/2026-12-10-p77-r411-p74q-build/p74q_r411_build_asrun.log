@@ -1,0 +1,153 @@
+R411_STAGE_OK tarball md5-verified (a28f6d44cd5518432e2a836b830bcae6)
+R411_CONTEXT_OK (2 files extracted, adapter md5 1c4ae5e92f6179db074c93952d89a869 + detector md5 bc109e4751473fc6eae9f2d360fd54dc = the r410 kit; the r389+r390+r393+r396+r398+r400+r402+r405+r407+r410 forms at expected counts -- 216 positive [201 adapter incl. the fall-through count law + 15 detector], the 20 stale forms GONE [16 carried adapter + 4 NEW p74p-era detector])
+=== [r411] building vllm-arc:v0.30.0-b70-p74q FORK_SHA=5b724a4fdef693300955621df4530ac93311d148 BUILT=2026-12-10T19:52:47Z (docker build only -- W14 undisturbed) ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 6.01kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/vllm-arc:v0.30.0-b70-p74p
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74p@sha256:146c37434488642352169ac0a2eb0df448b31a2b9d87443ecc82dd8c2eaf1918
+#5 resolve docker.io/library/vllm-arc:v0.30.0-b70-p74p@sha256:146c37434488642352169ac0a2eb0df448b31a2b9d87443ecc82dd8c2eaf1918 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 312.01kB 0.0s done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/vllm-arc:v0.30.0-b70-p74p@sha256:146c37434488642352169ac0a2eb0df448b31a2b9d87443ecc82dd8c2eaf1918
+#5 DONE 0.8s
+
+#6 [2/4] COPY vllm_gaudi /tmp/p74qst/vllm_gaudi
+#6 DONE 0.0s
+
+#7 [3/4] COPY overlay.md5 p74q_image_assert.py /tmp/p74qst/
+#7 DONE 0.0s
+
+#8 [4/4] RUN set -euxo pipefail;     SP=/opt/venv/lib/python3.12/site-packages;     cp /tmp/p74qst/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py        $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py;     cp /tmp/p74qst/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py        $SP/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py;     find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true;     export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib;     /opt/venv/bin/python /tmp/p74qst/p74q_image_assert.py;     { cat /etc/vllm-arc/IMAGE_MANIFEST;       echo "p74q=P7.7b R410-KIT CANDIDATE -- p74p + the 2-file lmcint kit overlay of the 5b724a4fdef693300955621df4530ac93311d148 content commit (PR #395, the r410 eighth-defect fix): the r409b probe leg located the qwen4 load-served salad's transfer route live -- the raw FlashAttention wrapper pool (301, 1, 1152, 512) uint8, strides (6893568, 512, 512, 1), rejected by BOTH producing branches of _arc_attn_pool_view and returned UNVIEWED at the convicted silent fall-through on every hand-off -> stock NL_X_NB_BS_NH_CS discovery -> a transfer self-consistent over an addressing the engine never reads; every mechanical load instrument green, the served record multilingual salad; the fix, three parts over both kit files: the FA2-pool producing branch (the byte-true view t.unflatten(3, (2, HS)).permute(0, 2, 1, 3, 4) -> (NB, BS, 1, TWO=2, HS), exactly the kernel's own [K then V] slot row per the wheel's own flash_attn.py :1184/:1233/:1454, with the data_ptr identity + stride-triple register proofs, drift refusing LOUDLY) + the fail-loud ValueError refusal for unknown pool classes (replaces the convicted silent return t; refuses at REGISTER, never corrupts at request time) + the detector pair-row guard extension (the old t.is_contiguous() gate replaced by the pair-row stride triple, the BLNHC strided class admitted with the page pitch free, the [r43kvfmt] announce now carrying strided=); construction-proven GREEN (tools/ar/r410_strideproof.py, 17/17 PASS on the EXACT r409b banked geometry, as-run in a transient CPU container); kit: the adapter 5,359 -> 5,431 lines (md5 1c4ae5e9), the detector 85 -> 113 lines (md5 bc109e47). In-image asserts: the 2-file overlay installed byte-identical; the 7 inherited kit md5s; the 236 forms at expected counts + the 20 stale forms PROVEN GONE; the AST census + the r398/r400/r402/r405/r407/r410 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + the itemsize probe + the DETECTOR ROUTE PROOF (the wheel-hook install live). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).";       echo "p74q_fork_sha=5b724a4fdef693300955621df4530ac93311d148";       echo "p74q_built=2026-12-10T19:52:47Z";       echo "p74q_built_by=r411";       echo "p74q_parent=p74p_fork_sha=c95a9744eddb61184c7d3530bd8e1e24491ee8a5";       echo "p74q_grandparent=p74o_fork_sha=6281109abd73a764179be7429bb4136c20d39298";       echo "p74q_greatgrandparent=p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8";     } > /etc/vllm-arc/IMAGE_MANIFEST.p74q;     mv /etc/vllm-arc/IMAGE_MANIFEST.p74q /etc/vllm-arc/IMAGE_MANIFEST;     rm -rf /tmp/p74qst;     tail -8 /etc/vllm-arc/IMAGE_MANIFEST
+#8 0.228 + SP=/opt/venv/lib/python3.12/site-packages
+#8 0.228 + cp /tmp/p74qst/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+#8 0.236 + cp /tmp/p74qst/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py
+#8 0.239 + find /opt/venv/lib/python3.12/site-packages/vllm_gaudi -name __pycache__ -type d -exec rm -rf '{}' +
+#8 0.253 + export LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.253 + LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib
+#8 0.253 + /opt/venv/bin/python /tmp/p74qst/p74q_image_assert.py
+#8 2.505 P74Q_BYTES_OK 2 files installed byte-identical (the r410 lmcint/vllm_v1_adapter.py md5 1c4ae5e92f6179db074c93952d89a869 + lmcint/lmc_kvfmt_detector.py md5 bc109e4751473fc6eae9f2d360fd54dc)
+#8 2.505 P74Q_INHERITED_OK the 7 inherited kit files byte-identical to the r387-proven set (the overlay is 2 files)
+#8 2.505 P74Q_KIT_FORM_OK the converged set lives in the installed kit (236 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end, the r398 mamba pool-view fix end-to-end, the r400 block-outermost stride-law fix end-to-end, the r402 per-layer seed-sizing fix end-to-end, the r405 load-path byte-view fix end-to-end, the r407 load-side seed-expectation fix end-to-end, THE r410 FA2-pool view + fail-loud refusal + detector pair-row guard end-to-end [the 201 adapter forms incl. the fall-through count law + the 15 detector forms]; the 20 stale forms GONE -- 16 carried adapter [3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era + 2 p74n-era + 1 p74o-era] + 4 NEW p74p-era detector)
+#8 2.505 P74Q_AST_OK the connector's 8 methods + the module-level engine builders + the walk isinstance LINE order (['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec']): the wrapper branch FIRST, the MLA-compressed class before every Full/Sliding classification
+#8 2.505 P74Q_R398_ORDER_OK the r398 ordering chains live (the register chain: padded capture -> exact gate -> region loop -> census log -> wiring; the store guard before the load guard; the tuple key before the dedup collapse; the field decls before the walk capture before the register read)
+#8 2.505 P74Q_R400_ORDER_OK the r400 ordering chains live (the exact gate before the r400 law head; the two-pool-classes comment before the pool-pitch derivation before the span assert before the strided append; the strided branch BEFORE the else stride law; the else region bound BEFORE the .view append; the loop closes BEFORE the census log)
+#8 2.505 P74Q_R402_ORDER_OK the r402 ordering chains live (the get_shape law comment before the sum read; the canary before the r31 tolerance guard; the register comment before the measurement before the row derivs before the connector field set before the row block before the census log; the census before the r400 regions code)
+#8 2.505 P74Q_R405_ORDER_OK the r405 ordering chains live (the sixth-defect comment before the byte rows deriv before the byte-view write -- the load-path route cannot silently reorder)
+#8 2.505 P74Q_R407_ORDER_OK the r407 ordering chains live (the assignment head before the seventh-defect comment before the nested getattr before the sum read; the fixed expectation lands BEFORE the guard pair that consumes it -- the sizing term cannot silently move)
+#8 2.505 P74Q_R410_ORDER_OK the r410 ordering chains live per file (the adapter: the r43 branch before the FA2 branch, the comment before the row-even guard before the view before the data_ptr proof, the in-branch refusal before the fail-loud tail refusal before the next method; the detector: the header lane-class line before the function, the comment before the stride read before the triple gate before the bs resolve before the announce -- the strided= tail lands LAST in the branch)
+#8 2.505 P74Q_PYCOMPILE_OK the r410 kit + the whole lmcint tree + the inherited patch files
+#8 2.505 P74Q_ITEMSIZE_OK the dtype itemsize INT attribute probe-proven on THIS image (uint8=1 bfloat16=2 float16=2 float32=4 fp8_e4m3fn=1 fp8_e5m2=1, none callable)
+#8 2.505 INFO 12-10 19:52:51 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+#8 2.505 INFO 12-10 19:52:51 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+#8 2.505 INFO 12-10 19:52:51 [__init__.py:54] - hpu -> vllm_gaudi:register
+#8 2.505 INFO 12-10 19:52:51 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+#8 2.727 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 2.727   return _enum_zes_device_infos(visible_mask)
+#8 2.813 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+#8 2.813   count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+#8 8.620 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 8.620   return _enum_zes_device_infos(visible_mask)
+#8 10.87 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 10.87   return _enum_zes_device_infos(visible_mask)
+#8 10.88 INFO 12-10 19:52:59 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+#8 10.88 INFO 12-10 19:52:59 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+#8 11.42 WARNING 12-10 19:53:00 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+#8 13.30 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 13.30   return _enum_zes_device_infos(visible_mask)
+#8 13.30 [32;20m[2026-12-10 19:53:02,149] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+#8 13.51 [32;20m[2026-12-10 19:53:02,361] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.54 [32;20m[2026-12-10 19:53:02,385] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.54 [32;20m[2026-12-10 19:53:02,386] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.54 [32;20m[2026-12-10 19:53:02,389] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.54 [32;20m[2026-12-10 19:53:02,390] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.54 [32;20m[2026-12-10 19:53:02,392] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.55 [32;20m[2026-12-10 19:53:02,400] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.55 [32;20m[2026-12-10 19:53:02,401] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.56 [32;20m[2026-12-10 19:53:02,407] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-10 19:53:02,415] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-10 19:53:02,417] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-10 19:53:02,419] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-10 19:53:02,420] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-10 19:53:02,421] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.57 [32;20m[2026-12-10 19:53:02,425] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.58 [32;20m[2026-12-10 19:53:02,427] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.58 [32;20m[2026-12-10 19:53:02,428] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-10 19:53:02,442] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.59 [32;20m[2026-12-10 19:53:02,445] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+#8 13.62 P74Q_REGISTRATION_OK 4 lazy paths live in ModelRegistry
+#8 13.62 P74Q_ADAPTER_OK qwen4_moe registered
+#8 13.62 [utils@lmcint] src-override OK (pid=11)
+#8 13.62 [vllm_v1_adapter@lmcint] src-override OK (pid=11)
+#8 13.62 [lmcache_integration@lmcint] src-override OK (pid=11)
+#8 13.63 /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+#8 13.63   return _enum_zes_device_infos(visible_mask)
+#8 13.63 P74Q_IMPORT_OK the r410 kit imports through the ENGINE path (src-override finder first, the lmcint sources swapped in -- QSAIdxPageConnector + _init_qsa_idx_engine + _init_lmcache_engine + _arc_attn_pool_view live)
+#8 13.63 INFO 12-10 19:53:02 [platform.py:431] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK (already imported)
+#8 13.63 INFO 12-10 19:53:02 [platform.py:431] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK (already imported)
+#8 13.63 INFO 12-10 19:53:02 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+#8 13.63 INFO 12-10 19:53:02 [platform.py:431] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK (already imported)
+#8 13.63 INFO 12-10 19:53:02 [platform.py:431] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK (already imported)
+#8 13.63 INFO 12-10 19:53:02 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.config.cache', 'vllm.v1.attention.backends.registry']
+#8 13.63 INFO 12-10 19:53:02 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+#8 13.63 WARNING 12-10 19:53:02 [platform.py:289] ArcXpuPlatform: vllm.config.cache imported before platform install — MX kv dtypes admitted via CacheConfig validation alias (boot path uses the true Literal source transform).
+#8 13.64 P74Q_DETECTOR_OK the r410 detector override installs through the ENGINE-path wheel hook (VLLM_Detector.discover -> _arc_discover, the strided= announce live in its source, the p74p-era contiguity gate GONE)
+#8 13.64 P74Q_IDXDTYPE_OK the r372 resolver still resolves (unset -> bfloat16/auto; fp8 -> float8_e4m3fn)
+#8 13.64 P74Q_IMAGE_ASSERTS_OK
+#8 16.09 + cat /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.09 + echo 'p74q=P7.7b R410-KIT CANDIDATE -- p74p + the 2-file lmcint kit overlay of the 5b724a4fdef693300955621df4530ac93311d148 content commit (PR #395, the r410 eighth-defect fix): the r409b probe leg located the qwen4 load-served salad'\''s transfer route live -- the raw FlashAttention wrapper pool (301, 1, 1152, 512) uint8, strides (6893568, 512, 512, 1), rejected by BOTH producing branches of _arc_attn_pool_view and returned UNVIEWED at the convicted silent fall-through on every hand-off -> stock NL_X_NB_BS_NH_CS discovery -> a transfer self-consistent over an addressing the engine never reads; every mechanical load instrument green, the served record multilingual salad; the fix, three parts over both kit files: the FA2-pool producing branch (the byte-true view t.unflatten(3, (2, HS)).permute(0, 2, 1, 3, 4) -> (NB, BS, 1, TWO=2, HS), exactly the kernel'\''s own [K then V] slot row per the wheel'\''s own flash_attn.py :1184/:1233/:1454, with the data_ptr identity + stride-triple register proofs, drift refusing LOUDLY) + the fail-loud ValueError refusal for unknown pool classes (replaces the convicted silent return t; refuses at REGISTER, never corrupts at request time) + the detector pair-row guard extension (the old t.is_contiguous() gate replaced by the pair-row stride triple, the BLNHC strided class admitted with the page pitch free, the [r43kvfmt] announce now carrying strided=); construction-proven GREEN (tools/ar/r410_strideproof.py, 17/17 PASS on the EXACT r409b banked geometry, as-run in a transient CPU container); kit: the adapter 5,359 -> 5,431 lines (md5 1c4ae5e9), the detector 85 -> 113 lines (md5 bc109e47). In-image asserts: the 2-file overlay installed byte-identical; the 7 inherited kit md5s; the 236 forms at expected counts + the 20 stale forms PROVEN GONE; the AST census + the r398/r400/r402/r405/r407/r410 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + the itemsize probe + the DETECTOR ROUTE PROOF (the wheel-hook install live). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).'
+#8 16.09 + echo p74q_fork_sha=5b724a4fdef693300955621df4530ac93311d148
+#8 16.09 + echo p74q_built=2026-12-10T19:52:47Z
+#8 16.09 + echo p74q_built_by=r411
+#8 16.09 + echo p74q_parent=p74p_fork_sha=c95a9744eddb61184c7d3530bd8e1e24491ee8a5
+#8 16.09 + echo p74q_grandparent=p74o_fork_sha=6281109abd73a764179be7429bb4136c20d39298
+#8 16.09 + echo p74q_greatgrandparent=p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8
+#8 16.09 + mv /etc/vllm-arc/IMAGE_MANIFEST.p74q /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.09 + rm -rf /tmp/p74qst
+#8 16.10 + tail -8 /etc/vllm-arc/IMAGE_MANIFEST
+#8 16.10 p74p_greatgrandparent=p74m_fork_sha=9f64442479d0bea3efdcfd8b4abb4f010683e9fd
+#8 16.10 p74q=P7.7b R410-KIT CANDIDATE -- p74p + the 2-file lmcint kit overlay of the 5b724a4fdef693300955621df4530ac93311d148 content commit (PR #395, the r410 eighth-defect fix): the r409b probe leg located the qwen4 load-served salad's transfer route live -- the raw FlashAttention wrapper pool (301, 1, 1152, 512) uint8, strides (6893568, 512, 512, 1), rejected by BOTH producing branches of _arc_attn_pool_view and returned UNVIEWED at the convicted silent fall-through on every hand-off -> stock NL_X_NB_BS_NH_CS discovery -> a transfer self-consistent over an addressing the engine never reads; every mechanical load instrument green, the served record multilingual salad; the fix, three parts over both kit files: the FA2-pool producing branch (the byte-true view t.unflatten(3, (2, HS)).permute(0, 2, 1, 3, 4) -> (NB, BS, 1, TWO=2, HS), exactly the kernel's own [K then V] slot row per the wheel's own flash_attn.py :1184/:1233/:1454, with the data_ptr identity + stride-triple register proofs, drift refusing LOUDLY) + the fail-loud ValueError refusal for unknown pool classes (replaces the convicted silent return t; refuses at REGISTER, never corrupts at request time) + the detector pair-row guard extension (the old t.is_contiguous() gate replaced by the pair-row stride triple, the BLNHC strided class admitted with the page pitch free, the [r43kvfmt] announce now carrying strided=); construction-proven GREEN (tools/ar/r410_strideproof.py, 17/17 PASS on the EXACT r409b banked geometry, as-run in a transient CPU container); kit: the adapter 5,359 -> 5,431 lines (md5 1c4ae5e9), the detector 85 -> 113 lines (md5 bc109e47). In-image asserts: the 2-file overlay installed byte-identical; the 7 inherited kit md5s; the 236 forms at expected counts + the 20 stale forms PROVEN GONE; the AST census + the r398/r400/r402/r405/r407/r410 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + the itemsize probe + the DETECTOR ROUTE PROOF (the wheel-hook install live). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).
+#8 16.10 p74q_fork_sha=5b724a4fdef693300955621df4530ac93311d148
+#8 16.10 p74q_built=2026-12-10T19:52:47Z
+#8 16.10 p74q_built_by=r411
+#8 16.10 p74q_parent=p74p_fork_sha=c95a9744eddb61184c7d3530bd8e1e24491ee8a5
+#8 16.10 p74q_grandparent=p74o_fork_sha=6281109abd73a764179be7429bb4136c20d39298
+#8 16.10 p74q_greatgrandparent=p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8
+#8 DONE 16.2s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:43d9d76813da05833a963469ed2fabf643300295ee11098c7ce919425dda91ef 0.0s done
+#9 exporting config sha256:7341b878af14778b76c8aa059b9e5a406a561de47213c4658b8b2ac187ecbb28 done
+#9 exporting attestation manifest sha256:d6a887c6e2a87f15b41c23d4f1ae0ef00e345d3e030210b73d8aa4f391e41882 done
+#9 exporting manifest list sha256:04591bcea3d13f2f723cc51af970640f81e0a8e8681b420b270b40327841da95 done
+#9 naming to docker.io/library/vllm-arc:v0.30.0-b70-p74q done
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74q
+#9 unpacking to docker.io/library/vllm-arc:v0.30.0-b70-p74q 0.3s done
+#9 DONE 0.7s
+R411_P74Q_BUILT 2026-12-10T19:53:06Z
+p74q=P7.7b R410-KIT CANDIDATE -- p74p + the 2-file lmcint kit overlay of the 5b724a4fdef693300955621df4530ac93311d148 content commit (PR #395, the r410 eighth-defect fix): the r409b probe leg located the qwen4 load-served salad's transfer route live -- the raw FlashAttention wrapper pool (301, 1, 1152, 512) uint8, strides (6893568, 512, 512, 1), rejected by BOTH producing branches of _arc_attn_pool_view and returned UNVIEWED at the convicted silent fall-through on every hand-off -> stock NL_X_NB_BS_NH_CS discovery -> a transfer self-consistent over an addressing the engine never reads; every mechanical load instrument green, the served record multilingual salad; the fix, three parts over both kit files: the FA2-pool producing branch (the byte-true view t.unflatten(3, (2, HS)).permute(0, 2, 1, 3, 4) -> (NB, BS, 1, TWO=2, HS), exactly the kernel's own [K then V] slot row per the wheel's own flash_attn.py :1184/:1233/:1454, with the data_ptr identity + stride-triple register proofs, drift refusing LOUDLY) + the fail-loud ValueError refusal for unknown pool classes (replaces the convicted silent return t; refuses at REGISTER, never corrupts at request time) + the detector pair-row guard extension (the old t.is_contiguous() gate replaced by the pair-row stride triple, the BLNHC strided class admitted with the page pitch free, the [r43kvfmt] announce now carrying strided=); construction-proven GREEN (tools/ar/r410_strideproof.py, 17/17 PASS on the EXACT r409b banked geometry, as-run in a transient CPU container); kit: the adapter 5,359 -> 5,431 lines (md5 1c4ae5e9), the detector 85 -> 113 lines (md5 bc109e47). In-image asserts: the 2-file overlay installed byte-identical; the 7 inherited kit md5s; the 236 forms at expected counts + the 20 stale forms PROVEN GONE; the AST census + the r398/r400/r402/r405/r407/r410 ordering laws; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + the itemsize probe + the DETECTOR ROUTE PROOF (the wheel-hook install live). Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).
+p74q_fork_sha=5b724a4fdef693300955621df4530ac93311d148
+p74q_built=2026-12-10T19:52:47Z
+p74q_built_by=r411
+p74q_parent=p74p_fork_sha=c95a9744eddb61184c7d3530bd8e1e24491ee8a5
+p74q_grandparent=p74o_fork_sha=6281109abd73a764179be7429bb4136c20d39298
+p74q_greatgrandparent=p74n_fork_sha=9e0cbbe10dbe9c635cfd5b861c141529a06671e8
+R411_IMAGE_OK vllm-arc:v0.30.0-b70-p74q p74q_fork_sha=5b724a4fdef693300955621df4530ac93311d148 (2 files verified installed, adapter md5 1c4ae5e92f6179db074c93952d89a869 + detector md5 bc109e4751473fc6eae9f2d360fd54dc: the r389 walk + the r390 third class + the r393 itemsize law + the r396 per-attention-group engines end-to-end + the r398 mamba pool-view fix + the r400 block-outermost stride-law fix + the r402 per-layer seed-sizing fix + the r405 load-path byte-view fix + the r407 load-side seed-expectation fix + THE r410 FA2-pool view + fail-loud refusal + detector pair-row guard, the 20 stale forms GONE, the 7 inherited kit files byte-identical, the r398/r400/r402/r405/r407/r410 ordering laws + the itemsize probe + the DETECTOR ROUTE PROOF green on this image)
+R411_DONE 2026-12-10T19:53:09Z -- P7.7b r410-kit candidate cut; NEXT: the r394g qwen4 re-leg on THIS image (a separate leg -- the churn cell [pass 1 store -> CHURN until native-GPU-prefix eviction -> pass 2 local hit 0, external full, THE LOAD FIRES] + the score-level identity contract [pass-2 compared against pass-1's OWN content class with the known-answer check as secondary evidence, per the r409b greedy-divergence finding] + the [r43kvfmt] strided=True + [r43xfer] presence gates + the FM2/FM3 store/load byte-fidelity probe at the shadow seam [the wrap installed AFTER the wheel hook] + the LMC-off control cell per the 2026-12-10 compare-test law) on the champion env posture unchanged (the r370-established fp8 main-KV + the r372-established fp8 idx + the PLE 15 GiB tier + mamba align + the r386 graph posture), then the per-lane LMC matrix (the MX menu -- the r405+r407 fixes dtype-general so every lane inherits them), then the dense qwen3.8 churn-cell load proof (the zero-ring expectation), then the NEW gemma LMC leg (the excluded-layer register census + the gemma skin law), then the multimodal + compile-lane rungs, P7.8 the faces battery, P7.8b the professionalization sweep, P7.9 cert (the WIDENED all-models precondition), P7.10 the docs-currency final phase (the LAST phase)
