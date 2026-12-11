@@ -1,0 +1,13 @@
+PROBE_HTTP_OK
+PROBE_TEXT_LEN 0
+PROBE_TOKENS 64 finish length
+PROBE_TEXT ''
+PROBE_REASONING_LEN 0
+PROBE_REASONING None
+RAW_p1_TOKENS 64 finish length
+RAW_p1_TEXT ' Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is'
+RAW_p2_TOKENS 64 finish length
+RAW_p2_TEXT ' # Base cases\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        # Recursive case\n        return fibonacci(n - 1) + fibonacci(n - 2)\n\n# Example usage\nn = 10'
+RAW_p3_TOKENS 64 finish length
+RAW_p3_TEXT '\n\nTo calculate the product of 17 and 23, you can break the multiplication down into simpler steps:\n\n1.  Multiply 17 by 20:\n    $$17 \\times 20 = 340$$\n2.  Multiply 17 by 3'
+R417_PROBE_DONE

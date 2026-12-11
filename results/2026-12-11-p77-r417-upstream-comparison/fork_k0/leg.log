@@ -1,0 +1,23 @@
+c9baaced5380f22a0916c1525b881592  /root/build/r417_fork_k0/arc_pybench.py
+542a12bdb26ba3097ddecad464d986c9  /root/build/r417_fork_k0/bench_run7n.py
+a0bd004cf0be98a9b190ba9b4c38d3d8  /root/build/r417_fork_k0/r417_probe.py
+[r417k] 16:19:06Z serve_arc_b70.sh md5=c02fa7a2ea0b999eb6c74b3316e53ecc
+[r417k] 16:19:38Z radiance-test stopped for the control window
+[r417k] 16:19:41Z serve_arc_b70.sh rc=0
+[r417k] 16:29:07Z health wait done HEALTH=1 after 569s
+[r417k] 16:29:21Z pybench cell k1k-c1 start
+[r417k] 16:29:44Z pybench cell k1k-c4 start
+[r417k] 16:29:59Z pybench cell k1k-c8 start
+[r417k] 16:30:14Z pybench cell k8k-c1 start
+[r417k] 16:30:40Z pybench cell k8k-c4 start
+[r417k] 16:30:55Z pybench cell k32k-c1 start
+[r417k] 16:31:25Z pybench cell k32k-c4 start
+[r417k] 16:32:08Z BOOT_EVIDENCE pat='GPU KV cache size' count=0
+[r417k] 16:32:08Z BOOT_EVIDENCE pat='Graph capturing finished' count=2
+[r417k] 16:32:08Z BOOT_EVIDENCE pat='Using' count=23
+[r417k] 16:32:08Z BOOT_EVIDENCE pat='kv_cache_dtype' count=2
+[r417k] 16:32:08Z BOOT_EVIDENCE pat='speculative' count=1
+[r417k] 16:32:08Z BOOT_EVIDENCE pat='accept' count=1
+[r417k] 16:32:08Z BOOT_EVIDENCE pat='LMCache' count=229
+[r417k] 16:32:08Z BOOT_EVIDENCE pat='torch.compile' count=0
+[r417k] 16:32:32Z fork control container down
