@@ -1,0 +1,2 @@
+pool_c=316888 tokens (the probe boot's own pool read)
+churn_target=pool*5/4=396110 tokens (the LRU eviction margin, cell C's own read)

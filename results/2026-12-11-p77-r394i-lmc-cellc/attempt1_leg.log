@@ -1,0 +1,23 @@
+R394I_LMC_BEGIN 2026-12-11T20:26:32Z image=vllm-arc:v0.30.0-b70-p74r cellC=/models/qwen4-35b-a3b-fp8+ARC_SPEC=3+ARC_SPEC_INDEX_SHARE=1+IEXP_W13B=1+ARC_GRAPH=1+ARC_LMC=1+ARC_PD_LMCDIAG_DET(the-r416-SEAT-FIXED-probe:instance-attr-wrap) kv=fp8_e4m3 idx=fp8 bank=/root/build/p77_r394i_lmc_cellc (the r394i CELL-C RE-LEG: THE LIVE STORE/LOAD BYTE-FIDELITY VERDICT -- cells A/B NOT re-run: their verdicts are banked on THIS image at r394h [cell B fully green; cell A's p2-SALAD/EXTHR-window/MIX1 classes honestly open]; this leg's deliverable = the FM2/FM3 captures at the FIXED seat + the fix-chain presence gates re-homed to the probe cell's own log; the honest expected shape: the churn-cell score gate RE-FIRES the KNOWN-OPEN p2-SALAD consumer class [the probe adds capture never behavior -- the class cannot move here; its captures steer the NEXT hunt], every OTHER gate green)
+kernel_mark=545416
+R394I_MANIFEST_OK (p74r @ 166e69b8f10557c14e3796fff67d6f8352dff0e8, the r413 build, p74q parent, p74p grandparent, p74o great-grandparent; the lane's installed-byte dependencies re-proven: the r383 trio + THE W13B ARM SET + THE LMC KIT SET [the r410 adapter 1c4ae5e92f6179db074c93952d89a869 + the r412 detector ed68d3793e481417bd5cfd8977b88169 + the HMA connector 8348b5bbf3d1ea1d318594d2e7740ccf])
+R394I_SERVESCRIPT_OK (c02fa7a2ea0b999eb6c74b3316e53ecc the rig's r386 build + the r383 backup restorable @ 3039353f870d7912c489d1ee00357833 -- ZERO serve delta this leg: the LMC block is the base script's own ARC_LMC-gated model-agnostic path)
+R394I_NLAYERS_OK (text_config.num_hidden_layers=40, host python3)
+R394I_MTPCFG_OK (the mtp layer count=1 -- the 1-layer draft)
+R394I_FACOUNT_OK (the staged config's own layer_types: full_attention=10 -> the register census expects 10 attn tensors)
+R394I_PLESTORE_OK (/pleoffload_q4a3b: int6 15360344064 B + scales 1280028672 B)
+R394I_OVERLAY_OK (the probe kit in place: detector eb7a54157215e5c90bc9b72cd5237bbe -- container-layer bind over the installed detector path, the image bytes untouched)
+radiance-test
+R394I_W14_STOPPED 20:26:55Z
+R394I_CELLC_BEGIN (the FM2/FM3 byte-fidelity probe boot: the cell-A posture + ARC_LMC=1 + the probe overlay via ARC_PD_LMCDIAG_DET; the image untouched, the bind over the installed detector path)
+R394I_C_BOOT_OK (cell C health-200 -- the probe overlay mounted: the detector bind over the installed kit path, the image bytes untouched) 20:40:40Z
+R394I_C_IDENTITY_OK
+pool_c=316888 tokens (the probe boot's own pool read)
+churn_target=pool*5/4=396110 tokens (the LRU eviction margin, cell C's own read)
+/root/build/r394i_lmc_cellc_p74r.sh: line 1213: CHURN_CUM: unbound variable
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_SERVE_LAUNCHED 2026-12-11T20:40:51Z log=/root/build/logs/w14_restore_20261211_204045/w14_serve_only.out
+W14_HEALTH_OK 2026-12-11T20:45:11Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261211_204045
+W14_RESTORE rc=0 2026-12-11T20:45:18Z log=/root/build/p77_r394i_lmc_cellc/w14_restore.log
