@@ -29,6 +29,20 @@
 # byte-true per token (two*HS + hs), one slot per token. All other formats
 # pass through to the original implementation unchanged.
 #
+# arc r418 (2026-12-12): the tenth defect -- the PTRS-FORM STRIDE LOSS. The
+# advanced indexing above is stride-true only for the view it INDEXES, and
+# the stock XPU connector never hands the list of kit views: it fills a
+# uint64 pointer tensor at register time (xpu_connectors.py:130) and passes
+# THAT, so the live form is always ptrs. The old else-branch rebuilt each
+# layer through _tensor_from_ptr, whose e01 form is the C-contiguous stride
+# product -- page pitch BS*TWO*HS (589,824) over a BLNHC pool whose page
+# pitch is the FA2 wrapper group's full 11-layer pitch (6,893,568). Every
+# page but page 0 of every store and every load then addressed foreign rows
+# (layer l, page p -> the C-contiguous layer l+p), self-consistent through
+# that same view, invisible to the engine. The detector (the one seat that
+# still sees the certified tensors) now publishes the stride-true page views
+# keyed by data pointer; the ptrs branch consumes them here.
+#
 # Source-override kit file (p41b exec_module pattern); the installed
 # lmcache tree is never edited.
 
@@ -37,13 +51,58 @@ from __future__ import annotations
 import torch
 
 # First Party
+import lmcache.lmcache_native as lmcache_native
 from lmcache.lmcache_native import EngineKVFormat, TransferDirection
 
 _TWO_HS = int(EngineKVFormat.NL_X_NB_BS_NH_TWO_HS)
 _H2D = int(TransferDirection.H2D)
 
 _ORIG = None
+_TENSOR_FROM_PTR = None
 _ANNOUNCED = False
+_UNREGISTERED_WARNED = False
+
+# arc r418: the registry attribute on lmcache_native -- the ONE object this
+# file and the detector kit file both import (two separate namespaces under
+# the p41b exec_module pattern, neither importing the other).
+_REG_ATTR = "_arc_pool_page_views"
+
+
+def _arc_pool_registry():
+    reg = getattr(lmcache_native, _REG_ATTR, None)
+    if reg is None:
+        reg = {}
+        setattr(lmcache_native, _REG_ATTR, reg)
+    return reg
+
+
+def _arc_page_view(ptr, layer_shape, dtype, device):
+    """The stride-true page view for a raw per-layer pointer: the view the
+    detector certified at register time when the pointer is registered;
+    the C-contiguous _tensor_from_ptr reconstruction otherwise -- that
+    fallback is byte-true ONLY on a per-layer-contiguous pool, so it
+    announces itself once, loudly: no caller regresses to a silent wrong
+    transfer."""
+    global _UNREGISTERED_WARNED
+    page = _arc_pool_registry().get(ptr)
+    if page is None:
+        if not _UNREGISTERED_WARNED:
+            _UNREGISTERED_WARNED = True
+            print(
+                "[r43xfer] UNREGISTERED pool ptr -- C-contiguous fallback "
+                "(the pool never reached arc discover; byte-true only on a "
+                "per-layer-contiguous pool)",
+                flush=True,
+            )
+        return _TENSOR_FROM_PTR(ptr, layer_shape, dtype, device)
+    if tuple(page.shape) != tuple(layer_shape):
+        raise ValueError(
+            "arc r418: the registered page view "
+            f"{tuple(page.shape)} disagrees with the connector's geometry "
+            f"{tuple(layer_shape)} (page_buffer_size // block_size) -- "
+            "refusing the transfer"
+        )
+    return page
 
 
 def _arc_multi_layer_kv_transfer(
@@ -114,7 +173,9 @@ def _arc_multi_layer_kv_transfer(
                 paged = paged.reshape(layer_shape)
         else:
             ptr = int(key_value_ptrs[layer_id].item())
-            paged = _TENSOR_FROM_PTR(ptr, layer_shape, key_value.dtype, paged_memory_device)
+            # arc r418: the registered stride-true view, never the
+            # stride-blind C-contiguous reconstruction of a strided pool.
+            paged = _arc_page_view(ptr, layer_shape, key_value.dtype, paged_memory_device)
         if h2d:
             src = key_value[:, layer_id, valid_mask_kv, :].transpose(0, 1)
             paged[block_indices, block_offsets, :, :] = src.to(paged_memory_device, non_blocking=False)

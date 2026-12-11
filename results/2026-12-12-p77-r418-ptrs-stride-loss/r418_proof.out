@@ -1,0 +1,209 @@
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+[32;20m[2026-12-11 22:42:47,786] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+[r418proof] torch 2.13.0+xpu geometry NB=301 BS=1152 HS=256 L=11 pitch=6893568 layer_span=589824 slots=64 page0_slots=5
+INFO 12-11 22:42:47 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-11 22:42:47 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-11 22:42:47 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-11 22:42:47 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-11 22:42:50 [platform.py:431] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK (already imported)
+INFO 12-11 22:42:50 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-11 22:42:50 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-11 22:42:50 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+[r418proof] PASS (1) the shadow installs through the wheel hook (qualname=_arc_multi_layer_kv_transfer)
+INFO 12-11 22:42:50 [platform.py:385] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK
+[r418proof] PASS (0a) the image's installed kit is the PRE-FIX r412 pair (md5 {'lmc_kvfmt_detector.py': 'ed68d3793e481417bd5cfd8977b88169', 'lmc_twohs_transfer.py': '51c89c6374d3e47d1fa37e1a73f63f7d'})
+[r418proof] PASS (0b) the installed shadow's ptrs branch is the bare _TENSOR_FROM_PTR call (the stride-blind reconstruction)
+[r418proof] (0b) installed shadow source md5=19bd9a5a68a20ecdec4b36223dcbb96b live-globals _ORIG=multi_layer_kv_transfer _TENSOR_FROM_PTR=_tensor_from_ptr
+[r418proof] PASS (0c) the installed XpuDeviceOps carries the e01 tensor_from_ptr
+[r418proof] (0c) e01 XpuDeviceOps.tensor_from_ptr source md5=4c796e3410706563b9ffb2def0785162
+        def tensor_from_ptr(
+            self,
+            ptr: int,
+            shape: tuple[int, ...],
+            dtype: "torch.dtype",
+            device: "torch.device",
+        ) -> "torch.Tensor":
+            """Non-owning XPU (SYCL USM) tensor view from a raw device pointer.
+    
+            llm-scaler arc (e01 port): torch._C._construct_storage_from_data_pointer
+            takes a signed 64-bit pointer; XPU USM device addresses arrive as
+            unsigned values that can exceed 2**63, so wrap them into the signed
+            range first. Aliasing verified on B70: writes through the returned
+            tensor land in the original allocation.
+            """
+            if ptr == 0:
+                raise ValueError("Pointer must be non-zero")
+            total_bytes = dtype.itemsize
+            for dim in shape:
+                total_bytes *= int(dim)
+            signed_ptr = ptr if ptr < 2**63 else ptr - 2**64
+            try:
+                storage = torch._C._construct_storage_from_data_pointer(
+                    signed_ptr,
+                    device,
+                    total_bytes,
+                )
+                tensor = torch.empty(0, dtype=dtype, device=storage.device)
+                strides = [1] * len(shape)
+                for index in range(len(shape) - 2, -1, -1):
+                    strides[index] = strides[index + 1] * int(shape[index + 1])
+                tensor.set_(storage, 0, shape, tuple(strides))
+                return tensor
+            except Exception as exc:
+                raise RuntimeError(
+                    "TorchXPU failed to construct a non-owning tensor from a "
+                    "device pointer"
+                ) from exc
+[r418proof] PASS (0d) the stock XPU register keeps only the ADDRESSES (the uint64 pointer fill at xpu_connectors.py:130)
+[r418proof] PASS (0e) stock to_gpu AND from_gpu hand the POINTER TENSOR to the op -- the connector's on-device uint64 copy, 9 positional args, never a stride (offline twin: the same uint64 on cpu)
+    ---- stock xpu_connectors.py _initialize_pointers ----
+        def _initialize_pointers(self, kv_caches: List[torch.Tensor]) -> torch.Tensor:
+            self.device = kv_caches[0].device
+            assert self.device.type == "xpu", "The device should be XPU."
+            idx = self.device.index
+            if idx in self.kv_cache_pointers_on_gpu:
+                return self.kv_cache_pointers_on_gpu[idx]
+            self.kv_cache_pointers.numpy()[:] = [t.data_ptr() for t in kv_caches]
+            self.kv_cache_pointers_on_gpu[idx] = torch.empty(
+                self.num_layers, dtype=torch.uint64, device=self.device
+            )
+            self.kv_cache_pointers_on_gpu[idx].copy_(self.kv_cache_pointers)
+    
+            self.engine_kv_format, kv_caches = normalize_kv_and_discover_format(
+                kv_caches, EngineType.VLLM
+            )
+            self.num_blocks = get_num_blocks(kv_caches, self.engine_kv_format)
+            self.block_size = get_block_size(kv_caches, self.engine_kv_format)
+            self.page_buffer_size = self.num_blocks * self.block_size
+    
+            return self.kv_cache_pointers_on_gpu[idx]
+    ---- stock xpu_connectors.py to_gpu call site ----
+            skip_prefix_n_tokens = min(end - start, max(0, vllm_cached - start))
+    
+            device_ops.multi_layer_kv_transfer(
+                memory_obj.tensor,
+                kv_cache_pointers,
+                slot_mapping[start:end],
+                self.device,
+                self.page_buffer_size,
+                lmcache_native.TransferDirection.H2D,
+                self.engine_kv_format,
+                self.block_size,
+                skip_prefix_n_tokens,
+            )
+    ---- stock xpu_connectors.py from_gpu call site ----
+            with torch.xpu.stream(self.store_stream):
+                if self.gpu_buffer is None or end - start != self.gpu_buffer.shape[2]:
+                    device_ops.multi_layer_kv_transfer(
+                        memory_obj.tensor,
+                        kv_cache_pointers,
+                        slot_mapping[start:end],
+                        self.kvcaches[0].device,
+                        self.page_buffer_size,
+                        lmcache_native.TransferDirection.D2H,
+                        self.engine_kv_format,
+                        self.block_size,
+                    )
+                else:
+                    # kvcaches -> gpu_buffer -> memobj
+                    assert self.gpu_buffer.device == self.kvcaches[0].device
+    ---- stock xpu_connectors.py from_gpu call site ----
+                    assert self.gpu_buffer.device == self.kvcaches[0].device
+                    tmp_gpu_buffer = self.gpu_buffer[:, :, : end - start, :]
+                    device_ops.multi_layer_kv_transfer(
+                        tmp_gpu_buffer,
+                        kv_cache_pointers,
+                        slot_mapping[start:end],
+                        self.kvcaches[0].device,
+                        self.page_buffer_size,
+                        lmcache_native.TransferDirection.D2H,
+                        self.engine_kv_format,
+                        self.block_size,
+                    )
+                    memory_obj.tensor.copy_(tmp_gpu_buffer, non_blocking=True)
+    
+            if not memory_obj.tensor.is_xpu:
+[r418proof] PASS CP0a the 11 per-layer views alias ONE backing at bases L*LAYER_SPAN (the r410 banked form; page pitch 6,893,568)
+[r418proof] PASS CP0b the sampled rows read the per-element pattern law (the algebra gate every later comparison rides)
+[r418proof] CP0 ground-truth backing md5=d5081a9dc49ea0ee86108a77f5b9682b samples=36
+[r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=301 BS=1152 TWO=2 HS=256 strided=True form=dim1rec)
+[32;20m[2026-12-11 22:42:57,247] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+[33;20m[2026-12-11 22:42:57,248] LMCache WARNING:[0m NL_X_NB_BS_NH_TWO_HS_Spec.__init__ is deprecated: NL_X_NB_BS_NH_TWO_HS is superseded by NL_X_NB_BS_NH_CS (raw 4-D content-size layout) [3m(utils.py:764:lmcache.utils)[0m
+[r418proof] PASS (2a) the REAL stock register path rediscovers TWO_HS at NB=301 BS=1152 (page_buffer_size the token-unit law)
+[r418proof] PASS (2b) the register hands the op a uint64 POINTER TENSOR -- not the list (the live form: r394i form=ptrs 22/22)
+[r418proof] PASS (0f) the e01 from-ptr view carries the C-contiguous pitch 589824 while the true page view carries 6893568 (same base address, same shape)
+[r418proof] PASS (0g) the offline stand-in is ON the live _tensor_from_ptr route (the e01 method executed)
+[r418proof] PASS (0h) the STOCK CPU device's tensor_from_ptr yields the SAME contiguous strides (the conviction rides on no stand-in)
+[r418proof] (0f) the address table (layer 0, token 0) -- byte offset from the pool base:
+    block   0: from-ptr view            0 | true page view            0 | SAME
+    block   1: from-ptr view      589,824 | true page view    6,893,568 | DIFFERENT
+    block   2: from-ptr view    1,179,648 | true page view   13,787,136 | DIFFERENT
+    block 150: from-ptr view   88,473,600 | true page view 1,034,035,200 | DIFFERENT
+    block 300: from-ptr view  176,947,200 | true page view 2,068,070,400 | DIFFERENT
+[r43xfer] TWO_HS interleaved branch live: NB=301 BS=1152 L=11 H=256 nslots=64 dir=D2H
+[r418proof] PASS CP1 the LIST-form D2H is byte-true (the r414 result reproduced on the connector's own recovered views)
+[r418proof] CP1 list-form bundle md5=5eefa90ce45ce0402912ce021fafbb27
+[r418proof]   (layer 0, block 150, token 0) -> the stored bytes are super-page 12, layer 9, token row 864
+[r418proof]   (layer 1, block 150, token 0) -> the stored bytes are super-page 12, layer 10, token row 864
+[r418proof]   (layer 2, block 150, token 0) -> the stored bytes are super-page 13, layer 0, token row 72
+[r418proof]   (layer 3, block 150, token 0) -> the stored bytes are super-page 13, layer 1, token row 72
+[r418proof] CP2 ptrs-form D2H: rows=704 true=55 self_addressed=55 coincidental=0 classes={'self': 55, 'same super-page, foreign KV row': 1, 'foreign super-page (KV)': 613, 'non-KV rows': 35} bundle md5=184ed3ab75ee15ddf9148bacbb75c952
+[r418proof] PASS CP2a the ptrs-form D2H bundle equals the from-ptr law's prediction BYTE FOR BYTE (every stored row = the C-contiguous (l + p) read)
+[r418proof] PASS CP2b the engine's true rows come back ONLY where the law self-addresses (page 0) -- every block >= 1 row is foreign
+[r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=301 BS=1152 TWO=2 HS=256 strided=True form=dim1rec)
+[32;20m[2026-12-11 22:43:01,980] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+[r418proof] PASS (2c) the receiving pool rediscovers identically
+[r418proof] CP3 ptrs-form H2D: page-0 rows restored=55/55; block>=1 rows restored=0 still-residue=649 of 649; foreign rows written=549 (non-KV 27, plan-block pages 134, other pages 388)
+[r418proof]   e.g. the load of (layer 10, block 1, token 0) landed at super-page/segment/row (0, 11, 0) -- the super-page's non-KV rows
+[r418proof] PASS CP3a the ptrs-form load transforms the WHOLE 2,074,558,464-byte backing exactly as the from-ptr law predicts (byte for byte)
+[r418proof] PASS CP3b the engine's own rows are restored ONLY at page 0; every block >= 1 row still holds its receiving residue
+[r418proof] PASS CP3c the misaddressed writes clobbered FOREIGN rows -- other layers, other super-pages, and the non-KV rows (the cross-request class)
+[fm2] layers=11/11 views=11/11 n=64 form=ptrs fails=[]
+[r418proof] PASS CP4a the FM2 twin reads GREEN over the CP2 bundle -- the probe re-reads through the transfer's own wrong view
+[fm3] layers=1/11 views=11/11 n=64 form=ptrs fails=['L0 EQ', 'L1 EQ', 'L2 EQ', 'L3 EQ']
+[r418proof] PASS CP4b the multi-block FM3 twin reads 1/11 -- the TOP layer alone: the misaddressed writes also COLLIDE ACROSS LAYERS (layer L's block b row and layer L's block b' row share one address whenever L + b == L' + b' at equal token offsets; the later layer wins) -- a second consequence the live chunk hides
+[r418proof] CP4c live-shape load (block 150, n=1152): engine rows restored=0 of 12672; the bytes landed in super-page/segment [(12, 9), (12, 10), (12, 11), (13, 0), (13, 1), (13, 2), (13, 3), (13, 4), (13, 5), (13, 6), (13, 7), (13, 8), (13, 9)]
+[fm3] layers=11/11 views=11/11 n=1152 form=ptrs fails=[]
+[r418proof] PASS CP4c-1 the live-shape load restores NONE of the engine's 12,672 rows (11 layers x 1152 tokens of block 150) -- the bytes land in another request's super-page (the cross-request KV corruption)
+[r418proof] PASS CP4c-2 the FM3 twin reads 11/11 GREEN over that pool -- the r394i bank's 22/22 shape, reproduced over a load that restored NOTHING (the blind spot, closed)
+[r418proof] PASS CP5 the ptrs form is byte-true on the per-layer-CONTIGUOUS pool (the dense qwen3.8/TQ/MX lanes: page pitch == the e01 pitch) -- r414 (6), reproduced
+[r418proof] PASS F0 the shipped kit bytes are the working-tree fix (md5 {'lmc_kvfmt_detector.py': '563832177444610436af5d15639ed46c', 'lmc_twohs_transfer.py': '6c4dd9f4372b895a8bfa7811b3ab9619'})
+[r418proof] PASS F1 the fixed detector is installed over the real detector module (the wheel hook's own seat)
+[r418proof] PASS F2 the detector and the shadow share ONE registry on lmcache_native, empty until the first fixed discover
+[r418proof] PASS F3 the fixed shadow is wired to the live seam (the stock torch baseline under it)
+[r418proof] (F3) _ORIG=lmcache.v1.platform.torch_ops.mem_kernels.multi_layer_kv_transfer
+[r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=301 BS=1152 TWO=2 HS=256 strided=True form=dim1rec)
+[32;20m[2026-12-11 22:43:10,648] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+[r418proof] PASS CP6a the fixed detector rediscovers TWO_HS at NB=301 BS=1152 AND publishes the 11 certified views keyed by data pointer
+[r418proof] PASS CP6b every published page view carries the TRUE pitch (6,893,568) and aliases the pool storage (no third buffer)
+[r43xfer] TWO_HS interleaved branch live: NB=301 BS=1152 L=11 H=256 nslots=64 dir=D2H
+[r418proof] PASS CP6c the FIXED ptrs-form D2H is byte-true (every row the engine's law) and md5-identical to the list form -- zero from-ptr reconstructions
+[r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=301 BS=1152 TWO=2 HS=256 strided=True form=dim2)
+[r418proof] PASS CP6d the canonical register form publishes the same keys with the same true strides
+[r418proof] PASS CP6e the fixed ptrs-form D2H transfers identically after the canonical re-register
+[r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=301 BS=1152 TWO=2 HS=256 strided=True form=dim1rec)
+[32;20m[2026-12-11 22:43:14,730] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+[r418proof] PASS (2d) the fixed-path receiving pool rediscovers and registers (22 keys after the second pool)
+[r418proof] PASS CP7a the FIXED ptrs-form H2D restores EVERY row (all 11 layers, all 64 slots, every block)
+[r418proof] PASS CP7b the WHOLE backing equals residue + exactly the true-law writes (ghost rows, other super-pages, and the non-KV rows untouched -- no cross-request bleed)
+[fm3-fixed] layers=0/11 views=11/11 n=64 form=ptrs fails=['L0 EQ', 'L1 EQ', 'L2 EQ', 'L3 EQ']
+[r418proof] PASS CP7c the r416 FM3 twin reads RED over the FIXED pool (its own readback view is the stride-blind one) -- the probe must move to the registered view in the next overlay
+[r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=301 BS=1152 TWO=2 HS=256 strided=False form=dim2)
+[32;20m[2026-12-11 22:43:19,393] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+[r418proof] PASS CP8a the dense class registers through the fixed detector with the contiguous page view (stride == the e01 law there)
+[r418proof] PASS CP8b dense class BEHAVIOR-PRESERVING: the fixed ptrs-form D2H is byte-identical to the installed shadow's CP5 bundle (md5 5eefa90ce45ce0402912ce021fafbb27)
+[r418proof] PASS CP9 an UNREGISTERED pointer falls back LOUDLY to the C-contiguous reconstruction and stays byte-true on a per-layer-contiguous pool
+    [r43xfer] UNREGISTERED pool ptr -- C-contiguous fallback (the pool never reached arc discover; byte-true only on a per-layer-contiguous pool)
+[r418proof]   CP10 raised: arc r418: the registered page view (301, 1152, 2, 256) disagrees with the connector's geometry (302, 1152, 2, 256) (page_buffer_size // block_size) -- refusing the transfer
+[r418proof] PASS CP10 a registered view that disagrees with the connector's geometry REFUSES the transfer (ValueError, arc r418) -- fail-loud, never a silent wrong transfer
+[r418proof] PASS CP11 a non-TWO_HS format passes through to the stock baseline unchanged (11 positional args)
+[r418proof] checks=43 fails=0 []
+R418_PTRSPROOF_OK
+RUN_RC=0

@@ -1,0 +1,220 @@
+# arc r43 (2026-10-29): lmcache kv-format detector override.
+#
+# This engine's hybrid FA-XPU attention pool is a single stacked tensor
+# (num_blocks, 2=K/V, block_size, kv_heads*head_size) whose PHYSICAL memory
+# order is (num_blocks, block_size tokens, K/V, kvdim) -- per-token K/V
+# interleaving (strides (2*bs*kvd, kvd, 2*kvd, 1)).
+#
+# Upstream lmcache's VLLM detector cannot express that layout: the raw
+# rank-4 pool lands on the fused-CS branch whose kernel slot model counts
+# K/V as separate slot units, folding every page P onto page P//2 (the
+# N2/N4-class warm re-hit integrity break root-caused this leg), and no
+# 5-D discover() branch places TWO on axis 3.
+#
+# The byte-true fix (adapter hands a zero-copy 5-D view (NB, BS, 1, TWO,
+# kvdim), same storage/data_ptr as the pool -- contiguous on the dense
+# r43/TQ lanes, BLNHC-strided on the r410 FlashAttention-wrapper lane):
+# map it to NL_X_NB_BS_NH_TWO_HS with NH=1, HS=kvdim. That format's kernel
+# addressing -- slot s -> block s//BS, within token nh*TWO*HS + two*HS +
+# hs -- is exactly the pool's physical stride math, one slot per token,
+# both K and V moved per slot. The singleton NH axis may sit on dim 1 or
+# dim 2 depending on the contiguity recovery's stride sort: the REGISTER-
+# time stock recovery (initialize_kvcaches_ptr) re-sorts the strided kit
+# views BEFORE discover() ever sees them (the ninth defect, located live
+# at r394g), so the guard admits BOTH positions -- NH at dim 2 (the view
+# as handed) via the dim-1 token-stride triple, NH at dim 1 (the
+# stock-recovered form) via the dim-2 triple -- and canonicalizes the
+# dim-1 form back with a metadata-only permute (data_ptr preserved; the
+# r396 silent-copy law forbids reshape on the strided class). The
+# residual reshape canonicalization only ever sees contiguous forms.
+#
+# Source-override kit file (p41b exec_module pattern); the installed
+# lmcache tree is never edited.
+
+# Third Party
+import torch
+
+# First Party
+import lmcache.lmcache_native as lmcache_native
+
+_ORIG_DISCOVER = None
+_ORIG_IS_STATIC = False
+
+# arc r418 (2026-12-12): the tenth defect -- the PTRS-FORM STRIDE LOSS.
+# discover() certifies the TRUE per-layer views here, but the stock XPU
+# connector keeps only their raw addresses:
+# VLLMPagedMemXPUConnectorV2._initialize_pointers fills a uint64 pointer
+# tensor (kv_cache_pointers.numpy()[:] = [t.data_ptr() for t in
+# kv_caches], xpu_connectors.py:130) and hands THAT to
+# multi_layer_kv_transfer -- the live form is always ptrs (the r394i
+# bank: form=ptrs 22/22), never the list every offline proof since r43
+# exercised. A pointer carries no stride, so the shadow's ptrs branch
+# rebuilt each layer through _tensor_from_ptr, whose e01 form is the
+# C-contiguous stride product: page pitch 589,824 over a BLNHC pool
+# whose pitch is 6,893,568. Every page but page 0 of every store and
+# every load then addressed foreign rows -- self-consistent through
+# that same view (FM2/FM3 byte-true), invisible to the engine: the
+# served pass-2 salad with ZERO draft acceptance. discover() is the one
+# seat that still sees the certified tensors: publish them, keyed by
+# the only identity the pointer preserves.
+_REG_ATTR = "_arc_pool_page_views"
+
+
+def _arc_pool_registry():
+    """The per-process registry the detector and the transfer shadow
+    share. It lives on lmcache_native -- the ONE object both kit files
+    already import (the p41b exec_module pattern: two separate
+    namespaces, neither importing the other); create-if-missing on
+    either side makes the landing order irrelevant."""
+    reg = getattr(lmcache_native, _REG_ATTR, None)
+    if reg is None:
+        reg = {}
+        setattr(lmcache_native, _REG_ATTR, reg)
+    return reg
+
+
+def _arc_publish_pool_views(kv_caches, bs):
+    """Key every certified layer view by its data pointer, as the 4-D
+    page view the transfer indexes: (NB, BS, TWO, HS). The reshape must
+    be a VIEW (data_ptr + storage identity -- the r396 silent-copy law);
+    a copy here would publish a third buffer and every transfer through
+    it would miss the pool. Entries live for the process, like the
+    connector's own kv_cache_pointers_on_gpu cache; a pool re-registered
+    at the same address overwrites its entry."""
+    reg = _arc_pool_registry()
+    for x in kv_caches:
+        page = x.reshape(int(x.shape[0]), bs, 2, int(x.shape[4]))
+        if (
+            page.data_ptr() != x.data_ptr()
+            or page.untyped_storage().data_ptr() != x.untyped_storage().data_ptr()
+        ):
+            raise ValueError(
+                "arc r418: the page-view reshape COPIED (data_ptr "
+                f"{page.data_ptr()} != {x.data_ptr()}) -- refusing to "
+                "publish a third buffer to the transfer registry"
+            )
+        reg[int(x.data_ptr())] = page
+
+
+def _arc_discover(self, kv_caches, layout_hints):
+    try:
+        if (isinstance(kv_caches, list) and kv_caches and isinstance(kv_caches[0], torch.Tensor)):
+            t = kv_caches[0]
+            if (t.dim() == 5 and int(t.shape[0]) >= 16 and int(t.shape[3]) == 2
+                    and int(t.shape[4]) >= 128):
+                # arc r410: the OLD t.is_contiguous() gate here rejected
+                # the qwen4 FlashAttention wrapper's BLNHC strided views
+                # (the r409b banked geometry: (301, 1152, 1, 2, 256)
+                # strides (6893568, 512, 512, 256, 1) -- the page stride
+                # is the wrapper group's full 11-layer pitch, never the
+                # contiguous 589,824) and dropped the lane back onto stock
+                # NL_X_NB_BS_NH_CS discovery: the self-consistent
+                # layout-wrong transfer the r394f/r409b salad class
+                # convicted live. Admit instead the pair-row class the
+                # adapter's r410 view certifies: bytes within a head
+                # contiguous (stride4 == 1), the TWO axis steps exactly
+                # one head (stride3 == HS), token rows abut inside a page
+                # (stride1 == 2*HS). A contiguous tensor of this shape
+                # satisfies all three, so the dense r43 and TQ views pass
+                # unchanged; the page pitch (stride0) stays free -- the
+                # shadow transfer's advanced indexing is stride-true for
+                # any pitch. (r418 correction: that holds ONLY for the
+                # view the shadow indexes -- the stock XPU connector
+                # hands the transfer raw POINTERS, never these views, and
+                # the from-ptr reconstruction assumed the contiguous
+                # pitch; the registry below carries the true view across
+                # the pointer. r412 correction: this note originally
+                # claimed the strided class always arrives with NH at
+                # dim 2 -- the register-time recovery proved otherwise,
+                # the ninth defect. Post-r412 the residual reshape only
+                # ever sees contiguous forms: the recovered strided
+                # dim-1 class is permuted back above, and the dim-2
+                # classes satisfy shape[1] == bs, so the r396
+                # silent-copy law cannot fire here.)
+                _s = t.stride()
+                _hs = int(t.shape[4])
+                # arc r412 (the ninth defect, located live at r394g): the
+                # REGISTER-time stock recovery (initialize_kvcaches_ptr ->
+                # attempt_permute_to_contiguous_view, gpu_connectors.py:145)
+                # re-sorts the strided kit views BEFORE discover() ever sees
+                # them. The size-1 head axis of the unflatten+permute view
+                # carries the torch-2.13 natural stride bs*row (589,824 on
+                # the banked qwen4 geometry -- the quirk the r410 proof
+                # documented), which EXCEEDS the token stride (512), so the
+                # descending stride sort moves NH dim-2 -> dim-1: discover
+                # receives (301, 1, 1152, 2, 256) strides (6893568, 589824,
+                # 512, 256, 1). The r410 triple pinned the token stride at
+                # dim 1 only; the recovered form fell past it to stock
+                # discovery and died at detection.py:68 (ValueError -> the
+                # first attn store dropped -> zero external stores -> zero
+                # loads while every mechanical gate read green). Admit BOTH
+                # singleton-NH positions: _nh2 keeps the r410 triple
+                # EXACTLY (byte-identical acceptance for every class it
+                # passed); _nh1 adds the recovered form -- the token stride
+                # at dim 2 with the NH singleton at dim 1. Canonicalize the
+                # dim-1 form back with a METADATA-ONLY permute (data_ptr
+                # preserved; the r396 silent-copy law forbids reshape on
+                # the strided class -- the recovered form is dim-0-padded
+                # strided, so the residual reshape below must never see
+                # it). A contiguous dim-1 form satisfies BOTH flags; _nh2
+                # wins by order, so that class keeps its r410 reshape path.
+                _nh2 = int(_s[1]) == 2 * _hs
+                _nh1 = int(_s[2]) == 2 * _hs and int(t.shape[1]) == 1
+                if int(_s[4]) == 1 and int(_s[3]) == _hs and (_nh2 or _nh1):
+                    _form = "dim2"
+                    if _nh1 and not _nh2:
+                        kv_caches = [x.permute(0, 2, 1, 3, 4) for x in kv_caches]
+                        t = kv_caches[0]
+                        _form = "dim1rec"
+                    # BS floor is the vLLU block-size minimum (16), not the
+                    # r43 model's page size: the original >= 256 bound was
+                    # overfit and rejected every small-block engine
+                    # (gemma-4 boots block_size 64), which dropped uniform
+                    # hybrids into stock discovery and the mem_kernels
+                    # fallback wedge (r108w: results/2026-11-06-p628-gemma4/
+                    # phaseC/cert16_boot/).
+                    if int(t.shape[2]) == 1 and int(t.shape[1]) >= 16:
+                        bs = int(t.shape[1])
+                    elif int(t.shape[1]) == 1 and int(t.shape[2]) >= 16:
+                        bs = int(t.shape[2])
+                    else:
+                        bs = 0
+                    if bs:
+                        kv_caches = [
+                            x.reshape(x.shape[0], bs, 1, 2, x.shape[4])
+                            if int(x.shape[2]) != 1 or int(x.shape[1]) != bs else x for x in kv_caches
+                        ]
+                        # arc r418: publish the certified views -- the
+                        # stride-true page view the shadow's ptrs branch
+                        # consumes instead of the stride-blind from-ptr
+                        # reconstruction (the tenth defect).
+                        _arc_publish_pool_views(kv_caches, bs)
+                        print(
+                            "[r43kvfmt] arc interleaved attn pool -> "
+                            "NL_X_NB_BS_NH_TWO_HS "
+                            f"(NB={int(t.shape[0])} BS={bs} TWO=2 "
+                            f"HS={int(t.shape[4])} "
+                            f"strided={not t.is_contiguous()} "
+                            f"form={_form})",
+                            flush=True,
+                        )
+                        return (
+                            lmcache_native.EngineKVFormat.NL_X_NB_BS_NH_TWO_HS,
+                            kv_caches,
+                        )
+    except Exception:  # noqa: BLE001
+        pass
+    if _ORIG_IS_STATIC:
+        return _ORIG_DISCOVER(kv_caches, layout_hints)
+    return _ORIG_DISCOVER(self, kv_caches, layout_hints)
+
+
+def _install(mod):
+    global _ORIG_DISCOVER, _ORIG_IS_STATIC
+    raw = vars(mod.VLLM_Detector)["discover"]
+    if isinstance(raw, staticmethod):
+        _ORIG_IS_STATIC = True
+        _ORIG_DISCOVER = raw.__func__
+    else:
+        _ORIG_DISCOVER = raw
+    mod.VLLM_Detector.discover = _arc_discover

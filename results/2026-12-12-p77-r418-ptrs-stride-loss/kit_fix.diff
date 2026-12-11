@@ -1,0 +1,187 @@
+diff --git a/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py b/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py
+index aaf8a037..a17058e0 100644
+--- a/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py
++++ b/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py
+@@ -40,6 +40,61 @@ import lmcache.lmcache_native as lmcache_native
+ _ORIG_DISCOVER = None
+ _ORIG_IS_STATIC = False
+ 
++# arc r418 (2026-12-12): the tenth defect -- the PTRS-FORM STRIDE LOSS.
++# discover() certifies the TRUE per-layer views here, but the stock XPU
++# connector keeps only their raw addresses:
++# VLLMPagedMemXPUConnectorV2._initialize_pointers fills a uint64 pointer
++# tensor (kv_cache_pointers.numpy()[:] = [t.data_ptr() for t in
++# kv_caches], xpu_connectors.py:130) and hands THAT to
++# multi_layer_kv_transfer -- the live form is always ptrs (the r394i
++# bank: form=ptrs 22/22), never the list every offline proof since r43
++# exercised. A pointer carries no stride, so the shadow's ptrs branch
++# rebuilt each layer through _tensor_from_ptr, whose e01 form is the
++# C-contiguous stride product: page pitch 589,824 over a BLNHC pool
++# whose pitch is 6,893,568. Every page but page 0 of every store and
++# every load then addressed foreign rows -- self-consistent through
++# that same view (FM2/FM3 byte-true), invisible to the engine: the
++# served pass-2 salad with ZERO draft acceptance. discover() is the one
++# seat that still sees the certified tensors: publish them, keyed by
++# the only identity the pointer preserves.
++_REG_ATTR = "_arc_pool_page_views"
++
++
++def _arc_pool_registry():
++    """The per-process registry the detector and the transfer shadow
++    share. It lives on lmcache_native -- the ONE object both kit files
++    already import (the p41b exec_module pattern: two separate
++    namespaces, neither importing the other); create-if-missing on
++    either side makes the landing order irrelevant."""
++    reg = getattr(lmcache_native, _REG_ATTR, None)
++    if reg is None:
++        reg = {}
++        setattr(lmcache_native, _REG_ATTR, reg)
++    return reg
++
++
++def _arc_publish_pool_views(kv_caches, bs):
++    """Key every certified layer view by its data pointer, as the 4-D
++    page view the transfer indexes: (NB, BS, TWO, HS). The reshape must
++    be a VIEW (data_ptr + storage identity -- the r396 silent-copy law);
++    a copy here would publish a third buffer and every transfer through
++    it would miss the pool. Entries live for the process, like the
++    connector's own kv_cache_pointers_on_gpu cache; a pool re-registered
++    at the same address overwrites its entry."""
++    reg = _arc_pool_registry()
++    for x in kv_caches:
++        page = x.reshape(int(x.shape[0]), bs, 2, int(x.shape[4]))
++        if (
++            page.data_ptr() != x.data_ptr()
++            or page.untyped_storage().data_ptr() != x.untyped_storage().data_ptr()
++        ):
++            raise ValueError(
++                "arc r418: the page-view reshape COPIED (data_ptr "
++                f"{page.data_ptr()} != {x.data_ptr()}) -- refusing to "
++                "publish a third buffer to the transfer registry"
++            )
++        reg[int(x.data_ptr())] = page
++
+ 
+ def _arc_discover(self, kv_caches, layout_hints):
+     try:
+@@ -63,7 +118,12 @@ def _arc_discover(self, kv_caches, layout_hints):
+                 # satisfies all three, so the dense r43 and TQ views pass
+                 # unchanged; the page pitch (stride0) stays free -- the
+                 # shadow transfer's advanced indexing is stride-true for
+-                # any pitch. (r412 correction: this note originally
++                # any pitch. (r418 correction: that holds ONLY for the
++                # view the shadow indexes -- the stock XPU connector
++                # hands the transfer raw POINTERS, never these views, and
++                # the from-ptr reconstruction assumed the contiguous
++                # pitch; the registry below carries the true view across
++                # the pointer. r412 correction: this note originally
+                 # claimed the strided class always arrives with NH at
+                 # dim 2 -- the register-time recovery proved otherwise,
+                 # the ninth defect. Post-r412 the residual reshape only
+@@ -124,6 +184,11 @@ def _arc_discover(self, kv_caches, layout_hints):
+                             x.reshape(x.shape[0], bs, 1, 2, x.shape[4])
+                             if int(x.shape[2]) != 1 or int(x.shape[1]) != bs else x for x in kv_caches
+                         ]
++                        # arc r418: publish the certified views -- the
++                        # stride-true page view the shadow's ptrs branch
++                        # consumes instead of the stride-blind from-ptr
++                        # reconstruction (the tenth defect).
++                        _arc_publish_pool_views(kv_caches, bs)
+                         print(
+                             "[r43kvfmt] arc interleaved attn pool -> "
+                             "NL_X_NB_BS_NH_TWO_HS "
+diff --git a/vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py b/vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py
+index 0f34e9d1..85ff5115 100644
+--- a/vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py
++++ b/vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py
+@@ -29,6 +29,20 @@
+ # byte-true per token (two*HS + hs), one slot per token. All other formats
+ # pass through to the original implementation unchanged.
+ #
++# arc r418 (2026-12-12): the tenth defect -- the PTRS-FORM STRIDE LOSS. The
++# advanced indexing above is stride-true only for the view it INDEXES, and
++# the stock XPU connector never hands the list of kit views: it fills a
++# uint64 pointer tensor at register time (xpu_connectors.py:130) and passes
++# THAT, so the live form is always ptrs. The old else-branch rebuilt each
++# layer through _tensor_from_ptr, whose e01 form is the C-contiguous stride
++# product -- page pitch BS*TWO*HS (589,824) over a BLNHC pool whose page
++# pitch is the FA2 wrapper group's full 11-layer pitch (6,893,568). Every
++# page but page 0 of every store and every load then addressed foreign rows
++# (layer l, page p -> the C-contiguous layer l+p), self-consistent through
++# that same view, invisible to the engine. The detector (the one seat that
++# still sees the certified tensors) now publishes the stride-true page views
++# keyed by data pointer; the ptrs branch consumes them here.
++#
+ # Source-override kit file (p41b exec_module pattern); the installed
+ # lmcache tree is never edited.
+ 
+@@ -37,13 +51,58 @@ from __future__ import annotations
+ import torch
+ 
+ # First Party
++import lmcache.lmcache_native as lmcache_native
+ from lmcache.lmcache_native import EngineKVFormat, TransferDirection
+ 
+ _TWO_HS = int(EngineKVFormat.NL_X_NB_BS_NH_TWO_HS)
+ _H2D = int(TransferDirection.H2D)
+ 
+ _ORIG = None
++_TENSOR_FROM_PTR = None
+ _ANNOUNCED = False
++_UNREGISTERED_WARNED = False
++
++# arc r418: the registry attribute on lmcache_native -- the ONE object this
++# file and the detector kit file both import (two separate namespaces under
++# the p41b exec_module pattern, neither importing the other).
++_REG_ATTR = "_arc_pool_page_views"
++
++
++def _arc_pool_registry():
++    reg = getattr(lmcache_native, _REG_ATTR, None)
++    if reg is None:
++        reg = {}
++        setattr(lmcache_native, _REG_ATTR, reg)
++    return reg
++
++
++def _arc_page_view(ptr, layer_shape, dtype, device):
++    """The stride-true page view for a raw per-layer pointer: the view the
++    detector certified at register time when the pointer is registered;
++    the C-contiguous _tensor_from_ptr reconstruction otherwise -- that
++    fallback is byte-true ONLY on a per-layer-contiguous pool, so it
++    announces itself once, loudly: no caller regresses to a silent wrong
++    transfer."""
++    global _UNREGISTERED_WARNED
++    page = _arc_pool_registry().get(ptr)
++    if page is None:
++        if not _UNREGISTERED_WARNED:
++            _UNREGISTERED_WARNED = True
++            print(
++                "[r43xfer] UNREGISTERED pool ptr -- C-contiguous fallback "
++                "(the pool never reached arc discover; byte-true only on a "
++                "per-layer-contiguous pool)",
++                flush=True,
++            )
++        return _TENSOR_FROM_PTR(ptr, layer_shape, dtype, device)
++    if tuple(page.shape) != tuple(layer_shape):
++        raise ValueError(
++            "arc r418: the registered page view "
++            f"{tuple(page.shape)} disagrees with the connector's geometry "
++            f"{tuple(layer_shape)} (page_buffer_size // block_size) -- "
++            "refusing the transfer"
++        )
++    return page
+ 
+ 
+ def _arc_multi_layer_kv_transfer(
+@@ -114,7 +173,9 @@ def _arc_multi_layer_kv_transfer(
+                 paged = paged.reshape(layer_shape)
+         else:
+             ptr = int(key_value_ptrs[layer_id].item())
+-            paged = _TENSOR_FROM_PTR(ptr, layer_shape, key_value.dtype, paged_memory_device)
++            # arc r418: the registered stride-true view, never the
++            # stride-blind C-contiguous reconstruction of a strided pool.
++            paged = _arc_page_view(ptr, layer_shape, key_value.dtype, paged_memory_device)
+         if h2d:
+             src = key_value[:, layer_id, valid_mask_kv, :].transpose(0, 1)
+             paged[block_indices, block_offsets, :, :] = src.to(paged_memory_device, non_blocking=False)
