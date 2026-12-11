@@ -1,0 +1,9 @@
+== r413 needle derivation report
+   adapter carried: 201 needles at identical counts (byte-identical file proven)
+   detector carried: 12 / stale->GONED: 3 / new r412: 19
+   GONE carried: 16 adapter + 4 detector; NEW GONED: 3 (p74q-era)
+   total positive pins: 232 (adapter 201 + detector 31); total GONE: 23 (adapter 16 + detector 7)
+   stale-image refusal arithmetic (mechanical):
+     a p74q-bytes tarball fails: 19 missing + 3 stale-present (detector)
+     a p74p-bytes tarball fails: detector 31 missing + 4 stale-present; adapter 32 missing + 0 stale-present
+R413_DERIVE_OK
