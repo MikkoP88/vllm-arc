@@ -1,0 +1,52 @@
+[r412proof] torch 2.13.0+xpu geometry NB=301 BS=1152 row=512 HS=256 page_pitch=6893568 layer_span=589824 backing=2074558464 B
+[r412proof] PASS 11 per-layer raw pools at bases L*589824, banked strides
+[r412proof] PASS kit views: 5-D (NB, BS, 1, TWO, HS), view-ness preserved
+[r412proof] kit view strides as handed: (6893568, 512, 589824, 256, 1) (the size-1 dim-2 carries the torch-2.13 natural bs*row -- the r410-documented quirk)
+[r412proof] lmcache tree: /opt/venv/lib/python3.12/site-packages/lmcache
+[r412proof] vllm_gaudi tree: /opt/venv/lib/python3.12/site-packages/vllm_gaudi
+[r412proof] PASS installed lmcache + vllm_gaudi trees located
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+[32;20m[2026-12-11 01:12:32,335] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+[r412proof] PASS stock detection + contiguity + the VLLM_Detector class module imported (the REAL recovery + the REAL install target, never reimplemented)
+[r412proof] PASS the stock recovery is list-stable (11 in, 11 out)
+[r412proof] PASS THE NINTH-DEFECT REPLAY: the recovery re-sorts NH dim-2 -> dim-1 (301, 1, 1152, 2, 256) strides (6893568, 589824, 512, 256, 1)
+[r412proof] PASS the recovery is metadata-only on this class (data_ptr preserved, dim-0-padded accept, never .contiguous())
+[r412proof] recovered form as handed to discover: shape=(301, 1, 1152, 2, 256) strides=(6893568, 589824, 512, 256, 1)
+[r412proof] PASS kit bytes pinned: OLD(image r410)=bc109e4751473fc6eae9f2d360fd54dc NEW(r412)=ed68d3793e481417bd5cfd8977b88169
+[r412proof] PASS the r410 detector's 5-D branch REJECTS the recovered form (the convicted s1==2*HS arithmetic: 589824 != 512)
+[r412proof] detect_format resolved kwargs: ['kv_caches', 'serving_engine']
+[r412proof] PASS THE CRASH REPLAY: the REAL detect_format on the recovered set with the r410 bytes raises the live ValueError
+[r412proof] old-detector detect_format raised: ValueError('unsupported kv_caches structure for EngineType.VLLM')
+[32;20m[2026-12-11 01:12:32,624] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+[r412proof] PASS THE FIX: the REAL detect_format with the r412 bytes returns (no raise)
+[r412proof] PASS the returned format is NL_X_NB_BS_NH_TWO_HS
+[r412proof] PASS the returned canonical set is (NB, BS, 1, TWO, HS) at dim-2 NH -- data_ptr preserved (metadata-only permute)
+[r412proof] PASS canonical semantic strides pinned (s0/s1/s3/s4; s2 free per the torch-2.13 size-1 quirk law)
+[r412proof] PASS the [r43kvfmt] announce carries strided=True + form=dim1rec (the re-leg presence-gate strings)
+[r412proof] announce: [r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=301 BS=1152 TWO=2 HS=256 strided=True form=dim1rec)
+[33;20m[2026-12-11 01:12:32,624] LMCache WARNING:[0m NL_X_NB_BS_NH_TWO_HS_Spec.__init__ is deprecated: NL_X_NB_BS_NH_TWO_HS is superseded by NL_X_NB_BS_NH_CS (raw 4-D content-size layout) [3m(utils.py:764:lmcache.utils)[0m
+[r412proof] canonical sizes: num_blocks=301 block_size=1152
+[r412proof] PASS stock get_num_blocks/get_block_size on the canonical set read 301/1152
+[r412proof] counterfactual: the UN-canonicalized recovered form reads block_size=1 (the true block size is 1152 -- the misaddressing the permute canonicalization prevents)
+[r412proof] PASS the counterfactual misderivation recorded (the un-canonical form reads a WRONG block size)
+[r412proof] PASS the canonical squeeze reshape is a view (the shadow's own geometry)
+[r412proof] PASS full-vectorized byte identity: canonical addresses the SAME bytes as the pre-recovery kit view (176M elements, all-equal)
+[r412proof] PASS 64-slot exact-row byte identity across the recovery + the permute canonicalization (64 x 512 bytes)
+[r412proof] PASS the recovery is idempotent ON THE RECOVERED FORM (detect_format's own internal re-recovery is the identity -- the store-time re-run sees the same form every time)
+[r412proof] PASS the fixed discover accepts the re-recovered form again (the periodic store-time cycle never re-crashes)
+[r412proof] PASS dense r43 class regression: contiguous dim-2 form accepted BYTE-UNCHANGED, no permute (form=dim2)
+[r412proof] PASS contiguous dim-1 class regression: the r412 _nh1 path accepts + canonicalizes (view-preserved)
+[r412proof] dense dim-1 announce: [r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=64 BS=1152 TWO=2 HS=256 strided=False form=dim1rec)
+[r412census] lmcache/v1/gpu_connector/gpu_connectors.py:15: attempt_permute_to_contiguous_view,
+[r412census] lmcache/v1/gpu_connector/gpu_connectors.py:137: def initialize_kvcaches_ptr(self, **kwargs):
+[r412census] lmcache/v1/gpu_connector/gpu_connectors.py:144: # attempt_permute_to_contiguous_view is a no-op when already contiguous.
+[r412census] lmcache/v1/gpu_connector/gpu_connectors.py:145: self.kvcaches = attempt_permute_to_contiguous_view(self.kvcaches)
+[r412census] lmcache/v1/gpu_connector/kv_format/detection.py:47: def detect_format(
+[r412census] lmcache/v1/gpu_connector/kv_format/detection.py:68: raise ValueError(f"unsupported kv_caches structure for {serving_engine}")
+[r412census] lmcache/v1/gpu_connector/kv_format/contiguity.py:43: def attempt_permute_to_contiguous_view(
+[r412census] lmcache/v1/gpu_connector/kv_format/contiguity.py:110: def _validate_dim0_padded_layout(tensor: torch.Tensor) -> int:
+[r412proof] PASS census recorded (the register-time recovery site + the raise site + the recovery's own law)
+[r412proof] tally: 0 FAIL / 25 PASS of 25
