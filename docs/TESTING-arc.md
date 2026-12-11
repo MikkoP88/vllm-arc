@@ -296,7 +296,7 @@ superseded by the measured grids). Evidence:
 
 Each leg banks to `results/YYYY-MM-DD-<phase>-r<leg>-<slug>/` (VERDICT,
 raw bench outputs, hook audit, integrity shas, serve keylines) —
-394 dirs / 365 VERDICTs of record to date; the naming convention is
+395 dirs / 366 VERDICTs of record to date; the naming convention is
 documented in [`envs.md`](envs.md) (naming map). Every bank's
 `SHA256SUMS` is verified digest-for-digest by the standing r342
 instrument (`tools/ar/r342_bank_digests.py`, wired into
