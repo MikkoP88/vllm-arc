@@ -355,6 +355,7 @@ FROZEN_BLOCKS = {
         ('prose', '**P7.7 r394g — THE NINTH DEFECT LOCATED LIVE (th', 'c73a4a4173f5a2666a62fb639017999dd45e816d8a1b71c0cbc4a97ee8e965e0', 2),
         ('prose', '**P7.7 r412 — THE NINTH-DEFECT FIX CONSTRUCTION-', '729cc2464f407e7c151ea712e9d0b54d377eddef41addc20e6b32c413ff24d63', 2),
         ('prose', '**P7.7 r413 — THE p74r CONVERGED IMAGE BUILD GRE', 'ec2268cd870d86c4f6a55966dbaac6ac463235b74b9850c09b7ebfef3bdc1579', 2),
+        ('prose', '**P7.7 r414 — THE ROUND-TRIP TRANSFER PROOF GREE', 'ab9e12cc918f75a7a9a3a9ca31dcf434c74ecc1fa2d2e518b66936f696216d35', 2),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [

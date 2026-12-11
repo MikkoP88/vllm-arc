@@ -1,0 +1,42 @@
+[r414proof] torch 2.13.0+xpu geometry NB=301 BS=1152 HS=256 L=11 pitch=6893568
+INFO 12-11 05:38:36 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-11 05:38:36 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-11 05:38:36 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-11 05:38:36 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-11 05:38:39 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-11 05:38:39 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-11 05:38:39 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-11 05:38:39 [platform.py:385] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+[32;20m[2026-12-11 05:38:39,353] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+[r414proof] PASS (1) the shadow installs through the wheel hook (qualname=_arc_multi_layer_kv_transfer)
+[r414proof] census: live-globals _TWO_HS=11 _H2D=0 _ORIG=multi_layer_kv_transfer _TENSOR_FROM_PTR=_tensor_from_ptr torch_ops._tensor_from_ptr sig=(ptr: int, shape: tuple[int, ...], dtype: torch.dtype, device: torch.device | str | None = None) -> torch.Tensor formats=['NL_X_NBBS_ONE_HS', 'NL_X_NB_BSV_BSS', 'NL_X_NB_BS_HS', 'NL_X_NB_BS_NH_CS', 'NL_X_NB_BS_NH_HS', 'NL_X_NB_BS_NH_TWO_HS', 'NL_X_NB_NH_BS_CS', 'NL_X_NB_NH_BS_TWO_HS', 'NL_X_NB_TWO_BS_NH_HS', 'NL_X_NB_TWO_NH_BS_HS', 'NL_X_NP_X_NB_BS_ONE_HS', 'NL_X_TWO_NB_BS_NH_HS', 'NL_X_TWO_NB_NH_BS_HS', 'NL_X_TWO_NB_NH_ONE_BS_HS', 'NL_X_TWO_X_NB_BS_NH_HS']
+[r414proof] PASS CP0a the 11 per-layer views alias ONE backing at bases L*LAYER_SPAN with the natural singleton stride (the r410 producing-branch form)
+[r414proof] CP0 ground-truth backing md5=d5081a9dc49ea0ee86108a77f5b9682b samples=36
+[r414proof] PASS CP0b the sampled rows read the per-element pattern law (the algebra gate every later comparison rides)
+INFO 12-11 05:38:47 [platform.py:385] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK
+[r414proof] PASS (2a) the recovery re-run returns the dim1rec form (the store-time periodicity; data_ptr preserved)
+[r414proof] PASS (2b) the :113 singleton-squeeze reshape is a VIEW on the canonical form (data_ptr + strides; a silent copy would move a third buffer)
+[r414proof] PASS (2b) the :113 singleton-squeeze reshape is a VIEW on the dim1rec form (data_ptr + strides; a silent copy would move a third buffer)
+[r43xfer] TWO_HS interleaved branch live: NB=301 BS=1152 L=11 H=256 nslots=64 dir=D2H
+[r414proof] PASS CP1 the D2H gather is byte-exact per slot/layer (K = the row's first half, V = the second -- the (3) K/V axis order law)
+[r414proof] CP1 store-out bundle md5=5eefa90ce45ce0402912ce021fafbb27
+[r414proof] PASS CP2 the storage clone is md5-identical to CP1
+[r414proof] PASS CP3 the H2D scatter lands the storage bytes at the true rows (every layer, every sampled slot)
+[r414proof] PASS CP4 the scatter changed EXACTLY the addressed ranges (ghost rows keep the residue pattern -- no cross-request bleed)
+[r414proof] PASS CP5 the ROUND TRIP holds: load-in rows byte-identical the write-side ground truth (the r394h identity contract's transfer half)
+[r414proof] PASS (4a) skip_prefix_n_tokens masks the head slot entries and ONLY them
+[r414proof] PASS (4b) slot -1 rows never move (the padding-slot law)
+[r414proof] PASS (5) a non-TWO_HS format passes through to the stock baseline unchanged (the dense lanes' immunity)
+[r414proof] PASS (6) the ptr branch (_tensor_from_ptr) is byte-true on the contiguous per-layer class (the dense lanes); this lane's interleaved pool rides the list branch (CP1)
+[r414proof] PASS (7) the FM value-capturing wrapper lands OVER the installed shadow and its captures agree with CP1 (the r394h FM2/FM3 seam)
+[r414proof] PASS (8) the round trip holds through the dim1rec form (the store-time recovery periodicity -- the form the transfer can receive at store time)
+[r414proof] tally: 17/17 PASS
+R414_XFERPROOF_OK
