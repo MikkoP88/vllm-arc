@@ -267,7 +267,7 @@ FROZEN_HISTORY = {
         ('prose', '- Header (superseded): "Generated at P5 hardenin', '4850300c9dde94d7eebc142f97e58c2194db61d84bb21d1c73997c833c40be5a', 25),
     ],
     'docs\\history\\MIGRATION_HISTORY.md': [
-        ('table', '| Phase | Evidence (under `results/`) | One-line', '249e2e8c2971d5fd029d30f117ba3305f6fa9d9563c49356c33674e3a32acc29', 82),
+        ('table', '| Phase | Evidence (under `results/`) | One-line', 'f000d6cba743c920f858227f4d73e085821c2151705e54194987a23c5dc7e4b4', 83),
     ],
     'docs\\history\\PERFORMANCE_HISTORY.md': [
         ('prose', '**Depth-selection faces (cert-era images — the k', 'dd77bb7853cb698939b7b75f3efb97f6243b017a0f3d7d010c7bf837bcc47879', 6),
@@ -288,10 +288,10 @@ FROZEN_HISTORY = {
     ],
     'docs\\history\\STATUS_HISTORY.md': [
         ('table', '| Cert | Phase | Content (one line) | Evidence |', '700a859d8dfcc18e024066086853409902cb51c1b5236bd4c0afc0def71a59d0', 23),
-        ('table', '| Phase | Closed | One-line outcome | Evidence |', 'faf48c13b05f239cc12b5189c26161d6491f0d76895a117d7c9e92c9772d2235', 78),
+        ('table', '| Phase | Closed | One-line outcome | Evidence |', '4a59c44cff94ad0dca0f2475e288fdfff2e5e278506f4d93833d2aeed01eeaff', 79),
     ],
     'docs\\history\\TESTING_HISTORY.md': [
-        ('table', '| Gate | Status | Evidence |', '1052446b97bd1b303abd02d2827048677f51857b3250389c99755298c0a59f63', 93),
+        ('table', '| Gate | Status | Evidence |', 'dc1512722211064dfcbe5b66ca91ada766f3a767f64681ffc530d7dce31a574b', 94),
     ],
 }
 

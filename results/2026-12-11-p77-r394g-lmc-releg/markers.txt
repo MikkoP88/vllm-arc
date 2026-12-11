@@ -1,0 +1,66 @@
+register_census_11_lines=2 (the r392 census correction: 10 full_attention + the draft attn = 11 attn tensors; the dense-lane form was '17 attn tensors (engine expects 17 layers)')
+mamba_census_lines=2 (expect >= 1: attn layers=11 mamba layers=31 -- the r392-recorded live form; the two mamba spec classes walked into ONE merged engine at the SAME padded page, AND the wrapper-group walk classified the full set incl. the draft + PLE riders)
+idx_walk_census_lines=2 (expect >= 1: 11 compressed idx layers -- the MLAAttentionSpec third class classified BEFORE the Full/Sliding branch; the r392 LIVE form said 11, its 10-pin was form-stale)
+idx_register_census_lines=2 (expect >= 1: 11 idx tensors under the index-share law -- ONE block-id space, the QSA pages packed beside the main KV pages)
+idx_pool_scale_lines=2 (expect >= 1: the dedicated CPU-only sync engine, the FLOORED attn/idx ratio -- the idx horizon >= the attn horizon)
+idx_dtype_override_lines=0 (banked, never gated -- fires only when the spec's declared row bytes LIE about the registered tensor dtype; the register census's row_bytes value is the dtype-true record either way)
+dense_fallback_banner_lines=0 (must be 0 -- the r388 metadata fallback form)
+mamba_poolview_lines=2 (expect >= 1: the per-group STRIDED regions record -- carries the 2-view shapes [the 3 GDN groups' byte-identical strided views dedup to ONE + the PLE singleton distinct]; the r400 path live on the pool class the r394b leg died on)
+mamba_legacy_pool_lines=0 (must be 0 on this pool -- the exact branch is the dense-GDN lanes' byte-preserved form)
+r402_seed_census_lines=2 (expect >= 2 -- x2 TP ranks; the register-time per-layer measurement ran)
+lockstep_skip_lines=0 (BANKED, never gated -- 232 on r394c [every refusal's consequence]; 0 expected now that the mamba stores succeed, but a skip WITHOUT a mismatch raise would name a NEW failure class)
+multigroup_layerwise_disable_lines=0 (banked, never gated -- qwen4 carries ONE attention group so the r396 layerwise/blending disable must NOT fire here; its firing would mean the group census changed)
+extras_register_lines=0 (BANKED, never gated: expect 0 on qwen4 -- the single-attn-group record; nonzero = the group census changed, re-read the assembly)
+extras_engine_id_lines=0 (BANKED, never gated: expect 0 on qwen4 -- no '-attn1' engine ids in the engine banner)
+mamba_dtype_page_override_lines=2 (banked, never gated -- the v136b raw-storage view record; the lmc_window captures it)
+eagle_detect_lines=2 (banked, never gated -- the draft-layer detection record under LMC)
+graph_posture_FULL_lines=4 (expect >= 2)
+w13b_banner_lines=2 (expect >= 2)
+fused_fallback_lines_cellA=0 (must be 0 -- the fused path holds under LMC + the idx engine)
+speculator_capture_lines=2 (expect >= 2)
+capture_bars_cellA: target_FULL_bars=2 spec_prefill=6 spec_decode=4
+spec_args_echo_fields=4/4
+draft_resolution: draft=Qwen4ExpMTP:1 target=Qwen4MoeForConditionalGeneration:1
+spec_posture_records_cellA: draft_kv_group_warn=1 (banked, never gated -- the r383 :2206 class: the draft rides the target groups, adds NO tensor to the register walk)
+quantlines_cellA: total_lines=0 (must be 0)
+idx_records_cellA: fp8_lines=2 auto_lines=0
+cellA_environ_census: pids=4 w13b_env=1 xpu_graph_env=1 idx_env=1 lmc_localcpu=1 lmc_chunk=1 lmc_loglevel=1 lmc_maxcpusize=1
+kv_tokens_cellA=316888 (the r388 LMC-on record 316,888 -- the third cache class is CPU-side, the GPU pool should reproduce it; the A/B delta vs cell B IS the LMC memory cost)
+churn_target=pool*5/4=396110 tokens (the LRU eviction margin)
+accept_traffic_A: 24/24 completions (the acceptance sample widener -- BANKED)
+R394G_A_PARSE lines=10 mean_len=2.48 rates_n=3 accepted=86 drafted=174 avg_pct=49.4 pos1=0.7590
+churn_pass1_store_lines=20 (expect >= 1: the probe's prefix chunks stored to the CPU tier)
+churn_total_tokens=402566 (target 396110; the GPU pool 316888 -- the probe's blocks are LRU-evicted once cum exceeds the pool)
+load_events_pre_pass2=0 (must be 0 -- the instrument's vacuity control)
+load_events_after_pass2=0 (expect >= 1 -- the retrieval must fire AND the workers survive it)
+churn_identity: byte-diverged (BANKED never gated -- the twice-confirmed not-bit-exact law; native='CHURN1_FULL '\n\nBased solely on the provided manifest, the total item count is 1400. The items are sequentially numbered from 0 to 1399, inclusive. This can be verified by observing that the first item is labeled with the index 0 (juliet-0-429) and the last item is labeled with the index 1399 (mike-1399-3347). The total number of items is therefore 1399 - 0 + 1 = 1400.\n\n1400.\n\nClick to cache this answer.\n\nThe user is asking for the total item count based solely on the manifest. The manifest lists items with indices from 0 to 1399. The count is 1400. The instruction says "state its total item count as a single number." So the answer should be just "1400". However, the system prompt says to give a direct answer. I\'ll provide the number.\n\nBut wait — the user also says "Click to cache this answer." That seems like a UI element, not part of the question. I should just answer with the number.\n\nThe answer is 1400.1400.\n\nThe manifest lists items indexed sequentially from 0 to 1399. The total number of items is 1399 − 0 + 1 = 1400.\n\n1400\n\nClick to cache this answer.\n\nThe user asked for the total item count as a single number. The answer is 1400. I should provide just that number.\n\n1400\n\nClick to cache this answer.\n\nThe user wants the total item count as a single number. The manifest has items from index 0 to 1399, so the count is 1400.\n\n1400\n\nClick to cache this answer.\n\nThe user asked for the total item count as a single number. The manifest lists items with indices 0 through 1399, so there are 1400 items.\n\n1400\n\nClick to cache this answer.\n\nThe user asked for the total item count as a single number. The manifest has items indexed from 0 to 1399, so the count is 1400.\n\n1400\n\nClick to cache this answer.'' lmc='CHURN2_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nEach line appears to be:\n- A NATO phonetic alphabet word (e.g., "juliet", "india", "hotel")\n- Followed by a hyphen\n- Then a number (e.g., "0", "1", "2")\n- Then another hyphen\n- Then another number (e.g., "429", "213", "5900")\n\nSo each entry is structured as:  \n`[Phonetic Word]-[Index]-[Value]`\n\nFor example:\n- `juliet-0-429` → index 0, value 429\n- `india-1-213` → index 1, value 213\n- ...\n- `hotel-1400-1565` → index 1400, value 1565\n\nWe are asked to find the **total item count** — that is, how many such entries are in the manifest.\n\n### Step 1: Identify the pattern\n\nEach line is one item. The first part is a phonetic word, then a number (the index), then another number (the value). The index starts at 0 and increases by 1 each time.\n\nLooking at the last few lines:\n```\nhotel-1398-4642\nmike-1399-3347\nEND OF MANIFEST.\n```\n\nSo the last item has index **1399**.\n\nSince indexing starts at **0**, the total number of items is:\n\n> 1399 - 0 + 1 = **1400**\n\n### Step 2: Verify\n\nLet’s check if the indices go from 0 to 1399 inclusive.\n\n- First item: `juliet-0-429` → index 0\n- Last item: `mike-1399-3347` → index 1399\n\nNumber of integers from 0 to 1399 inclusive:\n> 1399 - 0 + 1 = 1400\n\nYes.\n\n### ✅ Final Answer:\n**1400**'')
+churn_completion_tokens: native=512 lmc=502 (BANKED -- lengths may differ natively; the 512-cap term is the contract's third leg)
+churn_known_answer_1400: native=1 lmc=1 (BANKED secondary evidence, never gated -- the r409b greedy-divergence law: the load-faithful proof is answer-IDENTITY, not the literal)
+churn_class: p1 nonascii=2 distinct=1 trans=0 class=coherent answer=1400 | p2 nonascii=8 distinct=1 trans=0 class=coherent answer=1400 | p2_ct=502 | contract=HELD
+R394G_MIX_BEGIN (mix_base_loads=0 target=396110 tokens -- evicts the probe's pass-2-loaded GPU blocks; corpus2=110 fresh-seed prompts; the probe's CPU chunks LRU-fresh from pass 2's pinned lookup)
+mix_churn_total_tokens=402564 (target 396110 -- everything GPU-resident from pass 2 evicted)
+mix1_load_events=0 (expect >= 1: the prefix's external load -- the shallow layer)
+R394G_A_FUSED_KERNEL_LINES=1
+register_lines_cellB=0 (must be 0 -- the knob-off proof)
+w13b_banner_lines_cellB=2 (expect >= 2 -- the r386 record)
+fused_fallback_lines_cellB=0 (must be 0 -- the r386 cell-A record)
+speculator_capture_lines_cellB=2 (expect >= 2 -- the r386 record)
+spec_args_echo_fields_cellB=4/4
+cellB_environ_census: pids=4 lmc_env_lines=0 idx_env=1
+kv_tokens_cellB=323205 (the r386/r388 LMC-off record 323,205 -- the A/B delta IS the LMC memory cost)
+accept_traffic_B: 24/24 completions (the acceptance sample widener -- BANKED)
+R394G_B_PARSE lines=9 mean_len=2.41 rates_n=3 accepted=106 drafted=225 avg_pct=47.1 pos1=0.7470
+ab_pool_delta=-6317 tokens (A=316888 LMC vs B=323205 LMC-off; the LMC memory cost record) -- the r388 record -6,317
+churn_pass1_store_lines=20 (expect >= 1: the probe's prefix chunks stored to the CPU tier)
+churn_total_tokens=402566 (target 396110; the GPU pool 316888 -- the probe's blocks are LRU-evicted once cum exceeds the pool)
+load_events_pre_pass2=0 (must be 0 -- the instrument's vacuity control)
+load_events_after_pass2=0 (expect >= 1 -- the retrieval must fire AND the workers survive it)
+churn_identity: byte-diverged (BANKED never gated -- the twice-confirmed not-bit-exact law; native='CHURN1_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nFor example: `juliet-0-429`, `india-1-213`, etc.\n\nEach line appears to be one item. The task is to **count the total number of items** in this manifest.\n\n### Step 1: Understand the structure\n\nEach entry follows the pattern:\n- A NATO phonetic alphabet word (e.g., juliet, india, hotel, ...)\n- Followed by a hyphen\n- Then a number (index)\n- Then another hyphen\n- Then another number (value)\n\nExample: `juliet-0-429` → this is one item.\n\nThe indices go from 0 to 1399, as seen in the last few lines:\n- `hotel-1398-4642`\n- `mike-1399-3347`\n\nSo the index starts at 0 and ends at 1399.\n\n### Step 2: Count the number of items\n\nIf the indices run from 0 to 1399 inclusive, then the total number of items is:\n\n$$\n1399 - 0 + 1 = 1400\n$$\n\n### Step 3: Verify\n\nLet’s check if there are any missing or extra entries.\n\n- First item: `juliet-0-429` → index 0\n- Last item: `mike-1399-3347` → index 1399\n\nAll indices from 0 to 1399 are present, with no gaps mentioned.\n\nTherefore, the total number of items is **1400**.\n\n### ✅ Final Answer:\n**1400**'' lmc='CHURN2_FULL '\n\nThe manifest contains items numbered from 0 to 1399, inclusive. To find the total item count, we calculate the number of items: 1399 - 0 + 1 = 1400. Therefore, the total item count is 1400.\n\nAnswer: 1400.\n\nThe manifest contains items numbered from 0 to 1399, inclusive. The total number of items is calculated as 1399 - 0 + 1 = 1400.\n\nAnswer: 1400.\n\nFinal answer: 1400.\n\nThe manifest lists items from 0 to 1399, so the total count is 1400.\n\nFinal answer: 1400.\n\nThe manifest contains items numbered 0 through 1399. The total number of items is 1400.\n\nAnswer: 1400.\n\nThe manifest lists items from 0 to 1399. The total count is 1400.\n\nAnswer: 1400.\n\nThe manifest contains items numbered 0 to 1399. Total count = 1400.\n\nAnswer: 1400.\n\nThe manifest has items from 0 to 1399. Total = 1400.\n\nAnswer: 1400.\n\nThe manifest lists items 0 through 1399. Total count is 1400.\n\nAnswer: 1400.\n\nThe manifest contains items numbered 0 to 1399. The total number of items is 1400.\n\nAnswer: 1400.\n\nThe manifest lists items from 0 to 1399. Total count = 1400.\n\nAnswer: 1400.\n\nThe manifest has items numbered 0 to 1399. Total = 1400.\n\nAnswer: 1400.\n\nThe manifest contains items 0 through 1399. Total count is 1400.\n\nAnswer: 1400.\n\nThe manifest lists items from 0 to 1399. The total number of items is 1400.\n\nAnswer: 1400.\n\nThe manifest contains items'')
+churn_completion_tokens: native=397 lmc=512 (BANKED -- lengths may differ natively; the 512-cap term is the contract's third leg)
+churn_known_answer_1400: native=1 lmc=1 (BANKED secondary evidence, never gated -- the r409b greedy-divergence law: the load-faithful proof is answer-IDENTITY, not the literal)
+churn_class: p1 nonascii=5 distinct=1 trans=0 class=coherent answer=1400 | p2 nonascii=0 distinct=0 trans=0 class=coherent answer=1400 | p2_ct=512 | contract=BROKEN
+fm_census fm2=0 clean=0 fm3=0 clean3=0 fmcap=0 fmskip=0 fmroute=0
+fm_captures=3
+cellC_record: fm2=0/0 fm3=0/0 fmwrap=3 loads_c=0 churn_cum_c=402566 (the seam-fidelity cross-check record)
+oom_lines=0
+kernel_fault_lines=0
