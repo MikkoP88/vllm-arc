@@ -1,0 +1,12 @@
+/opt/venv/lib/python3.14/site-packages/torch/xpu/__init__.py:248: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.14/site-packages/torch/xpu/__init__.py:275: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:113.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+/opt/venv/lib/python3.14/site-packages/torch/xpu/__init__.py:248: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+UPSTREAM_VLLM_VERSION 0.35.0
+ARCH_HIT Qwen3_5ForConditionalGeneration 2
+ARCH_HIT Qwen3_5ForCausalLM 2
+ARCH_HIT Qwen3_5MtpForCausalLM 0
+ARCH_HIT MTPModel 29
+XPU_SUPPORTED_QUANT supported_quantization: list[str]

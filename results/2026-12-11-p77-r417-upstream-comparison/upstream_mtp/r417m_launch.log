@@ -1,0 +1,69 @@
+R417M_PREFLIGHT W14_HEALTH_200
+R417M_IMAGE id=9347e
+c9baaced5380f22a0916c1525b881592  /root/build/r417_upstream_mtp/arc_pybench.py
+542a12bdb26ba3097ddecad464d986c9  /root/build/r417_upstream_mtp/bench_run7n.py
+a0bd004cf0be98a9b190ba9b4c38d3d8  /root/build/r417_upstream_mtp/r417_probe.py
+R417M_W14_DOWN
+R417M_BOOT_DEAD depth=3 (serveM3.log banked)
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File "/vllm-workspace/vllm/v1/engine/utils.py", line 1494, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+R417M_BOOT_DEAD depth=1 (serveM1.log banked)
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File "/vllm-workspace/vllm/v1/engine/utils.py", line 1494, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+R417M_MTP_DEAD k3 and k1 both refused (honest RED)
+R417M_HEALTH_OK dtype_cell=float16
+R417M_PROBE_OK tag=F
+PROBE_TEXT_LEN 318
+PROBE_TEXT 'We need to respond to user: "Describe the northern lights in two sentences." Need final exactly two sentences. Keep concise.\n</think>\n\nThe northern lights shimmer across the polar sky i
+RAW_p1_TEXT ' Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is Helsinki.\nThe capital of Finland is H
+R417M_PYBENCH_DONE tag=F cells=11
+CELL k1k-c1 ttft_ms=783.4 prefill_tps=1307.1 tpot_ms=48.58 agg_tps=17.87 per_req_tps=20.58 ok=1/1 wall=5.59
+CELL k1k-c16 ttft_ms=7548.1 prefill_tps=135.7 tpot_ms=89.60 agg_tps=97.17 per_req_tps=11.16 ok=16/16 wall=16.47
+CELL k1k-c4 ttft_ms=2445.1 prefill_tps=418.8 tpot_ms=55.29 agg_tps=50.33 per_req_tps=18.09 ok=4/4 wall=7.95
+CELL k1k-c8 ttft_ms=5195.7 prefill_tps=197.1 tpot_ms=58.23 agg_tps=72.86 per_req_tps=17.17 ok=8/8 wall=10.98
+CELL k1k-c16 ttft_ms=8167.8 prefill_tps=125.4 tpot_ms=89.85 agg_tps=93.29 per_req_tps=11.13 ok=16/16 wall=17.15
+CELL k8k-c1 ttft_ms=5670.7 prefill_tps=1444.6 tpot_ms=49.71 agg_tps=9.44 per_req_tps=20.11 ok=1/1 wall=10.59
+CELL k8k-c16 ttft_ms=5646.2 prefill_tps=1450.9 tpot_ms=65.60 agg_tps=131.18 per_req_tps=15.24 ok=16/16 wall=12.20
+CELL k8k-c4 ttft_ms=1588.6 prefill_tps=5156.9 tpot_ms=53.81 agg_tps=57.58 per_req_tps=18.58 ok=4/4 wall=6.95
+CELL k8k-c16 ttft_ms=6242.4 prefill_tps=1312.3 tpot_ms=65.56 agg_tps=125.06 per_req_tps=15.25 ok=16/16 wall=12.79
+CELL k32k-c1 ttft_ms=24600.4 prefill_tps=1332.0 tpot_ms=52.17 agg_tps=3.36 per_req_tps=19.17 ok=1/1 wall=29.77
+CELL k32k-c4 ttft_ms=2165.7 prefill_tps=15130.6 tpot_ms=56.63 agg_tps=51.21 per_req_tps=17.66 ok=4/4 wall=7.81
+R417M_RUN7N_DONE tag=F
+agg4x256#1 wall=13.08s aggregate=78.31 tok/s ok_streams=4/4 [256tok/13.1s 256tok/13.0s 256tok/13.1s 256tok/13.0s]
+agg4x256#2 wall=12.93s aggregate=79.20 tok/s ok_streams=4/4 [256tok/12.8s 256tok/12.9s 256tok/12.9s 256tok/12.9s]
+solo200 n=200 dt=9.70s tps=20.62
+solo200 n=200 dt=9.70s tps=20.61
+R417M_SPECEVID tag=F accept_lines=1
+(EngineCore pid=502) INFO 12-11 17:21:18 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='/models/target', speculative_config=None, tokenizer='/models/target', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_rev
+(Worker_TP0 pid=749) INFO 12-11 17:22:22 [model_runner.py:1247] Graph capturing finished in 10 secs, took 0.42 GiB
+(Worker_TP1 pid=750) INFO 12-11 17:22:22 [model_runner.py:1247] Graph capturing finished in 10 secs, took 0.41 GiB
+(EngineCore pid=502) INFO 12-11 17:22:23 [kv_cache_utils.py:1218] XPU KV cache size: 372,759 tokens, Maximum concurrency for 262,144 tokens per request: 1.42x
+(Worker_TP1 pid=750) INFO 12-11 17:22:49 [model_runner.py:1247] Graph capturing finished in 9 secs, took 0.10 GiB
+(Worker_TP0 pid=749) INFO 12-11 17:22:49 [model_runner.py:1247] Graph capturing finished in 9 secs, took 0.11 GiB
+R417M_GDNEVID tag=F lines=1
+R417M_CONTAINER_DOWN
+R417M_DONE 2026-12-11T17:27:15Z mtp_depth=NONE dtype_cell=F
+W14_RESTORE rc=0 2026-12-11T17:31:48Z
+W14_HEALTH_OK 2026-12-11T17:31:42Z
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261211_172715

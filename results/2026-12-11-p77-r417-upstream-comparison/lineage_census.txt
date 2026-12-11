@@ -1,0 +1,121 @@
+## Lineage: fork qwen4 file  ~  radiance donor  ~  upstream main xpu port
+(difflib ratio on code lines; blank/comment lines dropped; '-' = no counterpart file)
+upstream main vllm/models/qwen4_exp/xpu: 15 files
+
+| fork file | fork lines | radiance lines | ratio | upstream-main counterpart | upstream lines | ratio |
+|---|---|---|---|---|---|---|
+| __init__.py | 16 | 3 | 0.00 | - | - | 0.00 |
+| draft_quant.py | 564 | 560 | 1.00 | xpu/ops/qsa_nvfp4.py | 97 | 0.03 |
+| expert_offload.py | 2656 | 2652 | 1.00 | xpu/mtp.py | 524 | 0.01 |
+| hyperconnection.py | 209 | 205 | 1.00 | xpu/hyperconnection.py | 206 | 0.72 |
+| indexer_qsa.py | 416 | 337 | 0.93 | xpu/qsa_indexer.py | 339 | 0.47 |
+| low_latency_gemm.py | 19 | 15 | 1.00 | xpu/ops/qsa_nvfp4.py | 97 | 0.04 |
+| model.py | 1217 | 1216 | 0.99 | xpu/model.py | 1271 | 0.78 |
+| model_state.py | 174 | 170 | 1.00 | xpu/model_state.py | 159 | 0.80 |
+| mtp.py | 501 | 497 | 1.00 | xpu/mtp.py | 524 | 0.75 |
+| offload/__init__.py | 33 | - | 0.00 | xpu/hyperconnection.py | 206 | 0.03 |
+| offload/int6_table.py | 129 | - | 0.00 | xpu/ops/qsa_nvfp4.py | 97 | 0.06 |
+| offload/ple_nvme.py | 259 | - | 0.00 | xpu/ple_layer.py | 432 | 0.04 |
+| ops/__init__.py | 7 | 3 | 1.00 | - | - | 0.00 |
+| ops/hc.py | 460 | 456 | 1.00 | xpu/ops/hc.py | 458 | 0.68 |
+| ops/qsa.py | 1851 | 1477 | 0.91 | xpu/ops/qsa.py | 1273 | 0.45 |
+| ple_layer.py | 1561 | 1557 | 1.00 | xpu/ple_layer.py | 432 | 0.20 |
+| qsa.py | 916 | 665 | 0.90 | xpu/qsa.py | 733 | 0.37 |
+| telemetry.py | 782 | 778 | 1.00 | xpu/model.py | 1271 | 0.01 |
+
+## Per-file anchor census -- 58 fork plugin files, 28882 python lines
+
+| fork file | lines | binds to | anchor mods | hard-lost @v0.35.0 | names lost @v0.35.0 | anchor churn 0.30->0.35 |
+|---|---|---|---|---|---|---|
+| patches/lmcint/vllm_v1_adapter.py | 5431 | core-other, engine, layers, platform | 18 | - | 3/29 | 33% of 14231 |
+| qwen4/expert_offload.py | 2656 | core-other, layers | 4 | - | 0/4 | 51% of 2702 |
+| qwen4/ops/qsa.py | 1851 | ops, platform | 2 | - | 0/4 | 10% of 381 |
+| patches/mx_kv/triton_mx_decode.py | 1775 |  | 0 | - | - | - |
+| patches/mx_kv/engine.py | 1636 | core-other, engine, platform | 8 | - | 0/9 | 41% of 5240 |
+| qwen4/ple_layer.py | 1561 | core-other, engine, layers, model, platform | 14 | transformers_utils.configs.qwen4_exp | 1/20 | 34% of 8042 |
+| qwen4/model.py | 1217 | core-other, engine, layers, model, platform | 22 | models.qwen4_exp.config; transformers_utils.configs.qwen4_exp | 3/47 | 40% of 16775 |
+| patches/graph_safe_output.py | 1114 | core-other, engine, platform | 3 | - | 0/1 | 33% of 671 |
+| qwen4/qsa.py | 916 | core-other, engine, layers, model, platform | 21 | models.qwen4_exp.common.qsa_cache; transformers_utils.configs.qwen4_exp | 3/38 | 34% of 13523 |
+| qwen4/telemetry.py | 782 | engine | 3 | - | 0/1 | 23% of 123 |
+| platform.py | 672 | core-other, engine, platform | 16 | - | 1/6 | 47% of 14528 |
+| qwen4/draft_quant.py | 564 | engine, layers, model | 5 | v1.worker.gpu_model_runner; v1.sample.rejection_sampler | 2/3 | 12% of 9998 |
+| patches/tq_mq_aos.py | 544 | platform | 1 | - | 0/1 | 6% of 339 |
+| qwen4/mtp.py | 501 | core-other, layers, model, platform | 14 | transformers_utils.configs.qwen4_exp | 2/22 | 32% of 8988 |
+| patches/mamba_lmcache_glue.py | 472 | engine | 1 | - | - | 53% of 1689 |
+| qwen4/ops/hc.py | 460 | core-other, ops | 2 | - | 0/3 | 25% of 1138 |
+| patches/tq_spec_fix.py | 448 | core-other | 1 | - | 0/1 | 60% of 332 |
+| patches/mamba_hybrid_snap_glue.py | 421 | engine | 1 | - | - | 53% of 1689 |
+| qwen4/indexer_qsa.py | 416 | core-other, layers, model, platform | 9 | models.qwen4_exp.common.qsa_cache; transformers_utils.configs.qwen4_exp | 5/12 | 22% of 4587 |
+| patches/lmcache_hma_connector.py | 358 | core-other, engine | 6 | - | 0/5 | 22% of 3932 |
+| patches/step_trace.py | 307 | core-other, engine, platform | 7 | v1.worker.gpu_model_runner | 1/6 | 24% of 15255 |
+| patches/fp8_cont.py | 290 | core-other, engine, ops, platform | 4 | - | 0/5 | 46% of 4051 |
+| patches/gdn_metadata_fastpath.py | 288 | core-other, engine, platform | 4 | - | 0/5 | 54% of 2397 |
+| patches/skinny_m.py | 268 | core-other, layers, platform | 5 | - | 0/4 | 23% of 1095 |
+| qwen4/offload/ple_nvme.py | 259 | core-other | 1 | - | 0/1 | 60% of 332 |
+| patches/mx_kv/triton_mx_store.py | 235 |  | 0 | - | - | - |
+| patches/lmcint/utils.py | 211 | core-other, engine, platform | 5 | - | 0/5 | 22% of 3028 |
+| qwen4/hyperconnection.py | 209 | layers, model | 3 | - | 0/5 | 28% of 3196 |
+| patches/mx_kv/mx_quant.py | 207 |  | 0 | - | - | - |
+| patches/mxfp4_w4a16.py | 198 | core-other, layers, platform | 3 | - | 0/2 | 30% of 729 |
+| patches/mx_kv/mx_dequant.py | 185 |  | 0 | - | - | - |
+| patches/mx_kv/native_decode.py | 181 | ext | 1 | - | - | 2% of 101 |
+| patches/ar_trace.py | 177 | core-other, platform | 3 | - | - | 14% of 3042 |
+| qwen4/model_state.py | 174 | engine, platform | 5 | - | 0/5 | 32% of 1470 |
+| patches/lmc_mx_boot_gate.py | 158 |  | 0 | - | - | - |
+| patches/lmcint/lmc_kvfmt_detector.py | 155 |  | 0 | - | - | - |
+| patches/graph_exec_doublebuffer.py | 130 | core-other, engine, platform | 3 | - | 0/2 | 45% of 1697 |
+| patches/lmcint/lmc_twohs_transfer.py | 130 |  | 0 | - | - | - |
+| qwen4/offload/int6_table.py | 129 |  | 0 | - | - | - |
+| patches/first_request_warmup.py | 124 | core-other, engine, ext, platform | 4 | - | 0/3 | 39% of 2040 |
+| patches/mxfp8_w8a16.py | 124 | core-other, layers, platform | 3 | - | 0/2 | 30% of 753 |
+| patches/speculator_full_capture.py | 119 | core-other, engine, platform | 4 | - | 0/2 | 38% of 2341 |
+| patches/sched_tail_split.py | 114 |  | 0 | - | - | - |
+| patches/mx_kv/mx_layout.py | 106 |  | 0 | - | - | - |
+| patches/fp8_block_w8a16.py | 100 | core-other, layers, platform | 3 | - | 0/2 | 26% of 955 |
+| __init__.py | 85 | core-other, platform | 2 | - | 0/1 | 33% of 671 |
+| esimd_fa/setup_fa_dense.py | 85 |  | 0 | - | - | - |
+| patches/qwen4_moe_config.py | 71 | model | 2 | transformers_utils.configs.qwen4_exp | 1/2 | 52% of 1365 |
+| patches/mx_kv/__init__.py | 54 |  | 0 | - | - | - |
+| patches/mx_kv_mode.py | 52 |  | 0 | - | - | - |
+| esimd_fa/__init__.py | 44 |  | 0 | - | - | - |
+| qwen4/offload/__init__.py | 33 |  | 0 | - | - | - |
+| patches/mx_dtype_map.py | 29 |  | 0 | - | - | - |
+| qwen4/low_latency_gemm.py | 19 |  | 0 | - | - | - |
+| qwen4/__init__.py | 16 |  | 0 | - | - | - |
+| patches/__init__.py | 8 |  | 0 | - | - | - |
+| qwen4/ops/__init__.py | 7 |  | 0 | - | - | - |
+| patches/lmcint/__init__.py | 6 |  | 0 | - | - | - |
+
+## Area roll-up
+
+| area | files | fork lines | anchor refs | hard-lost refs @v0.35.0 | names lost | anchor churn 0.30->0.35 |
+|---|---|---|---|---|---|---|
+| patches | 23 | 5914 | 58 | 2 | 2/43 | 33% of 44372 |
+| patches/mx_kv | 8 | 4379 | 9 | 0 | 0/9 | 40% of 5341 |
+| patches/lmcint | 5 | 5933 | 23 | 0 | 3/34 | 31% of 17259 |
+| qwen4 | 18 | 11770 | 105 | 10 | 16/165 | 32% of 71255 |
+| esimd_fa | 2 | 129 | 0 | 0 | 0/0 | - |
+
+## Files with NO vllm anchor at all (engine-agnostic by import graph)
+  esimd_fa/__init__.py (44 lines)
+  esimd_fa/setup_fa_dense.py (85 lines)
+  patches/__init__.py (8 lines)
+  patches/lmc_mx_boot_gate.py (158 lines)
+  patches/lmcint/__init__.py (6 lines)
+  patches/lmcint/lmc_kvfmt_detector.py (155 lines)
+  patches/lmcint/lmc_twohs_transfer.py (130 lines)
+  patches/mx_dtype_map.py (29 lines)
+  patches/mx_kv/__init__.py (54 lines)
+  patches/mx_kv/mx_dequant.py (185 lines)
+  patches/mx_kv/mx_layout.py (106 lines)
+  patches/mx_kv/mx_quant.py (207 lines)
+  patches/mx_kv/triton_mx_decode.py (1775 lines)
+  patches/mx_kv/triton_mx_store.py (235 lines)
+  patches/mx_kv_mode.py (52 lines)
+  patches/sched_tail_split.py (114 lines)
+  qwen4/__init__.py (16 lines)
+  qwen4/low_latency_gemm.py (19 lines)
+  qwen4/offload/__init__.py (33 lines)
+  qwen4/offload/int6_table.py (129 lines)
+  qwen4/ops/__init__.py (7 lines)
+LINEAGE_CENSUS_DONE

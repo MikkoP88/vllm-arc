@@ -1,0 +1,249 @@
+#!/bin/bash
+# r417_upstream_mtp2.sh -- the SECOND upstream-vLLM MTP ladder of the r417
+# comparison (OWNER DIRECTIVE 2026-12-11, the fork-vs-upstream strategic
+# diagnostic), derived from r417_upstream_mtp.sh by r417_make_mtp2.py.
+#
+# WHY THIS LADDER: the first ladder's M3 posture (native MTP k3 at the
+# fork's EXACT flags: max-model-len 262144, GMU 0.8) died at boot on the
+# engine's own refusal -- the draft model resident, the KV budget fell to
+# 3.17 GiB against the 4.72 GiB that 262144 needs (its estimate: maximum
+# model length 166400). Honest RED for "upstream at the fork's flags"; a
+# strategic diagnostic also owes upstream its BEST posture, so this ladder
+# re-offers native MTP k3 on the two knobs the refusal names:
+#
+#   G9    --gpu-memory-utilization 0.9, max-model-len 262144 (the fork-parity
+#          KV-pool attempt; the fork serves MTP k3 at 262144 with 6.8 GiB)
+#   L131  GMU 0.8, max-model-len 131072 (run ONLY when G9 is dead)
+#
+# Fresh container per posture; a posture that dies is an honest-RED row
+# (death tail banked), never retried. Instruments: the SAME bytes as the
+# other r417 cells. Laws carried verbatim from the first ladder: guarded
+# EXIT-trap W14 restore, foreign containers never touched, radiance-test
+# stopped ONLY for the GPU window, kill by pidfile then container NAME only.
+#
+# Gates emitted:
+#   R417M2_PREFLIGHT / R417M2_IMAGE / R417M2_W14_DOWN
+#   R417M2_HEALTH_OK tag=T | R417M2_BOOT_DEAD tag=T
+#   R417M2_PROBE_OK|FAIL tag=T / R417M2_PYBENCH_DONE|PARTIAL tag=T
+#   R417M2_RUN7N_DONE|PARTIAL tag=T / R417M2_SPECEVID tag=T
+#   R417M2_CONTAINER_DOWN / R417M2_DONE / W14_RESTORE rc
+set -uo pipefail
+
+D=/root/build/r417_upstream_mtp2
+R=/root/build
+UP_IMAGE="vllm/vllm-openai-xpu:latest"
+MODEL_SRC="/models/qwen3.8-27b-fp8"
+SERVED="qwen3.8-27b-fp8"
+mkdir -p "$D"
+
+log() { echo "[r417m2] $(date -u +%H:%M:%SZ) $*" >> "$D/leg.log"; }
+
+w14_restore() {
+  if [ ! -f "$D/w14_stopped" ]; then
+    return
+  fi
+  if [ -f "$R/r417m2_restore_in_flight" ]; then
+    echo "W14_RESTORE_SKIPPED (already in flight)"
+    return
+  fi
+  touch "$R/r417m2_restore_in_flight"
+  bash "$R/r262_w14_restore.sh" > "$D/w14_restore.log" 2>&1
+  rc=$?
+  rm -f "$R/r417m2_restore_in_flight"
+  echo "W14_RESTORE rc=$rc $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  grep -E "W14_HEALTH_OK|W14_GEN_OK|W14_FINAL" "$D/w14_restore.log" 2>/dev/null || true
+}
+trap w14_restore EXIT
+
+# ---- stage 0: pre-flight gates ------------------------------------------
+h=$(docker exec radiance-test curl -s -o /dev/null -w '%{http_code}' \
+  127.0.0.1:8000/v1/models 2>/dev/null || true)
+if [ "$h" != "200" ]; then
+  echo "R417M2_PREFLIGHT_FAIL W14 health '$h' (the prior window's restore must land first)"
+  exit 1
+fi
+echo "R417M2_PREFLIGHT W14_HEALTH_200"
+
+img_id=$(docker images --format '{{.ID}}' "$UP_IMAGE" | head -1)
+if [ -z "$img_id" ]; then
+  echo "R417M2_PREFLIGHT_FAIL upstream image absent"
+  exit 1
+fi
+echo "R417M2_IMAGE id=${img_id:7:19}"
+
+for f in arc_pybench.py bench_run7n.py r417_probe.py; do
+  if [ ! -f "$D/$f" ]; then
+    echo "R417M2_PREFLIGHT_FAIL instrument $f missing from $D"
+    exit 1
+  fi
+done
+md5sum "$D/arc_pybench.py" "$D/bench_run7n.py" "$D/r417_probe.py" 2>/dev/null | tee -a "$D/leg.log"
+if [ ! -f "$MODEL_SRC/config.json" ]; then
+  echo "R417M2_PREFLIGHT_FAIL model dir $MODEL_SRC missing config.json"
+  exit 1
+fi
+
+# ---- helpers -------------------------------------------------------------
+ident() {  # $1 = container name
+  docker exec "$1" python3 -c 'import urllib.request
+try:
+    d = urllib.request.urlopen("http://127.0.0.1:8000/v1/models", timeout=10).read().decode()
+    print("IDENT_HIT" if "qwen3.8-27b-fp8" in d else "IDENT_MISS")
+except Exception:
+    print("IDENT_DOWN")' 2>/dev/null
+}
+alive() {  # $1 = container, $2 = tag -> the serve pid still up?
+  docker exec "$1" bash -c 'p=$(cat /leg/m'"$2"'.pid 2>/dev/null); \
+    [ -n "$p" ] && kill -0 "$p" 2>/dev/null && echo ALIVE || echo DEAD' \
+    2>/dev/null
+}
+wait_health() {  # $1 = container, $2 = tag -> HEALTH=1 on identity hit
+  HEALTH=0
+  for i in $(seq 1 120); do
+    sleep 10
+    if [ "$(ident "$1")" = "IDENT_HIT" ]; then HEALTH=1; return; fi
+    if [ "$(alive "$1" "$2")" = "DEAD" ]; then return; fi
+  done
+}
+container_up() {  # $1 = name
+  docker rm -f "$1" > /dev/null 2>&1 || true
+  docker run -d --name "$1" \
+    --privileged --network host --ipc host \
+    --shm-size 16g \
+    -v "$MODEL_SRC":/models/target:ro \
+    -v "$D":/leg:rw \
+    -e ZE_AFFINITY_MASK=0,1 \
+    --entrypoint /bin/bash "$UP_IMAGE" -c 'sleep infinity' > /dev/null
+}
+
+spec_flag() {  # $1 = depth -> the --speculative-config flag text
+  echo "--speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":$1}'"
+}
+
+write_serve_script() {  # $1 = tag, $2 = spec flag text ("" = none), $3 = dtype flag ("" = auto),
+# $4 = gpu-memory-utilization, $5 = max-model-len
+  cat > "$D/serveM$1.sh" <<EOF
+#!/bin/bash
+# generated by r417_upstream_mtp2.sh -- upstream v0.35.0 posture $1
+exec python3 -m vllm.entrypoints.openai.api_server \\
+  --model /models/target --served-model-name $SERVED \\
+  --tensor-parallel-size 2 --gpu-memory-utilization $4 \\
+  --max-model-len $5 --max-num-batched-tokens 8192 --max-num-seqs 64 \\
+  --kv-cache-dtype fp8_e4m3 --port 8000 $3 \\
+  $2
+EOF
+}
+
+launch_posture() {  # $1 = tag, $2 = spec flag, $3 = dtype flag, $4 = gmu, $5 = maxlen -> HEALTH
+  local tag=$1
+  local name="arc-r417m$tag"
+  write_serve_script "$tag" "$2" "$3" "$4" "$5"
+  container_up "$name"
+  docker exec "$name" bash -c \
+    'nohup bash /leg/serveM'"$tag"'.sh > /leg/serveM'"$tag"'.log 2>&1 & echo $! > /leg/m'"$tag"'.pid' \
+    > /dev/null 2>&1
+  log "posture $tag launched in $name"
+  wait_health "$name" "$tag"
+}
+
+battery() {  # $1 = tag
+  local t=$1
+  local name="arc-r417m$t"
+  docker cp "$D/r417_probe.py" "$name":/tmp/r417_probe.py
+  docker exec "$name" python3 /tmp/r417_probe.py > "$D/probeM$t.log" 2>&1
+  if grep -q '^PROBE_HTTP_OK' "$D/probeM$t.log" 2>/dev/null; then
+    echo "R417M2_PROBE_OK tag=$t"
+  else
+    echo "R417M2_PROBE_FAIL tag=$t (probeM$t.log banked)"
+  fi
+  grep -E '^RAW_p1_TEXT|^PROBE_TEXT' "$D/probeM$t.log" 2>/dev/null | cut -c1-200 || true
+
+  docker cp "$D/arc_pybench.py" "$name":/tmp/arc_pybench.py
+  for cell in k1k-c1 k1k-c4 k1k-c8 k1k-c16 k8k-c1 k8k-c4 k8k-c16 k32k-c1 k32k-c4; do
+    log "tag $t pybench cell $cell start"
+    docker exec "$name" bash -c "cd /tmp && python3 arc_pybench.py um$t $cell" \
+      >> "$D/pybenchM$t.log" 2>&1 || log "tag $t cell $cell raised (kept)"
+  done
+  n_cells=$(grep -c '^CELL ' "$D/pybenchM$t.log" 2>/dev/null || true)
+  if [ "$n_cells" -ge 7 ]; then
+    echo "R417M2_PYBENCH_DONE tag=$t cells=$n_cells"
+  else
+    echo "R417M2_PYBENCH_PARTIAL tag=$t cells=$n_cells (kept honest)"
+  fi
+  grep '^CELL ' "$D/pybenchM$t.log" 2>/dev/null || true
+
+  docker cp "$D/bench_run7n.py" "$name":/tmp/bench_run7n.py
+  docker exec "$name" bash -c "cd /tmp && python3 bench_run7n.py" \
+    >> "$D/run7nM$t.log" 2>&1 || log "tag $t run7n raised (kept)"
+  if grep -q '^BENCH_RUN7N_DONE' "$D/run7nM$t.log" 2>/dev/null; then
+    echo "R417M2_RUN7N_DONE tag=$t"
+  else
+    echo "R417M2_RUN7N_PARTIAL tag=$t (run7nM$t.log banked)"
+  fi
+  grep -E '^agg|^solo200' "$D/run7nM$t.log" 2>/dev/null || true
+
+  # the speculation + posture evidence from the engine's own log
+  n_acc=$(grep -c "accept" "$D/serveM$t.log" 2>/dev/null || true)
+  echo "R417M2_SPECEVID tag=$t accept_lines=$n_acc"
+  grep -E "speculative_config=|Graph capturing finished|XPU KV cache size|init engine" \
+    "$D/serveM$t.log" 2>/dev/null | cut -c1-260 | head -6 || true
+  grep -c "Using.*GDN_ATTN\|GDN_ATTN" "$D/serveM$t.log" 2>/dev/null \
+    | sed 's/^/R417M2_GDNEVID tag='"$t"' lines=/' || true
+}
+
+kill_posture() {  # $1 = tag -- whole container = whole process tree
+  local name="arc-r417m$1"
+  pid=$(docker exec "$name" cat "/leg/m$1.pid" 2>/dev/null | tr -dc '0-9' || true)
+  if [ -n "$pid" ]; then
+    docker exec "$name" kill -9 "$pid" 2>/dev/null || true
+  fi
+  docker stop -t 10 "$name" > /dev/null 2>&1 || true
+  docker rm -f "$name" > /dev/null 2>&1 || true
+}
+
+# ---- the GPU window -----------------------------------------------------
+docker stop -t 30 radiance-test > /dev/null 2>&1
+touch "$D/w14_stopped"
+echo "R417M2_W14_DOWN"
+log "radiance-test stopped for the posture-ladder window (r262 restores at EXIT)"
+
+# ---- the ladder: MTP k3 at the fork-parity GMU first, then the shorter ----
+# max-model-len (the dead boot's own estimate named 166400 -> 131072).
+BOOT_TAG=""
+launch_posture G9 "$(spec_flag 3)" "" 0.9 262144
+if [ "$HEALTH" = "1" ]; then
+  echo "R417M2_HEALTH_OK tag=G9 gmu=0.9 maxlen=262144 depth=3"
+  BOOT_TAG=G9
+else
+  echo "R417M2_BOOT_DEAD tag=G9 gmu=0.9 maxlen=262144 (serveMG9.log banked)"
+  grep -E "estimated maximum model length|Available KV cache" "$D/serveMG9.log" 2>/dev/null | cut -c1-240 || true
+  kill_posture G9
+  log "G9 DEAD"
+  launch_posture L131 "$(spec_flag 3)" "" 0.8 131072
+  if [ "$HEALTH" = "1" ]; then
+    echo "R417M2_HEALTH_OK tag=L131 gmu=0.8 maxlen=131072 depth=3"
+    BOOT_TAG=L131
+  else
+    echo "R417M2_BOOT_DEAD tag=L131 gmu=0.8 maxlen=131072 (serveML131.log banked)"
+    tail -12 "$D/serveML131.log" 2>/dev/null | cut -c1-240 || true
+    kill_posture L131
+    log "L131 DEAD"
+  fi
+fi
+if [ -n "$BOOT_TAG" ]; then
+  battery "$BOOT_TAG"
+  kill_posture "$BOOT_TAG"
+  log "posture $BOOT_TAG measured and torn down"
+else
+  echo "R417M2_MTP_DEAD both MTP postures refused (honest RED)"
+fi
+
+# ---- teardown ------------------------------------------------------------
+for t in G9 L131; do
+  docker rm -f "arc-r417m$t" > /dev/null 2>&1 || true
+done
+echo "R417M2_CONTAINER_DOWN"
+log "upstream posture-ladder containers down"
+
+echo "R417M2_DONE $(date -u +%Y-%m-%dT%H:%M:%SZ) tag=${BOOT_TAG:-NONE}"
+exit 0

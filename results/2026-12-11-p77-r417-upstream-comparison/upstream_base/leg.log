@@ -1,0 +1,22 @@
+[r417] 15:23:59Z radiance-test stopped for the window (r262 restores at EXIT)
+[r417] 15:24:00Z upstream container up (id in docker ps)
+[r417] 15:24:00Z posture A launched (champion parity)
+[r417] 15:27:15Z evidence log = serveA.log (posture A)
+[r417] 15:27:15Z BOOT_EVIDENCE pat='Using Flash Attention backend' count=0
+[r417] 15:27:15Z BOOT_EVIDENCE pat='Using Triton backend' count=0
+[r417] 15:27:15Z BOOT_EVIDENCE pat='Using TurboQuant' count=0
+[r417] 15:27:15Z BOOT_EVIDENCE pat='quantization=' count=1
+[r417] 15:27:15Z BOOT_EVIDENCE pat='kv_cache_dtype' count=2
+[r417] 15:27:15Z BOOT_EVIDENCE pat='GPU KV cache size' count=0
+[r417] 15:27:15Z BOOT_EVIDENCE pat='mamba' count=4
+[r417] 15:27:15Z BOOT_EVIDENCE pat='chunk_gdn' count=0
+[r417] 15:27:15Z BOOT_EVIDENCE pat='Mamba2' count=0
+[r417] 15:27:15Z BOOT_EVIDENCE pat='torch.compile' count=0
+[r417] 15:27:19Z pybench cell k1k-c1 start
+[r417] 15:27:46Z pybench cell k1k-c4 start
+[r417] 15:27:59Z pybench cell k1k-c8 start
+[r417] 15:28:15Z pybench cell k8k-c1 start
+[r417] 15:28:43Z pybench cell k8k-c4 start
+[r417] 15:28:55Z pybench cell k32k-c1 start
+[r417] 15:29:30Z pybench cell k32k-c4 start
+[r417] 15:30:50Z upstream container down

@@ -1,0 +1,180 @@
+"""r417_make_mtp2.py -- derive the SECOND upstream MTP ladder (r417_upstream_mtp2.sh)
+from the first (r417_upstream_mtp.sh).
+
+WHY: the first ladder's M3 posture (upstream native MTP k3 at the fork's
+EXACT posture flags -- max-model-len 262144, GMU 0.8) died at boot with the
+engine's own refusal: with the draft model resident the KV budget fell to
+3.17 GiB, short of the 4.72 GiB that 262144 needs (its estimate: maximum
+model length 166400). That is an honest-RED row for "upstream at the fork's
+flags". A strategic diagnostic owes upstream its BEST posture too, so the
+second ladder re-offers native MTP k3 on the two knobs the refusal names:
+
+  G9    GMU 0.9, max-model-len 262144   (the fork-parity KV pool attempt)
+  L131  GMU 0.8, max-model-len 131072   (run only when G9 is dead)
+
+Transcription-free derivation (the r409b/r413 law): every replacement is a
+count-asserted exact-substring edit on the parent's bytes; the battery,
+helpers, guards and restore trap stay byte-identical except for the
+enumerated renames. A needle found the wrong number of times REFUSES.
+
+Usage: python tools/ar/r417_make_mtp2.py   (writes tools/ar/r417_upstream_mtp2.sh)
+"""
+
+import difflib
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE / "r417_upstream_mtp.sh"
+DST = HERE / "r417_upstream_mtp2.sh"
+
+NEW_HEAD = """#!/bin/bash
+# r417_upstream_mtp2.sh -- the SECOND upstream-vLLM MTP ladder of the r417
+# comparison (OWNER DIRECTIVE 2026-12-11, the fork-vs-upstream strategic
+# diagnostic), derived from r417_upstream_mtp.sh by r417_make_mtp2.py.
+#
+# WHY THIS LADDER: the first ladder's M3 posture (native MTP k3 at the
+# fork's EXACT flags: max-model-len 262144, GMU 0.8) died at boot on the
+# engine's own refusal -- the draft model resident, the KV budget fell to
+# 3.17 GiB against the 4.72 GiB that 262144 needs (its estimate: maximum
+# model length 166400). Honest RED for "upstream at the fork's flags"; a
+# strategic diagnostic also owes upstream its BEST posture, so this ladder
+# re-offers native MTP k3 on the two knobs the refusal names:
+#
+#   G9    --gpu-memory-utilization 0.9, max-model-len 262144 (the fork-parity
+#          KV-pool attempt; the fork serves MTP k3 at 262144 with 6.8 GiB)
+#   L131  GMU 0.8, max-model-len 131072 (run ONLY when G9 is dead)
+#
+# Fresh container per posture; a posture that dies is an honest-RED row
+# (death tail banked), never retried. Instruments: the SAME bytes as the
+# other r417 cells. Laws carried verbatim from the first ladder: guarded
+# EXIT-trap W14 restore, foreign containers never touched, radiance-test
+# stopped ONLY for the GPU window, kill by pidfile then container NAME only.
+#
+# Gates emitted:
+#   R417M2_PREFLIGHT / R417M2_IMAGE / R417M2_W14_DOWN
+#   R417M2_HEALTH_OK tag=T | R417M2_BOOT_DEAD tag=T
+#   R417M2_PROBE_OK|FAIL tag=T / R417M2_PYBENCH_DONE|PARTIAL tag=T
+#   R417M2_RUN7N_DONE|PARTIAL tag=T / R417M2_SPECEVID tag=T
+#   R417M2_CONTAINER_DOWN / R417M2_DONE / W14_RESTORE rc
+"""
+
+NEW_BODY = """# ---- the ladder: MTP k3 at the fork-parity GMU first, then the shorter ----
+# max-model-len (the dead boot's own estimate named 166400 -> 131072).
+BOOT_TAG=""
+launch_posture G9 "$(spec_flag 3)" "" 0.9 262144
+if [ "$HEALTH" = "1" ]; then
+  echo "R417M2_HEALTH_OK tag=G9 gmu=0.9 maxlen=262144 depth=3"
+  BOOT_TAG=G9
+else
+  echo "R417M2_BOOT_DEAD tag=G9 gmu=0.9 maxlen=262144 (serveMG9.log banked)"
+  grep -E "estimated maximum model length|Available KV cache" "$D/serveMG9.log" 2>/dev/null | cut -c1-240 || true
+  kill_posture G9
+  log "G9 DEAD"
+  launch_posture L131 "$(spec_flag 3)" "" 0.8 131072
+  if [ "$HEALTH" = "1" ]; then
+    echo "R417M2_HEALTH_OK tag=L131 gmu=0.8 maxlen=131072 depth=3"
+    BOOT_TAG=L131
+  else
+    echo "R417M2_BOOT_DEAD tag=L131 gmu=0.8 maxlen=131072 (serveML131.log banked)"
+    tail -12 "$D/serveML131.log" 2>/dev/null | cut -c1-240 || true
+    kill_posture L131
+    log "L131 DEAD"
+  fi
+fi
+if [ -n "$BOOT_TAG" ]; then
+  battery "$BOOT_TAG"
+  kill_posture "$BOOT_TAG"
+  log "posture $BOOT_TAG measured and torn down"
+else
+  echo "R417M2_MTP_DEAD both MTP postures refused (honest RED)"
+fi
+"""
+
+
+def main() -> int:
+    src = SRC.read_bytes().decode("utf-8")
+    if "\r" in src:
+        print("REFUSE: CR byte in the parent runner")
+        return 1
+    lines = src.split("\n")
+    head_end = lines.index("set -uo pipefail")
+    old_head = "\n".join(lines[:head_end]) + "\n"
+
+    body_start = lines.index("# ---- the MTP ladder: k3 first, k1 as the fallback ------------------------")
+    body_end = lines.index('log "dtype cell window closed"')
+    old_body = "\n".join(lines[body_start : body_end + 1]) + "\n"
+
+    edits = [
+        (old_head, NEW_HEAD, 1),
+        ("D=/root/build/r417_upstream_mtp\n", "D=/root/build/r417_upstream_mtp2\n", 1),
+        ("r417m_restore_in_flight", "r417m2_restore_in_flight", 3),
+        ("[r417m] ", "[r417m2] ", 1),
+        (
+            "# generated by r417_upstream_mtp.sh -- upstream v0.35.0 posture $1\n",
+            "# generated by r417_upstream_mtp2.sh -- upstream v0.35.0 posture $1\n",
+            1,
+        ),
+        (
+            '# $1 = tag, $2 = spec flag text ("" = none), $3 = dtype flag ("" = auto)\n',
+            '# $1 = tag, $2 = spec flag text ("" = none), $3 = dtype flag ("" = auto),\n'
+            "# $4 = gpu-memory-utilization, $5 = max-model-len\n",
+            1,
+        ),
+        (
+            "--tensor-parallel-size 2 --gpu-memory-utilization 0.8 \\\\\n  --max-model-len 262144 ",
+            "--tensor-parallel-size 2 --gpu-memory-utilization $4 \\\\\n  --max-model-len $5 ",
+            1,
+        ),
+        (
+            "# $1 = tag, $2 = spec flag, $3 = dtype flag -> HEALTH\n",
+            "# $1 = tag, $2 = spec flag, $3 = dtype flag, $4 = gmu, $5 = maxlen -> HEALTH\n",
+            1,
+        ),
+        (
+            'write_serve_script "$tag" "$2" "$3"\n',
+            'write_serve_script "$tag" "$2" "$3" "$4" "$5"\n',
+            1,
+        ),
+        (old_body, NEW_BODY, 1),
+        (
+            'for t in 3 1 F; do\n  docker rm -f "arc-r417m$t" > /dev/null 2>&1 || true\ndone\n',
+            'for t in G9 L131; do\n  docker rm -f "arc-r417m$t" > /dev/null 2>&1 || true\ndone\n',
+            1,
+        ),
+        ("R417M_", "R417M2_", 0),  # 0 = counted on the text this step sees
+        (
+            "R417M2_DONE $(date -u +%Y-%m-%dT%H:%M:%SZ) mtp_depth=${BOOT_K:-NONE} dtype_cell=F",
+            "R417M2_DONE $(date -u +%Y-%m-%dT%H:%M:%SZ) tag=${BOOT_TAG:-NONE}",
+            1,
+        ),
+    ]
+    out = src
+    applied = []
+    for old, new, want in edits:
+        if want == 0:
+            want = out.count(old)
+            if want == 0:
+                print(f"REFUSE: nothing left to rename ({old!r})")
+                return 1
+        n = out.count(old)
+        if n != want:
+            print(f"REFUSE: needle {old.splitlines()[0][:70]!r} found {n}x (expected {want})")
+            return 1
+        out = out.replace(old, new)
+        applied.append((old, new, want))
+    if "BOOT_K" in out or "dtype_cell" in out or "R417M_" in out:
+        print("REFUSE: a first-ladder residue survives (BOOT_K / dtype_cell / R417M_)")
+        return 1
+    DST.write_bytes(out.encode("utf-8"))
+    diff = list(difflib.unified_diff(src.splitlines(), out.splitlines(), SRC.name, DST.name, lineterm="", n=0))
+    changed = [ln for ln in diff if ln[:1] in "-+" and ln[:3] not in ("+++", "---")]
+    print(f"R417_MTP2_DERIVED {DST.name} lines {len(out.splitlines())} edits {len(applied)}")
+    for old, _new, want in applied:
+        print(f"  EDIT x{want}: {old.splitlines()[0][:78]!r}")
+    print(f"R417_MTP2_DELTA changed_lines={len(changed)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
