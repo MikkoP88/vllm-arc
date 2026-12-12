@@ -1,0 +1,9 @@
+R419_BASE_ERA_OK (built_by=r413, no p74s fork sha)
+R419_PROBE_TARBALL_OK (45c6ace3365cff57aced33da2356611b)
+R419_PROBE_CTX_OK (the 2 overlay files at the committed md5s)
+R419_PROBE_ASSERT_OK (the embedded assert extracts byte-identical: md5 277c32398c34a552ea210b584bf28329)
+R419_PROBE_FAILED rc=127 (the FULL assert refused on the base image)
+-- the log tail (/root/build/p74probe_r419/probe_assert.log):
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/opt/venv/bin/bash": stat /opt/venv/bin/bash: no such file or directory
+
+Run 'docker run --help' for more information

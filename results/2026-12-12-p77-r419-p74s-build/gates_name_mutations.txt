@@ -1,0 +1,26 @@
+T0_EMBED_BYTE_IDENTICAL (9751 bytes)
+T1_PASS ship   reads=29 assigned=32 strict-first=True
+T1_PASS build  reads=33 assigned=33 strict-first=True
+T1_PASS probe  reads=23 assigned=23 strict-first=True
+T2_PRE: as-run build: stamp lines=0, bare $BUILT reads=2, ${BUILT} reads=1
+REFUSED the build tool | R419_MAKE_FAIL: the build tool reads ['BUILT'] the tool never assigns
+T2_ASRUN_BUILD_REFUSED
+REFUSED the ship tool | R419_MAKE_FAIL: the ship tool: the first command is 'export SSH_ASKPASS=/tmp/askpass.sh SSH_ASKPASS_REQUIRE=force DISPLAY=:0', not set -euo pipefail
+T3_ASRUN_SHIP_REFUSED
+REFUSED the probe tool | R419_MAKE_FAIL: the probe tool reads ['GHOST'] the tool never assigns
+T4_GHOST_REFUSED
+REFUSED the build tool | R419_MAKE_FAIL: the build tool: an arithmetic context lies outside the name census
+T5_ARITH_REFUSED
+REFUSED the probe tool | R419_MAKE_FAIL: the name census is VACUOUS on the probe tool: the dropped-line mutation flags [] != [PDIR]
+T6_VACUOUS_ARM_FIRES
+REFUSED the build tool | R419_MAKE_FAIL: the build tool reads ['BUILT'] the tool never assigns
+REFUSED the build tool | R419_MAKE_FAIL: the build tool: the canonical line 'BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)\n' appears 0 != 1 times
+T7_CANONICAL_ABSENT_REFUSED (both arms)
+REFUSED the ship tool | R419_MAKE_FAIL: the ship tool: the first command is 'export SSH_ASKPASS=/tmp/askpass.sh SSH_ASKPASS_REQUIRE=force DISPLAY=:0', not set -euo pipefail
+T8_STRICT_MOVED_REFUSED
+ORACLE_LEGAL_OK (32 snippets: the census silent, real bash survives)
+ORACLE_FLAGGED_OK (18 snippets: real bash dies 'unbound variable')
+ORACLE_ARITH_OK (4 snippets: refused by the census, alive in bash)
+ORACLE_FLOOR continuation  census=[] real_bash_dies=True
+ORACLE_FLOOR positional    census=[] real_bash_dies=True
+MUT10_OK

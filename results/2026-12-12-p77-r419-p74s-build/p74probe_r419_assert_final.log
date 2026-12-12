@@ -1,0 +1,77 @@
+P74S_BYTES_OK 2 files installed byte-identical (the r418 detector md5 563832177444610436af5d15639ed46c + the r43 shadow md5 6c4dd9f4372b895a8bfa7811b3ab9619)
+P74S_INHERITED_OK the 7 inherited kit files byte-identical (the adapter == the p74r bytes + the r387-proven 6 -- the overlay is 2 files, the shadow's installed md5 proven by the byte law above)
+P74S_KIT_FORM_OK the converged set lives in the installed kit (312 forms at expected counts: the r389 wrapper-first walk, the r390 third cache class, the r393 itemsize law, the r396 per-attention-group engines end-to-end, the r398 mamba pool-view fix end-to-end, the r400 block-outermost stride-law fix end-to-end, the r402 per-layer seed-sizing fix end-to-end, the r405 load-path byte-view fix end-to-end, the r407 load-side seed-expectation fix end-to-end, the r410 FA2-pool view + fail-loud refusal + detector pair-row guard end-to-end + the r412 ninth-defect detector fix + THE r418 TENTH-DEFECT FIX [the 201 adapter forms incl. the fall-through count law + the 47 detector forms: 31 carried [12 r410 + 18 r412 + the registry's shared-object import] + 16 NEW r418 + the 38 shadow forms: 19 carried r43 + 19 NEW r418]; the 26 stale forms GONE -- 16 carried adapter [3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era + 2 p74n-era + 1 p74o-era] + 9 detector [4 p74p-era carried + 3 p74q-era + 2 NEW p74r-era] + 1 shadow [the convicted stride-blind from-ptr reconstruction])
+P74S_AST_OK the connector's 8 methods + the module-level engine builders + the walk isinstance LINE order (['UniformTypeKVCacheSpecs', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec', 'MambaSpec', 'MLAAttentionSpec', 'FullAttentionSpec', 'SlidingWindowSpec']): the wrapper branch FIRST, the MLA-compressed class before every Full/Sliding classification
+P74S_R398_ORDER_OK the r398 ordering chains live (the register chain: padded capture -> exact gate -> region loop -> census log -> wiring; the store guard before the load guard; the tuple key before the dedup collapse; the field decls before the walk capture before the register read)
+P74S_R400_ORDER_OK the r400 ordering chains live (the exact gate before the r400 law head; the two-pool-classes comment before the pool-pitch derivation before the span assert before the strided append; the strided branch BEFORE the else stride law; the else region bound BEFORE the .view append; the loop closes BEFORE the census log)
+P74S_R402_ORDER_OK the r402 ordering chains live (the get_shape law comment before the sum read; the canary before the r31 tolerance guard; the register comment before the measurement before the row derivs before the connector field set before the row block before the census log; the census before the r400 regions code)
+P74S_R405_ORDER_OK the r405 ordering chains live (the sixth-defect comment before the byte rows deriv before the byte-view write -- the load-path route cannot silently reorder)
+P74S_R407_ORDER_OK the r407 ordering chains live (the assignment head before the seventh-defect comment before the nested getattr before the sum read; the fixed expectation lands BEFORE the guard pair that consumes it -- the sizing term cannot silently move)
+P74S_R410_ORDER_OK the r410 ADAPTER ordering chains live (the r43 branch before the FA2 branch, the comment before the row-even guard before the view before the data_ptr proof, the in-branch refusal before the fail-loud tail refusal before the next method)
+P74S_R412_ORDER_OK the r412 detector ordering chains live (the header lane-class line before the function; the r410 comment before the stride read before the r412 ninth-defect comment before the _nh2 flag before the _nh1 flag before the disjunction gate before the metadata-only canonicalization before the bs resolve before the announce -- the strided= tail before the form= tail, the form= LAST)
+P74S_R418_DET_ORDER_OK the r418 detector ordering chain live: the import -> the tenth-defect comment -> the connector cite -> the live-form law -> the registry attr -> the getter -> the registry read -> the registry create -> the publish def -> the page-view reshape -> the copy refusal -> the registry write -> the correction note -> the r412 note rewrap -> the honest-correction tail -> the publish comment -> the announce
+P74S_R418_SHADOW_ORDER_OK the r418 shadow ordering chain live: the r43 header -> the tenth-defect comment -> the connector cite -> the import -> the capture slot -> the unregistered flag -> the registry attr -> the getter -> the registry read -> the registry create -> the page-view def -> the unregistered decl -> the registry lookup -> the fallback announce -> the fallback return -> the shape guard -> the refusal -> the list-form branch -> the certified-view comment -> the consumption -> the store source
+P74S_PYCOMPILE_OK the r410+r412+r418 kit + the whole lmcint tree + the inherited patch files
+P74S_ITEMSIZE_OK the dtype itemsize INT attribute probe-proven on THIS image (uint8=1 bfloat16=2 float16=2 float32=4 fp8_e4m3fn=1 fp8_e5m2=1, none callable)
+INFO 12-12 03:30:36 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-12 03:30:36 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-12 03:30:36 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-12 03:30:36 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 03:30:45 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-12 03:30:45 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+WARNING 12-12 03:30:45 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+[32;20m[2026-12-12 03:30:47,713] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+[32;20m[2026-12-12 03:30:47,917] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,941] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,942] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,945] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,946] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,947] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,955] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,956] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,963] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,971] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,973] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,975] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,976] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,977] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,981] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,983] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,984] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:47,998] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 03:30:48,001] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+P74S_REGISTRATION_OK 4 lazy paths live in ModelRegistry
+P74S_ADAPTER_OK qwen4_moe registered
+[utils@lmcint] src-override OK (pid=1)
+[vllm_v1_adapter@lmcint] src-override OK (pid=1)
+[lmcache_integration@lmcint] src-override OK (pid=1)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+P74S_IMPORT_OK the r410+r412 kit imports through the ENGINE path (src-override finder first, the lmcint sources swapped in -- QSAIdxPageConnector + _init_qsa_idx_engine + _init_lmcache_engine + _arc_attn_pool_view live)
+INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK (already imported)
+INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK (already imported)
+INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK (already imported)
+INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK (already imported)
+INFO 12-12 03:30:48 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.config.cache', 'vllm.v1.attention.backends.registry']
+INFO 12-12 03:30:48 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+WARNING 12-12 03:30:48 [platform.py:289] ArcXpuPlatform: vllm.config.cache imported before platform install — MX kv dtypes admitted via CacheConfig validation alias (boot path uses the true Literal source transform).
+[32;20m[2026-12-12 03:30:48,048] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+[33;20m[2026-12-12 03:30:48,049] LMCache WARNING:[0m NL_X_NB_BS_NH_TWO_HS_Spec.__init__ is deprecated: NL_X_NB_BS_NH_TWO_HS is superseded by NL_X_NB_BS_NH_CS (raw 4-D content-size layout) [3m(utils.py:764:lmcache.utils)[0m
+[32;20m[2026-12-12 03:30:48,055] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+P74S_DETECTOR_OK the r412 detector override installs through the ENGINE-path wheel hook (VLLM_Detector.discover -> _arc_discover, the _nh1 flag + the metadata-only permute + the form= tail live in its source, the p74p-era contiguity gate + the r410-era dim-1-only triple GONE)
+P74S_PUBLISH_OK the r418 publish machinery live (the registry on lmcache_native created on demand + shared by both kit halves, the kit detector single-installed in the wheel-hook kit namespace, the class bound)
+P74S_SHADOW_OK the r418 shadow override installs through the ENGINE-path wheel hook (multi_layer_kv_transfer -> _arc_multi_layer_kv_transfer, ORIG captured, the from-ptr helper bound, the stride-blind from-ptr reconstruction GONE from the installed bytes; the two kit halves run in SEPARATE kit namespaces over ONE shared registry)
+P74S_HANDSHAKE_OK the r418 handshake live on the installed kit (the real stock register path -> the installed detector publishing -> the installed shadow's ptrs branch: the registered D2H byte-true vs the engine's own law with ZERO from-ptr reconstructions and every blk>=1 row discriminated from the blind law, the geometry mismatch refusing loudly, the registered H2D == residue + exactly the true-law writes, the unregistered fallback LOUD once + the blind law reproduced byte for byte)
+P74S_IDXDTYPE_OK the r372 resolver still resolves (unset -> bfloat16/auto; fp8 -> float8_e4m3fn)
+P74S_IMAGE_ASSERTS_OK

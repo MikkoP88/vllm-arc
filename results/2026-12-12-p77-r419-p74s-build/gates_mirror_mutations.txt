@@ -1,0 +1,7 @@
+MUT0 the shipped probe passes the gate
+MUT1 venv bash REFUSED: R419_MAKE_FAIL: the probe names an entrypoint the build tool never uses: ['/opt/venv/bin/bash'] (the build transients ride ['/bin/bash'])
+MUT2 wipe dropped REFUSED: R419_MAKE_FAIL: the probe's transient drops the RUN seat statement 'find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true' (carries ['/opt/venv/lib/pyth
+MUT3 ld path rewritten REFUSED: R419_MAKE_FAIL: the probe's transient drops the RUN seat statement 'export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib' (carries ['/opt/venv/lib/python3.12/site-packages'
+MUT4 foreign build entrypoint REFUSED: R419_MAKE_FAIL: the build tool names entrypoints ['/bin/bash', '/bin/sh'] != /bin/bash, the one shell every build transient rides
+MUT5 entrypoint-less probe REFUSED: R419_MAKE_FAIL: the probe names no --entrypoint: its transient would ride the image's own entrypoint, never the build's shell
+MUT9_OK (the transient-mirror gate refuses all five mutations)

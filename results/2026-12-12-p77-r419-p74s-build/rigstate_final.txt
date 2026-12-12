@@ -1,0 +1,43 @@
+== R419 RIG STATE (read-only capture) ==
+captured=2026-12-12T03:59:12Z
+== stage dir ==
+total 260
+drwxr-xr-x   2 root root   4096 Dec 12 03:30 .
+drwxr-xr-x 486 root root 217088 Dec 12 03:31 ..
+-rw-r--r--   1 root root  30720 Dec 12 03:30 p74s_delta_r419.tar
+-rw-r--r--   1 root root     54 Dec 12 03:30 p74s_delta_r419.tar.md5
+-rw-r--r--   1 root root     66 Dec 12 03:30 p74s_probe_ok
+== stage md5 ==
+45c6ace3365cff57aced33da2356611b  p74stage_r419/p74s_delta_r419.tar
+a81c7373e56f5cb1a575e6ac28b9b1cb  p74stage_r419/p74s_delta_r419.tar.md5
+0146a4202c835c3bef9e5bc2e76c2cff  p74stage_r419/p74s_probe_ok
+== the probe-ok marker (tarball md5 + build-runner md5) ==
+45c6ace3365cff57aced33da2356611b c2030691fb3a5cdc92016235983a976a
+== the probe dir ==
+total 316
+drwxr-xr-x   3 root root   4096 Dec 12 02:33 .
+drwxr-xr-x 486 root root 217088 Dec 12 03:31 ..
+-rw-r--r--   1 root root  75263 Dec 12 03:30 assert_full.py
+drwxr-xr-x   3 root root   4096 Dec 12 02:33 ctx
+-rw-r--r--   1 root root  13654 Dec 12 03:30 probe_assert.log
+1bda082febfa21038f5e4e69c2734db9  p74probe_r419/probe_assert.log
+== the installed runners ==
+c2030691fb3a5cdc92016235983a976a  r419_build_p74s.sh
+b68c8541eb071675cb9173ca02ba8243  r419_probe_p74s.sh
+== the image ==
+vllm-arc:v0.30.0-b70-p74s sha256:4c00bae9ae65cba3424cbc695feb2b95c525015886958ee03b13aa5fc942ed5d 2026-12-12 03:31:34 +0000 UTC 65.9GB
+id=sha256:4c00bae9ae65cba3424cbc695feb2b95c525015886958ee03b13aa5fc942ed5d
+created=2026-12-12T03:31:34.210271558Z size=16263768691 arch=amd64
+labels={"image.omix.version":"0.1.0","org.opencontainers.image.authors":"Intel Corporation","org.opencontainers.image.created":"2026-06-08T12:53:11+00:00","org.opencontainers.image.description":"Open Middleware X<sup>e</sup> is a set of highly optimized deep learning frameworks and tools for Intel GPUs to accelerate AI workloads.","org.opencontainers.image.documentation":"https://github.com/intel/containers","org.opencontainers.image.licenses":"MIT","org.opencontainers.image.revision":"ac12083301cbdbe06135882d401f7877b0b512db","org.opencontainers.image.source":"https://github.com/intel/containers","org.opencontainers.image.title":"Open Middleware X<sup>e</sup>","org.opencontainers.image.url":"https://www.intel.com","org.opencontainers.image.version":"20260608"}
+== the installed kit, read from the image ==
+kit_dir=SP/vllm_gaudi/xpu/patches/lmcint
+563832177444610436af5d15639ed46c  SP/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py
+6c4dd9f4372b895a8bfa7811b3ab9619  SP/vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py
+1c4ae5e92f6179db074c93952d89a869  SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
+  220 SP/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py
+  191 SP/vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py
+  411 total
+== W14 ==
+w14_health=200
+{"object":"list","data":[{"id":"qwen3.8-flashnext","object":"model","created":1797047960,"owned_by":"vllm","root":"/mode
+== R419_RIGSTATE_DONE ==

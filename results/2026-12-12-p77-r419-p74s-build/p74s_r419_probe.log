@@ -1,0 +1,9 @@
+R419_BASE_ERA_OK (built_by=r413, no p74s fork sha)
+R419_PROBE_TARBALL_OK (45c6ace3365cff57aced33da2356611b)
+R419_PROBE_CTX_OK (the 2 overlay files at the committed md5s)
+R419_PROBE_ASSERT_OK (the embedded assert extracts byte-identical: md5 277c32398c34a552ea210b584bf28329)
+R419_PROBE_ASSERT_RUN_OK (the FULL assert green on the base: 24 markers, each once)
+R419_PROBE_OK (the FULL assert green on the base, 24 markers -- --network none, no GPU, no engine boot)
+NEXT: the build, in a SEPARATE ssh call --
+  nohup setsid bash /root/build/r419_build_p74s.sh > /root/build/p74s_r419_build.log 2>&1 &
+R419_DONE_PROBE
