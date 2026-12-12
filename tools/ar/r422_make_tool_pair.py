@@ -65,6 +65,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -234,6 +235,26 @@ def slice_once(content, start_marker, end_marker, end_inclusive, tag):
     if end_inclusive:
         b += len(end_marker)
     return rest[:b], content[:a], rest[b:]
+
+
+def slice_with_head(content, start_marker, end_marker, tag):
+    """slice_once for a CARRY: the returned block re-emits its own first
+    line BY CONSTRUCTION. slice_once's middle excludes the start marker
+    (its docstring carries the r419 lesson, four silent drops) -- and
+    the r422 generator dropped four MORE, one per carry site that forgot
+    (the ship's stage banner + serve-law header, the build's
+    base-refuses + staged-delta headers); two were fatal (a dropped
+    COMMENT header leaves its ' (...' remainder unquoted: an unclosed
+    subshell whose only ')' sits inside a comment swallows the rest of
+    the tool, the parse dies at the first unquoted ')', and NOTHING
+    after it executes). A site that means to carry its first line comes
+    through HERE; raw slice_once is for reading a block OUT (the
+    readers are frozen in SLICE_READERS, the heads censused by
+    _head_gate). The start marker must be a string LITERAL -- the head
+    census reads it off this file's own AST"""
+    mid, before, after = slice_once(content, start_marker, end_marker,
+                                    False, tag)
+    return start_marker + mid, before, after
 
 
 def splice_list(text, head, new_block):
@@ -663,7 +684,7 @@ echo "R422_DE_MD5 $NEW_DE_MD5 (the r418 kit detector -- INHERITED, the p74s byte
 echo "R422_TS_MD5 $NEW_TS_MD5 (the r418 kit shadow -- INHERITED, the p74s bytes)"
 echo "R422_SHIPPED $DST (3 files, tar md5 $TMD5)"
 echo "R422_NEXT: the PRE-BUILD PROBE in a SEPARATE ssh call:"
-echo "  ssh rig: nohup setsid bash /root/build/r422_probe_p74t.sh \\"
+echo "  ssh rig: nohup setsid bash /root/build/r422_probe_p74t.sh \\\\"
 echo "    > /root/build/p74t_r422_probe.log 2>&1 &"
 echo "  (poll for R422_PROBE_OK; the probe runs the byte-identical assert on the p74s base + the read-only """
 """overlay: --network none, no GPU, no engine boot)"
@@ -686,9 +707,9 @@ def ship_tail_carry():
     the PROBE_MD5 echo; the SERVE/AD/HK/PF/DE/TS + SHIPPED/NEXT/DONE
     echoes are authored for the r422 era"""
     ship = blob_text(R422_SHA, R419_SHIP_REL)
-    tail, _, _ = slice_once(
+    tail, _, _ = slice_with_head(
         ship, 'echo "== shipping (md5 verified in separate ssh calls)"',
-        '\necho "R419_SERVE_MD5', False, "the ship tail ladder")
+        '\necho "R419_SERVE_MD5', "the ship tail ladder")
     tail = replace_all(tail, "R419_", "R422_", 7, "the tail markers")
     tail = replace_all(tail, "p74s_delta_r419.tar", "p74t_delta_r422.tar", 5,
                        "the tarball name")
@@ -703,9 +724,9 @@ def ship_tail_carry():
 
 def ship_serve_carry():
     ship = blob_text(R422_SHA, R419_SHIP_REL)
-    serve, _, _ = slice_once(
+    serve, _, _ = slice_with_head(
         ship, "# the serve build law, RIG-SIDE", "\nTARBALL=",
-        False, "the serve block")
+        "the serve block")
     serve = replace_all(serve, "R419_", "R422_", 3, "the serve block tags")
     return serve
 
@@ -821,8 +842,8 @@ def build_base_refuses():
     FIRST, then the base era (p74r_* -> p74s_*) -- the reverse order
     would rename the newly-written base tokens a second time"""
     b = blob_text(R422_SHA, R419_BUILD_REL)
-    mid, _, _ = slice_once(b, "# --- base image refuses:", "# --- staged delta refuses",
-                           False, "the base refuses")
+    mid, _, _ = slice_with_head(b, "# --- base image refuses:",
+                                "# --- staged delta refuses", "the base refuses")
     mid = replace_all(mid, "p74s_fork_sha", "p74t_fork_sha", 2, "the image tag")
     mid = replace_once(mid, "P74S_TAG", "P74T_TAG", "the unexpected-tag marker")
     mid = replace_all(mid, "p74r_fork_sha", "p74s_fork_sha", 2, "the base tag")
@@ -840,8 +861,8 @@ def build_base_refuses():
 
 def build_staged_delta():
     b = blob_text(R422_SHA, R419_BUILD_REL)
-    mid, _, _ = slice_once(b, "# --- staged delta refuses", "# --- build context",
-                           False, "the staged delta")
+    mid, _, _ = slice_with_head(b, "# --- staged delta refuses",
+                                "# --- build context", "the staged delta")
     mid = replace_all(mid, "R419_", "R422_", 4, "the staged-delta markers")
     mid = replace_all(mid, "p74s_delta_r419.tar", "p74t_delta_r422.tar", 4,
                       "the tarball name")
@@ -942,14 +963,11 @@ echo "R422_BASE_ERA_OK (the p74s base holds the convicted bytes: the adapter $OL
 def build_probe_gate():
     b = blob_text(R422_SHA, R419_BUILD_REL)
     # the gate's own first line is the slice START MARKER -- the middle
-    # EXCLUDES it, so the head re-emits (the r419 law: a site that
-    # means to carry its first line re-emits it; without it the
-    # probe_ok count is 1, not the 2 the gate reads)
-    head = "[ -f \"$STAGE/p74s_probe_ok\" ]"
-    mid, _, _ = slice_once(b, head,
-                           "\n# the converged-repair FORM preflight",
-                           False, "the probe gate")
-    mid = head + mid
+    # EXCLUDES it, so the carry goes through slice_with_head (without
+    # the head the probe_ok count is 1, not the 2 the gate reads)
+    mid, _, _ = slice_with_head(b, "[ -f \"$STAGE/p74s_probe_ok\" ]",
+                                "\n# the converged-repair FORM preflight",
+                                "the probe gate")
     mid = replace_all(mid, "p74s_probe_ok", "p74t_probe_ok", 2,
                       "the probe marker name")
     mid = replace_once(mid, "r419_probe_p74s.sh", "r422_probe_p74t.sh",
@@ -2557,6 +2575,136 @@ def _env_gate(assert_text, slice_all):
         fail("the LMC env block does not precede the first engine import")
 
 
+# ---- THE SLICE-HEAD LAWS + THE PARSE GATE (born at the r422 ship) ----
+# The first r422 trio passed every text gate and two of its three tools
+# did not parse: four carry slices dropped their start marker (the class
+# slice_once's own docstring records from r419) and the authored ship
+# tail echoed a literal quote one backslash short ('\"' where the r419
+# template emits '\\"'). The ship died at the bash parse BEFORE its
+# first ssh -- the rig untouched -- so the class cost a run, not a
+# build. Three laws make it structural:
+#   1) a carry goes through slice_with_head (the head by construction);
+#   2) _head_gate: every head stands in its tool EXACTLY once, the head
+#      table is exactly this file's own slice_with_head sites, and raw
+#      slice_once lives only in the frozen readers;
+#   3) _parse_gate: bash -n over the exact bytes about to be written --
+#      the only gate that sees quote parity.
+# rows are (the call-site marker, the form the tool carries AFTER the
+# counted renames)
+SLICE_HEADS = {
+    "ship": (
+        ('echo "== shipping (md5 verified in separate ssh calls)"',
+         'echo "== shipping (md5 verified in separate ssh calls)"'),
+        ("# the serve build law, RIG-SIDE", "# the serve build law, RIG-SIDE"),
+    ),
+    "build": (
+        ("# --- base image refuses:", "# --- base image refuses:"),
+        ("# --- staged delta refuses", "# --- staged delta refuses"),
+        ('[ -f "$STAGE/p74s_probe_ok" ]', '[ -f "$STAGE/p74t_probe_ok" ]'),
+    ),
+}
+# the functions allowed a RAW slice_once: each reads a block OUT -- the
+# needle functions' bodies (their defs are censused in ship_tool), the
+# proof's handoff slice, the r419 assert, the machinery identity, and
+# slice_with_head itself; a new raw slice is a reviewed edit HERE,
+# never an accident
+SLICE_READERS = ("slice_with_head", "ship_needle_functions", "handoff_slice",
+                 "assert_content", "machinery_gate")
+
+
+def _head_gate(tools):
+    """THE HEAD GATE, three censuses in order: THE READER LAW (raw
+    slice_once only from the frozen readers -- a carry reverted to a raw
+    slice refuses HERE, where the table census cannot mask it), THE
+    CENSUS OF THE CENSUS (the head table's call-site markers are EXACTLY
+    the start markers of this file's own slice_with_head calls: a carry
+    without a row, a row without a carry, a non-literal marker), THE
+    COUNT (every head stands in its tool exactly once: 0 is a dropped
+    head, 2 a doubled carry). Reads its own source, as machinery_gate
+    does"""
+    tree = ast.parse(rd(os.path.abspath(__file__)))
+    heads, raw, stack = {}, {}, []
+
+    class _Calls(ast.NodeVisitor):
+        def visit_FunctionDef(self, node):
+            stack.append(node.name)
+            self.generic_visit(node)
+            stack.pop()
+
+        def visit_Call(self, node):
+            if isinstance(node.func, ast.Name):
+                if node.func.id == "slice_with_head":
+                    arg = node.args[1] if len(node.args) > 1 else None
+                    if not isinstance(arg, ast.Constant) or not isinstance(
+                            arg.value, str):
+                        fail("a slice_with_head start marker at line {} is"
+                             " not a string literal".format(node.lineno))
+                    heads.setdefault(arg.value, ".".join(stack))
+                elif node.func.id == "slice_once":
+                    raw.setdefault(".".join(stack), node.lineno)
+            self.generic_visit(node)
+
+    _Calls().visit(tree)
+    for func, line in sorted(raw.items()):
+        if func.split(".")[-1] not in SLICE_READERS:
+            fail("a raw slice_once at line {} lives in {!r}, not one of the"
+                 " readers {} -- a carry goes through slice_with_head"
+                 .format(line, func, SLICE_READERS))
+    table = {call for rows in SLICE_HEADS.values() for call, _final in rows}
+    if set(heads) != table:
+        fail("the census of the census: the slice_with_head sites and the"
+             " head table disagree (rows without a carry {}; carries"
+             " without a row {})".format(
+                 sorted(table - set(heads)), sorted(set(heads) - table)))
+    if sorted(tools) != sorted(SLICE_HEADS):
+        fail("the head gate got the tools {} != the table's {}".format(
+            sorted(tools), sorted(SLICE_HEADS)))
+    for tool, rows in sorted(SLICE_HEADS.items()):
+        for _call, final in rows:
+            n = tools[tool].count(final)
+            if n != 1:
+                fail("the {} tool carries the slice head {!r} {} != 1 times"
+                     " (0 is a dropped head, 2 a doubled carry)".format(
+                         tool, final, n))
+
+
+def _bash_exe():
+    """the bash of the parse gate: an ABSOLUTE path, never the bare name
+    (on Windows CreateProcess reaches System32's WSL shim before the
+    PATH -- the bare-bash law), proven by its own --version; ARC_BASH
+    may name one"""
+    cands = [os.environ.get("ARC_BASH"), shutil.which("bash")]
+    root = shutil.which("git")
+    for _ in range(3):
+        root = os.path.dirname(root) if root else None
+        if root:
+            cands.append(os.path.join(root, "usr", "bin", "bash.exe"))
+    if os.environ.get("EXEPATH"):
+        cands.append(os.path.join(os.environ["EXEPATH"], "usr", "bin",
+                                  "bash.exe"))
+    for cand in cands:
+        if not cand or not os.path.isfile(cand):
+            continue
+        proc = subprocess.run([cand, "--version"], stdin=subprocess.DEVNULL,
+                              capture_output=True, timeout=60)
+        if proc.returncode == 0 and b"GNU bash" in proc.stdout:
+            return cand
+    fail("the parse gate found no GNU bash (ARC_BASH may name one)")
+
+
+def _parse_gate(ship, build, probe):
+    """THE PARSE GATE: each emitted tool PARSES -- bash -n over the exact
+    bytes the next step writes (stdin, no file, nothing executed)"""
+    exe = _bash_exe()
+    for name, text in (("ship", ship), ("build", build), ("probe", probe)):
+        proc = subprocess.run([exe, "--norc", "-n"], input=text.encode("utf-8"),
+                              capture_output=True, timeout=120)
+        if proc.returncode != 0:
+            fail("the emitted {} tool does not parse (bash -n rc={}): {}"
+                 .format(name, proc.returncode,
+                         proc.stderr.decode("utf-8", "replace").strip()[:400]))
+
+
 def machinery_gate():
     """THE MACHINERY GATE: the carried machinery region is byte-identical
     to the fad813da blob region + the counted MACHINERY_RENAMES --
@@ -2695,6 +2843,14 @@ def main():
         ("the probe tool", probe, "PDIR=/root/build/p74probe_r422\n", "PDIR"),
     ):
         _shell_name_gate(label, text, drop, name)
+    # 5f) THE HEAD GATE: every slice start marker a carry consumes stands
+    #     in its tool exactly once, the head table is exactly this file's
+    #     own carry sites, and raw slice_once lives only in the readers
+    _head_gate({"ship": ship, "build": build})
+    # 5g) THE PARSE GATE: the three emitted tools PARSE (bash -n over
+    #     the exact bytes about to be written -- the only gate that sees
+    #     quote parity)
+    _parse_gate(ship, build, probe)
 
     # 6) the assert compiles + passes the undefined-name/redefinition
     #    face (the slice rides inside it -- its ambient reads resolve

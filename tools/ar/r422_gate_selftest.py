@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """r422_gate_selftest.py -- THE SELF-TEST of the generation-time gates
 of the r422 generator (tools/ar/r422_make_tool_pair.py): the three
-carried machinery gates (main() steps 5c/5d/5e), THE MACHINERY GATE and
-the three r422 slice gates (step 6b) -- a gate is worth what its
+carried machinery gates (main() steps 5c/5d/5e), THE MACHINERY GATE, the
+three r422 slice gates (step 6b), THE SLICE-HEAD GATE (5f) and THE PARSE
+GATE (5g) -- a gate is worth what its
 refusals are worth. Every refusal arm below re-creates the defect its
 gate was born from -- on the REAL as-run bytes where the rig caught it
 (the bank's as_run_tools copies, pinned by md5: the branch commits that
@@ -17,7 +18,8 @@ against its own model of bash.
      docker-run forms the build tool carries
   C  THE SHELL-NAME GATE (5e): the strict mode first, no bare read of a
      name the tool never assigns, arithmetic refused, never vacuous
-  D  THE BREADTH SWEEP: the census stays silent on every shipped runner
+  D  THE BREADTH SWEEP: the census stays silent on every shipped runner,
+     and every runner in the corpus PARSES (a real bash -n)
   E  THE WIRING: main() calls each gate exactly once, before the first
      tool is written (a gate nobody calls refuses nothing)
   F  THE SLICE GATES (6b): the carrier ambient law, the carrier
@@ -26,6 +28,13 @@ against its own model of bash.
   G  THE MACHINERY GATE: the generator's carried machinery region is
      re-derived from the r419 blob + the counted renames at every run;
      a hand edit to the region (or to a rename's new form) refuses
+  H  THE SLICE-HEAD GATE (5f) + THE PARSE GATE (5g), born at the r422
+     ship: the first trio passed every text gate and two of its three
+     tools did not parse (four carry slices dropped their start marker,
+     the ship tail echoed a literal quote one backslash short). Every
+     convicted form refuses: the dropped head, the doubled head, the
+     short-backslash tail, a head-table row without its carry, a carry
+     reverted to a raw slice_once
 
 The arms read the tools from the WORKING TREE, so this runs against an
 edited generator before anything is shipped.
@@ -45,8 +54,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO =os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AR = os.path.join(REPO, "tools", "ar")
 GEN_REL = "tools/ar/r422_make_tool_pair.py"
 # the AS_RUN arms read the r419 BANK deliberately: those are the bytes the
@@ -69,7 +79,8 @@ TOOLS = (
     ("probe", "r422_probe_p74t.sh", "PDIR=/root/build/p74probe_r422\n", "PDIR"),
 )
 GATES = ("_probe_extraction_gate", "_transient_mirror_gate", "_shell_name_gate",
-         "_ambient_gate", "_collision_gate", "_env_gate", "machinery_gate")
+         "_head_gate", "_parse_gate", "_ambient_gate", "_collision_gate",
+         "_env_gate", "machinery_gate")
 
 _SPEC = importlib.util.spec_from_file_location(
     "r422_make_tool_pair", os.path.join(REPO, GEN_REL))
@@ -174,6 +185,27 @@ def _rd(path):
 
 def _die(msg):
     raise SystemExit("R422_GATES_FAIL: " + msg)
+
+
+def _load_attempts(table, where, what):
+    """the bank copies, every one verified by md5 before any arm reads
+    them (the branch commits that carried these bytes do not survive
+    the squash-merge; the bank does)"""
+    out = {}
+    for rel, want in table:
+        path = os.path.join(where, rel)
+        if not os.path.isfile(path):
+            _die("the bank copy is missing: {} ({} read the banked"
+                 " bytes)".format(
+                     os.path.relpath(path, REPO).replace("\\", "/"), what))
+        out[rel] = _rd(path)
+        got = hashlib.md5(out[rel].encode("utf-8")).hexdigest()
+        if got != want:
+            _die("the bank copy {} is not the as-run bytes: md5 {} != {}".format(
+                rel, got, want))
+    print("bank bytes verified by md5 ({}): {}".format(
+        what, ", ".join(rel for rel, _w in table)))
+    return out
 
 
 def _refuses(label, gate, args, *want):
@@ -472,11 +504,26 @@ def _section_c(ship, build, probe, as_run):
 def _section_d():
     arithmetic = []
     silent = 0
+    parsed = 0
+    bash = _msys_bash()
     for path in sorted(glob.glob(os.path.join(AR, "*.sh"))):
         base = os.path.basename(path)
         if not re.search(r"_(ship|build|probe)_", base):
             continue
-        got = G._shell_name_census(_rd(path))
+        text = _rd(path)
+        # THE PARSE SWEEP (born at the r422 ship): a name-clean runner
+        # can still fail to PARSE -- quote parity is invisible to the
+        # census -- so every runner in the corpus goes through a real
+        # bash -n, the arithmetic refusals included
+        proc = subprocess.run([bash, "--norc", "-n"],
+                              input=text.encode("utf-8"),
+                              capture_output=True, timeout=120)
+        if proc.returncode != 0:
+            _die("{} does not parse (bash -n rc={}): {}".format(
+                base, proc.returncode,
+                proc.stderr.decode("utf-8", "replace").strip()[:200]))
+        parsed += 1
+        got = G._shell_name_census(text)
         if got is None:
             arithmetic.append(base)
             continue
@@ -488,8 +535,9 @@ def _section_d():
         silent += 1
     if silent < len(TOOLS):
         _die("the sweep found {} silent runners".format(silent))
-    print("D breadth: {} shipped runners silent, {} arithmetic refusals"
-          " ({})".format(silent, len(arithmetic), ", ".join(arithmetic)))
+    print("D breadth: {} shipped runners silent, {} parse-swept clean"
+          " (bash -n over the corpus), {} arithmetic refusals ({})".format(
+              silent, parsed, len(arithmetic), ", ".join(arithmetic)))
     return silent, arithmetic
 
 
@@ -599,18 +647,27 @@ MUT_REL = os.path.join(AR, ".r422_gate_selftest_mut.py")
 
 
 def _mutated_generator(old, new):
-    """a repo-depth copy of the generator carrying ONE counted mutation"""
+    """a repo-depth copy of the generator carrying ONE counted mutation.
+    The module is built by compile() + exec over the mutated text, NEVER
+    through a path loader: a loader consults the bytecode cache keyed by
+    (source mtime to the SECOND, source size), and two same-size
+    mutations written within one second hand the SECOND module the
+    FIRST one's bytecode -- constant tables included -- while the gate
+    under test reads the NEW source off the disk by path: the G2 arm
+    went VACUOUS on exactly that (the re-run of 2026-12-13; it had
+    passed at the commit by a second's luck). exec leaves no
+    __pycache__ entry either"""
     src = _rd(os.path.join(REPO, GEN_REL))
     if src.count(old) != 1:
         _die("the G mutation needle {!r} x{} != 1".format(
             old, src.count(old)))
+    mutated = src.replace(old, new, 1)
     with open(MUT_REL, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(src.replace(old, new, 1))
-    spec = importlib.util.spec_from_file_location("r422_make_tool_pair_mut",
-                                                 MUT_REL)
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = mod
-    spec.loader.exec_module(mod)
+        fh.write(mutated)
+    mod = types.ModuleType("r422_make_tool_pair_mut")
+    mod.__file__ = MUT_REL
+    sys.modules[mod.__name__] = mod
+    exec(compile(mutated, MUT_REL, "exec"), mod.__dict__)
     return mod
 
 
@@ -638,24 +695,86 @@ def _section_g():
         sys.modules.pop("r422_make_tool_pair_mut", None)
 
 
+# ---- H: the slice-head gate (5f) + the parse gate (5g) -- born at the r422
+# ---- ship: the first trio passed every text gate and two of its three tools
+# ---- did not parse (the ship died at the bash parse BEFORE its first ssh)
+# the ship tail's line continuation: TWO backslashes is the r419 template's
+# form (an escaped backslash, then the closing quote); ONE is the convicted
+# form (an escaped quote -- the string runs on past its newline and the
+# quote parity flips through the rest of the file)
+GOOD_TAIL = "r422_probe_p74t.sh " + "\\" * 2 + '"' + "\n"
+SHORT_TAIL = "r422_probe_p74t.sh " + "\\" + '"' + "\n"
+
+
+def _section_h(ship, build, probe):
+    tools = {"ship": ship, "build": build}
+
+    # H0 the shipped trio: every head stands once and every tool parses
+    G._head_gate(tools)
+    G._parse_gate(ship, build, probe)
+    print("H0 the shipped trio: every slice head stands once, all three"
+          " tools parse (bash -n)")
+
+    # H1 the convicted ship tail: one backslash short
+    if ship.count(GOOD_TAIL) != 1:
+        _die("the ship carries the two-backslash tail {} != 1 times".format(
+            ship.count(GOOD_TAIL)))
+    _refuses("H1 the one-backslash-short ship tail", G._parse_gate,
+             (ship.replace(GOOD_TAIL, SHORT_TAIL, 1), build, probe),
+             "ship tool does not parse", "bash -n")
+
+    # H2/H3 the convicted dropped heads (each leaves its ' (...' or bare
+    #    word remainder unquoted): the head gate counts 0, the parse dies
+    for tag, tool, head in (
+            ("H2 the ship's dropped serve-law header", "ship",
+             "# the serve build law, RIG-SIDE"),
+            ("H3 the build's dropped staged-delta header", "build",
+             "# --- staged delta refuses")):
+        if tools[tool].count(head) != 1:
+            _die("the {} tool carries the head {!r} {} != 1 times".format(
+                tool, head, tools[tool].count(head)))
+        m = dict(tools)
+        m[tool] = tools[tool].replace(head, "", 1)
+        _refuses(tag + " [head gate]", G._head_gate, (m,),
+                 "0 != 1 times", head)
+        _refuses(tag + " [parse gate]", G._parse_gate,
+                 (m["ship"], m["build"], probe),
+                 tool + " tool does not parse", "bash -n")
+
+    # H4 a doubled carry (the head re-emitted twice)
+    m = dict(tools)
+    m["build"] = build.replace(
+        "# --- base image refuses:",
+        "# --- base image refuses:\n# --- base image refuses:", 1)
+    _refuses("H4 a doubled head", G._head_gate, (m,), "2 != 1 times")
+
+    try:
+        # H5 a head-table row without its carry (the table drifted one
+        #    byte): the census of the census refuses
+        M = _mutated_generator(
+            '("# the serve build law, RIG-SIDE", "# the serve build law, RIG-SIDE"),',
+            '("# the serve build law, RIG-SIDEX", "# the serve build law, RIG-SIDE"),')
+        _refuses("H5 a head-table row without its carry", M._head_gate,
+                 (tools,), "census of the census", "RIG-SIDEX")
+
+        # H6 a carry reverted to a raw slice_once: THE READER LAW fires
+        #    first, where the table census could mask it
+        M = _mutated_generator("serve, _, _ = slice_with_head(",
+                               "serve, _, _ = slice_once(")
+        _refuses("H6 a carry reverted to a raw slice_once", M._head_gate,
+                 (tools,), "raw slice_once", "'ship_serve_carry'")
+    finally:
+        if os.path.exists(MUT_REL):
+            os.remove(MUT_REL)
+        sys.modules.pop("r422_make_tool_pair_mut", None)
+
+
+
 def main():
     text = {}
     for name, rel, _drop, _var in TOOLS:
         text[rel] = _rd(os.path.join(AR, rel))
-    as_run = {}
-    for rel, want in AS_RUN:
-        path = os.path.join(ATTEMPTS, rel)
-        if not os.path.isfile(path):
-            _die("the bank copy is missing: {} (the as-run refusal arms"
-                 " read the banked bytes)".format(
-                     os.path.relpath(path, REPO).replace("\\", "/")))
-        as_run[rel] = _rd(path)
-        got = hashlib.md5(as_run[rel].encode("utf-8")).hexdigest()
-        if got != want:
-            _die("the bank copy {} is not the as-run bytes: md5 {} != {}".format(
-                rel, got, want))
-    print("as-run bytes verified by md5: " + ", ".join(
-        rel for rel, _w in AS_RUN))
+    as_run = _load_attempts(AS_RUN, ATTEMPTS, "the as-run refusal arms")
     build, probe, ship = (text[TOOLS[1][1]], text[TOOLS[2][1]],
                           text[TOOLS[0][1]])
     _section_a(build, probe)
@@ -666,7 +785,8 @@ def main():
     _section_e()
     _section_f(build)
     _section_g()
-    print("R422_GATES_OK (A 6 + B 7 + C 13 + F 7 + G 3 + the {}-snippet"
+    _section_h(ship, build, probe)
+    print("R422_GATES_OK (A 6 + B 7 + C 13 + F 7 + G 3 + H 7 + the {}-snippet"
           " oracle; D {} runners silent / {} arithmetic; E wired over the"
           " {} gates)".format(
               len(LEGAL) + len(FLAGGED) + len(ARITH) + len(FLOOR),

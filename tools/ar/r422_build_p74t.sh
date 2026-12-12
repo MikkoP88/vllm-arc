@@ -57,7 +57,7 @@ OLD_PF_MD5=c92d5dc2d8212f29342364b9b6120604   # the p74s-era platform (NO r421 e
 WALK_LOOP='for g_idx, group in enumerate(kv_cache_config.kv_cache_groups):'
 HOOK_ENTRY='("vllm.v1.engine.core", "sched_kv_config_handoff")'
 
- p74s built on the 0646e706 content commit ---
+# --- base image refuses: p74s built on the 0646e706 content commit ---
 docker image inspect "$BASE" >/dev/null 2>&1 \
   || { echo "R422_NO_BASE (p74s)"; exit 1; }
 MFB=$(docker run --rm --entrypoint /bin/bash "$BASE" -c \
@@ -82,7 +82,7 @@ if docker image inspect "$IMG" >/dev/null 2>&1; then
 fi
 
 
- (the r422 ship step) ---
+# --- staged delta refuses (the r422 ship step) ---
 [ -f "$STAGE/p74t_delta_r422.tar" ] \
   || { echo "R422_NO_STAGED_TARBALL (run the ship step tools/ar/r422_ship_p74t.sh)"; exit 1; }
 [ -f "$STAGE/p74t_delta_r422.tar.md5" ] \

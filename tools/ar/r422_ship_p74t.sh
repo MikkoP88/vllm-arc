@@ -668,7 +668,7 @@ needP 1 "\"ArcXpuPlatform: in-place wheel hook %s <- patches.%s FAILED: %r\"," "
 echo "R422_PIN_KIT_OK (pinned kit carries the CONVERGED set: the r419 block re-derived against the actual fad813da bytes + the r421 fix -- 383 forms at expected counts [adapter 237: 201 carried + 0 count-moved + 19 NEW r421 + 17 coverage-remainder; hook 37: 26 curated + 11 surface-remainder; platform 24: 11 _WHEEL_HOOKS entries incl. the r421 entry + 13 installer route forms; detector 47; shadow 38], the 27 stale forms GONE [adapter 17: 16 r419-era + 1 retired at r421; detector 9; shadow 1])"
 
 
- (the r388/r391 precedent: the r386 build
+# the serve build law, RIG-SIDE (the r388/r391 precedent: the r386 build
 # is the rig's persisted file -- verified in place, NEVER re-shipped)
 RSV=$(ssh "$RIG" "md5sum /root/build/serve_arc_b70.sh 2>/dev/null | cut -d' ' -f1" < /dev/null)
 [ "$RSV" = "$SERVE_MD5" ] \
@@ -689,7 +689,7 @@ NFILES=$(git -C "$REPO" archive --format=tar "$R422_SHA" -- "$KITF_AD" "$KITF_HK
   || { echo "R422_SHIP_REFUSED (archive carries $NFILES files, expected 3)"; exit 1; }
 TMD5=$(md5sum "$LOCAL_TB" | cut -d' ' -f1)
 
-
+echo "== shipping (md5 verified in separate ssh calls)"
 # every ship INVALIDATES the probe ok-marker: the build re-requires a
 # probe pass on THIS shipped set (a re-generated assert over a
 # byte-identical tarball must never ride an earlier probe's pass)
@@ -725,7 +725,7 @@ echo "R422_DE_MD5 $NEW_DE_MD5 (the r418 kit detector -- INHERITED, the p74s byte
 echo "R422_TS_MD5 $NEW_TS_MD5 (the r418 kit shadow -- INHERITED, the p74s bytes)"
 echo "R422_SHIPPED $DST (3 files, tar md5 $TMD5)"
 echo "R422_NEXT: the PRE-BUILD PROBE in a SEPARATE ssh call:"
-echo "  ssh rig: nohup setsid bash /root/build/r422_probe_p74t.sh \"
+echo "  ssh rig: nohup setsid bash /root/build/r422_probe_p74t.sh \\"
 echo "    > /root/build/p74t_r422_probe.log 2>&1 &"
 echo "  (poll for R422_PROBE_OK; the probe runs the byte-identical assert on the p74s base + the read-only overlay: --network none, no GPU, no engine boot)"
 echo "  then the BUILD in a SEPARATE ssh call: nohup setsid bash /root/build/r422_build_p74t.sh > /root/build/p74t_r422_build.log 2>&1 & (poll for R422_DONE)"
