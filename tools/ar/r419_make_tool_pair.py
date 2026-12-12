@@ -2176,17 +2176,41 @@ def _transient_mirror_gate(probe, build):
     export, the interpreter call). The first probe named
     /opt/venv/bin/bash, a path the image never had: rc=127 before
     section 6 ever ran (caught on the rig, before any image build --
-    the probe's purpose; this gate moves the catch to generation time)"""
+    the probe's purpose; this gate moves the catch to generation time).
+    The entrypoint law is PER TRANSIENT, never per set: a docker run
+    that carries no --entrypoint of its own rides the image's entrypoint
+    (the serve script on this family) even when every sibling transient
+    is clean -- the r419 self-test's first run found the set-level form
+    passing exactly that (and refusing, in one breath, with a message
+    that blamed the build for the probe's emptiness)"""
     ep = re.compile(r"--entrypoint (\S+)")
     b_eps = set(ep.findall(build))
+    if b_eps != {"/bin/bash"}:
+        fail("the build tool names entrypoints {} != /bin/bash, the one"
+             " shell every build transient rides".format(sorted(b_eps)))
     p_eps = set(ep.findall(probe))
-    if b_eps != {"/bin/bash"} or not p_eps:
-        fail("the build tool names entrypoints {} != /bin/bash, the probe"
-             " {}".format(sorted(b_eps), sorted(p_eps)))
+    if not p_eps:
+        fail("the probe names no --entrypoint: its transient would ride"
+             " the image's own entrypoint, never the build's shell")
     if p_eps - b_eps:
         fail("the probe names an entrypoint the build tool never uses:"
              " {} (the build transients ride {})".format(
                  sorted(p_eps - b_eps), sorted(b_eps)))
+    stmt = None
+    for ln in probe.split("\n"):
+        if stmt is None:
+            if "docker run " not in ln or ln.lstrip().startswith("#"):
+                continue
+            stmt = ln
+        else:
+            stmt += " " + ln.strip()
+        if stmt.rstrip().endswith("\\"):
+            continue
+        if "--entrypoint /bin/bash" not in stmt:
+            fail("a probe transient carries no --entrypoint of its own:"
+                 " {!r} (the image's own entrypoint would run)".format(
+                     stmt[:90]))
+        stmt = None
 
     def stmts(text):
         return [s.strip() for s in " ".join(
