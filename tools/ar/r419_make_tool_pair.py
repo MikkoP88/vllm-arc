@@ -1975,13 +1975,18 @@ echo "R419_PROBE_ASSERT_OK (the embedded assert extracts byte-identical: md5 $GA
 # 5) THE FULL ASSERT (sections 1-6, all 24 markers) runs GREEN on the
 #    base image -- the SAME __pycache__ wipe + LD_LIBRARY_PATH + python
 #    call the build's docker RUN makes: the transient mirrors the RUN
-#    seat for seat, with the overlay bound read-only instead of copied
+#    seat for seat, with the overlay bound read-only instead of copied.
+#    The entrypoint is the build tool's own /bin/bash -- NEVER a venv
+#    path (the image carries no /opt/venv/bin/bash: the r419 first
+#    probe run died rc=127 before section 6 ever ran; the generator's
+#    transient-mirror gate now derives the token + the seat lines from
+#    the build tool itself)
 docker run --rm --network none \
   -v "$PDIR/ctx/$KITF_DE:$SP/$KITF_DE:ro" \
   -v "$PDIR/ctx/$KITF_TS:$SP/$KITF_TS:ro" \
   -v "$PDIR/ctx:/tmp/p74sst:ro" \
   -v "$PDIR/assert_full.py:/tmp/p74s_assert_full.py:ro" \
-  --entrypoint /opt/venv/bin/bash "$BASE_TAG" \
+  --entrypoint /bin/bash "$BASE_TAG" \
   -c 'SP=/opt/venv/lib/python3.12/site-packages; \
       find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true; \
       export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib; \
@@ -2140,6 +2145,53 @@ def _probe_extraction_gate(probe, build, want_md5):
              " fence".format(got, want_md5))
 
 
+def _transient_mirror_gate(probe, build):
+    """THE TRANSIENT-MIRROR GATE (the r419 first probe run): the probe's
+    transient may ride ONLY docker-run forms the build tool itself
+    carries -- the one --entrypoint every build transient uses (the
+    shell as-run-proven on this image family) and each seat statement
+    of the build's docker RUN (the __pycache__ wipe, the LD_LIBRARY_PATH
+    export, the interpreter call). The first probe named
+    /opt/venv/bin/bash, a path the image never had: rc=127 before
+    section 6 ever ran (caught on the rig, before any image build --
+    the probe's purpose; this gate moves the catch to generation time)"""
+    ep = re.compile(r"--entrypoint (\S+)")
+    b_eps = set(ep.findall(build))
+    p_eps = set(ep.findall(probe))
+    if b_eps != {"/bin/bash"} or not p_eps:
+        fail("the build tool names entrypoints {} != /bin/bash, the probe"
+             " {}".format(sorted(b_eps), sorted(p_eps)))
+    if p_eps - b_eps:
+        fail("the probe names an entrypoint the build tool never uses:"
+             " {} (the build transients ride {})".format(
+                 sorted(p_eps - b_eps), sorted(b_eps)))
+
+    def stmts(text):
+        return [s.strip() for s in " ".join(
+            text.replace("\\", "").split()).split(";") if s.strip()]
+
+    r0 = build.index("RUN set -euxo pipefail;")
+    df = build[r0:build.index("DOCKERFILE_EOF", r0)]
+    seat = [s for s in stmts(df) if ("__pycache__" in s
+                                     or "LD_LIBRARY_PATH=" in s
+                                     or "/opt/venv/bin/python /tmp/p74sst/"
+                                     in s)]
+    if len(seat) != 3:
+        fail("the build's docker RUN carries {} seat statements != 3:"
+             " {}".format(len(seat), seat))
+    head = "-c 'SP="
+    a = probe.index(head) + len(head)
+    tail = "p74s_assert_full.py'"
+    body = probe[a:probe.index(tail, a) + len(tail) - 1]
+    got = stmts(body)
+    for want in seat:
+        want = want.replace("/tmp/p74sst/p74s_image_assert.py",
+                            "/tmp/p74s_assert_full.py")
+        if want not in got:
+            fail("the probe's transient drops the RUN seat statement"
+                 " {!r} (carries {})".format(want, got))
+
+
 
 # ------------------------------------------------------------ main
 def main():
@@ -2232,6 +2284,10 @@ def main():
     # 5c) THE PROBE-EXTRACTION GATE: the probe's awk program, REALLY
     #     run on the emitted build tool, reproduces the pinned md5
     _probe_extraction_gate(probe, build, am)
+    # 5d) THE TRANSIENT-MIRROR GATE: the probe's transient rides ONLY
+    #     docker-run forms the build tool itself carries (the entrypoint
+    #     token + the RUN's seat statements) -- never an image-absent path
+    _transient_mirror_gate(probe, build)
     # 6) the assert compiles + passes the undefined-name/redefinition face
     try:
         compile(assert_text, "p74s_image_assert.py", "exec")

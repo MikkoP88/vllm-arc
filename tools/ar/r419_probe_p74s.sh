@@ -141,13 +141,18 @@ echo "R419_PROBE_ASSERT_OK (the embedded assert extracts byte-identical: md5 $GA
 # 5) THE FULL ASSERT (sections 1-6, all 24 markers) runs GREEN on the
 #    base image -- the SAME __pycache__ wipe + LD_LIBRARY_PATH + python
 #    call the build's docker RUN makes: the transient mirrors the RUN
-#    seat for seat, with the overlay bound read-only instead of copied
+#    seat for seat, with the overlay bound read-only instead of copied.
+#    The entrypoint is the build tool's own /bin/bash -- NEVER a venv
+#    path (the image carries no /opt/venv/bin/bash: the r419 first
+#    probe run died rc=127 before section 6 ever ran; the generator's
+#    transient-mirror gate now derives the token + the seat lines from
+#    the build tool itself)
 docker run --rm --network none \
   -v "$PDIR/ctx/$KITF_DE:$SP/$KITF_DE:ro" \
   -v "$PDIR/ctx/$KITF_TS:$SP/$KITF_TS:ro" \
   -v "$PDIR/ctx:/tmp/p74sst:ro" \
   -v "$PDIR/assert_full.py:/tmp/p74s_assert_full.py:ro" \
-  --entrypoint /opt/venv/bin/bash "$BASE_TAG" \
+  --entrypoint /bin/bash "$BASE_TAG" \
   -c 'SP=/opt/venv/lib/python3.12/site-packages; \
       find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true; \
       export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib; \
