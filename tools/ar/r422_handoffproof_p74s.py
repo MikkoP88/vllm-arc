@@ -1085,8 +1085,8 @@ _HO_CAP.clear()
 try:
     _ho_kit.LMCacheConnectorV1Impl(_ho_build_stub(), _HoRole.SCHEDULER, _HoParent(_ho_flat))
     _ho_raised = None
-except ValueError as exc:
-    _ho_raised = str(exc)
+except ValueError as _ho_exc:
+    _ho_raised = str(_ho_exc)
 _ho_loud_lines = _ho_walk_lines(_HO_CAP.lines)
 _ho_check("H6a the installed adapter on the UNHOOKED flatten logs the r420"
           " EngineCore triple BYTE-EXACT (idx=22, the chunk forcing, the"
@@ -1161,8 +1161,8 @@ for (_ho_label, _ho_w, _ho_mk, _ho_exp_h, _ho_exp_w, _ho_cls,
         try:
             _HoFactory.create_connector(
                 config=_ho_mk(), role=_HoRole.SCHEDULER, kv_cache_config=_ho_f)
-        except ValueError as exc:
-            _ho_err = str(exc)
+        except ValueError as _ho_exc:
+            _ho_err = str(_ho_exc)
         _ho_l_f = _ho_walk_lines(_HO_CAP.lines)
         _ho_check(f"H7c [{_ho_label}] the pre-r421 walk (the stock flatten, no"
                   f" handoff) REFUSES LOUD: the r420 triple, then the r421"
