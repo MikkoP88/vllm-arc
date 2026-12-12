@@ -170,6 +170,7 @@ SELF_MD5=$(md5sum "$0" | cut -d' ' -f1)
   || { echo "R419_PROBE_STALE (the probe passed for [$PM]; this build is tarball $GOT_MD5 + runner $SELF_MD5 -- re-run the probe)"; exit 1; }
 echo "R419_PROBE_GATE_OK (the pre-build probe passed for THIS tarball md5 $GOT_MD5 + THIS build runner md5 $SELF_MD5)"
 
+# the converged-repair FORM preflight on the EXTRACTED bytes (the same
 # needle set the ship proved on the pinned bytes, the r363b law -- and
 # byte-identical to the ship's block: the tool-pair consistency; the
 # adapter needles read the base's byte-identical bytes, pinned at the
@@ -1855,6 +1856,7 @@ RUN set -euxo pipefail; \\
     tail -8 /etc/vllm-arc/IMAGE_MANIFEST
 DOCKERFILE_EOF
 
+BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 echo "=== [r419] building $IMG FORK_SHA=$FORK_SHA BUILT=$BUILT (docker build only -- W14 undisturbed) ==="
 docker build \
   --build-arg FORK_SHA="$FORK_SHA" \

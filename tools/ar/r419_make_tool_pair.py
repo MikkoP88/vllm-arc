@@ -92,6 +92,7 @@ OUT_PROBE = os.path.join(REPO, R419_PROBE_REL)
 DRYRUN_OUT = os.path.join(D, "p74s_dryrun.out")
 SHIP_DIFF = os.path.join(D, "ship_derivation.diff")
 BUILD_DIFF = os.path.join(D, "build_derivation.diff")
+SHELL_CENSUS = os.path.join(D, "emitted_shell_census.txt")
 
 R419_SHA = "0646e7066dceae57a1454660de5d1b714f6371eb"
 P74R_SHA = "166e69b8f10557c14e3796fff67d6f8352dff0e8"
@@ -182,7 +183,13 @@ def replace_all(content, old, new, want, tag):
 
 def slice_once(content, start_marker, end_marker, end_inclusive, tag):
     """(middle, before, after) with the start marker asserted unique in
-    the whole text and the end marker asserted unique AFTER it."""
+    the whole text and the end marker asserted unique AFTER it. THE
+    MIDDLE EXCLUDES THE START MARKER (the r413 namesake returned it
+    INCLUDED): a site that means to carry its first line re-emits it --
+    four r419 sites read the inclusive convention and each silently
+    dropped a line (the ship's set -euo pipefail + its serve header
+    comment, the build's BUILT= stamp + its preflight header comment;
+    the shell-name gate refuses the functional class)"""
     if content.count(start_marker) != 1:
         fail("slice {}: start marker count {} != 1".format(tag, content.count(start_marker)))
     a = content.index(start_marker)
@@ -472,7 +479,10 @@ def ship_tool(block, c):
         True, "the r413 ship carried head",
     )
     carried = replace_once(carried, "p74stage_r413", "p74stage_r419", "the r419 stage dir")
-    t += carried
+    # slice_once drops its own start marker: the strict mode is the
+    # tool's FIRST command, re-emitted here (the first three ships ran
+    # WITHOUT it -- the shell-name gate refuses that at generation time)
+    t += "set -euo pipefail\n" + carried
     t += BL(
         "R419_SHA=" + R419_SHA,
         "P74R_SHA=" + P74R_SHA,
@@ -622,7 +632,10 @@ DELTA_F=$(git -C "$REPO" diff --name-only "$P74R_SHA" "$R419_SHA" -- vllm_gaudi/
         True, "the r413 ship serve block",
     )
     serve = replace_all(serve, "R413_", "R419_", 3, "the serve block tags")
-    t += serve + "\n"
+    # slice_once drops its own start marker: the block's header line
+    # rides again (the slice's own start marker)
+    t += ("# the serve build law, RIG-SIDE (the r388/r391 precedent: the"
+          " r386 build\n") + serve + "\n"
     t += r'''
 
 TARBALL="$DST/p74s_delta_r419.tar"
@@ -885,7 +898,10 @@ BASE_TS_MD5=$(md5sum "$CTX/base_shadow.py" | cut -d' ' -f1)
         "needA() {  # needA <count> <form> <label>\n",
         False, "the r413 build staged-form comment",
     )
-    t += preflight
+    # slice_once drops its own start marker: the comment's header line
+    # rides again (the slice's own start marker)
+    t += ("# the converged-repair FORM preflight on the EXTRACTED bytes"
+          " (the same\n") + preflight
     sdef_a = "needA() {  # needA <count> <form> <label>\n"
     sdef_d = "needD() {  # needD <count> <form> <label>\n"
     sdef_ga = "GONEA() {  # GONEA <form> <label>\n"
@@ -1090,6 +1106,12 @@ BASE_TS_MD5=$(md5sum "$CTX/base_shadow.py" | cut -d' ' -f1)
         '  || { echo "R413_INSTALLED_DE_MD5_MISMATCH (want $NEW_DE_MD5)"; exit 1; }\n',
         True, "the r413 build tail",
     )
+    # slice_once drops its own start marker: the BUILT stamp is the
+    # tail's first line, re-emitted here (dropped on the first rig run:
+    # "BUILT: unbound variable" killed the build at its banner, before
+    # docker build ever ran -- the shell-name gate replays exactly this
+    # drop at every generation)
+    tail13 = "BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)\n" + tail13
     tail13 = replace_once(tail13, "=== [r413] building", "=== [r419] building", "the build banner")
     tail13 = replace_all(tail13, "R413_", "R419_", 4, "the tail markers")
     tail13 = replace_once(tail13, "P74R_BUILT", "P74S_BUILT", "the built marker")
@@ -2192,6 +2214,284 @@ def _transient_mirror_gate(probe, build):
                  " {!r} (carries {})".format(want, got))
 
 
+_NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+_HEREDOC_RE = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
+_BASH_SPECIAL = frozenset((
+    "PATH", "HOME", "PWD", "OLDPWD", "IFS", "SHELL", "USER", "LOGNAME",
+    "TERM", "UID", "EUID", "PPID", "BASHPID", "RANDOM", "SECONDS", "LINENO",
+    "PIPESTATUS", "BASH_VERSION", "BASH_SOURCE", "FUNCNAME", "HOSTNAME",
+    "SHLVL", "LANG", "LC_ALL", "TMPDIR",
+))
+_ASSIGN_WORDS = frozenset(("export", "local", "readonly", "declare", "typeset"))
+_CMD_WORDS = frozenset(("then", "do", "else", "if", "elif", "while", "until",
+                        "time"))
+_WORD_END = frozenset(" \t;|&({")
+_ASSIGN_TAIL = frozenset(("=", ":="))
+
+
+def _dollar_read(line, k, frames, reads, assigned, in_value, mark):
+    """the $ at line[k]: (next k, frame-opened), or (-1, False) on $(('s
+    arithmetic -- the one construct outside the census. A read is the
+    BARE $NAME / ${NAME} form alone; the braced = and := forms ASSIGN"""
+    if k + 1 >= len(line):
+        return k + 1, False
+    c2 = line[k + 1]
+    if c2 == "(":
+        if line.startswith("((", k + 1):
+            return -1, False
+        frames.append([None, 0, in_value, mark])
+        return k + 2, True
+    if c2 == "{":
+        m = _NAME_RE.match(line, k + 2)
+        if m is None:
+            # ${1:?...} ${#A} ${!x} ${@}: no name -- still one brace
+            return _brace_word(line, k + 2, reads), False
+        tail = line[m.end():m.end() + 2]
+        if tail[:1] == "}":
+            reads.append(m.group(0))
+            return m.end() + 1, False
+        if tail in _ASSIGN_TAIL:
+            assigned.append(m.group(0))
+            return m.end(), False
+        return _brace_word(line, m.end(), reads), False
+    m = _NAME_RE.match(line, k + 1)
+    if m is not None:
+        reads.append(m.group(0))
+        return m.end(), False
+    return k + 1, False    # $$ $? $1 $@ -- the special and positional forms
+
+
+def _brace_word(line, k, reads):
+    """the default/alternate word of a ${NAME<op>...} parameter (k on the
+    operator): an expansion context, not a command -- its bare reads are
+    reads and its words are no words (a usage message must not read as
+    one). The index after the matching brace, the line's end when the
+    brace never closes there, or -1 on arithmetic"""
+    depth = 0
+    n = len(line)
+    while k < n:
+        c = line[k]
+        if c == "\\":
+            k += 2
+        elif c == "'":
+            j = line.find("'", k + 1)
+            k = n if j < 0 else j + 1
+        elif c == "$":
+            if line.startswith("((", k + 1):
+                return -1
+            if line.startswith("{", k + 1):
+                m = _NAME_RE.match(line, k + 2)
+                end = m.end() if m is not None else k + 2
+                if line[end:end + 1] == "}" and m is not None:
+                    reads.append(m.group(0))
+                    k = end + 1
+                    continue
+                end = _brace_word(line, end, reads)      # a nested word
+                if end < 0:
+                    return -1
+                k = end
+                continue
+            m = _NAME_RE.match(line, k + 1)
+            if m is not None:
+                reads.append(m.group(0))
+                k = m.end()
+            else:
+                k += 1
+        elif c == "{":
+            depth, k = depth + 1, k + 1
+        elif c == "}":
+            if depth == 0:
+                return k + 1
+            depth, k = depth - 1, k + 1
+        else:
+            k += 1
+    return n
+
+
+def _shell_name_census(text):
+    """(reads, assigned) over a bash tool's OWN shell text, or None when
+    the text carries an arithmetic context (outside this census). An
+    UNQUOTED heredoc expands its body, so the body's bare reads are
+    reads (a quoted delimiter makes the body literal); no word at the
+    body's own level assigns -- a body's ARG X=unknown line assigns
+    nothing. Every single-quoted region (awk programs, docker -c
+    bodies) carries no shell names; a command substitution opens its
+    own quoting frame. A read is the BARE $NAME / ${NAME} form alone --
+    the only form set -u kills (the :- / :? / - / + braced forms are
+    legal unset by construction; = and := ASSIGN); an assignment's
+    value is no word, so a leading assignment prefix keeps handing on
+    assignments -- until the command word: a PREFIX assignment (NAME=x
+    cmd) binds that command alone and is withdrawn there. Assignments
+    are flow-insensitive: no false flag on a well-formed tool, a
+    possible miss on a scope error -- a generation-time floor, never a
+    proof (the as-run leg stays it)"""
+    reads, assigned = [], []
+    # a frame is [quote, plain-paren depth, in_value, the command's mark]
+    frames = [[None, 0, False, 0]]
+    mark = 0       # where in assigned the current simple command began
+    tag, dash, quoted = None, False, False
+    cmd_start, cont, expect = True, False, None
+    in_value = False
+    for line in text.split("\n"):
+        body = tag is not None
+        if body:
+            if line == tag or (dash and line.lstrip("\t") == tag):
+                tag, cont = None, False
+                continue
+            if quoted:
+                continue
+        if not cont:
+            cmd_start, expect, in_value = True, None, False
+            mark = len(assigned)
+        cont = False
+        if body:
+            # the body scans in a double-quote frame: its $ reads, its
+            # backslash escapes, its $( a real frame -- while a word or
+            # a quote mark at the body's own level is literal text
+            cmd_start, expect, in_value = False, None, False
+            frames.append(['"', 0, False])
+        own = len(frames) if body else 1   # the level this line may not pop
+        k, n = 0, len(line)
+        while k < n:
+            c = line[k]
+            fr = frames[-1]
+            if body and len(frames) == own and c in "'\"":
+                k += 1             # a body's quote marks are literal text
+            elif fr[0] == "'":
+                if c == "'":
+                    fr[0] = None
+                k += 1
+            elif c == "\\":
+                cont = k + 2 >= n
+                k += 2
+            elif fr[0] == '"' and c == '"':
+                fr[0] = None
+                k += 1
+            elif c == "$" and fr[0] != "'":
+                k, opened = _dollar_read(line, k, frames, reads, assigned,
+                                         in_value, mark)
+                if k < 0:
+                    return None
+                if opened:
+                    cmd_start, expect, in_value = True, None, False
+                    mark = len(assigned)
+            elif fr[0] == '"':
+                k += 1
+            elif c in "'\"":
+                fr[0] = c
+                k += 1
+            elif c == "#" and (k == 0 or line[k - 1] in _WORD_END):
+                break
+            elif c in ";|&{":
+                cmd_start, expect, in_value = True, None, False
+                mark = len(assigned)
+                k += 1
+            elif c == "(":
+                if line.startswith("((", k):
+                    return None      # the arithmetic command -- outside
+                fr[1] += 1
+                cmd_start, expect, in_value = True, None, False
+                mark = len(assigned)
+                k += 1
+            elif c == ")":
+                if fr[1] > 0:
+                    fr[1] -= 1
+                elif len(frames) > own:
+                    fr_closed = frames.pop()
+                    in_value, mark = fr_closed[2], fr_closed[3]
+                cmd_start, expect = False, None
+                k += 1
+            elif c == "<" and line.startswith("<<", k) \
+                    and not line.startswith("<<<", k):
+                m = _HEREDOC_RE.match(line, k)
+                if m is None:
+                    cmd_start = False
+                    k += 1
+                else:
+                    tag, dash = m.group(2), line[k + 1] == "-"
+                    quoted = bool(m.group(1))
+                    k = m.end()
+            elif c.isascii() and (c.isalpha() or c == "_"):
+                m = _NAME_RE.match(line, k)
+                word = m.group(0)
+                k = m.end()
+                nxt = line[k:k + 2]
+                is_assign = nxt == "+=" or (nxt[:1] == "=" and nxt != "==")
+                if in_value:
+                    continue        # an assignment value's word is no word
+                if expect == "read":
+                    assigned.append(word)
+                elif expect == "for":
+                    assigned.append(word)
+                    expect, cmd_start = None, False
+                elif cmd_start and is_assign:
+                    assigned.append(word)
+                    k += 2 if nxt == "+=" else 1
+                    expect, in_value = None, True
+                elif expect == "assign":
+                    assigned.append(word)
+                elif cmd_start:
+                    if word in _ASSIGN_WORDS:
+                        expect = "assign"
+                    elif word in ("for", "read"):
+                        expect = word
+                    elif word not in _CMD_WORDS:
+                        cmd_start = False
+                        # the command word: what this command assigned
+                        # ahead of it was a PREFIX -- it binds this
+                        # command alone
+                        del assigned[mark:]
+            elif c.isspace():
+                if in_value:
+                    cmd_start, in_value = True, False
+                k += 1
+            else:
+                if not in_value:
+                    cmd_start = False
+                k += 1
+        if body:
+            del frames[own - 1:]
+    return reads, assigned
+
+
+def _shell_unbound(text):
+    """the sorted names a bash tool reads bare but never assigns (None
+    when the text lies outside the census)"""
+    got = _shell_name_census(text)
+    if got is None:
+        return None
+    return sorted(set(got[0]) - set(got[1]) - _BASH_SPECIAL)
+
+
+def _shell_name_gate(label, text, drop, name):
+    """THE SHELL-NAME GATE (the r419 build's first rig run): a tool's
+    first command is the strict mode and it reads no name it never
+    assigns -- set -u kills the first bare read at RUNTIME, in a stretch
+    no dry-run covers (the build died "BUILT: unbound variable" at its
+    banner, before docker build ever ran; the ship had lost its
+    set -euo pipefail and ran three times without errexit/nounset). The
+    census proves itself on THIS text: dropping the tool's canonical
+    line must flag exactly the dropped name"""
+    first = next((ln for ln in text.split("\n")
+                  if ln.strip() and not ln.startswith("#")), "")
+    if first != "set -euo pipefail":
+        fail("{}: the first command is {!r}, not set -euo pipefail".format(
+            label, first))
+    unbound = _shell_unbound(text)
+    if unbound is None:
+        fail("{}: an arithmetic context lies outside the name census".format(
+            label))
+    if unbound:
+        fail("{} reads {} the tool never assigns".format(label, unbound))
+    if text.count(drop) != 1:
+        fail("{}: the canonical line {!r} appears {} != 1 times".format(
+            label, drop, text.count(drop)))
+    unbound = _shell_unbound(text.replace(drop, "", 1))
+    if unbound != [name]:
+        fail("the name census is VACUOUS on {}: the dropped-line mutation"
+             " flags {} != [{}]".format(label, unbound, name))
+
+
 
 # ------------------------------------------------------------ main
 def main():
@@ -2288,6 +2588,19 @@ def main():
     #     docker-run forms the build tool itself carries (the entrypoint
     #     token + the RUN's seat statements) -- never an image-absent path
     _transient_mirror_gate(probe, build)
+    # 5e) THE SHELL-NAME GATE: every tool opens with the strict mode and
+    #     reads no name it never assigns (set -u kills the first bare
+    #     read at RUNTIME, in a stretch no dry-run covers -- the r419
+    #     build died "BUILT: unbound variable" before docker build ran;
+    #     the ship had lost its strict line); each tool's own canonical
+    #     dropped line replays as the census's self-mutation
+    for label, text, drop, name in (
+        ("the ship tool", ship, "DST=/root/build/p74stage_r419\n", "DST"),
+        ("the build tool", build,
+         "BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)\n", "BUILT"),
+        ("the probe tool", probe, "PDIR=/root/build/p74probe_r419\n", "PDIR"),
+    ):
+        _shell_name_gate(label, text, drop, name)
     # 6) the assert compiles + passes the undefined-name/redefinition face
     try:
         compile(assert_text, "p74s_image_assert.py", "exec")
@@ -2333,6 +2646,16 @@ def main():
         build13.splitlines(), build.splitlines(),
         fromfile="r413_build_p74r.sh", tofile="r419_build_p74s.sh", lineterm=""))
     wr(BUILD_DIFF, d + "\n")
+
+    # 10b) the shell census record (what the name gate saw, for the bank)
+    rows = []
+    for name, text in (("ship", ship), ("build", build), ("probe", probe)):
+        reads, assigned = _shell_name_census(text)
+        rows.append("{}: {} bare reads, {} assignments".format(
+            name, len(set(reads)), len(set(assigned))))
+        rows.append("  read:     " + " ".join(sorted(set(reads))))
+        rows.append("  assigned: " + " ".join(sorted(set(assigned))))
+    wr(SHELL_CENSUS, "\n".join(rows) + "\n")
 
     print("R419_MAKE_OK (ship md5 {}, build md5 {}, probe md5 {})".format(
         hashlib.md5(ship.encode("utf-8")).hexdigest(),

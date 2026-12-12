@@ -66,6 +66,7 @@
 #     bash /root/build/r419_build_p74s.sh \
 #     > /root/build/p74s_r419_build.log 2>&1 &
 # Rig address from the caller's environment (law 8: never in-tree).
+set -euo pipefail
 export SSH_ASKPASS=/tmp/askpass.sh SSH_ASKPASS_REQUIRE=force DISPLAY=:0
 RIG=${ARC_RIG:?set ARC_RIG=<user>@<rig-host> before running}
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
@@ -524,6 +525,7 @@ GONES "paged = _TENSOR_FROM_PTR(ptr, layer_shape, key_value.dtype, paged_memory_
 
 echo "R419_PIN_KIT_OK (pinned kit carries the CONVERGED set: r389 walk + r390 third class + r393 itemsize + r396 per-attention-group + r398 mamba pool-view + r400 block-outermost stride + r402 per-layer seed-sizing + r405 load-path byte-view + r407 load-side seed-expectation + r410 FA2-pool view + fail-loud refusal + detector pair-row guard + the r412 ninth-defect fix + THE r418 tenth-defect fix -- 312 forms at expected counts [201 adapter incl. the fall-through count law + 47 detector: 31 carried + 16 NEW r418 + 38 shadow: 19 carried r43 + 19 NEW r418], the 26 stale forms GONE [16 carried adapter: 3 p74j-era + 3 p74k-era + 4 p74l-era + 3 p74m-era + 2 p74n-era + 1 p74o-era; 9 detector: 4 p74p-era carried + 3 p74q-era + 2 NEW p74r-era; 1 shadow: the convicted stride-blind from-ptr line])"
 
+# the serve build law, RIG-SIDE (the r388/r391 precedent: the r386 build
 # is the rig's persisted file -- verified in place, NEVER re-shipped)
 RSV=$(ssh "$RIG" "md5sum /root/build/serve_arc_b70.sh 2>/dev/null | cut -d' ' -f1" < /dev/null)
 [ "$RSV" = "$SERVE_MD5" ] \
