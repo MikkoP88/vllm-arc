@@ -1,0 +1,128 @@
+[r421proof] PASS CP0a the image's installed bytes are the r420 pins | 6 files pinned
+[r421proof] PASS CP0b the bind-mounted FIXED adapter bytes match the passed md5 | md5=49f4d10b7920539151493044fbaab328
+[r421proof] PASS CP0c the bind-mounted FIXED hook bytes match the passed md5 | md5=1d114cf57c2c5500daa9dfd25856094c
+INFO 12-12 16:39:17 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-12 16:39:17 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-12 16:39:17 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-12 16:39:17 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 16:39:20 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-12 16:39:20 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-12 16:39:20 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-12 16:39:22 [platform.py:385] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 16:39:25 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-12 16:39:25 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+INFO 12-12 16:39:27 [platform.py:385] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-12 16:39:27 [platform.py:385] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
+INFO 12-12 16:39:27 [platform.py:385] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+[32;20m[2026-12-12 16:39:27,785] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+INFO 12-12 16:39:27 [platform.py:385] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK
+[32;20m[2026-12-12 16:39:27,992] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,018] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,019] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,022] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,023] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,024] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,032] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,033] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,040] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,048] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,051] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,052] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,053] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,054] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,058] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,060] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,061] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,075] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:39:28,078] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[utils@lmcint] src-override OK (pid=1)
+[vllm_v1_adapter@lmcint] src-override OK (pid=1)
+[lmcache_integration@lmcint] src-override OK (pid=1)
+[r421proof] PASS CP0d the installed adapter module is the kit bytes (via the src-override route) | module=vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter file=/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py
+[r421proof] PASS CP0e the hand-built worker config: 6 groups, NB=301, the wrapper over 22 per-layer specs, idx first | page(wrapper)=6893568 (banked true stride 6893568)
+INFO 12-12 16:39:28 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 16:39:28 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 16:39:28 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 16:39:28 [lmcache_connector.py:97] Initializing native LMCache connector
+[33;20m[2026-12-12 16:39:28,107] LMCache WARNING:[0m No LMCache configuration file is set. Trying to read configurations from the environment variables. [3m(utils.py:48:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.utils)[0m
+[33;20m[2026-12-12 16:39:28,108] LMCache WARNING:[0m You can set the configuration file through the environment variable: LMCACHE_CONFIG_FILE [3m(utils.py:52:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.utils)[0m
+[32;20m[2026-12-12 16:39:28,108] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:39:28,108] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,108] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,108] LMCache INFO:[0m Hybrid model: forcing lmcache chunk_size 1024 -> 1152 (mamba tokens_per_page) [3m(vllm_v1_adapter.py:2147:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,108] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,109] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:39:28,109] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CP1a the worker-form walk reproduces the banked idx=11 line
+[r421proof] PASS CP1b the worker-form walk reproduces the banked chunk-forcing line
+[r421proof] PASS CP1c the worker-form walk reproduces the banked hybrid line (fa_gidx=5 fa_gidxs=[5])
+[r421proof] PASS CP1d the live worker-form walk object: fa_gidx=5, attn bs=1152, 11 attn names | fa_gidx=5 attn_bs=1152
+[r421proof] PASS CP2a the real flatten: group 5 becomes a bare MLAAttentionSpec (the wrapper's FIRST dict member) | type=MLAAttentionSpec
+[r421proof] PASS CP2b the flatten asserts pass on the hand-built config (num_blocks + hisparse consistent)
+INFO 12-12 16:39:28 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 16:39:28 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 16:39:28 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 16:39:28 [lmcache_connector.py:97] Initializing native LMCache connector
+[32;20m[2026-12-12 16:39:28,111] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:39:28,111] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,111] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,111] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,111] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:39:28,111] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CP2c the defect walk reproduces the banked idx=22 line
+[r421proof] PASS CP2d the defect walk reproduces the banked hybrid line (attn=0 fa_gidx=0 fa_gidxs=[])
+[r421proof] PASS CP2e the live defect object: _fa_group_idx==0 (the MAMBA group-0 tracker table) and _attn_block_size None | fa_gidx=0 attn_bs=None
+INFO 12-12 16:39:28 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:39:28 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-d the EngineCore block-size law (core.py:340-349): the min over prefix-cacheable groups == 1152 | participating=[1152]
+[r421proof] CPX-d validate law: 1152 % 64 == 0 (0 expected)
+[r421proof] PASS CPX-d num_gpu_blocks == the config's num_blocks (301) | num_blocks=301
+INFO 12-12 16:39:28 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:39:28 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-d resolve_kv_cache_block_sizes -> (1152, 1152) (the banked hash/block posture) | sbs=1152 hbs=1152
+WARNING 12-12 16:39:28 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+INFO 12-12 16:39:28 [platform.py:385] ArcXpuPlatform: wheel hook scheduler <- patches.sched_tail_split OK
+[r421proof] PASS CPX-d the wheel's own scheduler class selection (async_scheduling) -> AsyncScheduler | cls=AsyncScheduler
+INFO 12-12 16:39:28 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 16:39:28 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 16:39:28 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 16:39:28 [lmcache_connector.py:97] Initializing native LMCache connector
+[32;20m[2026-12-12 16:39:28,465] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:39:28,466] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,466] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,466] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:39:28,466] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:39:28,466] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+Traceback (most recent call last):
+  File "/tmp/x.py", line 1845, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/x.py", line 1405, in main
+    sched_d = _build_engine("d", stub_cfg, sched_cfg)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/x.py", line 923, in _build_engine
+    sched = sched_cls(
+            ^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/async_scheduler.py", line 14, in __init__
+    super().__init__(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py", line 230, in __init__
+    supports_mm_inputs = mm_registry.supports_multimodal_inputs(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/vllm/multimodal/registry.py", line 115, in supports_multimodal_inputs
+    if not model_config.is_multimodal_model:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/x.py", line 448, in __getattr__
+    raise AttributeError(f"the stub config node carries no {name!r}")
+AttributeError: the stub config node carries no 'is_multimodal_model'

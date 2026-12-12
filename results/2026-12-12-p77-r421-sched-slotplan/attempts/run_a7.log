@@ -1,0 +1,406 @@
+[r421proof] PASS CP0a the image's installed bytes are the r420 pins | 6 files pinned
+[r421proof] PASS CP0b the bind-mounted FIXED adapter bytes match the passed md5 | md5=49f4d10b7920539151493044fbaab328
+[r421proof] PASS CP0c the bind-mounted FIXED hook bytes match the passed md5 | md5=1d114cf57c2c5500daa9dfd25856094c
+INFO 12-12 16:40:01 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-12 16:40:01 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-12 16:40:01 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-12 16:40:01 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 16:40:04 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-12 16:40:04 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-12 16:40:04 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-12 16:40:06 [platform.py:385] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 16:40:10 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-12 16:40:10 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+INFO 12-12 16:40:11 [platform.py:385] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-12 16:40:11 [platform.py:385] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
+INFO 12-12 16:40:12 [platform.py:385] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+[32;20m[2026-12-12 16:40:12,145] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+INFO 12-12 16:40:12 [platform.py:385] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK
+[32;20m[2026-12-12 16:40:12,352] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,378] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,378] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,381] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,382] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,384] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,391] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,392] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,399] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,407] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,409] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,411] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,412] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,413] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,417] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,419] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,420] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,434] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:40:12,437] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[utils@lmcint] src-override OK (pid=1)
+[vllm_v1_adapter@lmcint] src-override OK (pid=1)
+[lmcache_integration@lmcint] src-override OK (pid=1)
+[r421proof] PASS CP0d the installed adapter module is the kit bytes (via the src-override route) | module=vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter file=/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py
+[r421proof] PASS CP0e the hand-built worker config: 6 groups, NB=301, the wrapper over 22 per-layer specs, idx first | page(wrapper)=6893568 (banked true stride 6893568)
+INFO 12-12 16:40:12 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 16:40:12 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 16:40:12 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 16:40:12 [lmcache_connector.py:97] Initializing native LMCache connector
+[33;20m[2026-12-12 16:40:12,465] LMCache WARNING:[0m No LMCache configuration file is set. Trying to read configurations from the environment variables. [3m(utils.py:48:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.utils)[0m
+[33;20m[2026-12-12 16:40:12,465] LMCache WARNING:[0m You can set the configuration file through the environment variable: LMCACHE_CONFIG_FILE [3m(utils.py:52:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.utils)[0m
+[32;20m[2026-12-12 16:40:12,466] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:40:12,466] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,466] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,466] LMCache INFO:[0m Hybrid model: forcing lmcache chunk_size 1024 -> 1152 (mamba tokens_per_page) [3m(vllm_v1_adapter.py:2147:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,466] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,466] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:40:12,466] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CP1a the worker-form walk reproduces the banked idx=11 line
+[r421proof] PASS CP1b the worker-form walk reproduces the banked chunk-forcing line
+[r421proof] PASS CP1c the worker-form walk reproduces the banked hybrid line (fa_gidx=5 fa_gidxs=[5])
+[r421proof] PASS CP1d the live worker-form walk object: fa_gidx=5, attn bs=1152, 11 attn names | fa_gidx=5 attn_bs=1152
+[r421proof] PASS CP2a the real flatten: group 5 becomes a bare MLAAttentionSpec (the wrapper's FIRST dict member) | type=MLAAttentionSpec
+[r421proof] PASS CP2b the flatten asserts pass on the hand-built config (num_blocks + hisparse consistent)
+INFO 12-12 16:40:12 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 16:40:12 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 16:40:12 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 16:40:12 [lmcache_connector.py:97] Initializing native LMCache connector
+[32;20m[2026-12-12 16:40:12,468] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:40:12,468] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,468] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,468] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,469] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:40:12,469] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CP2c the defect walk reproduces the banked idx=22 line
+[r421proof] PASS CP2d the defect walk reproduces the banked hybrid line (attn=0 fa_gidx=0 fa_gidxs=[])
+[r421proof] PASS CP2e the live defect object: _fa_group_idx==0 (the MAMBA group-0 tracker table) and _attn_block_size None | fa_gidx=0 attn_bs=None
+INFO 12-12 16:40:12 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:40:12 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-d the EngineCore block-size law (core.py:340-349): the min over prefix-cacheable groups == 1152 | participating=[1152]
+[r421proof] CPX-d validate law: 1152 % 64 == 0 (0 expected)
+[r421proof] PASS CPX-d num_gpu_blocks == the config's num_blocks (301) | num_blocks=301
+INFO 12-12 16:40:12 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:40:12 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-d resolve_kv_cache_block_sizes -> (1152, 1152) (the banked hash/block posture) | sbs=1152 hbs=1152
+WARNING 12-12 16:40:12 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+INFO 12-12 16:40:12 [platform.py:385] ArcXpuPlatform: wheel hook scheduler <- patches.sched_tail_split OK
+[r421proof] PASS CPX-d the wheel's own scheduler class selection (async_scheduling) -> AsyncScheduler | cls=AsyncScheduler
+INFO 12-12 16:40:12 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 16:40:12 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 16:40:12 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 16:40:12 [lmcache_connector.py:97] Initializing native LMCache connector
+[32;20m[2026-12-12 16:40:12,812] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:40:12,812] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,813] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,813] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:12,813] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:40:12,813] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CPX-d the constructed scheduler: block sizes 1152/1152, the mamba split ON, eagle+block-drop ON, lookahead 1 | block=1152 hash=1152 split=True eagle=True drop=True lookahead=1 spec=3 defer_block_free=True
+[r421proof] PASS CP3a the defect engine's own connector re-walks the flattened config (the live EngineCore defect lines, from the scheduler ctor's own factory call)
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CP3b every request reaches its own completion through the real check_stop (warmup LENGTH, pass1 STOPPED at EOS 172, churn LENGTH, pass2 LENGTH_CAPPED 512) | unfinished=['warmup-small', 'warmup-max', 'pass1', 'churn-0', 'churn-1', 'churn-2', 'churn-3', 'churn-4', 'churn-5', 'churn-6', 'churn-7', 'churn-8', 'churn-9', 'churn-10', 'churn-11', 'churn-12', 'churn-13', 'churn-14', 'churn-15', 'churn-16', 'churn-17', 'churn-18', 'churn-19', 'churn-20', 'churn-21', 'churn-22', 'churn-23', 'churn-24', 'churn-25', 'churn-26', 'pass2']
+[r421proof] FAIL CP3c the admissions law: every non-pass2 admission MISSES (hit None/0, sync -- the banked 0.0% external posture); pass2 admits exactly once at (12672, async=True) through the real handshake | bad=[] pass2=[]
+[r421proof] PASS CP3d the local prefix hits are ZERO at every admission (the banked 0.0% local rate) and no allocate_slots call ever refused on the 301-block pool | local_hits={} refusals=[]
+[r421proof] PASS CP3e zero preemptions, zero adapter error lines (the misaddressing symptom never fires on this pool) | preempted=[] err_lines=[]
+[r421proof] FAIL CP3f the full event census per family == the banked r420 per-rank census (warmup 7, pass1 13, churn 27x12, load 11, restore 12, decode2 1 -- 368 total) | bad=['warmup=0!=7', 'pass1=0!=13', 'churn=0!=324', 'load=0!=11', 'restore=0!=12', 'decode2=0!=1']
+[r421proof] FAIL CP3g the null-block event census == BANKED_NULLS (194) | nulls=0 events=0
+[r421proof] PASS CP3h THE CONVICTION (two-sided): zero attention events touch any request's real fa-group blocks -- every span lands on the mamba group-0 table or the null block | events=0 fa_touches=[]
+[r421proof] PASS CP3i every span block IS a mamba group-0-table row or the null block (the two-sided form) | off_table=[]
+[r421proof] PASS CP3j the tracker-row identity: every event's span equals the mamba group-0 table row at the event's chunk index (label(w) == table[w]) | bad=[]
+[r421proof] FAIL CP3k the per-family canonical signatures == the DERIVED BANKED_SIG (churn scoped PER REQUEST -- the equality classes within each request) | bad={'warmup': '', 'pass1': '', 'churn-0': '', 'load': '', 'restore': '', 'decode2': ''}
+[r421proof] FAIL CP3l the canonical() body in THIS file is byte-identical to the derive tool's (md5 over the body == CANONICAL_MD5) | md5=2e42ebe531489cefb2de3c9bc4ac57f8
+[r421proof] CP3-abs warmup: []
+[r421proof] CP3-abs pass1: []
+[r421proof] CP3-abs churn: []
+[r421proof] CP3-abs load: []
+[r421proof] CP3-abs restore: []
+[r421proof] CP3-abs decode2: []
+INFO 12-12 16:40:13 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:40:13 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-s the EngineCore block-size law (core.py:340-349): the min over prefix-cacheable groups == 1152 | participating=[1152]
+[r421proof] CPX-s validate law: 1152 % 64 == 0 (0 expected)
+[r421proof] PASS CPX-s num_gpu_blocks == the config's num_blocks (301) | num_blocks=301
+INFO 12-12 16:40:13 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:40:13 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-s resolve_kv_cache_block_sizes -> (1152, 1152) (the banked hash/block posture) | sbs=1152 hbs=1152
+[r421proof] PASS CPX-s the wheel's own scheduler class selection (async_scheduling) -> AsyncScheduler | cls=AsyncScheduler
+INFO 12-12 16:40:13 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 16:40:13 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 16:40:13 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 16:40:13 [lmcache_connector.py:97] Initializing native LMCache connector
+[32;20m[2026-12-12 16:40:13,415] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:40:13,415] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:13,415] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:13,415] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:13,416] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:40:13,416] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CPX-s the constructed scheduler: block sizes 1152/1152, the mamba split ON, eagle+block-drop ON, lookahead 1 | block=1152 hash=1152 split=True eagle=True drop=True lookahead=1 spec=3 defer_block_free=True
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CP3m the SEEDED re-run (p=0.5641 -- the live p1 acceptance): the SAME full census per family and every request finished (the acceptance-model invariance) and the SAME per-family banked signatures | census=['warmup=0!=7', 'pass1=0!=13', 'churn=0!=324', 'load=0!=11', 'restore=0!=12', 'decode2=0!=1'] sigs={'warmup': '', 'pass1': '', 'churn-0': '', 'load': '', 'restore': '', 'decode2': ''} unfinished=['warmup-small', 'warmup-max', 'pass1', 'churn-0', 'churn-1', 'churn-2', 'churn-3', 'churn-4', 'churn-5', 'churn-6', 'churn-7', 'churn-8', 'churn-9', 'churn-10', 'churn-11', 'churn-12', 'churn-13', 'churn-14', 'churn-15', 'churn-16', 'churn-17', 'churn-18', 'churn-19', 'churn-20', 'churn-21', 'churn-22', 'churn-23', 'churn-24', 'churn-25', 'churn-26', 'pass2'] steps_d=5001 steps_s=5001
+[r421proof] PASS CP4a the hook is fail-loud on wheel drift (AttributeError on a target-less module)
+INFO 12-12 16:40:14 [hk.py:89] arc r421: generate_scheduler_kv_cache_config wrapped -- worker config handoff attached as arc_worker_kv_cache_config
+[r421proof] PASS CP4b the hook wraps generate_scheduler_kv_cache_config (marker present)
+[r421proof] PASS CP4c the hook install is idempotent (re-install a no-op)
+[r421proof] PASS CP4d the wrapped call attaches the worker config handoff | attr=arc_worker_kv_cache_config is_worker_cfg=True
+[r421proof] PASS CP4e the fixed adapter module loads by path and names the handoff attr
+[32;20m[2026-12-12 16:40:14,706] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:40:14,706] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(fa.py:1774:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[32;20m[2026-12-12 16:40:14,706] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(fa.py:2171:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[32;20m[2026-12-12 16:40:14,707] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(fa.py:2206:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[32;20m[2026-12-12 16:40:14,707] LMCache INFO:[0m LMCache scheduler walk source=handoff (fa_gidx=5 fa_gidxs=[5] idx_layers=11) [3m(fa.py:2295:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[32;20m[2026-12-12 16:40:14,707] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:40:14,707] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(fa.py:2651:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[r421proof] PASS CP4f the fixed walk reads source=handoff (fa_gidx=5, idx_layers=11) | LMCache scheduler walk source=handoff (fa_gidx=5 fa_gidxs=[5] idx_layers=11)
+[r421proof] PASS CP4g the fixed walk reproduces the worker-form hybrid line
+[r421proof] PASS CP4h the fixed live object: fa_gidx=5, attn bs=1152, 11 attn names
+[r421proof] PASS CP4i the original flatten is reachable through __wrapped__
+[r421proof] PASS CP4j the unhooked flatten carries NO handoff attr
+[32;20m[2026-12-12 16:40:14,743] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:40:14,743] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(fa.py:1774:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421failloud)[0m
+[32;20m[2026-12-12 16:40:14,743] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(fa.py:2171:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421failloud)[0m
+[32;20m[2026-12-12 16:40:14,743] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(fa.py:2206:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421failloud)[0m
+[r421proof] PASS CP4k the fixed adapter FAILS LOUD on the unhooked flatten (the r421 ValueError)
+[r421proof] PASS CPX-f the EngineCore block-size law (core.py:340-349): the min over prefix-cacheable groups == 1152 | participating=[1152]
+[r421proof] CPX-f validate law: 1152 % 64 == 0 (0 expected)
+[r421proof] PASS CPX-f num_gpu_blocks == the config's num_blocks (301) | num_blocks=301
+INFO 12-12 16:40:14 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:40:14 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-f resolve_kv_cache_block_sizes -> (1152, 1152) (the banked hash/block posture) | sbs=1152 hbs=1152
+[r421proof] PASS CPX-f the wheel's own scheduler class selection (async_scheduling) -> AsyncScheduler | cls=AsyncScheduler
+INFO 12-12 16:40:14 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=ArcR421FixedLMCache kv_dtype=fp8_e4m3
+INFO 12-12 16:40:14 [factory.py:62] Creating v1 connector with name: ArcR421FixedLMCache and engine_id: arc-p40
+WARNING 12-12 16:40:14 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 16:40:14 [lmcache_connector.py:97] Initializing native LMCache connector
+[32;20m[2026-12-12 16:40:14,744] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:40:14,745] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:14,745] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:14,745] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:14,745] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:40:14,745] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:40:14,745] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:40:14,745] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(fa.py:1774:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[32;20m[2026-12-12 16:40:14,746] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(fa.py:2171:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[32;20m[2026-12-12 16:40:14,746] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(fa.py:2206:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[32;20m[2026-12-12 16:40:14,746] LMCache INFO:[0m LMCache scheduler walk source=handoff (fa_gidx=5 fa_gidxs=[5] idx_layers=11) [3m(fa.py:2295:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[32;20m[2026-12-12 16:40:14,746] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:40:14,746] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(fa.py:2651:vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed)[0m
+[r421proof] PASS CPX-f the constructed scheduler: block sizes 1152/1152, the mamba split ON, eagle+block-drop ON, lookahead 1 | block=1152 hash=1152 split=True eagle=True drop=True lookahead=1 spec=3 defer_block_free=True
+[r421proof] PASS CP4l the fixed engine's own connector: the wheel's factory resolves the registered wrapper, the engine is the FIXED impl module, and the live object carries the handoff walk (fa_gidx=5 attn_bs=1152 11 names; the ctor window also carries the wrapper's briefly-built installed impl's defect walk -- the inherited super().__init__ -- expected, presence-gated only) | cls=ArcR421FixedLMCache mod=vllm_gaudi.xpu.patches.lmcint.vllm_v1_adapter_r421fixed fa_gidx=5 attn_bs=1152 names=11
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CPX the replay step cap (a connector that never drained must fail loud, not spin) | steps=5001
+[r421proof] FAIL CP4m the fixed replay hygiene: every request finished, zero preemptions, zero adapter error lines, the admissions law intact (non-pass2 misses; pass2 exactly once at (12672, async=True) through the same handshake), zero local hits, zero allocate refusals | unfinished=['warmup-small', 'warmup-max', 'pass1', 'churn-0', 'churn-1', 'churn-2', 'churn-3', 'churn-4', 'churn-5', 'churn-6', 'churn-7', 'churn-8', 'churn-9', 'churn-10', 'churn-11', 'churn-12', 'churn-13', 'churn-14', 'churn-15', 'churn-16', 'churn-17', 'churn-18', 'churn-19', 'churn-20', 'churn-21', 'churn-22', 'churn-23', 'churn-24', 'churn-25', 'churn-26', 'pass2'] preempted=[] err=[] bad_adm=[] pass2=[] local={} refusals=[]
+[r421proof] FAIL CP4n the fixed replay: the SAME full event census per family and the SAME total 368 (the fix changes ONLY the addressing) | bad=['warmup=0!=7', 'pass1=0!=13', 'churn=0!=324', 'load=0!=11', 'restore=0!=12', 'decode2=0!=1'] total=0
+[r421proof] PASS CP4o the fix-invariance byte-identities: the mamba-side plans and the normalized lookup-client call sequences are byte-identical pre/post fix (the fix never touches them) | mam_d=0 mam_f=0 seq_d=5001 seq_f=5001
+[r421proof] PASS CP4p THE FIX: every fixed-side attention span is one of the request's REAL fa-group blocks (never the null block 0 -- the 194 defect-side null events address real blocks here) | fixed_events=0 off_fa=[]
+[r421proof] PASS CP4q ... and never a mamba group-0-table row (the two-sided form: the defect's wrong-table read is fully inverted) | on_mamba=[]
+[r421proof] PASS CP4r the fa tracker-row identity: every fixed event's span equals the fa group-5 table row at the event's chunk index (label(w) == table[w], the fixed slot plan's own law) | bad=[]
+[r421proof] PASS CP4s the cross-replay identity: at every aligned event the fixed label equals the DEFECT replay's own fa-table row at the same (rid, chunk) -- the manager's allocations were identical; only the walk's table read moved | bad=[]
+[r421proof] CP4-abs warmup: []
+[r421proof] CP4-abs pass1: []
+[r421proof] CP4-abs churn: []
+[r421proof] CP4-abs load: []
+[r421proof] CP4-abs restore: []
+[r421proof] CP4-abs decode2: []
+[r421proof] checks=154 fails=102
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CP3b every request reaches its own completion through the real check_stop (warmup LENGTH, pass1 STOPPED at EOS 172, churn LENGTH, pass2 LENGTH_CAPPED 512)
+[r421proof] FAILED: CP3c the admissions law: every non-pass2 admission MISSES (hit None/0, sync -- the banked 0.0% external posture); pass2 admits exactly once at (12672, async=True) through the real handshake
+[r421proof] FAILED: CP3f the full event census per family == the banked r420 per-rank census (warmup 7, pass1 13, churn 27x12, load 11, restore 12, decode2 1 -- 368 total)
+[r421proof] FAILED: CP3g the null-block event census == BANKED_NULLS (194)
+[r421proof] FAILED: CP3k the per-family canonical signatures == the DERIVED BANKED_SIG (churn scoped PER REQUEST -- the equality classes within each request)
+[r421proof] FAILED: CP3l the canonical() body in THIS file is byte-identical to the derive tool's (md5 over the body == CANONICAL_MD5)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CP3m the SEEDED re-run (p=0.5641 -- the live p1 acceptance): the SAME full census per family and every request finished (the acceptance-model invariance) and the SAME per-family banked signatures
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CPX the replay step cap (a connector that never drained must fail loud, not spin)
+[r421proof] FAILED: CP4m the fixed replay hygiene: every request finished, zero preemptions, zero adapter error lines, the admissions law intact (non-pass2 misses; pass2 exactly once at (12672, async=True) through the same handshake), zero local hits, zero allocate refusals
+[r421proof] FAILED: CP4n the fixed replay: the SAME full event census per family and the SAME total 368 (the fix changes ONLY the addressing)
+R421_SCHEDWALK_FAIL

@@ -1,0 +1,154 @@
+[r421proof] PASS CP0a the image's installed bytes are the r420 pins | 6 files pinned
+[r421proof] PASS CP0b the bind-mounted FIXED adapter bytes match the passed md5 | md5=49f4d10b7920539151493044fbaab328
+[r421proof] PASS CP0c the bind-mounted FIXED hook bytes match the passed md5 | md5=2254626d9ad0f1521482706684e64bee
+INFO 12-12 17:36:36 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-12 17:36:36 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-12 17:36:36 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-12 17:36:36 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 17:36:39 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-12 17:36:39 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-12 17:36:39 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-12 17:36:41 [platform.py:385] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 17:36:45 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-12 17:36:45 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+INFO 12-12 17:36:46 [platform.py:385] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-12 17:36:46 [platform.py:385] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
+INFO 12-12 17:36:47 [platform.py:385] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+[32;20m[2026-12-12 17:36:47,334] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+INFO 12-12 17:36:47 [platform.py:385] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK
+[32;20m[2026-12-12 17:36:47,550] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,575] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,576] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,580] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,580] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,582] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,589] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,590] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,598] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,606] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,608] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,609] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,610] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,611] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,616] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,618] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,618] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,633] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 17:36:47,635] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[utils@lmcint] src-override OK (pid=1)
+[vllm_v1_adapter@lmcint] src-override OK (pid=1)
+[lmcache_integration@lmcint] src-override OK (pid=1)
+[r421proof] PASS CP0d the installed adapter module is the kit bytes (via the src-override route) | module=vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter file=/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py
+[r421proof] PASS CP0e the hand-built worker config: 6 groups, NB=301, the wrapper over 22 per-layer specs, idx first | page(wrapper)=6893568 (banked true stride 6893568)
+INFO 12-12 17:36:47 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 17:36:47 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 17:36:47 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 17:36:47 [lmcache_connector.py:97] Initializing native LMCache connector
+[33;20m[2026-12-12 17:36:47,664] LMCache WARNING:[0m No LMCache configuration file is set. Trying to read configurations from the environment variables. [3m(utils.py:48:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.utils)[0m
+[33;20m[2026-12-12 17:36:47,664] LMCache WARNING:[0m You can set the configuration file through the environment variable: LMCACHE_CONFIG_FILE [3m(utils.py:52:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.utils)[0m
+[32;20m[2026-12-12 17:36:47,665] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 17:36:47,665] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:47,665] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:47,665] LMCache INFO:[0m Hybrid model: forcing lmcache chunk_size 1024 -> 1152 (mamba tokens_per_page) [3m(vllm_v1_adapter.py:2147:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:47,665] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:47,666] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 17:36:47,666] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CP1a the worker-form walk reproduces the banked idx=11 line
+[r421proof] PASS CP1b the worker-form walk reproduces the banked chunk-forcing line
+[r421proof] PASS CP1c the worker-form walk reproduces the banked hybrid line (fa_gidx=5 fa_gidxs=[5])
+[r421proof] PASS CP1d the live worker-form walk object: fa_gidx=5, attn bs=1152, 11 attn names | fa_gidx=5 attn_bs=1152
+[r421proof] PASS CP2a the real flatten: group 5 becomes a bare MLAAttentionSpec (the wrapper's FIRST dict member) | type=MLAAttentionSpec
+[r421proof] PASS CP2b the flatten asserts pass on the hand-built config (num_blocks + hisparse consistent)
+INFO 12-12 17:36:47 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 17:36:47 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 17:36:47 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 17:36:47 [lmcache_connector.py:97] Initializing native LMCache connector
+[32;20m[2026-12-12 17:36:47,667] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 17:36:47,667] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:47,668] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:47,668] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:47,668] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 17:36:47,668] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CP2c the defect walk reproduces the banked idx=22 line
+[r421proof] PASS CP2d the defect walk reproduces the banked hybrid line (attn=0 fa_gidx=0 fa_gidxs=[])
+[r421proof] PASS CP2e the live defect object: _fa_group_idx==0 (the MAMBA group-0 tracker table) and _attn_block_size None | fa_gidx=0 attn_bs=None
+INFO 12-12 17:36:47 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 17:36:47 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-d the EngineCore block-size law (core.py:340-349): the min over prefix-cacheable groups == 1152 | participating=[1152]
+[r421proof] CPX-d validate law: 1152 % 64 == 0 (0 expected)
+[r421proof] PASS CPX-d num_gpu_blocks == the config's num_blocks (301) | num_blocks=301
+INFO 12-12 17:36:47 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 17:36:47 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-d resolve_kv_cache_block_sizes -> (1152, 1152) (the banked hash/block posture) | sbs=1152 hbs=1152
+WARNING 12-12 17:36:47 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+INFO 12-12 17:36:48 [platform.py:385] ArcXpuPlatform: wheel hook scheduler <- patches.sched_tail_split OK
+[r421proof] PASS CPX-d the wheel's own scheduler class selection (async_scheduling) -> AsyncScheduler | cls=AsyncScheduler
+INFO 12-12 17:36:48 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 17:36:48 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 17:36:48 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 17:36:48 [lmcache_connector.py:97] Initializing native LMCache connector
+[32;20m[2026-12-12 17:36:48,018] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 17:36:48,018] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:48,018] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:48,018] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:48,019] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 17:36:48,019] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CPX-d the constructed scheduler: block sizes 1152/1152, the mamba split ON, eagle+block-drop ON, lookahead 1 | block=1152 hash=1152 split=True eagle=True drop=True lookahead=1 spec=3 defer_block_free=True
+[r421proof] PASS CP3a the defect engine's own connector re-walks the flattened config (the live EngineCore defect lines, from the scheduler ctor's own factory call)
+[r421proof] PASS CP3b every request reaches its own completion through the real check_stop (warmup LENGTH, pass1 STOPPED at EOS 172, churn LENGTH, pass2 LENGTH_CAPPED 512) | unfinished=[]
+[r421proof] PASS CP3c the admissions law: every non-pass2 admission MISSES (hit None/0, sync -- the banked 0.0% external posture); pass2 admits exactly once at (12672, async=True) through the real handshake | bad=[] pass2=[('pass2', 12672, True)]
+[r421proof] PASS CP3d the local prefix hits are ZERO at every admission (the banked 0.0% local rate) and no allocate_slots call ever refused on the 301-block pool | local_hits={} refusals=[]
+[r421proof] PASS CP3e zero preemptions, zero adapter error lines (the misaddressing symptom never fires on this pool) | preempted=[] err_lines=[]
+[r421proof] PASS CP3f the full event census per family == the banked r420 per-rank census (warmup 7, pass1 13, churn 27x12, load 11, restore 12, decode2 1 -- 368 total) | bad=[]
+[r421proof] PASS CP3g the null-block event census == BANKED_NULLS (194) | nulls=194 events=368
+[r421proof] PASS CP3h THE CONVICTION (two-sided): zero attention events touch any request's real fa-group blocks -- in the walk's own group-5 copy OR the manager's live fa table -- every span lands on the mamba group-0 table or the null block | events=368 fa_touches=[]
+[r421proof] PASS CP3i every span block IS a mamba group-0-table row of the manager's LIVE table (the request still holds it) or the null block (the two-sided form) | off_table=[]
+[r421proof] PASS CP3j the tracker-row identity: every event's span equals the connector's OWN RequestTracker group-0 row at the event's chunk index (label(w) == tracker_g0[w] -- the walk's table read row-wise) | bad=[]
+[r421proof] CP3j2 walk-vs-live drift (RECORD, ungated): rows=92 drifting=59 sample=[('warmup-max', 'g0:1/11v11', 'g5:0/8v8'), ('pass1', 'g0:3/14v14', 'g5:0/12v12'), ('pass1', 'g0:4/16v16', 'g5:0/13v13'), ('pass1', 'g0:6/17v17', 'g5:0/14v14'), ('churn-0', 'g0:3/14v14', 'g5:0/12v12'), ('churn-0', 'g0:4/16v16', 'g5:0/13v13')]
+[r421proof] PASS CP3k the per-family canonical signatures == the DERIVED BANKED_SIG (churn scoped PER REQUEST -- the equality classes within each request) | bad={}
+[r421proof] PASS CP3l the canonical() body in THIS file is byte-identical to the derive tool's (md5 over the body == CANONICAL_MD5) | md5=2eb045b0c8091ecc711d83c853115ab3
+[r421proof] PASS CP3k2 the BANKED_ABS constant in THIS file is the derive tool's (md5 over the canonical text form == ABS_MD5 -- the assembler spliced the emitted literal; a hand-edit on either side fails loud) | md5=5bfdcbffe26481839ed56fda1d32136f
+[r421proof] FAIL CP3k3 THE ABSOLUTE IDENTITY: the replay's per-family labels equal the DERIVED banked ABSOLUTE labels -- every block id on the 301-block pool, 368 events per rank in serve order, NOT only the equality classes: the offline replay IS the live leg's slot plan, block for block | bad={'pass1': 'n=13/13 first_diff=6'}
+[r421proof] CP3-abs warmup: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (18, 18), (17, 17)]
+[r421proof] CP3-abs pass1: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (29, 29), (2, 2), (28, 28), (5, 5), (2, 2), (28, 28), (5, 5)]
+[r421proof] CP3-abs churn: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (11, 11), (15, 15), (50, 50), (48, 48), (15, 15), (50, 50), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (66, 66), (28, 28), (65, 65), (7, 7), (28, 28), (65, 65), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (82, 82), (54, 54), (81, 81), (62, 62), (54, 54), (81, 81), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (98, 98), (70, 70), (97, 97), (78, 78), (70, 70), (97, 97), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (114, 114), (86, 86), (113, 113), (94, 94), (86, 86), (113, 113), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (130, 130), (102, 102), (129, 129), (110, 110), (102, 102), (129, 129), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (146, 146), (118, 118), (145, 145), (126, 126), (118, 118), (145, 145), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (162, 162), (134, 134), (161, 161), (142, 142), (134, 134), (161, 161), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (178, 178), (150, 150), (177, 177), (158, 158), (150, 150), (177, 177), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (194, 194), (166, 166), (193, 193), (174, 174), (166, 166), (193, 193), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (210, 210), (182, 182), (209, 209), (190, 190), (182, 182), (209, 209), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (226, 226), (198, 198), (225, 225), (206, 206), (198, 198), (225, 225), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (242, 242), (214, 214), (241, 241), (222, 222), (214, 214), (241, 241), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (258, 258), (230, 230), (257, 257), (238, 238), (230, 230), (257, 257), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (274, 274), (246, 246), (273, 273), (254, 254), (246, 246), (273, 273), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (290, 290), (262, 262), (289, 289), (270, 270), (262, 262), (289, 289), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (23, 23), (278, 278), (24, 24), (286, 286), (278, 278), (24, 24), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (35, 35), (294, 294), (36, 36), (14, 14), (294, 294), (36, 36), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (52, 52), (19, 19), (53, 53), (43, 43), (19, 19), (53, 53), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (68, 68), (31, 31), (69, 69), (60, 60), (31, 31), (69, 69), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (84, 84), (13, 13), (85, 85), (76, 76), (13, 13), (85, 85), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (100, 100), (26, 26), (101, 101), (92, 92), (26, 26), (101, 101), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (116, 116), (56, 56), (117, 117), (108, 108), (56, 56), (117, 117), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (132, 132), (72, 72), (133, 133), (124, 124), (72, 72), (133, 133), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (148, 148), (88, 88), (149, 149), (140, 140), (88, 88), (149, 149), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (164, 164), (104, 104), (165, 165), (156, 156), (104, 104), (165, 165), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (180, 180), (120, 120), (181, 181), (172, 172), (120, 120), (181, 181)]
+[r421proof] CP3-abs load: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (196, 196)]
+[r421proof] CP3-abs restore: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (196, 196), (0, 0)]
+[r421proof] CP3-abs decode2: [(172, 172)]
+INFO 12-12 17:36:48 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 17:36:48 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-s the EngineCore block-size law (core.py:340-349): the min over prefix-cacheable groups == 1152 | participating=[1152]
+[r421proof] CPX-s validate law: 1152 % 64 == 0 (0 expected)
+[r421proof] PASS CPX-s num_gpu_blocks == the config's num_blocks (301) | num_blocks=301
+INFO 12-12 17:36:48 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 17:36:48 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-s resolve_kv_cache_block_sizes -> (1152, 1152) (the banked hash/block posture) | sbs=1152 hbs=1152
+[r421proof] PASS CPX-s the wheel's own scheduler class selection (async_scheduling) -> AsyncScheduler | cls=AsyncScheduler
+INFO 12-12 17:36:48 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 17:36:48 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 17:36:48 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 17:36:48 [lmcache_connector.py:97] Initializing native LMCache connector
+[32;20m[2026-12-12 17:36:48,473] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 17:36:48,473] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:48,473] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:48,473] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 17:36:48,473] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 17:36:48,474] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CPX-s the constructed scheduler: block sizes 1152/1152, the mamba split ON, eagle+block-drop ON, lookahead 1 | block=1152 hash=1152 split=True eagle=True drop=True lookahead=1 spec=3 defer_block_free=True
+[r421proof] PASS CP3m the SEEDED re-run (p=0.5641 -- the live p1 acceptance): the SAME full census per family and every request finished (the acceptance-model invariance) and the SAME per-family banked signatures | census=[] sigs={} unfinished=[] steps_d=866 steps_s=519
+[r421proof] checks=39 fails=1
+[r421proof] FAILED: CP3k3 THE ABSOLUTE IDENTITY: the replay's per-family labels equal the DERIVED banked ABSOLUTE labels -- every block id on the 301-block pool, 368 events per rank in serve order, NOT only the equality classes: the offline replay IS the live leg's slot plan, block for block
+R421_SCHEDWALK_FAIL
+DOCKER_RC=1
