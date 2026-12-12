@@ -632,6 +632,7 @@ results/2026-12-11-p77-r415-lmc-upstream-research|5c234cb2febce93c28c42cecf77809
 results/2026-12-11-p77-r417-upstream-comparison|86eb1d1ff34e6b0e957749acb7bb78001c9c2c82454c6e3f8ee1d9c0e6981980|1
 results/2026-12-12-p77-r418-ptrs-stride-loss|a3d379990ecc484809a5fef01eac9745a74fef071f150d044519e3b4849246c4|1
 results/2026-12-12-p77-r419-p74s-build|5aa6573dd875d5250b669eb1ea244f79eecdb69a9227a3a2abe0fb655ecb0246|1
+results/2026-12-12-p77-r420-lmc-cellc|a25e27c98e64edc3c29b993d5de560a7a4841434f39d7db3e68d658468fedd90|1
 """
 
 PRE_CONVENTION = """
@@ -1340,6 +1341,7 @@ results/REDACTION-2026-12-11-p77-r394g.md|5cc597e72be96483630e55d0dcba571e0e2094
 results/REDACTION-2026-12-11-p77-r394h.md|9ca046b9ceb73107b98469b221347b5200aab9ac00b285abc8349a056ffbf46f
 results/REDACTION-2026-12-11-p77-r394i.md|ad3e7d86bbcdb73aff9856f6b2895296e1a0ccabdcd090c2ca9c1a1389ae5782
 results/REDACTION-2026-12-11-p77-r417.md|49b0ceabc421195d6a5894b70a1c8c3ab873df0a27ff4731cad416b0c1d310d8
+results/REDACTION-2026-12-12-p77-r420.md|10e14a2ca2cf1657af33b211371efe97eb28d0f36db527934d5bf9b5c2f9c715
 """
 
 # r350: the unpinned pre-convention non-VERDICT working dirs (the C

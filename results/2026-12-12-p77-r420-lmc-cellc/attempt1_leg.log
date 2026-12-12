@@ -1,0 +1,16 @@
+R420_LMC_BEGIN 2026-12-12T06:35:23Z image=vllm-arc:v0.30.0-b70-p74s cellC=/models/qwen4-35b-a3b-fp8+ARC_SPEC=3+ARC_SPEC_INDEX_SHARE=1+IEXP_W13B=1+ARC_GRAPH=1+ARC_LMC=1+ARC_PD_LMCDIAG_DET(the-r420-REGISTERED-READBACK-probe:instance-attr-wrap) kv=fp8_e4m3 idx=fp8 bank=/root/build/p77_r420_lmc_cellc (the r420 CELL-C RE-LEG ON p74s: THE LIVE XPU PROOF OF STRIDED ADVANCED INDEXING -- the FM2/FM3 transfers byte-true on the TRUE readbacks [the registered page view + the independent slices + the frozen pre-transfer snapshot] + the three r418 hypothesis verdicts [H1 the frozen-snapshot sporadic-EQ inference / H2 the registration completeness / H3 the MTP acceptance discriminator] + the identity contract as THE DECISION POINT [held = the p2-SALAD class closed by the r418 fix; broken over a byte-true seam = the r409b consumer set re-opens]; the offline proof preflight gates the vehicle BEFORE the boot)
+kernel_mark=581948
+R420_MANIFEST_OK (p74s @ 0646e7066dceae57a1454660de5d1b714f6371eb, the r419 build, p74r parent, p74q grandparent, p74p great-grandparent; the lane's installed-byte dependencies re-proven: the r383 trio + THE W13B ARM SET + THE LMC KIT SET [the r410-lineage adapter 1c4ae5e92f6179db074c93952d89a869 + the r418 detector 563832177444610436af5d15639ed46c + the r418 transfer shadow 6c4dd9f4372b895a8bfa7811b3ab9619 + the HMA connector 8348b5bbf3d1ea1d318594d2e7740ccf])
+R420_SERVESCRIPT_OK (c02fa7a2ea0b999eb6c74b3316e53ecc the rig's r386 build + the r383 backup restorable @ 3039353f870d7912c489d1ee00357833 -- ZERO serve delta this leg: the LMC block is the base script's own ARC_LMC-gated model-agnostic path)
+R420_NLAYERS_OK (text_config.num_hidden_layers=40, host python3)
+R420_MTPCFG_OK (the mtp layer count=1 -- the 1-layer draft)
+R420_FACOUNT_OK (the staged config's own layer_types: full_attention=10 -> the register census expects 10 attn tensors)
+R420_PLESTORE_OK (/pleoffload_q4a3b: int6 15360344064 B + scales 1280028672 B)
+R420_OVERLAY_OK (the probe kit in place: detector e249f56e1db9ce48e5cafa6ac78c93c6 -- container-layer bind over the installed detector path, the image bytes untouched)
+R420_R416CONTROL_OK (the committed r416 control overlay in place @ eb7a54157215e5c90bc9b72cd5237bbe -- the offline proof's N2 twin: the inertness + RED controls)
+[r420proof] PASS N6 a geometry disagreement still raises through the wrap (ValueError, arc r418) -- the probe adds capture, never behavior
+[r420proof] checks=42 fails=2 ['T6c a list view whose reshape COPIES is refused per layer (RESHAPE-COPY: never green over a third buffer)', "N4b the blind load restored NONE of the engine's 12,672 rows of block 74"]
+R420_PROBEPROOF_FAIL
+R420_PROBEPROOF: REFUSED (the offline proof did not reach R420_PROBEPROOF_OK -- read /root/build/p77_r420_lmc_cellc/probeproof.txt; NO live leg on a broken vehicle: a deterministic byte-class FAIL convicts the shipped bytes [fix + re-ship], a RAM-class death shows as the allocation error [re-run after free -g])
+W14_ALREADY_HEALTHY 2026-12-12T06:36:01Z (nothing to do)
+W14_RESTORE rc=0 2026-12-12T06:36:01Z log=/root/build/p77_r420_lmc_cellc/w14_restore.log
