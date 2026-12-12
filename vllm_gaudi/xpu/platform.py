@@ -134,6 +134,11 @@ _WHEEL_HOOKS = (
     # LMCache-over-MX at connector construction, beside its own HMA
     # check (no donor file touched; knob VLLM_ARC_LMC_MX_GATE).
     ("vllm.distributed.kv_transfer.kv_connector.factory", "lmc_mx_boot_gate"),
+    # r421: the scheduler-side worker-config handoff -- upstream v0.30.0's
+    # generate_scheduler_kv_cache_config flattens UniformTypeKVCacheSpecs
+    # wrapper groups, and the lmcint scheduler-role walk needs the
+    # unflattened worker config (the qwen4 wrong-slot-plan defect).
+    ("vllm.v1.engine.core", "sched_kv_config_handoff"),  # r421
 )
 # gdn_metadata_fastpath and fp8_block_w8a16 are NOT here: they self-install
 # in-place (_XPU_PATCH_MODULES) — no exec-wrap needed.

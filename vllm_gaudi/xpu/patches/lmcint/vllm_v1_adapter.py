@@ -86,6 +86,19 @@ logger = init_logger(__name__)
 # misaddress behind the r168 garble and the r240b wedge).
 ARC_LMC_MX_INTEROP = "packed-row/r249"
 
+# arc r421: the attribute the wheel hook sched_kv_config_handoff attaches
+# to the scheduler-side KVCacheConfig (upstream v0.30.0's
+# generate_scheduler_kv_cache_config deep-copies the worker config and
+# FLATTENS every UniformTypeKVCacheSpecs wrapper to its first per-layer
+# spec -- on qwen4 that first member is an idx MLAAttentionSpec, so the
+# EngineCore-side walk classified all 22 attention layers as idx with NO
+# full-attention group and every store/load addressed the MAMBA group-0
+# tracker table: the r420 wrong-slot-plan defect). The scheduler-role walk
+# below reads the unflattened worker config through this attribute.
+# Same literal in patches/sched_kv_config_handoff.py (WORKER_CONFIG_ATTR)
+# and tools/ar/r421_schedproof_p74s.py.
+_ARC_WORKER_CONFIG_ATTR = "arc_worker_kv_cache_config"
+
 
 @dataclass
 class LoadSpec:
@@ -1794,6 +1807,29 @@ class LMCacheConnectorV1Impl:
         kv_cache_config = getattr(self._parent, "_kv_cache_config", None) or getattr(
             self._parent, "kv_cache_config", None
         )
+        # arc r421: the SCHEDULER-side config is upstream v0.30.0's
+        # FLATTENED copy (generate_scheduler_kv_cache_config deep-copies
+        # the worker config and collapses every UniformTypeKVCacheSpecs
+        # wrapper to its first per-layer spec -- qwen4 group 5's first
+        # dict member is an idx MLAAttentionSpec, so the walk below saw
+        # 22 idx layers, no full-attention group, fa_gidx stuck at 0 and
+        # _attn_block_size stuck None: every attention/idx store and load
+        # was addressed through the MAMBA group-0 tracker table, the r420
+        # wrong-slot-plan defect behind p2-SALAD + 0-of-1536 MTP
+        # acceptance over byte-true transfers). The wheel hook
+        # patches/sched_kv_config_handoff.py attaches the ORIGINAL
+        # unflattened worker config as _ARC_WORKER_CONFIG_ATTR -- walk
+        # THAT on the scheduler role. The WORKER role's config is never
+        # flattened, so the handoff is scheduler-only by construction.
+        _arc_walk_source = "scheduler-config"
+        _walk_kv_cache_config = kv_cache_config
+        if role == KVConnectorRole.SCHEDULER and kv_cache_config is not None:
+            _arc_handoff = getattr(
+                kv_cache_config, _ARC_WORKER_CONFIG_ATTR, None
+            )
+            if _arc_handoff is not None:
+                _walk_kv_cache_config = _arc_handoff
+                _arc_walk_source = "handoff"
         self._fa_group_idx = 0
         self._mamba_group_idx: int | None = None
         self._attn_layer_names: list[str] = []
@@ -1889,7 +1925,7 @@ class LMCacheConnectorV1Impl:
             attn_groups: list[dict] = []
             group_attn_names: list[str] = []
             group_attn_geom: tuple | None = None
-            for g_idx, group in enumerate(kv_cache_config.kv_cache_groups):
+            for g_idx, group in enumerate(_walk_kv_cache_config.kv_cache_groups):
                 spec = group.kv_cache_spec
                 if isinstance(spec, UniformTypeKVCacheSpecs):
                     # arc r389 (P7.7b): the 0.30 hybrid-manager assembly wraps
@@ -2041,9 +2077,18 @@ class LMCacheConnectorV1Impl:
                     # be classified BEFORE the attn arm here too or the
                     # 128-width idx rows join _attn_layer_names and the
                     # p628 uniform-row gate refires (the exact r388
-                    # failure mode). Not exercised by our lanes (qwen4's
-                    # idx rides a wrapper group); a plain idx group taking
-                    # this arm stays correct by the same r390 machinery.
+                    # failure mode). arc r421 RECORD CORRECTION: the old
+                    # "Not exercised by our lanes" claim was wrong --
+                    # qwen4's scheduler-side config (upstream v0.30.0's
+                    # FLATTENED copy) collapses group 5's wrapper to its
+                    # first dict member, an idx MLAAttentionSpec, so the
+                    # pre-r421 EngineCore walk took EXACTLY this arm for
+                    # all 22 layer names ("compressed idx layers: 22",
+                    # fa_group_ids=[]): the whole wrong-slot-plan defect
+                    # entered here. With the r421 handoff the scheduler
+                    # walk sees the wrapper (the per-layer arm above);
+                    # a plain idx group taking this arm stays correct by
+                    # the same r390 machinery.
                     idx_names.extend(group.layer_names)
                     _g = (
                         int(spec.block_size),
@@ -2216,6 +2261,44 @@ class LMCacheConnectorV1Impl:
                     attn_groups[0]["dtype"],
                     len(attn_groups[0]["layer_names"]),
                     self._attn_extra_groups,
+                )
+            # arc r421: the wrong-slot-plan regression gate. idx layers
+            # classified with NO full-attention group and NO wrapper left
+            # in the walked config can only mean the scheduler-side walk
+            # consumed upstream v0.30.0's FLATTENED copy and the worker
+            # handoff never arrived (the exact pre-r421 EngineCore state:
+            # "compressed idx layers: 22", fa_group_ids=[] -> every
+            # attention store/load addressed the MAMBA group-0 tracker
+            # table). Fail loud at boot, never at the first store.
+            if (
+                role == KVConnectorRole.SCHEDULER
+                and idx_names
+                and not fa_group_ids
+                and not any(
+                    isinstance(g.kv_cache_spec, UniformTypeKVCacheSpecs)
+                    for g in _walk_kv_cache_config.kv_cache_groups
+                )
+            ):
+                raise ValueError(
+                    "arc r421: LMCache scheduler-role walk classified "
+                    f"{len(idx_names)} idx layers but NO full-attention "
+                    "group, and the walked config holds no "
+                    "UniformTypeKVCacheSpecs wrapper -- the walk consumed "
+                    "the FLATTENED scheduler kv_cache_config and the "
+                    f"worker-config handoff ({_ARC_WORKER_CONFIG_ATTR} "
+                    "from patches/sched_kv_config_handoff.py) never "
+                    "arrived. Every attention store/load would use the "
+                    "MAMBA group-0 slot plan (the r420 wrong-slot-plan "
+                    "defect). Fix the wheel hook; do not run this lane."
+                )
+            if role == KVConnectorRole.SCHEDULER:
+                logger.info(
+                    "LMCache scheduler walk source=%s (fa_gidx=%d "
+                    "fa_gidxs=%s idx_layers=%d)",
+                    _arc_walk_source,
+                    self._fa_group_idx,
+                    fa_group_ids,
+                    len(idx_names),
                 )
 
         self.async_loading = config.enable_async_loading
