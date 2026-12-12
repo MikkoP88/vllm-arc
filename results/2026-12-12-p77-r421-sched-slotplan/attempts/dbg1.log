@@ -1,0 +1,39 @@
+INFO 12-12 16:43:22 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-12 16:43:22 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-12 16:43:22 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-12 16:43:22 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 16:43:31 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-12 16:43:31 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+INFO 12-12 16:43:32 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:43:32 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-dbg the EngineCore block-size law (core.py:340-349): the min over prefix-cacheable groups == 1152 | participating=[1152]
+[r421proof] CPX-dbg validate law: 1152 % 64 == 0 (0 expected)
+[r421proof] PASS CPX-dbg num_gpu_blocks == the config's num_blocks (301) | num_blocks=301
+INFO 12-12 16:43:32 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:43:32 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-dbg resolve_kv_cache_block_sizes -> (1152, 1152) (the banked hash/block posture) | sbs=1152 hbs=1152
+WARNING 12-12 16:43:32 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+[r421proof] PASS CPX-dbg the wheel's own scheduler class selection (async_scheduling) -> AsyncScheduler | cls=AsyncScheduler
+Traceback (most recent call last):
+  File "/tmp/dbg.py", line 23, in <module>
+    sched = mod._build_engine("dbg", stub, sched_cfg)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/x.py", line 924, in _build_engine
+    sched = sched_cls(
+            ^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/async_scheduler.py", line 14, in __init__
+    super().__init__(*args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py", line 155, in __init__
+    self.connector = KVConnectorFactory.create_connector(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/factory.py", line 57, in create_connector
+    raise ValueError(
+ValueError: Connector LMCacheConnectorV1 does not support HMA but HMA is enabled. Please set `--disable-hybrid-kv-cache-manager`.

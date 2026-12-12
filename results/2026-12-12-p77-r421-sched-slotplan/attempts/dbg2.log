@@ -1,0 +1,93 @@
+INFO 12-12 16:44:27 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-12 16:44:27 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-12 16:44:27 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-12 16:44:27 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 16:44:30 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-12 16:44:30 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.v1.attention.backends.registry']
+INFO 12-12 16:44:30 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+INFO 12-12 16:44:32 [platform.py:385] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-12 16:44:35 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-12 16:44:35 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+INFO 12-12 16:44:37 [platform.py:385] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-12 16:44:37 [platform.py:385] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
+INFO 12-12 16:44:37 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:44:37 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-dbg the EngineCore block-size law (core.py:340-349): the min over prefix-cacheable groups == 1152 | participating=[1152]
+[r421proof] CPX-dbg validate law: 1152 % 64 == 0 (0 expected)
+[r421proof] PASS CPX-dbg num_gpu_blocks == the config's num_blocks (301) | num_blocks=301
+INFO 12-12 16:44:37 [kv_cache_utils.py:748] kv cache group sizes [1152, 1152, 1152, 1152, 8, 1152]
+INFO 12-12 16:44:37 [kv_cache_utils.py:749] kv lcm block sizes 1152
+[r421proof] PASS CPX-dbg resolve_kv_cache_block_sizes -> (1152, 1152) (the banked hash/block posture) | sbs=1152 hbs=1152
+WARNING 12-12 16:44:37 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+INFO 12-12 16:44:38 [platform.py:385] ArcXpuPlatform: wheel hook scheduler <- patches.sched_tail_split OK
+[r421proof] PASS CPX-dbg the wheel's own scheduler class selection (async_scheduling) -> AsyncScheduler | cls=AsyncScheduler
+INFO 12-12 16:44:38 [lmc_mx_boot_gate.py:102] ARC_LMC_MX_POSTURE gate=on connector=LMCacheConnectorV1 kv_dtype=fp8_e4m3
+INFO 12-12 16:44:38 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: arc-p40
+WARNING 12-12 16:44:38 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+INFO 12-12 16:44:38 [lmcache_connector.py:97] Initializing native LMCache connector
+INFO 12-12 16:44:38 [platform.py:385] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+[32;20m[2026-12-12 16:44:38,293] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+INFO 12-12 16:44:38 [platform.py:385] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK
+[32;20m[2026-12-12 16:44:38,491] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,516] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,517] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,520] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,521] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,523] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,530] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,531] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,537] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,546] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,549] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,550] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,551] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,552] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,556] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,558] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,559] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,573] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-12 16:44:38,576] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[utils@lmcint] src-override OK (pid=1)
+[vllm_v1_adapter@lmcint] src-override OK (pid=1)
+[lmcache_integration@lmcint] src-override OK (pid=1)
+[33;20m[2026-12-12 16:44:38,604] LMCache WARNING:[0m No LMCache configuration file is set. Trying to read configurations from the environment variables. [3m(utils.py:48:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.utils)[0m
+[33;20m[2026-12-12 16:44:38,604] LMCache WARNING:[0m You can set the configuration file through the environment variable: LMCACHE_CONFIG_FILE [3m(utils.py:52:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.utils)[0m
+[32;20m[2026-12-12 16:44:38,604] LMCache INFO:[0m Overridden extra_config [3m(config_base.py:699:lmcache.v1.config_base)[0m
+[32;20m[2026-12-12 16:44:38,604] LMCache INFO:[0m Updated config extra_config from vLLM extra config: {'mamba_pool_ratio': 2} [3m(vllm_v1_adapter.py:1761:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:44:38,604] LMCache INFO:[0m LMCache compressed idx layers: 22 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2126:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:44:38,605] LMCache INFO:[0m Hybrid model: forcing lmcache chunk_size 1024 -> 1152 (mamba tokens_per_page) [3m(vllm_v1_adapter.py:2147:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:44:38,605] LMCache INFO:[0m LMCache hybrid mode: attn layers=0 mamba layers=31 (fa_gidx=0 fa_gidxs=[] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-12 16:44:38,605] LMCache INFO:[0m Transport connecting to rank 0 with socket path /tmp/engine_arc-p40_service_lookup_lmcache_rpc_port_0 [3m(zmq_transport.py:53:lmcache.v1.rpc.zmq_transport)[0m
+[32;20m[2026-12-12 16:44:38,605] LMCache INFO:[0m Transport connecting to rank 1 with socket path /tmp/engine_arc-p40_service_lookup_lmcache_rpc_port_1 [3m(zmq_transport.py:53:lmcache.v1.rpc.zmq_transport)[0m
+[33;20m[2026-12-12 16:44:38,606] LMCache WARNING:[0m Could not load 'builtin' from vLLM. Using builtin hash. This may cause inconsistencies in distributed caching. [3m(token_database.py:162:lmcache.v1.token_database)[0m
+[33;20m[2026-12-12 16:44:38,606] LMCache WARNING:[0m Using builtin hash without PYTHONHASHSEED set. For production environments (non-testing scenarios), you MUST set PYTHONHASHSEED to ensure consistent hashing across processes. Example: export PYTHONHASHSEED=0 [3m(token_database.py:170:lmcache.v1.token_database)[0m
+[32;20m[2026-12-12 16:44:38,606] LMCache INFO:[0m Initialized NONE_HASH=1981113992905082688 from vLLM (>= PR#20511) [3m(token_database.py:100:lmcache.v1.token_database)[0m
+[32;20m[2026-12-12 16:44:38,606] LMCache INFO:[0m Using hash algorithm: builtin [3m(token_database.py:110:lmcache.v1.token_database)[0m
+[32;20m[2026-12-12 16:44:38,606] LMCache INFO:[0m Transport connecting to rank 0 with socket path /tmp/engine_arc-p40-mamba_service_lookup_lmcache_rpc_port_0 [3m(zmq_transport.py:53:lmcache.v1.rpc.zmq_transport)[0m
+[32;20m[2026-12-12 16:44:38,606] LMCache INFO:[0m Transport connecting to rank 1 with socket path /tmp/engine_arc-p40-mamba_service_lookup_lmcache_rpc_port_1 [3m(zmq_transport.py:53:lmcache.v1.rpc.zmq_transport)[0m
+[33;20m[2026-12-12 16:44:38,607] LMCache WARNING:[0m Could not load 'builtin' from vLLM. Using builtin hash. This may cause inconsistencies in distributed caching. [3m(token_database.py:162:lmcache.v1.token_database)[0m
+[33;20m[2026-12-12 16:44:38,607] LMCache WARNING:[0m Using builtin hash without PYTHONHASHSEED set. For production environments (non-testing scenarios), you MUST set PYTHONHASHSEED to ensure consistent hashing across processes. Example: export PYTHONHASHSEED=0 [3m(token_database.py:170:lmcache.v1.token_database)[0m
+[32;20m[2026-12-12 16:44:38,607] LMCache INFO:[0m Initialized NONE_HASH=1981113992905082688 from vLLM (>= PR#20511) [3m(token_database.py:100:lmcache.v1.token_database)[0m
+[32;20m[2026-12-12 16:44:38,607] LMCache INFO:[0m Using hash algorithm: builtin [3m(token_database.py:110:lmcache.v1.token_database)[0m
+[32;20m[2026-12-12 16:44:38,607] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-12 16:44:38,607] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-NA, vllm version 0.30.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:2568:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[r421proof] PASS CPX-dbg the constructed scheduler: block sizes 1152/1152, the mamba split ON, eagle+block-drop ON, lookahead 1 | block=1152 hash=1152 split=True eagle=True drop=True lookahead=1 spec=3 defer_block_free=True
+DBG draft_slots attr: 0 use_eagle: True multi_module: False drop: True
+DBG after add: waiting 1 skipped 0 requests 1 has True status WAITING
+DBG output: new ['dbg-1'] cached [] tokens {'dbg-1': 128} total 128
+DBG post: waiting 0 skipped 0 running 1
+DBG req: computed 128 status RUNNING placeholders 1 tokens_with_spec 131
+DBG budget: max_sched 8192 input_budget 8192 max_running 64
+DBG pause: 0 running_list 1
