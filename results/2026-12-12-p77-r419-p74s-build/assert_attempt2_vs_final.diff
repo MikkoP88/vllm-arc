@@ -1,0 +1,82 @@
+--- assert_attempt2
++++ assert_final
+@@ -16,4 +16,4 @@
+-INFO 12-12 02:44:12 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+-INFO 12-12 02:44:12 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+-INFO 12-12 02:44:12 [__init__.py:54] - hpu -> vllm_gaudi:register
+-INFO 12-12 02:44:12 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
++INFO 12-12 03:30:36 [__init__.py:52] Available plugins for group vllm.platform_plugins:
++INFO 12-12 03:30:36 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
++INFO 12-12 03:30:36 [__init__.py:54] - hpu -> vllm_gaudi:register
++INFO 12-12 03:30:36 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+@@ -28,3 +28,3 @@
+-INFO 12-12 02:44:21 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+-INFO 12-12 02:44:21 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+-WARNING 12-12 02:44:21 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
++INFO 12-12 03:30:45 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
++INFO 12-12 03:30:45 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
++WARNING 12-12 03:30:45 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+@@ -33,20 +33,20 @@
+-[32;20m[2026-12-12 02:44:23,757] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+-[32;20m[2026-12-12 02:44:23,983] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,007] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,008] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,011] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,012] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,014] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,022] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,023] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,030] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,041] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,044] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,045] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,046] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,048] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,052] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,054] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,055] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,070] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+-[32;20m[2026-12-12 02:44:24,073] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,713] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
++[32;20m[2026-12-12 03:30:47,917] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,941] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,942] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,945] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,946] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,947] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,955] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,956] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,963] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,971] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,973] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,975] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,976] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,977] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,981] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,983] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,984] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:47,998] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
++[32;20m[2026-12-12 03:30:48,001] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+@@ -61,11 +61,11 @@
+-INFO 12-12 02:44:24 [platform.py:431] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK (already imported)
+-INFO 12-12 02:44:24 [platform.py:431] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK (already imported)
+-INFO 12-12 02:44:24 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+-INFO 12-12 02:44:24 [platform.py:431] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK (already imported)
+-INFO 12-12 02:44:24 [platform.py:431] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK (already imported)
+-INFO 12-12 02:44:24 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.config.cache', 'vllm.v1.attention.backends.registry']
+-INFO 12-12 02:44:24 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
+-WARNING 12-12 02:44:24 [platform.py:289] ArcXpuPlatform: vllm.config.cache imported before platform install — MX kv dtypes admitted via CacheConfig validation alias (boot path uses the true Literal source transform).
+-[32;20m[2026-12-12 02:44:24,123] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+-[33;20m[2026-12-12 02:44:24,123] LMCache WARNING:[0m NL_X_NB_BS_NH_TWO_HS_Spec.__init__ is deprecated: NL_X_NB_BS_NH_TWO_HS is superseded by NL_X_NB_BS_NH_CS (raw 4-D content-size layout) [3m(utils.py:764:lmcache.utils)[0m
+-[32;20m[2026-12-12 02:44:24,129] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
++INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK (already imported)
++INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK (already imported)
++INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
++INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK (already imported)
++INFO 12-12 03:30:48 [platform.py:431] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK (already imported)
++INFO 12-12 03:30:48 [platform.py:451] ArcXpuPlatform: source-transform targets already imported at install: ['vllm.config.cache', 'vllm.v1.attention.backends.registry']
++INFO 12-12 03:30:48 [platform.py:235] ArcXpuPlatform: injected AttentionBackendEnum.MXKV -> vllm_gaudi.xpu.patches.mx_kv.engine.MxAttentionBackend
++WARNING 12-12 03:30:48 [platform.py:289] ArcXpuPlatform: vllm.config.cache imported before platform install — MX kv dtypes admitted via CacheConfig validation alias (boot path uses the true Literal source transform).
++[32;20m[2026-12-12 03:30:48,048] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
++[33;20m[2026-12-12 03:30:48,049] LMCache WARNING:[0m NL_X_NB_BS_NH_TWO_HS_Spec.__init__ is deprecated: NL_X_NB_BS_NH_TWO_HS is superseded by NL_X_NB_BS_NH_CS (raw 4-D content-size layout) [3m(utils.py:764:lmcache.utils)[0m
++[32;20m[2026-12-12 03:30:48,055] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_TWO_HS NL x [NB, BS, NH, 2, HS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
