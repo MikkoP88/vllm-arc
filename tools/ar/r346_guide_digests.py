@@ -362,6 +362,7 @@ FROZEN_BLOCKS = {
         ('prose', '**P7.7 r394i — THE CELL-C FM2/FM3 LIVE SEAM PROO', 'd273007b8c4533d57bb39ddc2900281cd04844c26e9e771880b6dc1fdc8d914b', 2),
         ('prose', '**P7.7 r418 — THE TENTH DEFECT CONVICTED IN BYTE', 'd4a810f1284f8f8a4f4af5c1cd889dc757f39f614d6506754fba670cc563b27d', 2),
         ('prose', '**P7.7 r420 — THE LIVE CELL-C REGISTERED-READBAC', '22c651fb45c3e8fd3ba91b4987606153aadec560b4299a10343d762aa756e0e8', 2),
+        ('prose', '**P7.7 r422 — THE p74t R421-FIX CANDIDATE IMAGE ', 'dd4ba5d0834f4737ed33ddf032f5591f59ed21e9ab86e5aa1988795119431994', 2),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
     ],
     'docs/TESTING-arc.md': [

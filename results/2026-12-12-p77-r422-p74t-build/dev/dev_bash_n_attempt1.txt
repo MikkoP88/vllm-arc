@@ -1,0 +1,4 @@
+bash -n over the r422 attempt-1 trio (the first-cut tools; GNU bash, version 5.2.37(1)-release (x86_64-pc-msys))
+attempt1_build.sh    rc=2  /usr/bin/bash: line 85: syntax error near unexpected token `---'
+attempt1_probe.sh    rc=0  
+attempt1_ship.sh     rc=2  /usr/bin/bash: line 730: syntax error near unexpected token `poll'

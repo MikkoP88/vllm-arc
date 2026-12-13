@@ -1,0 +1,214 @@
+== the committed generations (md5 / lines; - = not yet born) ==
+p74q  5b724a4f  adapter 1c4ae5e92f6179db074c93952d89a869 / 5431; hook -; platform c92d5dc2d8212f29342364b9b6120604 / 672; detector bc109e4751473fc6eae9f2d360fd54dc / 113; shadow 51c89c6374d3e47d1fa37e1a73f63f7d / 130
+p74r  166e69b8  adapter 1c4ae5e92f6179db074c93952d89a869 / 5431; hook -; platform c92d5dc2d8212f29342364b9b6120604 / 672; detector ed68d3793e481417bd5cfd8977b88169 / 155; shadow 51c89c6374d3e47d1fa37e1a73f63f7d / 130
+p74s  0646e706  adapter 1c4ae5e92f6179db074c93952d89a869 / 5431; hook -; platform c92d5dc2d8212f29342364b9b6120604 / 672; detector 563832177444610436af5d15639ed46c / 220; shadow 6c4dd9f4372b895a8bfa7811b3ab9619 / 191
+p74t  fad813da  adapter 49f4d10b7920539151493044fbaab328 / 5514; hook 83b4baa183958a4e44618fa0e3c0a062 / 98; platform 6dc9ad4bab035cc5955ba2454011070e / 677; detector 563832177444610436af5d15639ed46c / 220; shadow 6c4dd9f4372b895a8bfa7811b3ab9619 / 191
+
+== the byte facts (the installed base kit / the three overlay files) ==
+OK    p74s adapter 1c4ae5e92f6179db074c93952d89a869 want 1c4ae5e92f6179db074c93952d89a869  [the installed base]
+OK    p74s detector 563832177444610436af5d15639ed46c want 563832177444610436af5d15639ed46c  [the installed base]
+OK    p74s shadow 6c4dd9f4372b895a8bfa7811b3ab9619 want 6c4dd9f4372b895a8bfa7811b3ab9619  [the installed base]
+OK    p74s platform c92d5dc2d8212f29342364b9b6120604 want c92d5dc2d8212f29342364b9b6120604  [the installed base]
+OK    p74t adapter 49f4d10b7920539151493044fbaab328 want 49f4d10b7920539151493044fbaab328  [the overlay]
+OK    p74t hook 83b4baa183958a4e44618fa0e3c0a062 want 83b4baa183958a4e44618fa0e3c0a062  [the overlay]
+OK    p74t platform 6dc9ad4bab035cc5955ba2454011070e want 6dc9ad4bab035cc5955ba2454011070e  [the overlay]
+OK    the detector is byte-identical base -> new (md5 563832177444610436af5d15639ed46c)
+OK    the shadow is byte-identical base -> new (md5 6c4dd9f4372b895a8bfa7811b3ab9619)
+
+== the r419 input pin block (312 pins; the committed fad813da:tools/ar/r419_ship_p74s.sh) ==
+needA 201 needD 47 needS 38 GONEA 16 GONED 9 GONES 1
+labels shared across classes (the join key is the (class, label) pair): 6 in [('needD', 'needS')]
+
+== the input two-reader law: the ship block vs the r419 in-image assert, by label ==
+OK    needA FORMS_AD 201 rows: form + count equal by label; order identical
+OK    GONEA GONE_FORMS_AD  16 rows: form + count equal by label; order identical
+OK    needD FORMS_DE  47 rows: form + count equal by label; order identical
+OK    GONED GONE_FORMS_DE   9 rows: form + count equal by label; order identical
+OK    needS FORMS_TS  38 rows: form + count equal by label; order identical
+OK    GONES GONE_FORMS_TS   1 rows: form + count equal by label; order identical
+
+== the adapter diff (0646e706 -> fad813da) ==
+hunks 5; +87 / -4 lines (git numstat +87 / -4); the hunks rebuild NEW byte-exact
+  added: code 36 comment 45 trivial 5 blank 1
+  removed: code 1 comment 3
+
+== the adapter needA classification (201 r419 lines) ==
+CARRIED 201  COUNT-MOVED 0  STALE->GONE 0
+the diff-accounting identity holds for all 201 adapter pins (lines and occurrences)
+
+== the curated r421 adapter contract (want | occ new/old | lines new/old) ==
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 handoff attribute constant (the same literal in the hook)]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 walk-source initializer (the no-handoff default)]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 walked-config initializer]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 scheduler-role handoff read gate]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 handoff getattr head]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 handoff getattr tail (the attribute + the None default)]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 handoff-present gate]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 walked-config switch]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 walk-source switch (the handoff announce value the live leg greps)]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 walk loop over the WALKED config]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 record-correction comment head]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 fail-loud ValueError head (the live leg ABSENCE needle)]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 fail-loud 'NO full-attention group' leg]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 fail-loud 'no wrapper group left' leg]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 fail-loud text names the convicted plan]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 fail-loud text cites the hook module (the cross-file law)]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 fail-loud tail (the refuse-to-run sentence)]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 walk-source INFO format head (the live leg PRESENCE needle)]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the r421 walk-source INFO format tail]
+
+== the diff-coverage law over the changed code lines (36 added / 1 removed) ==
+  L100 _ARC_WORKER_CONFIG_ATTR = "arc_worker_kv_cache_config" <- _ARC_WORKER_CONFIG_ATTR = "arc_worker_kv_cache_config"
+  L1824 _arc_walk_source = "scheduler-config" <- _arc_walk_source = "scheduler-config"
+  L1825 _walk_kv_cache_config = kv_cache_config <- _walk_kv_cache_config = kv_cache_config
+  L1826 if role == KVConnectorRole.SCHEDULER and kv_cache_config is not None: <- if role == KVConnectorRole.SCHEDULER and kv_cache_config is not None:
+  L1827 _arc_handoff = getattr( <- _arc_handoff = getattr(
+  L1828 kv_cache_config, _ARC_WORKER_CONFIG_ATTR, None <- kv_cache_config, _ARC_WORKER_CONFIG_ATTR, None
+  L1830 if _arc_handoff is not None: <- if _arc_handoff is not None:
+  L1831 _walk_kv_cache_config = _arc_handoff <- _walk_kv_cache_config = _arc_handoff
+  L1832 _arc_walk_source = "handoff" <- _arc_walk_source = "handoff"
+  L1928 for g_idx, group in enumerate(_walk_kv_cache_config.kv_cache_groups): <- for g_idx, group in enumerate(_walk_kv_cache_config.kv_cache_groups):
+  L2273 if ( <- if (
+  L2274 role == KVConnectorRole.SCHEDULER <- role == KVConnectorRole.SCHEDULER
+  L2275 and idx_names <- and idx_names
+  L2276 and not fa_group_ids <- and not fa_group_ids
+  L2277 and not any( <- and not any(
+  L2278 isinstance(g.kv_cache_spec, UniformTypeKVCacheSpecs) <- isinstance(g.kv_cache_spec, UniformTypeKVCacheSpecs)
+  L2279 for g in _walk_kv_cache_config.kv_cache_groups <- for g in _walk_kv_cache_config.kv_cache_groups
+  L2282 raise ValueError( <- raise ValueError(
+  L2283 "arc r421: LMCache scheduler-role walk classified " <- "arc r421: LMCache scheduler-role walk classified "
+  L2284 f"{len(idx_names)} idx layers but NO full-attention " <- f"{len(idx_names)} idx layers but NO full-attention "
+  L2285 "group, and the walked config holds no " <- "group, and the walked config holds no "
+  L2286 "UniformTypeKVCacheSpecs wrapper -- the walk consumed " <- "UniformTypeKVCacheSpecs wrapper -- the walk consumed "
+  L2287 "the FLATTENED scheduler kv_cache_config and the " <- "the FLATTENED scheduler kv_cache_config and the "
+  L2288 f"worker-config handoff ({_ARC_WORKER_CONFIG_ATTR} " <- f"worker-config handoff ({_ARC_WORKER_CONFIG_ATTR} "
+  L2289 "from patches/sched_kv_config_handoff.py) never " <- "from patches/sched_kv_config_handoff.py) never "
+  L2290 "arrived. Every attention store/load would use the " <- "arrived. Every attention store/load would use the "
+  L2291 "MAMBA group-0 slot plan (the r420 wrong-slot-plan " <- "MAMBA group-0 slot plan (the r420 wrong-slot-plan "
+  L2292 "defect). Fix the wheel hook; do not run this lane." <- "defect). Fix the wheel hook; do not run this lane."
+  L2294 if role == KVConnectorRole.SCHEDULER: <- role == KVConnectorRole.SCHEDULER
+  L2295 logger.info( <- logger.info(
+  L2296 "LMCache scheduler walk source=%s (fa_gidx=%d " <- "LMCache scheduler walk source=%s (fa_gidx=%d "
+  L2297 "fa_gidxs=%s idx_layers=%d)", <- "fa_gidxs=%s idx_layers=%d)",
+  L2298 _arc_walk_source, <- _arc_walk_source,
+  L2299 self._fa_group_idx, <- self._fa_group_idx,
+  L2300 fa_group_ids, <- fa_group_ids,
+  L2301 len(idx_names), <- len(idx_names),
+  L1892 for g_idx, group in enumerate(kv_cache_config.kv_cache_groups): <- GONE for g_idx, group in enumerate(kv_cache_config.kv_cache_groups):
+36 added code lines: 19 under a curated / count-moved form + 17 under the mechanical remainder; 1 removed code lines under a falling / GONE form
+  unpinned (comment-only) added lines: 45; removed: 3
+
+== the NEW p74s-era GONEA set (present in the installed p74s bytes, gone at fad813da) ==
+PROVEN  lines 0/1 | occ 0/1  [the p74s walk loop over the FLATTENED scheduler config (the r420 wrong-slot-plan defect, retired at r421)]
+
+== the detector + the shadow: CARRIED BY PROOF (byte-identical base -> new) ==
+OK    needD 47 pins hold on the new bytes; the re-emitted python block is byte-identical to the r419 assert's
+OK    GONED 9 pins hold on the new bytes; the re-emitted python block is byte-identical to the r419 assert's
+OK    needS 38 pins hold on the new bytes; the re-emitted python block is byte-identical to the r419 assert's
+OK    GONES 1 pins hold on the new bytes; the re-emitted python block is byte-identical to the r419 assert's
+
+== the hook (a NEW file: absent from every earlier generation) ==
+lines by kind: code 38 comment 13 docstring 32 trivial 2 blank 14
+module-scope bindings: ['annotations', 'functools', 'init_logger', 'logger', 'WORKER_CONFIG_ATTR', '_HOOK_MARKER', '_install']
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the wraps dependency]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the fork logger tree (the vllm plugin logger law)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the handoff attribute literal (the same literal in the adapter)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the idempotence marker]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the install entry (the name both platform routes call)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the wrap target read (the wheel function this hook wraps)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the wheel-drift gate]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the wheel-drift refusal head]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the idempotence gate]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the transparent wrapper (the wheel function's name + docstring kept)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the wrapper def]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the wheel function called first (the upstream flatten stands)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the empty-list pass-through gate]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [THE HANDOFF (the unflattened worker config attached to the scheduler config)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the loud seam]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the attach-refusal head]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the refusal raise chained to its cause (the loud seam stays diagnosable)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the attach-refusal raise]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the logger import (the fork logger tree)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the original wheel function kept (the wrap delegates to it)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the wheel-drift refusal raise]
+PROVEN  want 2 | occ 2 | lines 2 | on a code line True  [the two pass-through / return sites of the wrapper]
+PROVEN  want 2 | occ 2 | lines 2 | on a code line True  [the attribute read by the setattr and by the announce (the count law)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the wrapper marked (the idempotence the second install route reads)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [THE INSTALL (the module attribute replaced)]
+PROVEN  want 1 | occ 1 | lines 1 | on a code line True  [the wrap announce (the live leg PRESENCE needle)]
+38 code lines: 27 under a curated form + 11 under the mechanical remainder; 45 comment / docstring lines unpinned (the md5 byte law owns prose)
+
+== the platform: the _WHEEL_HOOKS ENTRY CENSUS (read off the AST) + the installer route contract ==
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 1/11: vllm.v1.worker.mamba_utils <- patches.mamba_lmcache_glue]
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 2/11: vllm.v1.worker.gpu.model_states.mamba_hybrid <- patches.mamba_hybrid_snap_glue]
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 3/11: vllm.distributed.kv_transfer.kv_connector.v1.lmcache_connector <- patches.lmcache_hma_connector]
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 4/11: lmcache.v1.gpu_connector.kv_format.detectors.vllm <- patches.lmcint.lmc_kvfmt_detector]
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 5/11: lmcache.v1.platform.torch_ops <- patches.lmcint.lmc_twohs_transfer]
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 6/11: vllm.v1.core.sched.scheduler <- patches.sched_tail_split]
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 7/11: vllm.v1.attention.backends.turboquant_attn <- patches.tq_spec_fix]
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 8/11: vllm.utils.torch_utils <- patches.mx_dtype_map]
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 9/11: vllm.v1.kv_cache_interface <- patches.mx_kv_mode]
+PROVEN  want 1->1 | occ 1/1 | lines 1/1  [the _WHEEL_HOOKS entry 10/11: vllm.distributed.kv_transfer.kv_connector.factory <- patches.lmc_mx_boot_gate]
+PROVEN  want 1 | occ 1/0 | lines 1/0  [the _WHEEL_HOOKS entry 11/11: vllm.v1.engine.core <- patches.sched_kv_config_handoff (NEW at r421)]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the patch loader def (the standalone sub-package route)]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the top-level patch import route (the hook has no dot)]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the finder's target set read off the hook table]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the exec-wrap route: the patch name looked up per target]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the exec-wrap route: the patch module loaded]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the exec-wrap route: the install call]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the exec-wrap route: the OK line]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the exec-wrap route: the FAILED line (the live leg ABSENCE needle)]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the installer def (register-time, every vllm process)]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the finder installed at the meta-path head]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the already-imported route: the table walk]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the already-imported route: the install call]
+PROVEN  want 1 | occ 1/1 | lines 1/1  [the already-imported route: the FAILED line (the live leg ABSENCE needle)]
+diff: hunks 1; +5 / -0 lines (added by kind: code 1 comment 4); git numstat +5 / -0
+
+== the cross-file wiring laws (adapter <-> hook <-> platform) ==
+OK    the adapter's handoff attribute literal == the hook's
+OK    the hook's handoff literal is the banked r421 literal
+OK    the platform entry's patch name == the hook file stem
+OK    the platform entry's module == the hook docstring's exec-hook target
+OK    the hook binds _install at module scope (the name both platform routes call)
+OK    the hook is a top-level patch (no dot) -- the import_module route
+OK    the adapter's fail-loud text cites the hook module
+OK    the adapter reads the attribute by its constant (getattr)
+
+== the stale-image refusal, MECHANICAL (the bash reader: matching lines) ==
+p74q  missing 120  wrong-count  7  stale-present  5  -> REFUSED
+    needA 'if (' (base 26, new 27) [the r421 coverage remainder (adapter line 2273; the count law 26 -> 27)]
+    needA 'role == KVConnectorRole.SCHEDULER' (base 1, new 4) [the r421 coverage remainder (adapter line 2274; the count law 1 -> 4)]
+    needA 'raise ValueError(' (base 27, new 28) [the r421 coverage remainder (adapter line 2282; the count law 27 -> 28)]
+    needA 'logger.info(' (base 27, new 28) [the r421 coverage remainder (adapter line 2295; the count law 27 -> 28)]
+    needA 'self._fa_group_idx,' (base 5, new 6) [the r421 coverage remainder (adapter line 2299; the count law 5 -> 6)]
+    needA 'fa_group_ids,' (base 1, new 2) [the r421 coverage remainder (adapter line 2300; the count law 1 -> 2)]
+    needA 'len(idx_names),' (base 1, new 2) [the r421 coverage remainder (adapter line 2301; the count law 1 -> 2)]
+p74r  missing 102  wrong-count  7  stale-present  4  -> REFUSED
+    needA 'if (' (base 26, new 27) [the r421 coverage remainder (adapter line 2273; the count law 26 -> 27)]
+    needA 'role == KVConnectorRole.SCHEDULER' (base 1, new 4) [the r421 coverage remainder (adapter line 2274; the count law 1 -> 4)]
+    needA 'raise ValueError(' (base 27, new 28) [the r421 coverage remainder (adapter line 2282; the count law 27 -> 28)]
+    needA 'logger.info(' (base 27, new 28) [the r421 coverage remainder (adapter line 2295; the count law 27 -> 28)]
+    needA 'self._fa_group_idx,' (base 5, new 6) [the r421 coverage remainder (adapter line 2299; the count law 5 -> 6)]
+    needA 'fa_group_ids,' (base 1, new 2) [the r421 coverage remainder (adapter line 2300; the count law 1 -> 2)]
+    needA 'len(idx_names),' (base 1, new 2) [the r421 coverage remainder (adapter line 2301; the count law 1 -> 2)]
+p74s  missing  67  wrong-count  7  stale-present  1  -> REFUSED
+    needA 'if (' (base 26, new 27) [the r421 coverage remainder (adapter line 2273; the count law 26 -> 27)]
+    needA 'role == KVConnectorRole.SCHEDULER' (base 1, new 4) [the r421 coverage remainder (adapter line 2274; the count law 1 -> 4)]
+    needA 'raise ValueError(' (base 27, new 28) [the r421 coverage remainder (adapter line 2282; the count law 27 -> 28)]
+    needA 'logger.info(' (base 27, new 28) [the r421 coverage remainder (adapter line 2295; the count law 27 -> 28)]
+    needA 'self._fa_group_idx,' (base 5, new 6) [the r421 coverage remainder (adapter line 2299; the count law 5 -> 6)]
+    needA 'fa_group_ids,' (base 1, new 2) [the r421 coverage remainder (adapter line 2300; the count law 1 -> 2)]
+    needA 'len(idx_names),' (base 1, new 2) [the r421 coverage remainder (adapter line 2301; the count law 1 -> 2)]
+p74t  missing   0  wrong-count  0  stale-present  0  -> passes (0/0)
+
+== the emit gates: bash (matching lines) vs python (occurrences), by label ==
+OK    needA FORMS_AD       237 rows; bash count == matching lines, python count == occurrences on the new bytes
+OK    GONEA GONE_FORMS_AD   17 rows; bash count == matching lines, python count == occurrences on the new bytes
+OK    needH FORMS_HK        37 rows; bash count == matching lines, python count == occurrences on the new bytes
+OK    needP FORMS_PF        24 rows; bash count == matching lines, python count == occurrences on the new bytes
+OK    needD FORMS_DE        47 rows; bash count == matching lines, python count == occurrences on the new bytes
+OK    GONED GONE_FORMS_DE    9 rows; bash count == matching lines, python count == occurrences on the new bytes
+OK    needS FORMS_TS        38 rows; bash count == matching lines, python count == occurrences on the new bytes
+OK    GONES GONE_FORMS_TS    1 rows; bash count == matching lines, python count == occurrences on the new bytes
+the FORMS_AD block: 201 r419 rows keep their bytes, 0 count digits edited in place, 0 retired, 36 rows appended

@@ -1,0 +1,171 @@
+r422_land_gated.py -- the close-out landing-tool records (the tool's own stdout,
+LF-only by construction: it reconfigures its own streams)
+tool md5 ab7dba083a21d44c2147b1136ba5e010 (43824 bytes, sha256 3ccd83623312d7ce7e7f192145a2d3235a3dff7ba67a3ee6cebea3221f21edc3)
+tools/ar/r422_land_gated.py == closeout_tools/r422_land_gated.py (byte copy)
+== 1. the sandbox selftest (run 2026-12-12T23:51:36Z .. 2026-12-12T23:51:58Z): two bare remotes + a fake gh --
+==    no real remote, no real gate, no credential; every sandbox path redacted
+==    at the print funnel
+  S1  PASS the base is on both remotes
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+R422_LAND_GATES_OK 3/3
+  S2  PASS the trio alone: 3/3
+  gate validate_docs   rc=1 :: stub gate ok validate_docs
+  --- gate validate_docs output tail:
+stub gate ok validate_docs
+
+  S3  PASS a failing gate refuses the gates stage :: GATE_FAIL validate_docs rc=1
+  gate validate_docs   rc=1 :: stub gate ok validate_docs
+  --- gate validate_docs output tail:
+stub gate ok validate_docs
+
+  S4  PASS push-branch under a failing gate refuses BEFORE any remote :: GATE_FAIL validate_docs rc=1
+  S5  PASS ... and neither remote was contacted
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  To <sandbox-a>\github.git |  * [new branch]      feat/x -> feat/x
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  To <sandbox-a>\origin.git |  * [new branch]      feat/x -> feat/x
+R422_LAND_PUSH_OK branch=feat/x head=a504d39939de7aa94c382ecd3cd67f628bcd52d0 remotes=github+origin
+  S6  PASS push-branch: github first, then origin, both verified at the lane head
+  S7  PASS ... the trio ran before EACH push (6 gate runs)
+  S8  PASS pr: a two-line title :: PR title file is not ONE line: <sandbox-a>\title.txt
+  S9  PASS pr: a title with a double quote :: PR title file carries a character a native argv can mangle: ['"'] <sandbox-a>\title.txt
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  https://github.com/sandbox/fake/pull/1
+R422_LAND_PR_OK number=1 head=a504d39939de7aa94c382ecd3cd67f628bcd52d0 body_bytes=0
+  S10 PASS pr: --body '' on the argv and an EMPTY body on the record
+  an open PR already heads feat/x: #1 (never re-created)
+R422_LAND_PR_OK number=1 head=a504d39939de7aa94c382ecd3cd67f628bcd52d0 body_bytes=0
+  S11 PASS pr: a second call reuses the open PR, never a second one
+  S12 PASS merge: a two-line message :: commit message file is not ONE line: <sandbox-a>\msg.txt
+  S13 PASS merge: a CR byte in the message :: commit message file carries a CR byte: <sandbox-a>\msg.txt
+  S14 PASS merge: the three-way proof -- the message is not the branch subject :: the three-way subject proof: the message file is not the branch commit's subject (28 vs 73 bytes)
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  S15 PASS merge: the lane moved past the PR head :: PR #1 heads feat/x@a504d39939de -- the lane is feat/x@18c65670452a
+  S16 PASS ... and the lane is back at its head
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  merging: gh pr merge 1 --repo sandbox/fake --squash -t <73 bytes> --body '' --match-head-commit a504d39939de7aa94c382ecd3cd67f628bcd52d0
+  note: the merge call returned rc=1 but the PR is MERGED server-side (the 504 class -- verified, not retried)
+  landed c68db300297dc85c255423fe1948b69c2379b099 :: 1 line, 0 trailers, 0 markers, subject sha256 a76050ef8f762267d5f5ac827ee54ee04a92b63008ef89121a70d3ace594f24a, tree 8bd850b89b579f7a8e59b3513b7b5341b2c7f3c2
+R422_LAND_MERGE_OK number=1 landed=c68db300297dc85c255423fe1948b69c2379b099 subject_sha256=a76050ef8f762267d5f5ac827ee54ee04a92b63008ef89121a70d3ace594f24a
+  S17 PASS merge under the 504 trap: verified MERGED, not retried; the landed gate green
+  S18 PASS merge: --body '' and --match-head-commit <the lane head> on the argv
+  S19 PASS the bare main holds the subject and nothing else (independent read)
+  landed c68db300297dc85c255423fe1948b69c2379b099 :: 1 line, 0 trailers, 0 markers, subject sha256 a76050ef8f762267d5f5ac827ee54ee04a92b63008ef89121a70d3ace594f24a, tree 8bd850b89b579f7a8e59b3513b7b5341b2c7f3c2
+R422_LAND_VERIFY_OK landed=c68db300297dc85c255423fe1948b69c2379b099 branch=feat/x
+  S20 PASS verify: the landed gate green on github/main
+  S21 PASS sync-main: a dirty tree is refused, never auto-stashed :: uncommitted or untracked bytes -- the gates read the working tree and would certify what is not committed; commit or stash (BARE) first :: ?? held.txt
+  landed c68db300297dc85c255423fe1948b69c2379b099 :: 1 line, 0 trailers, 0 markers, subject sha256 a76050ef8f762267d5f5ac827ee54ee04a92b63008ef89121a70d3ace594f24a, tree 8bd850b89b579f7a8e59b3513b7b5341b2c7f3c2
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+R422_LAND_SYNC_OK main=c68db300297dc85c255423fe1948b69c2379b099 on github, origin and locally
+  S22 PASS sync-main: local main == github/main == origin/main == the landed commit
+  S23 PASS ... the trio before the reset and again before the push
+  S24 PASS ... on main, the private origin holding the landing
+  S25 PASS delete-branch: main is never deleted :: main is never deleted
+  S26 PASS delete-branch: a branch main does not carry :: the landed commit c68db300297dc85c255423fe1948b69c2379b099 fails its gate: the subject sha256 differs from the message file; the landed tree 8bd850b89b579f7a8e59b3513b7b5
+  landed c68db300297dc85c255423fe1948b69c2379b099 :: 1 line, 0 trailers, 0 markers, subject sha256 a76050ef8f762267d5f5ac827ee54ee04a92b63008ef89121a70d3ace594f24a, tree 8bd850b89b579f7a8e59b3513b7b5341b2c7f3c2
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  To <sandbox-a>\github.git |  - [deleted]         feat/x
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  To <sandbox-a>\origin.git |  - [deleted]         feat/x
+R422_LAND_DELETE_OK branch=feat/x gone on github, origin and locally
+  S27 PASS delete-branch: gone on both remotes
+  S28 PASS ... and locally
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  To <sandbox-b>\github.git |  * [new branch]      feat/y -> feat/y
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  To <sandbox-b>\origin.git |  * [new branch]      feat/y -> feat/y
+R422_LAND_PUSH_OK branch=feat/y head=4d34e7fe365dfbfa736e9d32c896c6d796458233 remotes=github+origin
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  https://github.com/sandbox/fake/pull/1
+R422_LAND_PR_OK number=1 head=4d34e7fe365dfbfa736e9d32c896c6d796458233 body_bytes=0
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  merging: gh pr merge 1 --repo sandbox/fake --squash -t <73 bytes> --body '' --match-head-commit 4d34e7fe365dfbfa736e9d32c896c6d796458233
+  S29 PASS the SEVENTH TRAP: a server-default body lands and the landed gate refuses it :: the landed commit 01ac401306faf2a1bb867e1d5462dc14231a1a3d fails its gate: non-empty lines 4 != 1; trailers 1 != 0 (Co-authored-by: Fake Author <fake@example.invalid>); a
+  S30 PASS ... the sandbox main really carries the trailer (the gate did not pass vacuously)
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  To <sandbox-c>\github.git |  * [new branch]      feat/w -> feat/w
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  To <sandbox-c>\origin.git |  * [new branch]      feat/w -> feat/w
+R422_LAND_PUSH_OK branch=feat/w head=1d5452756234c055dd064b345b395c6b0cf29ef1 remotes=github+origin
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  https://github.com/sandbox/fake/pull/1
+R422_LAND_PR_OK number=1 head=1d5452756234c055dd064b345b395c6b0cf29ef1 body_bytes=0
+  gate validate_docs   rc=0 :: stub gate ok validate_docs
+  gate check_currency  rc=0 :: stub gate ok check_currency
+  gate leak_sweep      rc=0 :: stub gate ok leak_sweep
+  merging: gh pr merge 1 --repo sandbox/fake --squash -t <73 bytes> --body '' --match-head-commit 1d5452756234c055dd064b345b395c6b0cf29ef1
+  S31 PASS a squash under another committer identity is refused :: the landed commit 042d4b6abc5fbc3beeed01ca0f892c89cf1b7efd fails its gate: the commit identity (author/committer name and email) differs from the parent landing's
+  landed 042d4b6abc5fbc3beeed01ca0f892c89cf1b7efd :: 1 line, 0 trailers, 0 markers, subject sha256 a76050ef8f762267d5f5ac827ee54ee04a92b63008ef89121a70d3ace594f24a, tree ae8a0dd4aab4e4d6135a0004d6636afa77c9c376
+  S32 PASS ... and the explicit --allow-identity-change admits it
+  S33 PASS the message law: empty :: law file is empty: <sandbox-d>\law.txt
+  S34 PASS the message law: whitespace :: law file has leading or trailing whitespace: <sandbox-d>\law.txt
+  S35 PASS the message law: mangle :: law file carries a character a native argv can mangle: ['"'] <sandbox-d>\law.txt
+  S36 PASS the message law: mangle :: law file carries a character a native argv can mangle: ['\\'] <sandbox-d>\law.txt
+  S37 PASS the message law: mangle :: law file carries a character a native argv can mangle: ['\t'] <sandbox-d>\law.txt
+  S38 PASS the message law: the limit is :: law file is 251 bytes, the limit is 250: <sandbox-d>\law.txt
+  S39 PASS the message law: one line without a trailing newline reads whole
+  S40 PASS the print funnel redacts every sandbox path and strips CR bytes (an identity-free, LF-only record)
+  S41 PASS the sandboxes are gone
+R422_LAND_SELFTEST_OK arms=41
+== 2. the REAL wiring (run 2026-12-12T23:51:58Z .. 2026-12-12T23:52:26Z): the `gates` stage on the mid-flight tree,
+==    BEFORE the r342 / r346 / r347 / r348 re-freezes -- EXPECTED TO REFUSE:
+==    check_currency is legitimately STALE here; rc=1 and no remote is contacted
+==    (the state in which this leg's hand-built push went out)
+  gh version 2.88.0 (2026-03-10)
+  bash: C:\Program Files\Git\usr\bin\bash.EXE
+  repo: MikkoP88/vllm-arc
+  gate validate_docs   rc=0 :: == validate_docs: 0 error(s), 0 advisory(ies) across 29 fork docs
+  gate check_currency  rc=1 :: check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+  --- gate check_currency output tail:
+r342 bank-digest verify: FAIL (1)
+  - results/2026-12-12-p77-r422-p74t-build :: VERDICT.md NEW DIGEST MISMATCH (listed 19ffe6be65d58b9aed34915f0e2923e409ffa2a2c4b4926ecc35fa0a2d8009b3, current 4f4921c09475710e0eab97f62f9ba788a41e6cb9107712d51783a4e7744e97e2) - bank bytes drifted with no classified exception
+HIT [currency] r342: bank-digest verify FAILED (details above)
+r346 guide-block verify: FAIL (1)
+  - docs/STATUS-arc.md: figure-bearing block count 46 != pinned 45 (a block was added or deleted -- conscious re-freeze)
+HIT [currency] r346: guide-block verify FAILED (details above)
+r347 history-block verify: FAIL (3)
+  - docs\history\MIGRATION_HISTORY.md: block 0 (table, anchor '| Phase | Evidence (under `results/`) | One-line') DRIFT -- sha fddafc8604d314c1e6866658d640f858612afa2540c6c8ac3c03495a2d43c542 != pinned 62215d9e6448edf2e9c333e3d8d2b3b5b8b7d616d4e90e9b914dc1e18ccb20f3
+  - docs\history\STATUS_HISTORY.md: block 1 (table, anchor '| Phase | Closed | One-line outcome | Evidence |') DRIFT -- sha 3fbf03b4ed3612f87d54614fb66782a8d43f3e993860fb0dbddacb6fe8aeeccd != pinned bbc4d6d5df27d0edb41043a8a568fd0209311ea35401546b14f5107ecb632011
+  - docs\history\TESTING_HISTORY.md: block 0 (table, anchor '| Gate | Status | Evidence |') DRIFT -- sha 89acd2b5a4683fcdd671d47ca7d2915fd761189e23fb1efd9ea32bad4f775728 != pinned 27c2c282c42a3c6dbe0b8cd15bee7a904311f0f4fa7eb5107c49b306b943f76d
+HIT [currency] r347: history-block verify FAILED (details above)
+  - tool bytes drifted: tools/ar/r342_bank_digests.py (conscious re-freeze via --freeze; anything else is drift to disposition before the push)
+r348 gate-wiring verify: FAIL (1)
+HIT [currency] r348: gate-wiring verify FAILED (details above)
+check_currency: STALE — latest certified tag is rel/v0.30.0-b70-cert32 (vllm-arc:v0.30.0-b70-cert32). Repoint the anchors above.
+
+R422_LAND_GATES_REFUSED GATE_FAIL check_currency rc=1

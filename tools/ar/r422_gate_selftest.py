@@ -72,6 +72,16 @@ AS_RUN = (
     # the build runner of attempt 2: died "BUILT: unbound variable"
     ("attempt2_build.sh", "53adb3710192804a5874630dbdd923e2"),
 )
+# the H7-H11 arms read the r422 attempt-1 bank: the FIRST-CUT trio the
+# ship run of 2026-12-13 died on at the bash parse (four dropped slice
+# heads + a one-backslash-short tail) -- it never reached the rig
+ATTEMPTS_422 = os.path.join(REPO, "results", "2026-12-12-p77-r422-p74t-build",
+                            "as_run_tools", "attempts")
+AS_RUN_422 = (
+    ("attempt1_ship.sh", "f03830c6c889dd6a72a4a95690ddf8af"),
+    ("attempt1_build.sh", "1ccae4f9ce8487da3cbb368cd3bf1d4d"),
+    ("attempt1_probe.sh", "30b202394b2b94db154f22075ee913d3"),
+)
 TOOLS = (
     ("ship", "r422_ship_p74t.sh", "DST=/root/build/p74stage_r422\n", "DST"),
     ("build", "r422_build_p74t.sh",
@@ -706,7 +716,7 @@ GOOD_TAIL = "r422_probe_p74t.sh " + "\\" * 2 + '"' + "\n"
 SHORT_TAIL = "r422_probe_p74t.sh " + "\\" + '"' + "\n"
 
 
-def _section_h(ship, build, probe):
+def _section_h(ship, build, probe, a22):
     tools = {"ship": ship, "build": build}
 
     # H0 the shipped trio: every head stands once and every tool parses
@@ -768,6 +778,52 @@ def _section_h(ship, build, probe):
             os.remove(MUT_REL)
         sys.modules.pop("r422_make_tool_pair_mut", None)
 
+    # H7-H11 THE REAL BYTES: the first-cut trio the ship run of 2026-12-13
+    #    died on (bank attempt 1, md5-pinned above). Each tool dies on its
+    #    own, at the line the run reported
+    a_ship = a22["attempt1_ship.sh"]
+    a_build = a22["attempt1_build.sh"]
+    _refuses("H7 the attempt-1 ship, real bytes", G._parse_gate,
+             (a_ship, build, probe), "ship tool does not parse", "line 730")
+    _refuses("H8 the attempt-1 build, real bytes", G._parse_gate,
+             (ship, a_build, probe), "build tool does not parse", "line 85")
+    _refuses("H9 the attempt-1 trio, real bytes", G._head_gate,
+             ({"ship": a_ship, "build": a_build},), "0 != 1 times")
+    real = {"ship": a_ship, "build": a_build}
+    missing = sorted(final for tool, rows in G.SLICE_HEADS.items()
+                     for _call, final in rows
+                     if real[tool].count(final) == 0)
+    # exactly the four carry heads; the probe-gate head (the one site
+    # that re-emitted by hand) stood
+    if len(missing) != 4 or any(
+            "p74t_probe_ok" in m for m in missing):
+        _die("the attempt-1 bytes miss {} heads != the four carry heads: {}"
+             .format(len(missing), missing))
+    if a_ship.count(SHORT_TAIL) != 1:
+        _die("the attempt-1 ship carries the short tail {} != 1 times".format(
+            a_ship.count(SHORT_TAIL)))
+    print("H9 census: the attempt-1 bytes miss exactly the four carry heads"
+          " + carry the one-backslash tail")
+
+    # H10/H11 each ship defect is fatal ON ITS OWN: the tail repaired
+    #     alone still dies on the dropped header (the unclosed subshell
+    #     runs to end of file); the header repaired alone still dies at
+    #     line 730
+    head_needle = "\n (the r388/r391 precedent: the r386 build\n"
+    if a_ship.count(head_needle) != 1:
+        _die("the attempt-1 ship carries the headless serve header {} != 1"
+             " times".format(a_ship.count(head_needle)))
+    _refuses("H10 the attempt-1 ship, ONLY the tail repaired",
+             G._parse_gate,
+             (a_ship.replace(SHORT_TAIL, GOOD_TAIL, 1), build, probe),
+             "ship tool does not parse", "unexpected end of file")
+    _refuses("H11 the attempt-1 ship, ONLY the header repaired",
+             G._parse_gate,
+             (a_ship.replace(
+                 head_needle,
+                 "\n# the serve build law, RIG-SIDE (the r388/r391 precedent:"
+                 " the r386 build\n", 1), build, probe),
+             "ship tool does not parse", "line 730")
 
 
 def main():
@@ -775,6 +831,7 @@ def main():
     for name, rel, _drop, _var in TOOLS:
         text[rel] = _rd(os.path.join(AR, rel))
     as_run = _load_attempts(AS_RUN, ATTEMPTS, "the as-run refusal arms")
+    a22 = _load_attempts(AS_RUN_422, ATTEMPTS_422, "the attempt-1 arms")
     build, probe, ship = (text[TOOLS[1][1]], text[TOOLS[2][1]],
                           text[TOOLS[0][1]])
     _section_a(build, probe)
@@ -785,8 +842,8 @@ def main():
     _section_e()
     _section_f(build)
     _section_g()
-    _section_h(ship, build, probe)
-    print("R422_GATES_OK (A 6 + B 7 + C 13 + F 7 + G 3 + H 7 + the {}-snippet"
+    _section_h(ship, build, probe, a22)
+    print("R422_GATES_OK (A 6 + B 7 + C 13 + F 7 + G 3 + H 12 + the {}-snippet"
           " oracle; D {} runners silent / {} arithmetic; E wired over the"
           " {} gates)".format(
               len(LEGAL) + len(FLAGGED) + len(ARITH) + len(FLOOR),

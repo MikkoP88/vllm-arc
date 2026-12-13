@@ -1,0 +1,19 @@
+== rigstate after the r422 p74t build (UTC 2026-12-12T22:43:38Z)
+image_id=sha256:654c35512c20aa6ea40e3ee50ef2a3983e0c2dbf37b85cd86b743cfc1f4fe63a
+created=2026-12-12T22:39:27.409052036Z
+size_bytes=16264146866
+
+p74s_id=sha256:4c00bae9ae65cba3424cbc695feb2b95c525015886958ee03b13aa5fc942ed5d p74s_created=2026-12-12T03:31:34.210271558Z
+base_layers=185
+p74s_layers=182
+== containers (none touched by this leg: CPU-only --network none transients + one docker build)
+radiance-test | Up 15 hours | vllm-gaudi-radiance:v0.30.0
+vxk-arc3-builder | Up 7 days | intel/omix:0.2.0-devel-ubuntu24.04
+litellm-proxy | Up 7 days | litellm-cc:pinned-20260920
+== W14 after the leg
+models_http=200 identity=['qwen3.8-flashnext']
+real_generation: finish=stop content='W14 alive'
+== disk
+root_free=133G
+== leftover transients of this leg
+p74t containers still present: 0

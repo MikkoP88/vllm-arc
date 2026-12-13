@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# Dockerfile.p74t (r422) -- the P7.7 R421-FIX CANDIDATE: p74s + the
+# 3-FILE overlay (the r421 adapter + the NEW sched_kv_config_handoff
+# wheel hook + the platform _WHEEL_HOOKS entry) of the fad813da
+# content commit (PR #408, the r421 wrong-slot-plan fix): upstream
+# v0.30.0's generate_scheduler_kv_cache_config deep-copies the worker
+# KVCacheConfig and FLATTENS every UniformTypeKVCacheSpecs wrapper
+# group to its FIRST per-layer spec -- on qwen4 the group-5 wrapper
+# over the 22 per-layer attention specs has the 11 compressed idx
+# MLAAttentionSpec members first, so the scheduler config carries
+# group 5 as a bare idx spec, the adapter's scheduler-role walk takes
+# the plain-idx arm, _fa_group_idx stays at its MAMBA group-0
+# initializer and the slot formula reads the WRONG TABLE (the r420
+# p2-SALAD + 0-of-1536 MTP acceptance over a byte-true seam -- 174 of
+# 368 attention events per rank on the request's GDN rows, 194 on the
+# null block 0, NOT ONE on a block the request holds).
+# THE FIX: the NEW wheel hook wraps generate_scheduler_kv_cache_config
+# on vllm.v1.engine.core, lets the upstream flatten STAND and
+# attaches the ORIGINAL unflattened worker config as
+# arc_worker_kv_cache_config (NOT a backport of 43c1db8c, first
+# released v0.35.0); one _WHEEL_HOOKS entry in platform.py; the
+# adapter's scheduler-role walk reads the handoff and FAILS LOUD at
+# boot on the unhooked flatten. Convicted on the REAL scheduler
+# offline (tools/ar/r421_derive_oracle.py 64/64 + the handoff proof
+# tools/ar/r422_handoffproof_p74s.py 47/47; the live re-leg owed by
+# the r422 followup). Kit: the adapter 5431 -> 5514 lines (md5
+# 1c4ae5e9 -> 49f4d10b); the NEW hook 99 lines (md5 83b4baa1); the
+# platform +1 entry (md5 c92d5dc2 -> 6dc9ad4b).
+# In-image asserts: the 3-file overlay installed byte-identical; the
+# EIGHT inherited kit md5s; the 410 pins at expected counts (THE
+# TWO-READER LAW: grep lines vs str.count occurrences, both recorded
+# per pin) + the 27 stale forms PROVEN GONE (the stale-image
+# refusal); the AST census + the r398/r400/r402/r405/r407/r410/r412/
+# r418 ordering laws + THE R421 HOOK-ORDER LAW; py_compile over the
+# whole kit; the import smoke + the registration/adapter chain + the
+# r372 resolver + THE ITEMSIZE PROBE + THE DETECTOR ROUTE PROOF +
+# THE PUBLISH PROOF + THE SHADOW ROUTE PROOF + THE R418 HANDSHAKE +
+# THE HANDOFF SLICE (the offline proof's own 47-check slice embedded
+# verbatim, CPU-only, --network none safe).
+# Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING
+# CANDIDATE -- NOT a certificate (law 11).
+FROM vllm-arc:v0.30.0-b70-p74s
+
+ARG FORK_SHA=unknown
+ARG BUILT=unknown
+
+COPY vllm_gaudi /tmp/p74t_st/vllm_gaudi
+COPY overlay.md5 p74t_image_assert.py /tmp/p74t_st/
+
+RUN set -euxo pipefail;     SP=/opt/venv/lib/python3.12/site-packages;     cp /tmp/p74t_st/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py        $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py;     cp /tmp/p74t_st/vllm_gaudi/xpu/patches/sched_kv_config_handoff.py        $SP/vllm_gaudi/xpu/patches/sched_kv_config_handoff.py;     cp /tmp/p74t_st/vllm_gaudi/xpu/platform.py        $SP/vllm_gaudi/xpu/platform.py;     find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + || true;     export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib;     /opt/venv/bin/python /tmp/p74t_st/p74t_image_assert.py;     { cat /etc/vllm-arc/IMAGE_MANIFEST;       echo "p74t=P7.7 R421-FIX CANDIDATE -- p74s + the 3-file overlay (the r421 adapter + the NEW sched_kv_config_handoff wheel hook + the platform _WHEEL_HOOKS entry) of the ${FORK_SHA} content commit (PR #408, the r421 wrong-slot-plan fix): upstream v0.30.0's generate_scheduler_kv_cache_config deep-copies the worker KVCacheConfig and FLATTENS every UniformTypeKVCacheSpecs wrapper group to its FIRST per-layer spec -- on qwen4 the group-5 wrapper over the 22 per-layer attention specs has the 11 compressed idx MLAAttentionSpec members first, so the scheduler config carries group 5 as a bare idx spec, the adapter's scheduler-role walk takes the plain-idx arm, _fa_group_idx stays at its MAMBA group-0 initializer and the slot formula reads the WRONG TABLE (the r420 p2-SALAD + 0-of-1536 MTP acceptance over a byte-true seam); the fix: the NEW wheel hook wraps generate_scheduler_kv_cache_config on vllm.v1.engine.core, lets the upstream flatten STAND and attaches the ORIGINAL unflattened worker config as arc_worker_kv_cache_config (NOT a backport of 43c1db8c, first released v0.35.0), one _WHEEL_HOOKS entry in platform.py, the adapter's scheduler-role walk reads the handoff and FAILS LOUD at boot on the unhooked flatten; convicted on the real scheduler offline (the r421 oracle 64/64 + the r422 handoff proof 47/47); kit: the adapter 5431 -> 5514 lines (md5 1c4ae5e9 -> 49f4d10b), the NEW hook 99 lines (md5 83b4baa1), the platform +1 entry (md5 c92d5dc2 -> 6dc9ad4b). In-image asserts: the 3-file overlay installed byte-identical; the EIGHT inherited kit md5s; the 410 pins + the 27 stale forms PROVEN GONE; the AST census + the ordering laws + THE R421 HOOK-ORDER LAW; py_compile over the whole kit; the import smoke + the registration/adapter chain + the r372 resolver + the itemsize probe + the detector route proof + THE PUBLISH PROOF + THE SHADOW ROUTE PROOF + THE R418 HANDSHAKE + THE HANDOFF SLICE. Serve vehicle UNCHANGED (the r386 build c02fa7a2). WORKING CANDIDATE -- NOT a certificate (law 11).";       echo "p74t_fork_sha=${FORK_SHA}";       echo "p74t_built=${BUILT}";       echo "p74t_built_by=r422";       echo "p74t_parent=p74s_fork_sha=0646e7066dceae57a1454660de5d1b714f6371eb";       echo "p74t_grandparent=p74r_fork_sha=166e69b8f10557c14e3796fff67d6f8352dff0e8";       echo "p74t_greatgrandparent=p74q_fork_sha=5b724a4fdef693300955621df4530ac93311d148";       echo "p74t_greatgreatgrandparent=p74p_fork_sha=c95a9744eddb61184c7d3530bd8e1e24491ee8a5";     } > /etc/vllm-arc/IMAGE_MANIFEST.p74t;     mv /etc/vllm-arc/IMAGE_MANIFEST.p74t /etc/vllm-arc/IMAGE_MANIFEST;     rm -rf /tmp/p74t_st;     tail -9 /etc/vllm-arc/IMAGE_MANIFEST

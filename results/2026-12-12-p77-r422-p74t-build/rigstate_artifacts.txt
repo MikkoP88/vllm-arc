@@ -1,0 +1,40 @@
+-rw-r--r-- 1 root root 317440 Dec 12 22:36 /root/build/p74stage_r422/p74t_delta_r422.tar
+-rw-r--r-- 1 root root     54 Dec 12 22:36 /root/build/p74stage_r422/p74t_delta_r422.tar.md5
+-rw-r--r-- 1 root root     66 Dec 12 22:37 /root/build/p74stage_r422/p74t_probe_ok
+-rw-r--r-- 1 root root 140962 Dec 12 22:38 /root/build/p74tctx_r422/p74t_image_assert.py
+-rw-r--r-- 1 root root 184320 Dec 12 22:40 /root/build/p74t_r422_build.log
+-rw-r--r-- 1 root root    614 Dec 12 22:37 /root/build/p74t_r422_probe.log
+-rwxr-xr-x 1 root root 207221 Dec 12 22:36 /root/build/r422_build_p74t.sh
+-rwxr-xr-x 1 root root  10110 Dec 12 22:36 /root/build/r422_probe_p74t.sh
+
+/root/build/p74probe_r422:
+total 448
+drwxr-xr-x   3 root root   4096 Dec 12 22:36 .
+drwxr-xr-x 493 root root 217088 Dec 12 22:38 ..
+-rw-r--r--   1 root root 140962 Dec 12 22:36 assert_full.py
+drwxr-xr-x   3 root root   4096 Dec 12 22:36 ctx
+-rw-r--r--   1 root root  82000 Dec 12 22:37 probe_assert.log
+
+/root/build/p74stage_r422:
+total 540
+drwxr-xr-x   2 root root   4096 Dec 12 22:37 .
+drwxr-xr-x 493 root root 217088 Dec 12 22:38 ..
+-rw-r--r--   1 root root 317440 Dec 12 22:36 p74t_delta_r422.tar
+-rw-r--r--   1 root root     54 Dec 12 22:36 p74t_delta_r422.tar.md5
+-rw-r--r--   1 root root     66 Dec 12 22:37 p74t_probe_ok
+
+/root/build/p74tctx_r422:
+total 692
+drwxr-xr-x   3 root root   4096 Dec 12 22:39 .
+drwxr-xr-x 493 root root 217088 Dec 12 22:38 ..
+-rw-r--r--   1 root root 262041 Dec 12 22:38 base_adapter.py
+-rw-r--r--   1 root root  12013 Dec 12 22:38 base_detector.py
+-rw-r--r--   1 root root  33820 Dec 12 22:38 base_platform.py
+-rw-r--r--   1 root root   7951 Dec 12 22:38 base_shadow.py
+-rw-r--r--   1 root root   6096 Dec 12 22:38 Dockerfile
+-rw-r--r--   1 root root    400 Dec 12 22:39 installed_kit.md5
+-rw-r--r--   1 root root    228 Dec 12 22:38 overlay.md5
+-rw-r--r--   1 root root 140962 Dec 12 22:38 p74t_image_assert.py
+drwxrwxr-x   3 root root   4096 Dec 12 18:27 vllm_gaudi
+99cd3638d621d405576fb1effb09b58f  /root/build/p74probe_r422/probe_assert.log
+a354e09c520a18148a54550ee6bb7859  /root/build/p74probe_r422/assert_full.py

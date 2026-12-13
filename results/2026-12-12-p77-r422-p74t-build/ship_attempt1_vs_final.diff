@@ -1,0 +1,11 @@
+--- attempt1_ship.sh (md5 f03830c6c889dd6a72a4a95690ddf8af)
++++ r422_ship_p74t.sh (md5 d9812fee6aff7e9a96b1e5f9c89f0025)
+@@ -671 +671 @@
+- (the r388/r391 precedent: the r386 build
++# the serve build law, RIG-SIDE (the r388/r391 precedent: the r386 build
+@@ -692 +692 @@
+-
++echo "== shipping (md5 verified in separate ssh calls)"
+@@ -728 +728 @@
+-echo "  ssh rig: nohup setsid bash /root/build/r422_probe_p74t.sh \"
++echo "  ssh rig: nohup setsid bash /root/build/r422_probe_p74t.sh \\"
