@@ -1,0 +1,49 @@
+== r423 bank two-reader recount (patterns extracted from the
+   derived runner; reader A = real grep -c over the verbatim
+   pattern bytes, reader B = python occurrences)
+   serveC_final.log 2324 lines / fm_capture_lines.txt 741 lines
+  -- the FM census (serveC_final.log + the fm_capture copy)
+  FM2_TOT        census=714  grepA=714  occB=714  grepB=714 OK
+  FM2_SEAM       census=714  grepA=714  occB=714  grepB=714 OK
+  FM2_CLN        census=714  grepA=714  occB=714  grepB=714 OK
+  FM2_N3B        census=0    grepA=0    occB=0    grepB=0 OK
+  FM2_NZN        census=714  grepA=714  occB=714  grepB=714 OK
+  FM2_NULL       census=0    grepA=0    occB=0    grepB=0 OK
+  FM3_TOT        census=22   grepA=22   occB=22   grepB=22 OK
+  FM3_CLN        census=22   grepA=22   occB=22   grepB=22 OK
+  FM3_NZN        census=22   grepA=22   occB=22   grepB=22 OK
+  FM3_NULL       census=0    grepA=0    occB=0    grepB=0 OK
+  FMCAPN         census=0    grepA=0    occB=0    grepB=0 OK
+  FMSKIPN        census=0    grepA=0    occB=0    grepB=0 OK
+  FMRTN          census=0    grepA=0    occB=0    grepB=0 OK
+  -- the FMREG + UNREG + FMWRAP-seat census
+  FMREG_TOT      census=2    grepA=2    occB=2    grepB=2 OK
+  FMREG_OK       census=2    grepA=2    occB=2    grepB=2 OK
+  FMREG_FAILN    census=0    grepA=0    occB=0    grepB=0 OK
+  UNREG_C        census=0    grepA=0    occB=0    OK
+  UNREGV_C       census=0    grepA=0    occB=0    OK
+  FMSI           census=3    grepA=3    occB=3    grepB=3 OK
+  FMSP           census=0    grepA=0    occB=0    grepB=0 OK
+  FMSPF          census=0    grepA=0    occB=0    grepB=0 OK
+  -- the r421 census (serveC_final.log + the filtered copy)
+  R421_HOOK      census=4    grepA=4    occB=4    filtA=4   OK
+  R421_WRAP      census=4    grepA=4    occB=4    filtA=4   OK
+  R421_WALK_TOT  census=1    grepA=1    occB=1    filtA=1   OK
+  R421_WALK      census=1    grepA=1    occB=1    filtA=1   OK
+  R421_WALK_EC   census=1    grepA=1    occB=1    filtA=1   OK
+  R421_SRCFALL   census=0    grepA=0    occB=0    filtA=0   OK
+  R421_HM_OK     census=3    grepA=3    occB=3    filtA=3   OK
+  R421_HM_BAD    census=0    grepA=0    occB=0    filtA=0   OK
+  R421_IDX11     census=3    grepA=3    occB=3    filtA=3   OK
+  R421_IDX22     census=0    grepA=0    occB=0    filtA=0   OK
+  R421_RAISE     census=0    grepA=0    occB=0    filtA=0   OK
+  R421_HKFAIL    census=0    grepA=0    occB=0    filtA=0   OK
+  R421_ATTRFAIL  census=0    grepA=0    occB=0    filtA=0   OK
+  -- the r421 BOOT census (over r421_boot_lines.txt)
+  R421_BWALK     census=1    grepA=1    occB=1    OK
+  R421_BWRAP     census=4    grepA=4    occB=4    OK
+  R421_BHOOK     census=4    grepA=4    occB=4    OK
+  R421_BHFAIL    census=0    grepA=0    occB=0    OK
+  R421_BHBAD     census=0    grepA=0    occB=0    OK
+  fm_captures   census=741  file_lines=741 OK
+RECOUNT_OK terms=42 fails=0
