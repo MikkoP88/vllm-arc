@@ -165,14 +165,17 @@ RT_BANK_MD5S = (
 )
 
 # the calibration census pins (re-derived over every banked *_FULL record
-# in results/**/*.out WITH the r424 bank: 153 raw records / 24 banks; the
-# r423 p2 body still the ONLY repetition body, dom 0.9883 / zr 0.0369;
-# every other body dom <= 0.0729 / zr >= 0.1706)
-CAL_MIN_RECORDS = 153
-CAL_MIN_BANKS = 24
+# in results/**/*.out WITH the r425 bank: 160 raw records / 25 banks / 51
+# unique bodies; the r423 p2 body still the ONLY repetition body, dom
+# 0.9883 / zr 0.0369; every other body dom <= 0.1667 / zr >= 0.1706 -- the
+# r425 max is the dense cell-D PROMPT_FULL '\n\nParis' record, a 9-char
+# body whose top 4-gram is 1/6 of it: degenerate-short arithmetic, never a
+# repetition; the r424-era margin 0.0729 moved only through that one record)
+CAL_MIN_RECORDS = 160
+CAL_MIN_BANKS = 25
 CAL_DOM_REP = (0.98, 1.00)
 CAL_ZR_REP = (0.03, 0.05)
-CAL_DOM_OTHER = 0.075
+CAL_DOM_OTHER = 0.17
 CAL_ZR_OTHER = 0.17
 
 # the composed exemplar lines (carried from the r424 selftest: the overlay
