@@ -1,0 +1,39 @@
+W14_BOOTGAP logs=94 complete=89 incomplete=5 unreadable=0
+--- the 8 largest INTRA-BOOT silences among COMPLETE boots
+GAP  116s boot= 428s first=13:00:48 w14_restore_20261205_131227
+      after: (Worker_TP0 pid=1105) INFO 12-05 13:02:24 [weight_utils.py:918] Auto-prefetch is disabled because the fi
+      before: (Worker_TP0 pid=1105) INFO 12-05 13:04:20 [default_loader.py:430] Loading weights took 116.10 seconds
+GAP   62s boot= 254s first=09:59:01 w14_restore_20261205_074245
+      after: (Worker_TP1 pid=568) INFO 12-01 10:00:59 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+      before: (EngineCore pid=337) INFO 12-01 10:02:01 [shm_broadcast.py:801] No available shared memory broadcast blo
+GAP   62s boot= 251s first=22:45:04 w14_restore_20261205_225841
+      after: (Worker_TP1 pid=568) INFO 12-05 22:46:58 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+      before: (EngineCore pid=337) INFO 12-05 22:48:00 [shm_broadcast.py:801] No available shared memory broadcast blo
+GAP   62s boot= 249s first=00:10:59 w14_restore_20261209_021300
+      after: (Worker_TP1 pid=568) INFO 12-09 00:12:52 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+      before: (EngineCore pid=337) INFO 12-09 00:13:54 [shm_broadcast.py:801] No available shared memory broadcast blo
+GAP   61s boot= 277s first=12:50:03 w14_restore_20261127_185258
+      after: (Worker_TP0 pid=569) INFO 11-27 12:51:57 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+      before: (EngineCore pid=339) INFO 11-27 12:52:58 [shm_broadcast.py:801] No available shared memory broadcast blo
+GAP   61s boot= 279s first=18:53:06 w14_restore_20261127_231911
+      after: (Worker_TP1 pid=568) INFO 11-27 18:55:02 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+      before: (EngineCore pid=337) INFO 11-27 18:56:03 [shm_broadcast.py:801] No available shared memory broadcast blo
+GAP   61s boot= 253s first=23:19:20 w14_restore_20261128_011033
+      after: (Worker_TP1 pid=568) INFO 11-27 23:21:16 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+      before: (EngineCore pid=337) INFO 11-27 23:22:17 [shm_broadcast.py:801] No available shared memory broadcast blo
+GAP   61s boot= 251s first=03:45:51 w14_restore_20261128_065114
+      after: (Worker_TP1 pid=568) INFO 11-28 03:47:46 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+      before: (EngineCore pid=337) INFO 11-28 03:48:47 [shm_broadcast.py:801] No available shared memory broadcast blo
+--- COMPLETE boots: n=89 boot_s min=249 median=251 max=428
+--- per-boot max silence: median=61 p90=61 max=116
+BAND >= 120s: 0 of 89 healthy boots
+BAND >= 240s: 0 of 89 healthy boots
+BAND >= 300s: 0 of 89 healthy boots
+BAND >= 420s: 0 of 89 healthy boots
+BAND >= 600s: 0 of 89 healthy boots
+--- INCOMPLETE boots (never logged the startup marker): 5
+INC first=09:58:45 last_line=(EngineCore pid=331) INFO 11-27 12:49:40 [shm_broadcast.py:801] No available shared memory w14_restore_20261127_124943
+INC first=01:10:42 last_line=(Worker_TP0 pid=567) INFO 11-28 01:12:30 [interface.py:957] Padding mamba page size by 0.4 w14_restore_20261128_034542
+INC first=22:22:07 last_line=INFO 11-30 22:22:07 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_P w14_restore_20261130_222216
+INC first=07:42:54 last_line=(Worker_TP0 pid=567) INFO 12-05 07:44:45 [interface.py:957] Padding mamba page size by 0.4 w14_restore_20261205_080307
+INC first=14:58:36 last_line=(Worker_TP1 pid=568) INFO 12-13 15:00:17 [kernel.py:416] Final IR op priority after settin w14_restore_20261213_152218

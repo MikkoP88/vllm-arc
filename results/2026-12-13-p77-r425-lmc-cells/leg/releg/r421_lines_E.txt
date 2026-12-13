@@ -1,0 +1,23 @@
+INFO 12-13 14:45:15 [platform.py:436] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-13 14:45:26 [platform.py:390] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-13 14:45:27 [platform.py:390] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+(APIServer pid=13) INFO 12-13 14:45:48 [sched_kv_config_handoff.py:94] arc r421: generate_scheduler_kv_cache_config wrapped -- worker config handoff attached as arc_worker_kv_cache_config
+(APIServer pid=13) INFO 12-13 14:45:48 [platform.py:390] ArcXpuPlatform: wheel hook core <- patches.sched_kv_config_handoff OK
+INFO 12-13 14:45:59 [platform.py:436] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-13 14:46:08 [platform.py:390] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-13 14:46:09 [platform.py:390] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-13 14:46:09 [sched_kv_config_handoff.py:94] arc r421: generate_scheduler_kv_cache_config wrapped -- worker config handoff attached as arc_worker_kv_cache_config
+INFO 12-13 14:46:09 [platform.py:390] ArcXpuPlatform: wheel hook core <- patches.sched_kv_config_handoff OK
+INFO 12-13 14:46:13 [platform.py:436] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-13 14:46:13 [platform.py:436] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-13 14:46:22 [platform.py:390] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-13 14:46:22 [platform.py:390] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-13 14:46:23 [platform.py:390] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-13 14:46:23 [platform.py:390] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-13 14:46:24 [platform.py:390] ArcXpuPlatform: wheel hook mamba_utils <- patches.mamba_lmcache_glue OK
+INFO 12-13 14:46:24 [platform.py:390] ArcXpuPlatform: wheel hook mamba_utils <- patches.mamba_lmcache_glue OK
+(Worker pid=722) INFO 12-13 14:46:27 [sched_kv_config_handoff.py:94] arc r421: generate_scheduler_kv_cache_config wrapped -- worker config handoff attached as arc_worker_kv_cache_config
+(Worker pid=722) INFO 12-13 14:46:27 [platform.py:390] ArcXpuPlatform: wheel hook core <- patches.sched_kv_config_handoff OK
+(Worker pid=721) INFO 12-13 14:46:27 [sched_kv_config_handoff.py:94] arc r421: generate_scheduler_kv_cache_config wrapped -- worker config handoff attached as arc_worker_kv_cache_config
+(Worker pid=721) INFO 12-13 14:46:27 [platform.py:390] ArcXpuPlatform: wheel hook core <- patches.sched_kv_config_handoff OK
+(EngineCore pid=477) INFO 12-13 14:58:04 [platform.py:390] ArcXpuPlatform: wheel hook scheduler <- patches.sched_tail_split OK

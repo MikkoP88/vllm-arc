@@ -1,0 +1,201 @@
+== r425 bank two-reader recount (patterns and embedded readers
+   extracted from the AS-RUN runner bytes; reader A = real grep
+   -c over the verbatim pattern bytes, reader B = independent
+   re-derivation; the embedded readers run verbatim)
+  provenance     as-run md5 1890fdaab535ebe58355d03bc313b044 == md5s.txt pin == tracked
+  markers law   TWO blocks: attempt-1 == its banked snapshot byte-identical + the re-leg census block (74 lines) OK
+  serveC_final.log 3075 lines / serveD 854 / serveE 416 lines / fm_capture_lines.txt 741 lines / rt_lines.txt 736 lines
+  -- the FM census (serveC_final.log + the fm_capture copy)
+  FM2_TOT        census=714  grepA=714  occB=714  grepB=714 OK
+  FM2_SEAM       census=714  grepA=714  occB=714  grepB=714 OK
+  FM2_CLN        census=714  grepA=714  occB=714  grepB=714 OK
+  FM2_N3B        census=0    grepA=0    occB=0    grepB=0 OK
+  FM2_NZN        census=714  grepA=714  occB=714  grepB=714 OK
+  FM2_NULL       census=0    grepA=0    occB=0    grepB=0 OK
+  FM3_TOT        census=22   grepA=22   occB=22   grepB=22 OK
+  FM3_CLN        census=22   grepA=22   occB=22   grepB=22 OK
+  FM3_NZN        census=22   grepA=22   occB=22   grepB=22 OK
+  FM3_NULL       census=0    grepA=0    occB=0    grepB=0 OK
+  FMCAPN         census=0    grepA=0    occB=0    grepB=0 OK
+  FMSKIPN        census=0    grepA=0    occB=0    grepB=0 OK
+  FMRTN          census=0    grepA=0    occB=0    grepB=0 OK
+  -- the FMREG + UNREG + FMWRAP-seat census
+  FMREG_TOT      census=2    grepA=2    occB=2    grepB=2 OK
+  FMREG_OK       census=2    grepA=2    occB=2    grepB=2 OK
+  FMREG_FAILN    census=0    grepA=0    occB=0    grepB=0 OK
+  UNREG_C        census=0    grepA=0    occB=0    OK
+  UNREGV_C       census=0    grepA=0    occB=0    OK
+  FMSI           census=3    grepA=3    occB=3    grepB=3 OK
+  FMSP           census=0    grepA=0    occB=0    grepB=0 OK
+  FMSPF          census=0    grepA=0    occB=0    grepB=0 OK
+  -- the r421 census (serveC_final.log + the filtered copy)
+  R421_HOOK      census=4    grepA=4    occB=4    filtA=4   OK
+  R421_WRAP      census=4    grepA=4    occB=4    filtA=4   OK
+  R421_WALK_TOT  census=1    grepA=1    occB=1    filtA=1   OK
+  R421_WALK      census=1    grepA=1    occB=1    filtA=1   OK
+  R421_WALK_EC   census=1    grepA=1    occB=1    filtA=1   OK
+  R421_SRCFALL   census=0    grepA=0    occB=0    filtA=0   OK
+  R421_HM_OK     census=3    grepA=3    occB=3    filtA=3   OK
+  R421_HM_BAD    census=0    grepA=0    occB=0    filtA=0   OK
+  R421_IDX11     census=3    grepA=3    occB=3    filtA=3   OK
+  R421_IDX22     census=0    grepA=0    occB=0    filtA=0   OK
+  R421_RAISE     census=0    grepA=0    occB=0    filtA=0   OK
+  R421_HKFAIL    census=0    grepA=0    occB=0    filtA=0   OK
+  R421_ATTRFAIL  census=0    grepA=0    occB=0    filtA=0   OK
+  -- the r421 BOOT census (over r421_boot_lines.txt)
+  R421_BWALK     census=1    grepA=1    occB=1    OK
+  R421_BWRAP     census=4    grepA=4    occB=4    OK
+  R421_BHOOK     census=4    grepA=4    occB=4    OK
+  R421_BHFAIL    census=0    grepA=0    occB=0    OK
+  R421_BHBAD     census=0    grepA=0    occB=0    OK
+  boot==filtered copy byte-identical (6684 bytes) OK
+  -- the r43 presence census (serveC_final.log)
+  KVF_C          census=2    grepA=2    occB=2    OK
+  KVFS_C         census=2    grepA=2    occB=2    OK
+  KVFF_C         census=2    grepA=2    occB=2    OK
+  XFERP_C        census=2    grepA=2    occB=2    OK
+  fm_captures   census=741  file_lines=741 OK
+  -- the rt census (rt_lines.txt + the serve-log cross-read)
+  rt lines       census=736  file=736  serve_cross=736  OK
+  RT_STORE       census=714  grepA=714  occB=714  srv=714  OK
+  RT_LOAD        census=22   grepA=22   occB=22   srv=22   OK
+  RT_SKIP        census=0    grepA=0    occB=0    srv=0    OK
+  RT_RTF         census=0    grepA=0    occB=0    srv=0    OK
+  RT_EMPTY       census=0    grepA=0    occB=0    srv=0    OK
+  rt_sum rows      census=25344  awkA=25344  reB=25344  OK
+  rt_sum hit       census=25344  awkA=25344  reB=25344  OK
+  rt_sum miss      census=0      awkA=0      reB=0      OK
+  rt_sum mzero     census=0      awkA=0      reB=0      OK
+  rt_sum muniq     census=0      awkA=0      reB=0      OK
+  rt_sum off_miss  census=0      awkA=0      reB=0      OK
+  rt_sum zhit      census=0      awkA=0      reB=0      OK
+  rt_sum srcn      census=22     awkA=22     reB=22     OK
+  rt_sum sbhit     census=0      awkA=0      reB=0      OK
+  rt_sum zero    census=0      awkA=0      reB=0      OK
+  rt compounds   store=714_of_714 load=22_of_22 uncounted=0 OK
+  -- the armed-window bounds (the boundary artifacts)
+  lo bound       EMPTY file == stores=0 drain=idle arm=1 OK (THE ZERO-COUNT BOUND, the law now IN the shipped reader)
+  hi bound       rows=1068:20,962:20 == stores=40 arm=0 tr-echo OK
+  armed sets     worker si == range(0,20) x2 == the window [lo,hi) both bounds OK (40 stores/worker of 714 total)
+  -- the rt_lineage pair (A: the as-run SEVEN-ARG reader, byte-identical; B: independent)
+  reader A       the as-run seven-arg reader over the banked five files + the drain stores == the banked line BYTE-IDENTICAL OK
+    rt_lineage window=1068:0-20,962:0-20 sig=1 loads=22 hits=25344 p1=25344 nonp1=0 smin=7 smax=17 early=0 late=0 wbad=0 ex=[] seq_bad=0 unread=0 nofile=0
+  reader B       set-arithmetic twin: loads=22 hits=25344 p1=25344 nonp1=0 smin/smax=7/17 window=1068:0-20,962:0-20 every load inside its armed window OK (lineage=IDENTITY, zdef=2 the two legitimate-0 lo bounds)
+  r424 cross    the FIXED reader over the r424 bank's five files: IDENTITY window=1074:0-20,962:0-20, every content term == the r424 banked line's own; the banked line itself the as-run UNREADABLE record (wbad=2 unread=22) -- BOTH readings OK (THE FIX-ROUND LAW, the r424 FAIL 1 closed)
+    banked (r424): rt_lineage window=1074:None-20,962:None-20 sig=1 loads=22 hits=25344 p1=25344 nonp1=0 smin=7 smax=17 early=0 late=0 wbad=2 ex=['1074:wnoboun
+  -- the MTP discriminator (the extracted mtp_class, verbatim)
+  window spans   e1-s1=171 p1_win=171 / e2-s2=129 p2_win=129 OK
+  reader A       extracted mtp_class over the banked windows == the banked line BYTE-IDENTICAL OK
+    p1_acc=347 p1_dr=642 p1_rate=0.5405 p1_win=171 | p2_acc=226 p2_dr=492 p2_rate=0.4593 p2_win=129 | ratio=0.8499 | class=RECOVERED
+  reader B       acc/dr sums + rates + ratio + class ladder re-derived OK (347/0.5405 vs 226/0.4593 ratio 0.8499)
+  -- the repetition guard (the extracted REPG, verbatim)
+  reader A       extracted rep_guard over the banked pass files == the banked line BYTE-IDENTICAL OK
+    rep_guard len_p1=1512 len_p2=1181 p1_dom=0.0133 p1_zr=0.4883 p2_dom=0.0170 p2_zr=0.5457 class=CLEAN
+  reader B       dom/zr twins re-derived, class=CLEAN under the bands (dom<0.25 zr>=0.10 both) OK
+  -- the churn classifier (the extracted contract_class, verbatim; the re-leg cell-C pair)
+  completion     native=558 lmc=390 both finish stop, NEITHER at the 1024 cap (THE r425 PROBE-CAP HEADROOM: the answer terms read COMPLETED tails) OK
+  reader A       extracted contract_class over the banked FULL + OK records == the banked line BYTE-IDENTICAL OK
+    churn_class: p1 nonascii=10 distinct=1 trans=0 rep=0.013/0.488 class=coherent answer=1001 stated=1001 atcap=0 ct=558 | p2 nonascii=6 distinct=1 trans=0 rep=0.017/0.546 cl
+  exit protocol  rc=1 matches the reader's own sys.exit(0 if HELD else 1) verdict (BROKEN -> rc 1) OK
+  reader B       nonascii 10/6 distinct 1/1 trans 0/0 answers 1001/1400 class coherent/coherent re-derived OK
+  stated twins   p1 stated=1001 p2 stated=1400 re-derived over the decoded bodies; atcap 0/0 (both finish stop) OK -- the honest RED: contract=BROKEN cause=answer-split term=p2-completed
+  known answer   census native=0 lmc=1 (the literal 1400 stated by the LOADED record only -- the r409b law: the proof is answer-IDENTITY, never the literal) OK
+  needle         p1 hotel-1000-1565  x3  == 3 (the manifest's 1000th entry -- the last one the native pass ever read) OK
+  needle         p1 mike-1399-3347   x0  == 0 (the manifest's TRUE last entry: NEVER read by the native pass) OK
+  needle         p1 1001             x4  == 4 (the misread answer (0..1000 inclusive counted as 1001)) OK
+  needle         p1 1400             x0  == 0 (the known answer: never stated natively) OK
+  needle         p2 mike-1399-3347   x2  == 2 (the manifest's TRUE last entry -- READ by the loaded pass) OK
+  needle         p2 1400             x4  == 4 (the known answer stated by the loaded pass) OK
+  needle         p2 1001             x0  == 0 (the native misread never appears) OK
+  needle         p2 hotel-1000-1565  x0  == 0 (the native pass's last-read entry never appears) OK
+  ANSWER-TERM RECORD (never a gate): the contract FAIL is REAL and its direction CONVICTS THE NATIVE PASS, not the loaded path -- p1 (native, ct 558) read the manifest only to entry 1000 (hotel-1000-1565 x3, mike-1399-3347 ABSENT) and stated 1001 (0..1000 counted inclusive); p2 (loaded, ct 390) read the FULL manifest (mike-1399-3347 x2) and stated 1400 -- CORRECT, the known answer. The loaded path read MORE of the manifest than native on identical prompt+seed. Across legs the native oracle answered 1401 (r423) / 1399-at-the-512-cap (r424) / 1001 (both r425 attempts) and loaded answered 2200..0-salad (r423) / 18 (r424 capped) / 9583-on-repetition (attempt 1) / 1400 (re-leg) -- the ORACLE ITSELF is the unstable term, and the r426 robust-answer battery (native-oracle control legs) is the fix
+  identity rec   byte-diverged recorded + the banked churn_identity line embeds the same P1C/P2C bytes OK
+  -- the dense CHURND record (cell D probe: the same manifest, self-corrected)
+  needle         D mike-1399-3347   x1  == 1 (the manifest's TRUE last entry -- READ by the dense lane) OK
+  needle         D 1400             x3  == 3 (the self-corrected answer, stated three times) OK
+  needle         D 1001             x0  == 0 (the qwen4 cell-C native misread never fires here) OK
+  needle         D hotel-1000-1565  x0  == 0 (the early 0..1000 read left no wrong-entry anchor) OK
+  CHURND         ct=163 finish stop, the text walks 0..1000 then VERIFIES via mike-1399-3347 and self-corrects to 1400 (ends '= 1400.') -- the dense lane makes the SAME initial read as the qwen4 native pass and CORRECTS it: the misread is an oracle-mode artifact, not a lane defect OK
+  -- the probe manifest (the banked probe json + the extracted builder, verbatim)
+  reader A       sha256(banked churn_probe.json) == the banked pin a3f4c317... OK
+  builder knobs  MIXMIXW=600 PROBE_CAP=1024 (extracted from the as-run runner; == the banked cap=1024) OK
+  reader B       the extracted builder EXECUTED VERBATIM -> churn_probe.json sha256 == the same pin + 112 corpus members (110 ledger probes + the probe + the MIX1 prefix) OK
+  sentinels      entry[0]=juliet-0-429 entry[999]=quebec-999-9666 entry[1000]=hotel-1000-1565 entry[1399]=mike-1399-3347 -- the four anchors the answer-term record reads OK
+  cellD/E pins   banked probe.out bytes hash to the banked pins 163e5f73... / a948dd3f... OK
+  -- the load coverage (the pass-2 retrieval + EXTHR + STORES1)
+  prompt_tokens  14931 == 14931 both passes OK
+  retrieval      Retrieved 12672 out of 12672 required tokens x4  grep/occ both (the full-prefix lookups) OK
+  retrieval      Retrieved 1152 out of 1152 required tokens ( x2  grep/occ both (the tail-chunk lookups) OK
+  load events    pre_pass2=0 after=2 (2 lines, every one attn==idx==12672 -- the retrieval fired at BOTH workers and they survived) OK
+  coverage       12672/14931 = 0.8487, the 2259-token tail computed natively (the fresh-store tail) OK
+  store census   whole log: 472 lines / hist 1152x240 4608x112 6912x4 8064x112 13824x4 / sum 1,778,688 OK
+  STORES1        the temporal gcount re-derived CONTENT-WISE: the pass-1 window's own SpecDecoding timestamp span [14:22-14:23] holds exactly 30 Stored lines (the next at +39s -- the churn batch); the live logmark line numbering never survives into the banked capture, the timestamps do OK
+  EXTHR          63 lifetime-rate lines: 59 at 0.0% + 4 nonzero, ALL 2.9% (the engine's CUMULATIVE request-level rate -- the capture point is NON-VACUOUSITY, never cost evidence) OK
+  SEEDDROP       zero 'LMC seed mismatch' lines (the _lmc_seed_write want_idx branch never fired) OK
+  churn clock    pool_c=316888 target=pool*5/4=396110 cum=402566 over 27 batch prompts (each row's prompt_tokens sums to the cum; the loop stopped at cum >= target) OK
+  -- the cells D + E (the unconditional-hook forward gate on the dense qwen3.8 + gemma4 lanes)
+  cell D (dense qwen3.8-27b-fp8, serveD_final.log + the filtered copy):
+  R421D_HOOK     census=4    grepA=4    occB=4    filtA=4   OK
+  R421D_WRAP     census=4    grepA=4    occB=4    filtA=4   OK
+  R421D_WALK_TOT census=1    grepA=1    occB=1    filtA=1   OK
+  R421D_WALK     census=1    grepA=1    occB=1    filtA=1   OK
+  R421D_WALK_EC  census=1    grepA=1    occB=1    filtA=1   OK
+  R421D_SRCFALL  census=0    grepA=0    occB=0    filtA=0   OK
+  R421D_HM_OK    census=3    grepA=3    occB=3    filtA=3   OK
+  R421D_HM_BAD   census=0    grepA=0    occB=0    filtA=0   OK
+  R421D_IDX      census=0    grepA=0    occB=0    filtA=0   OK
+  R421D_RAISE    census=0    grepA=0    occB=0    filtA=0   OK
+  R421D_HKFAIL   census=0    grepA=0    occB=0    filtA=0   OK
+  R421D_ATTRFAIL census=0    grepA=0    occB=0    filtA=0   OK
+  D_STORE        census=20 grepA=20 occB=20 the banked extraction file carries the same 20 nonzero-store lines OK
+  D_LOADEV       census=0 zero load events on the fresh store (the r417 control oracle shape: stores live, loads vacuous) OK
+  cell E (gemma4-31b at the certified LMC-off GEMMA_NAT posture, serveE_final.log):
+  R421E_HOOK     census=4    grepA=4    occB=4    filtA=4   OK
+  R421E_WRAP     census=4    grepA=4    occB=4    filtA=4   OK
+  R421E_WALK_TOT census=0    grepA=0    occB=0    filtA=0   OK
+  R421E_RAISE    census=0    grepA=0    occB=0    filtA=0   OK
+  R421E_HKFAIL   census=0    grepA=0    occB=0    filtA=0   OK
+  R421E_ATTRFAIL census=0    grepA=0    occB=0    filtA=0   OK
+  E_LMC          census=0    grepA=0    occB=0    OK
+  E_MX           census=0    grepA=0    occB=0    OK
+  E_SKIN         census=1    grepA=1    occB=1    OK
+  battery        cellD/probe.out PROMPT_OK x3 LP_NAN 0 x3 (no NaN logprobs), PROMPT_FULL x3 OK
+  battery        cellE/probe.out PROMPT_OK x3 LP_NAN 0 x3 (no NaN logprobs) OK
+  posture        bootD.txt the p74t image + arc-p74t name + model=/models/qwen3.8-27b-fp8 + graph=1 + spec=3 reached bash -- THE LAUNCH-CHAIN FIX live on the re-leg OK
+  posture        bootE.txt the p74t image + arc-p74t name + model=/models/gemma4-31b + graph=1 + spec=0 reached bash -- THE LAUNCH-CHAIN FIX live on the re-leg OK
+  -- the cross-leg classifier table (the extracted reader over
+     every banked cell-C pass pair)
+  table re-leg     cap=1024 BYTE-IDENTICAL to its banked markers line OK
+  table attempt-1  cap=1024 BYTE-IDENTICAL to its banked markers line OK
+  table r424       cap=512  old-form line: every comparable per-pass byte term equal (1399 / 18); class coherent on all four derivations (the r424 p2 tail is mid-JSON at the cap, non-repetitive) -- the old line's own limits recorded: no rep/stated/atcap fields, no finish word on the OK line (the capped() ct>=cap branch) OK
+  table r423       cap=512  old-form line: every comparable per-pass byte term equal (1401 / 2200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000); class delta RECORDED: banked p2 coherent (the r423 byte-classifier's repetition blind spot) vs REPETITION re-derived (rep 0.988/0.037) -- THE r425 REP ARM CATCHING WHAT THE r423 READER MISSED -- the old line's own limits recorded: no rep/stated/atcap fields, no finish word on the OK line (the capped() ct>=cap branch) OK
+  ORACLE-TERM INSTABILITY RECORD (never a gate): the native pass's answer across legs = 1401 (r423) / 1399-at-the-512-cap (r424) / 1001 (attempt 1) / 1001 (re-leg); the loaded pass's = the 22000..0 salad (r423) / 18-at-the-512-cap (r424) / 9583 on the zulu-alpha repetition (attempt 1) / 1400 CORRECT (re-leg) -- the 512-cap legs truncated before ANY answer term existed (the r424 contract-BROKEN class), the r425 cap headroom moved the failure to a REAL answer-split between two coherent completions, and the native oracle is the unstable term -- the r426 native-oracle control legs + the robust-answer battery are the fix
+  -- the attempt-1 census (the orphaned-env leg, its own banked log)
+  a1 census      the verdict line                   = 1   (grep + occ both) OK
+  a1 census      the FAIL census                    = 21  (grep + occ both) OK
+  a1 census      the OK census                      = 32  (grep + occ both) OK
+  a1 census      the no-PROMPT_OK failures          = 2   (grep + occ both) OK
+  a1 census      the skipped W14 restore            = 1   (grep + occ both) OK
+  a1 census      the p74t image declarations        = 2   (grep + occ both) OK
+  a1 verdict     RED GATE_FAIL=21 with the cellD/cellE all-zero terms (no boot ever happened on the cells -- the runner polled containers that never existed) OK
+  a1 orphan      bootD==tail md5 3ffcd49d / bootE==tail md5 445cfee0 -- both launches PRINTED THE ENVIRONMENT AND RAN BARE at script defaults: the base image, the arc-test name, the DEFAULT qwen3.8 model on BOTH cells (cell E never saw gemma), graph=0 -- the blank-line-in-the-env-continuation conviction OK
+  -- the close-out W14 record (the failed trap restore + the manual retry)
+  pyspy          the stuck EngineCore dump: weight_loader x2 + load_eagle_model x2 + vocab_parallel_embedding.py:507 x2 -- the failed restore's boot sat mid WEIGHT LOAD when the 840 s health wait expired OK
+  dmesg          BOTH cards reset (b1:00.0 guc_id=17 @698617 + da:00.0 guc_id=22 @698618, both with coredumps) -- the arc-p74t kill hit a genuine two-card bcs engine reset OK
+  events probe   kill 14:58:26 -> die 14:58:27 -> destroy 14:58:27 on arc-p74t, the action histogram banked OK
+  restore 1      the mid-leg CLEAN restore 14:00:12 -> HEALTH_OK 14:04:32 rc=0 (BEFORE the leg began) OK
+  restore 2      the manual retry 15:22:36 -> HEALTH_OK 15:26:56 rc=0 -- THE CLEAN RECIPE RESTORED THE INCUMBENT OK
+  trap restore   FAILED: launched 14:58:34 (the wrapper's EXIT-trap restore), no health after 840 s at 15:12:35 -- the restore waited 7x past the largest legitimate boot silence; the boot died mid weight-load (the two-card reset) OK
+  smoke          W14_ALREADY_HEALTHY 15:49:10Z + SMOKE_RC=0 (the recipe re-run at close-out) OK
+  bootgap        89 healthy boots, largest intra-boot silence 116 s, EVERY band 0 of 89 -- the failed restore did NOT die of a slow boot; the 5 INC rows include the failed trap restore's own boot (first=14:58:36, last line 15:00:17 mid weight-load, read through the 152218 retry's capture of the SAME long-lived W14 container) OK
+  outage clock   14:08:12Z -> 15:26:56Z = 4724 s = 78 min 44 s (the longest W14 outage of the P7 lane, banked honestly) OK
+  verdict x-read every census term of R425_LMC_VERDICT RED GATE_FAIL=1 re-derived from the bank bytes and present in the runner's own line OK
+  as-run md5s    all 11 as_run_tools members byte-equal to their md5s.txt pins OK
+  closeout md5   the rig-state snapshot's four probe rows restate the md5s.txt pins (evidence member, unpinned by design) OK
+  tracked twins  the runner + maker + ship: banked == tracked byte-identical; the four prior-leg probe/proof tools: banked == the r424 bank's own copies == the pins (cross-bank identity) OK
+  closeout trio  the restore + its selftest + the bootgap census: banked == pin == tracked OK
+  gate selftest  as-run 038af5fc60f25ee7952bdc813c38dd17 == pin (banked); tracked ba0bf03576d779308c63d29f591f68b4 == the POST-LEG B-PIN RE-DERIVATION over the enlarged corpus (the tool commit carries it -- the divergence RECORDED, never failed; the selftest ran GREEN post-pin: R425_GATES_OK A 49 + B 16 + C 28 + D 19 + E 71 + F 13 + G 18) OK
+  identities     fm2 clean+concurrent == fm2 == seam == nz; fm3 == clean3 == nz3; null-blocks 0/0; rt hit == rows (non-vacuous), zero-hit/miss/distinct/off-miss 0, rt_store == fm2, rt_load == fm3 OK
+  hygiene        oom_lines=0 kernel_fault_lines=0 (both scan files banked EMPTY, the censuses honest) OK
+  cellC_record   rebuilt from the census dicts, byte-equal term for term OK
+RECOUNT_OK terms=189 fails=0
