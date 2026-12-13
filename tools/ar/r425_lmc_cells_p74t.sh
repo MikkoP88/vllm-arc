@@ -2160,7 +2160,6 @@ D_LIVE=0
 env ARC_IMAGE=$IMG ARC_NAME=$CNAME \
     ARC_GRAPH=1 ARC_SPEC=3 ARC_LMC=1 ARC_KVDTYPE=fp8_e4m3 \
     ARC_GMU=0.8 ARC_MAXLEN=262144 ARC_MNBT=8192 ARC_MAXSEQS=64 \
-
     bash $R/serve_arc_b70.sh > "$D/bootD.txt" 2>&1
 mkdir -p "$D/cellD"
 if boot_has "$D/bootD.txt" "served=qwen3.8-27b-fp8 model=/models/qwen3.8-27b-fp8 quant=fp8 graph=1 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 tmpl=__qwen_default__ rp=<qwen3> tp=<qwen3_coder> kvdtype=fp8_e4m3"; then
@@ -2299,7 +2298,6 @@ env ARC_IMAGE=$IMG ARC_NAME=$CNAME \
     ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja \
     ARC_RPARSER= \
     ARC_TPARSER= \
-
     bash $R/serve_arc_b70.sh > "$D/bootE.txt" 2>&1
 mkdir -p "$D/cellE"
 if boot_has "$D/bootE.txt" "served=gemma4-31b model=/models/gemma4-31b quant=fp8 graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= kvdtype=fp8_e4m3"; then

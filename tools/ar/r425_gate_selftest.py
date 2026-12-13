@@ -72,7 +72,14 @@ tool's own model of bash or grep:
      REAL cross-reads: the extracted dense patterns over the r417
      banked control log (hybrid x3, stores 142, loads 0) and the gemma
      patterns over the r301 banked g0 boot (LMCacheConnector 0, MX 0)
-     + the banked g0 census markers
+     + the banked g0 census markers; THE LAUNCH-CHAIN LAW (the first
+     r425 leg's convicted class): the blank-line continuation scan +
+     the joined-chain census needles + the extracted D + E env-prefix
+     chains EXECUTED in real bash against a stub serve script -- the
+     stub must RECEIVE the exact posture env (the orphaned-env class
+     runs the serve script bare at script defaults: the wrong image,
+     the arc-test name, the wrong model) and its stdout must land in
+     the chain's own redirect
 
 usage: python tools/ar/r425_gate_selftest.py    -> prints R425_GATES_OK
 """
@@ -137,15 +144,15 @@ R417_LOG = os.path.join(R417_FORK, "serve_full.log")
 R301_BOOT = os.path.join(R301_G0, "boot.txt")
 R301_MARK = os.path.join(R301_G0, "markers.txt")
 
-RUNNER_MD5 = "92dccf6809e4db1e2a8293745281d93b"
-SHIP_MD5 = "49951246743685c66b406e0a4672db3a"
+RUNNER_MD5 = "1890fdaab535ebe58355d03bc313b044"
+SHIP_MD5 = "0ba04dca9813e57efd374672b010d419"
 R424_RUNNER_MD5 = "9e0de289d5d43570b4fb8e0d9adb1ba0"
 OVERLAY_MD5 = "7efb846eb1563d9e356d0db29e038f2d"
 R416_MD5 = "eb7a54157215e5c90bc9b72cd5237bbe"
 PROOF_MD5 = "c79136a8be650be7059fea1a45be73da"
 RTPROOF_MD5 = "069a8539e39e6b353e17b43b3386c3db"
-DIFF_RUNNER_MD5 = "84dff212f4689d555ee2e428d74c2656"
-DIFF_SHIP_MD5 = "5fbbba2bce8f6fb96be75ea992328b51"
+DIFF_RUNNER_MD5 = "2c0c5c5d94393a534c9ae5f777a90e6a"
+DIFF_SHIP_MD5 = "c1d7b226b8244960edbdcd101bdcc031"
 
 # the five banked rt fixtures at their bank md5s (the r424 leg's own bytes;
 # a moved corpus dies loudly below -- the readers run over the REAL class)
@@ -1576,13 +1583,102 @@ def section_g(bash, tmp, runner_text, head):
             _die("G: the r301 g0 markers lost the census line {!r}"
                  .format(w))
     ng += 1
+    # ---- THE LAUNCH-CHAIN LAW (the first r425 leg's convicted class):
+    # the env-prefix serve launch must reach bash as ONE logical command.
+    # A blank line inside the backslash continuation ORPHANS the prefix
+    # (env-with-no-command PRINTS the environment; the serve script then
+    # runs BARE at script defaults -- the base image, the arc-test name,
+    # the wrong model: cells D + E never booted on their launch) ----
+    if re.findall(r"\\\n\n", runner_text):
+        _die("G: a blank line follows a backslash continuation (the "
+             "orphaned-env class)")
+    ng += 1
+    for needle in ("ARC_MAXSEQS=64 \\\n    bash $R/serve_arc_b70.sh > "
+                   '"$D/bootD.txt" 2>&1',
+                   "ARC_TPARSER= \\\n    bash $R/serve_arc_b70.sh > "
+                   '"$D/bootE.txt" 2>&1'):
+        if runner_text.count(needle) != 1:
+            _die("G: the joined launch chain missing: {!r}".format(needle))
+    ng += 1
+    # the extracted chains EXECUTED in real bash against a stub serve
+    # script: the stub must RECEIVE the posture env (the orphan class
+    # runs it bare), exactly the expected var set, and its stdout must
+    # land in the chain's own redirect
+    for bootfile, envout, nvars, wantvars, notvars in (
+            ("bootD.txt", "stub_d.env", 10,
+             ("ARC_IMAGE=stubimg", "ARC_NAME=arc-stub", "ARC_GRAPH=1",
+              "ARC_SPEC=3", "ARC_LMC=1", "ARC_KVDTYPE=fp8_e4m3",
+              "ARC_GMU=0.8", "ARC_MAXLEN=262144", "ARC_MNBT=8192",
+              "ARC_MAXSEQS=64"),
+             ("ARC_MODEL",)),
+            ("bootE.txt", "stub_e.env", 15,
+             ("ARC_IMAGE=stubimg", "ARC_NAME=arc-stub",
+              "ARC_MODEL=/models/gemma4-31b", "ARC_SERVED=gemma4-31b",
+              "ARC_QUANT=fp8", "ARC_GMU=0.8", "ARC_GRAPH=1", "ARC_SPEC=0",
+              "ARC_LMC=0", "ARC_RPC_TIMEOUT=1200", "ARC_MAXLEN=40960",
+              "ARC_FP8=0",
+              "ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja",
+              "ARC_RPARSER=", "ARC_TPARSER="),
+             ())):
+        tail = 'bash $R/serve_arc_b70.sh > "$D/{}" 2>&1'.format(bootfile)
+        end = runner_text.find(tail)
+        start = runner_text.rfind("env ARC_IMAGE=$IMG ARC_NAME=$CNAME \\",
+                                  0, end)
+        if start < 0 or end < 0:
+            _die("G: the {} launch chain not found".format(bootfile))
+        chain = runner_text[start:end + len(tail)]
+        rdir = os.path.join(tmp, "rstub_" + bootfile)
+        ddir = os.path.join(tmp, "dstub_" + bootfile)
+        os.makedirs(rdir, exist_ok=True)
+        os.makedirs(ddir, exist_ok=True)
+        stub = os.path.join(rdir, "serve_arc_b70.sh")
+        _wf(stub, "#!/bin/bash\n"
+                  "env | grep '^ARC_' | sort > \"$STUB_ENV_OUT\"\n"
+                  "echo STUB_RAN\n")
+        envpath = os.path.join(tmp, envout)
+        script = ("IMG=stubimg\nCNAME=arc-stub\nR={}\nD={}\n"
+                  "STUB_ENV_OUT={}\nexport STUB_ENV_OUT\n"
+                  "mkdir -p \"$R\" \"$D\"\n{}\necho CHAIN_DONE\n"
+                  .format(_posix(rdir), _posix(ddir), _posix(envpath),
+                          chain))
+        out = _run_bash(bash, tmp, script)
+        if "CHAIN_DONE" not in out:
+            _die("G: the {} chain did not run to its end:\n{}"
+                 .format(bootfile, out))
+        if re.search(r"(?m)^ARC_IMAGE=stubimg", out):
+            _die("G: the {} chain ORPHANED its env prefix (env printed "
+                 "to stdout):\n{}".format(bootfile, out))
+        stubenv = _rd(envpath) if os.path.isfile(envpath) else ""
+        got_n = len([ln for ln in stubenv.split("\n") if ln.startswith(
+            "ARC_")])
+        if got_n != nvars:
+            _die("G: the {} stub env carries {} ARC_ vars (want {}):\n{}"
+                 .format(bootfile, got_n, nvars, stubenv))
+        for w in wantvars:
+            if w not in stubenv:
+                _die("G: the {} stub env missing {!r} (the serve script "
+                     "ran bare at defaults):\n{}".format(bootfile, w,
+                                                          stubenv))
+        for w in notvars:
+            if w in stubenv:
+                _die("G: the {} stub env unexpectedly carries {!r}:\n{}"
+                     .format(bootfile, w, stubenv))
+        bootpath = os.path.join(ddir, bootfile)
+        bootrd = _rd(bootpath) if os.path.isfile(bootpath) else ""
+        if "STUB_RAN" not in bootrd:
+            _die("G: the {} redirect did not capture the serve script's "
+                 "stdout:\n{}".format(bootfile, bootrd))
+        ng += 1
     print("  G: {} arms green -- boot_has pass/refuse on the dense + "
           "gemma postures, the gemma battery green/nan/empty under the "
           "stub curl, the dense census green + double-walk + fallback "
-          "arms, the gemma census green + lmc-on arm, and the REAL "
+          "arms, the gemma census green + lmc-on arm, the REAL "
           "cross-reads: the r417 control log at hybrid x3 / stores 142 / "
           "loads 0 + the r301 g0 boot at lmc 0 / mx 0 + the banked g0 "
-          "census markers".format(ng))
+          "census markers, and THE LAUNCH-CHAIN LAW: the blank-line scan "
+          "+ the joined-chain census + the extracted D + E chains "
+          "EXECUTED in real bash against a stub serve script (the "
+          "orphaned-env class the first leg convicted live)".format(ng))
     return ng
 
 

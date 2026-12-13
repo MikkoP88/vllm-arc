@@ -1715,7 +1715,7 @@
  docker rm -f $CNAME >/dev/null 2>&1
  free -g > "$D/ram_after_cellC.txt" 2>/dev/null || true
  # restore cell A's churn artifacts + globals (the verdict + the
-@@ -2054,6 +2083,307 @@
+@@ -2054,6 +2083,305 @@
  CHURN_CUM=$CHURN_CUM_A; STORES1=$STORES1_A; LOADS0=$LOADS0_A; LOADS2=$LOADS2_A
  echo "cellC_record: fm2=${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent/${FM2_TOT:-NA} fm3=${FM3_CLN:-NA}/${FM3_TOT:-NA} nullblk2=${FM2_NULL:-NA} nullblk3=${FM3_NULL:-NA} fmwrap=$FMW loads_c=${LOADS2_C:-NA} churn_cum_c=${CHURN_CUM_C:-NA} rt_store=${RT_STORE:-NA}_rt_load=${RT_LOAD:-NA}_rt_hit=${RT_HITS:-NA}_rt_miss=${RT_MISS:-NA} _rt_zhit=${RT_ZHIT:-NA} zero_stored=${RT_SZERO:-NA} rt_lineage=${RTLG_CLS} (the seam-fidelity cross-check record)" | tee -a "$D/markers.txt"
  
@@ -1796,7 +1796,6 @@
 +env ARC_IMAGE=$IMG ARC_NAME=$CNAME \
 +    ARC_GRAPH=1 ARC_SPEC=3 ARC_LMC=1 ARC_KVDTYPE=fp8_e4m3 \
 +    ARC_GMU=0.8 ARC_MAXLEN=262144 ARC_MNBT=8192 ARC_MAXSEQS=64 \
-+
 +    bash $R/serve_arc_b70.sh > "$D/bootD.txt" 2>&1
 +mkdir -p "$D/cellD"
 +if boot_has "$D/bootD.txt" "served=qwen3.8-27b-fp8 model=/models/qwen3.8-27b-fp8 quant=fp8 graph=1 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 tmpl=__qwen_default__ rp=<qwen3> tp=<qwen3_coder> kvdtype=fp8_e4m3"; then
@@ -1935,7 +1934,6 @@
 +    ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja \
 +    ARC_RPARSER= \
 +    ARC_TPARSER= \
-+
 +    bash $R/serve_arc_b70.sh > "$D/bootE.txt" 2>&1
 +mkdir -p "$D/cellE"
 +if boot_has "$D/bootE.txt" "served=gemma4-31b model=/models/gemma4-31b quant=fp8 graph=1 spec=0 gmu=0.8 maxlen=40960 mnbt=8192 seqs=64 fp8=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= kvdtype=fp8_e4m3"; then
@@ -2023,7 +2021,7 @@
  
  # ---- the RAM-budget gate ----
  dmesg 2>/dev/null | awk -v t0="$KM" \
-@@ -2064,23 +2394,23 @@
+@@ -2064,23 +2392,23 @@
  echo "oom_lines=$OOMN" >> "$D/markers.txt" 2>/dev/null || true
  echo "RAM: oom_lines=$OOMN"
  if [ "$OOMN" = "0" ]; then

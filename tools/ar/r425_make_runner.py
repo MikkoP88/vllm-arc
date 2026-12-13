@@ -1296,7 +1296,12 @@ def derive_dense(r417, adapter, boot, log, report):
     ec_n = len(set(re.findall(r"\(EngineCore pid=\d+\)", log)))
     report.append(f"R425_DENSE_OK fa={fa} hybrid_lines={hm_n} walk={walk!r} stores={store_n}"
                   f" loads={load_n} enginecores={ec_n}")
-    return {"post": "".join("    " + ln + "\n" for ln in mids), "tokens": " ".join(tokens),
+    # NO trailing newline: the template's own newline after @@D_POST@@
+    # terminates the last posture line -- a trailing "\n" here fuses with
+    # it into a BLANK line inside the continuation chain, orphaning the
+    # env prefix (env-with-no-command PRINTS; the serve script then runs
+    # bare at script defaults -- the r425 re-leg's cell-D/E class)
+    return {"post": "\n".join("    " + ln for ln in mids), "tokens": " ".join(tokens),
             "skinp": skinp, "walk": walk, "hm_pat": hm_pat, "hm_n": str(hm_n),
             "store_n": str(store_n), "load_n": str(load_n),
             "served": oracle["served"], "model": oracle["model"]}
@@ -1331,7 +1336,9 @@ def derive_gemma(r301, boot, mark, report):
         _fail("the gemma skin line", f"{skinp!r} is not family=gemma")
     report.append(f"R425_GEMMA_OK tokens={len(toks)} lmc={exp['lmcache_lines']}"
                   f" mx={exp['mx_backend_lines']} skin={exp['skin_template_lines']}")
-    return {"post": "".join("    " + t + " \\\n" for t in toks), "tokens": " ".join(tokens),
+    # same no-trailing-newline law as derive_dense: the template's own
+    # newline terminates the last posture line
+    return {"post": "\n".join("    " + t + " \\" for t in toks), "tokens": " ".join(tokens),
             "skinp": skinp, "pats": pats, "exp": exp,
             "served": oracle["served"], "model": oracle["model"]}
 
