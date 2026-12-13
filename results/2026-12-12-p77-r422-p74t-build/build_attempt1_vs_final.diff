@@ -1,0 +1,8 @@
+--- attempt1_build.sh (md5 1ccae4f9ce8487da3cbb368cd3bf1d4d)
++++ r422_build_p74t.sh (md5 14f99350fd87cb6e40131fe2b78ee7c7)
+@@ -60 +60 @@
+- p74s built on the 0646e706 content commit ---
++# --- base image refuses: p74s built on the 0646e706 content commit ---
+@@ -85 +85 @@
+- (the r422 ship step) ---
++# --- staged delta refuses (the r422 ship step) ---

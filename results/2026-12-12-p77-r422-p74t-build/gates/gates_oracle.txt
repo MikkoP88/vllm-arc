@@ -1,0 +1,20 @@
+the deriver re-run: rc=0, R422_DERIVE_OK lines 1
+  census.json                  OK
+  derivation_report.txt        OK
+  emitted_bash.txt             OK
+  emitted_echo.txt             OK
+  py_FORMS_AD.txt              OK
+  py_FORMS_DE.txt              OK
+  py_FORMS_HK.txt              OK
+  py_FORMS_PF.txt              OK
+  py_FORMS_TS.txt              OK
+  py_GONE_FORMS_AD.txt         OK
+  py_GONE_FORMS_DE.txt         OK
+  py_GONE_FORMS_TS.txt         OK
+the generator re-run: rc=0
+  ship_derivation.diff         OK
+  build_derivation.diff        OK
+  emitted_shell_census.txt     OK
+  p74t_dryrun.out              OK
+tracked files changed by the two re-runs: 0 (git status, non-untracked rows identical: True)
+ORACLE_OK deriver 12 / 12 outputs byte-identical, generator 4 / 4 outputs byte-identical

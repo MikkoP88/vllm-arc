@@ -1,0 +1,9 @@
+R422_BASE_ERA_OK (built_by=r419, no p74t fork sha)
+R422_PROBE_TARBALL_OK (2e19614b04b7824e1d0181129baad242)
+R422_PROBE_CTX_OK (the 3 overlay files at the committed md5s)
+R422_PROBE_ASSERT_OK (the embedded assert extracts byte-identical: md5 a354e09c520a18148a54550ee6bb7859)
+R422_PROBE_ASSERT_RUN_OK (the FULL assert green on the base: 32 markers, each once)
+R422_PROBE_OK (the FULL assert green on the base, 32 markers -- --network none, no GPU, no engine boot)
+NEXT: the build, in a SEPARATE ssh call --
+  nohup setsid bash /root/build/r422_build_p74t.sh > /root/build/p74t_r422_build.log 2>&1 &
+R422_DONE_PROBE

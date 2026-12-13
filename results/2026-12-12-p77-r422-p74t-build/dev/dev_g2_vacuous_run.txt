@@ -1,0 +1,42 @@
+as-run bytes verified by md5: attempt1_ship.sh, attempt1_probe.sh, attempt2_build.sh
+A0 the shipped probe passes (awk extraction == the pin a354e09c520a18148a54550ee6bb7859)
+  REFUSED A1 the old fence pattern               | the probe's awk extraction of the emitted build tool yields md5 d41d8cd98f00b204e9800998ecf8427e != the pin a3
+  REFUSED A2 a wrong pin                         | the probe's awk extraction of the emitted build tool yields md5 a354e09c520a18148a54550ee6bb7859 != the pin 00
+  REFUSED A3 a byte edited inside the fence      | the probe's awk extraction of the emitted build tool yields md5 2bf1e35726737b7a1e96d0133e0dd46f != the pin a3
+A4 pin == fence md5; 32 markers each once (25 print + 7 slice), IMAGE_ASSERTS_OK last
+A5 front gate, both md5s its own: -> R422_PROBE_GATE_OK
+A5 front gate, the runner changed: -> R422_PROBE_STALE
+A5 front gate, the tarball changed: -> R422_PROBE_STALE
+A5 front gate, no marker at all: -> R422_NO_PROBE
+B0 the shipped probe passes
+  REFUSED B1 the as-run rc=127 probe             | the probe names an entrypoint the build tool never uses: ['/opt/venv/bin/bash'] (the build transients ride ['/
+  REFUSED B2 the wipe dropped                    | the probe's transient drops the RUN seat statement 'find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf
+  REFUSED B3 the LD_LIBRARY_PATH rewritten       | the probe's transient drops the RUN seat statement 'export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib' (carri
+  REFUSED B4 a foreign build entrypoint          | the build tool names entrypoints ['/bin/bash', '/bin/sh'] != /bin/bash, the one shell every build transient ri
+  REFUSED B5 a probe with no entrypoint at all   | the probe names no --entrypoint: its transient would ride the image's own entrypoint, never the build's shell
+  REFUSED B6 ONE transient without an entrypoint | a probe transient carries no --entrypoint of its own: 'MBB=$(docker run --rm --network none "$BASE_TAG" \\ -c 
+C1 the tracked trio passes (strict-first, no unbound name, each canonical drop self-mutates)
+  REFUSED C2 the as-run build (BUILT)            | C2 the as-run build (BUILT) reads ['BUILT'] the tool never assigns
+  REFUSED C3 the as-run ship (no strict mode)    | C3 the as-run ship (no strict mode): the first command is 'export SSH_ASKPASS=/tmp/askpass.sh SSH_ASKPASS_REQU
+  REFUSED C4 a ghost bare read                   | C4 a ghost bare read reads ['GHOST'] the tool never assigns
+  REFUSED C5 an arithmetic context               | C5 an arithmetic context: an arithmetic context lies outside the name census
+  REFUSED C6 the vacuity arm                     | the name census is VACUOUS on C6 the vacuity arm: the dropped-line mutation flags [] != [PDIR]
+  REFUSED C7a the canonical stamp gone           | C7a the canonical stamp gone reads ['BUILT'] the tool never assigns
+  REFUSED C7b the canonical stamp reformatted    | C7b the canonical stamp reformatted: the canonical line 'BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)\n' appears 0 != 
+  REFUSED C8 the strict line moved               | C8 the strict line moved: the first command is 'export SSH_ASKPASS=/tmp/askpass.sh SSH_ASKPASS_REQUIRE=force D
+  REFUSED C9 a bare read in a heredoc BODY       | C9 a bare read in a heredoc BODY reads ['GHOSTBODY'] the tool never assigns
+  REFUSED C10 a prefix assignment read later     | C10 a prefix assignment read later reads ['X1'] the tool never assigns
+  REFUSED C11 an assignment-looking brace message | C11 an assignment-looking brace message reads ['DST'] the tool never assigns
+C12 oracle: 32 legal silent + survive, 18 flagged + die, 4 arithmetic refused + alive, floor 2 (silent + lethal)
+D breadth: 66 shipped runners silent, 69 parse-swept clean (bash -n over the corpus), 3 arithmetic refusals (r160_probe_shortctx.sh, r291_probe_battery.sh, r409b_lmc_probe_p74p.sh)
+E wiring: each gate called once in main(), all before the first tool write (line 2889)
+F0 the shipped assert+slice pass the ambient, collision and env contracts
+  REFUSED F1 a free name beyond AMBIENT          | the slice reads free names beyond the AMBIENT contract: ['o2s']
+  REFUSED F2 the carrier loses an ambient name   | the carrier does not module-bind the ambient names before the slice: ['torch']
+  REFUSED F3 a slice-owned name in the carrier   | the carrier binds a slice-owned name class: ['_ho_ghost']
+  REFUSED F4 the slice rebinds a carrier module  | the slice rebinds carrier module names: ['subprocess']
+  REFUSED F5 the env block after the engine import | the LMC env block does not precede the first engine import
+  REFUSED F6 the env dict drifts                 | the carrier env dict diverges from the slice's own
+G0 the shipped generator's machinery region re-derives clean
+  REFUSED G1 a hand-edited machinery region      | the generator's machinery region drifted from the blob + the counted renames (hand edit or stale emission)
+R422_GATES_FAIL: G2 a drifted MACHINERY_RENAMES new form PASSED -- the gate is VACUOUS

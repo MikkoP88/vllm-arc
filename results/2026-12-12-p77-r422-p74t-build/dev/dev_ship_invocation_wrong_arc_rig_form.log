@@ -1,0 +1,6 @@
+== r422 P7.7 r421-fix ship (the 3-file overlay [the r421 adapter + the NEW sched_kv_config_handoff wheel hook + the platform _WHEEL_HOOKS entry] + the build runner + the PRE-BUILD probe runner; the serve build UNCHANGED, verified in place)
+R422_DELTA_OK (p74s 0646e7066dceae57a1454660de5d1b714f6371eb -> pin fad813dae7e9aa82b0123c46dc614f4a6b6a99f3: exactly 3 vllm_gaudi files, the r421 adapter + the NEW wheel hook + the platform entry -- the detector + the shadow + the 6 other kit files byte-unchanged, the detector + the shadow now inherited p74s bytes)
+R422_PIN_KIT_OK (pinned kit carries the CONVERGED set: the r419 block re-derived against the actual fad813da bytes + the r421 fix -- 383 forms at expected counts [adapter 237: 201 carried + 0 count-moved + 19 NEW r421 + 17 coverage-remainder; hook 37: 26 curated + 11 surface-remainder; platform 24: 11 _WHEEL_HOOKS entries incl. the r421 entry + 13 installer route forms; detector 47; shadow 38], the 27 stale forms GONE [adapter 17: 16 r419-era + 1 retired at r421; detector 9; shadow 1])
+Permission denied, please try again.
+Permission denied, please try again.
+<local-user>@<rig-ip>: Permission denied (publickey,password).

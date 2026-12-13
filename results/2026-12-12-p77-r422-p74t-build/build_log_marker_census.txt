@@ -1,0 +1,226 @@
+== the r422 image-assert marker census, DERIVED from the banked as-run logs ==
+law under test: 32 marker sites each once = 25 print-form P74T_*_OK + the 7 slice
+gates' P74T_HANDOFF_*_OK (the _ho_gate sites), + the handoff slice's 47 check lines
+([handoff] PASS H<n><letter>; the H7 group repeats per assembly case by design),
++ R422_HANDOFFPROOF_OK; P74T_IMAGE_ASSERTS_OK is the LAST P74T marker
+
+== IN-BUILD (the docker RUN step) [p74t_r422_build.log] -> CENSUS_OK
+   P74T_*_OK marker lines: 32 (print-form 25 + slice gates 7), each exactly once: True
+   [handoff] PASS check lines: 47 (distinct 36)
+   R422_HANDOFFPROOF_OK lines: 1 at [423]
+   P74T_BYTES_OK                    x1 line 47
+   P74T_INHERITED_OK                x1 line 48
+   P74T_KIT_FORM_OK                 x1 line 49
+   P74T_AST_OK                      x1 line 50
+   P74T_R398_ORDER_OK               x1 line 51
+   P74T_R400_ORDER_OK               x1 line 52
+   P74T_R402_ORDER_OK               x1 line 53
+   P74T_R405_ORDER_OK               x1 line 54
+   P74T_R407_ORDER_OK               x1 line 55
+   P74T_R410_ORDER_OK               x1 line 56
+   P74T_R412_ORDER_OK               x1 line 57
+   P74T_R418_DET_ORDER_OK           x1 line 58
+   P74T_R418_SHADOW_ORDER_OK        x1 line 59
+   P74T_R421_ORDER_OK               x1 line 60
+   P74T_PYCOMPILE_OK                x1 line 61
+   P74T_ITEMSIZE_OK                 x1 line 62
+   P74T_REGISTRATION_OK             x1 line 100
+   P74T_ADAPTER_OK                  x1 line 101
+   P74T_IMPORT_OK                   x1 line 107
+   P74T_DETECTOR_OK                 x1 line 119
+   P74T_PUBLISH_OK                  x1 line 120
+   P74T_SHADOW_OK                   x1 line 121
+   P74T_HANDSHAKE_OK                x1 line 122
+   P74T_IDXDTYPE_OK                 x1 line 123
+   P74T_HANDOFF_REG_OK              x1 line 131
+   P74T_HANDOFF_LIVEORDER_OK        x1 line 136
+   P74T_HANDOFF_ROUTE_OK            x1 line 143
+   P74T_HANDOFF_IDENTITY_OK         x1 line 149
+   P74T_HANDOFF_WALK_OK             x1 line 212
+   P74T_HANDOFF_LOUD_OK             x1 line 220
+   P74T_HANDOFF_DENSE_OK            x1 line 422
+   P74T_IMAGE_ASSERTS_OK            x1 line 424
+   [handoff] H0a                    x1 line 124
+   [handoff] H1a                    x1 line 125
+   [handoff] H1b                    x1 line 126
+   [handoff] H1c                    x1 line 127
+   [handoff] H1d                    x1 line 128
+   [handoff] H1e                    x1 line 129
+   [handoff] H1f                    x1 line 130
+   [handoff] H2a                    x1 line 132
+   [handoff] H2b                    x1 line 133
+   [handoff] H2c                    x1 line 134
+   [handoff] H2d                    x1 line 135
+   [handoff] H3a                    x1 line 139
+   [handoff] H3b                    x1 line 140
+   [handoff] H3c                    x1 line 141
+   [handoff] H3d                    x1 line 142
+   [handoff] H4a                    x1 line 144
+   [handoff] H4b                    x1 line 145
+   [handoff] H4c                    x1 line 146
+   [handoff] H4d                    x1 line 147
+   [handoff] H4e                    x1 line 148
+   [handoff] H5a                    x1 line 151
+   [handoff] H5b                    x1 line 166
+   [handoff] H5c                    x1 line 167
+   [handoff] H5d                    x1 line 168
+   [handoff] H5e                    x1 line 177
+   [handoff] H5f                    x1 line 190
+   [handoff] H5g                    x1 line 198
+   [handoff] H5h                    x1 line 211
+   [handoff] H6a                    x1 line 218
+   [handoff] H6b                    x1 line 219
+   [handoff] H7a                    x5 line 221,257,293,326,364
+   [handoff] H7b                    x5 line 244,280,314,351,389
+   [handoff] H7c                    x4 line 256,292,325,399
+   [handoff] H7d                    x1 line 363
+   [handoff] H7e                    x1 line 400
+   [handoff] H7f                    x1 line 421
+
+== POST-BUILD (the built image's own installed bytes) [p74t_r422_build.log] -> CENSUS_OK
+   P74T_*_OK marker lines: 32 (print-form 25 + slice gates 7), each exactly once: True
+   [handoff] PASS check lines: 47 (distinct 36)
+   R422_HANDOFFPROOF_OK lines: 1 at [845]
+   P74T_BYTES_OK                    x1 line 469
+   P74T_INHERITED_OK                x1 line 470
+   P74T_KIT_FORM_OK                 x1 line 471
+   P74T_AST_OK                      x1 line 472
+   P74T_R398_ORDER_OK               x1 line 473
+   P74T_R400_ORDER_OK               x1 line 474
+   P74T_R402_ORDER_OK               x1 line 475
+   P74T_R405_ORDER_OK               x1 line 476
+   P74T_R407_ORDER_OK               x1 line 477
+   P74T_R410_ORDER_OK               x1 line 478
+   P74T_R412_ORDER_OK               x1 line 479
+   P74T_R418_DET_ORDER_OK           x1 line 480
+   P74T_R418_SHADOW_ORDER_OK        x1 line 481
+   P74T_R421_ORDER_OK               x1 line 482
+   P74T_PYCOMPILE_OK                x1 line 483
+   P74T_ITEMSIZE_OK                 x1 line 484
+   P74T_REGISTRATION_OK             x1 line 522
+   P74T_ADAPTER_OK                  x1 line 523
+   P74T_IMPORT_OK                   x1 line 529
+   P74T_DETECTOR_OK                 x1 line 541
+   P74T_PUBLISH_OK                  x1 line 542
+   P74T_SHADOW_OK                   x1 line 543
+   P74T_HANDSHAKE_OK                x1 line 544
+   P74T_IDXDTYPE_OK                 x1 line 545
+   P74T_HANDOFF_REG_OK              x1 line 553
+   P74T_HANDOFF_LIVEORDER_OK        x1 line 558
+   P74T_HANDOFF_ROUTE_OK            x1 line 565
+   P74T_HANDOFF_IDENTITY_OK         x1 line 571
+   P74T_HANDOFF_WALK_OK             x1 line 634
+   P74T_HANDOFF_LOUD_OK             x1 line 642
+   P74T_HANDOFF_DENSE_OK            x1 line 844
+   P74T_IMAGE_ASSERTS_OK            x1 line 846
+   [handoff] H0a                    x1 line 546
+   [handoff] H1a                    x1 line 547
+   [handoff] H1b                    x1 line 548
+   [handoff] H1c                    x1 line 549
+   [handoff] H1d                    x1 line 550
+   [handoff] H1e                    x1 line 551
+   [handoff] H1f                    x1 line 552
+   [handoff] H2a                    x1 line 554
+   [handoff] H2b                    x1 line 555
+   [handoff] H2c                    x1 line 556
+   [handoff] H2d                    x1 line 557
+   [handoff] H3a                    x1 line 561
+   [handoff] H3b                    x1 line 562
+   [handoff] H3c                    x1 line 563
+   [handoff] H3d                    x1 line 564
+   [handoff] H4a                    x1 line 566
+   [handoff] H4b                    x1 line 567
+   [handoff] H4c                    x1 line 568
+   [handoff] H4d                    x1 line 569
+   [handoff] H4e                    x1 line 570
+   [handoff] H5a                    x1 line 573
+   [handoff] H5b                    x1 line 588
+   [handoff] H5c                    x1 line 589
+   [handoff] H5d                    x1 line 590
+   [handoff] H5e                    x1 line 599
+   [handoff] H5f                    x1 line 612
+   [handoff] H5g                    x1 line 620
+   [handoff] H5h                    x1 line 633
+   [handoff] H6a                    x1 line 640
+   [handoff] H6b                    x1 line 641
+   [handoff] H7a                    x5 line 643,679,715,748,786
+   [handoff] H7b                    x5 line 666,702,736,773,811
+   [handoff] H7c                    x4 line 678,714,747,821
+   [handoff] H7d                    x1 line 785
+   [handoff] H7e                    x1 line 822
+   [handoff] H7f                    x1 line 843
+
+== PRE-BUILD PROBE (the p74s base + the read-only overlay) [p74probe_r422_assert_final.log] -> CENSUS_OK
+   P74T_*_OK marker lines: 32 (print-form 25 + slice gates 7), each exactly once: True
+   [handoff] PASS check lines: 47 (distinct 36)
+   R422_HANDOFFPROOF_OK lines: 1 at [377]
+   P74T_BYTES_OK                    x1 line 1
+   P74T_INHERITED_OK                x1 line 2
+   P74T_KIT_FORM_OK                 x1 line 3
+   P74T_AST_OK                      x1 line 4
+   P74T_R398_ORDER_OK               x1 line 5
+   P74T_R400_ORDER_OK               x1 line 6
+   P74T_R402_ORDER_OK               x1 line 7
+   P74T_R405_ORDER_OK               x1 line 8
+   P74T_R407_ORDER_OK               x1 line 9
+   P74T_R410_ORDER_OK               x1 line 10
+   P74T_R412_ORDER_OK               x1 line 11
+   P74T_R418_DET_ORDER_OK           x1 line 12
+   P74T_R418_SHADOW_ORDER_OK        x1 line 13
+   P74T_R421_ORDER_OK               x1 line 14
+   P74T_PYCOMPILE_OK                x1 line 15
+   P74T_ITEMSIZE_OK                 x1 line 16
+   P74T_REGISTRATION_OK             x1 line 54
+   P74T_ADAPTER_OK                  x1 line 55
+   P74T_IMPORT_OK                   x1 line 61
+   P74T_DETECTOR_OK                 x1 line 73
+   P74T_PUBLISH_OK                  x1 line 74
+   P74T_SHADOW_OK                   x1 line 75
+   P74T_HANDSHAKE_OK                x1 line 76
+   P74T_IDXDTYPE_OK                 x1 line 77
+   P74T_HANDOFF_REG_OK              x1 line 85
+   P74T_HANDOFF_LIVEORDER_OK        x1 line 90
+   P74T_HANDOFF_ROUTE_OK            x1 line 97
+   P74T_HANDOFF_IDENTITY_OK         x1 line 103
+   P74T_HANDOFF_WALK_OK             x1 line 166
+   P74T_HANDOFF_LOUD_OK             x1 line 174
+   P74T_HANDOFF_DENSE_OK            x1 line 376
+   P74T_IMAGE_ASSERTS_OK            x1 line 378
+   [handoff] H0a                    x1 line 78
+   [handoff] H1a                    x1 line 79
+   [handoff] H1b                    x1 line 80
+   [handoff] H1c                    x1 line 81
+   [handoff] H1d                    x1 line 82
+   [handoff] H1e                    x1 line 83
+   [handoff] H1f                    x1 line 84
+   [handoff] H2a                    x1 line 86
+   [handoff] H2b                    x1 line 87
+   [handoff] H2c                    x1 line 88
+   [handoff] H2d                    x1 line 89
+   [handoff] H3a                    x1 line 93
+   [handoff] H3b                    x1 line 94
+   [handoff] H3c                    x1 line 95
+   [handoff] H3d                    x1 line 96
+   [handoff] H4a                    x1 line 98
+   [handoff] H4b                    x1 line 99
+   [handoff] H4c                    x1 line 100
+   [handoff] H4d                    x1 line 101
+   [handoff] H4e                    x1 line 102
+   [handoff] H5a                    x1 line 105
+   [handoff] H5b                    x1 line 120
+   [handoff] H5c                    x1 line 121
+   [handoff] H5d                    x1 line 122
+   [handoff] H5e                    x1 line 131
+   [handoff] H5f                    x1 line 144
+   [handoff] H5g                    x1 line 152
+   [handoff] H5h                    x1 line 165
+   [handoff] H6a                    x1 line 172
+   [handoff] H6b                    x1 line 173
+   [handoff] H7a                    x5 line 175,211,247,280,318
+   [handoff] H7b                    x5 line 198,234,268,305,343
+   [handoff] H7c                    x4 line 210,246,279,353
+   [handoff] H7d                    x1 line 317
+   [handoff] H7e                    x1 line 354
+   [handoff] H7f                    x1 line 375
+
+CENSUS_OK
