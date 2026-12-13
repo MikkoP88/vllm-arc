@@ -1,0 +1,27 @@
+== rig md5 record at the r425 close-out (UTC 2026-12-13T16:00:28Z)
+7efb846eb1563d9e356d0db29e038f2d  r424/r424_rt_probe_det.py
+eb7a54157215e5c90bc9b72cd5237bbe  r424/r416_probe_det.py
+c79136a8be650be7059fea1a45be73da  r424/r420_probeproof_p74s.py
+069a8539e39e6b353e17b43b3386c3db  r424/r424_rtproof.py
+1890fdaab535ebe58355d03bc313b044  r425_lmc_cells_p74t.sh
+6d8b148a1b2746df1dfbc44a44226e58  p77_r425_lmc_cells/r262_w14_restore.asrun.sh
+addb902706e1413656c74ceee680333b  r262_w14_restore.sh
+955fc0098268e580b26c8a6e6400b3db  r425_scratch/ev.sh
+19b52d6c0391405df39c258f79130fb0  r425_scratch/ev2.sh
+0e3bb4b3970906da6c3461d64ad73993  r425_scratch/r425_w14_bootgap_census.py
+8b9e5b1dee4b241af08402c7b0e53812  p77_r425_lmc_cells/w14_bootgap_census.txt
+aeebcae411dbe71ea78f7317b42493e3  p77_r425_lmc_cells/leg.log
+d4e58fc7ae3a692d0de73dd852da4568  p77_r425_lmc_cells/dmesg_at_w14_retry.txt
+2ea8852992af192c04eeb0f052c5541a  p77_r424_lmc_cells/markers.txt
+e4773a92bb3f1835b8247acc37c2ea9d  p77_r424_lmc_cells/serveC_final.log
+e8ac1a2c67676de092982dd0112f15fb  p77_r424_lmc_cells/serveD_final.log
+2a29a008977e486f20efc06394d3e2f8  p77_r424_lmc_cells/serveE_final.log
+f4b6ae41e10c5680ca89ffef50aee27e  p77_r425_lmc_cells/w14_restore2.log
+297a8cc3f1effd27e6070ca9351d8cea  p77_r425_lmc_cells/w14_restore.log
+c3a8349aa517a173f7d209de5d067762  p77_r425_lmc_cells/w14_recipe_smoke.txt
+== containers
+radiance-test vllm-gaudi-radiance:v0.30.0 Up 37 minutes
+vxk-arc3-builder intel/omix:0.2.0-devel-ubuntu24.04 Up 8 days
+litellm-proxy litellm-cc:pinned-20260920 Up 8 days
+== arc containers (any state)
+2

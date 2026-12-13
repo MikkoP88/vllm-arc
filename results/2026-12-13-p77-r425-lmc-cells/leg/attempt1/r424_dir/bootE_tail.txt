@@ -1,0 +1,6 @@
+NOTE: ARC_SPEC=3 with ARC_GRAPH=0 — non-champion combo (D v133 runs MTP
+with FULL_DECODE_ONLY graphs); allowed for spec-eager A/B isolation only.
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70 name=arc-test model=/models/qwen3.8-27b-fp8 served=qwen3.8-27b-fp8 quant=fp8 qcfg= graph=0 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=__qwen_default__ rp=<qwen3> tp=<qwen3_coder> port=8000 13:51:21
+ARC_SERVE_KNOBS dtype=float16 kvdtype=fp8_e4m3 attn_fa2=1 13:51:21
+ARC_SERVE_SKIN family=qwen tmpl=__qwen_default__ rp=<none> tp=<none> 13:51:21
+ARC_SERVE_P7 textonly=0 compile=default topk=default plecache=default idxdtype=default 13:51:21

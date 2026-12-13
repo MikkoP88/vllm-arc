@@ -1,0 +1,15 @@
+--- action histogram (all arc containers, 3 h)
+      1 archive-path
+      1 destroy
+      1 die
+     59 exec_create:
+     61 exec_die
+     59 exec_start:
+      1 kill
+--- lifecycle events (create/start/kill/die/destroy/stop)
+14:58:26 kill     arc-p74t
+14:58:27 die      arc-p74t
+14:58:27 destroy  arc-p74t
+--- the destroy-filtered query the restore would run
+1797173907558782522 arc-p74t
+rc=0

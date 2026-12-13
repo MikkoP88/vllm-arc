@@ -1,0 +1,84 @@
+--- all arc events last 3h
+14:56:12 exec_start: pgrep
+14:56:12 exec_die arc-p74t
+14:56:22 exec_create: pgrep
+14:56:22 exec_start: pgrep
+14:56:22 exec_die arc-p74t
+14:56:32 exec_create: pgrep
+14:56:32 exec_start: pgrep
+14:56:32 exec_die arc-p74t
+14:56:42 exec_create: pgrep
+14:56:42 exec_start: pgrep
+14:56:42 exec_die arc-p74t
+14:56:52 exec_create: pgrep
+14:56:52 exec_start: pgrep
+14:56:52 exec_die arc-p74t
+14:57:02 exec_create: pgrep
+14:57:02 exec_start: pgrep
+14:57:02 exec_die arc-p74t
+14:57:13 exec_create: pgrep
+14:57:13 exec_start: pgrep
+14:57:13 exec_die arc-p74t
+14:57:23 exec_create: pgrep
+14:57:23 exec_start: pgrep
+14:57:23 exec_die arc-p74t
+14:57:33 exec_create: pgrep
+14:57:33 exec_start: pgrep
+14:57:33 exec_die arc-p74t
+14:57:43 exec_create: pgrep
+14:57:43 exec_start: pgrep
+14:57:43 exec_die arc-p74t
+14:57:53 exec_create: pgrep
+14:57:53 exec_start: pgrep
+14:57:53 exec_die arc-p74t
+14:58:03 exec_create: pgrep
+14:58:03 exec_start: pgrep
+14:58:03 exec_die arc-p74t
+14:58:13 exec_create: grep
+14:58:13 exec_start: grep
+14:58:13 exec_die arc-p74t
+14:58:13 exec_create: grep
+14:58:13 exec_start: grep
+14:58:14 exec_die arc-p74t
+14:58:14 exec_create: grep
+14:58:14 exec_start: grep
+14:58:14 exec_die arc-p74t
+14:58:14 exec_create: grep
+14:58:14 exec_start: grep
+14:58:14 exec_die arc-p74t
+14:58:14 exec_create: grep
+14:58:14 exec_start: grep
+14:58:14 exec_die arc-p74t
+14:58:14 exec_create: grep
+14:58:14 exec_start: grep
+14:58:14 exec_die arc-p74t
+14:58:14 exec_create: grep
+14:58:14 exec_start: grep
+14:58:14 exec_die arc-p74t
+14:58:14 exec_create: grep
+14:58:14 exec_start: grep
+14:58:14 exec_die arc-p74t
+14:58:14 exec_create: grep
+14:58:14 exec_start: grep
+14:58:14 exec_die arc-p74t
+14:58:14 exec_create: grep
+14:58:14 exec_start: grep
+14:58:14 exec_die arc-p74t
+14:58:26 archive-path arc-p74t
+14:58:26 kill arc-p74t
+14:58:26 exec_die arc-p74t
+14:58:27 die arc-p74t
+14:58:27 destroy arc-p74t
+--- ps -a
+radiance-test vllm-gaudi-radiance:v0.30.0 Up 9 minutes
+vxk-arc3-builder intel/omix:0.2.0-devel-ubuntu24.04 Up 8 days
+p624-builder intel/deep-learning-essentials:2026.0.0-devel-ubuntu22.04 Exited (137) 5 weeks ago
+arc-p72 vllm-arc:v0.30.0-b70-cert4 Exited (137) 6 weeks ago
+arc-r71a vllm-arc:v0.30.0-b70-cert4 Exited (137) 6 weeks ago
+p67x vllm-arc:v0.30.0-b70-cert4 Exited (0) 6 weeks ago
+clav-extract tcclaviger/vllm:latest Exited (255) 5 weeks ago
+esimd-w11 vllm-gaudi-radiance:v0.30.0 Exited (255) 5 weeks ago
+fnx-test vllm-iexperimental:v1.2.0 Exited (137) 7 weeks ago
+kvxfer-probe1 vllm-iexperimental:v1.0.0 Exited (0) 7 weeks ago
+fn8-d1 21ec45720f76 Exited (137) 7 weeks ago
+fn8-t2 llm-scaler-exp:v1.2.35 Exited (0) 2 months ago
