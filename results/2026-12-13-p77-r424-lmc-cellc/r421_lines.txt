@@ -1,0 +1,42 @@
+INFO 12-13 07:09:54 [platform.py:436] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-13 07:10:06 [platform.py:390] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-13 07:10:07 [platform.py:390] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+(APIServer pid=13) INFO 12-13 07:10:50 [platform.py:390] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
+(APIServer pid=13) INFO 12-13 07:10:51 [sched_kv_config_handoff.py:94] arc r421: generate_scheduler_kv_cache_config wrapped -- worker config handoff attached as arc_worker_kv_cache_config
+(APIServer pid=13) INFO 12-13 07:10:51 [platform.py:390] ArcXpuPlatform: wheel hook core <- patches.sched_kv_config_handoff OK
+INFO 12-13 07:11:00 [platform.py:436] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-13 07:11:09 [platform.py:390] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-13 07:11:10 [platform.py:390] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-13 07:11:10 [sched_kv_config_handoff.py:94] arc r421: generate_scheduler_kv_cache_config wrapped -- worker config handoff attached as arc_worker_kv_cache_config
+INFO 12-13 07:11:10 [platform.py:390] ArcXpuPlatform: wheel hook core <- patches.sched_kv_config_handoff OK
+INFO 12-13 07:11:13 [platform.py:436] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-13 07:11:23 [platform.py:390] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-13 07:11:23 [platform.py:390] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-13 07:11:24 [platform.py:390] ArcXpuPlatform: wheel hook mamba_utils <- patches.mamba_lmcache_glue OK
+(Worker pid=962) INFO 12-13 07:11:26 [sched_kv_config_handoff.py:94] arc r421: generate_scheduler_kv_cache_config wrapped -- worker config handoff attached as arc_worker_kv_cache_config
+(Worker pid=962) INFO 12-13 07:11:26 [platform.py:390] ArcXpuPlatform: wheel hook core <- patches.sched_kv_config_handoff OK
+INFO 12-13 07:11:26 [platform.py:436] ArcXpuPlatform: wheel hook torch_utils <- patches.mx_dtype_map OK (already imported)
+INFO 12-13 07:11:36 [platform.py:390] ArcXpuPlatform: wheel hook kv_cache_interface <- patches.mx_kv_mode OK
+INFO 12-13 07:11:37 [platform.py:390] ArcXpuPlatform: wheel hook factory <- patches.lmc_mx_boot_gate OK
+INFO 12-13 07:11:37 [platform.py:390] ArcXpuPlatform: wheel hook mamba_utils <- patches.mamba_lmcache_glue OK
+(Worker pid=1074) INFO 12-13 07:11:39 [sched_kv_config_handoff.py:94] arc r421: generate_scheduler_kv_cache_config wrapped -- worker config handoff attached as arc_worker_kv_cache_config
+(Worker pid=1074) INFO 12-13 07:11:39 [platform.py:390] ArcXpuPlatform: wheel hook core <- patches.sched_kv_config_handoff OK
+(Worker_TP1 pid=1074) INFO 12-13 07:12:15 [platform.py:390] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
+(Worker_TP0 pid=962) INFO 12-13 07:12:15 [platform.py:390] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
+(Worker_TP1 pid=1074) INFO 12-13 07:12:23 [platform.py:390] ArcXpuPlatform: wheel hook mamba_hybrid <- patches.mamba_hybrid_snap_glue OK
+(Worker_TP0 pid=962) INFO 12-13 07:12:23 [platform.py:390] ArcXpuPlatform: wheel hook mamba_hybrid <- patches.mamba_hybrid_snap_glue OK
+(EngineCore pid=718) INFO 12-13 07:12:23 [platform.py:390] ArcXpuPlatform: wheel hook lmcache_connector <- patches.lmcache_hma_connector OK
+(Worker_TP1 pid=1074) INFO 12-13 07:12:43 [platform.py:390] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK
+(Worker_TP0 pid=962) INFO 12-13 07:12:43 [platform.py:390] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK
+(Worker_TP0 pid=962) INFO 12-13 07:12:44 [platform.py:390] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK
+(Worker_TP1 pid=1074) INFO 12-13 07:12:44 [platform.py:390] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK
+(Worker_TP1 pid=1074) [32;20m[2026-12-13 07:12:44,344] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2171:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP1 pid=1074) [32;20m[2026-12-13 07:12:44,344] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2206:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=962) [32;20m[2026-12-13 07:12:44,344] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2171:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=962) [32;20m[2026-12-13 07:12:44,345] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2206:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(EngineCore pid=718) INFO 12-13 07:23:16 [platform.py:390] ArcXpuPlatform: wheel hook scheduler <- patches.sched_tail_split OK
+(EngineCore pid=718) INFO 12-13 07:23:17 [platform.py:390] ArcXpuPlatform: wheel hook torch_ops <- patches.lmcint.lmc_twohs_transfer OK
+(EngineCore pid=718) INFO 12-13 07:23:17 [platform.py:390] ArcXpuPlatform: wheel hook vllm <- patches.lmcint.lmc_kvfmt_detector OK
+(EngineCore pid=718) [32;20m[2026-12-13 07:23:17,512] LMCache INFO:[0m LMCache compressed idx layers: 11 (third cache class; block=1152 head=128 tokens_per_state=4 dtype=torch.float8_e4m3fn) [3m(vllm_v1_adapter.py:2171:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(EngineCore pid=718) [32;20m[2026-12-13 07:23:17,512] LMCache INFO:[0m LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=[5] mamba_gidxs=[0, 1, 2, 3] page_bytes=589824 tpp=1152) [3m(vllm_v1_adapter.py:2206:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(EngineCore pid=718) [32;20m[2026-12-13 07:23:17,513] LMCache INFO:[0m LMCache scheduler walk source=handoff (fa_gidx=5 fa_gidxs=[5] idx_layers=11) [3m(vllm_v1_adapter.py:2295:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
