@@ -1,0 +1,27 @@
+r421_boot_census walk_handoff=1 wrap=4 hook_ok=4 hook_failed=0 hybrid_prefix=0 lines=42
+pool_c=316888 tokens (the probe boot's own pool read)
+churn_target=pool*5/4=396110 tokens (the LRU eviction margin, cell C's own read)
+mtp_mark s1=726 (the pass-1 native window opens)
+mtp_mark e1=838 (the pass-1 native window closes; the banked shape: rate ~0.5x)
+churn_pass1_store_lines=30 (expect >= 1: the probe's prefix chunks stored to the CPU tier)
+churn_total_tokens=402566 (target 396110; the GPU pool 316888 -- the probe's blocks are LRU-evicted once cum exceeds the pool)
+load_events_pre_pass2=0 (must be 0 -- the instrument's vacuity control)
+mtp_mark s2=2037 (the pass-2 loaded window opens)
+mtp_mark e2=2111 (the pass-2 loaded window closes; the discriminator reads it)
+load_events_after_pass2=2 (expect >= 1 -- the retrieval must fire AND the workers survive it)
+churn_identity: byte-diverged (BANKED never gated -- the twice-confirmed not-bit-exact law; native='CHURN1_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nEach line appears to be:\n- A NATO phonetic alphabet word (e.g., "juliet", "india", "hotel")\n- Followed by a hyphen\n- Then a number (e.g., "0", "1", "2")\n- Then another hyphen\n- Then another number (e.g., "429", "213", "5900")\n\nSo each entry is structured as:  \n`[Phonetic Word]-[Index]-[Value]`\n\nFor example:\n- `juliet-0-429` → index 0, value 429\n- `india-1-213` → index 1, value 213\n- ...\n- `hotel-1400-1565` → index 1400, value 1565\n\nThe key observation is that the **index** (the middle number) starts at 0 and increases by 1 for each subsequent line.\n\nLet’s verify this pattern:\n\n- First line: `juliet-0-429` → index 0\n- Second: `india-1-213` → index 1\n- Third: `hotel-2-5900` → index 2\n- ...\n- Last line: `hotel-1400-1565` → index 1400\n\nSo the indices run from 0 to 1400 inclusive.\n\nTo find the total number of items:\n\n> Number of items = (Last index - First index) + 1  \n> = (1400 - 0) + 1  \n> = 1401\n\n✅ The indices go from 0 to 1400 inclusive → that’s 1401 items.\n\nTherefore, the total item count is **1401**.\n\nAnswer: **1401**'' lmc='CHURN2_FULL '\n\n2200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'')
+churn_completion_tokens: native=443 lmc=512 (BANKED -- lengths may differ natively; the 512-cap term is the contract's third leg)
+churn_known_answer_1400: native=1 lmc=0 (BANKED secondary evidence, never gated -- the r409b greedy-divergence law: the load-faithful proof is answer-IDENTITY, not the literal)
+churn_class: p1 nonascii=11 distinct=1 trans=0 class=coherent answer=1401 | p2 nonascii=0 distinct=0 trans=0 class=coherent answer=2200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | p2_ct=512 | contract=BROKEN
+fmwrap_seat instance=3 module=0 pending=0 probe_fail=0 (the seat census: the instance seat is the live route; module = the class-delegate window; pending = the shadow not yet landed)
+r421_census hook_ok=4 wrap=4 walk=1 walk_total=1 walk_enginecore=1 source_fallback=0 hybrid_ok=3 hybrid_prefix=0 idx11=3 idx22=0 raise=0 hook_failed=0 attach_failed=0 lines=42
+fm_census fm2=714 seam=714 clean=714 concurrent_writer=0 nz=714 nullblk=0 fm3=22 clean3=22 nz3=22 nullblk3=0 fmcap=0 fmskip=0 fmroute=0
+fmreg_census tot=2 ok=2 fail=0
+unreg_census shadow_fallback=0 readback_gap=0
+p1_acc=276 p1_dr=504 p1_rate=0.5476 p1_win=112 | p2_acc=386 p2_dr=393 p2_rate=0.9822 p2_win=74 | ratio=1.7936 | class=RECOVERED
+r423_hypotheses: slot_plan=FIXED (the scheduler-role walk through the handoff in the EngineCore -- fa_gidx=5, the REAL full-attention table, the selector the slot formula reads -- + ZERO null-block labels across 714 store + 22 load transfers; a per-event table identity is not observable at the label level -- the outcome verdicts are the cross-read) | mtp_acceptance=RECOVERED (the loaded pass restored the draft acceptance -- the r420 0-of-1536 collapse did not reproduce on this leg; consistent with the wrong-slot-plan cause, ONE leg) | identity_contract=OPEN (the contract broke or fired partially -- with the slot plan FIXED the r409b consumer set re-opens on real evidence; read the churn_class line) | fm2_postread=clean_714_concurrent_writer_0_of_714
+r43_presence_c kvfmt=2 strided=2 form=2 xfer=2
+fm_captures=741
+cellC_record: fm2=714clean+0concurrent/714 fm3=22/22 nullblk2=0 nullblk3=0 fmwrap=3 loads_c=2 churn_cum_c=402566 (the seam-fidelity cross-check record)
+oom_lines=0
+kernel_fault_lines=0

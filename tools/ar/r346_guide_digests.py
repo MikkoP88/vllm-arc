@@ -364,6 +364,7 @@ FROZEN_BLOCKS = {
         ('prose', '**P7.7 r420 — THE LIVE CELL-C REGISTERED-READBAC', '22c651fb45c3e8fd3ba91b4987606153aadec560b4299a10343d762aa756e0e8', 2),
         ('prose', '**P7.7 r422 — THE p74t R421-FIX CANDIDATE IMAGE ', 'dd4ba5d0834f4737ed33ddf032f5591f59ed21e9ab86e5aa1988795119431994', 2),
         ('prose', 'Prefill: the in-scope ledger was CLOSED at P6.4x', 'a3999e19e086e0fc021b168958a64e5dc65cd84c90faa2538ec459adaf2921c0', 47),
+        ('prose', '**P7.7 r423 — THE LIVE CELL-C RE-LEG ON p74t WIT', 'f71a2174fd4efde80cee842ed8ea58d79e2416abc3a1477b865714b3feff481b', 2),
     ],
     'docs/TESTING-arc.md': [
         ('table', '| Component | Specification |', '6076dc3df04c977ae961bf327486823b75f8bf976cea42e61745270b1a0ed056', 7),
