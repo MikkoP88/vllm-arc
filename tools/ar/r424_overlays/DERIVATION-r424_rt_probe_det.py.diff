@@ -1,0 +1,214 @@
+--- tools/ar/r420_overlays/r420_probe_det.py
++++ tools/ar/r424_overlays/r424_rt_probe_det.py
+@@ -524,6 +524,8 @@
+                     f"nz={nz} blk={span} fails={fails}",
+                     flush=True,
+                 )
++                _rt_capture(key_value, slot_mapping, h2d, frozen,
++                            int(block_size), int(skip_prefix_n_tokens))
+         else:
+             print(f"[fmroute] passthrough fmt={fmt}", flush=True)
+     except Exception as e:  # noqa: BLE001
+@@ -649,3 +651,202 @@
+ 
+ _fm_install_probe()
+ 
++# ---- THE r424 CONTENT ROUND-TRIP REGISTRY (appended by the r424
++# generator; the detector bytes + the r420 capture block above are the
++# r420 vehicle, byte-identical) ----
++# Every r420 readback proves a SEAM against its OWN sides: the stored
++# bundle against the frozen pool rows, the written pool rows against the
++# source bundle. This block closes the two ends of the EXTERNAL STORE by
++# CONTENT: at every store it hashes each token row of the frozen
++# pre-transfer snapshot (what the store was GIVEN); at every load it
++# hashes each row the transfer handed back (what the store RETURNED).
++# A HIT = a row this process handed the store; a MISS = a row it never
++# stored (zero_miss = all-zero missed rows: unwritten memory); off_miss =
++# NON-ZERO hit rows stored at ANOTHER intra-block offset (a token always
++# sits at position % block_size, so a faithful restore is offset-true).
++# The all-zero rows are counted on BOTH sides (store zero= / load zhit=):
++# a zero row carries no position and its identity is vacuous -- the
++# identity gate's non-vacuity term is hits - zhit >= 1. THE LINEAGE: a
++# hit is the PROBE's own row only if one of the probe's OWN pass-1 store
++# events CARRIED it. The runner ARMS this registry around pass 1 (the
++# file _RT_P1_FLAG: created before pass 1, removed after): every store
++# that sees it prints p1=1 and joins its rows to _RT_P1, and every load
++# line counts the hits an armed store carried (p1n). First-store indices
++# (src0 / smin..smax) are a RECORD, never the lineage: a
++# request-independent row keeps its older first store while the probe's
++# own store carried it (a row ANOTHER request stored through this SAME
++# worker also hits, at the same intra-block offset). SCOPE: the armed
++# TWO_HS attention-tier rows ONLY -- the idx + mamba tiers ride other
++# routes; a green registry NARROWS the hunt, never clears them. One
++# registry per TP worker (pid= + dev= tags on every line). Capture only:
++# the worst case is an RT-FAIL line.
++import itertools  # noqa: E402
++import os  # noqa: E402
++
++_RT_SI = itertools.count()  # the store-event index (per worker)
++_RT_LI = itertools.count()  # the load-event index (per worker)
++_RT_ROWS = {}  # row-content md5 -> (first store index, block, offset)
++_RT_P1 = set()  # row-content md5s an ARMED store handed over (the probe's window)
++_RT_P1_FLAG = "/root/rt_p1.on"  # the runner's arm signal (created before pass 1, removed after)
++_RT_PID = os.getpid()
++
++
++def _rt_slots(slot_mapping, kv_device, skip):
++    """The fm mask: the valid slots (>= 0) minus the skip prefix -> the
++    cpu slot list + the device mask (the fm verify's own construction)."""
++    slots_kv = slot_mapping.to(dtype=torch.long).to(kv_device)
++    valid = slots_kv >= 0
++    if int(skip) > 0:
++        valid[:int(skip)] = False
++    return slots_kv[valid].to("cpu").tolist(), valid
++
++
++def _rt_row_digest(parts):
++    """md5 over ONE token row: its per-layer K/V byte slices, layer order."""
++    return hashlib.md5(b"".join(parts)).digest()
++
++
++def _rt_row_bytes(raws, n):
++    """Per-layer bytes per row (len // rows), refusing a ragged layer."""
++    rbs = [len(raw) // n for raw in raws]
++    for raw, rb in zip(raws, rbs, strict=True):
++        if rb * n != len(raw):
++            raise ValueError(f"row size mismatch n={n} "
++                             f"lens={[len(r) for r in raws]}")
++    return rbs
++
++
++def _rt_desc(item):
++    return -item[1]
++
++
++def _rt_row_parts(raws, rbs, j):
++    return [raw[j * rb:(j + 1) * rb]
++            for raw, rb in zip(raws, rbs, strict=True)]
++
++
++def _rt_is_zero(parts):
++    return all(not part.strip(b"\x00") for part in parts)
++
++
++def _rt_index_rows(frozen, slots_cpu, block_size, si, armed=False):
++    """The STORE pure core: index every frozen row -> (the row count,
++    the all-zero row count: a zero row is a row the store was GIVEN
++    empty -- unwritten pool memory, the arm state). The FIRST store of a
++    content keeps its lineage (a re-store never overwrites: src0 always
++    names the first time the row was handed over). An ARMED store (the
++    runner's pass-1 window open) adds EVERY row it carries to _RT_P1 --
++    the set the load side counts (p1n): a hit is the probe's own row
++    iff an armed store carried it."""
++    n = len(slots_cpu)
++    if n == 0:
++        return 0, 0, armed
++    rbs = _rt_row_bytes(frozen, n)
++    bs = int(block_size)
++    zero = 0
++    for j in range(n):
++        parts = _rt_row_parts(frozen, rbs, j)
++        if _rt_is_zero(parts):
++            zero += 1
++        dg = _rt_row_digest(parts)
++        if dg not in _RT_ROWS:
++            _RT_ROWS[dg] = (si, slots_cpu[j] // bs, slots_cpu[j] % bs)
++        if armed:
++            _RT_P1.add(dg)
++    return n, zero, armed
++
++
++def _rt_lookup_rows(raws, n, slots_cpu, block_size):
++    """The LOAD pure core -> (hits, misses, zero_miss, distinct_miss,
++    off_miss, srcn, sbhit, src0, srctop, zhit, smin, smax, p1n). An
++    all-zero row carries no position information (zeros stored anywhere
++    hit zeros loaded anywhere), so it never counts as an offset miss:
++    every all-zero HIT is counted in zhit instead -- the identity's
++    VACUITY term (the non-vacuity law is hits - zhit >= 1: at least one
++    NON-ZERO row identified). smin/smax = the smallest/largest first-
++    store index among the hit rows (-1 when nothing hits): a RECORD
++    term. p1n = the hits an ARMED store carried -- THE LINEAGE (the
++    runner's gate holds p1n == hits)."""
++    rbs = _rt_row_bytes(raws, n)
++    hits = zero = off = sbhit = zhit = p1n = 0
++    smin = smax = -1
++    missed = set()
++    hist = {}
++    src0 = (-1, -1)
++    for j in range(n):
++        parts = _rt_row_parts(raws, rbs, j)
++        dg = _rt_row_digest(parts)
++        got = _RT_ROWS.get(dg)
++        if got is None:
++            missed.add(dg)
++            if _rt_is_zero(parts):
++                zero += 1
++            continue
++        hits += 1
++        if dg in _RT_P1:
++            p1n += 1
++        zrow = _rt_is_zero(parts)
++        if zrow:
++            zhit += 1
++        hist[got[:2]] = hist.get(got[:2], 0) + 1
++        if src0 == (-1, -1):
++            src0 = got
++        if smin < 0 or got[0] < smin:
++            smin = got[0]
++        if got[0] > smax:
++            smax = got[0]
++        if slots_cpu is not None:
++            if got[1] == slots_cpu[j] // int(block_size):
++                sbhit += 1
++            if not zrow and got[2] != slots_cpu[j] % int(block_size):
++                off += 1
++    top = sorted(hist.items(), key=_rt_desc)[:3]
++    srctop = "+".join(f"{k[0]}.{k[1]}x{v}" for k, v in top)
++    return (hits, n - hits, zero, len(missed), off, len(hist), sbhit, src0,
++            srctop, zhit, smin, smax, p1n)
++
++
++def _rt_capture(key_value, slot_mapping, h2d, frozen, block_size,
++                skip_prefix_n_tokens):
++    """The rt seat: called INSIDE the fm print arm, after the fm readback
++    (the transfer is complete; on H2D the slab holds the loaded rows).
++    Adds capture only; its own exception is its own line class."""
++    try:
++        kv_device = key_value.device
++        slots_cpu, valid = _rt_slots(slot_mapping, kv_device,
++                                     skip_prefix_n_tokens)
++        n = len(slots_cpu)
++        if n == 0:
++            print("[r424rt] skip empty", flush=True)
++            return
++        bs = int(block_size)
++        lo = min(slots_cpu) // bs
++        hi = max(slots_cpu) // bs
++        if h2d:
++            raws = [_fm_raw(key_value[:, lid, valid, :].transpose(0, 1))
++                    for lid in range(int(key_value.size(1)))]
++            (hits, misses, zero, muniq, off, srcn, sbhit, src0, src,
++             zhit, smin, smax, p1n) = _rt_lookup_rows(raws, n, slots_cpu, bs)
++            li = next(_RT_LI)
++            print(f"[r424rt] load li={li} rows={n} hit={hits} "
++                  f"miss={misses} mzero={zero} muniq={muniq} "
++                  f"off_miss={off} zhit={zhit} p1n={p1n} srcn={srcn} "
++                  f"sbhit={sbhit} smin={smin} smax={smax} "
++                  f"blk={lo}-{hi} src0={src0[0]} srcblk={src0[1]} "
++                  f"src={src} dev={kv_device} pid={_RT_PID}", flush=True)
++        else:
++            if not frozen or any(not fz for fz in frozen):
++                print("[r424rt] store skip (no frozen snapshot: the "
++                      "freeze returned None or a non-tensor view)",
++                      flush=True)
++                return
++            si = next(_RT_SI)
++            armed = os.path.exists(_RT_P1_FLAG)
++            rows, zero, armed = _rt_index_rows(frozen, slots_cpu, bs, si,
++                                               armed)
++            print(f"[r424rt] store si={si} rows={rows} "
++                  f"blk={lo}-{hi} zero={zero} p1={int(armed)} "
++                  f"dev={kv_device} pid={_RT_PID}", flush=True)
++    except Exception as e:  # noqa: BLE001
++        print(f"[r424rt] RT-FAIL {e!r}", flush=True)
++
