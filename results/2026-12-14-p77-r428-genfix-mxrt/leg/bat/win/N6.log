@@ -1,0 +1,156 @@
+(APIServer pid=13) INFO 12-14 13:52:14 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 21.0%
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=552 start=0 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=552 start=0 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=553 start=1152 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=553 start=1152 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=554 start=2304 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=555 start=3456 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=554 start=2304 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=556 start=4608 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=555 start=3456 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=557 start=5760 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=556 start=4608 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=558 start=6912 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-14 13:52:21,465] LMCache INFO:[0m [req_id=unspecified] Stored 8064 out of total 8064 tokens. size: 0.0026 GB, cost 36.3222 ms, throughput: 0.0728 GB/s; offload_time: 36.1742 ms, put_time: 0.0787 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=557 start=5760 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=558 start=6912 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-14 13:52:21,470] LMCache INFO:[0m [req_id=unspecified] Stored 8064 out of total 8064 tokens. size: 0.0026 GB, cost 41.2854 ms, throughput: 0.0640 GB/s; offload_time: 41.1110 ms, put_time: 0.0979 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=87-87of301 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=552 rows=1152 blk=87-87 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=87-87of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=552 rows=1152 blk=87-87 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=137-137of301 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=553 rows=1152 blk=137-137 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=137-137of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=553 rows=1152 blk=137-137 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=131-131of301 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=554 rows=1152 blk=131-131 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=131-131of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=554 rows=1152 blk=131-131 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=116-116of301 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=555 rows=1152 blk=116-116 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=116-116of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=555 rows=1152 blk=116-116 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=86-86of301 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=556 rows=1152 blk=86-86 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=86-86of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=556 rows=1152 blk=86-86 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=179-179of301 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=557 rows=1152 blk=179-179 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=179-179of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=557 rows=1152 blk=179-179 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=164-164of301 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=558 rows=1152 blk=164-164 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-14 13:52:24,935] LMCache INFO:[0m [req_id=unspecified] Stored 8064 out of total 8064 tokens. size: 0.0423 GB, cost 3469.0868 ms, throughput: 0.0122 GB/s; offload_time: 3468.9707 ms, put_time: 0.0770 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=164-164of301 fails=[]
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=559 start=8064 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=560 start=9216 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r424rt] store si=558 rows=1152 blk=164-164 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-14 13:52:24,965] LMCache INFO:[0m [req_id=unspecified] Stored 8064 out of total 8064 tokens. size: 0.0423 GB, cost 3494.2669 ms, throughput: 0.0121 GB/s; offload_time: 3494.1370 ms, put_time: 0.0819 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=559 start=8064 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=560 start=9216 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=561 start=10368 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=562 start=11520 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-14 13:52:24,984] LMCache INFO:[0m [req_id=unspecified] Stored 4608 out of total 4608 tokens. size: 0.0015 GB, cost 16.2639 ms, throughput: 0.0929 GB/s; offload_time: 16.1782 ms, put_time: 0.0508 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=561 start=10368 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=562 start=11520 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-14 13:52:24,990] LMCache INFO:[0m [req_id=unspecified] Stored 4608 out of total 4608 tokens. size: 0.0015 GB, cost 53.4950 ms, throughput: 0.0282 GB/s; offload_time: 53.4088 ms, put_time: 0.0529 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=134-134of301 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=134-134of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=559 rows=1152 blk=134-134 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=559 rows=1152 blk=134-134 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=136-136of301 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=136-136of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=560 rows=1152 blk=136-136 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=560 rows=1152 blk=136-136 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=197-197of301 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=197-197of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=561 rows=1152 blk=197-197 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=561 rows=1152 blk=197-197 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=188-188of301 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=188-188of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=562 rows=1152 blk=188-188 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-14 13:52:25,457] LMCache INFO:[0m [req_id=unspecified] Stored 4608 out of total 4608 tokens. size: 0.0242 GB, cost 472.8030 ms, throughput: 0.0511 GB/s; offload_time: 472.7085 ms, put_time: 0.0616 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [r424rt] store si=562 rows=1152 blk=188-188 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-14 13:52:25,463] LMCache INFO:[0m [req_id=unspecified] Stored 4608 out of total 4608 tokens. size: 0.0242 GB, cost 471.9929 ms, throughput: 0.0512 GB/s; offload_time: 471.9044 ms, put_time: 0.0558 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=563 start=12672 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-14 13:52:25,464] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 6.7450 ms, throughput: 0.0560 GB/s; offload_time: 6.6786 ms, put_time: 0.0309 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=563 start=12672 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-14 13:52:25,470] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 6.5535 ms, throughput: 0.0576 GB/s; offload_time: 6.4851 ms, put_time: 0.0301 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=220-220of301 fails=[]
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=220-220of301 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=563 rows=1152 blk=220-220 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [r424rt] store si=563 rows=1152 blk=220-220 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [32;20m[2026-12-14 13:52:25,681] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0060 GB, cost 210.5259 ms, throughput: 0.0287 GB/s; offload_time: 210.4663 ms, put_time: 0.0315 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [32;20m[2026-12-14 13:52:25,682] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0060 GB, cost 217.7124 ms, throughput: 0.0278 GB/s; offload_time: 217.6467 ms, put_time: 0.0363 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,892] LMCache WARNING:[0m Pin timeout detected for MemoryObj 45416448. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,892] LMCache WARNING:[0m Pin timeout detected for MemoryObj 51904512. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,893] LMCache WARNING:[0m Pin timeout detected for MemoryObj 58392576. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,893] LMCache WARNING:[0m Pin timeout detected for MemoryObj 64880640. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,893] LMCache WARNING:[0m Pin timeout detected for MemoryObj 71368704. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,893] LMCache WARNING:[0m Pin timeout detected for MemoryObj 77856768. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,893] LMCache WARNING:[0m Pin timeout detected for MemoryObj 84344832. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,893] LMCache WARNING:[0m Pin timeout detected for MemoryObj 90832896. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,894] LMCache WARNING:[0m Pin timeout detected for MemoryObj 97320960. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,894] LMCache WARNING:[0m Pin timeout detected for MemoryObj 103809024. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,894] LMCache WARNING:[0m Pin timeout detected for MemoryObj 110297088. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,894] LMCache WARNING:[0m Pin timeout detected for MemoryObj 116785152. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,894] LMCache WARNING:[0m Pin timeout detected for MemoryObj 34799616. Pin count: 11, Elapsed time: 313.90s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP0 pid=962) [33;20m[2026-12-14 13:52:27,895] LMCache WARNING:[0m Force unpinned 13 timeout objects in 13 pinned_objects within 300 seconds [3m(pin_monitor.py:151:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,005] LMCache WARNING:[0m Pin timeout detected for MemoryObj 45416448. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,005] LMCache WARNING:[0m Pin timeout detected for MemoryObj 51904512. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,005] LMCache WARNING:[0m Pin timeout detected for MemoryObj 58392576. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,005] LMCache WARNING:[0m Pin timeout detected for MemoryObj 64880640. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,006] LMCache WARNING:[0m Pin timeout detected for MemoryObj 71368704. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,006] LMCache WARNING:[0m Pin timeout detected for MemoryObj 77856768. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,006] LMCache WARNING:[0m Pin timeout detected for MemoryObj 84344832. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,006] LMCache WARNING:[0m Pin timeout detected for MemoryObj 90832896. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,006] LMCache WARNING:[0m Pin timeout detected for MemoryObj 97320960. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,007] LMCache WARNING:[0m Pin timeout detected for MemoryObj 103809024. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,007] LMCache WARNING:[0m Pin timeout detected for MemoryObj 110297088. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,007] LMCache WARNING:[0m Pin timeout detected for MemoryObj 116785152. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,007] LMCache WARNING:[0m Pin timeout detected for MemoryObj 34799616. Pin count: 11, Elapsed time: 314.01s. Forcing unpin to 0. [3m(pin_monitor.py:179:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [33;20m[2026-12-14 13:52:28,007] LMCache WARNING:[0m Force unpinned 13 timeout objects in 13 pinned_objects within 300 seconds [3m(pin_monitor.py:151:lmcache.v1.pin_monitor)[0m
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=564 start=13824 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=564 start=13824 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [32;20m[2026-12-14 13:52:28,831] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 2.8454 ms, throughput: 0.1327 GB/s; offload_time: 2.7801 ms, put_time: 0.0288 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [32;20m[2026-12-14 13:52:28,831] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 2.9865 ms, throughput: 0.1265 GB/s; offload_time: 2.9184 ms, put_time: 0.0305 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=151-151of301 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=151-151of301 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=564 rows=1152 blk=151-151 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=564 rows=1152 blk=151-151 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [32;20m[2026-12-14 13:52:29,042] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0060 GB, cost 210.7213 ms, throughput: 0.0287 GB/s; offload_time: 210.6571 ms, put_time: 0.0335 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [32;20m[2026-12-14 13:52:29,044] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0060 GB, cost 212.4977 ms, throughput: 0.0284 GB/s; offload_time: 212.4187 ms, put_time: 0.0439 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) INFO 12-14 13:52:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11264 p50=0.49ms p90=0.63ms max=2.82ms fallbacks=417 {'zero-spec': 414, 'mixed': 3}
+(Worker_TP0 pid=962) INFO 12-14 13:52:30 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11264 p50=0.50ms p90=0.65ms max=2.89ms fallbacks=417 {'zero-spec': 414, 'mixed': 3}
+(APIServer pid=13) INFO 12-14 13:52:34 [loggers.py:315] Engine 000: Avg prompt throughput: 1493.1 tokens/s, Avg generation throughput: 16.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.3%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 12-14 13:52:34 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.40, Accepted throughput: 3.27 tokens/s, Drafted throughput: 7.00 tokens/s, Accepted: 98 tokens, Drafted: 210 tokens, Per-position acceptance rate: 0.786, 0.443, 0.171, Avg Draft acceptance rate: 46.7%
+(Worker_TP1 pid=1068) WARNING 12-14 13:52:37 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=3400 mods=1 fast=134 fallback=224 over=116 host=108.7 ms/step rows/step=64 failed=''
+(Worker_TP0 pid=962) WARNING 12-14 13:52:37 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=3400 mods=1 fast=134 fallback=224 over=116 host=108.6 ms/step rows/step=64 failed=''
+(Worker_TP1 pid=1068) INFO 12-14 13:52:41 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11520 p50=0.49ms p90=0.63ms max=2.82ms fallbacks=417 {'zero-spec': 414, 'mixed': 3}
+(Worker_TP0 pid=962) INFO 12-14 13:52:41 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11520 p50=0.50ms p90=0.65ms max=2.89ms fallbacks=417 {'zero-spec': 414, 'mixed': 3}
+(APIServer pid=13) INFO 12-14 13:52:44 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.3%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 12-14 13:52:44 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.73, Accepted throughput: 13.80 tokens/s, Drafted throughput: 24.00 tokens/s, Accepted: 138 tokens, Drafted: 240 tokens, Per-position acceptance rate: 1.000, 0.588, 0.138, Avg Draft acceptance rate: 57.5%
+(Worker_TP1 pid=1068) INFO 12-14 13:52:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11776 p50=0.49ms p90=0.62ms max=0.69ms fallbacks=417 {'zero-spec': 414, 'mixed': 3}
+(Worker_TP0 pid=962) INFO 12-14 13:52:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=11776 p50=0.50ms p90=0.65ms max=0.88ms fallbacks=417 {'zero-spec': 414, 'mixed': 3}
+(APIServer pid=13) INFO 12-14 13:52:54 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.3%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 12-14 13:52:54 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.75, Accepted throughput: 14.00 tokens/s, Drafted throughput: 24.00 tokens/s, Accepted: 140 tokens, Drafted: 240 tokens, Per-position acceptance rate: 1.000, 0.600, 0.150, Avg Draft acceptance rate: 58.3%
+(Worker_TP1 pid=1068) WARNING 12-14 13:53:02 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=3600 mods=1 fast=134 fallback=224 over=116 host=109.0 ms/step rows/step=56 failed=''
+(Worker_TP0 pid=962) WARNING 12-14 13:53:02 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=3600 mods=1 fast=134 fallback=224 over=116 host=109.0 ms/step rows/step=56 failed=''
+(Worker_TP1 pid=1068) INFO 12-14 13:53:02 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12032 p50=0.49ms p90=0.62ms max=0.70ms fallbacks=417 {'zero-spec': 414, 'mixed': 3}
+(Worker_TP0 pid=962) INFO 12-14 13:53:02 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12032 p50=0.50ms p90=0.65ms max=0.72ms fallbacks=417 {'zero-spec': 414, 'mixed': 3}
+(APIServer pid=13) INFO 12-14 13:53:04 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 22.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.3%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 12-14 13:53:04 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.81, Accepted throughput: 14.50 tokens/s, Drafted throughput: 24.00 tokens/s, Accepted: 145 tokens, Drafted: 240 tokens, Per-position acceptance rate: 1.000, 0.600, 0.212, Avg Draft acceptance rate: 60.4%
+(APIServer pid=13) INFO:     127.0.0.1:33848 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     <rig-addr2>:42518 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     <rig-addr2>:42546 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     <rig-addr2>:42508 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     <rig-addr2>:42514 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     <rig-addr2>:42534 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     <rig-addr2>:42522 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO:     <rig-addr2>:42554 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 12-14 13:53:14 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 12-14 13:53:14 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.78, Accepted throughput: 12.30 tokens/s, Drafted throughput: 20.70 tokens/s, Accepted: 123 tokens, Drafted: 207 tokens, Per-position acceptance rate: 1.000, 0.580, 0.203, Avg Draft acceptance rate: 59.4%
+(Worker_TP1 pid=1068) INFO 12-14 13:53:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12288 p50=0.49ms p90=0.62ms max=0.83ms fallbacks=420 {'zero-spec': 417, 'mixed': 3}
+(Worker_TP0 pid=962) INFO 12-14 13:53:18 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=12288 p50=0.50ms p90=0.65ms max=0.73ms fallbacks=420 {'zero-spec': 417, 'mixed': 3}
+(APIServer pid=13) INFO:     127.0.0.1:58176 - "POST /v1/completions HTTP/1.1" 200 OK
