@@ -99,6 +99,261 @@ ARC_LMC_MX_INTEROP = "packed-row/r249"
 # and tools/ar/r421_schedproof_p74s.py.
 _ARC_WORKER_CONFIG_ATTR = "arc_worker_kv_cache_config"
 
+# arc r429 (P7.7, 2026-12-14): the engine KV-dtype identity tag.
+#
+# THE GAP (the F1 finding): a CacheEngineKey is (model_name, world_size,
+# worker_id, chunk_hash, kv_dtype, tags) and the fork's KV lanes COLLAPSE
+# on the dtype axis -- fp8_e4m3 / fp8_e5m2 resolve to torch.uint8 on this
+# wheel (vllm/utils/torch_utils.py STR_DTYPE_TO_TORCH_DTYPE), the MX
+# (mxfp4 / mxfp8 / mxk8v4) and turboquant_* lanes register torch.uint8 by
+# construction (_init_lmcache_engine's packed-row branch), and the
+# compressed idx + mamba engines are byte-opaque uint8. Two lanes of ONE
+# model therefore share ONE key space: wherever stored bytes outlive a
+# boot (a persistent or shared storage backend) a lane reads another
+# lane's objects as its own -- mxfp4 slots read as fp8 rows, a bf16 idx
+# row read as fp8 -- SILENTLY, because every transfer is byte-true and
+# every hash matches. Nothing in a request's `lmcache.*` tags describes
+# the engine (those tags are caller-scoped).
+#
+# THE FIX follows upstream LMCache 8452df01 "[Bugfix][MP] Carry the engine
+# KV dtype in the request tags (#6701)" (lmcache/v1/common/engine_dtype.py:
+# "The server cannot derive it from a registration, so each integration
+# reports the dtype it actually writes through the request tags"): every
+# key this engine builds carries lmcache.tag.kv_dtype=<signature>. The
+# signature names the lane's STORED-BYTE IDENTITY, composed in BOTH roles
+# from the SAME sources -- the launch config + the walk of the same worker
+# KVCacheConfig (the r421 handoff) -- so the scheduler's lookup keys and
+# the worker's store/retrieve keys are one string by construction:
+#   v1,kv-<cache_dtype>,dt-<model dtype>,attn-L<layers>G<groups>T<spec dtype>
+#     ,idx-L<layers>T<spec dtype>
+#     ,mam-D<state dtypes>M<cache mode>P<page bytes>x<tokens per page>
+# (an absent class prints its bare name: attn- / idx- / mam-). The engine
+# value WINS over a caller-supplied lmcache.tag.kv_dtype (a request can
+# never store under a dtype the engine does not write; warned once per
+# process); every other lmcache.* key passes untouched.
+#
+# THE SEATS: extract_request_configs() is the single funnel behind all
+# three scheduler-side composition sites (RequestTracker.from_new_request,
+# the sync lookup, the async-load tracker) -> the attn / idx / extra
+# engines' store, retrieve and lookup. The mamba tier names its configs
+# explicitly at FIVE seats that must stay ONE key space: the lagged store
+# carried the request's configs while the two boundary-registry stores,
+# the seed retrieve and the scheduler's joint lookup passed None -- equal
+# keys only while no request carried a tag. All five now take the
+# engine-identity dict ALONE (the donor's prefix-property law: boundary
+# states are shared across requests; caller tags scope the attention tier).
+#
+# DEGRADE LAW: a compose failure never kills a certified boot -- the tag
+# drops (signature None: every lane keeps the pre-r429 key space
+# byte-exactly) and one WARNING "[kvtag] compose_error=" names it; the
+# leg's R429_TAG_BOOT gate reads the missing tag as RED.
+# VLLM_ARC_LMC_KVTAG=0 is the falsification switch (the r30 A/B pattern):
+# the pre-r429 key space, recorded as sig=none.
+_ARC_KV_DTYPE_TAG = "lmcache.tag.kv_dtype"
+_ARC_KV_TAG_STATE: dict[str, Any] = {
+    # the composed signature; None = no tag this boot (degrade / switch off)
+    "sig": None,
+    # why there is no signature ("" when the tag is live)
+    "error": "",
+    # the caller-override warning fires once per process
+    "warned": False,
+    # the compose inputs, echoed by the [kvtag] boot lines
+    "facts": {},
+}
+
+
+def _arc_kv_tag_code(dtype: Any) -> str:
+    """Short stable code for a torch dtype / dtype name / engine string
+    (upstream's kv_dtype_tag_code form: unknown strings kept verbatim so
+    two modes can never collide; None -> "-").
+    """
+    if dtype is None:
+        return "-"
+    return str(dtype).removeprefix("torch.")
+
+
+def _arc_kv_storage_dtype(cache_dtype: Any, model_dtype: Any) -> torch.dtype:
+    """The dtype the engines REGISTER for a lane: the packed-row storage
+    dtype uint8 for the turboquant_* / MX (mxfp4 / mxfp8 / mxk8v4) names,
+    vLLM's own resolver otherwise -- the same branch order as
+    _init_lmcache_engine.
+
+    arc r429 F7: get_kv_cache_torch_dtype RAISES on the MX names ("Invalid
+    kv cache dtype: mxfp4"), and the scheduler-role metadata below called
+    it unguarded while lmc_mx_boot_gate admits MX + LMCache -- every MX
+    lane with LMCache on died at boot in the scheduler role, though the
+    worker-side engine builder takes the packed branch.
+    """
+    if isinstance(cache_dtype, str) and (
+        cache_dtype.startswith("turboquant_")
+        or cache_dtype in ("mxfp4", "mxfp8", "mxk8v4")
+    ):
+        return torch.uint8
+    return get_kv_cache_torch_dtype(cache_dtype, model_dtype)
+
+
+def _arc_kv_signature(
+    cache_dtype: Any,
+    model_dtype: Any,
+    attn_groups: list,
+    idx_layers: int,
+    idx_geom: tuple | None,
+    mamba_page_bytes: int | None,
+    mamba_tpp: int | None,
+    mamba_dtypes: list | None = None,
+    mamba_cache_mode: Any = None,
+) -> str:
+    """Compose the lane's stored-byte identity (see the r429 block)."""
+    parts = [
+        "v1",
+        "kv-" + _arc_kv_tag_code(cache_dtype),
+        "dt-" + _arc_kv_tag_code(model_dtype),
+    ]
+    if attn_groups:
+        # The primary group's layer count rides the tag: MTP on/off changes
+        # the per-object layer count (the draft attention layers join the
+        # group) while model_name, chunk hashes and kv_dtype all agree.
+        dts: list[str] = []
+        for _g in attn_groups:
+            _c = _arc_kv_tag_code(_g.get("dtype"))
+            if _c not in dts:
+                dts.append(_c)
+        parts.append(
+            f"attn-L{len(attn_groups[0].get('layer_names') or ())}"
+            f"G{len(attn_groups)}T{'+'.join(dts)}"
+        )
+    else:
+        parts.append("attn-")
+    # The idx tier's lane: ARC_INDEXER_KV_DTYPE (fp8 vs the bf16 default)
+    # IS the spec dtype the walk captured (indexer_qsa.py builds the
+    # compressed cache spec with it) -- half the row bytes under fp8.
+    if idx_geom is not None and idx_layers > 0:
+        parts.append(f"idx-L{int(idx_layers)}T{_arc_kv_tag_code(idx_geom[3])}")
+    else:
+        parts.append("idx-")
+    if mamba_page_bytes and mamba_tpp:
+        # The state tensors' OWN dtypes + the cache mode ride the tag:
+        # MambaSpec.page_size_bytes is the padded fp16 CONSTANT regardless
+        # of mamba_ssm_cache_dtype (the v136b / r402 register-time finding),
+        # so the page geometry alone cannot tell two state dtypes apart.
+        parts.append(
+            f"mam-D{'+'.join(mamba_dtypes or ()) or '-'}"
+            f"M{mamba_cache_mode or '-'}"
+            f"P{int(mamba_page_bytes)}x{int(mamba_tpp)}"
+        )
+    else:
+        parts.append("mam-")
+    sig = ",".join(str(p) for p in parts)
+    # CacheEngineKey reserves "@" (its to_string field separator) and "%"
+    # (the tag key/value separator in to_string / to_dict / from_string).
+    return sig.replace("@", "_at_").replace("%", "_pc_")
+
+
+def _arc_kv_tag_compose(
+    vllm_config: "VllmConfig",
+    attn_groups: list,
+    idx_layers: int,
+    idx_geom: tuple | None,
+    mamba_page_bytes: int | None,
+    mamba_tpp: int | None,
+    mamba_dtypes: list | None = None,
+    mamba_cache_mode: Any = None,
+) -> str | None:
+    """Compose the signature from the launch config + this role's walk and
+    publish it to the module state (extract_request_configs is a module
+    function). Returns None whenever the tag is off; never raises.
+    """
+    cache_dtype = getattr(getattr(vllm_config, "cache_config", None), "cache_dtype", None)
+    model_dtype = getattr(getattr(vllm_config, "model_config", None), "dtype", None)
+    _ARC_KV_TAG_STATE["facts"] = {
+        "cache_dtype": _arc_kv_tag_code(cache_dtype),
+        "model_dtype": _arc_kv_tag_code(model_dtype),
+        "attn_groups": len(attn_groups or ()),
+        "idx_layers": int(idx_layers or 0),
+        "mamba": 1 if (mamba_page_bytes and mamba_tpp) else 0,
+    }
+    if os.environ.get("VLLM_ARC_LMC_KVTAG", "1") == "0":
+        _ARC_KV_TAG_STATE["sig"] = None
+        _ARC_KV_TAG_STATE["error"] = "disabled"
+        return None
+    try:
+        sig = _arc_kv_signature(
+            cache_dtype,
+            model_dtype,
+            attn_groups or [],
+            int(idx_layers or 0),
+            idx_geom,
+            mamba_page_bytes,
+            mamba_tpp,
+            list(mamba_dtypes or []),
+            mamba_cache_mode,
+        )
+        if (
+            not isinstance(sig, str)
+            or not sig.startswith("v1,kv-")
+            or "@" in sig
+            or "%" in sig
+        ):
+            raise ValueError(f"malformed signature {sig!r}")
+    except Exception as e:  # the degrade law
+        _ARC_KV_TAG_STATE["sig"] = None
+        _ARC_KV_TAG_STATE["error"] = f"{type(e).__name__}: {e}"
+        logger.warning(
+            "[kvtag] compose_error=%s (the engine KV-dtype tag is OFF "
+            "this boot; lanes keep the pre-r429 key space)",
+            _ARC_KV_TAG_STATE["error"],
+        )
+        return None
+    _ARC_KV_TAG_STATE["sig"] = sig
+    _ARC_KV_TAG_STATE["error"] = ""
+    return sig
+
+
+def _arc_kv_tag_apply(request_configs: dict | None) -> dict | None:
+    """Return request_configs carrying the engine tag (engine wins)."""
+    sig = _ARC_KV_TAG_STATE["sig"]
+    if sig is None:
+        return request_configs  # degrade: the pre-r429 funnel, untouched
+    if request_configs is None:
+        return {_ARC_KV_DTYPE_TAG: sig}
+    configured = request_configs.get(_ARC_KV_DTYPE_TAG)
+    if configured is not None and configured != sig and not _ARC_KV_TAG_STATE["warned"]:
+        _ARC_KV_TAG_STATE["warned"] = True
+        logger.warning(
+            "arc r429: a request sets %s=%r; overriding it with the engine "
+            "KV dtype signature %r (the engine value always wins -- "
+            "upstream LMCache #6701)",
+            _ARC_KV_DTYPE_TAG,
+            configured,
+            sig,
+        )
+    request_configs[_ARC_KV_DTYPE_TAG] = sig
+    return request_configs
+
+
+def _arc_kv_tag_only(request_configs: dict | None = None) -> dict | None:
+    """The mamba tier's configs: the engine identity ALONE (caller tags
+    excluded -- the donor's prefix-property law). Degrade: the given
+    configs come back untouched (the seat's pre-r429 value).
+    """
+    sig = _ARC_KV_TAG_STATE["sig"]
+    if sig is None:
+        return request_configs
+    return {_ARC_KV_DTYPE_TAG: sig}
+
+
+def _arc_mamba_note(conn: Any, spec: Any) -> None:
+    """arc r429: record a walked MambaSpec's state-tensor dtypes + its cache
+    mode for the identity tag (called from BOTH walk arms; the order of
+    first appearance is the walk's own, identical in both roles).
+    """
+    for _d in getattr(spec, "dtypes", ()) or ():
+        _c = _arc_kv_tag_code(_d)
+        if _c not in conn._mamba_dtypes:
+            conn._mamba_dtypes.append(_c)
+    if conn._mamba_cache_mode is None:
+        conn._mamba_cache_mode = getattr(spec, "mamba_cache_mode", None)
+
 
 @dataclass
 class LoadSpec:
@@ -140,14 +395,18 @@ def extract_request_configs(sampling_params: SamplingParams) -> dict | None:
     ):
         kv_transfer_params = sampling_params.extra_args.get("kv_transfer_params")
         if kv_transfer_params is None:
-            return None
+            # arc r429: the early return is a composition seat too.
+            return _arc_kv_tag_apply(None)
         assert isinstance(kv_transfer_params, dict)
         for k, v in kv_transfer_params.items():
             if k.startswith("lmcache."):
                 if request_configs is None:
                     request_configs = {}
                 request_configs[k] = v
-    return request_configs
+    # arc r429: the engine KV-dtype identity tag rides EVERY request's keys
+    # -- applied here, at the single funnel all three scheduler-side
+    # composition seats call (the r429 block above).
+    return _arc_kv_tag_apply(request_configs)
 
 
 @dataclass
@@ -220,7 +479,9 @@ class RequestTracker:
         if new_request.sampling_params:
             request_configs = extract_request_configs(new_request.sampling_params)
         else:
-            request_configs = None
+            # arc r429: a seat without sampling params composes the same
+            # key space as every other seat (the engine tag alone).
+            request_configs = _arc_kv_tag_apply(None)
 
         mm_hashes, mm_positions = extract_mm_features(new_request, modify=True)
 
@@ -1867,6 +2128,10 @@ class LMCacheConnectorV1Impl:
         self._idx_geom: tuple | None = None
         self._mamba_page_size_bytes: int | None = None
         self._mamba_tokens_per_page: int | None = None
+        # arc r429: the walked MambaSpecs' state dtypes + cache mode (the
+        # identity tag's mamba axis -- see _arc_mamba_note).
+        self._mamba_dtypes: list[str] = []
+        self._mamba_cache_mode: str | None = None
         self._mamba_group_ids: list[int] = []
         # arc r398: the per-GROUP mamba layer lists (walk order) and the
         # SPEC's padded page bytes captured at classification time -- the
@@ -1966,6 +2231,7 @@ class LMCacheConnectorV1Impl:
                                 layer_spec.page_size_bytes
                             )
                             self._mamba_tokens_per_page = layer_spec.block_size
+                            _arc_mamba_note(self, layer_spec)
                             mamba_names.append(layer_name)
                             group_mamba_names.append(layer_name)
                             group_mamba = True
@@ -2067,6 +2333,7 @@ class LMCacheConnectorV1Impl:
                     self._mamba_page_size_bytes = spec.page_size_bytes
                     self._mamba_page_size_padded = spec.page_size_bytes
                     self._mamba_tokens_per_page = spec.block_size
+                    _arc_mamba_note(self, spec)
                 elif (
                     isinstance(spec, MLAAttentionSpec)
                     and getattr(spec, "tokens_per_state", 1) > 1
@@ -2301,6 +2568,34 @@ class LMCacheConnectorV1Impl:
                     len(idx_names),
                 )
 
+        # arc r429: compose the engine identity tag in BOTH roles from the
+        # launch config + this role's walk of the SAME worker KVCacheConfig
+        # (the r421 handoff) -- the scheduler's lookup keys and the
+        # worker's store/retrieve keys are one string by construction.
+        self._arc_kv_tag = _arc_kv_tag_compose(
+            vllm_config,
+            attn_groups=self._attn_groups,
+            idx_layers=len(self._idx_layer_names),
+            idx_geom=self._idx_geom,
+            mamba_page_bytes=self._mamba_page_size_bytes,
+            mamba_tpp=self._mamba_tokens_per_page,
+            mamba_dtypes=self._mamba_dtypes,
+            mamba_cache_mode=self._mamba_cache_mode,
+        )
+        _kvtag_facts = _ARC_KV_TAG_STATE["facts"]
+        logger.info(
+            "[kvtag] role=%s sig=%s walk=%s cache_dtype=%s model_dtype=%s "
+            "attn_groups=%d idx_layers=%d mamba=%d",
+            "scheduler" if role == KVConnectorRole.SCHEDULER else "worker",
+            _ARC_KV_TAG_STATE["sig"] or "none",
+            (_arc_walk_source if _walk_needed else "none"),
+            _kvtag_facts.get("cache_dtype"),
+            _kvtag_facts.get("model_dtype"),
+            _kvtag_facts.get("attn_groups", 0),
+            _kvtag_facts.get("idx_layers", 0),
+            _kvtag_facts.get("mamba", 0),
+        )
+
         self.async_loading = config.enable_async_loading
         self.layerwise_retrievers: list[Generator[torch.Tensor | None, None, None]] = []
         self._stats_monitor = LMCStatsMonitor.GetOrCreate()
@@ -2311,7 +2606,12 @@ class LMCacheConnectorV1Impl:
             # consumed on this side but is filled in for consistency.
             model_config = vllm_config.model_config
             parallel_config = vllm_config.parallel_config
-            kv_dtype = get_kv_cache_torch_dtype(
+            # arc r429 (F7): the shared lane resolver -- the packed-row
+            # uint8 for the MX / turboquant_* names (vLLM's own resolver
+            # raises on them), vLLM's resolver otherwise. The worker-side
+            # engine builder already took the packed branch, so the
+            # scheduler metadata now names the dtype the engines register.
+            kv_dtype = _arc_kv_storage_dtype(
                 vllm_config.cache_config.cache_dtype, model_config.dtype
             )
             if self._attn_layer_names or self._mamba_group_idx is not None:
@@ -3524,6 +3824,97 @@ class LMCacheConnectorV1Impl:
                 f"registered ({len(self._attn_extra_kvcaches)}/"
                 f"{len(self._attn_extra_engines)})"
             )
+        # arc r429: the dtype-TRUE engine inventory -- a record line, never
+        # a boot killer (the leg's R429_TAG_TRUE gate reads it).
+        try:
+            self._arc_kvtag_true_line()
+        except Exception:
+            logger.exception("[kvtag-true] inventory failed (record only)")
+
+    def _arc_kvtag_true_line(self) -> None:
+        """arc r429: what the builder registry ACTUALLY registered, one line
+        per worker process -- per engine the metadata's kv_dtype, kv_shape
+        and chunk size, the metadata's per-token row bytes against the
+        registered pool view's, and the registered tensors' own dtype --
+        beside the signature this process composed. The row pair is the
+        r248 triage law (metadata row == view row or every transfer
+        misaddresses the pool) measured at the seat; dt_ok is the lane
+        resolver's claim (attention engines at _arc_kv_storage_dtype, the
+        byte-opaque idx / mamba engines at uint8).
+        """
+        instances = dict(getattr(LMCacheEngineBuilder, "_instances", None) or {})
+        if not instances:
+            return
+        metadatas = getattr(LMCacheEngineBuilder, "_metadatas", None) or {}
+        views: dict[str, list] = {"primary": list(self._attn_kvcaches)}
+        for _xi, (_xg, _xeng) in enumerate(self._attn_extra_engines):
+            if _xi < len(self._attn_extra_kvcaches):
+                views[f"attn{_xg['group_idx']}"] = list(self._attn_extra_kvcaches[_xi])
+        views["qsa_idx"] = list(self._idx_kvcaches)
+        views["mamba"] = list(self._mamba_kvcaches)
+        cache_dtype = getattr(
+            getattr(self._vllm_config, "cache_config", None), "cache_dtype", None
+        )
+        model_dtype = getattr(
+            getattr(self._vllm_config, "model_config", None), "dtype", None
+        )
+        want_attn = _arc_kv_storage_dtype(cache_dtype, model_dtype)
+        rows: list[str] = []
+        rows_eq = 1
+        dt_ok = 1
+        for name, eng in instances.items():
+            met = metadatas.get(name) or getattr(eng, "metadata", None)
+            if met is None:
+                continue
+            label = name[len(ENGINE_NAME) :] if name.startswith(ENGINE_NAME) else name
+            label = label.lstrip("-") or "primary"
+            dt = getattr(met, "kv_dtype", None)
+            shape = tuple(int(d) for d in getattr(met, "kv_shape", ()))
+            itemsize = int(getattr(dt, "itemsize", 0) or 0)
+            # The metadata's per-token row: every axis past the layer and
+            # block/chunk axes, the K/V "2" of axis 1 included.
+            meta_row = (shape[1] if len(shape) > 1 else 1) * itemsize
+            for d in shape[3:]:
+                meta_row *= d
+            view_row = -1
+            tdt = "-"
+            trow = -1
+            vs = views.get(label)
+            if vs:
+                t = vs[0]
+                t = t[0] if isinstance(t, (list, tuple)) else t
+                if isinstance(t, torch.Tensor):
+                    tdt = _arc_kv_tag_code(t.dtype)
+                    if t.dim() >= 3:
+                        # the (NB, N, 1, TWO, HS) pool view's per-token row
+                        view_row = int(t.element_size())
+                        for d in t.shape[2:]:
+                            view_row *= int(d)
+                    trow = int(t.shape[-1]) * int(t.element_size())
+            # The byte-opaque classes by NAME SUFFIX (the RPC engine ids
+            # carry a prefix before the suffix).
+            if label.endswith("mamba") or label.endswith("qsa_idx"):
+                if dt != torch.uint8:
+                    dt_ok = 0
+            else:
+                if dt != want_attn:
+                    dt_ok = 0
+                if view_row >= 0 and view_row != meta_row:
+                    rows_eq = 0
+            rows.append(
+                f"{label}:dt={_arc_kv_tag_code(dt)}"
+                f":shape={'x'.join(str(d) for d in shape)}"
+                f":chunk={getattr(met, 'chunk_size', None)}"
+                f":meta_row={meta_row}:view_row={view_row}:tdt={tdt}:trow={trow}"
+            )
+        logger.info(
+            "[kvtag-true] sig=%s engines=%d %s rows_eq=%d dt_ok=%d",
+            _ARC_KV_TAG_STATE["sig"] or "none",
+            len(rows),
+            " ".join(rows),
+            rows_eq,
+            dt_ok,
+        )
 
     @_lmcache_nvtx_annotate
     def start_load_kv(self, forward_context: "ForwardContext", **kwargs) -> None:
@@ -3828,7 +4219,9 @@ class LMCacheConnectorV1Impl:
                         m_token_mask,
                         kvcaches=self._mamba_kvcaches,
                         slot_mapping=m_slot_mapping[:b_tokens],
-                        request_configs=None,
+                        # arc r429: the engine identity tag (the mamba
+                        # tier's one key space -- see the r429 block).
+                        request_configs=_arc_kv_tag_only(),
                         req_id=request.req_id,
                         lmc_seed=seed_holder,
                     )
@@ -4301,10 +4694,12 @@ class LMCacheConnectorV1Impl:
                             kvcaches=self._mamba_kvcaches,
                             slot_mapping=dummy_slots,
                             lmc_seed_bytes=seeds,
-                            # request_configs stays out of the mamba keys:
-                            # boundary states are prefix property, shared
-                            # across requests (None on both sides of the pair).
-                            request_configs=None,
+                            # request_configs carries the engine identity
+                            # tag ALONE: boundary states are prefix
+                            # property, shared across requests (the same
+                            # dict on both sides of the pair and at the
+                            # lagged store -- arc r429).
+                            request_configs=_arc_kv_tag_only(),
                         )
                     # arc p43b: register the banked m-keys.
                     for _h in hashes:
@@ -4421,7 +4816,8 @@ class LMCacheConnectorV1Impl:
                             kvcaches=self._mamba_kvcaches,
                             slot_mapping=[0] * sum(_offsets),
                             lmc_seed_bytes=_seeds,
-                            request_configs=None,
+                            # arc r429: the mamba tier's one key space.
+                            request_configs=_arc_kv_tag_only(),
                         )
                     # arc p43b: register the banked m-keys.
                     for _h in _hashes:
@@ -4835,7 +5231,16 @@ class LMCacheConnectorV1Impl:
                         kvcaches=self._mamba_kvcaches,
                         slot_mapping=slot,
                         offset=offset,
-                        request_configs=cfg,
+                        # arc r429: the engine identity tag ALONE, the same
+                        # key space as the boundary stores / the seed
+                        # retrieve / the scheduler's joint lookup (the
+                        # request's own configs scope the attention tier).
+                        # (A vestigial seat in the current fork: nothing
+                        # appends a kind-"m" pending entry -- the mamba
+                        # boundary stores run unlagged in wait_for_save.
+                        # Patched for key-space consistency should the lag
+                        # path ever return.)
+                        request_configs=_arc_kv_tag_only(cfg),
                     )
                 except Exception:
                     logger.exception(
@@ -5063,7 +5468,9 @@ class LMCacheConnectorV1Impl:
         if request.sampling_params:
             request_configs = extract_request_configs(request.sampling_params)
         else:
-            request_configs = None
+            # arc r429: the lookup composes the same key space as the
+            # stores (the engine tag alone).
+            request_configs = _arc_kv_tag_apply(None)
 
         if self.skip_last_n_tokens > 0:
             assert token_ids is not None
@@ -5095,8 +5502,9 @@ class LMCacheConnectorV1Impl:
             # materializable states, so early chunk keys can be absent),
             # NOT a consecutive-prefix hit. Bound the scan by the attn hit
             # (the joint depth can never exceed it) and keep
-            # request_configs=None so the key space matches the store side,
-            # which banks boundaries with None.
+            # request_configs to the engine identity tag ALONE so the key
+            # space matches the store side, which banks boundaries with the
+            # same tag (arc r429; pre-r429 both sides passed None).
             #
             # arc p43a fork delta (2026-10-29): never let the joint depth
             # reach num_tokens. The full-hit -1 law below (recompute the
@@ -5114,7 +5522,9 @@ class LMCacheConnectorV1Impl:
             m_hit = self._mamba_lookup_client.lookup(
                 token_ids[:_m_bound],
                 lookup_id=f"m-{request.request_id}",
-                request_configs=None,
+                # arc r429: the engine identity tag ALONE -- the same key
+                # space as the mamba stores and the seed retrieve.
+                request_configs=_arc_kv_tag_only(),
             )
             self._mamba_lookup_ids.append(f"m-{request.request_id}")
             if m_hit is None:
@@ -5289,7 +5699,7 @@ class LMCacheConnectorV1Impl:
                 request_configs=(
                     extract_request_configs(request.sampling_params)
                     if request.sampling_params
-                    else None
+                    else _arc_kv_tag_apply(None)  # arc r429: same key space
                 ),
             )
             self._request_trackers[request.request_id] = request_tracker
