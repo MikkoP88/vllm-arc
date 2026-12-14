@@ -1,0 +1,421 @@
+== r427 bank two-reader recount (patterns and embedded readers
+   extracted from the AS-RUN runner bytes; reader A = real grep
+   -c over the verbatim pattern bytes, reader B = independent
+   re-derivation; the embedded readers run verbatim)
+  r427_degrate_mxrt_p74t.sh          rig=1886ecc8 bank=1886ecc8 tracked=1886ecc8 OK
+  r424/r424_rt_probe_det.py          rig=7efb846e bank=7efb846e tracked=7efb846e OK
+  r424/r416_probe_det.py             rig=eb7a5415 bank=eb7a5415 tracked=eb7a5415 OK
+  r424/r420_probeproof_p74s.py       rig=c79136a8 bank=c79136a8 tracked=c79136a8 OK
+  r424/r424_rtproof.py               rig=069a8539 bank=069a8539 tracked=069a8539 OK
+  r427/r427_mxrt_probe_det.py        rig=52cef638 bank=52cef638 tracked=52cef638 OK
+  r427/r427_mxproof.py               rig=9e2a35bf bank=9e2a35bf tracked=9e2a35bf OK
+  r262_w14_restore.sh                rig=addb9027 bank=addb9027 tracked=addb9027 OK
+  provenance     EIGHT files: the rig close-out record == the bank as_run copy == the tracked tree, OK
+  ship pin       RUNNER_MD5 1886ecc86f08ac119f05cdb5b9cd3ddd == the as-run runner, OK
+  serveC_final.log 3738 lines / fm_capture_lines.txt 741 lines / rt_lines.txt 736 lines
+  (the serve log holds 219 bare-CR progress bytes -- line breaks ONLY to a universal-newline reader: the first draft's +216 line offset, caught by its own oracle; wc -l and this reader agree)
+  -- the r421 boot census (r421_boot_lines.txt + the extraction copy)
+  boot R421_BWALK                              OK census=1 grepA=1 occB=1
+  boot R421_BWRAP                              OK census=4 grepA=4 occB=4
+  boot R421_BHOOK                              OK census=4 grepA=4 occB=4
+  boot R421_BHFAIL                             OK census=0 grepA=0 occB=0
+  boot R421_BHBAD                              OK census=0 grepA=0 occB=0
+  boot lines term                              OK census=42 file=42
+  boot file == grep -E over serveC_final.log   OK
+  pool_c + churn_target arithmetic             OK pool=316888 census=316888 target=396110
+  -- the warm trigger + the store windows by log line
+  the Stored pattern (the runner's own)        OK
+  the load-event pattern (the runner's own)    OK
+  warm[pre-churn] stores_now == Stored lines 1..s1 OK census=10 by-line=10
+  STORES1 == Stored lines 1..e1                OK census=32 by-line=32 (pre 10 + window 22)
+  warm[pre-battery] stores_now == serveC_final Stored lines OK census=474 file=474
+  -- the rt bounds (the armed window lo / hi)
+  rt_drain_lo stores == the lo table == the serve log at s1 OK census=14 table={1069: 7, 963: 7} log={1069: 7, 963: 7}
+  rt_drain_hi stores == the hi table == the serve log at e1 OK census=40 table={1069: 20, 963: 20} log={1069: 20, 963: 20}
+  rt_lineage_lo == tr of its table; arm file [1 idle] OK table=[      7 1069;      7 963;]
+  rt_lineage_hi == tr of its table; arm file [0 idle] OK table=[     20 1069;     20 963;]
+  churn_total_tokens == the last cum == the prompt-token sum OK census=402566 last_cum=402566 sum_pt=402566 over 27 churn lines
+  the churn_total line's target + pool terms   OK
+  cum exceeds the pool (the eviction margin)   OK cum=402566 pool=316888
+  load_events_pre_pass2 == 0 == the load lines at/before s2 OK census=0 by-line=0
+  load_events_after_pass2 == the capture file == the serve-log load lines OK census=2 file=[3607, 3618] log=[3607, 3618]
+  every load line inside the pass-2 window     OK s2=3546 e2=3737 loads=[3607, 3618]
+  LOADEQ: every load line attn == idx          OK [('12672', '12672'), ('12672', '12672')]
+  -- the pass records (.out + the raw response)
+  pass 1 completion_tokens (.out == response == census) OK census=469 out=469 json=469
+  pass 1 the 1400 literal (.out == response == census) OK census=1 out=1 json=1
+  pass 2 completion_tokens (.out == response == census) OK census=1024 out=1024 json=1024
+  pass 2 the 1400 literal (.out == response == census) OK census=1 out=1 json=1
+  churn_identity byte-diverged == the decoded texts differ OK len 1375 vs 2949
+  -- the embedded readers (executed VERBATIM + an independent twin)
+  mtp_class extraction form                    OK
+  mtp_class verbatim == the markers line       OK
+  spec window p1 == the SpecDecoding lines of (820,942] OK file=1224B log-slice=1224B
+  spec window p2 == the SpecDecoding lines of (3546,3737] OK file=1838B log-slice=1838B
+  mtp_class twin (independent regex sums) == the markers line OK win=191 | ratio=1.2644 | class=RECOVERED
+  rep_guard extraction form                    OK
+  rep_guard verbatim == the markers line       OK
+  rep_guard twin (the raw repr body) == the markers line OK len 1430/2996
+  the two text forms: decoded shorter, metrics differ, both CLEAN OK raw 0.0140/0.5014 decoded 0.0117/0.5147
+  contract_class extraction form               OK
+  PROBE_CAP read from the runner bytes         OK 1024
+  contract_class verbatim (rc 0 == its own HELD) == the markers line OK
+  churn_class answer terms == the last digit runs (both forms) OK 1400 / 140
+  the churn_class record shape (cap / ct / atcap / term / dec -- bank-derived) OK ct 469/1024 finish stop/length
+  R427_A_CHURNSCORE routed on the churn_class contract OK HELD
+  the known-answer literals == the decoded texts OK stated 1400/1400 literal 1/1
+  -- the FM census (serveC_final.log + the fm_capture copy)
+  FM2_TOT        census=714  grepA=714  occB=714  filtA=714 OK
+  FM2_SEAM       census=714  grepA=714  occB=714  filtA=714 OK
+  FM2_CLN        census=714  grepA=714  occB=714  filtA=714 OK
+  FM2_N3B        census=0    grepA=0    occB=0    filtA=0 OK
+  FM2_NZN        census=714  grepA=714  occB=714  filtA=714 OK
+  FM2_NULL       census=0    grepA=0    occB=0    filtA=0 OK
+  FM3_TOT        census=22   grepA=22   occB=22   filtA=22 OK
+  FM3_CLN        census=22   grepA=22   occB=22   filtA=22 OK
+  FM3_NZN        census=22   grepA=22   occB=22   filtA=22 OK
+  FM3_NULL       census=0    grepA=0    occB=0    filtA=0 OK
+  FMCAPN         census=0    grepA=0    occB=0    filtA=0 OK
+  FMSKIPN        census=0    grepA=0    occB=0    filtA=0 OK
+  FMRTN          census=0    grepA=0    occB=0    filtA=0 OK
+  -- the FMREG + UNREG + FMWRAP-seat + r43 censuses
+  FMREG_TOT      census=2    grepA=2    occB=2    filtA=2 OK
+  FMREG_OK       census=2    grepA=2    occB=2    filtA=2 OK
+  FMREG_FAILN    census=0    grepA=0    occB=0    filtA=0 OK
+  UNREG_C        census=0    grepA=0    occB=0    OK
+  UNREGV_C       census=0    grepA=0    occB=0    OK
+  FMSI           census=3    grepA=3    occB=3    filtA=3 OK
+  FMSM           census=0    grepA=0    occB=0    filtA=0 OK
+  FMSP           census=0    grepA=0    occB=0    filtA=0 OK
+  FMSPF          census=0    grepA=0    occB=0    filtA=0 OK
+  KVF_C          census=2    grepA=2    occB=2    OK
+  KVFS_C         census=2    grepA=2    occB=2    OK
+  KVFF_C         census=2    grepA=2    occB=2    OK
+  XFERP_C        census=2    grepA=2    occB=2    OK
+  FMW (seat=instance shadow=True) == instance == cellC_record == the gate echo OK 3
+  the seat at THE INSTANCE attribute (module/pending/probe-fail 0) OK
+  -- the r421 census (serveC_final.log + the filtered copy)
+  r421 R421_HOOK                               OK census=4 serveA=4 occB=4 filtA=4
+  r421 R421_WRAP                               OK census=4 serveA=4 occB=4 filtA=4
+  r421 R421_WALK_TOT                           OK census=1 serveA=1 occB=1 filtA=1
+  r421 R421_WALK                               OK census=1 serveA=1 occB=1 filtA=1
+  r421 R421_WALK_EC                            OK census=1 serveA=1 occB=1 filtA=1
+  r421 R421_SRCFALL                            OK census=0 serveA=0 occB=0 filtA=0
+  r421 R421_HM_OK                              OK census=3 serveA=3 occB=3 filtA=3
+  r421 R421_HM_BAD                             OK census=0 serveA=0 occB=0 filtA=0
+  r421 R421_IDX11                              OK census=3 serveA=3 occB=3 filtA=3
+  r421 R421_IDX22                              OK census=0 serveA=0 occB=0 filtA=0
+  r421 R421_RAISE                              OK census=0 serveA=0 occB=0 filtA=0
+  r421 R421_HKFAIL                             OK census=0 serveA=0 occB=0 filtA=0
+  r421 R421_ATTRFAIL                           OK census=0 serveA=0 occB=0 filtA=0
+  r421 lines term                              OK 42
+  r421_lines.txt == grep -E over serveC_final.log OK
+  R427_C_R421HOOK_OK carries the census        OK
+  SEEDDROP_C == 0                              OK 0
+  SEEDGUARD_C == 0                             OK 0
+  the SEEDDROP / SEEDGUARD QUIET gate lines    OK
+  TBC (traceback lines) == 0                   OK 0
+  R427_C_KVFMT_PRESENT_OK carries the census   OK
+  fm_captures == the file == grep \[fm         OK census=741 file=741
+  fm_captures == fm2 + fm3 + fmreg + fmwrap    OK 741 == 741
+  -- the rt census (rt_lines.txt: the greps + the rt_sum awk)
+  rt RT_STORE                                  OK census=714 grepA=714 occB=714
+  rt RT_LOAD                                   OK census=22 grepA=22 occB=22
+  rt RT_SKIP                                   OK census=0 grepA=0 occB=0
+  rt RT_RTF                                    OK census=0 grepA=0 occB=0
+  rt RT_EMPTY                                  OK census=0 grepA=0 occB=0
+  rt lines == the file == every line an rt line == grep over serveC_final.log OK 736
+  rt uncounted == all - the five classes       OK 0
+  rt store_of_fm2 / load_of_fm3 cross-terms (inside the term) OK
+  rt_sum awk extraction form                   OK
+  rt_map.txt == the load lines + the store lines of rt_lines.txt OK
+  rt_sum rows                                  OK census=25344 awkA=25344 regexB=25344
+  rt_sum hit                                   OK census=25344 awkA=25344 regexB=25344
+  rt_sum miss                                  OK census=0 awkA=0 regexB=0
+  rt_sum mzero                                 OK census=0 awkA=0 regexB=0
+  rt_sum muniq                                 OK census=0 awkA=0 regexB=0
+  rt_sum off_miss                              OK census=0 awkA=0 regexB=0
+  rt_sum zhit                                  OK census=0 awkA=0 regexB=0
+  rt_sum srcn                                  OK census=22 awkA=22 regexB=22
+  rt_sum sbhit                                 OK census=0 awkA=0 regexB=0
+  rt_sum zero                                  OK census=0 awkA=0 regexB=0
+  gate echo R427_C_RTMISS_OK carries its census OK ('25344', '25344', '22', '0', '0')
+  gate echo R427_A_CHURNSTORE_OK carries its census OK ('32',)
+  gate echo R427_A_CHURNLOAD_OK carries its census OK ('2',)
+  R427_C_FM2_OK / FM3_OK carry the census      OK
+  R427_C_EXTHR_OK carries the first non-zero external hit-rate line OK hit-rate tail [0%, External prefix cache hit rate: 2.9%]
+  rt_lineage extraction form (the zero-count law) OK
+  rt_lineage verbatim == the markers line      OK
+  rt_lineage twin (independent parse) == every term OK 1069:7-20,963:7-20 IDENTITY
+  the lineage record: every hit carried by an ARMED pass-1 store OK hits=25344 p1=25344 rows=25344
+  armed si set worker 1069 == [7,20)           OK n=13 stores=357
+  armed si set worker 963 == [7,20)            OK n=13 stores=357
+  every load carries 1152 rows; the armed-set arithmetic + the SUBSET law OK pages=13 ks=11 events=2 loads=22 x 1152 = 25344 armed=26
+  cellC_record terms == the censuses           OK head=True fmwrap=True loads_c=True churn_cum_c=True rt=True rt_zhit=True zero_stored=True rt_lineage=True
+  the hypotheses ledger class-routed on the bank's own lines OK identity_contract=HELD-CAPPED mtp_acceptance=RECOVERED-CLEAN
+  RECORD: the doubled lineage= prefix in the ledger echo (cosmetic, fix forward) OK
+  oom_scan.txt empty == oom_lines=0            OK 0
+  kernel_faults.txt empty == kernel_fault_lines=0 OK 0
+  -- the battery v2: the oracle reader re-executed VERBATIM (modes C + X)
+  oracle.txt == the verbatim reader (mode C), rc == its own contract OK lines=95
+  the manifest: 42 rows, the populations per the printf loops OK
+  records.txt == the oracle lines of oracle.txt OK
+  markers: the oracle.txt span + the census block + the R427_BAT_RECORD line OK census 84 / oracle 95 lines
+  re-grade P1 (nat/greedy) == the oracle line  OK grade=2 stated=1400 answer=1400
+  P1 .out == the raw response (text/ct/pt/finish) OK ct=469 finish=stop
+  re-grade P2 (ld/greedy) == the oracle line   OK grade=1 stated=1400 answer=140
+  P2 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade L1 (ld/greedy) == the oracle line   OK grade=1 stated=1400 answer=99
+  L1 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade L2 (ld/greedy) == the oracle line   OK grade=0 stated=NA answer=200000000000
+  L2 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade L3 (ld/greedy) == the oracle line   OK grade=2 stated=1400 answer=1400
+  L3 .out == the raw response (text/ct/pt/finish) OK ct=396 finish=stop
+  re-grade L4 (ld/greedy) == the oracle line   OK grade=2 stated=1400 answer=1400
+  L4 .out == the raw response (text/ct/pt/finish) OK ct=602 finish=stop
+  re-grade L5 (ld/greedy) == the oracle line   OK grade=2 stated=1400 answer=1400
+  L5 .out == the raw response (text/ct/pt/finish) OK ct=234 finish=stop
+  re-grade L6 (ld/greedy) == the oracle line   OK grade=0 stated=NA answer=200000000000
+  L6 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade L7 (ld/greedy) == the oracle line   OK grade=2 stated=1400 answer=1400
+  L7 .out == the raw response (text/ct/pt/finish) OK ct=171 finish=stop
+  re-grade L8 (ld/greedy) == the oracle line   OK grade=2 stated=1400 answer=1400
+  L8 .out == the raw response (text/ct/pt/finish) OK ct=257 finish=stop
+  re-grade L9 (ld/greedy) == the oracle line   OK grade=2 stated=1400 answer=1400
+  L9 .out == the raw response (text/ct/pt/finish) OK ct=355 finish=stop
+  re-grade L10 (ld/greedy) == the oracle line  OK grade=2 stated=1400 answer=95
+  L10 .out == the raw response (text/ct/pt/finish) OK ct=390 finish=stop
+  re-grade N1 (nat/greedy) == the oracle line  OK grade=2 stated=1401 answer=1401
+  N1 .out == the raw response (text/ct/pt/finish) OK ct=427 finish=stop
+  re-grade N2 (nat/greedy) == the oracle line  OK grade=1 stated=1400 answer=1399
+  N2 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade N3 (nat/greedy) == the oracle line  OK grade=1 stated=1400 answer=1399
+  N3 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade N4 (nat/greedy) == the oracle line  OK grade=0 stated=1400 answer=1399
+  N4 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade N5 (nat/greedy) == the oracle line  OK grade=1 stated=NA answer=637
+  N5 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade N6 (nat/greedy) == the oracle line  OK grade=2 stated=1400 answer=1400
+  N6 .out == the raw response (text/ct/pt/finish) OK ct=520 finish=stop
+  re-grade N7 (nat/greedy) == the oracle line  OK grade=2 stated=1001 answer=1001
+  N7 .out == the raw response (text/ct/pt/finish) OK ct=729 finish=stop
+  re-grade N8 (nat/greedy) == the oracle line  OK grade=0 stated=NA answer=200000000000
+  N8 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade N9 (nat/greedy) == the oracle line  OK grade=1 stated=1400 answer=1400
+  N9 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade N10 (nat/greedy) == the oracle line OK grade=2 stated=1400 answer=1400
+  N10 .out == the raw response (text/ct/pt/finish) OK ct=564 finish=stop
+  re-grade LS1 (ld/sampled) == the oracle line OK grade=2 stated=1400 answer=1400
+  LS1 .out == the raw response (text/ct/pt/finish) OK ct=186 finish=stop
+  re-grade LS2 (ld/sampled) == the oracle line OK grade=2 stated=1400 answer=1400
+  LS2 .out == the raw response (text/ct/pt/finish) OK ct=801 finish=stop
+  re-grade LS3 (ld/sampled) == the oracle line OK grade=1 stated=NA answer=6
+  LS3 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade LS4 (ld/sampled) == the oracle line OK grade=2 stated=1400 answer=1400
+  LS4 .out == the raw response (text/ct/pt/finish) OK ct=359 finish=stop
+  re-grade LS5 (ld/sampled) == the oracle line OK grade=2 stated=1400 answer=1400
+  LS5 .out == the raw response (text/ct/pt/finish) OK ct=134 finish=stop
+  re-grade LS6 (ld/sampled) == the oracle line OK grade=1 stated=1400 answer=140
+  LS6 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade NS1 (nat/sampled) == the oracle line OK grade=1 stated=NA answer=448998426607
+  NS1 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade NS2 (nat/sampled) == the oracle line OK grade=1 stated=NA answer=174
+  NS2 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade NS3 (nat/sampled) == the oracle line OK grade=2 stated=1001 answer=1001
+  NS3 .out == the raw response (text/ct/pt/finish) OK ct=463 finish=stop
+  re-grade NS4 (nat/sampled) == the oracle line OK grade=2 stated=1400 answer=1400
+  NS4 .out == the raw response (text/ct/pt/finish) OK ct=279 finish=stop
+  re-grade NS5 (nat/sampled) == the oracle line OK grade=1 stated=NA answer=429
+  NS5 .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade NS6 (nat/sampled) == the oracle line OK grade=2 stated=1400 answer=1400
+  NS6 .out == the raw response (text/ct/pt/finish) OK ct=688 finish=stop
+  re-grade R1L (ld/iso) == the oracle line     OK grade=1 stated=NA answer=229
+  R1L .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade R2L (ld/iso) == the oracle line     OK grade=2 stated=1400 answer=1400
+  R2L .out == the raw response (text/ct/pt/finish) OK ct=165 finish=stop
+  re-grade R3L (ld/iso) == the oracle line     OK grade=2 stated=1400 answer=1400
+  R3L .out == the raw response (text/ct/pt/finish) OK ct=166 finish=stop
+  re-grade R4L (ld/iso) == the oracle line     OK grade=2 stated=1400 answer=1400
+  R4L .out == the raw response (text/ct/pt/finish) OK ct=136 finish=stop
+  re-grade R1N (nat/iso) == the oracle line    OK grade=1 stated=1400 answer=1400
+  R1N .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade R2N (nat/iso) == the oracle line    OK grade=0 stated=1400 answer=1400
+  R2N .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade R3N (nat/iso) == the oracle line    OK grade=0 stated=NA answer=280000000000
+  R3N .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  re-grade R4N (nat/iso) == the oracle line    OK grade=1 stated=NA answer=48
+  R4N .out == the raw response (text/ct/pt/finish) OK ct=1024 finish=length
+  battery_pop nat + ld == the independent sums OK deg=4/2 cap=13/7 known=11/17 maj=1400/1400
+  battery_fisher + battery_iso == the ratio-recursion twin (the Fisher + iso populations) OK nat=2/17 ld=2/17 p=1.0 | iso 2/4 vs 0/4 p=1.0
+  battery_det + the 3 oracle_fd lines == the common-prefix / margin twin OK nat=NONDET:0 ld=NONDET:1 cross=NONDET:0
+  the 42 battery_sig lines == the census through the sig rule OK sigbad=0
+  PRIOR == the r426 bank's verdict line; L4/LS2 md5 == the r426 bank's texts (cross-bank) OK prior contract=BROKEN-DEGENERATE deg_l=2
+  battery_verdict == the ladder re-derived (first match; the why literal over the twin's numbers) OK HELD-KNOWN
+  r426_repro + battery_prior lines == the cross-bank terms OK L4=differ LS2=differ
+  R427_BAT_NONVACUOUS routed on the parsed terms (the EXP constant) OK parsed 21/21
+  R427_BAT_SIGNATURE routed on sigbad          OK sigbad=0
+  R427_BAT_ISO + R427_BAT_RATE carry the verdict terms OK
+  the DET gate lines in leg.log == the verdict terms (RECORDED) OK
+  R427_BAT_CONTRACT routed on the class        OK HELD-KNOWN
+  payloads.txt == the builder's own write() lines (per-tag salts / seeds) OK
+  builder row L1 == the manifest row           OK
+  L1 payload posture (greedy arcL1 seed=None)  OK tag=None
+  builder row L2 == the manifest row           OK
+  L2 payload posture (greedy arcL2 seed=None)  OK tag=None
+  builder row L3 == the manifest row           OK
+  L3 payload posture (greedy arcL3 seed=None)  OK tag=None
+  builder row L4 == the manifest row           OK
+  L4 payload posture (greedy arcL4 seed=None)  OK tag=None
+  builder row L5 == the manifest row           OK
+  L5 payload posture (greedy arcL5 seed=None)  OK tag=None
+  builder row L6 == the manifest row           OK
+  L6 payload posture (greedy arcL6 seed=None)  OK tag=None
+  builder row L7 == the manifest row           OK
+  L7 payload posture (greedy arcL7 seed=None)  OK tag=None
+  builder row L8 == the manifest row           OK
+  L8 payload posture (greedy arcL8 seed=None)  OK tag=None
+  builder row L9 == the manifest row           OK
+  L9 payload posture (greedy arcL9 seed=None)  OK tag=None
+  builder row L10 == the manifest row          OK
+  L10 payload posture (greedy arcL10 seed=None) OK tag=None
+  builder row N1 == the manifest row           OK
+  N1 payload posture (greedy arcN1 seed=None)  OK tag=n1
+  builder row N2 == the manifest row           OK
+  N2 payload posture (greedy arcN2 seed=None)  OK tag=n2
+  builder row N3 == the manifest row           OK
+  N3 payload posture (greedy arcN3 seed=None)  OK tag=n3
+  builder row N4 == the manifest row           OK
+  N4 payload posture (greedy arcN4 seed=None)  OK tag=n4
+  builder row N5 == the manifest row           OK
+  N5 payload posture (greedy arcN5 seed=None)  OK tag=n5
+  builder row N6 == the manifest row           OK
+  N6 payload posture (greedy arcN6 seed=None)  OK tag=n6
+  builder row N7 == the manifest row           OK
+  N7 payload posture (greedy arcN7 seed=None)  OK tag=n7
+  builder row N8 == the manifest row           OK
+  N8 payload posture (greedy arcN8 seed=None)  OK tag=n8
+  builder row N9 == the manifest row           OK
+  N9 payload posture (greedy arcN9 seed=None)  OK tag=n9
+  builder row N10 == the manifest row          OK
+  N10 payload posture (greedy arcN10 seed=None) OK tag=n10
+  builder row LS1 == the manifest row          OK
+  LS1 payload posture (sampled arcLS1 seed=42701) OK tag=None
+  builder row LS2 == the manifest row          OK
+  LS2 payload posture (sampled arcLS2 seed=42702) OK tag=None
+  builder row LS3 == the manifest row          OK
+  LS3 payload posture (sampled arcLS3 seed=42703) OK tag=None
+  builder row LS4 == the manifest row          OK
+  LS4 payload posture (sampled arcLS4 seed=42704) OK tag=None
+  builder row LS5 == the manifest row          OK
+  LS5 payload posture (sampled arcLS5 seed=42705) OK tag=None
+  builder row LS6 == the manifest row          OK
+  LS6 payload posture (sampled arcLS6 seed=42706) OK tag=None
+  builder row NS1 == the manifest row          OK
+  NS1 payload posture (sampled arcNS1 seed=42721) OK tag=ns1
+  builder row NS2 == the manifest row          OK
+  NS2 payload posture (sampled arcNS2 seed=42722) OK tag=ns2
+  builder row NS3 == the manifest row          OK
+  NS3 payload posture (sampled arcNS3 seed=42723) OK tag=ns3
+  builder row NS4 == the manifest row          OK
+  NS4 payload posture (sampled arcNS4 seed=42724) OK tag=ns4
+  builder row NS5 == the manifest row          OK
+  NS5 payload posture (sampled arcNS5 seed=42725) OK tag=ns5
+  builder row NS6 == the manifest row          OK
+  NS6 payload posture (sampled arcNS6 seed=42726) OK tag=ns6
+  builder row R1L == the manifest row          OK
+  R1L payload posture (iso arcR1L seed=None)   OK tag=None
+  builder row R2L == the manifest row          OK
+  R2L payload posture (iso arcR2L seed=None)   OK tag=None
+  builder row R3L == the manifest row          OK
+  R3L payload posture (iso arcR3L seed=None)   OK tag=None
+  builder row R4L == the manifest row          OK
+  R4L payload posture (iso arcR4L seed=None)   OK tag=None
+  builder row R1N == the manifest row          OK
+  R1N payload posture (iso arcR1N seed=None)   OK tag=r1n
+  builder row R2N == the manifest row          OK
+  R2N payload posture (iso arcR2N seed=None)   OK tag=r2n
+  builder row R3N == the manifest row          OK
+  R3N payload posture (iso arcR3N seed=None)   OK tag=r3n
+  builder row R4N == the manifest row          OK
+  R4N payload posture (iso arcR4N seed=None)   OK tag=r4n
+  the 40 battery payloads are 40 DISTINCT byte strings OK
+  mode X: the .out churn pair grades as the P1/P2 JSON records OK
+  RECORD: degenerate tags                         loaded ['L2', 'L6'] / native ['N4', 'N8', 'R2N', 'R3N']
+  RECORD: capped tags                             loaded ['P2', 'L1', 'L2', 'L6', 'LS3', 'LS6', 'R1L'] / native ['N2', 'N3', 'N4', 'N5', 'N8', 'N9', 'NS1', 'NS2', 'NS5', 'R1N', 'R2N', 'R3N', 'R4N']
+  RECORD: stated the known answer                 native ['P1', 'N2', 'N3', 'N4', 'N6', 'N9', 'N10', 'NS4', 'NS6', 'R1N', 'R2N'] / loaded ['P2', 'L1', 'L3', 'L4', 'L5', 'L7', 'L8', 'L9', 'L10', 'LS1', 'LS2', 'LS4', 'LS5', 'LS6', 'R2L', 'R3L', 'R4L']
+  RECORD: r426 repro                              differ differ ct=602 ct=801 (this leg's L4 / LS2 vs the r426 texts)
+  RECORD: the isolation arm                       iso loaded 0/4 native 2/4
+  -- the chunk reader: the windows, the plan, the decode boundary
+  chunk_read extraction form (its own constants + the four forms) OK
+  the verbatim reader reproduces pre.txt + win.txt + chunk_load.txt byte-identically OK
+  the verbatim reader reproduces the 84-line bat/census.txt byte-identically (42 windows x census+class, P1/P2 first) OK
+  the census holds the 42 windows in the banked free-call order OK n=42
+  markers.txt carries the chunkwin spans + the load term (the tee'd lines) OK
+  the banked P1WINDOW shape: pre=EXACT win=DRIFT s1eq=1 (the window + pre == stores1) OK pre_stored=10 win_stored=22 stores1=32
+  THE DECODE-BOUNDARY DECOMPOSITION: the extra mam == the decode page crossing at 14976 OK plan 10/worker + mam_dec 1 per worker = stored 22
+  R427_A_P1WINDOW routed FAIL on the DRIFT class (the honest record; the reader-model fix lands forward) OK R427_A_P1WINDOW: FAIL (pre=EXACT win=DRIFT s1eq=1 -- EXACT is the green class; I
+  the pass-2 load term EXACT: every load event attn == idx == P*k on the banked k-set OK loads=2 ks=11 cls=EXACT
+  STORES1: the census == the LIVE at-gate count == pre + window (the churn gate's own accounting) OK stores1=32 (10+22)
+  serveC_final.log == the pre-battery snapshot (its STORES1 gcount == the warm trigger's stores_now) OK final=474 warm=474
+  the battery conservation: afterbat - final == the 40 marks windows' stores (ZERO battery stores outside the windows) OK 970 - 474 == 496
+  T==N holds on every Stored line of serveC_final.log (N == the chunk size) OK lines=474 mismatches=0
+  T==N holds on every Stored line of serveC_afterbat.log (N == the chunk size) OK lines=970 mismatches=0
+  the warm triggers recorded (the interlock flush + the churn arm) OK x2
+  the twin's census + the window laws hold (the plan shapes native, the retrieval shapes loaded) OK windows=42 native=21 loaded=21 census-vs-twin clean
+  RECORD: the mam lag-path covariate              P1 (the sleep-20 window) holds the full 2+dec mam per worker; the tight windows hold only the timing stragglers: 10 windows x1/worker (P1,P2,L5,N3,LS1
+  the runner's GATE_FAIL increment sites == 69 OK sites=69
+  the leg's FAIL arms == 7 (P1WINDOW + the six MX census arms -- the line-form defect) OK R427_A_P1WINDOW; R427_C_MXWRAP; R427_C_MXARM; R427_C_MXLOAD; R427_C_MXPOS; R427_C_MXP1; R427_C_MXVAC
+  EXTHR_OKV_C: the first banked-log match == the gate echo's own recorded line OK matches=217
+  the verdict line == the RED template over the census terms OK byte-equal
+  the RED-branch R427_NEXT literal is in leg.log ($D expanded at echo time) OK R427_NEXT: read the corpora FIRST -- $D/mxproof.txt [the mx registry's
+  the leg.log order: BEGIN -> W14_STOPPED -> BOOT -> MX_END -> KHEALTH -> VERDICT -> the trap restore (ATTEMPT -> HEALTH_OK -> rc=0) OK
+  leg.log's last line is the EXIT-trap restore rc=0 (the rig back on the incumbent) OK W14_RESTORE rc=0 2026-12-14T08:03:49Z log=/root/build/p77_r427_degrate
+  -- the mx census: the registry at the idx + mamba connector seats
+  mx_census_all extraction form                OK
+  the registry line fields (read off the as-run overlay's print statements) OK store 7 fields / load 14 fields
+  mx_census.txt == the verbatim census over the bank's windows OK lines=44
+  markers.txt carries the census text (the tee'd span) OK
+  the census shape: 42 windows in the runner's own order, keys == the print statements' own OK windows=42 census keys=17 gate keys=26
+  the shipped census is the ZERO-READ (the line-form defect's own output) OK boot zeros=7 / every window stores=0 loads=0
+  the one-line prefix fix DERIVED from the shipped body (the needle, not a retype) OK
+  the fixed census executes (the same argv, the same inputs) OK rc=0
+  the fixed census shape == the shipped shape (the same reader, the lines found) OK true stores=1116 loads=504 wholelog 1888+/504
+  RECORD: the line-form defect                    shipped mx_boot 0 0 0 0 0 0 0 | fixed mx_boot 3 0 0 0 504 1888 3
+  the TRUE census == the prefix-tolerant regex twin, field by field OK stores=1116 loads=504
+  the whole-log registry counts == the fixed census's own boot terms OK stores=1888 loads=504
+  the overlay's own bookkeeping laws hold on every whole-log line OK si/li monotone per tier+worker; miss/hit/src/pos/p1n/zhit forms clean
+  THE IDX-TIER KEY-LINEAGE LAW: every whole-log idx load under its own chunk start OK idx loads=462 posm=0
+  RECORD: the mam seat's start geometry           mam stores start=[0] of 1 starts; mam loads start=[11520] -- every mam load cites an nstarts=1 digest stored under 0 while its own start is the true c
+  the bare-form counts are ZERO while the prefix-tolerant counts are live (the defect class) OK bare store lines=0 / bare boot lines=0 / true stores=1116
+  the TRUE mx_gate == the per-window twin re-summed (every key) OK loaded 21 windows / 504 loads / miss 0 / posk 462 / p2 24/24
+  the [mxwrap] boot lines == the fixed census's installed / wfail / deferred terms OK installed=3 deferred=3 of 6 lines
+  the fixed mx_boot line's terms == its own parse OK 3 installed
+  the P2 window: every idx/mamba load a HIT carried by an ARMED pass-1 store (the MXP1 gate's own substance; pos is the idx tier's own law -- the mam seat's start geometry is the recorded covariate) OK loads=24 tiers={'idx': 22, 'mam': 2}
+  the native windows load-free; the P2 re-hit transferred at the idx/mamba seats OK nat loads=0 / p2 loads=24
+  RECORD: mx object geometry                      idx: starts [0, 1152, 2304, 3456] bytes [405504] | mam: starts [0] bytes [17399808]
+  RECORD: the P2 window across the three registries    P2 idx_loads=22 mam_loads=2 | rt (attn) load lines=22
+  the eight R427_C_MX* gate lines routed on the SHIPPED census (the banked zeros) OK OK=MXNAT,MXWINDOWS / FAIL=MXWRAP,MXARM,MXLOAD,MXPOS,MXP1,MXVAC
+  RECORD: the TRUE-census routing (the fix-forward verdict)    OK=MXWRAP,MXARM,MXLOAD,MXP1,MXNAT,MXVAC,MXWINDOWS FAIL=MXPOS
+  the runner's eight MX threshold lines present verbatim (the routing twin's sources) OK
+  the six MX FAIL lines' parentheticals == the shipped census terms in the runner's own spelling OK
+  R427_MX_END == the runner's MXV template over the SHIPPED census OK loaded_win_21_empty_21_loads_0_miss_0_posk_0_posm_0_posunk_0_p1n_0_nat_0_armed_idx_0_armed_mam_0_p2_0_0_p1win_
+  RECORD: the TRUE MXV (the fix-forward verdict)    loaded_win_21_empty_0_loads_504_miss_0_posk_462_posm_42_posunk_0_p1n_504_nat_0_armed_idx_26_armed_mam_6_p2_24_
+  the verdict line's _mx_ term == the MXV string OK
+  the FAIL arm count == the shipped-census negative conditions OK mx FAILs=6
+  -- the attempt-1 record: the launch-chain RED and its conviction
+  the attempt-1 as-run pins (the selftest's own ATT1_MD5 + the banked ship) OK runner=4a95b2c0 ship=53f2c863
+  the quote law convicts the attempt-1 bytes alone (1 violation vs 0) OK attempt-1 1 / current 0
+  the attempt-1 'SP= seat carries the odd 7-quote form; the current carries 6 OK attempt-1 seats [4, 2, 7] / current seats [4, 2, 6]
+  the BEGIN line (the launch, 05:55:19Z)       OK R427_LMC_BEGIN 2026-12-14T05:55:19Z image=vllm-arc:v0.30.0-b70-p74t cellC=/model
+  all twelve preflights GREEN before the boot  OK 12 preflights
+  the probe boot OK then the IDENTITY gate FAIL at 05:57:09Z (the wrong engine) OK
+  the honest cascade: exactly the 20 substantive arms, every one vacuous OK fails=20
+  the honest QUIET gates held through the cascade OK
+  the known-answer line banked (secondary evidence, never gated) OK
+  the runner Terminated mid-battery (the kill decision, ~06:14Z) OK
+  NO verdict line -- the leg died pre-verdict (the attempt-1 shape) OK
+  the leg NEVER stopped the incumbent: the trap found W14 already healthy (NO outage) and its rc=0 line is the last line OK W14_RESTORE rc=0 2026-12-14T06:15:03Z log=/root/build/p77_r4
+  the capture files are the empty record (0 B each; the 7 B arm boundaries) OK checked=7 files
+  RECORD: the attempt-1 wrong-engine shape        identity gate fired 05:57:09Z; 20 vacuous FAILs; W14 outage NONE; fix cbe18e32
+== the tally: terms=386 fails=0
+RECOUNT_OK terms=386 fails=0

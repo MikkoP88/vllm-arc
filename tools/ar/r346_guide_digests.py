@@ -368,6 +368,7 @@ FROZEN_BLOCKS = {
         ('prose', '**P7.7 r424 — THE CONTENT ROUND-TRIP IDENTITY GA', '9e58f556725e20204a8774a096800cef15ef1520a734c80c0dc18bd22fbc572c', 2),
         ('prose', '**P7.7 r425 — THE THREE-CELL VEHICLE ON p74t: TH', 'beb6eb581e808e5ea94cf5fab9a5646d04446f4cf866faca5e36ae4ef31bcef0', 2),
         ('prose', '**P7.7 r426 — THE ORACLE-STABILITY ROUND: THE OR', '469affa17cdeb3bc852f328e3d048f55584e6f3c01a01bb758702fe00e0251dc', 2),
+        ('prose', '**P7.7 r427 — THE DEGENERATE-RATE RESOLUTION BAT', '5972c4e397e6bce03e5957faeeccd23f34326e34ca467814eeffa62d81fd35da', 2),
     ],
     'docs/TESTING-arc.md': [
         ('table', '| Component | Specification |', '6076dc3df04c977ae961bf327486823b75f8bf976cea42e61745270b1a0ed056', 7),

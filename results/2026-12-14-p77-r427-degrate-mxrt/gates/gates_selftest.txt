@@ -1,0 +1,42 @@
+ARM A: the extractions from r427_degrate_mxrt_p74t.sh (md5 1886ecc86f08ac119f05cdb5b9cd3ddd)
+  A1 mx census heredoc   lines=143 == r427_shell_blocks.MX_PY + the blank terminator line
+  A2 mx gate block       lines=106 == the joined r427_shell_blocks.MX_MAIN; 8 gates x (OK + FAIL)
+  A3 oracle v2 heredoc   lines=514 == the tracked r427_oracle_v2.py + the blank terminator line
+  A4 vfield              the 3-line term reader extracted
+  A5 battery gate wrapper lines=46 == battery_cell's census tail; 3 GATE_FAIL arms
+  A6 W14 stop + identity   lines=16 + 12 == the r427_gen_text constants; 3 + 1 hard stops, zero GATE_FAIL arms
+  B healthy mx_gate lw=21 lwin0=0 lloads=42 lhit=42 lmiss=0 lposk=22 lposm=0 lposunk=0 lp1n=2 nloads=0 idx_hit=21 idx_zhit=0 mam_hit=21 mam_zhit=20 a_idx=1 a_mam=1 p1_stores=2 p1_armed=2 p1_idx=1 p1_mam=1 p2_loads=2 p2_p1n=2 wrap=2 wfail=0 rtfail=0 missing=0
+  B broken mx_gate lw=21 lwin0=1 lloads=42 lhit=41 lmiss=1 lposk=21 lposm=1 lposunk=0 lp1n=2 nloads=1 idx_hit=22 idx_zhit=0 mam_hit=20 mam_zhit=19 a_idx=1 a_mam=1 p1_stores=2 p1_armed=2 p1_idx=1 p1_mam=1 p2_loads=2 p2_p1n=2 wrap=2 wfail=1 rtfail=1 missing=0
+  B unreadable mx_gate lw=21 lwin0=1 lloads=40 lhit=40 lmiss=0 lposk=0 lposm=0 lposunk=21 lp1n=2 nloads=0 idx_hit=20 idx_zhit=0 mam_hit=20 mam_zhit=19 a_idx=1 a_mam=1 p1_stores=2 p1_armed=2 p1_idx=1 p1_mam=1 p2_loads=2 p2_p1n=2 wrap=2 wfail=0 rtfail=0 missing=1
+ARM B: R427_MXCENSUS_SELFTEST_OK arms=3 (healthy / broken / unreadable, every term exact)
+  C healthy ok=MXWRAP,MXARM,MXLOAD,MXPOS,MXP1,MXNAT,MXVAC,MXWINDOWS bad=- gate_fail=0
+  C broken ok=MXARM,MXP1,MXVAC,MXWINDOWS bad=MXWRAP,MXLOAD,MXPOS,MXNAT gate_fail=4
+  C unreadable ok=MXWRAP,MXARM,MXP1,MXNAT,MXVAC bad=MXLOAD,MXPOS,MXWINDOWS gate_fail=3
+ARM C: R427_MXMAIN_SELFTEST_OK arms=3 gates=8 under C:\Program Files\Git\usr\bin\bash.EXE
+  D UNREADABLE rc=1 (parsed_n=0)
+  E UNREADABLE wrapper gate_fail=2 (contract FAIL / signature OK / nonvacuous FAIL)
+  D HELD-KNOWN rc=0 (maj_l=1400)
+  E HELD-KNOWN wrapper gate_fail=0 (contract OK / signature OK / nonvacuous full)
+  D ISOLATION-CONVICTED rc=1 (iso_l_deg=4)
+  E ISOLATION-CONVICTED wrapper gate_fail=1 (contract FAIL / signature OK / nonvacuous full)
+  D SIGNATURE-BROKEN rc=1 (sigbad=N1)
+  E SIGNATURE-BROKEN wrapper gate_fail=2 (contract FAIL / signature FAIL / nonvacuous full)
+ARM D+E: R427_BATORACLE_SELFTEST_OK arms=4 (the oracle classes x the wrapper's own markers)
+  F1 x.py -- the r420 vehicle proof ONE -c operand (…47bb4d4984e2a538715342), the host OK echo, the proof ON the host, the tail -3; refusal twin rc=1
+  F2 rt.py -- the rt registry proof ONE -c operand (…90bd237da846899f44d1a4), the host OK echo, the proof ON the host, the tail -3; refusal twin rc=1
+  F3 mx.py -- the mx registry proof ONE -c operand (…20539151493044fbaab328), the host OK echo, the proof ON the host, the tail -3; refusal twin rc=1
+ARM F1-F3: R427_PROOFBLOCK_SELFTEST_OK arms=3 under C:\Program Files\Git\usr\bin\bash.EXE
+  F4 W14 stop clean rc=0 docker_calls=run,stop,ps
+  F5 W14 still running rc=1 docker_calls=run,stop,ps
+  F6 host port 8000 held rc=1 docker_calls=run,stop,ps
+  F7 ss absent rc=1 docker_calls=run,stop,ps
+ARM F4-F7: R427_W14STOP_SELFTEST_OK arms=4 (the stop is a GATE: three FAIL arms + the clean stop)
+  F8 identity: this leg's own live EngineCore rc=0 docker_calls=exec
+  F9 identity foreign -- the attempt-1 shape (W14 answers) rc=1 docker_calls=-
+  F10 identity this leg's, the engine dead rc=1 docker_calls=exec
+ARM F8-F10: R427_IDENTITY_SELFTEST_OK arms=3 (a health-200 from ANY OTHER server stops the leg)
+  F11 THE ATTEMPT-1 BYTES CONVICTED: the leg ran on (rc=0), NO host OK echo, NO docker stop call, 14 words after the -c operand (the first: offline), a 5-line container-side script, no mxproof.txt
+  F12 quote_law   attempt-1: proof command seats=3 (want 3) violations=1
+                  emitted  : proof command seats=3 (want 3) violations=0
+ARM F: R427_LAUNCHCHAIN_SELFTEST_OK arms=12 (3 proof blocks + 4 W14-stop cases + 3 identity cases + the attempt-1 red control + the quote-law twin)
+R427_GATES_SELFTEST_OK A6 B3 C3 D4 E4 F12 (runner md5 1886ecc86f08ac119f05cdb5b9cd3ddd, oracle v2 md5 7b4fa12490dd853f96fe74e55a9bc34f, attempt-1 md5 4a95b2c0f0010140c35df65f350f1f7e)

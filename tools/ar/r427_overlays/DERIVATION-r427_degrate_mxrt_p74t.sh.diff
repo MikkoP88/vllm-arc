@@ -1,0 +1,1961 @@
+--- a/tools/ar/r426_oracle_stab_p74t.sh
++++ b/tools/ar/r427_degrate_mxrt_p74t.sh
+@@ -1,46 +1,61 @@
+ #!/bin/bash
+-# r426_oracle_stab_p74t.sh -- THE r426 ORACLE-STABILITY LEG ON p74t (cell C
+-# + the robust-answer battery + cell F), ONE verdict. DERIVED, NEVER
+-# HAND-EDITED: the output of tools/ar/r426_make_runner.py over the tracked
+-# r425 runner (md5 1890fdaab535ebe58355d03bc313b044) -- the derivation diff ships at
+-# tools/ar/r426_overlays/DERIVATION-r426_oracle_stab_p74t.sh.diff
++# r427_degrate_mxrt_p74t.sh -- THE r427 DEGENERATE-RATE RESOLUTION LEG ON p74t
++# (cell C + the battery v2 + THE MX CENSUS), ONE verdict. DERIVED, NEVER
++# HAND-EDITED: the output of tools/ar/r427_make_runner.py over the tracked
++# r426 runner (md5 431d86ccee221a4896b493d09ca16e3a) -- the derivation diff ships at
++# tools/ar/r427_overlays/DERIVATION-r427_degrate_mxrt_p74t.sh.diff
+ #
+-# CELL C -- the r425 cell-C leg carried VERBATIM (the r423 gates + the FM
+-# census + the fix-round reader laws) with the r426 additions:
+-#   1. THE WARM TRIGGER: a store span can sit PENDING in the worker and
+-#      flush only on the NEXT scheduler step (the r425 pass-1 window
+-#      carried the interlock's 10 lagged lines inside it); the trigger
+-#      sends a short cold request + a chaser and polls the store-line
+-#      count to stillness BEFORE a measured window opens, and every
+-#      battery pass runs its own chaser inside its OWN window.
+-#   2. THE CHUNK-PLAN GATE (the adapter chunk-accounting answer): the
+-#      pass-1 window must hold EXACTLY plan(14,931, 558) per worker --
+-#      idx {8064, 4608, 1152, 1152} + attn the same + mamba {1152, 1152}:
+-#      N Stored = the CHUNK SIZE, never a cumulative offset; the 11
+-#      slabs-per-tier = 4 full-prefill batch boundaries + the last-chunk
+-#      prefix cut + the decode tail pages (P=1152, B=8192).
+-#   3. THE ROBUST-ANSWER BATTERY: the answer term is the MAJORITY over
+-#      coherent completions (10 native records vs 11 loaded), never a
+-#      single native read -- the r425 conviction: the pair's native pass
+-#      stated 1001 on BOTH legs of one image+posture (1400 [the r423
+-#      bank] / 1399-at-the-cap [r424]); the tagged natives MISS the
+-#      untagged store through the lmcache.tag.arc key, the salted loads
+-#      MISS the native prefix cache through cache_salt alone.
+-#   4. THE PAIR SCORE, RECORDED: the r425 single-read churn_class gate
+-#      stays in the markers as a RECORDED COVARIATE -- the gate is the
+-#      battery's R426_BAT_CONTRACT.
+-# CELL F -- the qwen4 LMC-off native control: the same posture with
+-#   ARC_LMC=0 (NO probe overlay), nine native reads + the cross-boot
+-#   token comparison (RECORDED, never a gate) + the hook-transparent
+-#   gate. The r425 cells D + E are RETIRED (both GREEN in the r425
+-#   bank: the dense walk line + the gemma LMC-off cell).
+-# The r423 gates ride cell C VERBATIM. W14 is restored CLEAN at
+-# close-out (the EXIT trap; never left on an arc image).
++# CELL C -- the r426 cell-C leg carried VERBATIM (the r423 gates + the FM
++# census + the fix-round reader laws + the warm trigger + the chunk-plan
++# gate) with the r427 changes:
++#   1. THE DEGENERATE-RATE RESOLUTION BATTERY (v2): the r426 verdict's own
++#      honest FAIL was a small-population cross-read (2-of-11 loaded
++#      degenerate vs 0-of-10 native); the count monopoly is RETIRED. v2
++#      grows the Fisher population to 17+17 (10+10 greedy + 6+6 sampled)
++#      and adds THE ISOLATION ARM (R*L = the same probe KV loaded four
++#      more times vs R*N = the same prompt native four more times).
++#      Contract ladder, first match: UNREADABLE / SIGNATURE-BROKEN /
++#      ISOLATION-CONVICTED (4/4 loaded degenerate, 0/4 native) /
++#      BROKEN-DEGENERATE-RATE (the one-sided hypergeometric p < 0.05) /
++#      ORACLE-UNSTABLE / HELD-KNOWN / BROKEN-INFERIOR / HELD-NONINF --
++#      only HELD-* is green. The r426 pair classifier rides BYTE-IDENTICAL
++#      (one grading scale); the two r426 degenerate texts (the L4 greedy +
++#      the LS2 sampled) are the cross-boot REPRO terms (RECORDED).
++#   2. THE MX REGISTRY (the r409b consumer-side hunt, the idx + mamba
++#      tiers): the r427 overlay = the r424 vehicle + THE IDX/MAMBA
++#      ROUND-TRIP REGISTRY at the two connectors the r424 scope law named.
++#      THE OBJECT LAW (the in-image lmcache 0.5.6 source): every object a
++#      connector sees is ONE chunk and the load returns the STORED object
++#      itself with its chunk start -- so the whole-object byte digest at
++#      store is a valid identity oracle at load (hit), the chunk start a
++#      valid key-lineage term (pos) and the pass-1 arm flag a valid
++#      armed-lineage term (p1n, gated on the FIRST external load alone).
++#      Eight gates (R427_C_MX*); NEVER a pinned object count and NEVER a
++#      global p1n equality.
++#   3. CELL F RETIRED (GREEN in the r426 bank: the oracle convicted
++#      nondeterministic at the source, the robust majority 1400 on every
++#      population) -- the battery's own 21 natives carry the control.
++#   4. THE MX PROOF joins the preflight: three offline CPU proofs gate the
++#      vehicles BEFORE the W14 stop (a REFUSAL = the shipped bytes, no
++#      boot happened).
++#   5. THE LAUNCH-CHAIN HARDENING (the attempt-1 record, banked at
++#      results/2026-12-14-p77-r427-degrate-mxrt/leg/attempt1): ONE stray
++#      quote on the mx proof command swallowed the host lines after it --
++#      W14 was never stopped, the arc server died on the port W14 owns,
++#      and every cell measured W14's engine while the leg only COUNTED a
++#      failed identity gate. Two gates are now HARD (exit 1; the EXIT trap
++#      restores W14): the W14 stop is VERIFIED (no radiance-test process +
++#      no listener on host port 8000) and the identity responder must be
++#      this leg's own live EngineCore. The quote law rides the generator
++#      (quote_law) and the selftest convicts the attempt-1 bytes.
++# W14 is restored CLEAN at close-out (the EXIT trap; never left on an
++# arc image).
+ #
+ # THE RECIPE:
+-#   ARC_RIG=<user>@<rig-host> tools/ar/r426_ship_oracle.sh
+-#   ssh <user>@<rig-host> 'nohup setsid bash /root/build/r426_oracle_stab_p74t.sh > /root/build/p77_r426_oracle_stab/leg.log 2>&1 < /dev/null &' < /dev/null
+-#   (poll /root/build/p77_r426_oracle_stab/leg.log for R426_ORACLE_VERDICT)
++#   ARC_RIG=<user>@<rig-host> tools/ar/r427_ship_degrate.sh
++#   ssh <user>@<rig-host> 'nohup setsid bash /root/build/r427_degrate_mxrt_p74t.sh > /root/build/p77_r427_degrate_mxrt/leg.log 2>&1 < /dev/null &' < /dev/null
++#
++#   (poll /root/build/p77_r427_degrate_mxrt/leg.log for R427_DEGRATE_VERDICT)
+ #
+ set -uo pipefail
+ R=/root/build
+@@ -50,7 +65,7 @@
+ SERVED=qwen4-35b-a3b-fp8
+ PLE=/pleoffload_q4a3b
+ CACHE_GB=15
+-D=$R/p77_r426_oracle_stab
++D=$R/p77_r427_degrate_mxrt
+ GATE_FAIL=0
+ SERVE_MD5=c02fa7a2ea0b999eb6c74b3316e53ecc   # the rig's r386 build
+                       # (the r372 repo form + the r383 rig-side delta +
+@@ -69,17 +84,31 @@
+ DET_MD5=563832177444610436af5d15639ed46c         # the r418 kit detector (the registry publish: the certified page views keyed by data_ptr into lmcache_native._arc_pool_page_views; byte-identical to the p74s bytes)
+ XFER_MD5=6c4dd9f4372b895a8bfa7811b3ab9619        # the r418 transfer shadow (the ptrs-branch page-view consume, shape-guarded + the loud unregistered fallback; byte-identical to the p74s bytes)
+ HMA_MD5=8348b5bbf3d1ea1d318594d2e7740ccf          # the unchanged HMA connector
+-OVERLAY_DET=$R/r424/r424_rt_probe_det.py  # the cell-C FM2/FM3
++OVERLAY_DET=$R/r427/r427_mxrt_probe_det.py  # the cell-C FM2/FM3
+                         # probe overlay + THE r424 ROUND-TRIP
+-                        # REGISTRY (DERIVED by tools/ar/
+-                        # r424_make_runner.py from the committed
+-                        # r420 vehicle, md5-gated: the committed r418
+-                        # detector bytes + the r420 capture block
+-                        # [SEAT-FIXED + REGISTERED-READBACK] + ONE
+-                        # inserted call + the APPENDED registry;
+-                        # container-layer bind, the image bytes
+-                        # never touched)
+-OVERLAY_DET_MD5=7efb846eb1563d9e356d0db29e038f2d
++                        # REGISTRY + THE r427 IDX/MAMBA REGISTRY
++                        # (DERIVED by tools/ar/
++                        # r427_mxrt_block.py from the committed
++                        # r424 vehicle, md5-gated: its committed
++                        # bytes + ONE blank line + the appended
++                        # registry block; the P0c prefix law
++                        # asserted by the maker; container-layer
++                        # bind, the image bytes never touched)
++OVERLAY_DET_MD5=52cef638be7e194a0e3baacf780c246f
++R424_DET=$R/r424/r424_rt_probe_det.py  # the r427 overlay's DERIVATION
++                        # SOURCE, shipped beside it: the mx proof
++                        # mounts both for the prefix law; the r420
++                        # + r424 proofs ran GREEN over the r427
++                        # vehicle BEFORE the ship (banked at
++                        # preflight_mx/)
++R424_DET_MD5=7efb846eb1563d9e356d0db29e038f2d
++MXPROOF=$R/r427/r427_mxproof.py  # the mx registry's offline CPU
++                      # proof (the same transient recipe -- NO
++                      # engine boot, NO GPU; the registry proven
++                      # on the image's own torch over the
++                      # installed kit adapter's two connector
++                      # classes BEFORE the live leg)
++MXPROOF_MD5=9e2a35bf955cad52900011a5c7cbb4ba
+ R416_DET=$R/r424/r416_probe_det.py   # the committed r416 control
+                         # overlay (the N2 twin: the offline proof's
+                         # inertness + RED controls -- the stride-
+@@ -121,7 +150,7 @@
+ # is a NEW leg: move the old dir aside before launching. leg.log is the
+ # launch's own redirect, NEVER a staleness witness.
+ if [ -e "$D/markers.txt" ] || [ -e "$D/VERDICT.md" ] || [ -e "$D/bootC.txt" ]; then
+-  echo "R426_STALE_LEGDIR: FAIL ($D holds a prior leg's artifacts -- move it aside first; a re-leg is a new leg)"
++  echo "R427_STALE_LEGDIR: FAIL ($D holds a prior leg's artifacts -- move it aside first; a re-leg is a new leg)"
+   exit 1
+ fi
+ 
+@@ -225,7 +254,7 @@
+ print("WARM_FULL", repr(t))' > "$CD/probe_warm.out" 2>&1
+   cat "$CD/probe_warm.out"
+   grep -q "WARM_OK" "$CD/probe_warm.out" \
+-    || { echo "R426_A_WARMREQ: FAIL (the warm re-send returned nothing -- read $CD/probe_warm.out)"; GATE_FAIL=$((GATE_FAIL+1)); return; }
++    || { echo "R427_A_WARMREQ: FAIL (the warm re-send returned nothing -- read $CD/probe_warm.out)"; GATE_FAIL=$((GATE_FAIL+1)); return; }
+   # the hit-line census from the serve log (bank, never gate -- the
+   # observable-level question is the run's own discovery)
+   : > "$CD/lmc_hit_lines.txt"
+@@ -239,9 +268,9 @@
+   P1=$(grep -m1 "^PROMPT_FULL" "$CD/probe_cellA.out" 2>/dev/null || true)
+   P2=$(grep -m1 "^WARM_FULL" "$CD/probe_warm.out" 2>/dev/null || true)
+   if [ -n "$P1" ] && [ "$P1" = "PROMPT_FULL${P2#WARM_FULL}" ]; then
+-    echo "R426_A_WARMREHIT_OK (the warm re-send BYTE-IDENTICAL to the cold Paris generation -- the native cache-hit path changes NOTHING; the N2/N4-class integrity law)"
++    echo "R427_A_WARMREHIT_OK (the warm re-send BYTE-IDENTICAL to the cold Paris generation -- the native cache-hit path changes NOTHING; the N2/N4-class integrity law)"
+   else
+-    echo "R426_A_WARMREHIT: FAIL (the warm re-send diverged from the cold Paris generation: cold='$P1' warm='$P2' -- the cache path CORRUPTED the outputs = RED; read $CD/probe_warm.out)"; GATE_FAIL=$((GATE_FAIL+1))
++    echo "R427_A_WARMREHIT: FAIL (the warm re-send diverged from the cold Paris generation: cold='$P1' warm='$P2' -- the cache path CORRUPTED the outputs = RED; read $CD/probe_warm.out)"; GATE_FAIL=$((GATE_FAIL+1))
+   fi
+ }
+ 
+@@ -1046,9 +1075,9 @@
+   fi
+   echo "chunk_gate pre=$CP_PRE win=$CP_CLS pre_stored=${pw:-NA} win_stored=${ww:-NA} stores1=$3 s1eq=$s1eq" | tee -a "$D/markers.txt"
+   if [ "$CP_CLS" = "EXACT" ] && [ "$s1eq" = "1" ] && { [ "$CP_PRE" = "EMPTY" ] || [ "$CP_PRE" = "EXACT" ]; }; then
+-    echo "R426_A_P1WINDOW_OK (pre=$CP_PRE win=EXACT s1eq=1: the pass-1 window holds EXACTLY the probe's chunk plan per worker -- N Stored = the chunk SIZE, the 20 lines = idx {8064, 4608, 1152, 1152} + attn the same + mamba {1152, 1152} x 2 workers)"
++    echo "R427_A_P1WINDOW_OK (pre=$CP_PRE win=EXACT s1eq=1: the pass-1 window holds EXACTLY the probe's chunk plan per worker -- N Stored = the chunk SIZE, the 20 lines = idx {8064, 4608, 1152, 1152} + attn the same + mamba {1152, 1152} x 2 workers)"
+   else
+-    echo "R426_A_P1WINDOW: FAIL (pre=$CP_PRE win=$CP_CLS s1eq=$s1eq -- EXACT is the green class; ILK+PLAN = the interlock's lagged spans landed inside the window [the warm trigger did not flush them]; read $D/chunkwin/win.txt)"
++    echo "R427_A_P1WINDOW: FAIL (pre=$CP_PRE win=$CP_CLS s1eq=$s1eq -- EXACT is the green class; ILK+PLAN = the interlock's lagged spans landed inside the window [the warm trigger did not flush them]; read $D/chunkwin/win.txt)"
+     GATE_FAIL=$((GATE_FAIL+1))
+   fi
+ }
+@@ -1058,22 +1087,27 @@
+   cat "$D/chunk_load.txt" | tee -a "$D/markers.txt"
+   CL_CLS=$(sed -n 's/^chunk_load .*cls=\([A-Z]*\) .*/\1/p' "$D/chunk_load.txt" 2>/dev/null | head -1)
+   if [ "${CL_CLS:-UNREAD}" = "EXACT" ]; then
+-    echo "R426_A_CHUNKLOAD_OK (every load event attn == idx == P*k with k in the banked k-set: 12672 = 11 pages x 1152 -- the deepest boundary at which the probe's chunk plan banks a mamba object, the joint lookup's answer)"
++    echo "R427_A_CHUNKLOAD_OK (every load event attn == idx == P*k with k in the banked k-set: 12672 = 11 pages x 1152 -- the deepest boundary at which the probe's chunk plan banks a mamba object, the joint lookup's answer)"
+   else
+-    echo "R426_A_CHUNKLOAD: FAIL (cls=${CL_CLS:-UNREAD} -- read $D/chunk_load.txt)"
++    echo "R427_A_CHUNKLOAD: FAIL (cls=${CL_CLS:-UNREAD} -- read $D/chunk_load.txt)"
+     GATE_FAIL=$((GATE_FAIL+1))
+   fi
+ }
+-build_battery_payloads() {  # $1 = the battery dir  $2 = the probe json -- the 13 battery payloads
+-  # THE ROBUST-ANSWER BATTERY (r426): the same prompt as the probe, four
+-  # populations. L = LOADED (cache_salt only: the salt enters the native
+-  # block hash alone -> a native prefix-cache MISS; the LMCache key is built
+-  # from the token ids, untagged -> an external HIT). N = NATIVE (cache_salt
+-  # AND lmcache.tag.arc: the tag is part of the LMCache key -> the primary
+-  # lookup MISSES, the mamba joint lookup is guarded by a primary hit ->
+-  # full native recompute on every tier). Greedy = temperature 0 with
+-  # logprobs 2 (token ids + the top-2 margin); sampled = temperature 1.0,
+-  # top_k 20, top_p 0.95, fixed seeds, logprobs 1 (the nan canary).
++build_battery_payloads() {  # $1 = the battery dir  $2 = the probe json -- the 40 battery payloads
++  # THE DEGENERATE-RATE RESOLUTION BATTERY (r427): the r426 populations
++  # (4 loaded + 3 native greedy, 6+6 sampled) were too small to separate a
++  # real loaded-side degenerate monopoly from noise -- the r426 verdict's
++  # own honest cross-read (2-of-11 vs 0-of-10). v2 grows the Fisher
++  # population to 17+17 (10+10 greedy + 6+6 sampled) and adds the
++  # ISOLATION arm: R*L = the SAME probe KV loaded four more times (fresh
++  # salts, no tags -> the LMCache key is the token ids -> an external HIT
++  # every time; the loaded CONTENT identical every repeat) vs R*N = the
++  # same prompt native four more times (fresh salts + distinct tags -> a
++  # full recompute every repeat). A deterministic loaded-content class
++  # reproduces 4/4 loaded and 0/4 native (ISOLATION-CONVICTED); a
++  # per-request coin fires natively at its own rate and the Fisher arm
++  # arbitrates. Greedy = temperature 0 with logprobs 2; sampled =
++  # temperature 1.0, top_k 20, top_p 0.95, fixed seeds, logprobs 1.
+   python3 - "$1" "$2" <<'PYEOF'
+ import json
+ import sys
+@@ -1105,15 +1139,19 @@
+     print("payload", name, "salt=" + str(salt), "tag=" + str(tag), "seed=" + str(seed))
+ 
+ 
+-for n in range(1, 5):
++for n in range(1, 11):
+     write("L%d" % n, "arcL%d" % n, None, None)
+-for n in range(1, 4):
++for n in range(1, 11):
+     write("N%d" % n, "arcN%d" % n, "n%d" % n, None)
+ for n in range(1, 7):
+-    write("LS%d" % n, "arcLS%d" % n, None, 42600 + n)
++    write("LS%d" % n, "arcLS%d" % n, None, 42700 + n)
+ for n in range(1, 7):
+-    write("NS%d" % n, "arcNS%d" % n, "ns%d" % n, 42620 + n)
+-print("battery_payloads", d, "l_greedy=4 n_greedy=3 l_sampled=6 n_sampled=6 cap", cap)
++    write("NS%d" % n, "arcNS%d" % n, "ns%d" % n, 42720 + n)
++for n in range(1, 5):
++    write("R%dL" % n, "arcR%dL" % n, None, None)
++for n in range(1, 5):
++    write("R%dN" % n, "arcR%dN" % n, "r%dn" % n, None)
++print("battery_payloads", d, "l_greedy=10 n_greedy=10 l_sampled=6 n_sampled=6 iso_l=4 iso_n=4 cap", cap)
+ PYEOF
+ }
+ 
+@@ -1153,7 +1191,7 @@
+   printf '%s\n' "$1" | sed -n "s/.* $2=\([^ ]*\)\( \|$\).*/\1/p" | head -1
+ }
+ 
+-oracle_read() {  # oracle_read X|C|F <args...> -- THE ORACLE READER (heredoc; exit 0 = its own OK)
++oracle_read() {  # oracle_read X|C <args...> -- THE ORACLE READER v2 (heredoc; exit 0 = its own OK)
+   python3 - "$@" <<'PYEOF'
+ import ast
+ import collections
+@@ -1165,11 +1203,14 @@
+ import unicodedata
+ import zlib
+ 
+-# THE ORACLE READER: the r425 content-contract classifier defs carried
+-# VERBATIM (REP_DOM .. capped), then the r426 record layer -- every
+-# completion (the r425 .out record form OR the raw API JSON) graded on
+-# ONE scale. KNOWN = the probe's known answer. Voters = grade >= 1 with a
+-# stated value; the answer term is the MAJORITY over voters.
++# THE ORACLE READER: the r426 classifier defs carried VERBATIM (REP_DOM
++# .. capped), then the r427 record layer -- every completion (the r425
++# .out record form OR the raw API JSON) graded on ONE scale. KNOWN = the
++# probe's known answer. Voters = grade >= 1 with a stated value; the
++# answer term is the MAJORITY over voters. The r426 banked pair md5s +
++# the two r426 degenerate text md5s are the CROSS-BOOT REPRO terms
++# (recorded, never gates); PRIOR is the r426 degenerate census carried as
++# context, derived from the r426 bank never typed.
+ REP_DOM = 0.25
+ REP_ZR = 0.10
+ def rep_guard(text):
+@@ -1296,12 +1337,18 @@
+     return ct >= cap
+ 
+ 
+-
+ CAP = 1024
+ KNOWN = 1400
+-P1_MD5 = "4ece5753e2a777a5b6027d3d5f4b92ce"
+-P2_MD5 = "976d9e0e310b54c7fed4439697cb8d8b"
+-EXP = {"C": (10, 11), "F": (9, 0)}
++P1_MD5 = "2fa1e600775a36a4f1050d2926bb516a"
++P2_MD5 = "68724289fb7f208766f0e363b1443575"
++L4_MD5 = "e5a6efa97f67629de06f491f89e88e3d"
++LS2_MD5 = "eb9608d24d0d0c23e0c480ed29607a59"
++PRIOR = (
++    "contract=BROKEN-DEGENERATE why=deg_n=0_deg_l=2 parsed_n=10 parsed_l=11 "
++    "nat_det=NONDET nat_fd=1 ld_det=NONDET ld_fd=1 x_det=NONDET x_fd=1 known_n=9 "
++    "known_l=8 maj_n=1400 maj_l=1400 deg_n=0 deg_l=2 cap_n=3 cap_l=6 sigbad=0"
++)
++EXP = {"C": (21, 21), "FISHER": (17, 17), "ISO": (4, 4)}
+ 
+ 
+ def md5(t):
+@@ -1356,11 +1403,11 @@
+     full = None
+     try:
+         with open(path, encoding="utf-8", errors="replace") as fh:
+-            for l in fh.read().split("\n"):
+-                if l.startswith(tag + "_OK "):
+-                    ok = l
+-                elif l.startswith(tag + "_FULL "):
+-                    full = l
++            for ln in fh.read().split("\n"):
++                if ln.startswith(tag + "_OK "):
++                    ok = ln
++                elif ln.startswith(tag + "_FULL "):
++                    full = ln
+     except OSError:
+         return None
+     if ok is None or full is None:
+@@ -1428,10 +1475,7 @@
+     if r is None:
+         return "oracle {} ok=0 src=unreadable".format(tag)
+     tm = md5(r["text"])
+-    if r["ids"]:
+-        im = hashlib.md5(",".join(r["ids"]).encode("utf-8", "replace")).hexdigest()[:12]
+-    else:
+-        im = "-"
++    im = hashlib.md5(",".join(r["ids"]).encode("utf-8", "replace")).hexdigest()[:12] if r["ids"] else "-"
+     return ("oracle {} ok=1 src={} finish={} ct={} pt={} cls={} rep={}/{} answer={} stated={} "
+             "grade={} nan={} n_ids={} ids_md5={} text_md5={} p1={} p2={}".format(
+                 tag, r["src"], r["fin"] or "-", r["ctv"], r["pt"], r["cls"], round(r["dom"], 4),
+@@ -1476,10 +1520,10 @@
+     c = {}
+     try:
+         with open(path, encoding="utf-8", errors="replace") as fh:
+-            for l in fh.read().split("\n"):
+-                if not l.startswith("chunk_census "):
++            for ln in fh.read().split("\n"):
++                if not ln.startswith("chunk_census "):
+                     continue
+-                f = l.split()
++                f = ln.split()
+                 d = {}
+                 for kv in f[2:]:
+                     if "=" in kv:
+@@ -1512,11 +1556,38 @@
+ def load_manifest(path):
+     rows = []
+     with open(path, encoding="utf-8", errors="replace") as fh:
+-        for l in fh.read().split("\n"):
+-            if l.strip():
+-                tag, cls, mode_, p = l.split("\t")
++        for ln in fh.read().split("\n"):
++            if ln.strip():
++                tag, cls, mode_, p = ln.split("\t")
+                 rows.append((tag, cls, mode_, p))
+     return rows
++
++
++def fisher_p(k1, n1, k2, n2):
++    # the one-sided hypergeometric tail: conditioning on the pooled
++    # degenerate count T, P(X >= k1) for X ~ Hypergeom(n1+n2, T, n1).
++    # At or below the null expectation the enrichment is absent (p=1).
++    t = k1 + k2
++    if t == 0 or k1 * n2 <= k2 * n1:
++        return 1.0
++    num = 0
++    for k in range(k1, min(t, n1) + 1):
++        num += math.comb(n1, k) * math.comb(n2, t - k)
++    return num / math.comb(n1 + n2, t)
++
++
++def tmd5(recs, tag):
++    for t, c, m, r in recs:
++        if t == tag and r is not None:
++            return md5(r["text"])
++    return "NA"
++
++
++def repro(recs, tag, want):
++    got = tmd5(recs, tag)
++    if got == "NA" or want == "NA":
++        return "NA"
++    return "match" if got == want else "differ"
+ 
+ 
+ def battery(census_path, manifest):
+@@ -1541,40 +1612,68 @@
+     n_ok = [x[3] for x in nat if x[3] is not None]
+     l_ok = [x[3] for x in ldr if x[3] is not None]
+     unread = [x[0] for x in recs if x[3] is None]
+-    gn = [x for x in nat if x[2] == "greedy" and x[3] and x[3]["ids"]]
+-    gl = [x for x in ldr if x[2] == "greedy" and x[3] and x[3]["ids"]]
+-    gnr = [x[3] for x in gn]
+-    glr = [x[3] for x in gl]
+-    deg_n = sum([1 for r in n_ok if r["g"] == 0])
+-    deg_l = sum([1 for r in l_ok if r["g"] == 0])
++    # THE FISHER POPULATION (mode != iso) + THE ISOLATION CENSUS (mode == iso)
++    n_f = [x[3] for x in nat if x[2] != "iso" and x[3] is not None]
++    l_f = [x[3] for x in ldr if x[2] != "iso" and x[3] is not None]
++    n_i = [x[3] for x in nat if x[2] == "iso" and x[3] is not None]
++    l_i = [x[3] for x in ldr if x[2] == "iso" and x[3] is not None]
++    deg_n = sum([1 for r in n_f if r["g"] == 0])
++    deg_l = sum([1 for r in l_f if r["g"] == 0])
++    iso_n_deg = sum([1 for r in n_i if r["g"] == 0])
++    iso_l_deg = sum([1 for r in l_i if r["g"] == 0])
++    fp = round(fisher_p(deg_l, len(l_f), deg_n, len(n_f)), 4)
++    ip = round(fisher_p(iso_l_deg, len(l_i), iso_n_deg, len(n_i)), 4)
+     cap_n = sum([1 for r in n_ok if r["capd"]])
+     cap_l = sum([1 for r in l_ok if r["capd"]])
+     kn_n = sum([1 for r in n_ok if r["st"] == KNOWN])
+     kn_l = sum([1 for r in l_ok if r["st"] == KNOWN])
+     maj_n, vn = majority(n_ok)
+     maj_l, vl = majority(l_ok)
++    # the token-level determinism classes cover every greedy-ids carrier
++    # (the Fisher greedy rows AND the iso rows)
++    gn = [x for x in nat if x[2] != "sampled" and x[3] and x[3]["ids"]]
++    gl = [x for x in ldr if x[2] != "sampled" and x[3] and x[3]["ids"]]
++    gnr = [x[3] for x in gn]
++    glr = [x[3] for x in gl]
+     nd, nfd = pop_det(gnr)
+     ld_, lfd = pop_det(glr)
+     xd, xfd = pop_det(gnr + glr)
++    deg_an = sum([1 for r in n_ok if r["g"] == 0])
++    deg_al = sum([1 for r in l_ok if r["g"] == 0])
+     print("battery_pop nat n={} parsed={} degenerate={} capped={} known={} maj={} voters={}".format(
+-        len(nat), len(n_ok), deg_n, cap_n, kn_n, maj_n, vn))
++        len(nat), len(n_ok), deg_an, cap_n, kn_n, maj_n, vn))
+     print("battery_pop ld n={} parsed={} degenerate={} capped={} known={} maj={} voters={}".format(
+-        len(ldr), len(l_ok), deg_l, cap_l, kn_l, maj_l, vl))
++        len(ldr), len(l_ok), deg_al, cap_l, kn_l, maj_l, vl))
++    print("battery_fisher nat={}/{} ld={}/{} p={} (one-sided: the loaded-side degenerate "
++          "enrichment; convicts only at p < 0.05)".format(deg_n, len(n_f), deg_l, len(l_f), fp))
++    print("battery_iso nat={}/{} ld={}/{} p={} (the R*L vs R*N repeats: a deterministic "
++          "loaded-content class reads 4/0)".format(iso_n_deg, len(n_i), iso_l_deg, len(l_i), ip))
++    print("battery_prior " + PRIOR)
++    print("r426_repro L4={} LS2={} (the r426 banked degenerate texts vs THIS boot: match = the "
++          "same degenerate trajectory across boots)".format(
++              repro(recs, "L4", L4_MD5), repro(recs, "LS2", LS2_MD5)))
+     print("battery_det nat_greedy={}:{} ld_greedy={}:{} cross_greedy={}:{}".format(nd, nfd, ld_, lfd, xd, xfd))
+     fd_line("nat_greedy", [(x[0], x[3]) for x in gn], nfd)
+     fd_line("ld_greedy", [(x[0], x[3]) for x in gl], lfd)
+     fd_line("cross_greedy", [(x[0], x[3]) for x in gn + gl], xfd)
+     exp_n, exp_l = EXP["C"]
+-    if unread or len(n_ok) != exp_n or len(l_ok) != exp_l:
++    exp_fn, exp_fl = EXP["FISHER"]
++    if unread or len(n_ok) != exp_n or len(l_ok) != exp_l \
++            or len(n_f) != exp_fn or len(l_f) != exp_fl or len(n_i) != 4 or len(l_i) != 4:
+         cls = "UNREADABLE"
+-        why = "unread={} parsed_n={}/{} parsed_l={}/{}".format(
+-            ",".join(unread) or "-", len(n_ok), exp_n, len(l_ok), exp_l)
++        why = "unread={} parsed_n={}/{} parsed_l={}/{} fisher_n={}/{} fisher_l={}/{} iso={}/{}".format(
++            ",".join(unread) or "-", len(n_ok), exp_n, len(l_ok), exp_l, len(n_f), exp_fn,
++            len(l_f), exp_fl, len(n_i), len(l_i))
+     elif sigbad:
+         cls = "SIGNATURE-BROKEN"
+         why = "sigbad=" + ",".join(sigbad)
+-    elif deg_l > deg_n or (any(r["g"] == 0 for r in glr) and all(r["g"] >= 1 for r in gnr)):
+-        cls = "BROKEN-DEGENERATE"
+-        why = "deg_n={} deg_l={}".format(deg_n, deg_l)
++    elif iso_l_deg == len(l_i) and iso_n_deg == 0 and len(l_i) >= 3:
++        cls = "ISOLATION-CONVICTED"
++        why = "the L4 class isolated: {}/{} loaded repeats degenerate, {}/{} native".format(
++            iso_l_deg, len(l_i), iso_n_deg, len(n_i))
++    elif deg_l > deg_n and fp < 0.05:
++        cls = "BROKEN-DEGENERATE-RATE"
++        why = "deg_n={}/{} deg_l={}/{} p={}".format(deg_n, len(n_f), deg_l, len(l_f), fp)
+     elif not any(r["g"] >= 1 for r in n_ok):
+         cls = "ORACLE-UNSTABLE"
+         why = "no coherent native record"
+@@ -1587,89 +1686,60 @@
+     else:
+         cls = "HELD-NONINF"
+         why = "the loaded side is not inferior to native (majority {} vs {})".format(maj_l, maj_n)
+-    print("battery_verdict contract={} why={} parsed_n={} parsed_l={} nat_det={} nat_fd={} "
+-          "ld_det={} ld_fd={} x_det={} x_fd={} known_n={} known_l={} maj_n={} maj_l={} "
+-          "deg_n={} deg_l={} cap_n={} cap_l={} sigbad={}".format(
+-              cls, why.replace(" ", "_"), len(n_ok), len(l_ok), nd, nfd, ld_, lfd, xd, xfd,
+-              kn_n, kn_l, maj_n, maj_l, deg_n, deg_l, cap_n, cap_l, ",".join(sigbad) or "0"))
++    print("battery_verdict contract={} why={} parsed_n={} parsed_l={} fisher_n={} fisher_l={} "
++          "iso_n={} iso_l={} deg_n={} deg_l={} iso_n_deg={} iso_l_deg={} fisher_p={} iso_p={} "
++          "r426_l4={} r426_ls2={} nat_det={} nat_fd={} ld_det={} ld_fd={} x_det={} x_fd={} "
++          "known_n={} known_l={} maj_n={} maj_l={} cap_n={} cap_l={} sigbad={}".format(
++              cls, why.replace(" ", "_"), len(n_ok), len(l_ok), len(n_f), len(l_f), len(n_i),
++              len(l_i), deg_n, deg_l, iso_n_deg, iso_l_deg, fp, ip,
++              repro(recs, "L4", L4_MD5), repro(recs, "LS2", LS2_MD5),
++              nd, nfd, ld_, lfd, xd, xfd, kn_n, kn_l, maj_n, maj_l, cap_n, cap_l,
++              ",".join(sigbad) or "0"))
+     sys.exit(0 if cls.startswith("HELD") else 1)
+-
+-
+-def cellf(manifest, ref, cmaj):
+-    recs = []
+-    for tag, cls, mode_, path in load_manifest(manifest):
+-        r = grade(read_rec(path, tag))
+-        recs.append((tag, mode_, r))
+-        print(rline(tag, r))
+-    ok = [x[2] for x in recs if x[2] is not None]
+-    exp_n, _ = EXP["F"]
+-    deg = sum([1 for r in ok if r["g"] == 0])
+-    cap = sum([1 for r in ok if r["capd"]])
+-    nan = sum([r["nan"] for r in ok])
+-    gd = {x[0]: x[2] for x in recs if x[1] == "greedy" and x[2] and x[2]["ids"]}
+-    grec = [x[2] for x in recs if x[1] == "greedy" and x[2] is not None]
+-    gdeg = sum([1 for r in grec if r["g"] == 0])
+-    cref = []
+-    for t, c, m, p in load_manifest(ref):
+-        if c == "nat" and m == "greedy":
+-            r = grade(read_rec(p, t))
+-            if r and r["ids"]:
+-                cref.append((t, r))
+-    wd, wfd = pop_det([gd[t] for t in ("F0", "F0b") if t in gd])
+-    sd, sfd = pop_det([gd[t] for t in ("F0", "F1") if t in gd])
+-    ordered = cref + [(t, gd[t]) for t in sorted(gd)]
+-    xbd, xbfd = pop_det([r for t, r in ordered])
+-    cd, cfd = pop_det([r for t, r in cref])
+-    maj, voters = majority(ok)
+-    kn = sum([1 for r in ok if r["st"] == KNOWN])
+-    print("f_det warm={}:{} salt={}:{} xboot={}:{} cellc_greedy={}:{}".format(wd, wfd, sd, sfd, xbd, xbfd, cd, cfd))
+-    fd_line("xboot", ordered, xbfd)
+-    fd_line("f_warm", [("F0", gd["F0"]), ("F0b", gd["F0b"])] if "F0" in gd and "F0b" in gd else [], wfd)
+-    fd_line("f_salt", [("F0", gd["F0"]), ("F1", gd["F1"])] if "F0" in gd and "F1" in gd else [], sfd)
+-    print("f_verdict parsed={} expected={} degenerate={} greedy_degenerate={} capped={} nan={} "
+-          "known={} majority={} voters={} cellc_maj={} warm={} wfd={} salt={} sfd={} xboot={} "
+-          "xbfd={} cellc_det={} cellc_fd={}".format(
+-              len(ok), exp_n, deg, gdeg, cap, nan, kn, maj, voters, cmaj, wd, wfd, sd, sfd,
+-              xbd, xbfd, cd, cfd))
+-    sys.exit(0 if (len(ok) == exp_n and gdeg == 0 and nan == 0) else 1)
+ 
+ 
+ mode = sys.argv[1]
+ if mode == "X":
+     for tag, path in (("CHURN1", sys.argv[2]), ("CHURN2", sys.argv[3])):
+-        print(rline(tag, grade(read_out(path, tag))))
++        print(rline(tag, grade(read_rec(path, tag))))
+     sys.exit(0)
+ if mode == "C":
+     battery(sys.argv[2], sys.argv[3])
+-if mode == "F":
+-    cellf(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else "NA")
+ sys.exit(2)
+ 
+ PYEOF
+ }
+ 
+-battery_cell() {  # THE ROBUST-ANSWER BATTERY on the live cell-C engine: 13 passes + the P1/P2 windows
++battery_cell() {  # THE DEGENERATE-RATE RESOLUTION BATTERY on the live cell-C engine: 40 passes
+   # The answer term is the MAJORITY over coherent completions on each side,
+-  # never a single native read. Contract classes (first match): UNREADABLE /
+-  # SIGNATURE-BROKEN / BROKEN-DEGENERATE / ORACLE-UNSTABLE / HELD-KNOWN /
++  # never a single native read. The degenerate-rate contract (first match):
++  # UNREADABLE / SIGNATURE-BROKEN / ISOLATION-CONVICTED (the R*L repeats
++  # degenerate 4/4 loaded and the R*N repeats 0/4 native -- the deterministic
++  # loaded-content class isolated) / BROKEN-DEGENERATE-RATE (the loaded-side
++  # degenerate enrichment real at the one-sided hypergeometric p < 0.05 over
++  # the 17+17 Fisher population) / ORACLE-UNSTABLE / HELD-KNOWN /
+   # BROKEN-INFERIOR / HELD-NONINF -- only HELD-* is green. The token-level
+-  # determinism classes are RECORDED, never gates.
+-  local tag v rc pn pl sb nd nfd ld lfd xd xfd
++  # determinism classes + the cross-boot repro terms are RECORDED, never gates.
++  local tag v rc pn pl sb nd nfd ld lfd xd xfd il in idg fp l4r ls2r
+   mkdir -p "$D/bat/win"
+   build_battery_payloads "$D/bat" "$D/churn/churn_probe.json" > "$D/bat/payloads.txt" 2>&1 || true
+   grep -q "^battery_payloads " "$D/bat/payloads.txt" 2>/dev/null \
+-    || echo "R426_BAT_PAYLOADS: WARN (the payload builder did not finish -- read $D/bat/payloads.txt)"
+-  for tag in L1 L2 L3 L4 N1 N2 N3 LS1 LS2 LS3 LS4 LS5 LS6 NS1 NS2 NS3 NS4 NS5 NS6; do
++    || echo "R427_BAT_PAYLOADS: WARN (the payload builder did not finish -- read $D/bat/payloads.txt)"
++  for tag in L1 L2 L3 L4 L5 L6 L7 L8 L9 L10 N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 \
++             LS1 LS2 LS3 LS4 LS5 LS6 NS1 NS2 NS3 NS4 NS5 NS6 \
++             R1L R2L R3L R4L R1N R2N R3N R4N; do
+     bat_pass "$tag" "$D/bat/$tag.json" "$D/bat/$tag.out" "$D/bat"
+   done
+-  # the manifest: tag <TAB> nat|ld <TAB> greedy|sampled <TAB> the record (the raw responses)
++  # the manifest: tag <TAB> nat|ld <TAB> greedy|sampled|iso <TAB> the record
+   {
+     printf 'P1\tnat\tgreedy\t%s\n' "$D/churn_pass1_resp.json"
+     printf 'P2\tld\tgreedy\t%s\n' "$D/churn_pass2_resp.json"
+-    for tag in L1 L2 L3 L4; do printf '%s\tld\tgreedy\t%s\n' "$tag" "$D/bat/${tag}_resp.json"; done
+-    for tag in N1 N2 N3; do printf '%s\tnat\tgreedy\t%s\n' "$tag" "$D/bat/${tag}_resp.json"; done
++    for tag in L1 L2 L3 L4 L5 L6 L7 L8 L9 L10; do printf '%s\tld\tgreedy\t%s\n' "$tag" "$D/bat/${tag}_resp.json"; done
++    for tag in N1 N2 N3 N4 N5 N6 N7 N8 N9 N10; do printf '%s\tnat\tgreedy\t%s\n' "$tag" "$D/bat/${tag}_resp.json"; done
+     for tag in LS1 LS2 LS3 LS4 LS5 LS6; do printf '%s\tld\tsampled\t%s\n' "$tag" "$D/bat/${tag}_resp.json"; done
+     for tag in NS1 NS2 NS3 NS4 NS5 NS6; do printf '%s\tnat\tsampled\t%s\n' "$tag" "$D/bat/${tag}_resp.json"; done
++    for tag in R1L R2L R3L R4L; do printf '%s\tld\tiso\t%s\n' "$tag" "$D/bat/${tag}_resp.json"; done
++    for tag in R1N R2N R3N R4N; do printf '%s\tnat\tiso\t%s\n' "$tag" "$D/bat/${tag}_resp.json"; done
+   } > "$D/bat/manifest.txt"
+   bat_census
+   oracle_read C "$D/bat/census.txt" "$D/bat/manifest.txt" > "$D/bat/oracle.txt" 2>&1
+@@ -1680,130 +1750,203 @@
+   BATV_CLS=$(printf '%s\n' "$v" | sed -n 's/^battery_verdict contract=\([^ ]*\) .*/\1/p' | head -1)
+   BATV_CLS=${BATV_CLS:-UNREAD}
+   RBV="rc=$rc ${v:-battery_verdict MISSING}"
+-  echo "R426_BAT_RECORD ${v:-battery_verdict MISSING (read $D/bat/oracle.txt)}" | tee -a "$D/markers.txt"
++  echo "R427_BAT_RECORD ${v:-battery_verdict MISSING (read $D/bat/oracle.txt)}" | tee -a "$D/markers.txt"
+   pn=$(vfield "$v" parsed_n)
+   pl=$(vfield "$v" parsed_l)
+   sb=$(vfield "$v" sigbad)
++  il=$(vfield "$v" iso_l)
++  in=$(vfield "$v" iso_n)
++  idg=$(vfield "$v" iso_l_deg)
++  ing=$(vfield "$v" iso_n_deg)
++  fp=$(vfield "$v" fisher_p)
++  l4r=$(vfield "$v" r426_l4)
++  ls2r=$(vfield "$v" r426_ls2)
+   nd=$(vfield "$v" nat_det)
+   nfd=$(vfield "$v" nat_fd)
+   ld=$(vfield "$v" ld_det)
+   lfd=$(vfield "$v" ld_fd)
+   xd=$(vfield "$v" x_det)
+   xfd=$(vfield "$v" x_fd)
+-  if [ "${pn:-0}" = "10" ] && [ "${pl:-0}" = "11" ]; then
+-    echo "R426_BAT_NONVACUOUS parsed_n=$pn parsed_l=$pl (every expected record read)"
++  if [ "${pn:-0}" = "21" ] && [ "${pl:-0}" = "21" ]; then
++    echo "R427_BAT_NONVACUOUS parsed_n=$pn parsed_l=$pl (every expected record read: 17+17 Fisher + 4+4 iso)"
+   else
+-    echo "R426_BAT_NONVACUOUS: FAIL (parsed_n=${pn:-NA} of 10 parsed_l=${pl:-NA} of 11 -- read $D/bat/oracle.txt)"
++    echo "R427_BAT_NONVACUOUS: FAIL (parsed_n=${pn:-NA} of 21 parsed_l=${pl:-NA} of 21 -- read $D/bat/oracle.txt)"
+     GATE_FAIL=$((GATE_FAIL+1))
+   fi
+   if [ "${sb:-MISSING}" = "0" ]; then
+-    echo "R426_BAT_SIGNATURE OK (every pass ran in its own mode: natives loads=0 fm3=0, loaded loads>=1 fm3>=1 loadbad=0)"
++    echo "R427_BAT_SIGNATURE OK (every pass ran in its own mode: natives loads=0 fm3=0, loaded loads>=1 fm3>=1 loadbad=0 -- the iso rows included: R*L are true loaded passes, R*N true natives)"
+   else
+-    echo "R426_BAT_SIGNATURE: FAIL (sigbad=${sb:-NA} -- a pass did not run in its mode; read the battery_sig lines in $D/bat/oracle.txt)"
++    echo "R427_BAT_SIGNATURE: FAIL (sigbad=${sb:-NA} -- a pass did not run in its mode; read the battery_sig lines in $D/bat/oracle.txt)"
+     GATE_FAIL=$((GATE_FAIL+1))
+   fi
+-  echo "R426_BAT_NATIVE_DET class=${nd:-NA} fd=${nfd:-NA} (RECORDED, never a gate: the greedy natives P1 N1 N2 N3 token-for-token)"
+-  echo "R426_BAT_LOADED_DET class=${ld:-NA} fd=${lfd:-NA} cross=${xd:-NA} xfd=${xfd:-NA} (RECORDED, never a gate)"
++  echo "R427_BAT_ISO loaded=${idg:-NA}/${il:-NA} degenerate native=${ing:-NA}/${in:-NA} degenerate r426_l4=${l4r:-NA} r426_ls2=${ls2r:-NA} (RECORDED, never a gate alone: the isolation arm's own census [degenerate of the population per side] + the cross-boot repro of the two r426 degenerate texts)"
++  echo "R427_BAT_RATE deg_n=$(vfield "$v" deg_n) deg_l=$(vfield "$v" deg_l) fisher_p=${fp:-NA} (RECORDED: the one-sided rate term over the 17+17 Fisher population; the contract reads it only inside the ladder)"
++  echo "R427_BAT_NATIVE_DET class=${nd:-NA} fd=${nfd:-NA} (RECORDED, never a gate: the greedy+iso natives P1 N1..N10 R1N..R4N token-for-token)"
++  echo "R427_BAT_LOADED_DET class=${ld:-NA} fd=${lfd:-NA} cross=${xd:-NA} xfd=${xfd:-NA} (RECORDED, never a gate)"
+   case "$BATV_CLS" in
+     HELD-*)
+-      echo "R426_BAT_CONTRACT_OK ($BATV_CLS -- THE ROBUST CONTRACT HELD: the loaded side is not inferior to native; the answer term a majority)"
++      echo "R427_BAT_CONTRACT_OK ($BATV_CLS -- THE DEGENERATE-RATE CONTRACT HELD: no isolation conviction, no real loaded-side rate enrichment, the loaded side not inferior; the answer term a majority)"
+       ;;
+     *)
+-      echo "R426_BAT_CONTRACT: FAIL ($BATV_CLS -- read the oracle + battery_sig lines in $D/bat/oracle.txt)"
++      echo "R427_BAT_CONTRACT: FAIL ($BATV_CLS -- ISOLATION-CONVICTED = the L4 class reproduced 4/4 loaded and 0/4 native [a deterministic loaded-content defect]; BROKEN-DEGENERATE-RATE = the loaded-side enrichment real at p < 0.05; read the battery_fisher / battery_iso / r426_repro lines in $D/bat/oracle.txt)"
+       GATE_FAIL=$((GATE_FAIL+1))
+       ;;
+   esac
+ }
+-build_cellf_payloads() {  # $1 = the cell dir  $2 = the probe json -- the salted LMC-off payloads
+-  # cache_salt enters the NATIVE block hash alone (vllm/v1/core/kv_cache_utils.py:
+-  # the first block's hash) -> a prefix-cache MISS on every salted read; with
+-  # ARC_LMC=0 there is no external store to hit. F1 = greedy + logprobs 2 (the
+-  # token ids + the top-2 margin); FS1..FS6 = sampled at fixed seeds. NO
+-  # payload carries kv_transfer_params: with no KV connector a request that
+-  # carries it is an upstream error (vllm/v1/engine/core.py).
+-  python3 - "$1" "$2" <<'PYEOF'
+-import json
++
++mx_census_all() {  # THE MX CENSUS: the idx/mamba round-trip gates over the banked windows
++  # Runs AFTER battery_cell (the windows + the captured logs exist on the
++  # host; the live container is never consulted). The registry lines are
++  # already in the banked window logs; a FAIL here is a census/registry
++  # read, never an engine state -- the engine's own defect classes are the
++  # gates' text.
++  python3 - "$D/bat/win" "$D/serveC_afterbat.log" <<'PYEOF'
++import os
+ import sys
+ 
+-d = sys.argv[1]
+-with open(sys.argv[2], encoding="utf-8") as fh:
+-    base = json.load(fh)
+-prompt = base["prompt"]
+-cap = base["max_tokens"]
+-
+-
+-def write(name, salt, seed, lp):
+-    p = {"prompt": prompt, "max_tokens": cap}
+-    if seed is None:
+-        p["temperature"] = 0
+-        p["logprobs"] = lp
++windir, servelog = sys.argv[1], sys.argv[2]
++LOADED = {"P2"} | {"L%d" % n for n in range(1, 11)} | {"LS%d" % n for n in range(1, 7)} \
++         | {"R%dL" % n for n in range(1, 5)}
++NATIVE = {"P1"} | {"N%d" % n for n in range(1, 11)} | {"NS%d" % n for n in range(1, 7)} \
++         | {"R%dN" % n for n in range(1, 5)}
++
++
++def kv(ln):
++    d = {}
++    for w in ln.split():
++        if "=" in w:
++            k, v = w.split("=", 1)
++            d[k] = v
++    return d
++
++
++def census(path):
++    # the bare-CR law: the bytes split on \n as wc -l does; a missing
++    # window is the count 0 it represents, named in its own line
++    st = {"stores": 0, "loads": 0, "hit": 0, "miss": 0, "pos": 0, "posk": 0, "posm": 0,
++          "posunk": 0, "zhit": 0, "p1n": 0, "zero_store": 0, "armed": 0, "a_idx": 0,
++          "a_mam": 0, "rtfail": 0, "idx_stores": 0, "idx_loads": 0, "idx_hit": 0,
++          "idx_zhit": 0, "mam_stores": 0, "mam_loads": 0, "mam_hit": 0,
++          "mam_zhit": 0, "wrap": 0, "wfail": 0, "deferred": 0, "notinst": 0}
++    try:
++        data = open(path, "rb").read()
++    except OSError:
++        return st, "missing"
++    for raw in data.split(b"\n"):
++        ln = raw.decode("utf-8", "replace").strip()
++        if ln.startswith("[mxwrap] "):
++            # the boot lines: installed (the full 4-method seat set) counts a
++            # wrap; SEAT-MISSING / PROBE-FAIL are failures; deferred and
++            # NOT-INSTALLED are a process with no adapter to instrument (a
++            # worker that never installs shows up as wrap < 2, never here)
++            rest = ln[len("[mxwrap] "):]
++            if rest.startswith("installed methods="):
++                m = rest.split("methods=")[1].split()[0]
++                st["wrap" if m == "4" else "wfail"] += 1
++            elif rest.startswith("SEAT-MISSING") or rest.startswith("PROBE-FAIL"):
++                st["wfail"] += 1
++            elif rest.startswith("deferred"):
++                st["deferred"] += 1
++            elif rest.startswith("NOT-INSTALLED"):
++                st["notinst"] += 1
++        elif ln.startswith("[r427mx] store"):
++            d = kv(ln)
++            tier = d.get("tier")
++            st["stores"] += 1
++            ar = int(d.get("p1", "0"))
++            st["armed"] += ar
++            st["zero_store"] += int(d.get("zero", "0"))
++            if tier in ("idx", "mam"):
++                st[tier + "_stores"] += 1
++                st["a_" + tier] += ar
++        elif ln.startswith("[r427mx] load"):
++            d = kv(ln)
++            tier = d.get("tier")
++            st["loads"] += 1
++            hit = int(d.get("hit", "0"))
++            zh = int(d.get("zhit", "0"))
++            st["hit"] += hit
++            st["miss"] += int(d.get("miss", "0"))
++            st["pos"] += int(d.get("pos", "0"))
++            st["zhit"] += zh
++            st["p1n"] += int(d.get("p1n", "0"))
++            # the position term reads NON-ZERO hits only (a zero hit carries
++            # no position): posk = stored under THIS chunk start, posm = a
++            # known start never stored for these bytes, posunk = the
++            # connector passed no start (never a position miss)
++            if hit and not zh:
++                if d.get("start", "-1") == "-1":
++                    st["posunk"] += 1
++                elif int(d.get("pos", "0")):
++                    st["posk"] += 1
++                else:
++                    st["posm"] += 1
++            if tier in ("idx", "mam"):
++                st[tier + "_loads"] += 1
++                st[tier + "_hit"] += hit
++                st[tier + "_zhit"] += zh
++        elif "[r427mx] RT-FAIL" in ln:
++            st["rtfail"] += 1
++    return st, "ok"
++
++
++tot = dict(lw=0, lwin0=0, lloads=0, lhit=0, lmiss=0, lposk=0, lposm=0, lposunk=0,
++           lp1n=0, nloads=0, idx_hit=0, idx_zhit=0, mam_hit=0, mam_zhit=0, aidx=0,
++           amam=0, p2l=0, p2p=0, missing=0)
++p1w = {}
++for tag in sorted(LOADED | NATIVE, key=lambda t: (t not in LOADED, t)):
++    st, state = census(os.path.join(windir, tag + ".log"))
++    if state == "missing":
++        tot["missing"] += 1
++    if tag in LOADED:
++        tot["lw"] += 1
++        tot["lwin0"] += int(st["loads"] == 0)
++        tot["lloads"] += st["loads"]
++        tot["lhit"] += st["hit"]
++        tot["lmiss"] += st["miss"]
++        tot["lposk"] += st["posk"]
++        tot["lposm"] += st["posm"]
++        tot["lposunk"] += st["posunk"]
++        tot["lp1n"] += st["p1n"]
+     else:
+-        p["temperature"] = 1.0
+-        p["top_k"] = 20
+-        p["top_p"] = 0.95
+-        p["seed"] = seed
+-        p["logprobs"] = 1
+-    p["cache_salt"] = salt
+-    with open(d + "/" + name + ".json", "w", newline="\n") as fh:
+-        json.dump(p, fh)
+-
+-
+-write("F1", "arcF1", None, 2)
+-for n in range(1, 7):
+-    write("FS%d" % n, "arcFS%d" % n, 42640 + n, 1)
+-print("cellf_payloads", d, "f0=probe-verbatim f0b=probe-verbatim f1=salt+greedy fs_sampled=6 cap", cap)
++        tot["nloads"] += st["loads"]
++    if tag == "P2":
++        tot["p2l"] = st["loads"]
++        tot["p2p"] = st["p1n"]
++    if tag == "P1":
++        p1w = st
++    tot["aidx"] += st["a_idx"]
++    tot["amam"] += st["a_mam"]
++    tot["idx_hit"] += st["idx_hit"]
++    tot["idx_zhit"] += st["idx_zhit"]
++    tot["mam_hit"] += st["mam_hit"]
++    tot["mam_zhit"] += st["mam_zhit"]
++    print("mx_census {} {} stores={} loads={} hit={} miss={} pos={} posk={} posm={} posunk={} "
++          "zhit={} p1n={} idx_stores={} idx_loads={} mam_stores={} mam_loads={} zero_store={} "
++          "armed={} rtfail={}".format(
++              tag, state, st["stores"], st["loads"], st["hit"], st["miss"], st["pos"],
++              st["posk"], st["posm"], st["posunk"], st["zhit"], st["p1n"], st["idx_stores"],
++              st["idx_loads"], st["mam_stores"], st["mam_loads"], st["zero_store"],
++              st["armed"], st["rtfail"]))
++boot = census(servelog)[0]
++print("mx_boot wrap_installed={} wfail={} deferred={} notinst={} wholelog_stores={} wholelog_loads={} "
++      "rtfail={} (the [mxwrap] seat lines per process + the whole-log registry totals)".format(
++          boot["wrap"], boot["wfail"], boot["deferred"], boot["notinst"], boot["stores"],
++          boot["loads"], boot["rtfail"]))
++print("mx_gate lw={} lwin0={} lloads={} lhit={} lmiss={} lposk={} lposm={} lposunk={} lp1n={} "
++      "nloads={} idx_hit={} idx_zhit={} mam_hit={} mam_zhit={} a_idx={} a_mam={} "
++      "p1_stores={} p1_armed={} p1_idx={} p1_mam={} p2_loads={} p2_p1n={} wrap={} wfail={} "
++      "rtfail={} missing={}".format(
++          tot["lw"], tot["lwin0"], tot["lloads"], tot["lhit"], tot["lmiss"], tot["lposk"],
++          tot["lposm"], tot["lposunk"], tot["lp1n"], tot["nloads"], tot["idx_hit"],
++          tot["idx_zhit"], tot["mam_hit"], tot["mam_zhit"], tot["aidx"], tot["amam"],
++          p1w.get("stores", 0), p1w.get("armed", 0), p1w.get("idx_stores", 0),
++          p1w.get("mam_stores", 0), tot["p2l"], tot["p2p"], boot["wrap"], boot["wfail"],
++          boot["rtfail"], tot["missing"]))
++
+ PYEOF
+ }
+ 
+-cellf_reads() {  # $1 = the probe json -- the nine LMC-off native reads + the oracle
+-  local tag s e J v rc
+-  mkdir -p "$D/cellF/win"
+-  build_cellf_payloads "$D/cellF" "$1" > "$D/cellF/payloads.txt" 2>&1 || true
+-  for tag in F0 F0b F1 FS1 FS2 FS3 FS4 FS5 FS6; do
+-    case "$tag" in
+-      F0|F0b) J="$1" ;;
+-      *) J="$D/cellF/$tag.json" ;;
+-    esac
+-    bat_pass "$tag" "$J" "$D/cellF/$tag.out" "$D/cellF"
+-  done
+-  {
+-    printf 'F0\tnat\tgreedy\t%s\n' "$D/cellF/F0_resp.json"
+-    printf 'F0b\tnat\tgreedy\t%s\n' "$D/cellF/F0b_resp.json"
+-    printf 'F1\tnat\tgreedy\t%s\n' "$D/cellF/F1_resp.json"
+-    for tag in FS1 FS2 FS3 FS4 FS5 FS6; do printf '%s\tnat\tsampled\t%s\n' "$tag" "$D/cellF/${tag}_resp.json"; done
+-  } > "$D/cellF/manifest.txt"
+-  # the reference: cell C's greedy natives (the battery's P1 + N1..N3 -- the
+-  # battery's records keep their names; P1 is its post-restore cellC_ name)
+-  {
+-    printf 'P1\tnat\tgreedy\t%s\n' "$D/cellC_churn_pass1_resp.json"
+-    for tag in N1 N2 N3; do printf '%s\tnat\tgreedy\t%s\n' "$tag" "$D/bat/${tag}_resp.json"; done
+-  } > "$D/cellF/ref_manifest.txt"
+-  CMAJ=$(vfield "$(grep -m1 '^battery_verdict ' "$D/bat/oracle.txt" 2>/dev/null || true)" maj_n)
+-  oracle_read F "$D/cellF/manifest.txt" "$D/cellF/ref_manifest.txt" "${CMAJ:-NA}" > "$D/cellF/oracle.txt" 2>&1
+-  rc=$?
+-  cat "$D/cellF/oracle.txt" | tee -a "$D/markers.txt"
+-  v=$(grep -m1 "^f_verdict " "$D/cellF/oracle.txt" 2>/dev/null || true)
+-  echo "R426_F_RECORD ${v:-f_verdict MISSING (read $D/cellF/oracle.txt)}" | tee -a "$D/markers.txt"
+-  if [ "$rc" = "0" ]; then
+-    echo "R426_F_NATIVE_OK (nine LMC-off native reads on the cell-C posture with ARC_LMC=0: every record parsed, the greedy natives non-degenerate, no nan logprob)"
+-  else
+-    echo "R426_F_NATIVE: FAIL (rc=$rc -- read the oracle + f_verdict lines in $D/cellF/oracle.txt)"
+-    GATE_FAIL=$((GATE_FAIL+1))
+-  fi
+-  F_XD=$(vfield "$v" xboot)
+-  F_XFD=$(vfield "$v" xbfd)
+-  F_WD=$(vfield "$v" warm)
+-  F_WFD=$(vfield "$v" wfd)
+-  F_SD=$(vfield "$v" salt)
+-  F_SFD=$(vfield "$v" sfd)
+-  F_CD=$(vfield "$v" cellc_det)
+-  F_CFD=$(vfield "$v" cellc_fd)
+-  F_KN=$(vfield "$v" known)
+-  F_MAJ=$(vfield "$v" majority)
+-  echo "R426_F_XBOOT class=${F_XD:-NA} fd=${F_XFD:-NA} (RECORDED, never a gate: cell C's greedy natives [P1 N1 N2 N3, LMCache on] vs cell F's [F0 F0b F1, ARC_LMC=0] token-for-token -- an early fd is the BOOT's, not the load's)"
+-  echo "R426_F_DET warm=${F_WD:-NA}/${F_WFD:-NA} salt=${F_SD:-NA}/${F_SFD:-NA} cellc=${F_CD:-NA}/${F_CFD:-NA} known=${F_KN:-NA} majority=${F_MAJ:-NA} (RECORDED, never a gate: warm = F0 vs F0b [the same request twice], salt = F0 vs F1 [a cold recompute], cellc = cell C's greedy natives alone)"
+-  CELLF_V="hook_${R421F_HOOK:-NA}_wrap_${R421F_WRAP:-NA}_walktot_${R421F_WALK_TOT:-NA}_lmc_${F_LMC:-NA}_stored_${F_STORED:-NA}_load_${F_LOADEV:-NA}_mx_${F_MX:-NA}_live_${F_LIVE:-NA}_xboot_${F_XD:-NA}_xfd_${F_XFD:-NA}_cellc_${F_CD:-NA}_cfd_${F_CFD:-NA}"
+-}
+ churn_cell() {  # THE CHURN-CELL GATE: pass 1 (native + store) ->
+   # CHURN (LRU eviction) -> pass 2 (THE LOAD FIRES + byte-identity)
+   local cum=0
+@@ -1815,7 +1958,7 @@
+   build_churn_corpus "$D/churn"
+   build_warm_payloads "$D" > "$D/warm_payloads.txt" 2>&1 || true
+   warm_trigger "before cell churn"
+-  echo "R426_CHURN_BEGIN (target=$CHURN_TARGET tokens vs pool=${TOKC:-NA} -- the LRU eviction arithmetic; corpus=$CHURN_CORPUS_N prompts)"
++  echo "R427_CHURN_BEGIN (target=$CHURN_TARGET tokens vs pool=${TOKC:-NA} -- the LRU eviction arithmetic; corpus=$CHURN_CORPUS_N prompts)"
+   # PASS 1 -- the long probe through the NATIVE path (fresh: no cache
+   # anywhere; the store events fire on completion)
+   MTP_S1=$(logmark)
+@@ -1823,9 +1966,9 @@
+   rt_boundary lo "BEFORE pass 1" lower
+   churn_probe_pass CHURN1 "$D/churn_pass1.out"
+   grep -q "^CHURN1_OK" "$D/churn_pass1.out" \
+-    || { echo "R426_A_CHURN1: FAIL (pass 1 returned nothing -- read $D/churn_pass1.out)"; GATE_FAIL=$((GATE_FAIL+1)); CHURN_CUM=$cum; return; }
++    || { echo "R427_A_CHURN1: FAIL (pass 1 returned nothing -- read $D/churn_pass1.out)"; GATE_FAIL=$((GATE_FAIL+1)); CHURN_CUM=$cum; return; }
+   grep -qE "LP_NAN [1-9]" "$D/churn_pass1.out" \
+-    && { echo "R426_A_CHURN1_NAN: FAIL (nan logprobs on the native-path probe)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && { echo "R427_A_CHURN1_NAN: FAIL (nan logprobs on the native-path probe)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   sleep 20   # the lag-path store flush (off-thread) completes
+   MTP_E1=$(logmark)
+   echo "mtp_mark e1=$MTP_E1 (the pass-1 native window closes; the banked shape: rate ~0.5x)" | tee -a "$D/markers.txt" 
+@@ -1834,8 +1977,8 @@
+   chunk_gate "$MTP_S1" "$MTP_E1" "$STORES1" "$D/churn_pass1.out"
+   rt_boundary hi "by the end of pass 1" upper
+   [ "${STORES1:-0}" -ge 1 ] \
+-    && echo "R426_A_CHURNSTORE_OK (the STORE events fired x$STORES1 -- the lag-path capture + the mamba -> idx -> attn flush replay through the repaired walk)" \
+-    || { echo "R426_A_CHURNSTORE: FAIL (no store events for the probe -- the store set never captured; read the serve log store window)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && echo "R427_A_CHURNSTORE_OK (the STORE events fired x$STORES1 -- the lag-path capture + the mamba -> idx -> attn flush replay through the repaired walk)" \
++    || { echo "R427_A_CHURNSTORE: FAIL (no store events for the probe -- the store set never captured; read the serve log store window)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   # CHURN -- unique prompts until cum >= CHURN_TARGET (the native GPU
+   # prefix cache is LRU: once the churn exceeds the pool every cached
+   # block from before the churn -- the probe's included -- evicts)
+@@ -1865,17 +2008,17 @@
+   LOADS0=$(gcount "LMCache load event: req=")
+   echo "load_events_pre_pass2=$LOADS0 (must be 0 -- the instrument's vacuity control)" | tee -a "$D/markers.txt"
+   [ "${LOADS0:-1}" = "0" ] \
+-    && echo "R426_A_LOADVACUITY_OK (ZERO load events through the whole native phase -- the instrument is not vacuous; it fires ONLY when the external path actually serves)" \
+-    || { echo "R426_A_LOADVACUITY: FAIL ($LOADS0 load events before pass 2 -- the instrument fired outside the LMC path; read the lines)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && echo "R427_A_LOADVACUITY_OK (ZERO load events through the whole native phase -- the instrument is not vacuous; it fires ONLY when the external path actually serves)" \
++    || { echo "R427_A_LOADVACUITY: FAIL ($LOADS0 load events before pass 2 -- the instrument fired outside the LMC path; read the lines)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   # PASS 2 -- the SAME probe: the native blocks evicted -> local hit 0,
+   # the LMC external lookup full -> THE LOAD FIRES
+   MTP_S2=$(logmark)
+   echo "mtp_mark s2=$MTP_S2 (the pass-2 loaded window opens)" | tee -a "$D/markers.txt"
+   churn_probe_pass CHURN2 "$D/churn_pass2.out"
+   grep -q "^CHURN2_OK" "$D/churn_pass2.out" \
+-    || { echo "R426_A_CHURN2: FAIL (pass 2 returned nothing -- read $D/churn_pass2.out)"; GATE_FAIL=$((GATE_FAIL+1)); CHURN_CUM=$cum; return; }
++    || { echo "R427_A_CHURN2: FAIL (pass 2 returned nothing -- read $D/churn_pass2.out)"; GATE_FAIL=$((GATE_FAIL+1)); CHURN_CUM=$cum; return; }
+   grep -qE "LP_NAN [1-9]" "$D/churn_pass2.out" \
+-    && { echo "R426_A_CHURN2_NAN: FAIL (nan logprobs on the LMC-loaded probe -- the loaded rows corrupted the path)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && { echo "R427_A_CHURN2_NAN: FAIL (nan logprobs on the LMC-loaded probe -- the loaded rows corrupted the path)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   sleep 12   # the loaded pass's last 10s spec interval flushes
+   MTP_E2=$(logmark)
+   echo "mtp_mark e2=$MTP_E2 (the pass-2 loaded window closes; the discriminator reads it)" | tee -a "$D/markers.txt"
+@@ -1886,15 +2029,15 @@
+   LOADS2=$(wc -l < "$D/load_event_lines.txt")
+   echo "load_events_after_pass2=$LOADS2 (expect >= 1 -- the retrieval must fire AND the workers survive it)" | tee -a "$D/markers.txt"
+   [ "${LOADS2:-0}" -ge 1 ] \
+-    && echo "R426_A_CHURNLOAD_OK (THE LOAD FIRED x$LOADS2 -- the churn cell's non-vacuity proof: the probe served from the LMC store AND the workers SURVIVED the load -- the r394e death site passed, the seventh defect closed live; the r388b vacuity era CLOSED)" \
+-    || { echo "R426_A_CHURNLOAD: FAIL (the load never fired: cum=$cum vs pool=${TOKC:-NA} -- either the eviction fell short [honest: record + raise the churn target] or the external path broke; read $D/churn_cum.txt + the serve log)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && echo "R427_A_CHURNLOAD_OK (THE LOAD FIRED x$LOADS2 -- the churn cell's non-vacuity proof: the probe served from the LMC store AND the workers SURVIVED the load -- the r394e death site passed, the seventh defect closed live; the r388b vacuity era CLOSED)" \
++    || { echo "R427_A_CHURNLOAD: FAIL (the load never fired: cum=$cum vs pool=${TOKC:-NA} -- either the eviction fell short [honest: record + raise the churn target] or the external path broke; read $D/churn_cum.txt + the serve log)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   # the load-event equality law (the lockstep invariant's observable:
+   # every fired line carries idx == attn -- the kit raises on mismatch,
+   # so a fired mismatched line would be a contradiction)
+   MISM=$(sed 's/.*attn=\([0-9][0-9]*\) idx=\([0-9][0-9]*\).*/\1 \2/' "$D/load_event_lines.txt" 2>/dev/null | awk '$1 != $2' | wc -l)
+   [ "${MISM:-0}" = "0" ] \
+-    && echo "R426_A_LOADEQ_OK (every fired load event carries idx == attn -- the lockstep store/retrieve invariant held)" \
+-    || { echo "R426_A_LOADEQ: FAIL ($MISM mismatched load-event lines)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && echo "R427_A_LOADEQ_OK (every fired load event carries idx == attn -- the lockstep store/retrieve invariant held)" \
++    || { echo "R427_A_LOADEQ: FAIL ($MISM mismatched load-event lines)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   chunk_load_term
+   # THE SCORE-LEVEL IDENTITY GATE -- r425: THE CONTENT CONTRACT through
+   # ONE shared classifier (contract_class, defined above churn_cell; the
+@@ -1933,7 +2076,7 @@
+   PYOUT=$(contract_class "$P1C" "$P2C" "$OK1C" "$OK2C" "$PROBE_CAP" churn_class)
+   printf '%s\n' "$PYOUT" | tee -a "$D/markers.txt" >/dev/null
+   # r426: the single-read pair score is a RECORDED COVARIATE, never a gate
+-  # leg. THE ROBUST CONTRACT is the battery's R426_BAT_CONTRACT: the r425
++  # leg. THE ROBUST CONTRACT is the battery's R427_BAT_CONTRACT: the r425
+   # conviction -- the pair's NATIVE pass stated 1001 on BOTH legs of one
+   # image+posture while the loaded pass stated 1400 CORRECT (the native
+   # answered 1400 [r394f] / 1001 [r409b] / 1400 [the r423 bank] /
+@@ -1941,10 +2084,10 @@
+   # evidence; the majority over coherent completions is.
+   case "$PYOUT" in
+     *"contract=HELD"*)
+-      echo "R426_A_CHURNSCORE class=HELD (RECORDED covariate, never a gate leg -- the single-read pair still answer-identical through the external path; THE ROBUST CONTRACT is the battery's R426_BAT_CONTRACT)"
++      echo "R427_A_CHURNSCORE class=HELD (RECORDED covariate, never a gate leg -- the single-read pair still answer-identical through the external path; THE ROBUST CONTRACT is the battery's R427_BAT_CONTRACT)"
+       ;;
+     *)
+-      echo "R426_A_CHURNSCORE class=BROKEN (RECORDED covariate, never a gate leg -- the single-read pair diverged: read the churn_class + rep_guard lines in markers.txt [the cause= legs: salad-pN / repetition-pN / unstated-pN / answer-split / empty-pN]; THE ROBUST CONTRACT is the battery's R426_BAT_CONTRACT)"
++      echo "R427_A_CHURNSCORE class=BROKEN (RECORDED covariate, never a gate leg -- the single-read pair diverged: read the churn_class + rep_guard lines in markers.txt [the cause= legs: salad-pN / repetition-pN / unstated-pN / answer-split / empty-pN]; THE ROBUST CONTRACT is the battery's R427_BAT_CONTRACT)"
+       ;;
+   esac
+   # the eviction/hit-rate + store evidence (bank)
+@@ -1985,13 +2128,13 @@
+   local MIX2C=""
+   local P1C_MX=""
+   if ! grep -q "^CHURN1_OK" "$D/churn_pass1.out" 2>/dev/null; then
+-    echo "R426_MIXARM_SKIPPED (no pass-1 native record -- the churn cell already recorded its failure; the mixed arm has no baseline)" | tee -a "$D/markers.txt"
++    echo "R427_MIXARM_SKIPPED (no pass-1 native record -- the churn cell already recorded its failure; the mixed arm has no baseline)" | tee -a "$D/markers.txt"
+     return
+   fi
+   build_churn_corpus2 "$D/churn2"
+   docker exec $CNAME grep -n "LMCache load event: req=" /root/serve_full.log > "$D/load_event_all.txt" 2>/dev/null || true
+   MIXBASE=$(wc -l < "$D/load_event_all.txt" 2>/dev/null || echo 0)
+-  echo "R426_MIX_BEGIN (mix_base_loads=$MIXBASE target=$CHURN_TARGET tokens -- evicts the probe's pass-2-loaded GPU blocks; corpus2=110 fresh-seed prompts; the probe's CPU chunks LRU-fresh from pass 2's pinned lookup)" | tee -a "$D/markers.txt"
++  echo "R427_MIX_BEGIN (mix_base_loads=$MIXBASE target=$CHURN_TARGET tokens -- evicts the probe's pass-2-loaded GPU blocks; corpus2=110 fresh-seed prompts; the probe's CPU chunks LRU-fresh from pass 2's pinned lookup)" | tee -a "$D/markers.txt"
+   # MIX-CHURN -- fresh-seed prompts until cum >= CHURN_TARGET (the GPU
+   # LRU evicts the probe's pass-2 blocks -- the newest -- LAST)
+   : > "$D/mix_churn_cum.txt"
+@@ -2019,30 +2162,30 @@
+   # RECORD (the truncation carries no question -- never compared).
+   churn_probe_pass MIX1 "$D/mix1_pass.out" "$D/churn/mix1_probe.json"
+   grep -q "^MIX1_OK" "$D/mix1_pass.out" \
+-    || { echo "R426_A_MIX1: FAIL (the strict-prefix probe returned nothing -- read $D/mix1_pass.out)"; GATE_FAIL=$((GATE_FAIL+1)); return; }
++    || { echo "R427_A_MIX1: FAIL (the strict-prefix probe returned nothing -- read $D/mix1_pass.out)"; GATE_FAIL=$((GATE_FAIL+1)); return; }
+   grep -qE "LP_NAN [1-9]" "$D/mix1_pass.out" \
+-    && { echo "R426_A_MIX1_NAN: FAIL (nan logprobs on the prefix probe)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && { echo "R427_A_MIX1_NAN: FAIL (nan logprobs on the prefix probe)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   docker exec $CNAME grep -n "LMCache load event: req=" /root/serve_full.log > "$D/load_event_all.txt" 2>/dev/null || true
+   MIXTOT=$(wc -l < "$D/load_event_all.txt" 2>/dev/null || echo 0)
+   MIX1_LOADS=$(( MIXTOT - MIXBASE ))
+   echo "mix1_load_events=$MIX1_LOADS (expect >= 1: the prefix's external load -- the shallow layer)" | tee -a "$D/markers.txt"
+   [ "${MIX1_LOADS:-0}" -ge 1 ] \
+-    && echo "R426_A_MIX1LOAD_OK (MIX1's external load fired x$MIX1_LOADS -- the strict prefix served from the LMC store)" \
+-    || { echo "R426_A_MIX1LOAD: FAIL (0 loads for MIX1 -- the probe's CPU chunks evicted under the mix-churn [the CPU-LRU class: the refresh derivation broke] OR the local layer swallowed the prefix [the N-class blocks not evicted]); read $D/mix_churn_cum.txt + $D/load_event_all.txt"; GATE_FAIL=$((GATE_FAIL+1)); return; }
++    && echo "R427_A_MIX1LOAD_OK (MIX1's external load fired x$MIX1_LOADS -- the strict prefix served from the LMC store)" \
++    || { echo "R427_A_MIX1LOAD: FAIL (0 loads for MIX1 -- the probe's CPU chunks evicted under the mix-churn [the CPU-LRU class: the refresh derivation broke] OR the local layer swallowed the prefix [the N-class blocks not evicted]); read $D/mix_churn_cum.txt + $D/load_event_all.txt"; GATE_FAIL=$((GATE_FAIL+1)); return; }
+   # MIX2 -- the FULL probe: local = MIX1's block-aligned resident span,
+   # external = the DEEPER TAIL -> THE MASKED MIXED ASSEMBLY
+   churn_probe_pass MIX2 "$D/mix2_pass.out" "$D/churn/churn_probe.json"
+   grep -q "^MIX2_OK" "$D/mix2_pass.out" \
+-    || { echo "R426_A_MIX2: FAIL (the full probe returned nothing -- read $D/mix2_pass.out)"; GATE_FAIL=$((GATE_FAIL+1)); return; }
++    || { echo "R427_A_MIX2: FAIL (the full probe returned nothing -- read $D/mix2_pass.out)"; GATE_FAIL=$((GATE_FAIL+1)); return; }
+   grep -qE "LP_NAN [1-9]" "$D/mix2_pass.out" \
+-    && { echo "R426_A_MIX2_NAN: FAIL (nan logprobs on the mixed-assembly probe -- the loaded tail corrupted the path)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && { echo "R427_A_MIX2_NAN: FAIL (nan logprobs on the mixed-assembly probe -- the loaded tail corrupted the path)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   docker exec $CNAME grep -n "LMCache load event: req=" /root/serve_full.log > "$D/load_event_all.txt" 2>/dev/null || true
+   MIXTOT=$(wc -l < "$D/load_event_all.txt" 2>/dev/null || echo 0)
+   MIX2_LOADS=$(( MIXTOT - MIXBASE - MIX1_LOADS ))
+   echo "mix2_load_events=$MIX2_LOADS (expect >= 1: the DEEPER TAIL from the LMC store -- the mixed assembly)" | tee -a "$D/markers.txt"
+   [ "${MIX2_LOADS:-0}" -ge 1 ] \
+-    && echo "R426_A_MIX2LOAD_OK (MIX2's tail load fired x$MIX2_LOADS -- LOCAL + EXTERNAL in one request, the #4247 class probed)" \
+-    || { echo "R426_A_MIX2LOAD: FAIL (0 tail loads for MIX2 -- the local layer swallowed the whole external span [joint == local: the mask-depth boundary] OR the store lookup missed; read $D/load_event_all.txt + $D/mix2_pass.out)"; GATE_FAIL=$((GATE_FAIL+1)); return; }
++    && echo "R427_A_MIX2LOAD_OK (MIX2's tail load fired x$MIX2_LOADS -- LOCAL + EXTERNAL in one request, the #4247 class probed)" \
++    || { echo "R427_A_MIX2LOAD: FAIL (0 tail loads for MIX2 -- the local layer swallowed the whole external span [joint == local: the mask-depth boundary] OR the store lookup missed; read $D/load_event_all.txt + $D/mix2_pass.out)"; GATE_FAIL=$((GATE_FAIL+1)); return; }
+   # THE ARITHMETIC TRIPLE (the mask-depth law): PASS2_ATTN (the full-
+   # external span, local 0) - MIX2_ATTN (the tail-only span, local =
+   # MIX1's resident blocks) ~= MIX1's chunk-aligned external span
+@@ -2061,8 +2204,8 @@
+ a, b, c = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
+ sys.exit(0 if abs((a - b) - c) <= 1152 and a > b > 0 else 1)' \
+     "$PASS2_ATTN" "$MIX2_ATTN" "$MIX1_ATTN" \
+-    && echo "R426_A_MIXARITH_OK (the mask-depth law held: pass2_attn=$PASS2_ATTN - mix2_attn=$MIX2_ATTN = $(( PASS2_ATTN - MIX2_ATTN )) ~= mix1_attn=$MIX1_ATTN -- the local layer masked EXACTLY the shallow span, the external landed the deeper tail: THE MIXED ASSEMBLY PROVEN BY TELEMETRY)" \
+-    || { echo "R426_A_MIXARITH: FAIL (pass2=$PASS2_ATTN mix2=$MIX2_ATTN mix1=$MIX1_ATTN -- the spans do not decompose; read $D/load_event_all.txt)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && echo "R427_A_MIXARITH_OK (the mask-depth law held: pass2_attn=$PASS2_ATTN - mix2_attn=$MIX2_ATTN = $(( PASS2_ATTN - MIX2_ATTN )) ~= mix1_attn=$MIX1_ATTN -- the local layer masked EXACTLY the shallow span, the external landed the deeper tail: THE MIXED ASSEMBLY PROVEN BY TELEMETRY)" \
++    || { echo "R427_A_MIXARITH: FAIL (pass2=$PASS2_ATTN mix2=$MIX2_ATTN mix1=$MIX1_ATTN -- the spans do not decompose; read $D/load_event_all.txt)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   # THE EXTRAS=0 CENSUS on every fired line so far (the qwen4 single-
+   # attn-group record -- gated here because a NONZERO extras on qwen4
+   # would mean the group census changed = a defect, and extras>0 with
+@@ -2070,8 +2213,8 @@
+   # place the extras field is censused)
+   MIXEXTRA=$(sed -n "1,${MIXTOT}p" "$D/load_event_all.txt" 2>/dev/null | grep -vc "extras=0 " || true)
+   [ "${MIXEXTRA:-0}" = "0" ] \
+-    && echo "R426_A_MIXEXTRAS_OK (every fired load event carries extras=0 -- the qwen4 single-attn-group record held through the mixed path)" \
+-    || { echo "R426_A_MIXEXTRAS: FAIL ($MIXEXTRA fired lines without extras=0 -- qwen4 must carry NO extras engines; the group census changed = read the boot census)"; GATE_FAIL=$((GATE_FAIL+1)); }
++    && echo "R427_A_MIXEXTRAS_OK (every fired load event carries extras=0 -- the qwen4 single-attn-group record held through the mixed path)" \
++    || { echo "R427_A_MIXEXTRAS: FAIL ($MIXEXTRA fired lines without extras=0 -- qwen4 must carry NO extras engines; the group census changed = read the boot census)"; GATE_FAIL=$((GATE_FAIL+1)); }
+   # THE MIXED-SOURCE SALAD DISCRIMINATOR, r394h-CALIBRATED (the
+   # same contract as the churn cell -- the r409b greedy-divergence
+   # law applies to MIX2 identically: it is the SAME probe file, and
+@@ -2100,10 +2243,10 @@
+   printf '%s\n' "$PYMIX" | tee -a "$D/markers.txt" >/dev/null
+   case "$PYMIX" in
+     *"contract=HELD"*)
+-      echo "R426_A_MIXSCORE_OK (the CALIBRATED mixed-source contract held through the SHARED classifier: the native anchor + the mixed-assembled record both coherent by the script-class bands AND non-repetitive + THE SAME LAST STATED COUNT -- the #4247 corruption class closed at the score level on the fork kit; byte + length comparisons banked; the termination a recorded covariate)"
++      echo "R427_A_MIXSCORE_OK (the CALIBRATED mixed-source contract held through the SHARED classifier: the native anchor + the mixed-assembled record both coherent by the script-class bands AND non-repetitive + THE SAME LAST STATED COUNT -- the #4247 corruption class closed at the score level on the fork kit; byte + length comparisons banked; the termination a recorded covariate)"
+       ;;
+     *)
+-      echo "R426_A_MIXSCORE: FAIL (the calibrated mixed-source contract broke: read the mix_class line in markers.txt -- the cause= legs name it: a SALAD or REPETITION class on MIX2 [or the anchor p1: the base itself, cross-read cell B per the 2026-12-10 compare-test law] or an unstated count or an answer split = the #4247 signature = RED; read $D/mix2_pass.out + $D/load_event_all.txt)"; GATE_FAIL=$((GATE_FAIL+1))
++      echo "R427_A_MIXSCORE: FAIL (the calibrated mixed-source contract broke: read the mix_class line in markers.txt -- the cause= legs name it: a SALAD or REPETITION class on MIX2 [or the anchor p1: the base itself, cross-read cell B per the 2026-12-10 compare-test law] or an unstated count or an answer split = the #4247 signature = RED; read $D/mix2_pass.out + $D/load_event_all.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+       ;;
+   esac
+   # the bank evidence (records, never gates): MIX1's full completion +
+@@ -2114,34 +2257,34 @@
+ }
+ 
+ # ---- preflight ----
+-echo "R426_LMC_BEGIN $(date -u +%Y-%m-%dT%H:%M:%SZ) image=$IMG cellC=$MODELM+ARC_SPEC=3+ARC_SPEC_INDEX_SHARE=1 +IEXP_W13B=1+ARC_GRAPH=1+ARC_LMC=1+ARC_PD_LMCDIAG_DET(the-r420-probe+the-r424-round-trip-registry:instance-attr-wrap) kv=fp8_e4m3 idx=fp8 bank=$D PROBE_CAP=$PROBE_CAP (THE r426 ORACLE-STABILITY LEG ON p74t: CELL C = the r425 cell-C leg carried VERBATIM [the r423 gates + the FM census + the fix-round reader laws] + the r426 additions [THE WARM TRIGGER + THE CHUNK-PLAN GATE + THE ROBUST-ANSWER BATTERY + the pair score a RECORDED covariate] + CELL F the qwen4 LMC-off native control -- the r425 cells D + E retired, both GREEN in the r425 bank; ONE verdict; the offline proof preflights gate both vehicles BEFORE the boot)"
++echo "R427_LMC_BEGIN $(date -u +%Y-%m-%dT%H:%M:%SZ) image=$IMG cellC=$MODELM+ARC_SPEC=3+ARC_SPEC_INDEX_SHARE=1 +IEXP_W13B=1+ARC_GRAPH=1+ARC_LMC=1+ARC_PD_LMCDIAG_DET(the-r420-probe+the-r424-round-trip-registry +the-r427-idx-mamba-registry:instance-attr-wrap) kv=fp8_e4m3 idx=fp8 bank=$D PROBE_CAP=$PROBE_CAP (THE r427 DEGENERATE-RATE RESOLUTION LEG ON p74t: CELL C = the r426 cell-C leg carried VERBATIM [the r423 gates + the FM census + the fix-round reader laws + the warm trigger + the chunk-plan gate] + the r427 changes [THE BATTERY v2: the Fisher population 17+17 + THE ISOLATION ARM + the contract ladder; THE MX REGISTRY: the idx + mamba round-trip gates at their connector seams under THE OBJECT LAW] -- cell F retired, GREEN in the r426 bank; ONE verdict; THREE offline proof preflights gate the vehicles BEFORE the boot)"
+ KM=$(kmark); echo "kernel_mark=$KM"
+ free -g > "$D/ram_before.txt" 2>/dev/null || true
+ 
+ docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -o "p74t_fork_sha=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
+   | grep -q "p74t_fork_sha=$PIN" \
+-  || { echo "R426_MANIFEST_STALE (no p74t_fork_sha=$PIN -- not the r422 build)"; exit 1; }
++  || { echo "R427_MANIFEST_STALE (no p74t_fork_sha=$PIN -- not the r422 build)"; exit 1; }
+ docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -o "p74t_built_by=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
+   | grep -q "p74t_built_by=r422" \
+-  || { echo "R426_NOT_THE_R422_BUILD"; exit 1; }
++  || { echo "R427_NOT_THE_R422_BUILD"; exit 1; }
+ docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -o "p74t_parent=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
+   | grep -q "p74t_parent=p74s_fork_sha=$PARENT" \
+-  || { echo "R426_PARENT_PIN_MISMATCH (need the p74s parent pin 0646e706)"; exit 1; }
++  || { echo "R427_PARENT_PIN_MISMATCH (need the p74s parent pin 0646e706)"; exit 1; }
+ docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -o "p74t_grandparent=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
+   | grep -q "p74t_grandparent=p74r_fork_sha=$GRAND" \
+-  || { echo "R426_GRANDPARENT_PIN_MISMATCH (need the p74r grandparent pin 166e69b8)"; exit 1; }
++  || { echo "R427_GRANDPARENT_PIN_MISMATCH (need the p74r grandparent pin 166e69b8)"; exit 1; }
+ docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -o "p74t_greatgrandparent=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
+   | grep -q "p74t_greatgrandparent=p74q_fork_sha=$GREAT" \
+-  || { echo "R426_GREATGRANDPARENT_PIN_MISMATCH (need the p74q great-grandparent pin 5b724a4f)"; exit 1; }
++  || { echo "R427_GREATGRANDPARENT_PIN_MISMATCH (need the p74q great-grandparent pin 5b724a4f)"; exit 1; }
+ docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -o "p74t_greatgreatgrandparent=.*" /etc/vllm-arc/IMAGE_MANIFEST' 2>/dev/null \
+   | grep -q "p74t_greatgreatgrandparent=p74p_fork_sha=$GGREAT" \
+-  || { echo "R426_GREATGREATGRANDPARENT_PIN_MISMATCH (need the p74p great-great-grandparent pin c95a9744)"; exit 1; }
++  || { echo "R427_GREATGREATGRANDPARENT_PIN_MISMATCH (need the p74p great-great-grandparent pin c95a9744)"; exit 1; }
+ # the installed FORM pins the lane DEPENDS ON (the r363b law): the r383
+ # trio verbatim (unchanged bytes -- the
+ # p74m/p74n/p74o/p74p/p74q/p74r/p74s/p74t
+@@ -2154,43 +2297,43 @@
+   'grep -c "^                \"QSA indexer cache: raw_key=bfloat16 compressed=%s source=%s\",$" /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/indexer_qsa.py' 2>/dev/null)
+ IDXN=$(echo "${IDXN:-IDX_ABSENT}" | head -1 | tr -d '[:space:]')
+ [ "$IDXN" = "1" ] \
+-  || { echo "R426_IDXDTYPE_FORM_STALE (installed indexer_qsa.py record-message count='$IDXN' != 1)"; exit 1; }
++  || { echo "R427_IDXDTYPE_FORM_STALE (installed indexer_qsa.py record-message count='$IDXN' != 1)"; exit 1; }
+ TLOGN=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -c "^        logger.info($" /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/offload/ple_nvme.py' 2>/dev/null)
+ TLOGN=$(echo "${TLOGN:-PLEF_ABSENT}" | head -1 | tr -d '[:space:]')
+ [ "$TLOGN" = "1" ] \
+-  || { echo "R426_LAYERLOG_FORM_STALE (installed ple_nvme.py logger.info count='$TLOGN' != 1)"; exit 1; }
++  || { echo "R427_LAYERLOG_FORM_STALE (installed ple_nvme.py logger.info count='$TLOGN' != 1)"; exit 1; }
+ FLAGV4N=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -c "^            self.mx_v4 = self.kv_cache_dtype in (\"mxk8v4\", \"mxfp4\")$" /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/qsa.py' 2>/dev/null)
+ FLAGV4N=$(echo "${FLAGV4N:-QSA_ABSENT}" | head -1 | tr -d '[:space:]')
+ [ "$FLAGV4N" = "1" ] \
+-  || { echo "R426_FLAGCONTRACT_FORM_STALE (installed qsa.py in-tuple mx_v4 derivation count='$FLAGV4N' != 1)"; exit 1; }
++  || { echo "R427_FLAGCONTRACT_FORM_STALE (installed qsa.py in-tuple mx_v4 derivation count='$FLAGV4N' != 1)"; exit 1; }
+ # THE W13B ARM SET (the r386 preflight set verbatim -- the posture rides it)
+ WENVN=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -c "^_W13B = os.environ.get(\"IEXP_W13B\", \"0\") == \"1\"$" /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/draft_quant.py' 2>/dev/null)
+ WENVN=$(echo "${WENVN:-W13B_ABSENT}" | head -1 | tr -d '[:space:]')
+ [ "$WENVN" = "1" ] \
+-  || { echo "R426_W13B_ARM_STALE (installed draft_quant.py module-level env read count='$WENVN' != 1)"; exit 1; }
++  || { echo "R427_W13B_ARM_STALE (installed draft_quant.py module-level env read count='$WENVN' != 1)"; exit 1; }
+ WINSTN=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -c "^def _install_fused_draft() -> None:$" /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/draft_quant.py' 2>/dev/null)
+ WINSTN=$(echo "${WINSTN:-0}" | head -1 | tr -d '[:space:]')
+ [ "$WINSTN" = "1" ] \
+-  || { echo "R426_W13B_ARM_STALE (installed _install_fused_draft count='$WINSTN' != 1)"; exit 1; }
++  || { echo "R427_W13B_ARM_STALE (installed _install_fused_draft count='$WINSTN' != 1)"; exit 1; }
+ WARBN=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -c "W13b fused draft decode armed" /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/draft_quant.py' 2>/dev/null)
+ WARBN=$(echo "${WARBN:-0}" | head -1 | tr -d '[:space:]')
+ [ "$WARBN" = "1" ] \
+-  || { echo "R426_W13B_ARM_STALE (installed armed-banner text count='$WARBN' != 1)"; exit 1; }
++  || { echo "R427_W13B_ARM_STALE (installed armed-banner text count='$WARBN' != 1)"; exit 1; }
+ WAMRN=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -c "^    if _W13B:$" /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/draft_quant.py' 2>/dev/null)
+ WAMRN=$(echo "${WAMRN:-0}" | head -1 | tr -d '[:space:]')
+ [ "$WAMRN" = "1" ] \
+-  || { echo "R426_W13B_ARM_STALE (installed arm-branch count='$WAMRN' != 1)"; exit 1; }
++  || { echo "R427_W13B_ARM_STALE (installed arm-branch count='$WAMRN' != 1)"; exit 1; }
+ WQSAN=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'grep -Fc "    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.UNIFORM_BATCH" /opt/venv/lib/python3.12/site-packages/vllm/models/qwen4_exp/common/qsa_cache.py' 2>/dev/null)
+ WQSAN=$(echo "${WQSAN:-0}" | head -1 | tr -d '[:space:]')
+ [ "$WQSAN" = "1" ] \
+-  || { echo "R426_W13B_TARGET_STALE (installed wheel qsa_cache.py QSAMetadataBuilder UNIFORM_BATCH declaration count='$WQSAN' != 1)"; exit 1; }
++  || { echo "R427_W13B_TARGET_STALE (installed wheel qsa_cache.py QSAMetadataBuilder UNIFORM_BATCH declaration count='$WQSAN' != 1)"; exit 1; }
+ # THE LMC KIT SET (the stale-image refusal): the r421 adapter + hook +
+ # platform md5s + the r418 detector + transfer shadow md5s + the
+ # unchanged HMA connector -- the r422 build's in-image asserts
+@@ -2200,56 +2343,56 @@
+ KITMD5_A=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py 2>/dev/null | cut -d" " -f1' 2>/dev/null | head -1)
+ [ "${KITMD5_A:-x}" = "$KIT_MD5" ] \
+-  || { echo "R426_LMCKIT_STALE (lmcint/vllm_v1_adapter.py md5='$KITMD5_A' != $KIT_MD5 -- the r421 adapter [the p74s CONVERGED set + the scheduler-role worker-config handoff walk + the fail-loud gate] did NOT land; the stale-kit arm fired)"; exit 1; }
++  || { echo "R427_LMCKIT_STALE (lmcint/vllm_v1_adapter.py md5='$KITMD5_A' != $KIT_MD5 -- the r421 adapter [the p74s CONVERGED set + the scheduler-role worker-config handoff walk + the fail-loud gate] did NOT land; the stale-kit arm fired)"; exit 1; }
+ KITMD5_B=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcache_hma_connector.py 2>/dev/null | cut -d" " -f1' 2>/dev/null | head -1)
+ [ "${KITMD5_B:-x}" = "$HMA_MD5" ] \
+-  || { echo "R426_LMCKIT_STALE (lmcache_hma_connector.py md5='$KITMD5_B' != $HMA_MD5 -- the HMA connector drifted)"; exit 1; }
++  || { echo "R427_LMCKIT_STALE (lmcache_hma_connector.py md5='$KITMD5_B' != $HMA_MD5 -- the HMA connector drifted)"; exit 1; }
+ KITMD5_C=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py 2>/dev/null | cut -d" " -f1' 2>/dev/null | head -1)
+ [ "${KITMD5_C:-x}" = "$DET_MD5" ] \
+-  || { echo "R426_LMCKIT_STALE (lmcint/lmc_kvfmt_detector.py md5='$KITMD5_C' != $DET_MD5 -- the r418 detector [the registry publish: the certified page views keyed by data_ptr] did NOT land; the stale-kit arm fired)"; exit 1; }
++  || { echo "R427_LMCKIT_STALE (lmcint/lmc_kvfmt_detector.py md5='$KITMD5_C' != $DET_MD5 -- the r418 detector [the registry publish: the certified page views keyed by data_ptr] did NOT land; the stale-kit arm fired)"; exit 1; }
+ KITMD5_D=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py 2>/dev/null | cut -d" " -f1' 2>/dev/null | head -1)
+ [ "${KITMD5_D:-x}" = "$XFER_MD5" ] \
+-  || { echo "R426_LMCKIT_STALE (lmcint/lmc_twohs_transfer.py md5='$KITMD5_D' != $XFER_MD5 -- the r418 transfer shadow [the ptrs-branch page-view consume + the loud unregistered fallback] did NOT land; the stale-kit arm fired)"; exit 1; }
++  || { echo "R427_LMCKIT_STALE (lmcint/lmc_twohs_transfer.py md5='$KITMD5_D' != $XFER_MD5 -- the r418 transfer shadow [the ptrs-branch page-view consume + the loud unregistered fallback] did NOT land; the stale-kit arm fired)"; exit 1; }
+ KITMD5_E=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/sched_kv_config_handoff.py 2>/dev/null | cut -d" " -f1' 2>/dev/null | head -1)
+ [ "${KITMD5_E:-x}" = "$HOOK_MD5" ] \
+-  || { echo "R426_LMCKIT_STALE (patches/sched_kv_config_handoff.py md5='$KITMD5_E' != $HOOK_MD5 -- the r421 wheel hook [the worker-config handoff on vllm.v1.engine.core] did NOT land; the stale-kit arm fired)"; exit 1; }
++  || { echo "R427_LMCKIT_STALE (patches/sched_kv_config_handoff.py md5='$KITMD5_E' != $HOOK_MD5 -- the r421 wheel hook [the worker-config handoff on vllm.v1.engine.core] did NOT land; the stale-kit arm fired)"; exit 1; }
+ KITMD5_F=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
+   'md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/platform.py 2>/dev/null | cut -d" " -f1' 2>/dev/null | head -1)
+ [ "${KITMD5_F:-x}" = "$PLAT_MD5" ] \
+-  || { echo "R426_LMCKIT_STALE (xpu/platform.py md5='$KITMD5_F' != $PLAT_MD5 -- the _WHEEL_HOOKS r421 entry did NOT land [the hook file would sit UNLOADED]; the stale-kit arm fired)"; exit 1; }
+-echo "R426_MANIFEST_OK (p74t @ $PIN, the r422 build, p74s parent, p74r grandparent, p74q great-grandparent, p74p great-great-grandparent; the lane's installed-byte dependencies re-proven: the r383 trio + THE W13B ARM SET + THE LMC KIT SET [the r421 adapter $KIT_MD5 + the r421 hook $HOOK_MD5 + platform.py $PLAT_MD5 + the r418 detector $DET_MD5 + the r418 transfer shadow $XFER_MD5 + the HMA connector $HMA_MD5])"
++  || { echo "R427_LMCKIT_STALE (xpu/platform.py md5='$KITMD5_F' != $PLAT_MD5 -- the _WHEEL_HOOKS r421 entry did NOT land [the hook file would sit UNLOADED]; the stale-kit arm fired)"; exit 1; }
++echo "R427_MANIFEST_OK (p74t @ $PIN, the r422 build, p74s parent, p74r grandparent, p74q great-grandparent, p74p great-great-grandparent; the lane's installed-byte dependencies re-proven: the r383 trio + THE W13B ARM SET + THE LMC KIT SET [the r421 adapter $KIT_MD5 + the r421 hook $HOOK_MD5 + platform.py $PLAT_MD5 + the r418 detector $DET_MD5 + the r418 transfer shadow $XFER_MD5 + the HMA connector $HMA_MD5])"
+ 
+ # ---- the serve build: the rig's r386 build (ZERO serve delta this leg;
+ # the r388 precedent -- verified in place, never re-shipped) ----
+ RM=$(md5sum $R/serve_arc_b70.sh 2>/dev/null | cut -d' ' -f1)
+ [ "${RM:-x}" = "$SERVE_MD5" ] \
+-  || { echo "R426_SERVESCRIPT_REFUSED (rig='$RM' want='$SERVE_MD5' -- the r386 build is the leg's pin; if drifted, restore from .r383bak + re-apply the r383 spec-flag delta + the r386 passthrough [the banked as-run tools]; NEVER ship the repo's r372-lineage copy over it)"; exit 1; }
++  || { echo "R427_SERVESCRIPT_REFUSED (rig='$RM' want='$SERVE_MD5' -- the r386 build is the leg's pin; if drifted, restore from .r383bak + re-apply the r383 spec-flag delta + the r386 passthrough [the banked as-run tools]; NEVER ship the repo's r372-lineage copy over it)"; exit 1; }
+ PASSN=$(grep -Fc "$PASS_FORM" $R/serve_arc_b70.sh 2>/dev/null || true)
+ PASSN=$(echo "${PASSN:-0}" | head -1)
+ [ "$PASSN" = "1" ] \
+-  || { echo "R426_SERVESCRIPT_REFUSED (the passthrough FORM count='$PASSN' != 1 -- the pinned md5 without the passthrough bytes is impossible; the script drifted)"; exit 1; }
++  || { echo "R427_SERVESCRIPT_REFUSED (the passthrough FORM count='$PASSN' != 1 -- the pinned md5 without the passthrough bytes is impossible; the script drifted)"; exit 1; }
+ BAKM=$(md5sum $R/serve_arc_b70.sh.r383bak 2>/dev/null | cut -d' ' -f1)
+ [ "${BAKM:-x}" = "$SERVE_BAK_MD5" ] \
+-  || { echo "R426_SERVESCRIPT_BAK_REFUSED (the r383 backup md5='$BAKM' != $SERVE_BAK_MD5 -- the restore path must stay byte-exact)"; exit 1; }
+-echo "R426_SERVESCRIPT_OK ($SERVE_MD5 the rig's r386 build + the r383 backup restorable @ $SERVE_BAK_MD5 -- ZERO serve delta this leg: the LMC block is the base script's own ARC_LMC-gated model-agnostic path)"
++  || { echo "R427_SERVESCRIPT_BAK_REFUSED (the r383 backup md5='$BAKM' != $SERVE_BAK_MD5 -- the restore path must stay byte-exact)"; exit 1; }
++echo "R427_SERVESCRIPT_OK ($SERVE_MD5 the rig's r386 build + the r383 backup restorable @ $SERVE_BAK_MD5 -- ZERO serve delta this leg: the LMC block is the base script's own ARC_LMC-gated model-agnostic path)"
+ 
+ # ---- the staged-config derivations (the r379 HOST-PROBE law) ----
+ [ -f "$MODELM/config.json" ] \
+-  || { echo "R426_NLAYERS_REFUSED (config.json absent at $MODELM)"; exit 1; }
++  || { echo "R427_NLAYERS_REFUSED (config.json absent at $MODELM)"; exit 1; }
+ NL=$(python3 -c 'import json
+ c = json.load(open("'"$MODELM"'/config.json"))
+ t = c.get("text_config") or c
+ print(t["num_hidden_layers"])' 2>&1 | tail -1)
+ case "$NL" in
+-  ''|*[!0-9]*) echo "R426_NLAYERS_REFUSED (derivation failed: '$NL')"; exit 1;;
++  ''|*[!0-9]*) echo "R427_NLAYERS_REFUSED (derivation failed: '$NL')"; exit 1;;
+ esac
+ [ "$NL" = "40" ] \
+-  || { echo "R426_NLAYERS_REFUSED (num_hidden_layers='$NL' != 40)"; exit 1; }
+-echo "R426_NLAYERS_OK (text_config.num_hidden_layers=$NL, host python3)"
++  || { echo "R427_NLAYERS_REFUSED (num_hidden_layers='$NL' != 40)"; exit 1; }
++echo "R427_NLAYERS_OK (text_config.num_hidden_layers=$NL, host python3)"
+ MTPN=$(python3 -c 'import json
+ c = json.load(open("'"$MODELM"'/config.json"))
+ t = c.get("text_config") or c
+@@ -2257,8 +2400,8 @@
+ v = t.get("mtp_num_hidden_layers", m.get("num_hidden_layers", "ABSENT"))
+ print(v)' 2>&1 | tail -1)
+ [ "$MTPN" = "1" ] \
+-  || { echo "R426_MTPCFG_REFUSED (the mtp layer derivation='$MTPN' != 1)"; exit 1; }
+-echo "R426_MTPCFG_OK (the mtp layer count=1 -- the 1-layer draft)"
++  || { echo "R427_MTPCFG_REFUSED (the mtp layer derivation='$MTPN' != 1)"; exit 1; }
++echo "R427_MTPCFG_OK (the mtp layer count=1 -- the 1-layer draft)"
+ # THE REGISTER-CENSUS EXPECTATION derivation (the r387 layer-census law:
+ # the config's own layer_types array -- the gate's expected count derives
+ # from the staged bytes, never guessed)
+@@ -2268,23 +2411,23 @@
+ lt = t.get("layer_types") or []
+ print(sum(1 for x in lt if x == "full_attention"))' 2>&1 | tail -1)
+ case "$FA" in
+-  ''|*[!0-9]*) echo "R426_FACOUNT_REFUSED (the full_attention derivation failed: '$FA')"; exit 1;;
++  ''|*[!0-9]*) echo "R427_FACOUNT_REFUSED (the full_attention derivation failed: '$FA')"; exit 1;;
+ esac
+ [ "$FA" = "10" ] \
+-  || { echo "R426_FACOUNT_REFUSED (full_attention layers='$FA' != 10 -- the r387-derived register expectation broken at the staged bytes)"; exit 1; }
+-echo "R426_FACOUNT_OK (the staged config's own layer_types: full_attention=$FA -> the register census expects $FA attn tensors)"
++  || { echo "R427_FACOUNT_REFUSED (full_attention layers='$FA' != 10 -- the r387-derived register expectation broken at the staged bytes)"; exit 1; }
++echo "R427_FACOUNT_OK (the staged config's own layer_types: full_attention=$FA -> the register census expects $FA attn tensors)"
+ [ -f "$MODELM/model.safetensors.index.json" ] \
+-  || { echo "R426_CHAMPION_MODEL_REFUSED ($MODELM absent)"; exit 1; }
++  || { echo "R427_CHAMPION_MODEL_REFUSED ($MODELM absent)"; exit 1; }
+ 
+ # ---- the PLE store ----
+ TB=$(stat -c %s "$PLE/ple_ngram.int6" 2>/dev/null || echo -n)
+ SB=$(stat -c %s "$PLE/ple_ngram.scales.f16" 2>/dev/null || echo -n)
+ [ "$TB" = "$INT6_BYTES" ] && [ "$SB" = "$SCALES_BYTES" ] \
+-  || { echo "R426_PLESTORE_REFUSED (the champion store at $PLE: int6 '${TB:-absent}' scales '${SB:-absent}')"; exit 1; }
+-echo "R426_PLESTORE_OK ($PLE: int6 $TB B + scales $SB B)"
++  || { echo "R427_PLESTORE_REFUSED (the champion store at $PLE: int6 '${TB:-absent}' scales '${SB:-absent}')"; exit 1; }
++echo "R427_PLESTORE_OK ($PLE: int6 $TB B + scales $SB B)"
+ 
+ if docker ps --format '{{.Names}}' | grep -q '^arc-'; then
+-  echo "R426_REFUSED (an arc leg is already live -- never a second leg)"; exit 1
++  echo "R427_REFUSED (an arc leg is already live -- never a second leg)"; exit 1
+ fi
+ 
+ # ---- THE r420 OVERLAY + CONTROL + PROOF PREFLIGHT (the cell-C
+@@ -2296,15 +2439,15 @@
+ # image) ----
+ OMD=$(md5sum "$OVERLAY_DET" 2>/dev/null | cut -d' ' -f1)
+ if [ "$OMD" = "$OVERLAY_DET_MD5" ]; then
+-  echo "R426_OVERLAY_OK (the probe kit in place: detector $OMD -- container-layer bind over the installed detector path, the image bytes untouched)"
+-else
+-  echo "R426_OVERLAY: FAIL (detector=$OMD want=$OVERLAY_DET_MD5 -- ship tools/ar/r424_overlays/r424_rt_probe_det.py to $R/r424/ first, md5-verified, in its own ssh call; the cell-C boot will die loud on the missing bind without it)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_OVERLAY_OK (the probe kit in place: detector $OMD -- container-layer bind over the installed detector path, the image bytes untouched)"
++else
++  echo "R427_OVERLAY: FAIL (detector=$OMD want=$OVERLAY_DET_MD5 -- ship tools/ar/r427_overlays/r427_mxrt_probe_det.py to $R/r427/ first, md5-verified, in its own ssh call; the cell-C boot will die loud on the missing bind without it)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ RMD=$(md5sum "$R416_DET" 2>/dev/null | cut -d' ' -f1)
+ if [ "$RMD" = "$R416_DET_MD5" ]; then
+-  echo "R426_R416CONTROL_OK (the committed r416 control overlay in place @ $RMD -- the offline proof's N2 twin: the inertness + RED controls)"
+-else
+-  echo "R426_R416CONTROL: FAIL (r416=$RMD want=$R416_DET_MD5 -- ship tools/ar/r416_overlays/r416_probe_det.py to $R/r424/ too; the offline proof REFUSES without it)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_R416CONTROL_OK (the committed r416 control overlay in place @ $RMD -- the offline proof's N2 twin: the inertness + RED controls)"
++else
++  echo "R427_R416CONTROL: FAIL (r416=$RMD want=$R416_DET_MD5 -- ship tools/ar/r416_overlays/r416_probe_det.py to $R/r424/ too; the offline proof REFUSES without it)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ # ---- THE OFFLINE CPU PROOF (the r418 recipe: a docker run --rm
+ # --network none transient over the image's OWN bytes -- NO engine
+@@ -2315,7 +2458,7 @@
+ # allocation error], re-run once after checking free -g) ----
+ PMD=$(md5sum "$PROOF" 2>/dev/null | cut -d' ' -f1)
+ if [ "$PMD" != "$PROOF_MD5" ]; then
+-  echo "R426_PROBEPROOF: REFUSED (proof=$PMD want=$PROOF_MD5 -- ship tools/ar/r420_probeproof_p74s.py to $R/r424/ first, md5-verified, in its own ssh call)"; exit 1
++  echo "R427_PROBEPROOF: REFUSED (proof=$PMD want=$PROOF_MD5 -- ship tools/ar/r420_probeproof_p74s.py to $R/r424/ first, md5-verified, in its own ssh call)"; exit 1
+ fi
+ docker run --rm --network none \
+   -v "$PROOF":/tmp/x.py:ro \
+@@ -2326,9 +2469,9 @@
+   > "$D/probeproof.txt" 2>&1 || true
+ tail -3 "$D/probeproof.txt" 2>/dev/null || true
+ if grep -q "^R420_PROBEPROOF_OK" "$D/probeproof.txt" 2>/dev/null; then
+-  echo "R426_PROBEPROOF_OK (the offline CPU proof GREEN on this image's own bytes + the shipped overlay + the r416 control -- the wheel-hook route, the registry geometry, the D2H/H2D byte classes, the registered readback, the unregistered loud fallback, the r416 inertness + RED twin, the shape refusal; the full run banked at $D/probeproof.txt)"
+-else
+-  echo "R426_PROBEPROOF: REFUSED (the offline proof did not reach R420_PROBEPROOF_OK -- read $D/probeproof.txt; NO live leg on a broken vehicle: a deterministic byte-class FAIL convicts the shipped bytes [fix + re-ship], a RAM-class death shows as the allocation error [re-run after free -g])"; exit 1
++  echo "R427_PROBEPROOF_OK (the offline CPU proof GREEN on this image's own bytes + the shipped overlay + the r416 control -- the wheel-hook route, the registry geometry, the D2H/H2D byte classes, the registered readback, the unregistered loud fallback, the r416 inertness + RED twin, the shape refusal; the full run banked at $D/probeproof.txt)"
++else
++  echo "R427_PROBEPROOF: REFUSED (the offline proof did not reach R420_PROBEPROOF_OK -- read $D/probeproof.txt; NO live leg on a broken vehicle: a deterministic byte-class FAIL convicts the shipped bytes [fix + re-ship], a RAM-class death shows as the allocation error [re-run after free -g])"; exit 1
+ fi
+ 
+ # ---- THE r424 RT PROOF PREFLIGHT (the registry's own offline CPU
+@@ -2341,7 +2484,7 @@
+ # host redirect sits on the continued line) ----
+ RTMD=$(md5sum "$RTPROOF" 2>/dev/null | cut -d' ' -f1)
+ if [ "$RTMD" != "$RTPROOF_MD5" ]; then
+-  echo "R426_RTPROOF: REFUSED (rt proof=$RTMD want=$RTPROOF_MD5 -- ship tools/ar/r424_rtproof.py to $R/r424/ first, md5-verified, in its own ssh call)"; exit 1
++  echo "R427_RTPROOF: REFUSED (rt proof=$RTMD want=$RTPROOF_MD5 -- ship tools/ar/r424_rtproof.py to $R/r424/ first, md5-verified, in its own ssh call)"; exit 1
+ fi
+ docker run --rm --network none \
+   -v "$RTPROOF":/tmp/rt.py:ro \
+@@ -2353,12 +2496,56 @@
+ if grep -q "^R424_RTPROOF_OK" "$D/rtproof.txt" 2>/dev/null; then
+   echo "R424_RTPROOF_OK (the rt registry's offline CPU proof GREEN on this image's own bytes + the shipped overlay -- the store + load line forms in the census form, the HIT arm [stored-object == retrieved-object on the twin], the deliberate-miss control, the first-match law, the skip-prefix + the mixed-lineage arms, the zero-row arm, the armed-window arms [the flag joins / leaves the armed set; p1n names the per-process false-green class], the armed-gate silence, the line-form census; the full run banked at $D/rtproof.txt)"
+ else
+-  echo "R426_RTPROOF: REFUSED (the rt proof did not reach R424_RTPROOF_OK -- read $D/rtproof.txt; NO live leg on a registry the census cannot read: a deterministic FAIL convicts the shipped bytes [fix + re-ship], a RAM-class death shows as the allocation error [re-run after free -g])"; exit 1
++  echo "R427_RTPROOF: REFUSED (the rt proof did not reach R424_RTPROOF_OK -- read $D/rtproof.txt; NO live leg on a registry the census cannot read: a deterministic FAIL convicts the shipped bytes [fix + re-ship], a RAM-class death shows as the allocation error [re-run after free -g])"; exit 1
++fi
++
++# ---- THE r427 MX PROOF PREFLIGHT (the idx/mamba registry's own offline
++# CPU proof: the same transient class -- docker run --rm --network none,
++# NO engine boot, NO GPU; its FAIL is a REFUSAL: no live leg on a registry
++# the census cannot read. The docker block below is the r424 proof
++# preflight's OWN bytes re-derived by the generator [the r427 overlay +
++# its r424 derivation source + the installed adapter's md5 mounted beside
++# it, the script + proof names swapped] -- the same quoting form: the
++# single-quoted command ENDS on the last md5 argument, the host redirect
++# sits on the continued line) ----
++MXMD=$(md5sum "$MXPROOF" 2>/dev/null | cut -d' ' -f1)
++if [ "$MXMD" != "$MXPROOF_MD5" ]; then
++  echo "R427_MXPROOF: REFUSED (mx proof=$MXMD want=$MXPROOF_MD5 -- ship tools/ar/r427_mxproof.py to $R/r427/ first, md5-verified, in its own ssh call)"; exit 1
++fi
++R4MD=$(md5sum "$R424_DET" 2>/dev/null | cut -d' ' -f1)
++if [ "$R4MD" != "$R424_DET_MD5" ]; then
++  echo "R427_MXPROOF: REFUSED (the r424 derivation source=$R4MD want=$R424_DET_MD5 -- ship tools/ar/r424_overlays/r424_rt_probe_det.py to $R/r424/ first, md5-verified; the mx proof mounts it for the prefix law)"; exit 1
++fi
++docker run --rm --network none \
++  -v "$MXPROOF":/tmp/mx.py:ro \
++  -v "$OVERLAY_DET":/tmp/ov.py:ro \
++  -v "$R424_DET":/tmp/r424.py:ro \
++  --entrypoint /bin/bash "$IMG" -c \
++  'SP=/opt/venv/lib/python3.12/site-packages; find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true; export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib; /opt/venv/bin/python /tmp/mx.py --overlay /tmp/ov.py --overlay-md5 '"$OVERLAY_DET_MD5"' --r424 /tmp/r424.py --r424-md5 '"$R424_DET_MD5"' --adapter $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py --adapter-md5 '"$KIT_MD5" \
++  > "$D/mxproof.txt" 2>&1 || true
++tail -3 "$D/mxproof.txt" 2>/dev/null || true
++if grep -q "^R427_MXPROOF_OK" "$D/mxproof.txt" 2>/dev/null; then
++  echo "R427_MXPROOF_OK (the mx registry's offline CPU proof GREEN on this image's own bytes + the shipped overlay + its committed r424 source + the installed kit adapter -- the store + load line forms in the census form, the HIT arm [stored-object == retrieved-object at both connector seats], the miss arm, the zero-row law, the batched delegation, the deferred install, the capture-failure law [an RT-FAIL line, never a raised engine]; the full run banked at $D/mxproof.txt)"
++else
++  echo "R427_MXPROOF: REFUSED (the mx proof did not reach R427_MXPROOF_OK -- read $D/mxproof.txt; NO live leg on a registry the census cannot read: a deterministic FAIL convicts the shipped bytes [fix + re-ship], a RAM-class death shows as the allocation error [re-run after free -g])"; exit 1
+ fi
+ 
+ # ---- W14 stop (owns host port 8000; stopped, never killed) ----
++# VERIFIED r427 (the attempt-1 record): a stop whose host lines a quoting
++# defect swallowed left W14 serving port 8000 -- the arc server died on
++# "Address already in use" and every cell measured W14's engine. The stop
++# is a GATE: the leg STOPS unless radiance-test is gone AND host port 8000
++# has no listener (the EXIT trap restores W14).
+ docker stop radiance-test
+-echo "R426_W14_STOPPED $(date -u +%H:%M:%SZ)"
++if docker ps --format '{{.Names}}' | grep -qx radiance-test; then
++  echo "R427_W14_STOP: FAIL (radiance-test still running after docker stop -- never boot the arc server beside the port owner; the leg STOPS HERE, the trap restores W14)"; exit 1
++fi
++command -v ss >/dev/null 2>&1 \
++  || { echo "R427_W14_STOP: FAIL (ss absent -- the host port gate cannot read; never boot blind; the leg STOPS HERE, the trap restores W14)"; exit 1; }
++if ss -ltn 2>/dev/null | grep -qE ':8000[[:space:]]'; then
++  echo "R427_W14_STOP: FAIL (host port 8000 still has a listener after the W14 stop -- an unknown server owns the port; never boot beside it; the leg STOPS HERE, the trap restores W14)"; exit 1
++fi
++echo "R427_W14_STOPPED $(date -u +%H:%M:%SZ) (verified: no radiance-test process, host port 8000 unbound)"
+ 
+ # ================= CELL C (r424: THE CONTENT ROUND-TRIP LEG) ==================
+ # THE VEHICLE is the r420 leg's + ONE ADDITION: the probe derives from
+@@ -2389,11 +2576,11 @@
+ # THIS LEG closes the two ends of the EXTERNAL STORE BY CONTENT: at
+ # every store the registry hashes each token row of the frozen snapshot
+ # (what the store was GIVEN); at every load it hashes each row the
+-# transfer handed back (what the store RETURNED). R426_C_RTCOUNT = the
+-# registry saw every transfer; R426_C_RTMISS = content identity, or
++# transfer handed back (what the store RETURNED). R427_C_RTCOUNT = the
++# registry saw every transfer; R427_C_RTMISS = content identity, or
+ # THE WRONG-OBJECT CLASS AT THE STORE (a miss = a row this process
+ # never stored; zero_miss = unwritten all-zero rows; off_miss = a hit
+-# row restored at another intra-block position). R426_C_RTLINE = THE
++# row restored at another intra-block position). R427_C_RTLINE = THE
+ # LINEAGE, THE ARMED WINDOW: rt_boundary lo ARMS the registry right
+ # before pass 1 (a flag file in the container), rt_boundary hi DISARMS
+ # it after; a store that sees the flag joins its rows to the armed set
+@@ -2428,7 +2615,7 @@
+ # A RED outcome verdict over a FIXED plan is the honest result, the next
+ # hunt's input.
+ free -g > "$D/ram_between_cellsBC.txt" 2>/dev/null || true
+-echo "R426_CELLC_BEGIN (the FM2/FM3 byte-fidelity probe boot + the r424 round-trip registry: the cell-A posture + ARC_LMC=1 + the probe overlay via ARC_PD_LMCDIAG_DET; the image untouched, the bind over the installed detector path)"
++echo "R427_CELLC_BEGIN (the FM2/FM3 byte-fidelity probe boot + the r424 round-trip registry: the cell-A posture + ARC_LMC=1 + the probe overlay via ARC_PD_LMCDIAG_DET; the image untouched, the bind over the installed detector path)"
+ env ARC_IMAGE=$IMG ARC_NAME=$CNAME \
+     ARC_MODEL=$MODELM ARC_SERVED=$SERVED \
+     ARC_TEXTONLY=1 ARC_SPEC=3 ARC_SPEC_INDEX_SHARE=1 ARC_GRAPH=1 ARC_LMC=1 \
+@@ -2441,22 +2628,29 @@
+     ARC_PD_LMCDIAG_DET=$OVERLAY_DET \
+     bash $R/serve_arc_b70.sh > "$D/bootC.txt" 2>&1
+ grep -q "ARC_SERVE_P7 textonly=1 compile=graph topk=fused plecache=15g idxdtype=fp8" "$D/bootC.txt" \
+-  || { echo "R426_C_P7LINE: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); }
++  || { echo "R427_C_P7LINE: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); }
+ grep -q "ARC_SERVE_LAUNCHED .*graph=1 spec=3 gmu=" "$D/bootC.txt" \
+-  || { echo "R426_C_LAUNCH: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); }
++  || { echo "R427_C_LAUNCH: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); }
+ grep -q "ARC_SERVE_SKIN family=qwen4" "$D/bootC.txt" \
+-  || { echo "R426_C_SKIN: FAIL (the skin law: family=qwen4 REQUIRED on every boot)"; GATE_FAIL=$((GATE_FAIL+1)); }
++  || { echo "R427_C_SKIN: FAIL (the skin law: family=qwen4 REQUIRED on every boot)"; GATE_FAIL=$((GATE_FAIL+1)); }
+ grep -q "ARC_SERVE_LAUNCHED .*quant=<config-driven> qcfg= graph=1" "$D/bootC.txt" \
+-  || { echo "R426_C_QCFG_BOOT: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); }
++  || { echo "R427_C_QCFG_BOOT: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); }
+ if boot_wait "cellC_probe_fmfid"; then
+-  echo "R426_C_BOOT_OK (cell C health-200 -- the probe overlay mounted: the detector bind over the installed kit path, the image bytes untouched) $(date -u +%H:%M:%SZ)"
+-else
+-  echo "R426_C_BOOT: FAIL (cell C did not reach health -- the probe-overlay class: read $D/bootC.txt; the overlay derives from the COMMITTED detector bytes [the preflight md5-gated], so a boot death here is the knob/mount class, never the image) $(date -u +%H:%M:%SZ)"; GATE_FAIL=$((GATE_FAIL+1))
+-fi
+-if curl -sf -m 10 http://127.0.0.1:8000/v1/models | grep -q "$SERVED"; then
+-  echo "R426_C_IDENTITY_OK"
+-else
+-  echo "R426_C_IDENTITY: FAIL"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_BOOT_OK (cell C health-200 -- the probe overlay mounted: the detector bind over the installed kit path, the image bytes untouched) $(date -u +%H:%M:%SZ)"
++else
++  echo "R427_C_BOOT: FAIL (cell C did not reach health -- the probe-overlay class: read $D/bootC.txt; the overlay derives from the COMMITTED detector bytes [the preflight md5-gated], so a boot death here is the knob/mount class, never the image) $(date -u +%H:%M:%SZ)"; GATE_FAIL=$((GATE_FAIL+1))
++fi
++# r427: THE IDENTITY GATE IS A HARD STOP (the attempt-1 record): W14's own
++# health-200 answered boot_wait while the arc server lay dead on "Address
++# already in use" -- this gate FAILED and the leg merely COUNTED it: every
++# cell measured W14's engine. The responder on host port 8000 must be THIS
++# leg's identity AND this leg's own live EngineCore; anything else stops
++# the leg (the EXIT trap restores W14).
++if curl -sf -m 10 http://127.0.0.1:8000/v1/models | grep -q "$SERVED" \
++   && docker exec $CNAME pgrep -f EngineCore >/dev/null 2>&1; then
++  echo "R427_C_IDENTITY_OK (the responder on host port 8000 is $CNAME's own live EngineCore at the identity $SERVED)"
++else
++  echo "R427_C_IDENTITY: FAIL (the responder on host port 8000 is NOT this leg's own live EngineCore at the identity $SERVED -- ANOTHER SERVER OWNS THE PORT or the engine died; every cell would measure the wrong engine; the leg STOPS HERE, the trap restores W14; read $D/bootC.txt + $D/serveC_final.log)"; exit 1
+ fi
+ 
+ # ---- the r421 BOOT census (r423: a CAPTURE POINT, never a gate -- the
+@@ -2521,10 +2715,10 @@
+ FMSPF=$(gcount "\[fmwrap\] PROBE-FAIL")
+ echo "fmwrap_seat instance=$FMSI module=$FMSM pending=$FMSP probe_fail=$FMSPF (the seat census: the instance seat is the live route; module = the class-delegate window; pending = the shadow not yet landed)" | tee -a "$D/markers.txt"
+ if [ "${FMW:-0}" -ge 1 ]; then
+-  echo "R426_C_FMWRAP_OK (the seat-fixed probe wrap installed at THE INSTANCE SEAT over the r43 shadow x$FMW -- the live route the stock caller walks; the r394h module-seat conviction CLOSED live: the captures can now fire)"
++  echo "R427_C_FMWRAP_OK (the seat-fixed probe wrap installed at THE INSTANCE SEAT over the r43 shadow x$FMW -- the live route the stock caller walks; the r394h module-seat conviction CLOSED live: the captures can now fire)"
+ else
+   FMP=$(gcount "\[fmwrap\]")
+-  echo "R426_C_FMWRAP: FAIL (no seat=instance shadow=True line; total=${FMP:-0} instance=$FMSI module=$FMSM pending=$FMSP probe_fail=$FMSPF -- seat=module = the class-delegate window [the e01 re-pin ABSENT: the ImportError branch fired]; pending = the shadow never landed [the twohs _install path]; NO-ATTR/PROBE-FAIL = the mount/import class: read $D/fm_capture_lines.txt + $D/serveC_final.log)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_FMWRAP: FAIL (no seat=instance shadow=True line; total=${FMP:-0} instance=$FMSI module=$FMSM pending=$FMSP probe_fail=$FMSPF -- seat=module = the class-delegate window [the e01 re-pin ABSENT: the ImportError branch fired]; pending = the shadow never landed [the twohs _install path]; NO-ATTR/PROBE-FAIL = the mount/import class: read $D/fm_capture_lines.txt + $D/serveC_final.log)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ # ---- THE r421 SLOT-PLAN GATES (r423 NEW: THE FIX AT THE LIVE SEAM. The
+ # r420 leg proved the seam byte-true over a WRONG slot plan; r421
+@@ -2565,19 +2759,19 @@
+ docker exec $CNAME grep -E "arc r421: |LMCache scheduler walk source|LMCache hybrid mode|LMCache compressed idx layers|ArcXpuPlatform: .*wheel hook" /root/serve_full.log > "$D/r421_lines.txt" 2>/dev/null || true
+ echo "r421_census hook_ok=$R421_HOOK wrap=$R421_WRAP walk=$R421_WALK walk_total=$R421_WALK_TOT walk_enginecore=$R421_WALK_EC source_fallback=$R421_SRCFALL hybrid_ok=$R421_HM_OK hybrid_prefix=$R421_HM_BAD idx11=$R421_IDX11 idx22=$R421_IDX22 raise=$R421_RAISE hook_failed=$R421_HKFAIL attach_failed=$R421_ATTRFAIL lines=$(wc -l < "$D/r421_lines.txt" 2>/dev/null || echo 0)" | tee -a "$D/markers.txt"
+ if [ "${R421_HOOK:-0}" -ge 1 ] && [ "${R421_WRAP:-0}" -ge 1 ]; then
+-  echo "R426_C_R421HOOK_OK (the r421 hook ARMED: the platform wheel-hook OK line x$R421_HOOK + the wrap printed x$R421_WRAP -- the worker-config handoff is installed on this engine)"
+-else
+-  echo "R426_C_R421HOOK: FAIL (hook_ok=${R421_HOOK:-NA} wrap=${R421_WRAP:-NA} hook_failed=${R421_HKFAIL:-NA} attach_failed=${R421_ATTRFAIL:-NA} -- the r421 hook is NOT armed: zero = the _WHEEL_HOOKS entry or the hook file never loaded [the kit-md5 preflight names which]; a FAILED line = the patch raised at install = the unhooked flatten LIVE = RED)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_R421HOOK_OK (the r421 hook ARMED: the platform wheel-hook OK line x$R421_HOOK + the wrap printed x$R421_WRAP -- the worker-config handoff is installed on this engine)"
++else
++  echo "R427_C_R421HOOK: FAIL (hook_ok=${R421_HOOK:-NA} wrap=${R421_WRAP:-NA} hook_failed=${R421_HKFAIL:-NA} attach_failed=${R421_ATTRFAIL:-NA} -- the r421 hook is NOT armed: zero = the _WHEEL_HOOKS entry or the hook file never loaded [the kit-md5 preflight names which]; a FAILED line = the patch raised at install = the unhooked flatten LIVE = RED)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ if [ "${R421_WALK_TOT:-0}" = "1" ] && [ "${R421_WALK:-0}" = "1" ] && [ "${R421_WALK_EC:-0}" = "1" ] && [ "${R421_HM_OK:-0}" = "3" ] && [ "${R421_IDX11:-0}" = "3" ]; then
+-  echo "R426_C_R421WALK_OK (THE r421 FIX AT THE LIVE SEAM: the scheduler-role walk read the worker-config handoff -- walk source=handoff, fa_gidx=5 [the REAL full-attention group], fa_gidxs=[5], idx_layers=11 -- exactly once, in the EngineCore; the hybrid + idx sibling lines in their fixed shapes x$R421_HM_OK / x$R421_IDX11 [two workers + the EngineCore])"
+-else
+-  echo "R426_C_R421WALK: FAIL (walk_total=${R421_WALK_TOT:-NA} handoff=${R421_WALK:-NA} enginecore=${R421_WALK_EC:-NA} source_fallback=${R421_SRCFALL:-NA} hybrid_fixed=${R421_HM_OK:-NA} hybrid_prefix=${R421_HM_BAD:-NA} idx11=${R421_IDX11:-NA} idx22=${R421_IDX22:-NA} -- total 0 = no scheduler-role walk line [never printed, or a pre-r421 adapter]; source_fallback>0 or the prefix shape = the WRONG-SLOT-PLAN CLASS LIVE [the walk consumed the flattened config]; total>1 = more than one scheduler-role init; read $D/r421_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_R421WALK_OK (THE r421 FIX AT THE LIVE SEAM: the scheduler-role walk read the worker-config handoff -- walk source=handoff, fa_gidx=5 [the REAL full-attention group], fa_gidxs=[5], idx_layers=11 -- exactly once, in the EngineCore; the hybrid + idx sibling lines in their fixed shapes x$R421_HM_OK / x$R421_IDX11 [two workers + the EngineCore])"
++else
++  echo "R427_C_R421WALK: FAIL (walk_total=${R421_WALK_TOT:-NA} handoff=${R421_WALK:-NA} enginecore=${R421_WALK_EC:-NA} source_fallback=${R421_SRCFALL:-NA} hybrid_fixed=${R421_HM_OK:-NA} hybrid_prefix=${R421_HM_BAD:-NA} idx11=${R421_IDX11:-NA} idx22=${R421_IDX22:-NA} -- total 0 = no scheduler-role walk line [never printed, or a pre-r421 adapter]; source_fallback>0 or the prefix shape = the WRONG-SLOT-PLAN CLASS LIVE [the walk consumed the flattened config]; total>1 = more than one scheduler-role init; read $D/r421_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ if [ "${R421_RAISE:-1}" = "0" ] && [ "${R421_SRCFALL:-1}" = "0" ] && [ "${R421_HM_BAD:-1}" = "0" ] && [ "${R421_IDX22:-1}" = "0" ] && [ "${R421_HKFAIL:-1}" = "0" ] && [ "${R421_ATTRFAIL:-1}" = "0" ]; then
+-  echo "R426_C_R421QUIET_OK (six absences: no fail-loud raise, no scheduler-config fallback walk, no pre-fix hybrid prefix, no idx-22 shape, no wheel-hook FAILED line, no hook attach failure -- the unhooked-flatten class ABSENT)"
+-else
+-  echo "R426_C_R421QUIET: FAIL (raise=${R421_RAISE:-NA} source_fallback=${R421_SRCFALL:-NA} hybrid_prefix=${R421_HM_BAD:-NA} idx22=${R421_IDX22:-NA} hook_failed=${R421_HKFAIL:-NA} attach_failed=${R421_ATTRFAIL:-NA} -- a pre-fix class fired: read $D/r421_lines.txt + $D/serveC_final.log)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_R421QUIET_OK (six absences: no fail-loud raise, no scheduler-config fallback walk, no pre-fix hybrid prefix, no idx-22 shape, no wheel-hook FAILED line, no hook attach failure -- the unhooked-flatten class ABSENT)"
++else
++  echo "R427_C_R421QUIET: FAIL (raise=${R421_RAISE:-NA} source_fallback=${R421_SRCFALL:-NA} hybrid_prefix=${R421_HM_BAD:-NA} idx22=${R421_IDX22:-NA} hook_failed=${R421_HKFAIL:-NA} attach_failed=${R421_ATTRFAIL:-NA} -- a pre-fix class fired: read $D/r421_lines.txt + $D/serveC_final.log)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ # ---- THE FM2/FM3 FIDELITY GATES (the r420 REGISTERED-READBACK re-leg,
+ # re-told r423 under the CORRECTED CENSUS LAW -- the r420 lesson: the
+@@ -2616,14 +2810,14 @@
+ FMRTN=$(gcount "\[fmroute\]")
+ echo "fm_census fm2=$FM2_TOT seam=$FM2_SEAM clean=$FM2_CLN concurrent_writer=$FM2_N3B nz=$FM2_NZN nullblk=$FM2_NULL fm3=$FM3_TOT clean3=$FM3_CLN nz3=$FM3_NZN nullblk3=$FM3_NULL fmcap=$FMCAPN fmskip=$FMSKIPN fmroute=$FMRTN" | tee -a "$D/markers.txt"
+ if [ "${FM2_TOT:-0}" -ge 1 ] && [ "${FM2_TOT:-0}" = "${FM2_SEAM:-0}" ] && [ "${FM2_SEAM:-0}" = "${FM2_NZN:-0}" ] && [ "${FM2_NULL:-1}" = "0" ] && [ "${FMCAPN:-1}" = "0" ] && [ "$(( ${FM2_CLN:-0} + ${FM2_N3B:-0} ))" = "${FM2_TOT:-0}" ] && [ "${FM2_CLN:-0}" -ge 1 ]; then
+-  echo "R426_C_FM2_OK (the STORE seam byte-true, ZERO null-block labels: x$FM2_TOT store transfers, every one on the full route + readback form, $FM2_CLN fully clean [layers/views/reg/slice/frozen all 11/11, empty fails] + $FM2_N3B concurrent-writer class [frozen=11/11, banked not gated], every transfer NON-VACUOUS [nz=1 x$FM2_NZN], ZERO null-block labels [$FM2_NULL: no store spanned block 0 -- the label-visible half of the wrong slot plan] -- the stored object rows == the pool rows on every TRUE readback)"
+-else
+-  echo "R426_C_FM2: FAIL (lines=$FM2_TOT seam=$FM2_SEAM clean=$FM2_CLN concurrent_writer=$FM2_N3B nz=$FM2_NZN nullblk=$FM2_NULL fmcap=$FMCAPN -- nullblk>0 = a store addressed through the null block [the wrong slot plan LIVE: cross-read the r421 walk gate]; seam<lines = a line off the full route/readback form; clean+concurrent_writer<lines = an unclassified line [a frozen DIVERGENCE = a real store-side scramble: read the fails= entries]; clean=0 = no fully clean store; nz<lines = a vacuous transfer; fmcap>0 = a capture fail: read $D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_FM2_OK (the STORE seam byte-true, ZERO null-block labels: x$FM2_TOT store transfers, every one on the full route + readback form, $FM2_CLN fully clean [layers/views/reg/slice/frozen all 11/11, empty fails] + $FM2_N3B concurrent-writer class [frozen=11/11, banked not gated], every transfer NON-VACUOUS [nz=1 x$FM2_NZN], ZERO null-block labels [$FM2_NULL: no store spanned block 0 -- the label-visible half of the wrong slot plan] -- the stored object rows == the pool rows on every TRUE readback)"
++else
++  echo "R427_C_FM2: FAIL (lines=$FM2_TOT seam=$FM2_SEAM clean=$FM2_CLN concurrent_writer=$FM2_N3B nz=$FM2_NZN nullblk=$FM2_NULL fmcap=$FMCAPN -- nullblk>0 = a store addressed through the null block [the wrong slot plan LIVE: cross-read the r421 walk gate]; seam<lines = a line off the full route/readback form; clean+concurrent_writer<lines = an unclassified line [a frozen DIVERGENCE = a real store-side scramble: read the fails= entries]; clean=0 = no fully clean store; nz<lines = a vacuous transfer; fmcap>0 = a capture fail: read $D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ if [ "${FM3_TOT:-0}" -ge 1 ] && [ "${FM3_TOT:-0}" = "${FM3_CLN:-0}" ] && [ "${FM3_CLN:-0}" = "${FM3_NZN:-0}" ] && [ "${FM3_NULL:-1}" = "0" ]; then
+-  echo "R426_C_FM3_OK (the LOAD fidelity on the REGISTERED readback: x$FM3_TOT load transfers, ALL byte-true per layer [the registered view + the independent slices 11/11, empty fails] AND every one non-vacuous [nz=1], ZERO null-block labels [$FM3_NULL: no load spanned block 0] -- the written pool rows == the source bytes on every TRUE readback -- THE LIVE XPU PROOF OF STRIDED ADVANCED INDEXING; the slot-plan verdict is the r421 walk gate's, cross-read in the ledger)"
+-else
+-  echo "R426_C_FM3: FAIL (lines=$FM3_TOT clean=$FM3_CLN nz=$FM3_NZN nullblk=$FM3_NULL -- nullblk>0 = a load addressed through the null block [the wrong slot plan LIVE: cross-read the r421 walk gate]; clean<lines = a load-side misplacement at the seam on the true readbacks; nz<clean = a vacuous load [block 0 is no stride proof]: read $D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_FM3_OK (the LOAD fidelity on the REGISTERED readback: x$FM3_TOT load transfers, ALL byte-true per layer [the registered view + the independent slices 11/11, empty fails] AND every one non-vacuous [nz=1], ZERO null-block labels [$FM3_NULL: no load spanned block 0] -- the written pool rows == the source bytes on every TRUE readback -- THE LIVE XPU PROOF OF STRIDED ADVANCED INDEXING; the slot-plan verdict is the r421 walk gate's, cross-read in the ledger)"
++else
++  echo "R427_C_FM3: FAIL (lines=$FM3_TOT clean=$FM3_CLN nz=$FM3_NZN nullblk=$FM3_NULL -- nullblk>0 = a load addressed through the null block [the wrong slot plan LIVE: cross-read the r421 walk gate]; clean<lines = a load-side misplacement at the seam on the true readbacks; nz<clean = a vacuous load [block 0 is no stride proof]: read $D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ # ---- THE FMREG GEOMETRY GATE (r420: the registry's once-per-process
+ # announce -- every [fmreg] line must carry the TRUE pool geometry,
+@@ -2636,9 +2830,9 @@
+ FMREG_FAILN=$(gcount "\[fmreg\] .*-FAIL")
+ echo "fmreg_census tot=$FMREG_TOT ok=$FMREG_OK fail=$FMREG_FAILN" | tee -a "$D/markers.txt"
+ if [ "${FMREG_TOT:-0}" -ge 1 ] && [ "${FMREG_TOT:-0}" = "${FMREG_OK:-0}" ] && [ "${FMREG_FAILN:-1}" = "0" ]; then
+-  echo "R426_C_FMREG_OK (the registry announce x$FMREG_TOT, every line carrying the TRUE strides (6893568, 512, 256, 1) -- the registered views ARE the certified page views, never from-ptr reconstructions)"
+-else
+-  echo "R426_C_FMREG: FAIL (fmreg lines=${FMREG_TOT:-0} true-stride=${FMREG_OK:-0} fail=${FMREG_FAILN:-NA} -- the registry geometry diverged or the announce failed: read $D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_FMREG_OK (the registry announce x$FMREG_TOT, every line carrying the TRUE strides (6893568, 512, 256, 1) -- the registered views ARE the certified page views, never from-ptr reconstructions)"
++else
++  echo "R427_C_FMREG: FAIL (fmreg lines=${FMREG_TOT:-0} true-stride=${FMREG_OK:-0} fail=${FMREG_FAILN:-NA} -- the registry geometry diverged or the announce failed: read $D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ # ---- THE UNREGISTERED-FALLBACK ABSENCE GATE (r420: the r418 fix's
+ # loud C-contiguous fallback [the shadow's once-only line] + the
+@@ -2651,9 +2845,9 @@
+ UNREGV_C=$(gcount "UNREG-READBACK")
+ echo "unreg_census shadow_fallback=$UNREG_C readback_gap=$UNREGV_C" | tee -a "$D/markers.txt"
+ if [ "${UNREG_C:-1}" = "0" ] && [ "${UNREGV_C:-1}" = "0" ]; then
+-  echo "R426_C_UNREGISTERED_QUIET (zero unregistered-pool-ptr fallbacks + zero readback gaps -- every live pool pointer carried a REGISTERED page view: the r418 registry publish covered the whole live path)"
+-else
+-  echo "R426_C_UNREGISTERED: FAIL (shadow_fallback=${UNREG_C:-NA} readback_gap=${UNREGV_C:-NA} -- a pool pointer reached the transfer UNREGISTERED: the loud C-contiguous fallback fired [byte-true only on a per-layer-contiguous pool -- NOT this pool] or the probe's own readback hit a registry miss; read $D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_UNREGISTERED_QUIET (zero unregistered-pool-ptr fallbacks + zero readback gaps -- every live pool pointer carried a REGISTERED page view: the r418 registry publish covered the whole live path)"
++else
++  echo "R427_C_UNREGISTERED: FAIL (shadow_fallback=${UNREG_C:-NA} readback_gap=${UNREGV_C:-NA} -- a pool pointer reached the transfer UNREGISTERED: the loud C-contiguous fallback fired [byte-true only on a per-layer-contiguous pool -- NOT this pool] or the probe's own readback hit a registry miss; read $D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ # ---- THE MTP ACCEPTANCE DISCRIMINATOR BEHIND THE REPETITION GUARD
+ # (r420 NEW; re-told r424: the marks bound the windows inside churn_cell;
+@@ -2781,16 +2975,16 @@
+ RTC=0
+ if [ "${RT_STORE:-x}" = "${FM2_TOT:-y}" ] && [ "${RT_LOAD:-x}" = "${FM3_TOT:-y}" ] && [ "${RT_STORE:-0}" -ge 1 ] && [ "${RT_SKIP:-1}" = "0" ] && [ "${RT_RTF:-1}" = "0" ] && [ "${RT_EMPTY:-1}" = "0" ] && [ "${RT_UNF:-1}" = "0" ]; then RTC=1; fi
+ if [ "$RTC" = "1" ]; then
+-  echo "R426_C_RTCOUNT_OK (the registry saw EVERY transfer: rt store lines == the fm2 census AND rt load lines == the fm3 census, zero skip / RT-FAIL / empty / uncounted lines -- the identity verdict is non-vacuous; read the rt_census line in markers.txt)"
+-else
+-  echo "R426_C_RTCOUNT: FAIL (the registry did not see every transfer -- read the rt_census line + $D/rt_lines.txt: store != fm2 or load != fm3 = a transfer without its registry line [cross-read the FM2/FM3 census]; skip>0 = a store without a frozen snapshot; rtfail>0 = the capture raised [read the RT-FAIL lines]; empty>0 = an armed transfer with an empty valid set; uncounted>0 = a line form this census cannot read)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_RTCOUNT_OK (the registry saw EVERY transfer: rt store lines == the fm2 census AND rt load lines == the fm3 census, zero skip / RT-FAIL / empty / uncounted lines -- the identity verdict is non-vacuous; read the rt_census line in markers.txt)"
++else
++  echo "R427_C_RTCOUNT: FAIL (the registry did not see every transfer -- read the rt_census line + $D/rt_lines.txt: store != fm2 or load != fm3 = a transfer without its registry line [cross-read the FM2/FM3 census]; skip>0 = a store without a frozen snapshot; rtfail>0 = the capture raised [read the RT-FAIL lines]; empty>0 = an armed transfer with an empty valid set; uncounted>0 = a line form this census cannot read)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ RTM=0
+ if [ "$RTC" = "1" ] && [ "${RT_LOAD:-0}" -ge 1 ] && [ "${RT_MISS:-1}" = "0" ] && [ "${RT_MOFF:-1}" = "0" ] && [ "${RT_HITS:-x}" = "${RT_ROWS:-y}" ] && [ "${RT_ROWS:-0}" -ge 1 ] && [ "$(( ${RT_HITS:-0} - ${RT_ZHIT:-0} ))" -ge 1 ]; then RTM=1; fi
+ if [ "$RTM" = "1" ]; then
+-  echo "R426_C_RTMISS_OK (THE CONTENT ROUND TRIP IS IDENTITY at the armed attention tier: every loaded row HIT a row this worker stored [$RT_HITS of $RT_ROWS over $RT_LOAD load events; $RT_ZHIT all-zero hits of $RT_SZERO all-zero rows stored -- $(( ${RT_HITS:-0} - ${RT_ZHIT:-0} )) non-zero row identities], zero misses, zero offset misses -- the external store handed back WHAT IT WAS GIVEN [PER PROCESS: R426_C_RTLINE holds the per-request lineage]; SCOPE: idx + mamba tiers ride other routes [a green registry NARROWS, never clears])"
+-else
+-  echo "R426_C_RTMISS: FAIL (THE WRONG-OBJECT CLASS AT THE STORE -- or a census the gate cannot read: miss>0 = rows HANDED BACK THAT THIS PROCESS NEVER STORED [zero_miss = all-zero rows: unwritten memory; distinct_miss]; read $D/rt_lines.txt + $D/rt_map.txt: src= names each hit's store event + block]; off_miss>0 = non-zero hit rows stored at ANOTHER intra-block position; hit less than zero_hit+1 = the identity is VACUOUS (only all-zero rows matched: zeros stored, zeros returned); hit != rows = a census/line-form drift; load=0 or the census not green = cross-read the rt_census line)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_RTMISS_OK (THE CONTENT ROUND TRIP IS IDENTITY at the armed attention tier: every loaded row HIT a row this worker stored [$RT_HITS of $RT_ROWS over $RT_LOAD load events; $RT_ZHIT all-zero hits of $RT_SZERO all-zero rows stored -- $(( ${RT_HITS:-0} - ${RT_ZHIT:-0} )) non-zero row identities], zero misses, zero offset misses -- the external store handed back WHAT IT WAS GIVEN [PER PROCESS: R427_C_RTLINE holds the per-request lineage]; SCOPE: idx + mamba tiers ride other routes [a green registry NARROWS, never clears])"
++else
++  echo "R427_C_RTMISS: FAIL (THE WRONG-OBJECT CLASS AT THE STORE -- or a census the gate cannot read: miss>0 = rows HANDED BACK THAT THIS PROCESS NEVER STORED [zero_miss = all-zero rows: unwritten memory; distinct_miss]; read $D/rt_lines.txt + $D/rt_map.txt: src= names each hit's store event + block]; off_miss>0 = non-zero hit rows stored at ANOTHER intra-block position; hit less than zero_hit+1 = the identity is VACUOUS (only all-zero rows matched: zeros stored, zeros returned); hit != rows = a census/line-form drift; load=0 or the census not green = cross-read the rt_census line)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ # ---- THE LINEAGE GATE (the identity above is PER PROCESS: a row that
+ # ANOTHER request stored through the SAME worker also hits, at the same
+@@ -2981,26 +3175,26 @@
+ RTLG=$(printf '%s\n' "$RTLINE" | grep -o "lineage=[A-Z]*$" || true)
+ RTLG_CLS=${RTLG#lineage=}; RTLG_CLS=${RTLG_CLS:-NA}
+ if [ "$RTC" = "1" ] && [ "$RTLG_CLS" = "IDENTITY" ]; then
+-  echo "R426_C_RTLINE_OK (THE HITS ARE THE PROBE'S OWN ROWS: every hit was CARRIED by an ARMED pass-1 store event [p1 == hits; the armed store indices == the store-line window at both bounds -- an ABSENT bound row read as the count 0 it represents, the zero-count-bound law; each bound table cross-checked against its boundary's own store-line count; the arm signal read 1 then 0] [$RTLINE] -- no loaded row came from a store outside the probe's own pass 1; with R426_C_RTMISS this closes THE CONTENT ROUND TRIP PER LINEAGE at the armed attention tier: stored-object == retrieved-object, THE PROBE'S ROWS, across the external store)"
+-else
+-  echo "R426_C_RTLINE: FAIL (read the rt_lineage line in markers.txt: lineage=FOREIGN = hits an ARMED pass-1 store did NOT carry [nonp1 > 0: a row another request stored through this same worker, or a row the probe's pass 1 never stored -- THE SAME-WORKER WRONG-OBJECT CLASS; rt_map.txt names each load + its sources; the record terms early / late count the hits whose FIRST store lies outside the window]; lineage=VACUOUS = no hit at all [cross-read R426_C_RTMISS]; UNREADABLE = a READER STATE, never a verdict on the engine -- the line names it: nofile > 0 [a bound or arm file unreadable]; sumbad > 0 [a bound table's row counts do not sum to its boundary's own store-line count]; tbl_extra > 0 [a table names a worker the registry never saw]; unread > 0 [a load line with an unreadable field or an out-of-range p1n]; seq_bad > 0 [si is not the line ordinal among its worker's store lines]; wbad > 0 [the armed store indices != the store-line window: a store raced a bound]; sig=0 [an arm file is not 1 idle at lo / 0 idle at hi]; loads=0; NA = no class read; RTCOUNT not green = never evaluated over an unproven census)"
++  echo "R427_C_RTLINE_OK (THE HITS ARE THE PROBE'S OWN ROWS: every hit was CARRIED by an ARMED pass-1 store event [p1 == hits; the armed store indices == the store-line window at both bounds -- an ABSENT bound row read as the count 0 it represents, the zero-count-bound law; each bound table cross-checked against its boundary's own store-line count; the arm signal read 1 then 0] [$RTLINE] -- no loaded row came from a store outside the probe's own pass 1; with R427_C_RTMISS this closes THE CONTENT ROUND TRIP PER LINEAGE at the armed attention tier: stored-object == retrieved-object, THE PROBE'S ROWS, across the external store)"
++else
++  echo "R427_C_RTLINE: FAIL (read the rt_lineage line in markers.txt: lineage=FOREIGN = hits an ARMED pass-1 store did NOT carry [nonp1 > 0: a row another request stored through this same worker, or a row the probe's pass 1 never stored -- THE SAME-WORKER WRONG-OBJECT CLASS; rt_map.txt names each load + its sources; the record terms early / late count the hits whose FIRST store lies outside the window]; lineage=VACUOUS = no hit at all [cross-read R427_C_RTMISS]; UNREADABLE = a READER STATE, never a verdict on the engine -- the line names it: nofile > 0 [a bound or arm file unreadable]; sumbad > 0 [a bound table's row counts do not sum to its boundary's own store-line count]; tbl_extra > 0 [a table names a worker the registry never saw]; unread > 0 [a load line with an unreadable field or an out-of-range p1n]; seq_bad > 0 [si is not the line ordinal among its worker's store lines]; wbad > 0 [the armed store indices != the store-line window: a store raced a bound]; sig=0 [an arm file is not 1 idle at lo / 0 idle at hi]; loads=0; NA = no class read; RTCOUNT not green = never evaluated over an unproven census)"
+   GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ case "$MTP_CLS_C:$REP_CLS" in
+   "class=RECOVERED:class=CLEAN")
+-    echo "R426_C_MTPACC_OK (the loaded path RESTORED the draft acceptance on a NON-REPETITIVE output -- the guard CLEAN on both records [$REPG]; the r420 0-of-1536 collapse did not reproduce on this leg [consistent with the wrong-slot-plan cause; ONE leg, cross-read the r421 walk gate + the round_trip verdict]; $MTPCLS)"
++    echo "R427_C_MTPACC_OK (the loaded path RESTORED the draft acceptance on a NON-REPETITIVE output -- the guard CLEAN on both records [$REPG]; the r420 0-of-1536 collapse did not reproduce on this leg [consistent with the wrong-slot-plan cause; ONE leg, cross-read the r421 walk gate + the round_trip verdict]; $MTPCLS)"
+     ;;
+   "class=RECOVERED:class=REPETITION")
+-    echo "R426_C_MTPACC: FAIL (REP-INFLATED -- acceptance read on a REPETITIVE output: a draft trivially predicts a repeated token, so the rate is never a recovery; the r423 class [$REPG]; cross-read the round_trip verdict: IDENTITY moves the hunt past the store; $MTPCLS)"; GATE_FAIL=$((GATE_FAIL+1))
++    echo "R427_C_MTPACC: FAIL (REP-INFLATED -- acceptance read on a REPETITIVE output: a draft trivially predicts a repeated token, so the rate is never a recovery; the r423 class [$REPG]; cross-read the round_trip verdict: IDENTITY moves the hunt past the store; $MTPCLS)"; GATE_FAIL=$((GATE_FAIL+1))
+     ;;
+   "class=RECOVERED:"*)
+-    echo "R426_C_MTPACC: FAIL (GUARD-UNREADABLE -- the repetition guard returned no class [$REPG]; never green over an unread guard; $MTPCLS)"; GATE_FAIL=$((GATE_FAIL+1))
++    echo "R427_C_MTPACC: FAIL (GUARD-UNREADABLE -- the repetition guard returned no class [$REPG]; never green over an unread guard; $MTPCLS)"; GATE_FAIL=$((GATE_FAIL+1))
+     ;;
+   "class=DEGENERATE:"*)
+-    echo "R426_C_MTPACC: FAIL (the acceptance collapse PERSISTED over the corrected slot plan -- cross-read the r421 gates: a correct walk + DEGENERATE = a NEW class [the load path breaking the draft by a mechanism beyond the slot plan -- the next hunt's input]; a wrong walk = the fix never engaged live; $MTPCLS)"; GATE_FAIL=$((GATE_FAIL+1))
++    echo "R427_C_MTPACC: FAIL (the acceptance collapse PERSISTED over the corrected slot plan -- cross-read the r421 gates: a correct walk + DEGENERATE = a NEW class [the load path breaking the draft by a mechanism beyond the slot plan -- the next hunt's input]; a wrong walk = the fix never engaged live; $MTPCLS)"; GATE_FAIL=$((GATE_FAIL+1))
+     ;;
+   *)
+-    echo "R426_C_MTPACC: FAIL (the windows are too thin to discriminate -- never green over thin evidence; $MTPCLS)"; GATE_FAIL=$((GATE_FAIL+1))
++    echo "R427_C_MTPACC: FAIL (the windows are too thin to discriminate -- never green over thin evidence; $MTPCLS)"; GATE_FAIL=$((GATE_FAIL+1))
+     ;;
+ esac
+ # ---- THE HYPOTHESIS LEDGER, CLASS-ROUTED (r425: the r424 content round
+@@ -3079,7 +3273,7 @@
+ 
+     ;;
+ esac
+-echo "r426_hypotheses: slot_plan=$SPV | round_trip=$RTV | lineage=${RTLG:-lineage=NA} | mtp_acceptance=$MTV | identity_contract=$IDV [${IDV_CLS:-NA}] | fm2_postread=clean_${FM2_CLN:-NA}_concurrent_writer_${FM2_N3B:-NA}_of_${FM2_TOT:-NA}" | tee -a "$D/markers.txt"
++echo "r427_hypotheses: slot_plan=$SPV | round_trip=$RTV | lineage=${RTLG:-lineage=NA} | mtp_acceptance=$MTV | identity_contract=$IDV [${IDV_CLS:-NA}] | fm2_postread=clean_${FM2_CLN:-NA}_concurrent_writer_${FM2_N3B:-NA}_of_${FM2_TOT:-NA}" | tee -a "$D/markers.txt"
+ 
+ # ---- THE r43 PRESENCE + FORM/MAP GATES RE-HOMED (r420: cell A's
+ # post-churn gates excised with the cell -- re-homed to THIS cell's
+@@ -3094,39 +3288,39 @@
+ XFERP_C=$(gcount "\[r43xfer\] TWO_HS interleaved branch live")
+ echo "r43_presence_c kvfmt=$KVF_C strided=$KVFS_C form=$KVFF_C xfer=$XFERP_C" | tee -a "$D/markers.txt"
+ if [ "${KVF_C:-0}" -ge 1 ] && [ "${KVFS_C:-0}" -ge 1 ]; then
+-  echo "R426_C_KVFMT_PRESENT_OK (the detector's [r43kvfmt] announce x$KVF_C + the strided=True tail x$KVFS_C in the PROBE cell's own log -- the FA2 pool class ADMITTED through the extended pair-row guard)"
+-else
+-  echo "R426_C_KVFMT_PRESENT: FAIL (kvfmt=$KVF_C strided=$KVFS_C -- the announce ABSENT in the probe boot = the fix's detector half never engaged: read the discovery window + the kit-md5 preflight)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_KVFMT_PRESENT_OK (the detector's [r43kvfmt] announce x$KVF_C + the strided=True tail x$KVFS_C in the PROBE cell's own log -- the FA2 pool class ADMITTED through the extended pair-row guard)"
++else
++  echo "R427_C_KVFMT_PRESENT: FAIL (kvfmt=$KVF_C strided=$KVFS_C -- the announce ABSENT in the probe boot = the fix's detector half never engaged: read the discovery window + the kit-md5 preflight)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ if [ "${KVFF_C:-0}" -ge 1 ]; then
+-  echo "R426_C_FORM_PRESENT_OK (the form=dim1rec tail x$KVFF_C -- the ninth-defect fix's canonicalization ENGAGED in the probe cell: the register-time recovery's re-sorted dim-1 form admitted through the _nh1 flag + canonicalized back metadata-only)"
+-else
+-  echo "R426_C_FORM_PRESENT: FAIL (form=dim1rec absent -- the r412 canonicalization never engaged on the probe boot; NOTE a form=dim2 tail with the rest green = the AS-HANDED class [this boot's register recovery did NOT re-sort] -- cross-read the banked r394g hand-off record before touching anything)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_FORM_PRESENT_OK (the form=dim1rec tail x$KVFF_C -- the ninth-defect fix's canonicalization ENGAGED in the probe cell: the register-time recovery's re-sorted dim-1 form admitted through the _nh1 flag + canonicalized back metadata-only)"
++else
++  echo "R427_C_FORM_PRESENT: FAIL (form=dim1rec absent -- the r412 canonicalization never engaged on the probe boot; NOTE a form=dim2 tail with the rest green = the AS-HANDED class [this boot's register recovery did NOT re-sort] -- cross-read the banked r394g hand-off record before touching anything)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ if [ "${XFERP_C:-0}" -ge 1 ]; then
+-  echo "R426_C_XFER_PRESENT_OK (the shadow's [r43xfer] announce x$XFERP_C in the probe cell -- the fork's byte-true transfer branch FIRED under the wrap: the captures ride a REAL transfer)"
+-else
+-  echo "R426_C_XFER_PRESENT: FAIL (zero [r43xfer] lines in the probe boot -- the shadow never fired a transfer: the FM gates would be vacuous; read the transfer window + the [fmwrap] seat census)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_XFER_PRESENT_OK (the shadow's [r43xfer] announce x$XFERP_C in the probe cell -- the fork's byte-true transfer branch FIRED under the wrap: the captures ride a REAL transfer)"
++else
++  echo "R427_C_XFER_PRESENT: FAIL (zero [r43xfer] lines in the probe boot -- the shadow never fired a transfer: the FM gates would be vacuous; read the transfer window + the [fmwrap] seat census)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ SEEDDROP_C=$(gcount "LMC seed mismatch")
+ if [ "${SEEDDROP_C:-1}" = "0" ]; then
+-  echo "R426_C_SEEDDROP_QUIET (zero glue drop-warnings under the probe -- the _lmc_seed_write want_idx branch never fired: every retrieved mamba seed written through)"
+-else
+-  echo "R426_C_SEEDDROP: FAIL (${SEEDDROP_C:-NA} drop-warning lines -- the ONE soft path the r414 map found: a seed silently dropped, the resume reads unseeded pages = RED; read the drop window + $D/load_event_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_SEEDDROP_QUIET (zero glue drop-warnings under the probe -- the _lmc_seed_write want_idx branch never fired: every retrieved mamba seed written through)"
++else
++  echo "R427_C_SEEDDROP: FAIL (${SEEDDROP_C:-NA} drop-warning lines -- the ONE soft path the r414 map found: a seed silently dropped, the resume reads unseeded pages = RED; read the drop window + $D/load_event_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ EXTHR_OKV_C=0
+ EXTHR1_C=$(docker exec $CNAME grep "External prefix cache hit rate" /root/serve_full.log 2>/dev/null | grep -v "External prefix cache hit rate: 0.0%" | head -1 || true)
+ if [ -n "$EXTHR1_C" ]; then
+   EXTHR_OKV_C=1
+-  echo "R426_C_EXTHR_OK (the external hit rate ticked NON-ZERO under the probe -- the load-side gates NON-VACUOUS: $EXTHR1_C)"
+-else
+-  echo "R426_C_EXTHR: FAIL (every External prefix cache hit rate line reads 0.0% -- the false-pass law: no external retrieval engaged, every load gate vacuous = RED; read $D/churn_hitrate.txt + $D/load_event_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_C_EXTHR_OK (the external hit rate ticked NON-ZERO under the probe -- the load-side gates NON-VACUOUS: $EXTHR1_C)"
++else
++  echo "R427_C_EXTHR: FAIL (every External prefix cache hit rate line reads 0.0% -- the false-pass law: no external retrieval engaged, every load gate vacuous = RED; read $D/churn_hitrate.txt + $D/load_event_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ # ---- the cell-C seed-guard read (the r407 fix under the probe) ----
+ SEEDGUARD_C=$(gcount "Mamba seed size")
+ [ "${SEEDGUARD_C:-1}" = "0" ] \
+-  && echo "R426_C_SEEDGUARD_QUIET (zero raises under the probe cell too -- the r407 fix green under the overlay)" \
+-  || { echo "R426_C_SEEDGUARD: FAIL (${SEEDGUARD_C:-NA} raise lines under the probe -- the r394e death class on the FIXED bytes: read the raise window)"; GATE_FAIL=$((GATE_FAIL+1)); }
++  && echo "R427_C_SEEDGUARD_QUIET (zero raises under the probe cell too -- the r407 fix green under the overlay)" \
++  || { echo "R427_C_SEEDGUARD: FAIL (${SEEDGUARD_C:-NA} raise lines under the probe -- the r394e death class on the FIXED bytes: read the raise window)"; GATE_FAIL=$((GATE_FAIL+1)); }
+ # the corpus bank (the seam evidence)
+ docker exec $CNAME grep "\[fm" /root/serve_full.log > "$D/fm_capture_lines.txt" 2>/dev/null || true
+ echo "fm_captures=$(wc -l < "$D/fm_capture_lines.txt" 2>/dev/null || echo 0)" | tee -a "$D/markers.txt"
+@@ -3134,13 +3328,13 @@
+ TBC=$(grep -c "Traceback (most recent call last)" "$D/serveC_final.log" 2>/dev/null || true)
+ TBC=$(echo "${TBC:-0}" | head -1)
+ [ "$TBC" = "0" ] \
+-  || { echo "R426_C_TRACEBACK: FAIL ($TBC in the probe cell serve log -- the overlay window)"; GATE_FAIL=$((GATE_FAIL+1)); }
++  || { echo "R427_C_TRACEBACK: FAIL ($TBC in the probe cell serve log -- the overlay window)"; GATE_FAIL=$((GATE_FAIL+1)); }
+ # ---- THE ROBUST-ANSWER BATTERY (r426: THE ORACLE-STABILITY ROUND) ----
+ # THE ORACLE-STABILITY ROUND's main gate. The r425 conviction: the pair's
+ # NATIVE pass stated 1001 on BOTH legs of one image+posture (1400 in the
+ # r423 bank, 1399-at-the-cap in r424) while the LOADED pass stated 1400
+ # CORRECT -- THE ORACLE ITSELF was the unstable term, never the loaded
+-# lane. THE ROBUST CONTRACT (R426_BAT_*): 21 records -- the pair's P1/P2
++# lane. THE ROBUST CONTRACT (R427_BAT_*): 21 records -- the pair's P1/P2
+ # + 4 loaded greedy + 6 loaded sampled vs 3 native greedy + 6 native
+ # sampled (the tagged natives MISS the untagged store through the
+ # lmcache.tag.arc key; the salted loads MISS the native prefix cache
+@@ -3164,131 +3358,112 @@
+ CHURN_CUM=$CHURN_CUM_A; STORES1=$STORES1_A; LOADS0=$LOADS0_A; LOADS2=$LOADS2_A
+ echo "cellC_record: fm2=${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent/${FM2_TOT:-NA} fm3=${FM3_CLN:-NA}/${FM3_TOT:-NA} nullblk2=${FM2_NULL:-NA} nullblk3=${FM3_NULL:-NA} fmwrap=$FMW loads_c=${LOADS2_C:-NA} churn_cum_c=${CHURN_CUM_C:-NA} rt_store=${RT_STORE:-NA}_rt_load=${RT_LOAD:-NA}_rt_hit=${RT_HITS:-NA}_rt_miss=${RT_MISS:-NA} _rt_zhit=${RT_ZHIT:-NA} zero_stored=${RT_SZERO:-NA} rt_lineage=${RTLG_CLS} (the seam-fidelity cross-check record)" | tee -a "$D/markers.txt"
+ 
+-boot_has() {  # boot_has <boot file> "<key=value ...>" -- each on an ARC_SERVE_ line
+-  local f=$1 t
+-  for t in $2; do
+-    grep -Eq "^ARC_SERVE_.* ${t//./\.}( |$)" "$f" 2>/dev/null || return 1
+-  done
+-  return 0
+-}
+-
+-# ==================== CELL F (r426: THE QWEN4 LMC-OFF NATIVE CONTROL) ====================
+-# THE ORACLE'S SECOND LEG: the same qwen4 lane at the SAME posture with
+-# ARC_LMC=0 (the serve script's default is ARC_LMC=1 -- passed EXPLICITLY;
+-# NO probe overlay). The battery's natives differ from these reads by ONE
+-# term -- the LMCache store's presence -- so a cross-boot token comparison
+-# (cell C's greedy natives vs cell F's) locates the loaded path's effect:
+-# a first divergence in the opening tokens is the BOOT's, not the load's.
+-# F0 = the cold probe VERBATIM (the LMC-off greedy read); F0b = the same
+-# request again (the warm native: its own prefix in the native prefix
+-# cache); F1 + FS1..FS6 salted (a cold recompute every time). A boot death
+-# records FAIL and the leg CONTINUES (every cell ends with docker rm -f).
+-free -g > "$D/ram_before_cellF.txt" 2>/dev/null || true
+-echo "R426_CELLF_BEGIN $(date -u +%Y-%m-%dT%H:%M:%SZ) image=$IMG model=$MODELM posture=the-cell-C-posture-with-ARC_LMC=0 (NO probe overlay)"
+-sleep 20
+-F_LIVE=0
+-env ARC_IMAGE=$IMG ARC_NAME=$CNAME \
+-    ARC_MODEL=$MODELM ARC_SERVED=$SERVED \
+-    ARC_TEXTONLY=1 ARC_SPEC=3 ARC_SPEC_INDEX_SHARE=1 ARC_GRAPH=1 ARC_LMC=0 \
+-    IEXP_W13B=1 \
+-    ARC_PLE_NVME=$PLE \
+-    ARC_PLE_CACHE_GB=$CACHE_GB \
+-    ARC_QSA_FUSED=1 \
+-    ARC_INDEXER_KV_DTYPE=fp8 \
+-    ARC_KVDTYPE=fp8_e4m3 \
+-    bash $R/serve_arc_b70.sh > "$D/bootF.txt" 2>&1
+-if boot_has "$D/bootF.txt" "served=qwen4-35b-a3b-fp8 model=/models/qwen4-35b-a3b-fp8 quant=<config-driven> graph=1 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 tmpl= rp=<qwen3> tp=<qwen3_coder> kvdtype=fp8_e4m3"; then
+-  echo "R426_F_POSTURE_OK (the cell-C posture with ARC_LMC=0, read off the ARC_SERVE_ lines: served=qwen4-35b-a3b-fp8 model=/models/qwen4-35b-a3b-fp8 quant=<config-driven> graph=1 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 tmpl= rp=<qwen3> tp=<qwen3_coder> kvdtype=fp8_e4m3)"
+-else
+-  echo "R426_F_POSTURE: FAIL (read the ARC_SERVE_LAUNCHED / ARC_SERVE_KNOBS lines in $D/bootF.txt -- the posture is: served=qwen4-35b-a3b-fp8 model=/models/qwen4-35b-a3b-fp8 quant=<config-driven> graph=1 spec=3 gmu=0.8 maxlen=262144 mnbt=8192 seqs=64 tmpl= rp=<qwen3> tp=<qwen3_coder> kvdtype=fp8_e4m3)"; GATE_FAIL=$((GATE_FAIL+1))
+-fi
+-if grep -q "ARC_SERVE_SKIN family=qwen4 tmpl=<native> " "$D/bootF.txt"; then
+-  echo "R426_F_SKIN_OK (ARC_SERVE_SKIN family=qwen4 tmpl=<native> -- the qwen4 skin law on the LMC-off control)"
+-else
+-  echo "R426_F_SKIN: FAIL (ARC_SERVE_SKIN family=qwen4 tmpl=<native> -- REQUIRED on every qwen4 boot -- the skin law: a gemma template under a qwen4 boot is a RED)"; GATE_FAIL=$((GATE_FAIL+1))
+-fi
+-if grep -qF "ARC_SERVE_P7 textonly=1 compile=graph topk=fused plecache=15g idxdtype=fp8" "$D/bootF.txt"; then
+-  echo "R426_F_P7_OK (ARC_SERVE_P7 textonly=1 compile=graph topk=fused plecache=15g idxdtype=fp8)"
+-else
+-  echo "R426_F_P7: FAIL (read the ARC_SERVE_P7 line in $D/bootF.txt -- expected ARC_SERVE_P7 textonly=1 compile=graph topk=fused plecache=15g idxdtype=fp8)"; GATE_FAIL=$((GATE_FAIL+1))
+-fi
+-if boot_wait "cellF_lmc_off"; then
+-  F_LIVE=1
+-  echo "R426_F_BOOT_OK (the qwen4 lane reached health with ARC_LMC=0 on THIS image) $(date -u +%H:%M:%SZ)"
+-else
+-  docker cp $CNAME:/root/serve_full.log "$D/serveF_final.log" >/dev/null 2>&1 || true
+-  tail -30 "$D/bootF.txt" > "$D/bootF_tail.txt" 2>/dev/null || true
+-  echo "R426_F_BOOT: FAIL (the LMC-off qwen4 lane did not reach health -- read $D/bootF.txt + $D/bootF_tail.txt) $(date -u +%H:%M:%SZ)"
++# ==================== THE MX CENSUS (r427: the idx/mamba round-trip gates) ====================
++# The r424 registry closed the external store's two ends at the armed
++# TWO_HS attention tier only; THIS leg closes the other two tiers the
++# r424 scope law named (the r409b consumer-side set) at their connector
++# seams: idx = QSAIdxPageConnector.from_gpu/to_gpu (every transfer; the
++# batched forms delegate per object), mam = MambaPageConnector.batched_
++# from_gpu/batched_to_gpu (the frozen CPU boundary seeds / the parked
++# holder bytes -- the one route each tier's objects ever take). THE
++# OBJECT LAW (the in-image lmcache 0.5.6 source, banked at
++# preflight_mx/lmcache_path_excerpts.txt): store() and retrieve() take
++# their chunk ranges from the SAME token_database.process_tokens; every
++# object a connector sees is ONE chunk; retrieve() hands back the STORED
++# object itself (get_blocking returns hot_cache[key], no copy) with its
++# chunk start passed positionally. So at every STORE the object's byte
++# digest is registered under its chunk start and at every LOAD the
++# returned object's digest is looked up: hit = the exact bytes THIS
++# process handed the external store; pos = the hit was stored under THIS
++# load's chunk start (the key-lineage term, NON-ZERO hits only -- a zero
++# object carries no position); p1n = the hit's digest was carried by an
++# ARMED store (the churn cell's pass-1 window, the same /root/rt_p1.on
++# signal the attention registry rides). The gates are the terms that law
++# makes derivable -- NEVER a pinned object count (one "Stored N out of
++# total T" line sums every range one store() call allocated) and NEVER a
++# global p1n equality (every loaded pass re-stores its whole-page chunks
++# UNARMED and later passes legitimately load those: own bytes,
++# identity-true). The armed-lineage gate is P2 alone -- the FIRST
++# external load, which can only read pass 1's chunks. The registry is
++# capture-only: an RT-FAIL line is recorded, never a raised engine.
++mx_census_all > "$D/mx_census.txt" 2>&1 || true
++cat "$D/mx_census.txt" | tee -a "$D/markers.txt"
++MXG=$(grep -m1 "^mx_gate " "$D/mx_census.txt" 2>/dev/null || true)
++MXLW=$(vfield "$MXG" lw)
++MXL0=$(vfield "$MXG" lwin0)
++MXLL=$(vfield "$MXG" lloads)
++MXMISS=$(vfield "$MXG" lmiss)
++MXPOSK=$(vfield "$MXG" lposk)
++MXPOSM=$(vfield "$MXG" lposm)
++MXPOSU=$(vfield "$MXG" lposunk)
++MXP1N=$(vfield "$MXG" lp1n)
++MXNL=$(vfield "$MXG" nloads)
++MXAI=$(vfield "$MXG" a_idx)
++MXAM=$(vfield "$MXG" a_mam)
++MXP2L=$(vfield "$MXG" p2_loads)
++MXP2P=$(vfield "$MXG" p2_p1n)
++MXIHP=$(vfield "$MXG" idx_hit)
++MXIZH=$(vfield "$MXG" idx_zhit)
++MXMHP=$(vfield "$MXG" mam_hit)
++MXMZH=$(vfield "$MXG" mam_zhit)
++MXP1S=$(vfield "$MXG" p1_stores)
++MXP1A=$(vfield "$MXG" p1_armed)
++MXP1I=$(vfield "$MXG" p1_idx)
++MXP1M=$(vfield "$MXG" p1_mam)
++MXWRAP=$(vfield "$MXG" wrap)
++MXWFAIL=$(vfield "$MXG" wfail)
++MXRTF=$(vfield "$MXG" rtfail)
++MXMIS=$(vfield "$MXG" missing)
++if [ "${MXWRAP:-0}" -ge 2 ] && [ "${MXWFAIL:-1}" = "0" ] && [ "${MXRTF:-1}" = "0" ]; then
++  echo "R427_C_MXWRAP_OK (wrap=${MXWRAP} wfail=0 rtfail=0 -- the mx registry installed on both TP workers)"
++else
++  echo "R427_C_MXWRAP: FAIL (wrap=${MXWRAP:-NA} wfail=${MXWFAIL:-NA} rtfail=${MXRTF:-NA} -- the wrap seat died or a capture raised; read $D/mx_census.txt + $D/serveC_afterbat.log)"
+   GATE_FAIL=$((GATE_FAIL+1))
+ fi
+-if [ "$F_LIVE" = "1" ] && curl -sf -m 10 http://127.0.0.1:8000/v1/models | grep -q "$SERVED"; then
+-  echo "R426_F_IDENTITY_OK ($SERVED)"
+-else
+-  echo "R426_F_IDENTITY: FAIL (the served identity is not $SERVED)"; GATE_FAIL=$((GATE_FAIL+1))
+-fi
+-# ---- the boot census (the patterns EXTRACTED from the r425 cell-E census;
+-# the hook terms as in every cell; the walk must be ABSENT under ARC_LMC=0) ----
+-F_LMC=$(gcount 'LMCacheConnector')
+-F_MX=$(gcount 'Using MX KV attention backend')
+-R421F_HOOK=$(gcount "wheel hook core <- patches.sched_kv_config_handoff OK")
+-R421F_WRAP=$(gcount "arc r421: generate_scheduler_kv_cache_config wrapped")
+-R421F_WALK_TOT=$(gcount "LMCache scheduler walk source=")
+-R421F_HM=$(gcount "LMCache hybrid mode")
+-R421F_RAISE=$(gcount "arc r421: LMCache scheduler-role walk classified")
+-R421F_HKFAIL=$(gcount "wheel hook .* FAILED")
+-R421F_ATTRFAIL=$(gcount "arc r421: sched_kv_config_handoff could not attach")
+-docker exec $CNAME grep -E "arc r421: |LMCache scheduler walk source|LMCache hybrid mode|LMCache compressed idx layers|ArcXpuPlatform: .*wheel hook" /root/serve_full.log > "$D/r421_lines_F.txt" 2>/dev/null || true
+-echo "r421_census_F hook_ok=$R421F_HOOK wrap=$R421F_WRAP walk_total=$R421F_WALK_TOT hybrid_mode=$R421F_HM raise=$R421F_RAISE hook_failed=$R421F_HKFAIL attach_failed=$R421F_ATTRFAIL lmc_lines=$F_LMC mx_lines=$F_MX live=$F_LIVE (ARC_LMC=0: no connector, no walk -- the hook alone)" | tee -a "$D/markers.txt"
+-if [ "${R421F_HOOK:-0}" -ge 1 ] && [ "${R421F_WRAP:-0}" -ge 1 ]; then
+-  echo "R426_F_HOOK_OK (the r421 hook INSTALLED with ARC_LMC=0: hook=$R421F_HOOK wrap=$R421F_WRAP -- the unconditional attach on the qwen4 lane without the connector, never assumed)"
+-else
+-  echo "R426_F_HOOK: FAIL (the hook did not install on the LMC-off qwen4 lane: hook=${R421F_HOOK:-NA} wrap=${R421F_WRAP:-NA} hook_failed=${R421F_HKFAIL:-NA} attach_failed=${R421F_ATTRFAIL:-NA} live=$F_LIVE)"
++if [ "${MXAI:-0}" -ge 1 ] && [ "${MXAM:-0}" -ge 1 ]; then
++  echo "R427_C_MXARM_OK (armed stores idx=${MXAI} mam=${MXAM} -- the pass-1 window's chunks registered per tier [RECORDED, never pinned: the P1 window stores=${MXP1S:-NA} armed=${MXP1A:-NA} idx=${MXP1I:-NA} mam=${MXP1M:-NA} -- one Stored-N line sums every range one store() call allocated, so the object count is an observation of this leg, not a threshold])"
++else
++  echo "R427_C_MXARM: FAIL (armed idx=${MXAI:-NA} mam=${MXAM:-NA} P1 window stores=${MXP1S:-NA} armed=${MXP1A:-NA} idx=${MXP1I:-NA} mam=${MXP1M:-NA} -- no ARMED store at a tier: the armed-lineage term is vacuous there; read the mx_census P1 line in $D/mx_census.txt)"
+   GATE_FAIL=$((GATE_FAIL+1))
+ fi
+-if [ "$F_LIVE" = "1" ] && [ "${R421F_WALK_TOT:-1}" = "0" ] && [ "${R421F_RAISE:-1}" = "0" ] \
+-   && [ "${R421F_HKFAIL:-1}" = "0" ] && [ "${R421F_ATTRFAIL:-1}" = "0" ]; then
+-  echo "R426_F_QUIET_OK (ARC_LMC=0: NO scheduler walk line, no fail-loud raise, no wheel-hook FAILED line, no hook attach failure -- the r425 cell-E absences on the qwen4 lane)"
+-else
+-  echo "R426_F_QUIET: FAIL (walk_total=${R421F_WALK_TOT:-NA} raise=${R421F_RAISE:-NA} hook_failed=${R421F_HKFAIL:-NA} attach_failed=${R421F_ATTRFAIL:-NA} live=$F_LIVE -- a walk line under ARC_LMC=0 or a pre-fix class fired, or the cell never reached health [an absence over a dead engine is vacuous]: read $D/r421_lines_F.txt)"
++if [ "${MXL0:-1}" = "0" ] && [ "${MXLL:-0}" -ge 1 ] && [ "${MXMISS:-1}" = "0" ]; then
++  echo "R427_C_MXLOAD_OK (loads=${MXLL} over ${MXLW} loaded windows [${MXL0} empty] miss=0 -- every idx/mamba object the connector handed the engine was the exact bytes THIS process handed the external store: the wrong-object class [foreign rows / rows the store never wrote] closed at both remaining tiers)"
++else
++  echo "R427_C_MXLOAD: FAIL (loads=${MXLL:-NA} windows=${MXLW:-NA} empty=${MXL0:-NA} miss=${MXMISS:-NA} -- miss>0 = rows HANDED BACK THIS PROCESS NEVER STORED [the wrong-object class at this tier]; empty>0 = a loaded pass with no connector transfer; read the mx_census lines in $D/mx_census.txt)"
+   GATE_FAIL=$((GATE_FAIL+1))
+ fi
+-# ---- the nine LMC-off native reads (the cold probe VERBATIM first) ----
+-FP="$D/cellC_churn/churn_probe.json"
+-[ -f "$FP" ] || FP="$D/cellC_churn/churn/churn_probe.json"
+-if [ "$F_LIVE" != "1" ]; then
+-  echo "R426_F_NATIVE: FAIL (the cell never reached health -- no LMC-off native read; the absences above are VACUOUS over a dead engine)"
++if [ "${MXPOSM:-1}" = "0" ] && [ "${MXPOSK:-0}" -ge 1 ]; then
++  echo "R427_C_MXPOS_OK (posk=${MXPOSK} posm=0 posunk=${MXPOSU:-NA} -- every NON-ZERO hit was stored under THIS load's chunk start: the key lineage held [zero objects are position-vacuous; posunk = no start passed])"
++else
++  echo "R427_C_MXPOS: FAIL (posk=${MXPOSK:-NA} posm=${MXPOSM:-NA} posunk=${MXPOSU:-NA} -- posm>0 = a hit stored under ANOTHER chunk start [the key-lineage class]; posk=0 = the position term UNREADABLE on this leg [no load ever matched its start, or none carried one]; read the mx_census lines in $D/mx_census.txt)"
+   GATE_FAIL=$((GATE_FAIL+1))
+-elif [ ! -f "$FP" ]; then
+-  echo "R426_F_NATIVE: FAIL (the probe json is MISSING ($FP) -- no LMC-off native read)"
++fi
++if [ "${MXP2L:-0}" -ge 1 ] && [ "${MXP2P:-0}" = "${MXP2L:-0}" ]; then
++  echo "R427_C_MXP1_OK (the FIRST external load: P2 loads=${MXP2L} armed=${MXP2P} -- every object the churn cell's pass 2 received was carried by an ARMED pass-1 store [the loaded side of the content round trip bound to the native side's own writes]; the later loaded passes RECORDED p1n=${MXP1N:-NA} [whole-page re-stores are unarmed by construction, never a gate])"
++else
++  echo "R427_C_MXP1: FAIL (P2 loads=${MXP2L:-NA} armed=${MXP2P:-NA} -- the first external load returned bytes whose store lay OUTSIDE the armed pass-1 window; read the mx_census P2 line in $D/mx_census.txt)"
+   GATE_FAIL=$((GATE_FAIL+1))
+-else
+-  cellf_reads "$FP"
+-fi
+-# ---- the LMC-off absence AFTER the reads (non-vacuous: the engine had its
+-# chance to store and to load) ----
+-F_STORED=$(gcount 'Stored .* out of total .* tokens')
+-F_LOADEV=$(gcount 'LMCache load event')
+-echo "cellF_lmcoff: connector_lines=$F_LMC stored_lines=$F_STORED load_events=$F_LOADEV mx_lines=$F_MX after_reads=1 (every term must be ZERO under ARC_LMC=0)" | tee -a "$D/markers.txt"
+-if [ "$F_LIVE" = "1" ] && [ "${F_LMC:-1}" = "0" ] && [ "${F_STORED:-1}" = "0" ] && [ "${F_LOADEV:-1}" = "0" ] && [ "${F_MX:-1}" = "0" ]; then
+-  echo "R426_F_LMCOFF_OK (the qwen4 LMC-OFF posture on THIS image: connector=$F_LMC stored=$F_STORED load_events=$F_LOADEV mx=$F_MX after nine probe-class reads -- no external path exists)"
+-else
+-  echo "R426_F_LMCOFF: FAIL (connector=$F_LMC stored=${F_STORED:-NA} load_events=${F_LOADEV:-NA} mx=${F_MX:-NA} live=$F_LIVE -- ARC_LMC=0 must mean NO connector and NO store/load line; read $D/serveF_final.log)"
++fi
++if [ "${MXNL:-1}" = "0" ]; then
++  echo "R427_C_MXNAT_OK (zero mx loads over every native window -- the connector-level witness of the native mode: no external object reached the engine on a native pass)"
++else
++  echo "R427_C_MXNAT: FAIL (native windows carried ${MXNL} mx loads -- a native pass loaded an external object: read the mx_census lines in $D/mx_census.txt)"
+   GATE_FAIL=$((GATE_FAIL+1))
+ fi
+-docker cp $CNAME:/root/serve_full.log "$D/serveF_final.log" >/dev/null 2>&1 || true
+-F_TB=$(grep -c "Traceback (most recent call last)" "$D/serveF_final.log" 2>/dev/null || true)
+-F_TB=$(echo "${F_TB:-0}" | head -1)
+-if [ ! -s "$D/serveF_final.log" ]; then
+-  echo "R426_F_TRACEBACK: FAIL (the LMC-off serve log is MISSING or EMPTY -- an unreadable log is never quiet)"
++if [ $(( ${MXIHP:-0} - ${MXIZH:-0} )) -ge 1 ] && [ $(( ${MXMHP:-0} - ${MXMZH:-0} )) -ge 1 ]; then
++  echo "R427_C_MXVAC_OK (non-vacuous per tier: idx_hit-zhit=$(( ${MXIHP:-0} - ${MXIZH:-0} )) mam_hit-zhit=$(( ${MXMHP:-0} - ${MXMZH:-0} )) -- at least one NON-ZERO identity per tier [zeros stored, zeros returned is no proof])"
++else
++  echo "R427_C_MXVAC: FAIL (idx_hit=${MXIHP:-NA} idx_zhit=${MXIZH:-NA} mam_hit=${MXMHP:-NA} mam_zhit=${MXMZH:-NA} -- the identity is VACUOUS: only all-zero objects matched; read $D/mx_census.txt)"
+   GATE_FAIL=$((GATE_FAIL+1))
+-elif [ "$F_TB" = "0" ]; then
+-  echo "R426_F_TRACEBACK_QUIET (no python traceback in the LMC-off serve log)"
+-else
+-  echo "R426_F_TRACEBACK: FAIL ($F_TB traceback lines in the LMC-off serve log)"; GATE_FAIL=$((GATE_FAIL+1))
+-fi
+-docker rm -f $CNAME >/dev/null 2>&1
+-free -g > "$D/ram_after_cellF.txt" 2>/dev/null || true
+-echo "R426_CELLF_END $(date -u +%Y-%m-%dT%H:%M:%SZ) ${CELLF_V:-NA}"
++fi
++if [ "${MXMIS:-0}" = "0" ]; then
++  echo "R427_C_MXWINDOWS_OK (every expected window present)"
++else
++  echo "R427_C_MXWINDOWS: FAIL (${MXMIS} window files missing -- a census over absent windows is vacuous; read $D/mx_census.txt)"
++  GATE_FAIL=$((GATE_FAIL+1))
++fi
++MXV="loaded_win_${MXLW:-NA}_empty_${MXL0:-NA}_loads_${MXLL:-NA}_miss_${MXMISS:-NA}_posk_${MXPOSK:-NA}_posm_${MXPOSM:-NA}_posunk_${MXPOSU:-NA}_p1n_${MXP1N:-NA}_nat_${MXNL:-NA}_armed_idx_${MXAI:-NA}_armed_mam_${MXAM:-NA}_p2_${MXP2L:-NA}_${MXP2P:-NA}_p1win_${MXP1S:-NA}_${MXP1A:-NA}_${MXP1I:-NA}_${MXP1M:-NA}_wrap_${MXWRAP:-NA}"
++echo "R427_MX_END $(date -u +%Y-%m-%dT%H:%M:%SZ) $MXV"
+ 
+ # ---- the RAM-budget gate ----
+ dmesg 2>/dev/null | awk -v t0="$KM" \
+@@ -3299,23 +3474,23 @@
+ echo "oom_lines=$OOMN" >> "$D/markers.txt" 2>/dev/null || true
+ echo "RAM: oom_lines=$OOMN"
+ if [ "$OOMN" = "0" ]; then
+-  echo "R426_RAM_OK (zero oom/kill lines at/after the leg mark)"
+-else
+-  echo "R426_RAM: FAIL ($OOMN oom/kill lines)"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_RAM_OK (zero oom/kill lines at/after the leg mark)"
++else
++  echo "R427_RAM: FAIL ($OOMN oom/kill lines)"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ 
+ # ---- kernel health ----
+ if khealth "$D" "$KM" "lmc_cells"; then
+-  echo "R426_KHEALTH_OK"
+-else
+-  echo "R426_KHEALTH: FAIL"; GATE_FAIL=$((GATE_FAIL+1))
++  echo "R427_KHEALTH_OK"
++else
++  echo "R427_KHEALTH: FAIL"; GATE_FAIL=$((GATE_FAIL+1))
+ fi
+ 
+ # ---- verdict (the EXIT trap restores W14 -- r262 blocks until healthy) ----
+ if [ "$GATE_FAIL" = "0" ]; then
+-  echo "R426_ORACLE_VERDICT GREEN GATE_FAIL=0 CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmok_${R421_HM_OK:-NA}_idx11_${R421_IDX11:-NA}_reg=${FMREG_TOT:-NA}_unreg=${UNREG_C:-NA}_mtp=${MTP_CLS_C:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_cellf_${CELLF_V:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA}_churn_cum_c=${CHURN_CUM_C:-NA}_churn_target=${CHURN_TARGET:-NA}_pool_c=${TOKC:-NA} KVFMT_C=${KVF_C:-NA}_STRIDED_C=${KVFS_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA}_SEEDGUARD_C=${SEEDGUARD_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+-  echo "R426_NEXT: the GREEN close-out through THE GATED LANDING TOOL (pull, bank, VERDICT + SHA256SUMS + born-redaction [the serve logs carry the address classes -- the STAGED leak_sweep re-run is the arbiter] + the bank-time two-reader recounts [rt_lines / rt_map / the bound + arm files / r421_lines / r421_lines_F / fm_capture_lines / the chunk windows + load term / the battery census + oracle + records + the 21 raw responses / the cellF corpus] + the docs re-tells with the span law + the freeze chain) -- THE LEG'S DELIVERABLES: THE ORACLE-STABILITY ROUND PROVEN [the warm trigger flushes the lagged spans; the chunk-plan gate ANSWERS the 11-slabs question -- N Stored = the CHUNK SIZE, 4 batch boundaries + the prefix cut + the decode tail pages; the robust-answer battery -- the answer term a MAJORITY over coherent completions, 10 native vs 11 loaded records, the r425 single-read pair retained as a RECORDED covariate] + cell C's carried verdicts [the round-trip + lineage + the MTP discriminator + the r421 gates + the FM census] + CELL F [the qwen4 LMC-off native control: the hook transparent, no store, no load, the cross-boot classes RECORDED] -- then r427: the frozen-snapshot compare -> the EXTHR window-accounting capture point + the MIX1 CPU-LRU class (armed: mix1_probe.json) -> the per-lane LMC matrix (fp8 / mxfp8 / mxfp4 / mxk8v4) -> the dense qwen3.8 churn-cell load proof -> the NEW gemma LMC leg -> the multimodal + compile-lane rungs -> P7.8 the faces battery (the pre-upgrade baseline) -> P8.0-P8.6 the v0.33.0 base upgrade -> P7.8b the professionalization sweep -> P7.9 cert (the WIDENED all-models precondition, ON THE UPGRADED BASE) -> P7.10 the docs-currency final phase (the LAST phase)"
+-else
+-  echo "R426_ORACLE_VERDICT RED GATE_FAIL=$GATE_FAIL CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmok_${R421_HM_OK:-NA}_idx11_${R421_IDX11:-NA}_reg=${FMREG_TOT:-NA}_unreg=${UNREG_C:-NA}_mtp=${MTP_CLS_C:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_cellf_${CELLF_V:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA} KVFMT_C=${KVF_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+-  echo "R426_NEXT: read the corpora FIRST -- $D/rtproof.txt [the rt registry's preflight proof] + $D/probeproof.txt [the vehicle preflight proof] + $D/markers.txt [the r421_boot_census + fmwrap_seat + r421_census + fm_census + fmreg_census + unreg_census + the mtp marks + the discriminator + rep_guard + rt_census + the rt_drain / rt_lineage lines + churn_class [the RECORDED pair covariate] + the chunk_gate + chunk_load lines + the warm_trigger lines + bat_mark + the battery_sig / oracle / battery_verdict lines + the r43_presence_c record + the cellC_record + r421_census_F + the cellF oracle + f_verdict + the R426_F_* lines + r426_hypotheses] + $D/rt_lines.txt + $D/rt_map.txt + $D/rt_line_lo.txt + $D/rt_line_hi.txt + $D/rt_arm_lo.txt + $D/rt_arm_hi.txt + $D/r421_lines.txt + $D/r421_lines_F.txt + $D/fm_capture_lines.txt + $D/serveC_final.log + $D/serveC_afterbat.log + $D/serveF_final.log + $D/bootC.txt + $D/bootF.txt + $D/bootF_tail.txt + $D/chunkwin/ [pre.txt + win.txt] + $D/chunk_load.txt + $D/bat/ [census.txt + oracle.txt + records.txt + manifest.txt + marks.txt + the .out records + the raw _resp.json responses] + $D/cellF/ [the same forms] + $D/churn_pass1.out + $D/churn_pass2.out + $D/load_event_lines.txt + $D/ram_*.txt + $D/w14_restore.log -- the honest decomposition: an RTPROOF REFUSAL = the shipped bytes (fix + re-ship, no boot happened); the RTCOUNT / RTMISS / RTLINE FAILs = the r425 record [read rt_census + rt_map + the lineage states]; the churn_class line = the RECORDED pair covariate (THE ROBUST CONTRACT is R426_BAT_CONTRACT); the R426_A_P1WINDOW FAIL = the warm trigger did not flush [pre=EXACT at the interlock census: the accounting still closes; win DRIFT = a plan violation -- read $D/chunkwin/win.txt]; the R426_A_CHUNKLOAD FAIL = a load event off the k-set (read $D/chunk_load.txt); the R426_BAT_* FAILs = the battery's own decomposition [UNREADABLE = a record missing/unparseable; SIGNATURE-BROKEN = a pass ran outside its mode; BROKEN-DEGENERATE = the loaded side degenerate where the native side is not; ORACLE-UNSTABLE = no coherent native record -- the r425 class on the bigger battery; BROKEN-INFERIOR = the loaded known-rate under native by > 0.15; HELD-* = green]; a CELL F FAIL = the LMC-off control [R426_F_BOOT / R426_F_POSTURE / R426_F_SKIN / R426_F_HOOK / R426_F_QUIET / R426_F_LMCOFF / R426_F_NATIVE -- read the cellF oracle]; the MTPACC / FM2 / FM3 / SEEDDROP / SEEDGUARD / EXTHR / traceback / RAM / KHEALTH classes carry the r425/r423 records; a boot death = the overlay/mount class or the r421 fail-loud raise, fix, re-leg (the honest record)"
+-fi
++  echo "R427_DEGRATE_VERDICT GREEN GATE_FAIL=0 CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmok_${R421_HM_OK:-NA}_idx11_${R421_IDX11:-NA}_reg=${FMREG_TOT:-NA}_unreg=${UNREG_C:-NA}_mtp=${MTP_CLS_C:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_mx_${MXV:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA}_churn_cum_c=${CHURN_CUM_C:-NA}_churn_target=${CHURN_TARGET:-NA}_pool_c=${TOKC:-NA} KVFMT_C=${KVF_C:-NA}_STRIDED_C=${KVFS_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA}_SEEDGUARD_C=${SEEDGUARD_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
++  echo "R427_NEXT: the GREEN close-out through THE GATED LANDING TOOL (pull, bank, VERDICT + SHA256SUMS + born-redaction [the serve logs carry the address classes -- the STAGED leak_sweep re-run is the arbiter] + the bank-time two-reader recounts [rt_lines / rt_map / the bound + arm files / r421_lines / fm_capture_lines / the chunk windows + load term / the battery v2 census + oracle + records + the 42 raw responses / the mx census: the 42 window files + mx_census.txt + the whole-log mx_boot line] + the docs re-tells with the span law + the freeze chain) -- THE LEG'S DELIVERABLES: THE DEGENERATE-RATE RESOLUTION [the battery v2: 17+17 Fisher + the isolation arm, the contract ladder's verdict -- the r426 honest FAIL resolved as the small-population noise its verdict named OR convicted as a real loaded-side class] + THE MX CENSUS [the idx + mamba round trip at the connector seams: identity hit / key lineage pos / the armed lineage on the FIRST external load] + cell C's carried verdicts [the round-trip + lineage + the MTP discriminator + the r421 gates + the FM census] -- then the frozen-snapshot compare -> the EXTHR window-accounting capture point + the MIX1 CPU-LRU class (armed: mix1_probe.json) -> the per-lane LMC matrix (fp8 / mxfp8 / mxfp4 / mxk8v4) -> the dense qwen3.8 churn-cell load proof -> the NEW gemma LMC leg -> the multimodal + compile-lane rungs -> P7.8 the faces battery (the pre-upgrade baseline) -> P8.0-P8.6 the v0.33.0 base upgrade -> P7.8b the professionalization sweep -> P7.9 cert (the WIDENED all-models precondition, ON THE UPGRADED BASE) -> P7.10 the docs-currency final phase (the LAST phase)"
++else
++  echo "R427_DEGRATE_VERDICT RED GATE_FAIL=$GATE_FAIL CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmok_${R421_HM_OK:-NA}_idx11_${R421_IDX11:-NA}_reg=${FMREG_TOT:-NA}_unreg=${UNREG_C:-NA}_mtp=${MTP_CLS_C:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_mx_${MXV:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA} KVFMT_C=${KVF_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
++  echo "R427_NEXT: read the corpora FIRST -- $D/mxproof.txt [the mx registry's preflight proof] + $D/rtproof.txt [the rt registry's preflight proof] + $D/probeproof.txt [the vehicle preflight proof] + $D/markers.txt [the r421_boot_census + fmwrap_seat + r421_census + fm_census + fmreg_census + unreg_census + the mtp marks + the discriminator + rep_guard + rt_census + the rt_drain / rt_lineage lines + churn_class [the RECORDED pair covariate] + the chunk_gate + chunk_load lines + the warm_trigger lines + bat_mark + the battery_sig / oracle / battery_verdict lines + the r43_presence_c record + the cellC_record + the mx_census / mx_boot / mx_gate lines + the R427_C_MX* lines + R427_MX_END + r427_hypotheses] + $D/rt_lines.txt + $D/rt_map.txt + $D/rt_line_lo.txt + $D/rt_line_hi.txt + $D/rt_arm_lo.txt + $D/rt_arm_hi.txt + $D/r421_lines.txt + $D/fm_capture_lines.txt + $D/serveC_final.log + $D/serveC_afterbat.log + $D/bootC.txt + $D/chunkwin/ [pre.txt + win.txt] + $D/chunk_load.txt + $D/bat/ [census.txt + oracle.txt + records.txt + manifest.txt + marks.txt + payloads.txt + the .out records + the raw _resp.json responses + win/ (the 42 window logs)] + $D/mx_census.txt + $D/churn_pass1.out + $D/churn_pass2.out + $D/load_event_lines.txt + $D/ram_*.txt + $D/w14_restore.log -- the honest decomposition: an MXPROOF / RTPROOF / PROBEPROOF REFUSAL = the shipped bytes (fix + re-ship, no boot happened); a HARD STOP [R427_W14_STOP: FAIL = W14 still running or host port 8000 still held after the stop; R427_C_IDENTITY: FAIL = the port's responder is not this leg's own live EngineCore] ends the leg BEFORE the verdict line, the trap restored W14 -- the launch-chain class [read the leg log tail + $D/bootC.txt + $D/serveC_final.log; fix the chain, re-leg]; the RTCOUNT / RTMISS / RTLINE FAILs = the r425 record [read rt_census + rt_map + the lineage states]; the churn_class line = the RECORDED pair covariate (THE ROBUST CONTRACT is R427_BAT_CONTRACT); the R427_A_P1WINDOW FAIL = the warm trigger did not flush [pre=EXACT at the interlock census: the accounting still closes; win DRIFT = a plan violation -- read $D/chunkwin/win.txt]; the R427_A_CHUNKLOAD FAIL = a load event off the k-set (read $D/chunk_load.txt); the R427_BAT_* FAILs = the battery's own decomposition [UNREADABLE = a record missing/unparseable; SIGNATURE-BROKEN = a pass ran outside its mode; ISOLATION-CONVICTED = the R*L repeats degenerate 4/4 loaded and 0/4 native -- a deterministic loaded-content class; BROKEN-DEGENERATE-RATE = the loaded-side enrichment real at p < 0.05 over 17+17; ORACLE-UNSTABLE = no coherent native record; BROKEN-INFERIOR = the loaded known-rate under native by > 0.15; HELD-* = green]; the R427_C_MX* FAILs = the mx census's own decomposition [MXWRAP = the registry seat died or a capture raised; MXARM = no ARMED store at a tier; MXLOAD = miss>0 [the wrong-object class at idx/mamba] or an empty loaded pass; MXPOS = posm>0 [the key-lineage class] or posk=0 [UNREADABLE on this leg]; MXP1 = the FIRST external load returned bytes whose store lay outside the armed pass-1 window; MXNAT = a native pass loaded an external object; MXVAC = only all-zero objects matched; MXWINDOWS = a window file missing] -- read $D/mx_census.txt; the MTPACC / FM2 / FM3 / SEEDDROP / SEEDGUARD / EXTHR / traceback / RAM / KHEALTH classes carry the r425/r423 records; a boot death = the overlay/mount class or the r421 fail-loud raise, fix, re-leg (the honest record)"
++fi

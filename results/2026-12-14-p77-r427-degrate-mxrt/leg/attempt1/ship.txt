@@ -1,0 +1,17 @@
+== r427 degenerate-rate ship (the r427 vehicle [the r420 probe + the r424 round-trip registry + the r427 idx/mamba registry + the r416 control + the THREE offline proofs] + the r426 cell-C leg carried + THE BATTERY v2 + THE MX CENSUS -- cell F retired, GREEN in the r426 bank)
+R427_LOCAL_MD5_OK the rt probe overlay 7efb846eb1563d9e356d0db29e038f2d
+R427_LOCAL_MD5_OK the r416 control eb7a54157215e5c90bc9b72cd5237bbe
+R427_LOCAL_MD5_OK the offline proof c79136a8be650be7059fea1a45be73da
+R427_LOCAL_MD5_OK the rt proof 069a8539e39e6b353e17b43b3386c3db
+R427_LOCAL_MD5_OK the r427 probe overlay 52cef638be7e194a0e3baacf780c246f
+R427_LOCAL_MD5_OK the mx proof 9e2a35bf955cad52900011a5c7cbb4ba
+R427_LOCAL_MD5_OK the derived runner 4a95b2c0f0010140c35df65f350f1f7e
+R427_IMAGE_OK vllm-arc:v0.30.0-b70-p74t
+R427_NO_LEG_LIVE
+R427_W14_OK (identity qwen3.8-flashnext)
+R427_SERVE_FORM_OK (the rig's serve_arc_b70.sh == the r386 build c02fa7a2ea0b999eb6c74b3316e53ecc + the r383 backup restorable @ 3039353f870d7912c489d1ee00357833 -- VERIFIED IN PLACE, never re-shipped)
+R427_SHIP_MD5_OK (7 files: the r427 overlay 52cef638be7e194a0e3baacf780c246f + the mx proof 9e2a35bf955cad52900011a5c7cbb4ba + the r424 overlay 7efb846eb1563d9e356d0db29e038f2d + the r416 control eb7a54157215e5c90bc9b72cd5237bbe + the r420 proof c79136a8be650be7059fea1a45be73da + the rt proof 069a8539e39e6b353e17b43b3386c3db + the runner 4a95b2c0f0010140c35df65f350f1f7e)
+R427_NEXT: the LAUNCH in a SEPARATE ssh call (the ssh-ship-race law) -- ONE command, stdin from /dev/null, the & binds to nohup setsid alone (never over a whole &&-list):
+  ssh <user>@<rig-host> 'nohup setsid bash /root/build/r427_degrate_mxrt_p74t.sh > /root/build/p77_r427_degrate_mxrt/leg.log 2>&1 < /dev/null &' < /dev/null
+  (the log dir is pre-made above [the launch-window law]; the runner runs THREE offline CPU proof preflights itself [the r420 vehicle proof + the rt registry proof + the r427 mx registry proof]: a REFUSAL line aborts before any engine boot; poll /root/build/p77_r427_degrate_mxrt/leg.log for R427_DEGRATE_VERDICT; the EXIT-trap W14 CLEAN restore fires at close-out)
+R427_SHIP_DONE
