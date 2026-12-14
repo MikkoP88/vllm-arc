@@ -1,0 +1,2239 @@
+FILE vllm/v1/worker/mamba_utils.py md5=fd64b1b3e62644a8692a9d113cc435ed lines=1689
+=== vllm/v1/worker/mamba_utils.py (whole file)
+     1	# SPDX-License-Identifier: Apache-2.0
+     2	# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+     3	import dataclasses
+     4	import itertools
+     5	from collections.abc import Callable
+     6	from typing import Any, NamedTuple
+     7	
+     8	import torch
+     9	
+    10	from vllm.config import CacheConfig
+    11	from vllm.logger import init_logger
+    12	from vllm.model_executor.layers.mamba.mamba_utils import (
+    13	    MambaStateCopyFuncsByType,
+    14	    get_conv_copy_spec,
+    15	    get_temporal_copy_spec,
+    16	    is_conv_state_dim_first,
+    17	)
+    18	from vllm.triton_utils import tl, triton
+    19	from vllm.utils.gpu_sync_debug import gpu_sync_allowed
+    20	from vllm.utils.math_utils import cdiv
+    21	from vllm.v1.core.sched.output import SchedulerOutput
+    22	from vllm.v1.kv_cache_interface import (
+    23	    KVCacheConfig,
+    24	    KVCacheGroupSpec,
+    25	    MambaSpec,
+    26	    UniformTypeKVCacheSpecs,
+    27	)
+    28	from vllm.v1.utils import CpuGpuBuffer
+    29	from vllm.v1.worker.gpu_input_batch import CachedRequestState, InputBatch
+    30	
+    31	logger = init_logger(__name__)
+    32	
+    33	# 16 saturates HBM on H100/GB200 across the reqs=8..128 range in
+    34	# microbenchmarks
+    35	_TEMPORAL_TILES = 16
+    36	
+    37	
+    38	@triton.jit(do_not_specialize=["num_requests"])
+    39	def get_aligned_state_indices_multi_group_kernel(
+    40	    block_table_ptrs_ptr,
+    41	    seq_lens_ptr,
+    42	    state_indices_ptr,
+    43	    block_table_stride_req: tl.int64,
+    44	    seq_lens_stride: tl.constexpr,
+    45	    state_indices_stride_0: tl.constexpr,
+    46	    state_indices_stride_1: tl.constexpr,
+    47	    state_indices_stride_2: tl.constexpr,
+    48	    num_requests,
+    49	    CACHE_BLOCK_SIZE: tl.constexpr,
+    50	    NUM_GROUPS: tl.constexpr,
+    51	    BLOCK_GROUPS: tl.constexpr,
+    52	    NUM_STATE_SLOTS: tl.constexpr,
+    53	    BLOCK_STATE_SLOTS: tl.constexpr,
+    54	    BLOCK_ROWS: tl.constexpr,
+    55	):
+    56	    rows = tl.program_id(0) * BLOCK_ROWS + tl.arange(0, BLOCK_ROWS)
+    57	    valid_row = rows < num_requests
+    58	
+    59	    seq_lens = tl.load(
+    60	        seq_lens_ptr + rows * seq_lens_stride,
+    61	        mask=valid_row,
+    62	        other=1,
+    63	    )
+    64	    first_state_slot = tl.maximum((seq_lens - 1) // CACHE_BLOCK_SIZE, 0)
+    65	
+    66	    # load multiple block table for each group
+    67	    groups = tl.arange(0, BLOCK_GROUPS)
+    68	    valid_group = groups < NUM_GROUPS
+    69	    group_base_addrs = tl.load(
+    70	        block_table_ptrs_ptr + groups,
+    71	        mask=valid_group,
+    72	        other=0,
+    73	    )
+    74	    block_tables = group_base_addrs.to(tl.pointer_type(tl.int32))
+    75	    state_slots = tl.arange(0, BLOCK_STATE_SLOTS)
+    76	    valid_state_slot = state_slots < NUM_STATE_SLOTS
+    77	    state_indices = tl.load(
+    78	        block_tables[:, None, None]
+    79	        + rows[None, :, None] * block_table_stride_req
+    80	        + first_state_slot[None, :, None]
+    81	        + state_slots[None, None, :],
+    82	        mask=(
+    83	            valid_group[:, None, None]
+    84	            & valid_row[None, :, None]
+    85	            & valid_state_slot[None, None, :]
+    86	        ),
+    87	    )
+    88	    tl.store(
+    89	        state_indices_ptr
+    90	        + groups[:, None, None] * state_indices_stride_0
+    91	        + rows[None, :, None] * state_indices_stride_1
+    92	        + state_slots[None, None, :] * state_indices_stride_2,
+    93	        state_indices,
+    94	        mask=(
+    95	            valid_group[:, None, None]
+    96	            & valid_row[None, :, None]
+    97	            & valid_state_slot[None, None, :]
+    98	        ),
+    99	    )
+   100	
+   101	
+   102	@triton.jit
+   103	def _memcpy_u64_tiled(
+   104	    src_addr,
+   105	    dst_addr,
+   106	    copy_size,
+   107	    tile_idx,
+   108	    COPY_BLOCK_SIZE: tl.constexpr,
+   109	    NUM_TILES: tl.constexpr,
+   110	):
+   111	    """Head/body/tail memcpy with the u64 body split across ``NUM_TILES`` CTAs.
+   112	
+   113	    Fast path (``src`` and ``dst`` share sub-8B alignment): tile 0 owns the
+   114	    byte head that lifts dst to 8B and the 0-7 byte tail; body tiles vectorize
+   115	    as u64 over the aligned interior. ``NUM_TILES=1`` collapses to a single-
+   116	    CTA memcpy. Production callers derive both addresses from the same
+   117	    ``state_base_addr + block_id * stride`` and always take this path.
+   118	
+   119	    Slow path (mismatched sub-8B alignment): byte-wide tiled copy. Some
+   120	    NVIDIA parts (e.g. GB200) reject misaligned u64 loads with
+   121	    ``cudaErrorMisalignedAddress`` instead of accepting the misaligned-sector
+   122	    cost, so we can't just let the fast path run with a misaligned src.
+   123	    """
+   124	    src_addr_i = src_addr.to(tl.int64)
+   125	    dst_addr_i = dst_addr.to(tl.int64)
+   126	
+   127	    if ((src_addr_i ^ dst_addr_i) & 7) == 0:
+   128	        head_bytes = tl.minimum(((-dst_addr_i) & 7).to(tl.int64), copy_size)
+   129	        if tile_idx == 0:
+   130	            head_off = tl.arange(0, 8)
+   131	            head_mask = head_off < head_bytes
+   132	            head_src = src_addr.to(tl.pointer_type(tl.uint8))
+   133	            head_dst = dst_addr.to(tl.pointer_type(tl.uint8))
+   134	            tl.store(
+   135	                head_dst + head_off,
+   136	                tl.load(head_src + head_off, mask=head_mask),
+   137	                mask=head_mask,
+   138	            )
+   139	
+   140	        # Body: u64 tiled. Rounding per_tile up to COPY_BLOCK_SIZE keeps every
+   141	        # inner-loop iteration full-width vectorized; only the last non-empty
+   142	        # tile can be masked. Late tiles fall off the end and iterate zero
+   143	        # times.
+   144	        body_bytes = copy_size - head_bytes
+   145	        body_u64 = body_bytes // 8
+   146	        per_tile_u64_raw = tl.cdiv(body_u64, NUM_TILES)
+   147	        per_tile_u64 = tl.cdiv(per_tile_u64_raw, COPY_BLOCK_SIZE) * COPY_BLOCK_SIZE
+   148	        tile_start = tile_idx.to(tl.int64) * per_tile_u64
+   149	        tile_end = tl.minimum(tile_start + per_tile_u64, body_u64)
+   150	
+   151	        src_body_u64 = (src_addr + head_bytes).to(tl.pointer_type(tl.uint64))
+   152	        dst_body_u64 = (dst_addr + head_bytes).to(tl.pointer_type(tl.uint64))
+   153	        offsets = tl.arange(0, COPY_BLOCK_SIZE)
+   154	        for i in range(tile_start, tile_end, COPY_BLOCK_SIZE):
+   155	            mask = (i + offsets) < tile_end
+   156	            data = tl.load(src_body_u64 + i + offsets, mask=mask)
+   157	            tl.store(dst_body_u64 + i + offsets, data, mask=mask)
+   158	
+   159	        if tile_idx == 0:
+   160	            tail_start = head_bytes + body_u64 * 8
+   161	            tail_bytes = copy_size - tail_start
+   162	            tail_off = tl.arange(0, 8)
+   163	            tail_src = (src_addr + tail_start).to(tl.pointer_type(tl.uint8))
+   164	            tail_dst = (dst_addr + tail_start).to(tl.pointer_type(tl.uint8))
+   165	            tail_mask = tail_off < tail_bytes
+   166	            tl.store(
+   167	                tail_dst + tail_off,
+   168	                tl.load(tail_src + tail_off, mask=tail_mask),
+   169	                mask=tail_mask,
+   170	            )
+   171	    else:
+   172	        src_u8 = src_addr.to(tl.pointer_type(tl.uint8))
+   173	        dst_u8 = dst_addr.to(tl.pointer_type(tl.uint8))
+   174	        per_tile_bytes_raw = tl.cdiv(copy_size, NUM_TILES)
+   175	        per_tile_bytes = tl.cdiv(per_tile_bytes_raw, COPY_BLOCK_SIZE) * COPY_BLOCK_SIZE
+   176	        tile_start = tile_idx.to(tl.int64) * per_tile_bytes
+   177	        tile_end = tl.minimum(tile_start + per_tile_bytes, copy_size)
+   178	        offsets = tl.arange(0, COPY_BLOCK_SIZE)
+   179	        for i in range(tile_start, tile_end, COPY_BLOCK_SIZE):
+   180	            mask = (i + offsets) < tile_end
+   181	            data = tl.load(src_u8 + i + offsets, mask=mask)
+   182	            tl.store(dst_u8 + i + offsets, data, mask=mask)
+   183	
+   184	
+   185	def _reinterpret_u64_as_i64(value: int) -> int:
+   186	    """Preserve a uint64 pointer bit pattern in a torch.int64 tensor."""
+   187	    return value if value < (1 << 63) else value - (1 << 64)
+   188	
+   189	
+   190	@triton.jit
+   191	def _copy_mamba_state_block(
+   192	    state_idx,
+   193	    bt_row_idx,
+   194	    src_col,
+   195	    dst_col,
+   196	    token_bias,
+   197	    block_table_ptrs_ptr,
+   198	    block_table_stride_req,
+   199	    state_base_addrs_ptr,
+   200	    state_block_strides_ptr,
+   201	    state_elem_sizes_ptr,
+   202	    state_inner_sizes_ptr,
+   203	    state_conv_widths_ptr,
+   204	    state_group_indices_ptr,
+   205	    # DS conv row metadata. Zero keeps the single-region copy path.
+   206	    state_dim_row_count_ptr,
+   207	    state_dim_row_stride_ptr,
+   208	    tile_idx,
+   209	    COPY_BLOCK_SIZE: tl.constexpr,
+   210	    CONV_STATE_DIM_FIRST: tl.constexpr,
+   211	    TEMPORAL_TILES: tl.constexpr,
+   212	):
+   213	    """Copy one (layer, state-type) mamba state block between block columns.
+   214	
+   215	    Shared copy body of ``postprocess_mamba_fused_kernel`` and
+   216	    ``precopy_mamba_align_fused_kernel``, mirroring the V1 copy specs
+   217	    (``get_conv_copy_spec`` / ``get_temporal_copy_spec``):
+   218	    - conv state (conv_width > 0): shift the window by ``token_bias`` tokens,
+   219	      ``state[bt[src_col], token_bias:] ->
+   220	      state[bt[dst_col], :conv_width - token_bias]``
+   221	    - temporal state: ``token_bias`` selects the accepted speculative column,
+   222	      ``state[bt[src_col + token_bias]] -> state[bt[dst_col]]``
+   223	
+   224	    The caller owns the decision logic (which columns, whether to copy); this
+   225	    device function only performs the byte copy for the given metadata slot.
+   226	
+   227	    ``tile_idx`` in ``[0, TEMPORAL_TILES)`` partitions the temporal state's
+   228	    u64 range into ``TEMPORAL_TILES`` contiguous, COPY_BLOCK_SIZE-aligned
+   229	    slices, giving more CTAs to fill the SMs at small batch (multi-MiB
+   230	    temporal copies otherwise leave the GPU under-filled). Conv states are
+   231	    small; only ``tile_idx == 0`` copies them. ``TEMPORAL_TILES == 1`` and
+   232	    ``tile_idx == 0`` reproduces the untiled behavior.
+   233	    """
+   234	    state_base_addr = tl.load(state_base_addrs_ptr + state_idx)
+   235	    state_block_stride = tl.load(state_block_strides_ptr + state_idx)
+   236	    state_elem_size = tl.load(state_elem_sizes_ptr + state_idx)
+   237	    state_inner_size = tl.load(state_inner_sizes_ptr + state_idx)
+   238	    conv_width = tl.load(state_conv_widths_ptr + state_idx)
+   239	
+   240	    # Load the group index for this state, then index into the correct
+   241	    # group's block table. Each mamba group has independently allocated
+   242	    # physical blocks. Reinterpret as int32* since block ids are int32.
+   243	    group_idx = tl.load(state_group_indices_ptr + state_idx).to(tl.int64)
+   244	    group_base_addr = tl.load(block_table_ptrs_ptr + group_idx)
+   245	    block_table_typed = group_base_addr.to(tl.pointer_type(tl.int32))
+   246	    block_table_base = block_table_typed + bt_row_idx * block_table_stride_req
+   247	
+   248	    # Widen block ids to int64 before they reach `block_id * state_block_stride`
+   249	    # below: state_block_stride can exceed 2**31 bytes for large mamba caches,
+   250	    # and Triton would otherwise do the multiply in int32 and wrap.
+   251	    dest_block_id = tl.load(block_table_base + dst_col).to(tl.int64)
+   252	    dst_addr = state_base_addr + dest_block_id * state_block_stride
+   253	
+   254	    is_conv_state = conv_width > 0
+   255	
+   256	    if CONV_STATE_DIM_FIRST and is_conv_state:
+   257	        # Conv states are small; only tile 0 does the copy. Higher tiles
+   258	        # early-return so they contribute nothing beyond a bounds check.
+   259	        if tile_idx > 0:
+   260	            return
+   261	        # DS conv layout: state_len is the slide axis; copy per dim row.
+   262	        src_block_id = tl.load(block_table_base + src_col).to(tl.int64)
+   263	        dim_rows = tl.load(state_dim_row_count_ptr + state_idx)
+   264	        row_stride = tl.load(state_dim_row_stride_ptr + state_idx)
+   265	        src_block_addr = state_base_addr + src_block_id * state_block_stride
+   266	        offsets = tl.arange(0, COPY_BLOCK_SIZE)
+   267	
+   268	        # Stable row-to-lane ownership makes left shifts memmove-safe while
+   269	        # exposing the dimension rows in parallel. All addresses retain
+   270	        # state_elem_size alignment: tensor strides and token offsets are
+   271	        # measured in whole elements before conversion to bytes.
+   272	        num_dst_tokens = conv_width - token_bias
+   273	        for token_idx in range(0, num_dst_tokens):
+   274	            for row_base in range(0, dim_rows, COPY_BLOCK_SIZE):
+   275	                rows = row_base + offsets
+   276	                mask = rows < dim_rows
+   277	                src_byte_addr = (
+   278	                    src_block_addr
+   279	                    + rows * row_stride
+   280	                    + (token_idx + token_bias) * state_elem_size
+   281	                )
+   282	                dst_byte_addr = (
+   283	                    dst_addr + rows * row_stride + token_idx * state_elem_size
+   284	                )
+   285	                if state_elem_size == 2:
+   286	                    src_u16 = src_byte_addr.to(tl.pointer_type(tl.uint16))
+   287	                    dst_u16 = dst_byte_addr.to(tl.pointer_type(tl.uint16))
+   288	                    data_u16 = tl.load(src_u16, mask=mask)
+   289	                    tl.store(dst_u16, data_u16, mask=mask)
+   290	                elif state_elem_size == 4:
+   291	                    src_u32 = src_byte_addr.to(tl.pointer_type(tl.uint32))
+   292	                    dst_u32 = dst_byte_addr.to(tl.pointer_type(tl.uint32))
+   293	                    data_u32 = tl.load(src_u32, mask=mask)
+   294	                    tl.store(dst_u32, data_u32, mask=mask)
+   295	                else:
+   296	                    for byte_idx in range(0, state_elem_size):
+   297	                        src_u8 = (src_byte_addr + byte_idx).to(
+   298	                            tl.pointer_type(tl.uint8)
+   299	                        )
+   300	                        dst_u8 = (dst_byte_addr + byte_idx).to(
+   301	                            tl.pointer_type(tl.uint8)
+   302	                        )
+   303	                        data_u8 = tl.load(src_u8, mask=mask)
+   304	                        tl.store(dst_u8, data_u8, mask=mask)
+   305	        return
+   306	
+   307	    if is_conv_state:
+   308	        if tile_idx > 0:
+   309	            return
+   310	        # SD conv: copy
+   311	        #   state[bt[src_col], token_bias:] ->
+   312	        #   state[bt[dst_col], :conv_width - token_bias]
+   313	        src_block_id = tl.load(block_table_base + src_col).to(tl.int64)
+   314	        src_block_addr = state_base_addr + src_block_id * state_block_stride
+   315	        token_bytes = state_inner_size * state_elem_size
+   316	        num_dst_tokens = conv_width - token_bias
+   317	
+   318	        # Distinct blocks and exact self-copies cannot have a destructive
+   319	        # overlap, so retain the u64-vectorized single-CTA copy.
+   320	        if src_block_id != dest_block_id or token_bias == 0:
+   321	            src_addr = src_block_addr + token_bias.to(tl.int64) * token_bytes
+   322	            copy_size = num_dst_tokens.to(tl.int64) * token_bytes
+   323	            _memcpy_u64_tiled(
+   324	                src_addr,
+   325	                dst_addr,
+   326	                copy_size,
+   327	                tile_idx,
+   328	                COPY_BLOCK_SIZE=COPY_BLOCK_SIZE,
+   329	                NUM_TILES=1,
+   330	            )
+   331	            return
+   332	
+   333	        # Copy tokens from low to high. Each token-sized source and destination
+   334	        # region is disjoint, so same-block left shifts are memmove-safe
+   335	        # without a barrier.
+   336	        for token_idx in range(0, num_dst_tokens):
+   337	            src_token = src_block_addr + (token_idx + token_bias) * token_bytes
+   338	            dst_token = dst_addr + token_idx * token_bytes
+   339	            _memcpy_u64_tiled(
+   340	                src_token,
+   341	                dst_token,
+   342	                token_bytes,
+   343	                tile_idx,
+   344	                COPY_BLOCK_SIZE=COPY_BLOCK_SIZE,
+   345	                NUM_TILES=1,
+   346	            )
+   347	        return
+   348	
+   349	    # Temporal state: copy state[bt[src_col + token_bias]] -> state[bt[dst_col]]
+   350	    # Body u64 range is partitioned across TEMPORAL_TILES CTAs to keep the
+   351	    # SMs filled at small batch.
+   352	    actual_src_block_id = tl.load(block_table_base + src_col + token_bias).to(tl.int64)
+   353	    src_addr = state_base_addr + actual_src_block_id * state_block_stride
+   354	    # Use natural block data size (inner_size * elem_size), NOT
+   355	    # state_block_stride which is the page stride and can exceed the
+   356	    # actual data when the state tensor uses as_strided page padding.
+   357	    copy_size = state_inner_size * state_elem_size
+   358	    _memcpy_u64_tiled(
+   359	        src_addr,
+   360	        dst_addr,
+   361	        copy_size,
+   362	        tile_idx,
+   363	        COPY_BLOCK_SIZE=COPY_BLOCK_SIZE,
+   364	        NUM_TILES=TEMPORAL_TILES,
+   365	    )
+   366	
+   367	
+   368	@triton.jit(do_not_specialize=["num_reqs"])
+   369	def postprocess_mamba_fused_kernel(
+   370	    # Decision inputs (per-request)
+   371	    num_accepted_tokens_ptr,
+   372	    mamba_state_idx_ptr,
+   373	    num_scheduled_tokens_ptr,
+   374	    num_computed_tokens_ptr,
+   375	    num_draft_tokens_ptr,
+   376	    # Per-group block table base addresses: int64[num_groups]. Each entry is
+   377	    # the data_ptr of that group's persistent [max_reqs, max_blocks] int32
+   378	    # block table.
+   379	    block_table_ptrs_ptr,
+   380	    block_table_stride_req: tl.int64,  # stride between requests (in elements)
+   381	    # Mamba state metadata, flattened across all layer/state tensors. Different
+   382	    # Mamba groups may contribute different numbers of state tensors.
+   383	    state_base_addrs_ptr,  # base address of each state tensor
+   384	    state_block_strides_ptr,  # bytes per block for each state
+   385	    state_elem_sizes_ptr,  # element size for each state
+   386	    state_inner_sizes_ptr,  # number of elements in inner dimensions
+   387	    state_conv_widths_ptr,  # conv width for conv states (0 for temporal)
+   388	    state_group_indices_ptr,  # maps state_idx to group index in block table
+   389	    # DS conv row metadata. Zero keeps the single-region copy path.
+   390	    state_dim_row_count_ptr,  # int32: per-block dim row count for DS conv
+   391	    state_dim_row_stride_ptr,  # int64: bytes between rows for DS conv
+   392	    # Output: num_accepted_tokens update (for src==dst case)
+   393	    num_accepted_tokens_out_ptr,
+   394	    # Optional: batch_idx -> req_idx mapping (V2 model runner / PP). The
+   395	    # per-request decision arrays are in req-state-slot order; the block table
+   396	    # is in batch order, so HAS_IDX_MAPPING splits the two indexings.
+   397	    idx_mapping_ptr,
+   398	    # Runtime parameter (varies per batch - NOT constexpr to avoid recompilation)
+   399	    num_reqs,
+   400	    # Compile-time constants (fixed after model initialization)
+   401	    # block_size: determined by model config, constant for all invocations
+   402	    block_size: tl.constexpr,
+   403	    # COPY_BLOCK_SIZE: fixed tuning parameter for memory copy loop
+   404	    COPY_BLOCK_SIZE: tl.constexpr,
+   405	    CONV_STATE_DIM_FIRST: tl.constexpr,
+   406	    # HAS_IDX_MAPPING: when True, program_id(0) is a batch index resolved to a
+   407	    # req-state slot via idx_mapping_ptr (V2). When False, it is the req index.
+   408	    HAS_IDX_MAPPING: tl.constexpr = False,
+   409	    # PRECOMPUTED_NEW_COMPUTED: when True, num_computed_tokens_ptr already holds
+   410	    # the post-step new_num_computed value (V2 supplies the advanced count).
+   411	    PRECOMPUTED_NEW_COMPUTED: tl.constexpr = False,
+   412	    # TEMPORAL_TILES: when > 1, the temporal copy body is partitioned across
+   413	    # TEMPORAL_TILES CTAs along the u64 inner range. Callers must launch a
+   414	    # 3D grid (num_reqs, total_states, TEMPORAL_TILES). Default 1 preserves
+   415	    # the existing 2D-grid contract.
+   416	    TEMPORAL_TILES: tl.constexpr = 1,
+   417	):
+   418	    """
+   419	    Fused GPU kernel for postprocess_mamba that computes decisions AND performs
+   420	    mamba state copies without any CPU-GPU synchronization.
+   421	
+   422	    Grid: (num_reqs, num_states [, TEMPORAL_TILES])
+   423	    - program_id(0) = request/batch index
+   424	    - program_id(1) = state_idx (flattened index into layer/state_type metadata)
+   425	    - program_id(2) = temporal-copy tile index (0 when TEMPORAL_TILES == 1)
+   426	
+   427	    The kernel indexes directly into pre-flattened metadata arrays using
+   428	    program_id(1). The grid dimensions encode the total state count.
+   429	    """
+   430	    batch_idx = tl.program_id(0)
+   431	    state_idx = tl.program_id(1)
+   432	    tile_idx = tl.program_id(2)
+   433	
+   434	    # Bounds check
+   435	    if batch_idx >= num_reqs:
+   436	        return
+   437	
+   438	    if HAS_IDX_MAPPING:
+   439	        req_idx = tl.load(idx_mapping_ptr + batch_idx)
+   440	        if req_idx < 0:
+   441	            return
+   442	    else:
+   443	        req_idx = batch_idx
+   444	
+   445	    # Compute decision logic (mirrors postprocess_mamba Python reference)
+   446	    num_accepted = tl.load(num_accepted_tokens_ptr + req_idx)
+   447	    src_block_idx = tl.load(mamba_state_idx_ptr + req_idx)
+   448	
+   449	    if PRECOMPUTED_NEW_COMPUTED:
+   450	        new_num_computed = tl.load(num_computed_tokens_ptr + req_idx)
+   451	        num_tokens_running_state = new_num_computed - num_accepted + 1
+   452	    else:
+   453	        num_scheduled = tl.load(num_scheduled_tokens_ptr + req_idx)
+   454	        num_computed = tl.load(num_computed_tokens_ptr + req_idx)
+   455	        num_draft = tl.load(num_draft_tokens_ptr + req_idx)
+   456	        num_tokens_running_state = num_computed + num_scheduled - num_draft
+   457	        new_num_computed = num_tokens_running_state + num_accepted - 1
+   458	
+   459	    aligned_new_computed = (new_num_computed // block_size) * block_size
+   460	
+   461	    needs_copy = aligned_new_computed >= num_tokens_running_state
+   462	
+   463	    if not needs_copy:
+   464	        return
+   465	
+   466	    # Compute copy parameters
+   467	    accept_token_bias = aligned_new_computed - num_tokens_running_state
+   468	    dest_block_idx = aligned_new_computed // block_size - 1
+   469	
+   470	    # Update accepted-token count before early exits (per-request, so only
+   471	    # state_idx == 0 writes). Also guard on tile_idx == 0 so tiles > 0
+   472	    # (when TEMPORAL_TILES > 1) do not duplicate the store.
+   473	    if src_block_idx == dest_block_idx and state_idx == 0 and tile_idx == 0:
+   474	        tl.store(num_accepted_tokens_out_ptr + req_idx, 1)
+   475	
+   476	    # Skip no-op self-copy.
+   477	    if src_block_idx == dest_block_idx and accept_token_bias == 0:
+   478	        return
+   479	
+   480	    bt_row_idx = batch_idx if HAS_IDX_MAPPING else req_idx
+   481	    _copy_mamba_state_block(
+   482	        state_idx,
+   483	        bt_row_idx,
+   484	        src_block_idx,
+   485	        dest_block_idx,
+   486	        accept_token_bias,
+   487	        block_table_ptrs_ptr,
+   488	        block_table_stride_req,
+   489	        state_base_addrs_ptr,
+   490	        state_block_strides_ptr,
+   491	        state_elem_sizes_ptr,
+   492	        state_inner_sizes_ptr,
+   493	        state_conv_widths_ptr,
+   494	        state_group_indices_ptr,
+   495	        state_dim_row_count_ptr,
+   496	        state_dim_row_stride_ptr,
+   497	        tile_idx,
+   498	        COPY_BLOCK_SIZE,
+   499	        CONV_STATE_DIM_FIRST,
+   500	        TEMPORAL_TILES,
+   501	    )
+   502	
+   503	
+   504	@triton.jit(do_not_specialize=["num_reqs"])
+   505	def preprocess_mamba_align_fused_kernel(
+   506	    idx_mapping_ptr,
+   507	    state_idx_ptr,
+   508	    num_computed_tokens_ptr,
+   509	    query_start_loc_ptr,
+   510	    num_accepted_tokens_ptr,
+   511	    src_col_ptr,
+   512	    src_off_ptr,
+   513	    num_reqs,
+   514	    BLOCK_SIZE: tl.constexpr,
+   515	    MAMBA_BLOCK_SIZE: tl.constexpr,
+   516	):
+   517	    """Fused align preprocess: emit the pre-copy src column/offset AND advance
+   518	    state_idx (with accepted-token reset) in a single launch (V2 align).
+   519	
+   520	    Per batch_idx (0..num_reqs-1), resolving req slot via idx_mapping:
+   521	      1. Read pre-advance state_idx and num_accepted (last step's values).
+   522	      2. Store the pre-copy src columns for ``precopy_mamba_align_fused_kernel``:
+   523	         - src_col = state_idx (the previous running block column)
+   524	         - src_off = max(num_accepted - 1, 0) (the accepted-token bias)
+   525	      3. Advance state_idx to the new running block, and reset num_accepted to 1
+   526	         when a block boundary is crossed (so the migrated state, now at the
+   527	         start of the new block, is read with the neutral bias).
+   528	    """
+   529	    offsets = tl.program_id(0) * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
+   530	    mask = offsets < num_reqs
+   531	    req_indices = tl.load(idx_mapping_ptr + offsets, mask=mask, other=0)
+   532	
+   533	    state_idx = tl.load(state_idx_ptr + req_indices, mask=mask, other=-1)
+   534	    num_accepted = tl.load(num_accepted_tokens_ptr + req_indices, mask=mask, other=1)
+   535	
+   536	    src_off = tl.maximum(num_accepted - 1, 0)
+   537	    tl.store(src_col_ptr + req_indices, state_idx, mask=mask)
+   538	    tl.store(src_off_ptr + req_indices, src_off, mask=mask)
+   539	
+   540	    num_computed = tl.load(num_computed_tokens_ptr + req_indices, mask=mask, other=0)
+   541	    query_start = tl.load(query_start_loc_ptr + offsets, mask=mask, other=0)
+   542	    query_end = tl.load(query_start_loc_ptr + offsets + 1, mask=mask, other=0)
+   543	    computed_after = num_computed + query_end - query_start
+   544	    new_state_idx = (computed_after + MAMBA_BLOCK_SIZE - 1) // MAMBA_BLOCK_SIZE - 1
+   545	    tl.store(state_idx_ptr + req_indices, new_state_idx, mask=mask)
+   546	    should_reset = (state_idx >= 0) & (state_idx != new_state_idx)
+   547	    tl.store(num_accepted_tokens_ptr + req_indices, 1, mask=mask & should_reset)
+   548	
+   549	
+   550	@triton.jit(do_not_specialize=["num_reqs"])
+   551	def precopy_mamba_align_fused_kernel(
+   552	    # Per-request-slot inputs (indexed by req_idx via idx_mapping), produced by
+   553	    # the V2 fused align preprocess kernel for the current step:
+   554	    mamba_state_idx_ptr,  # post-advance dst block column
+   555	    src_col_ptr,  # pre-advance src block column (-1 = fresh)
+   556	    token_bias_ptr,  # accepted-token bias = num_accepted - 1 (pre-reset)
+   557	    # Same flattened state-layout metadata as postprocess_mamba_fused_kernel
+   558	    block_table_ptrs_ptr,
+   559	    block_table_stride_req: tl.int64,
+   560	    state_base_addrs_ptr,
+   561	    state_block_strides_ptr,
+   562	    state_elem_sizes_ptr,
+   563	    state_inner_sizes_ptr,
+   564	    state_conv_widths_ptr,
+   565	    state_group_indices_ptr,
+   566	    state_dim_row_count_ptr,
+   567	    state_dim_row_stride_ptr,
+   568	    idx_mapping_ptr,  # [num_reqs] batch_idx -> req_state_idx (-1 to skip)
+   569	    num_reqs,
+   570	    COPY_BLOCK_SIZE: tl.constexpr,
+   571	    CONV_STATE_DIM_FIRST: tl.constexpr,
+   572	    HAS_IDX_MAPPING: tl.constexpr = True,
+   573	    # TEMPORAL_TILES: see postprocess_mamba_fused_kernel. Default 1 preserves
+   574	    # the 2D-grid contract; > 1 requires a 3D grid.
+   575	    TEMPORAL_TILES: tl.constexpr = 1,
+   576	):
+   577	    """Pre-copy mamba "align" state across block boundaries.
+   578	
+   579	    Before the forward pass, copy each request's last SSM/conv state from its
+   580	    previous block column into the new window block column, so the kernels read
+   581	    the initial state from the write-side block as usual (V1 align semantics).
+   582	    Same per-(layer, state) copy semantics as ``postprocess_mamba_fused_kernel``
+   583	    (shared ``_copy_mamba_state_block`` body, i.e. the V1 ``preprocess_mamba``
+   584	    copy specs), but driven by the GPU-resident src columns so it needs no
+   585	    CPU-GPU sync (async-scheduling safe).
+   586	
+   587	    Grid: (num_reqs, num_states [, TEMPORAL_TILES]). V2 passes a
+   588	    batch-to-state idx_mapping; V1 already stores the staged arrays in batch
+   589	    order and uses HAS_IDX_MAPPING=False.
+   590	    """
+   591	    batch_idx = tl.program_id(0)
+   592	    state_idx = tl.program_id(1)
+   593	    tile_idx = tl.program_id(2)
+   594	    if batch_idx >= num_reqs:
+   595	        return
+   596	    if HAS_IDX_MAPPING:
+   597	        req_idx = tl.load(idx_mapping_ptr + batch_idx)
+   598	        if req_idx < 0:
+   599	            return
+   600	    else:
+   601	        req_idx = batch_idx
+   602	
+   603	    src_col = tl.load(src_col_ptr + req_idx)
+   604	    dst_col = tl.load(mamba_state_idx_ptr + req_idx)
+   605	    # Fresh state, or still writing the same block: kernels locate the initial
+   606	    # state in-block via num_accepted (preserved when no boundary is crossed),
+   607	    # so there is nothing to copy.
+   608	    if src_col < 0 or src_col == dst_col:
+   609	        return
+   610	
+   611	    token_bias = tl.load(token_bias_ptr + req_idx)
+   612	    _copy_mamba_state_block(
+   613	        state_idx,
+   614	        batch_idx,
+   615	        src_col,
+   616	        dst_col,
+   617	        token_bias,
+   618	        block_table_ptrs_ptr,
+   619	        block_table_stride_req,
+   620	        state_base_addrs_ptr,
+   621	        state_block_strides_ptr,
+   622	        state_elem_sizes_ptr,
+   623	        state_inner_sizes_ptr,
+   624	        state_conv_widths_ptr,
+   625	        state_group_indices_ptr,
+   626	        state_dim_row_count_ptr,
+   627	        state_dim_row_stride_ptr,
+   628	        tile_idx,
+   629	        COPY_BLOCK_SIZE,
+   630	        CONV_STATE_DIM_FIRST,
+   631	        TEMPORAL_TILES,
+   632	    )
+   633	
+   634	
+   635	@triton.jit
+   636	def batch_memcpy_kernel(src_ptrs, dst_ptrs, sizes, BLOCK_SIZE: tl.constexpr):
+   637	    pid = tl.program_id(0)
+   638	
+   639	    src_ptr = tl.load(src_ptrs + pid)
+   640	    dst_ptr = tl.load(dst_ptrs + pid)
+   641	    size = tl.load(sizes + pid)
+   642	    is_left_overlap = dst_ptr < src_ptr and dst_ptr + size > src_ptr
+   643	
+   644	    offsets = tl.arange(0, BLOCK_SIZE)
+   645	    for i in range(0, size, BLOCK_SIZE):
+   646	        mask = (i + offsets) < size
+   647	
+   648	        curr_src_ptr = (src_ptr + i + offsets).to(tl.pointer_type(tl.uint8))
+   649	        curr_dst_ptr = (dst_ptr + i + offsets).to(tl.pointer_type(tl.uint8))
+   650	
+   651	        data = tl.load(curr_src_ptr, mask=mask)
+   652	        if is_left_overlap:
+   653	            # Preserve each lane's source before a lower-address lane stores
+   654	            # over it. The condition is uniform within the program.
+   655	            tl.debug_barrier()
+   656	        tl.store(curr_dst_ptr, data, mask=mask)
+   657	
+   658	
+   659	def batch_memcpy(src_ptrs, dst_ptrs, sizes):
+   660	    batch = src_ptrs.shape[0]
+   661	    assert dst_ptrs.shape[0] == batch
+   662	    assert sizes.shape[0] == batch
+   663	
+   664	    grid = (batch,)
+   665	    BLOCK_SIZE = 1024
+   666	    batch_memcpy_kernel[grid](src_ptrs, dst_ptrs, sizes, BLOCK_SIZE=BLOCK_SIZE)
+   667	
+   668	
+   669	def _get_mamba_spec_for_layer(
+   670	    kv_cache_group: KVCacheGroupSpec, layer_name: str
+   671	) -> MambaSpec:
+   672	    kv_cache_spec = kv_cache_group.kv_cache_spec
+   673	    if isinstance(kv_cache_spec, UniformTypeKVCacheSpecs):
+   674	        kv_cache_spec = kv_cache_spec.kv_cache_specs[layer_name]
+   675	    assert isinstance(kv_cache_spec, MambaSpec)
+   676	    return kv_cache_spec
+   677	
+   678	
+   679	def get_mamba_group_ids(mamba_groups: dict[MambaSpec, list[int]]) -> list[int]:
+   680	    """Return the sorted group ids of all mamba groups, without duplicates.
+   681	
+   682	    A group whose layers use different ``MambaSpec``s is listed under one key
+   683	    per spec, so the same group id can appear more than once.
+   684	    """
+   685	    return sorted(
+   686	        {group_id for group_ids in mamba_groups.values() for group_id in group_ids}
+   687	    )
+   688	
+   689	
+   690	def get_mamba_groups(kv_cache_config: KVCacheConfig) -> dict[MambaSpec, list[int]]:
+   691	    """Return a mapping from each distinct MambaSpec to its sorted group_ids."""
+   692	    mamba_groups: dict[MambaSpec, set[int]] = {}
+   693	    for i, kv_cache_group in enumerate(kv_cache_config.kv_cache_groups):
+   694	        kv_cache_spec = kv_cache_group.kv_cache_spec
+   695	        if isinstance(kv_cache_spec, UniformTypeKVCacheSpecs):
+   696	            kv_cache_spec = kv_cache_spec.first_spec
+   697	        if not isinstance(kv_cache_spec, MambaSpec):
+   698	            continue
+   699	        for layer_name in kv_cache_group.layer_names:
+   700	            mamba_spec = _get_mamba_spec_for_layer(kv_cache_group, layer_name)
+   701	            mamba_groups.setdefault(mamba_spec, set()).add(i)
+   702	    assert len(mamba_groups) > 0, "no mamba layers in the model"
+   703	    return {spec: sorted(ids) for spec, ids in mamba_groups.items()}
+   704	
+   705	
+   706	def validate_mamba_state_copy_funcs(
+   707	    mamba_groups: dict[MambaSpec, list[int]],
+   708	    copy_funcs: MambaStateCopyFuncsByType,
+   709	) -> None:
+   710	    for mamba_spec in mamba_groups:
+   711	        assert mamba_spec.mamba_type in copy_funcs, (
+   712	            f"missing state copy funcs for {mamba_spec.mamba_type}"
+   713	        )
+   714	        state_copy_funcs = copy_funcs[mamba_spec.mamba_type]
+   715	        assert 0 < len(state_copy_funcs) <= len(mamba_spec.shapes), (
+   716	            f"{mamba_spec.mamba_type} declares {len(mamba_spec.shapes)} states, "
+   717	            f"but provides {len(state_copy_funcs)} state copy funcs; expected "
+   718	            "a non-empty copyable prefix"
+   719	        )
+   720	
+   721	
+   722	@dataclasses.dataclass
+   723	class MambaCopyBuffers:
+   724	    src_ptrs: CpuGpuBuffer
+   725	    dst_ptrs: CpuGpuBuffer
+   726	    sizes: CpuGpuBuffer
+   727	    mamba_group_ids: list[int]
+   728	    mamba_spec: MambaSpec
+   729	    offset: int = 0
+   730	
+   731	    @classmethod
+   732	    def create(
+   733	        cls,
+   734	        max_num_reqs: int,
+   735	        kv_cache_config: KVCacheConfig,
+   736	        copy_funcs: MambaStateCopyFuncsByType,
+   737	        make_buffer: Callable[..., CpuGpuBuffer],
+   738	    ) -> "MambaCopyBuffers":
+   739	        mamba_groups = get_mamba_groups(kv_cache_config)
+   740	        mamba_spec = next(iter(mamba_groups))
+   741	        assert all(
+   742	            spec.block_size == mamba_spec.block_size
+   743	            and spec.num_speculative_blocks == mamba_spec.num_speculative_blocks
+   744	            and spec.mamba_cache_mode == mamba_spec.mamba_cache_mode
+   745	            for spec in mamba_groups
+   746	        ), "all mamba groups must share cache scheduling parameters"
+   747	        mamba_group_ids = get_mamba_group_ids(mamba_groups)
+   748	        entries_per_req = sum(
+   749	            len(
+   750	                copy_funcs[
+   751	                    _get_mamba_spec_for_layer(
+   752	                        kv_cache_config.kv_cache_groups[gid], layer_name
+   753	                    ).mamba_type
+   754	                ]
+   755	            )
+   756	            for gid in mamba_group_ids
+   757	            for layer_name in kv_cache_config.kv_cache_groups[gid].layer_names
+   758	        )
+   759	        n = max_num_reqs * entries_per_req
+   760	
+   761	        return cls(
+   762	            src_ptrs=make_buffer(n, dtype=torch.uint64),
+   763	            dst_ptrs=make_buffer(n, dtype=torch.uint64),
+   764	            sizes=make_buffer(n, dtype=torch.int32),
+   765	            mamba_group_ids=mamba_group_ids,
+   766	            mamba_spec=mamba_spec,
+   767	        )
+   768	
+   769	
+   770	@dataclasses.dataclass
+   771	class MambaSpecDecodeGPUContext:
+   772	    """
+   773	    Context for GPU-side Mamba state copy operations during the
+   774	    fused postprocess path.
+   775	
+   776	    Only used when speculative decoding is enabled on a hybrid model
+   777	    (and the mamba_cache_config is in align mode).
+   778	
+   779	    Precomputes memory layout metadata (base addresses, strides, element sizes)
+   780	    so the GPU kernel can perform state copies without CPU-GPU sync.
+   781	
+   782	    State types are distinguished by conv_width: >0 for conv states (sliding
+   783	    window with offset-based copies), 0 for temporal states (full block copies).
+   784	    """
+   785	
+   786	    # Per-state metadata tensors (shape: [num_states]). Mamba groups may have
+   787	    # different numbers of state types (for example, GDN has two while PLE
+   788	    # short-conv has one).
+   789	    # These are populated from forward_context during the first forward pass
+   790	    state_base_addrs: torch.Tensor  # int64: base address of each state tensor
+   791	    state_block_strides: torch.Tensor  # int64: bytes per block
+   792	    state_elem_sizes: torch.Tensor  # int32: element size in bytes
+   793	    state_inner_sizes: torch.Tensor  # int64: elements in inner dimensions
+   794	    state_conv_widths: torch.Tensor  # int32: conv width (0 for temporal states)
+   795	    state_group_indices: torch.Tensor  # int32: maps state_idx to group index
+   796	    # DS conv row metadata. Zero keeps the single-region copy path.
+   797	    state_dim_row_count: torch.Tensor  # int32: per-block dim row count
+   798	    state_dim_row_stride: torch.Tensor  # int64: bytes between rows
+   799	
+   800	    # Configuration
+   801	    block_size: int
+   802	    num_states: int
+   803	    mamba_group_ids: list[int]
+   804	    num_groups: int
+   805	
+   806	    # Output buffer for num_accepted_tokens updates
+   807	    num_accepted_tokens_out: torch.Tensor
+   808	
+   809	    # Per-group block-table base addresses: int64[num_groups]. Populated in
+   810	    # initialize_from_forward_context from the persistent per-group block
+   811	    # table tensors (whose data_ptr is stable across steps).
+   812	    block_table_ptrs: torch.Tensor
+   813	    block_table_stride_req: int = 0
+   814	
+   815	    # persistent output for the once-per-step, all-group aligned-index launch.
+   816	    # shape: [num_groups, max_num_reqs, 1 + num_speculative_blocks].
+   817	    aligned_state_indices: torch.Tensor | None = None
+   818	
+   819	    # Per-request staging buffers (CPU+GPU mirrors). The runner stages
+   820	    # values into the CPU view in ``_prepare_inputs`` and the fused kernel
+   821	    # reads the GPU side. These only exist when the postprocess kernel is
+   822	    # enabled (spec decode + hybrid + align mode).
+   823	    mamba_state_idx_buf: CpuGpuBuffer | None = None
+   824	    num_scheduled_tokens_buf: CpuGpuBuffer | None = None
+   825	    num_computed_tokens_buf: CpuGpuBuffer | None = None
+   826	    num_draft_tokens_buf: CpuGpuBuffer | None = None
+   827	    precopy_src_col_buf: CpuGpuBuffer | None = None
+   828	    precopy_token_bias_buf: CpuGpuBuffer | None = None
+   829	
+   830	    # Flag to track if metadata has been populated
+   831	    is_initialized: bool = False
+   832	
+   833	    @classmethod
+   834	    def create(
+   835	        cls,
+   836	        max_num_reqs: int,
+   837	        kv_cache_config: KVCacheConfig,
+   838	        copy_funcs: MambaStateCopyFuncsByType,
+   839	        device: torch.device,
+   840	        make_buffer: Callable[..., CpuGpuBuffer],
+   841	    ) -> "MambaSpecDecodeGPUContext":
+   842	        """Create context with allocated buffers (metadata populated later)."""
+   843	        mamba_groups = get_mamba_groups(kv_cache_config)
+   844	        mamba_group_ids = get_mamba_group_ids(mamba_groups)
+   845	        mamba_spec = next(iter(mamba_groups))
+   846	        assert all(
+   847	            spec.block_size == mamba_spec.block_size
+   848	            and spec.num_speculative_blocks == mamba_spec.num_speculative_blocks
+   849	            and spec.mamba_cache_mode == mamba_spec.mamba_cache_mode
+   850	            for spec in mamba_groups
+   851	        ), "all mamba groups must share cache scheduling parameters"
+   852	        copy_funcs_by_spec = {
+   853	            spec: copy_funcs[spec.mamba_type] for spec in mamba_groups
+   854	        }
+   855	
+   856	        # Count physical state tensors across all Mamba groups. Different
+   857	        # groups may expose different state specs.
+   858	        total_states = sum(
+   859	            len(
+   860	                copy_funcs_by_spec[
+   861	                    _get_mamba_spec_for_layer(
+   862	                        kv_cache_config.kv_cache_groups[gid], layer_name
+   863	                    )
+   864	                ]
+   865	            )
+   866	            for gid in mamba_group_ids
+   867	            for layer_name in kv_cache_config.kv_cache_groups[gid].layer_names
+   868	        )
+   869	
+   870	        return cls(
+   871	            state_base_addrs=torch.zeros(
+   872	                total_states, dtype=torch.int64, device=device
+   873	            ),
+   874	            state_block_strides=torch.zeros(
+   875	                total_states, dtype=torch.int64, device=device
+   876	            ),
+   877	            state_elem_sizes=torch.zeros(
+   878	                total_states, dtype=torch.int32, device=device
+   879	            ),
+   880	            state_inner_sizes=torch.zeros(
+   881	                total_states, dtype=torch.int64, device=device
+   882	            ),
+   883	            state_conv_widths=torch.zeros(
+   884	                total_states, dtype=torch.int32, device=device
+   885	            ),
+   886	            state_group_indices=torch.zeros(
+   887	                total_states, dtype=torch.int32, device=device
+   888	            ),
+   889	            state_dim_row_count=torch.zeros(
+   890	                total_states, dtype=torch.int32, device=device
+   891	            ),
+   892	            state_dim_row_stride=torch.zeros(
+   893	                total_states, dtype=torch.int64, device=device
+   894	            ),
+   895	            block_size=mamba_spec.block_size,
+   896	            num_states=total_states,
+   897	            mamba_group_ids=mamba_group_ids,
+   898	            num_groups=len(mamba_group_ids),
+   899	            num_accepted_tokens_out=torch.zeros(
+   900	                max_num_reqs, dtype=torch.int32, device=device
+   901	            ),
+   902	            block_table_ptrs=torch.zeros(
+   903	                len(mamba_group_ids), dtype=torch.int64, device=device
+   904	            ),
+   905	            aligned_state_indices=torch.empty(
+   906	                (
+   907	                    len(mamba_group_ids),
+   908	                    max_num_reqs,
+   909	                    1 + mamba_spec.num_speculative_blocks,
+   910	                ),
+   911	                dtype=torch.int32,
+   912	                device=device,
+   913	            ),
+   914	            mamba_state_idx_buf=make_buffer(max_num_reqs, dtype=torch.int32),
+   915	            num_scheduled_tokens_buf=make_buffer(max_num_reqs, dtype=torch.int32),
+   916	            num_computed_tokens_buf=make_buffer(max_num_reqs, dtype=torch.int32),
+   917	            num_draft_tokens_buf=make_buffer(max_num_reqs, dtype=torch.int32),
+   918	            precopy_src_col_buf=make_buffer(max_num_reqs, dtype=torch.int32),
+   919	            precopy_token_bias_buf=make_buffer(max_num_reqs, dtype=torch.int32),
+   920	            is_initialized=False,
+   921	        )
+   922	
+   923	    def initialize_from_forward_context(
+   924	        self,
+   925	        kv_cache_config: KVCacheConfig,
+   926	        forward_context: dict[str, Any],
+   927	        mamba_state_copy_funcs: MambaStateCopyFuncsByType,
+   928	        block_tables: list[torch.Tensor],
+   929	    ) -> None:
+   930	        """
+   931	        Extract and cache memory layout metadata from Mamba state tensors.
+   932	
+   933	        This method populates the pre-allocated metadata tensors with information
+   934	        needed by `postprocess_mamba_fused_kernel` to perform state copies entirely
+   935	        on the GPU without CPU-GPU synchronization.
+   936	
+   937	        For each Mamba layer and state type, the following metadata is extracted:
+   938	        - state_base_addrs: GPU memory address (data_ptr) of the state tensor
+   939	        - state_block_strides: Bytes between consecutive blocks (stride * elem_size)
+   940	        - state_elem_sizes: Element size in bytes (e.g., 2 for float16)
+   941	        - state_inner_sizes: For conv states, elements per conv position (stride(1)),
+   942	          used to compute offset when slicing state[block, offset:]. For temporal
+   943	          states, this field is unused (set to 1).
+   944	        - state_conv_widths: Conv dimension size for conv states, 0 for temporal states
+   945	
+   946	        The conv vs temporal state type is detected by inspecting the copy function
+   947	        name: functions containing "conv" are treated as conv states.
+   948	
+   949	        This method is idempotent - it only executes once (guarded by is_initialized
+   950	        flag) since the metadata is static after model loading.
+   951	
+   952	        Args:
+   953	            kv_cache_config: Configuration containing KV cache group info and
+   954	                layer name mappings.
+   955	            forward_context: Dictionary mapping layer names to attention objects,
+   956	                populated after the model is loaded. Each attention object must
+   957	                have a `kv_cache` attribute containing the list of state tensors.
+   958	            mamba_state_copy_funcs: Mapping from MambaAttentionBackendEnum to
+   959	                copy functions.
+   960	            block_tables: per-mamba-group persistent block-table tensors, in
+   961	                the same order as `mamba_group_ids`. Their `data_ptr()` /
+   962	                `stride(0)` are captured once for the kernel to index into.
+   963	        """
+   964	        if self.is_initialized:
+   965	            return
+   966	        # This only runs once per worker.
+   967	        with gpu_sync_allowed():
+   968	            self._populate_metadata(
+   969	                kv_cache_config,
+   970	                forward_context,
+   971	                mamba_state_copy_funcs,
+   972	                block_tables,
+   973	            )
+   974	
+   975	    def _populate_metadata(
+   976	        self,
+   977	        kv_cache_config: KVCacheConfig,
+   978	        forward_context: dict[str, Any],
+   979	        mamba_state_copy_funcs: MambaStateCopyFuncsByType,
+   980	        block_tables: list[torch.Tensor],
+   981	    ) -> None:
+   982	        idx = 0
+   983	        for group_local_idx, mamba_group_id in enumerate(self.mamba_group_ids):
+   984	            kv_cache_group = kv_cache_config.kv_cache_groups[mamba_group_id]
+   985	            layer_names = kv_cache_group.layer_names
+   986	            for layer_name in layer_names:
+   987	                mamba_spec = _get_mamba_spec_for_layer(kv_cache_group, layer_name)
+   988	                state_copy_funcs = mamba_state_copy_funcs[mamba_spec.mamba_type]
+   989	                attention = forward_context[layer_name]
+   990	                kv_caches: list[torch.Tensor] = attention.kv_cache
+   991	                if len(kv_caches) < len(state_copy_funcs):
+   992	                    raise ValueError(
+   993	                        f"Expected at least {len(state_copy_funcs)} Mamba state "
+   994	                        f"tensors, got {len(kv_caches)}"
+   995	                    )
+   996	                for state_type_idx, copy_func in enumerate(state_copy_funcs):
+   997	                    state = kv_caches[state_type_idx]
+   998	                    # Base address
+   999	                    self.state_base_addrs[idx] = _reinterpret_u64_as_i64(
+  1000	                        state.data_ptr()
+  1001	                    )
+  1002	
+  1003	                    # Block stride (bytes between consecutive blocks)
+  1004	                    # state shape: [num_blocks, ...], stride(0) = elements per block
+  1005	                    if state.dim() > 1:
+  1006	                        block_stride_elems = state.stride(0)
+  1007	                    else:
+  1008	                        block_stride_elems = state.numel()
+  1009	                    self.state_block_strides[idx] = (
+  1010	                        block_stride_elems * state.element_size()
+  1011	                    )
+  1012	
+  1013	                    # Element size
+  1014	                    self.state_elem_sizes[idx] = state.element_size()
+  1015	
+  1016	                    assert (
+  1017	                        copy_func is get_conv_copy_spec
+  1018	                        or copy_func is get_temporal_copy_spec
+  1019	                    ), f"unexpected copy func: {copy_func}"
+  1020	                    if copy_func is get_conv_copy_spec:
+  1021	                        if state.dim() != 3:
+  1022	                            raise ValueError(
+  1023	                                "Expected 3D conv state cache, got "
+  1024	                                f"shape {tuple(state.shape)}"
+  1025	                            )
+  1026	                        if is_conv_state_dim_first():
+  1027	                            # DS layout: state_len is the slide axis.
+  1028	                            self.state_conv_widths[idx] = state.size(2)
+  1029	                            self.state_inner_sizes[idx] = 1
+  1030	                            self.state_dim_row_count[idx] = state.size(1)
+  1031	                            self.state_dim_row_stride[idx] = (
+  1032	                                state.stride(1) * state.element_size()
+  1033	                            )
+  1034	                        else:
+  1035	                            # SD layout: dim is contiguous.
+  1036	                            self.state_conv_widths[idx] = state.size(1)
+  1037	                            self.state_inner_sizes[idx] = state.stride(1)
+  1038	                    else:
+  1039	                        # Temporal state: inner_size = natural elements per
+  1040	                        # block (prod of inner dims).  The kernel uses this
+  1041	                        # to compute copy_size = inner_size * elem_size,
+  1042	                        # which gives the correct byte count even when the
+  1043	                        # state tensor is as_strided with padded page strides
+  1044	                        # (state_block_stride would be the page size, too big).
+  1045	                        self.state_conv_widths[idx] = 0
+  1046	                        self.state_inner_sizes[idx] = (
+  1047	                            state[0].numel() if state.dim() > 1 else 1
+  1048	                        )
+  1049	                        # Temporal copies vectorize with uint64 loads/stores.
+  1050	                        # The kernel's head/tail handles misalignment for
+  1051	                        # correctness, but unaligned base/stride costs in
+  1052	                        # throughput.
+  1053	                        base_addr = state.data_ptr()
+  1054	                        block_stride_bytes = block_stride_elems * state.element_size()
+  1055	                        if base_addr % 8 != 0:
+  1056	                            logger.warning_once(
+  1057	                                "layer %s: state.data_ptr() = %#x is not "
+  1058	                                "8B-aligned; _memcpy_u64_tiled uint64 "
+  1059	                                "vectorization will pay misaligned load cost",
+  1060	                                layer_name,
+  1061	                                base_addr,
+  1062	                            )
+  1063	                        if block_stride_bytes % 8 != 0:
+  1064	                            logger.warning_once(
+  1065	                                "layer %s: block stride = %dB is not "
+  1066	                                "8B-aligned; _memcpy_u64_tiled uint64 "
+  1067	                                "vectorization will pay misaligned load cost",
+  1068	                                layer_name,
+  1069	                                block_stride_bytes,
+  1070	                            )
+  1071	
+  1072	                    self.state_group_indices[idx] = group_local_idx
+  1073	                    idx += 1
+  1074	
+  1075	        assert idx == self.num_states
+  1076	
+  1077	        # Cache per-group block-table base addresses and per-request stride.
+  1078	        # `block_tables[i]` is the persistent 2D int32 block-table tensor for
+  1079	        # `mamba_group_ids[i]`; `data_ptr()` / `stride(0)` are stable for the
+  1080	        # engine's lifetime, so we capture them once here.
+  1081	        assert len(block_tables) == self.num_groups, (
+  1082	            f"expected {self.num_groups} block tables, got {len(block_tables)}"
+  1083	        )
+  1084	        strides = {bt.stride(0) for bt in block_tables}
+  1085	        assert len(strides) == 1, (
+  1086	            f"all mamba block tables must share stride(0), got {strides}"
+  1087	        )
+  1088	        self.block_table_stride_req = int(next(iter(strides)))
+  1089	        for i, bt in enumerate(block_tables):
+  1090	            self.block_table_ptrs[i] = _reinterpret_u64_as_i64(bt.data_ptr())
+  1091	
+  1092	        self.is_initialized = True
+  1093	
+  1094	    def compute_aligned_state_indices(
+  1095	        self,
+  1096	        seq_lens: torch.Tensor,
+  1097	        num_reqs: int,
+  1098	    ) -> torch.Tensor:
+  1099	        """compute every Mamba group's aligned physical state IDs in one launch."""
+  1100	        assert self.is_initialized
+  1101	        assert seq_lens.is_cuda
+  1102	        assert 0 <= num_reqs <= seq_lens.shape[0]
+  1103	        assert self.aligned_state_indices is not None
+  1104	        assert num_reqs <= self.aligned_state_indices.shape[1]
+  1105	        if num_reqs == 0:
+  1106	            return self.aligned_state_indices[:, :0]
+  1107	
+  1108	        num_state_slots = self.aligned_state_indices.shape[2]
+  1109	        block_rows = 32
+  1110	        grid = (triton.cdiv(num_reqs, block_rows),)
+  1111	        get_aligned_state_indices_multi_group_kernel[grid](
+  1112	            self.block_table_ptrs,
+  1113	            seq_lens,
+  1114	            self.aligned_state_indices,
+  1115	            self.block_table_stride_req,
+  1116	            seq_lens.stride(0),
+  1117	            self.aligned_state_indices.stride(0),
+  1118	            self.aligned_state_indices.stride(1),
+  1119	            self.aligned_state_indices.stride(2),
+  1120	            num_reqs,
+  1121	            CACHE_BLOCK_SIZE=self.block_size,
+  1122	            NUM_GROUPS=self.num_groups,
+  1123	            BLOCK_GROUPS=triton.next_power_of_2(self.num_groups),
+  1124	            NUM_STATE_SLOTS=num_state_slots,
+  1125	            BLOCK_STATE_SLOTS=triton.next_power_of_2(num_state_slots),
+  1126	            BLOCK_ROWS=block_rows,
+  1127	            num_warps=1,
+  1128	        )
+  1129	        return self.aligned_state_indices[:, :num_reqs]
+  1130	
+  1131	    def run_fused_postprocess(
+  1132	        self,
+  1133	        num_reqs: int,
+  1134	        num_accepted_tokens_gpu: torch.Tensor,
+  1135	        mamba_state_idx_gpu: torch.Tensor,
+  1136	        num_scheduled_tokens_gpu: torch.Tensor,
+  1137	        num_computed_tokens_gpu: torch.Tensor,
+  1138	        num_draft_tokens_gpu: torch.Tensor,
+  1139	    ) -> None:
+  1140	        """
+  1141	        Run the fused postprocess_mamba kernel on GPU.
+  1142	
+  1143	        This computes decisions and performs mamba state copies entirely on GPU,
+  1144	        eliminating the CPU-GPU sync that was previously needed.
+  1145	
+  1146	        Args:
+  1147	            num_reqs: Number of active requests
+  1148	            num_accepted_tokens_gpu: [num_reqs] accepted token counts
+  1149	            mamba_state_idx_gpu: [num_reqs] source block indices
+  1150	            num_scheduled_tokens_gpu: [num_reqs] scheduled token counts
+  1151	            num_computed_tokens_gpu: [num_reqs] computed token counts
+  1152	            num_draft_tokens_gpu: [num_reqs] draft token counts
+  1153	        """
+  1154	        if num_reqs == 0 or not self.is_initialized:
+  1155	            return
+  1156	
+  1157	        # Initialize output to current values (unchanged unless src==dst)
+  1158	        self.num_accepted_tokens_out[:num_reqs].copy_(
+  1159	            num_accepted_tokens_gpu[:num_reqs]
+  1160	        )
+  1161	
+  1162	        total_states = self.num_states
+  1163	        grid = (num_reqs, total_states, _TEMPORAL_TILES)
+  1164	
+  1165	        postprocess_mamba_fused_kernel[grid](
+  1166	            num_accepted_tokens_gpu,
+  1167	            mamba_state_idx_gpu,
+  1168	            num_scheduled_tokens_gpu,
+  1169	            num_computed_tokens_gpu,
+  1170	            num_draft_tokens_gpu,
+  1171	            self.block_table_ptrs,
+  1172	            self.block_table_stride_req,
+  1173	            self.state_base_addrs,
+  1174	            self.state_block_strides,
+  1175	            self.state_elem_sizes,
+  1176	            self.state_inner_sizes,
+  1177	            self.state_conv_widths,
+  1178	            self.state_group_indices,
+  1179	            self.state_dim_row_count,
+  1180	            self.state_dim_row_stride,
+  1181	            self.num_accepted_tokens_out,
+  1182	            None,  # idx_mapping: V1 decision arrays are already in req order
+  1183	            num_reqs,
+  1184	            block_size=self.block_size,
+  1185	            COPY_BLOCK_SIZE=1024,
+  1186	            CONV_STATE_DIM_FIRST=is_conv_state_dim_first(),
+  1187	            TEMPORAL_TILES=_TEMPORAL_TILES,
+  1188	        )
+  1189	
+  1190	    def run_fused_precopy(
+  1191	        self,
+  1192	        num_reqs: int,
+  1193	        state_idx_gpu: torch.Tensor,
+  1194	        src_col_gpu: torch.Tensor,
+  1195	        token_bias_gpu: torch.Tensor,
+  1196	        idx_mapping: torch.Tensor | None,
+  1197	    ) -> None:
+  1198	        """Pre-copy each request's previous running block into its new window
+  1199	        block before the forward pass (align boundary migration).
+  1200	
+  1201	        Args:
+  1202	            num_reqs: Number of active requests (batch order).
+  1203	            state_idx_gpu: [max_reqs] post-advance dst block column per req slot.
+  1204	            src_col_gpu: [max_reqs] pre-advance src block column (-1 = fresh).
+  1205	            token_bias_gpu: [max_reqs] accepted-token bias (num_accepted - 1).
+  1206	            idx_mapping: optional [num_reqs] batch_idx -> req_state_idx.
+  1207	                None means V1 batch order already equals request state order.
+  1208	        """
+  1209	        if num_reqs == 0 or not self.is_initialized:
+  1210	            return
+  1211	        total_states = self.num_states
+  1212	        grid = (num_reqs, total_states, _TEMPORAL_TILES)
+  1213	        precopy_mamba_align_fused_kernel[grid](
+  1214	            state_idx_gpu,
+  1215	            src_col_gpu,
+  1216	            token_bias_gpu,
+  1217	            self.block_table_ptrs,
+  1218	            self.block_table_stride_req,
+  1219	            self.state_base_addrs,
+  1220	            self.state_block_strides,
+  1221	            self.state_elem_sizes,
+  1222	            self.state_inner_sizes,
+  1223	            self.state_conv_widths,
+  1224	            self.state_group_indices,
+  1225	            self.state_dim_row_count,
+  1226	            self.state_dim_row_stride,
+  1227	            idx_mapping,
+  1228	            num_reqs,
+  1229	            COPY_BLOCK_SIZE=1024,
+  1230	            CONV_STATE_DIM_FIRST=is_conv_state_dim_first(),
+  1231	            HAS_IDX_MAPPING=idx_mapping is not None,
+  1232	            TEMPORAL_TILES=_TEMPORAL_TILES,
+  1233	        )
+  1234	
+  1235	    def run_fused_postprocess_align(
+  1236	        self,
+  1237	        num_reqs: int,
+  1238	        num_accepted_tokens_gpu: torch.Tensor,
+  1239	        state_idx_gpu: torch.Tensor,
+  1240	        new_num_computed_tokens_gpu: torch.Tensor,
+  1241	        idx_mapping: torch.Tensor,
+  1242	    ) -> None:
+  1243	        """V2 align postprocess: save the running state to the block-aligned
+  1244	        position after spec-decode acceptance leaves the sequence non-aligned.
+  1245	
+  1246	        ``num_accepted_tokens_gpu`` is updated in place while the kernel reads
+  1247	        from a snapshot to avoid cross-program races when the accepted position
+  1248	        stays in the running block and the count is reset to 1.
+  1249	        ``new_num_computed_tokens`` already holds the post-step computed count
+  1250	        (PRECOMPUTED_NEW_COMPUTED).
+  1251	        ``idx_mapping`` maps batch row -> req-state slot (HAS_IDX_MAPPING).
+  1252	        """
+  1253	        if num_reqs == 0 or not self.is_initialized:
+  1254	            return
+  1255	
+  1256	        # V2 reads non-contiguous idx_mapping positions, so snapshot the whole
+  1257	        # decision buffer rather than only [:num_reqs].
+  1258	        num_accepted_tokens_snapshot = self.num_accepted_tokens_out
+  1259	        num_accepted_tokens_snapshot.copy_(num_accepted_tokens_gpu)
+  1260	
+  1261	        total_states = self.num_states
+  1262	        grid = (num_reqs, total_states, _TEMPORAL_TILES)
+  1263	        postprocess_mamba_fused_kernel[grid](
+  1264	            num_accepted_tokens_snapshot,
+  1265	            state_idx_gpu,
+  1266	            None,  # num_scheduled: unused under PRECOMPUTED_NEW_COMPUTED
+  1267	            new_num_computed_tokens_gpu,
+  1268	            None,  # num_draft: unused under PRECOMPUTED_NEW_COMPUTED
+  1269	            self.block_table_ptrs,
+  1270	            self.block_table_stride_req,
+  1271	            self.state_base_addrs,
+  1272	            self.state_block_strides,
+  1273	            self.state_elem_sizes,
+  1274	            self.state_inner_sizes,
+  1275	            self.state_conv_widths,
+  1276	            self.state_group_indices,
+  1277	            self.state_dim_row_count,
+  1278	            self.state_dim_row_stride,
+  1279	            num_accepted_tokens_gpu,
+  1280	            idx_mapping,
+  1281	            num_reqs,
+  1282	            block_size=self.block_size,
+  1283	            COPY_BLOCK_SIZE=1024,
+  1284	            CONV_STATE_DIM_FIRST=is_conv_state_dim_first(),
+  1285	            HAS_IDX_MAPPING=True,
+  1286	            PRECOMPUTED_NEW_COMPUTED=True,
+  1287	            TEMPORAL_TILES=_TEMPORAL_TILES,
+  1288	        )
+  1289	
+  1290	
+  1291	@dataclasses.dataclass
+  1292	class MambaBuffers:
+  1293	    """Single owner for all mamba-specific runner buffers.
+  1294	
+  1295	    The two sub-objects have different gates:
+  1296	    ``preprocess`` is needed whenever ``mamba_cache_mode == "align"``;
+  1297	    ``postprocess_align`` is needed only when align is combined with
+  1298	    speculative decoding on a hybrid model, and is ``None`` otherwise.
+  1299	    """
+  1300	
+  1301	    preprocess: MambaCopyBuffers
+  1302	    postprocess_align: MambaSpecDecodeGPUContext | None
+  1303	
+  1304	    @classmethod
+  1305	    def create(
+  1306	        cls,
+  1307	        max_num_reqs: int,
+  1308	        kv_cache_config: KVCacheConfig,
+  1309	        copy_funcs: MambaStateCopyFuncsByType,
+  1310	        make_buffer: Callable[..., CpuGpuBuffer],
+  1311	        device: torch.device,
+  1312	        with_postprocess_align: bool,
+  1313	    ) -> "MambaBuffers":
+  1314	        return cls(
+  1315	            preprocess=MambaCopyBuffers.create(
+  1316	                max_num_reqs, kv_cache_config, copy_funcs, make_buffer
+  1317	            ),
+  1318	            postprocess_align=(
+  1319	                MambaSpecDecodeGPUContext.create(
+  1320	                    max_num_reqs=max_num_reqs,
+  1321	                    kv_cache_config=kv_cache_config,
+  1322	                    copy_funcs=copy_funcs,
+  1323	                    device=device,
+  1324	                    make_buffer=make_buffer,
+  1325	                )
+  1326	                if with_postprocess_align
+  1327	                else None
+  1328	            ),
+  1329	        )
+  1330	
+  1331	
+  1332	def collect_mamba_copy_meta(
+  1333	    copy_bufs: MambaCopyBuffers,
+  1334	    kv_cache_config: KVCacheConfig,
+  1335	    mamba_state_copy_funcs: MambaStateCopyFuncsByType,
+  1336	    mamba_group_ids: list[int],
+  1337	    src_block_idx: int,
+  1338	    dest_block_idx: int,
+  1339	    accept_token_bias: int,
+  1340	    req_state: CachedRequestState,
+  1341	    forward_context: dict[str, Any],
+  1342	) -> None:
+  1343	    if src_block_idx == dest_block_idx and accept_token_bias == 0:
+  1344	        return
+  1345	
+  1346	    src_ptrs_np = copy_bufs.src_ptrs.np
+  1347	    dst_ptrs_np = copy_bufs.dst_ptrs.np
+  1348	    sizes_np = copy_bufs.sizes.np
+  1349	    offset = copy_bufs.offset
+  1350	
+  1351	    for mamba_group_id in mamba_group_ids:
+  1352	        block_ids = req_state.block_ids[mamba_group_id]
+  1353	        dest_block_id = block_ids[dest_block_idx]
+  1354	        kv_cache_group = kv_cache_config.kv_cache_groups[mamba_group_id]
+  1355	        layer_names = kv_cache_group.layer_names
+  1356	        for layer_name in layer_names:
+  1357	            mamba_spec = _get_mamba_spec_for_layer(kv_cache_group, layer_name)
+  1358	            state_copy_funcs = mamba_state_copy_funcs[mamba_spec.mamba_type]
+  1359	            attention = forward_context[layer_name]
+  1360	            kv_caches: list[torch.Tensor] = attention.kv_cache
+  1361	            for state, state_copy_func in zip(kv_caches, state_copy_funcs):
+  1362	                copy_spec = state_copy_func(
+  1363	                    state, block_ids, src_block_idx, accept_token_bias + 1
+  1364	                )
+  1365	
+  1366	                src_ptrs_np[offset] = copy_spec.start_addr
+  1367	                dst_ptrs_np[offset] = state[dest_block_id].data_ptr()
+  1368	                sizes_np[offset] = copy_spec.num_elements * state.element_size()
+  1369	                offset += 1
+  1370	
+  1371	    copy_bufs.offset = offset
+  1372	
+  1373	
+  1374	def do_mamba_copy_block(copy_bufs: MambaCopyBuffers):
+  1375	    n = copy_bufs.offset
+  1376	    if n == 0:
+  1377	        return
+  1378	    batch_memcpy(
+  1379	        copy_bufs.src_ptrs.copy_to_gpu(n),
+  1380	        copy_bufs.dst_ptrs.copy_to_gpu(n),
+  1381	        copy_bufs.sizes.copy_to_gpu(n),
+  1382	    )
+  1383	
+  1384	
+  1385	def cleanup_mamba_state_idx(
+  1386	    scheduler_output: SchedulerOutput,
+  1387	    mamba_state_idx: dict[str, int],
+  1388	) -> None:
+  1389	    """Pop stale `mamba_state_idx` entries for finished/preempted/resumed reqs.
+  1390	
+  1391	    Force-preempted requests (e.g., during reset_prefix_cache / KV cache
+  1392	    flush) appear in resumed_req_ids without a corresponding entry in
+  1393	    preempted_req_ids, leaving stale entries that can point to block
+  1394	    indices beyond the new (smaller) block allocation.
+  1395	    """
+  1396	    finished_req_ids = scheduler_output.finished_req_ids
+  1397	    preempted_req_ids = scheduler_output.preempted_req_ids or set()
+  1398	    resumed_req_ids = scheduler_output.scheduled_cached_reqs.resumed_req_ids
+  1399	    for req_id in itertools.chain(finished_req_ids, preempted_req_ids, resumed_req_ids):
+  1400	        mamba_state_idx.pop(req_id, None)
+  1401	
+  1402	
+  1403	class _FusedPrecopy(NamedTuple):
+  1404	    """Resolved fused align pre-copy resources (all non-None once resolved)."""
+  1405	
+  1406	    ctx: "MambaSpecDecodeGPUContext"
+  1407	    state_idx: CpuGpuBuffer
+  1408	    src_col: CpuGpuBuffer
+  1409	    token_bias: CpuGpuBuffer
+  1410	
+  1411	
+  1412	def _resolve_fused_precopy(
+  1413	    align_ctx: "MambaSpecDecodeGPUContext | None",
+  1414	) -> _FusedPrecopy | None:
+  1415	    """Bundle the fused-path buffers, or None for the scalar path.
+  1416	
+  1417	    Returning one non-None bundle lets callers narrow all four members with a
+  1418	    single ``is not None`` check instead of re-asserting each buffer per use.
+  1419	    """
+  1420	    if align_ctx is None:
+  1421	        return None
+  1422	    assert align_ctx.mamba_state_idx_buf is not None
+  1423	    assert align_ctx.precopy_src_col_buf is not None
+  1424	    assert align_ctx.precopy_token_bias_buf is not None
+  1425	    return _FusedPrecopy(
+  1426	        align_ctx,
+  1427	        align_ctx.mamba_state_idx_buf,
+  1428	        align_ctx.precopy_src_col_buf,
+  1429	        align_ctx.precopy_token_bias_buf,
+  1430	    )
+  1431	
+  1432	
+  1433	def preprocess_mamba(
+  1434	    scheduler_output: SchedulerOutput,
+  1435	    kv_cache_config: KVCacheConfig,
+  1436	    cache_config: CacheConfig,
+  1437	    mamba_state_idx: dict[str, int],
+  1438	    input_batch: InputBatch,
+  1439	    requests: dict[str, CachedRequestState],
+  1440	    forward_context: dict[str, Any],
+  1441	    mamba_state_copy_funcs: MambaStateCopyFuncsByType,
+  1442	    copy_bufs: MambaCopyBuffers,
+  1443	    align_ctx: MambaSpecDecodeGPUContext | None = None,
+  1444	):
+  1445	    """
+  1446	    Copy the mamba state of previous step to the last
+  1447	    (1 + num_speculative_blocks) block.
+  1448	    """
+  1449	    fused = _resolve_fused_precopy(align_ctx)
+  1450	    mamba_group_ids = copy_bufs.mamba_group_ids
+  1451	    mamba_spec = copy_bufs.mamba_spec
+  1452	    num_speculative_blocks = mamba_spec.num_speculative_blocks
+  1453	    # TODO(Chen): we need to optimize this function a lot
+  1454	    assert cache_config.enable_prefix_caching
+  1455	    block_size = mamba_spec.block_size
+  1456	    cleanup_mamba_state_idx(scheduler_output, mamba_state_idx)
+  1457	
+  1458	    copy_bufs.offset = 0
+  1459	    num_reqs = len(input_batch.req_ids)
+  1460	
+  1461	    if fused is not None:
+  1462	        if num_reqs == 0:
+  1463	            return
+  1464	        if not fused.ctx.is_initialized:
+  1465	            fused.ctx.initialize_from_forward_context(
+  1466	                kv_cache_config,
+  1467	                forward_context,
+  1468	                mamba_state_copy_funcs,
+  1469	                [
+  1470	                    input_batch.block_table[gid].get_device_tensor(num_reqs)
+  1471	                    for gid in fused.ctx.mamba_group_ids
+  1472	                ],
+  1473	            )
+  1474	
+  1475	        fused.src_col.np[:num_reqs] = -1
+  1476	        fused.token_bias.np[:num_reqs] = 0
+  1477	
+  1478	    for i, req_id in enumerate(input_batch.req_ids):
+  1479	        req_state = requests[req_id]
+  1480	        prev_state_idx = mamba_state_idx.get(req_id)
+  1481	        if prev_state_idx is None:
+  1482	            # New / resumed request; num_computed_tokens == 0 gives -1.
+  1483	            prev_state_idx = (req_state.num_computed_tokens - 1) // block_size
+  1484	
+  1485	        num_scheduled_tokens = scheduler_output.num_scheduled_tokens[req_id]
+  1486	        num_blocks = (
+  1487	            cdiv(req_state.num_computed_tokens + num_scheduled_tokens, block_size)
+  1488	            + num_speculative_blocks
+  1489	        )
+  1490	        # We always save the current running state at the last
+  1491	        # (1 + num_speculative_blocks) block.
+  1492	        # A corner case worth mention here: assume we have block_size = 4 and
+  1493	        # num_speculative_tokens = 2. The request is [A, B, C] and contains 2 draft
+  1494	        # tokens [draft 1, draft 2]. Then we will have:
+  1495	        # Block 0: [A, B, C, draft 1]
+  1496	        # Block 1: [draft 2, TOFILL, TOFILL, TOFILL]
+  1497	        # Block 2: speculative block
+  1498	        # Block 3: speculative block
+  1499	        # And use block 1 to save the running state.
+  1500	        curr_state_idx = num_blocks - 1 - num_speculative_blocks
+  1501	        mamba_state_idx[req_id] = curr_state_idx
+  1502	        if fused is not None:
+  1503	            fused.state_idx.np[i] = curr_state_idx
+  1504	
+  1505	        if prev_state_idx != -1 and prev_state_idx != curr_state_idx:
+  1506	            accept_token_bias = int(input_batch.num_accepted_tokens_cpu[i]) - 1
+  1507	            if fused is not None:
+  1508	                assert accept_token_bias >= 0
+  1509	                fused.src_col.np[i] = prev_state_idx
+  1510	                fused.token_bias.np[i] = accept_token_bias
+  1511	            else:
+  1512	                collect_mamba_copy_meta(
+  1513	                    copy_bufs,
+  1514	                    kv_cache_config,
+  1515	                    mamba_state_copy_funcs,
+  1516	                    mamba_group_ids,
+  1517	                    prev_state_idx,
+  1518	                    curr_state_idx,
+  1519	                    accept_token_bias,
+  1520	                    req_state,
+  1521	                    forward_context,
+  1522	                )
+  1523	            input_batch.num_accepted_tokens_cpu[i] = 1
+  1524	
+  1525	    if fused is not None:
+  1526	        fused.state_idx.copy_to_gpu(num_reqs)
+  1527	        fused.src_col.copy_to_gpu(num_reqs)
+  1528	        fused.token_bias.copy_to_gpu(num_reqs)
+  1529	        fused.ctx.run_fused_precopy(
+  1530	            num_reqs=num_reqs,
+  1531	            state_idx_gpu=fused.state_idx.gpu,
+  1532	            src_col_gpu=fused.src_col.gpu,
+  1533	            token_bias_gpu=fused.token_bias.gpu,
+  1534	            idx_mapping=None,
+  1535	        )
+  1536	    else:
+  1537	        do_mamba_copy_block(copy_bufs)
+  1538	
+  1539	
+  1540	def postprocess_mamba_all(
+  1541	    scheduler_output: SchedulerOutput,
+  1542	    kv_cache_config: KVCacheConfig,
+  1543	    input_batch: InputBatch,
+  1544	    requests: dict[str, CachedRequestState],
+  1545	    mamba_state_idx: dict[str, int],
+  1546	    num_spec_tokens: int,
+  1547	    num_reqs: int,
+  1548	):
+  1549	    """All-mode postprocess (only meaningful with num_spec_tokens > 0):
+  1550	    record per-request the block index of the last token scheduled this
+  1551	    step, so the next step can anchor its in-place writes when accepted
+  1552	    drafts leave the sequence at a non-block-aligned position.
+  1553	    """
+  1554	    if num_spec_tokens <= 0:
+  1555	        return
+  1556	    mamba_groups = get_mamba_groups(kv_cache_config)
+  1557	    block_sizes = {mamba_spec.block_size for mamba_spec in mamba_groups}
+  1558	    assert len(block_sizes) == 1, "all mamba groups must share block_size"
+  1559	    block_size = next(iter(block_sizes))
+  1560	    full_decode_len = 1 + num_spec_tokens
+  1561	    scheduled = scheduler_output.num_scheduled_tokens
+  1562	    for req_id in input_batch.req_ids[:num_reqs]:
+  1563	        num_query = scheduled.get(req_id, 0)
+  1564	        if num_query == full_decode_len:
+  1565	            req = requests[req_id]
+  1566	            seq_len = req.num_computed_tokens + num_query
+  1567	            mamba_state_idx[req_id] = max(0, (seq_len - 1) // block_size)
+  1568	        else:
+  1569	            mamba_state_idx.pop(req_id, None)
+  1570	
+  1571	
+  1572	def preprocess_mamba_all_specdec(
+  1573	    scheduler_output: SchedulerOutput,
+  1574	    input_batch: InputBatch,
+  1575	    mamba_state_idx: dict[str, int],
+  1576	    num_reqs: int,
+  1577	    prev_last_scheduled_idx_buf: CpuGpuBuffer,
+  1578	) -> None:
+  1579	    cleanup_mamba_state_idx(scheduler_output, mamba_state_idx)
+  1580	    np_view = prev_last_scheduled_idx_buf.np
+  1581	    for i, req_id in enumerate(input_batch.req_ids[:num_reqs]):
+  1582	        np_view[i] = mamba_state_idx.get(req_id, -1)
+  1583	    np_view[num_reqs:].fill(-1)
+  1584	    prev_last_scheduled_idx_buf.copy_to_gpu()
+  1585	
+  1586	
+  1587	def postprocess_mamba_align_gpu(
+  1588	    *,
+  1589	    bufs: "MambaBuffers",
+  1590	    num_reqs: int,
+  1591	    num_accepted_tokens_gpu: torch.Tensor,
+  1592	    num_accepted_tokens_cpu_tensor: torch.Tensor,
+  1593	    input_batch: InputBatch,
+  1594	    kv_cache_config: KVCacheConfig,
+  1595	    forward_context: dict[str, Any],
+  1596	    mamba_state_copy_funcs: MambaStateCopyFuncsByType,
+  1597	) -> None:
+  1598	    """GPU-side mamba postprocess for spec decode + hybrid + align mode.
+  1599	
+  1600	    Lazily binds the fused-kernel context to the persistent block tables and
+  1601	    forward-context state pointers on the first call, runs the fused kernel,
+  1602	    and async-copies the per-request accepted-token counts back to the input
+  1603	    batch's CPU tensor for the next iteration's preprocess.
+  1604	    """
+  1605	    ctx = bufs.postprocess_align
+  1606	    # Caller is responsible for gating on spec decode + hybrid; this assert is
+  1607	    # a tripwire if those gates ever drift apart.
+  1608	    assert ctx is not None
+  1609	    assert ctx.mamba_state_idx_buf is not None
+  1610	    assert ctx.num_scheduled_tokens_buf is not None
+  1611	    assert ctx.num_computed_tokens_buf is not None
+  1612	    assert ctx.num_draft_tokens_buf is not None
+  1613	
+  1614	    if not ctx.is_initialized:
+  1615	        ctx.initialize_from_forward_context(
+  1616	            kv_cache_config,
+  1617	            forward_context,
+  1618	            mamba_state_copy_funcs,
+  1619	            [
+  1620	                input_batch.block_table[gid].get_device_tensor(num_reqs)
+  1621	                for gid in ctx.mamba_group_ids
+  1622	            ],
+  1623	        )
+  1624	
+  1625	    ctx.run_fused_postprocess(
+  1626	        num_reqs=num_reqs,
+  1627	        num_accepted_tokens_gpu=num_accepted_tokens_gpu,
+  1628	        mamba_state_idx_gpu=ctx.mamba_state_idx_buf.gpu,
+  1629	        num_scheduled_tokens_gpu=ctx.num_scheduled_tokens_buf.gpu,
+  1630	        num_computed_tokens_gpu=ctx.num_computed_tokens_buf.gpu,
+  1631	        num_draft_tokens_gpu=ctx.num_draft_tokens_buf.gpu,
+  1632	    )
+  1633	
+  1634	    # ``num_accepted_tokens_out`` is pre-initialized from
+  1635	    # ``num_accepted_tokens_gpu``; the kernel only overwrites entries to 1
+  1636	    # when src_block_idx == dest_block_idx (copy within the same block), so
+  1637	    # the original count is preserved for everyone else.
+  1638	    num_accepted_tokens_cpu_tensor[:num_reqs].copy_(
+  1639	        ctx.num_accepted_tokens_out[:num_reqs], non_blocking=True
+  1640	    )
+  1641	
+  1642	
+  1643	def stage_postprocess_inputs_to_gpu(
+  1644	    ctx: MambaSpecDecodeGPUContext,
+  1645	    scheduler_output: SchedulerOutput,
+  1646	    req_ids: list[str],
+  1647	    num_reqs: int,
+  1648	    requests: dict[str, CachedRequestState],
+  1649	    mamba_state_idx: dict[str, int],
+  1650	) -> None:
+  1651	    """Stage all per-request inputs the fused mamba postprocess kernel reads.
+  1652	
+  1653	    Walks ``req_ids[:num_reqs]`` once, writing each request's mamba block
+  1654	    index and scheduled/computed/draft token counts into the matching pinned
+  1655	    numpy views, then issues four non-blocking H→D copies. The fused kernel
+  1656	    indexes the resulting GPU tensors by ``req_idx``. Buffers live on ``ctx``
+  1657	    and only exist when the postprocess kernel is enabled.
+  1658	
+  1659	    Invariant: ``preprocess_mamba`` must have run first for the same batch so
+  1660	    that every ``req_ids[i]`` has an entry in ``mamba_state_idx``.
+  1661	    """
+  1662	    assert ctx.mamba_state_idx_buf is not None
+  1663	    assert ctx.num_scheduled_tokens_buf is not None
+  1664	    assert ctx.num_computed_tokens_buf is not None
+  1665	    assert ctx.num_draft_tokens_buf is not None
+  1666	
+  1667	    scheduled_spec_tokens = scheduler_output.scheduled_spec_decode_tokens
+  1668	    num_scheduled = scheduler_output.num_scheduled_tokens
+  1669	    state_idx_np = ctx.mamba_state_idx_buf.np
+  1670	    scheduled_np = ctx.num_scheduled_tokens_buf.np
+  1671	    computed_np = ctx.num_computed_tokens_buf.np
+  1672	    draft_np = ctx.num_draft_tokens_buf.np
+  1673	
+  1674	    for i in range(num_reqs):
+  1675	        req_id = req_ids[i]
+  1676	        state_idx = mamba_state_idx.get(req_id)
+  1677	        assert state_idx is not None, (
+  1678	            f"mamba_state_idx missing entry for {req_id!r}; "
+  1679	            "preprocess_mamba must run before stage_postprocess_inputs_to_gpu"
+  1680	        )
+  1681	        state_idx_np[i] = state_idx
+  1682	        scheduled_np[i] = num_scheduled[req_id]
+  1683	        computed_np[i] = requests[req_id].num_computed_tokens
+  1684	        draft_np[i] = len(scheduled_spec_tokens.get(req_id, []))
+  1685	
+  1686	    ctx.mamba_state_idx_buf.copy_to_gpu(num_reqs)
+  1687	    ctx.num_scheduled_tokens_buf.copy_to_gpu(num_reqs)
+  1688	    ctx.num_computed_tokens_buf.copy_to_gpu(num_reqs)
+  1689	    ctx.num_draft_tokens_buf.copy_to_gpu(num_reqs)
+FILE vllm/v1/worker/gpu_model_runner.py md5=c89020c9e0aca4bdde62e892319e75d4 lines=7664
+=== gpu_model_runner: every num_computed_tokens write/seat
+209:from vllm.v1.spec_decode.utils import update_num_computed_tokens_for_batch_change
+830:        self.num_computed_tokens = torch.zeros(
+1081:            starts = self.input_batch.num_computed_tokens_cpu[:num_reqs, None]
+1328:                num_computed_tokens=new_req_data.num_computed_tokens,
+1376:            num_computed_tokens = req_data.num_computed_tokens[i]
+1384:                # spec decode. it indicates if need to update num_computed_tokens
+1386:                # first step: num_computed_tokens = 0, spec_tokens = [],
+1388:                # second step: num_computed_tokens = 100(prompt length),
+1390:                # third step: num_computed_tokens = 100 + 2, spec_tokens = [c,d],
+1392:                # num_computed_tokens in first step and second step doesn't contain
+1394:                # spec tokens length. we only need to update num_computed_tokens
+1425:            req_state.num_computed_tokens = num_computed_tokens
+1439:                        num_computed_tokens + len(new_token_ids) - req_state.num_tokens
+1491:            self.input_batch.num_computed_tokens_cpu[req_index] = num_computed_tokens
+1499:                # For chunked prefill, num_computed_tokens may less
+1502:                # according to num_computed_tokens.
+1505:                    num_computed_tokens + len(new_token_ids),
+1572:                    req_state.num_computed_tokens -= correction
+1576:                    self.input_batch.num_computed_tokens_cpu[cur_req_index] -= (
+1610:            # (num_scheduled_tokens, num_draft_tokens, num_computed_tokens) is
+1666:        req_state.num_computed_tokens = new_req_data.num_computed_tokens
+2005:            self.input_batch.num_computed_tokens_cpu[req_indices]
+2060:                start_pos = self.input_batch.num_computed_tokens_cpu[req_idx]
+2093:            self.input_batch.num_computed_tokens_cpu_tensor[:num_reqs],
+2145:            # Default to 1; update_num_computed_tokens_for_batch_change below
+2159:        # Update num_computed_tokens on GPU. In async spec decode,
+2170:            cpu_values = self.input_batch.num_computed_tokens_cpu_tensor[:num_reqs].to(
+2173:            update_num_computed_tokens_for_batch_change(
+2174:                self.num_computed_tokens,
+2182:            self.num_computed_tokens[:num_reqs].copy_(
+2183:                self.input_batch.num_computed_tokens_cpu_tensor[:num_reqs],
+2196:            self.num_computed_tokens[req_indices_gpu].to(torch.int64)
+2200:            self.num_computed_tokens[:num_reqs] + num_scheduled_tokens_gpu
+2235:            drift = self.num_computed_tokens[req_indices_gpu].to(
+2238:                self.input_batch.num_computed_tokens_cpu_tensor[req_indices],
+2373:        num_computed_tokens_cpu = self.input_batch.num_computed_tokens_cpu_tensor[
+2384:        is_prefilling = num_computed_tokens_cpu < num_prompt_tokens_cpu
+2651:        num_computed_tokens: np.ndarray,
+2676:                        num_computed_tokens,
+2689:        num_computed_tokens: np.ndarray,
+2728:        # Request 1's num_computed_tokens: 3 (i.e., [A, B, C])
+2731:        # Request 2's num_computed_tokens: 4 (i.e., [A, B, C, D])
+2740:        # num_computed_tokens among the requests, and plus one to include
+2745:        # num_computed_tokens, without plus one).
+2750:        # Request 3's num_computed_tokens: 3 (i.e., [A, B, C])
+2756:        common_prefix_len = min(common_prefix_len, num_computed_tokens.min())
+2789:            num_computed_tokens = self.input_batch.num_computed_tokens_cpu[index]
+2795:            if num_computed_tokens + num_scheduled_tokens > num_prompt_tokens:
+2796:                prompt_part_len = max(0, num_prompt_tokens - num_computed_tokens)
+2808:                src_start = num_computed_tokens
+2809:                src_end = num_computed_tokens + prompt_part_len
+2826:                    context_len=num_computed_tokens + prompt_part_len,
+3232:            num_computed_tokens = req_state.num_computed_tokens + shift_computed_tokens
+3237:                start=num_computed_tokens,
+3238:                end=num_computed_tokens + num_scheduled_tokens,
+3246:                start_idx = max(num_computed_tokens - start_pos, 0)
+3248:                    num_computed_tokens - start_pos + num_scheduled_tokens,
+3268:                        >= req_state.num_computed_tokens + num_scheduled_tokens
+3279:                req_start_pos = req_start_idx + start_pos - num_computed_tokens
+3301:                        num_computed_tokens=req_state.num_computed_tokens,
+3922:        computed = self.input_batch.num_computed_tokens_cpu[:num_reqs]
+4278:                    self.input_batch.num_computed_tokens_cpu[:num_reqs],
+4341:                # preprocess_mamba reads req_state.num_computed_tokens (CPU)
+5685:            start_idx = request.num_computed_tokens
+FILE vllm/v1/core/sched/scheduler.py md5=849cc72e032b672f310e32cfc42eaef8 lines=3250
+=== scheduler: every num_computed_tokens seat
+429:            request.num_computed_tokens
+543:        num_computed_tokens: int,
+556:        remaining = request.num_tokens - num_computed_tokens - num_new_tokens
+565:        # Each request just has the num_computed_tokens and
+569:        # so that each request's num_computed_tokens can catch up its
+619:                # This is (num_computed_tokens + 1) - (num_output_placeholders - 1).
+624:                and request.num_computed_tokens + 2 - request.num_output_placeholders
+650:                    request.num_computed_tokens - request.num_output_placeholders,
+659:                - request.num_computed_tokens
+672:                - request.num_computed_tokens
+694:                    request.num_computed_tokens,
+703:                request, request.num_computed_tokens, num_new_tokens
+815:                    + request.num_computed_tokens
+918:                if request.num_computed_tokens == 0:
+988:                    num_computed_tokens = (
+991:                    assert num_computed_tokens <= request.num_tokens
+994:                    if self._ec_transfer_pending(request, num_computed_tokens):
+1001:                        assert num_computed_tokens <= request.num_prompt_tokens
+1008:                    # KVTransfer: WAITING reqs have num_computed_tokens > 0
+1014:                    num_computed_tokens = request.num_computed_tokens
+1016:                    if self._ec_transfer_pending(request, num_computed_tokens):
+1030:                elif defer_prefills and num_computed_tokens < request.num_tokens - 1:
+1040:                    num_new_tokens = request.num_tokens - num_computed_tokens
+1050:                        and (scheduled_running_reqs or num_computed_tokens > 0)
+1055:                            num_computed_tokens
+1115:                            num_computed_tokens,
+1124:                        request, num_computed_tokens, num_new_tokens
+1214:                    # Set num_computed_tokens even though KVs are not yet loaded.
+1215:                    # request.num_computed_tokens will not be used anywhere until
+1219:                    # request.num_computed_tokens will be re-set accordingly in
+1223:                    # request.num_computed_tokens will correctly reflect the number
+1227:                    request.num_computed_tokens = num_computed_tokens
+1236:                                num_computed_tokens,
+1265:                request.num_computed_tokens = num_computed_tokens
+1272:                if num_computed_tokens + num_new_tokens < request.num_tokens:
+1497:        request.num_computed_tokens = 0
+1533:            request.num_computed_tokens += num_scheduled_token
+1538:            request.is_prefill_chunk = request.num_computed_tokens < (
+1581:        num_computed_tokens = session.num_computed_tokens
+1583:            session.num_prompt_tokens : num_computed_tokens
+1585:        del session._all_token_ids[num_computed_tokens:]
+1625:        num_computed_tokens: list[int] = []
+1646:                    req.num_computed_tokens : req.num_computed_tokens + num_tokens
+1657:            num_computed_tokens.append(req.num_computed_tokens)
+1668:            num_computed_tokens=num_computed_tokens,
+1675:        num_computed_tokens: int,
+1687:        [num_computed_tokens, num_computed_tokens + num_new_tokens).
+1697:        Note that num_computed_tokens includes both locally cached
+1715:            num_computed_tokens + num_new_tokens + shift_computed_tokens
+1719:            start=num_computed_tokens,
+1733:            if self.is_encoder_decoder and num_computed_tokens > 0:
+1741:                # reflected in num_computed_tokens. Instead, start_pos reflects
+1745:                # decoder tokens (num_computed_tokens > 0), then we know we
+1767:                and num_computed_tokens < start_pos
+1768:                and (num_computed_tokens + num_new_tokens)
+1775:                    0, start_pos - (num_computed_tokens + shift_computed_tokens)
+1785:                if num_computed_tokens + shift_computed_tokens < start_pos:
+1789:                        num_computed_tokens + shift_computed_tokens
+1792:                    # Because of prefix caching, num_computed_tokens is greater
+1801:            start_idx_rel = max(0, num_computed_tokens - start_pos)
+1987:                # Rejections roll back num_computed_tokens (and, under async
+1992:                    if request.num_computed_tokens > 0:
+1993:                        request.num_computed_tokens -= num_rejected
+2044:                and request.num_computed_tokens >= request.num_prompt_tokens
+2293:    def _ec_transfer_pending(self, request: Request, num_computed_tokens: int) -> bool:
+2299:                request, num_computed_tokens
+2385:            if self.is_encoder_decoder and request.num_computed_tokens > 0:
+2392:                <= request.num_computed_tokens - request.num_output_placeholders
+2866:                0, request.num_computed_tokens - request.num_in_flight_tokens
+2873:            num_computed_tokens=request.num_computed_tokens,
+2906:            total_computed_tokens=request.num_computed_tokens,
+2907:            num_local_computed_tokens=request.num_computed_tokens,
+2930:            # Request had KV load failures; num_computed_tokens was already
+2932:            if request.num_computed_tokens:
+2934:                self.kv_cache_manager.cache_blocks(request, request.num_computed_tokens)
+2940:                        request.request_id, request.num_computed_tokens
+2953:            self.kv_cache_manager.cache_blocks(request, request.num_computed_tokens)
+2957:            if request.num_computed_tokens == request.num_tokens:
+2958:                request.num_computed_tokens = request.num_tokens - 1
+3038:        and adjusts their `num_computed_tokens` to the longest valid prefix.
+3083:            req_num_computed_tokens = (
+3084:                request.num_computed_tokens - num_scheduled_tokens.get(req_id, 0)
+3099:                    total_affected_tokens += req_num_computed_tokens
+3100:                    request.num_computed_tokens = 0
+3114:                req_num_computed_tokens + self.block_size - 1
+3135:                    # recomputation and updated its num_computed_tokens.
+3140:                request.num_computed_tokens = idx * self.block_size
+3142:                    req_num_computed_tokens - request.num_computed_tokens
+3158:                        request.num_computed_tokens - req_num_computed_tokens
+3160:                    request.num_computed_tokens = req_num_computed_tokens
+3177:                    request.num_computed_tokens = 0
+FILE vllm/v1/core/sched/spec_decode.py md5= lines=
+=== spec_decode (or its successor): num_computed_tokens seats
+grep: /opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/__pycache__/output.cpython-312.pyc: binary file matches
+grep: /opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/__pycache__/scheduler.cpython-312.pyc: binary file matches
+grep: /opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/__pycache__/async_scheduler.cpython-312.pyc: binary file matches
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/output.py:44:    num_computed_tokens: int
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/output.py:65:                request.num_computed_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/output.py:71:            num_computed_tokens=request.num_computed_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/output.py:98:            f"num_computed_tokens={self.num_computed_tokens},"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/output.py:123:            f"num_computed_tokens={self.num_computed_tokens},"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/output.py:144:    num_computed_tokens: list[int]
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/output.py:160:            f"num_computed_tokens={self.num_computed_tokens},"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/core/sched/output.py:194:            num_computed_tokens=[],
+FILE vllm/v1/core/single_type_kv_cache_manager.py md5=138e1421a5195ab5edb8643e76f32dc1 lines=2725
+=== single_type_kv_cache_manager: the mamba manager
+51:class SingleTypeKVCacheManager(ABC):
+53:    An abstract base class for a manager that handle the kv cache management
+63:    def has_positionally_stable_blocks(self) -> bool:
+72:    def __init__(
+78:        scheduler_block_size: int,
+90:            scheduler_block_size: The scheduling granularity (LCM of all group
+91:                block sizes); a multiple of this manager's ``block_size``.
+101:        self.scheduler_block_size = scheduler_block_size
+104:        self.cache_hit_alignment_tokens = scheduler_block_size
+106:        self.block_size = kv_cache_spec.block_size
+110:            self.block_size *= dcp_world_size
+162:    def _get_num_evictable_blocks(cls, blocks: Sequence[KVCacheBlock]):
+165:    def _has_partial_local_hit(
+174:            and num_local_computed_tokens % self.block_size != 0
+177:    def get_num_blocks_to_allocate(
+211:        num_required_blocks = cdiv(num_tokens, self.block_size)
+239:        num_skipped_blocks = num_skipped_tokens // self.block_size
+265:    def add_local_computed_blocks(
+294:        num_skipped_blocks = num_skipped_tokens // self.block_size
+320:            block_idx = num_local_computed_tokens // self.block_size
+324:    def allocate_external_computed_blocks(
+357:            0, cdiv(num_total_computed_tokens, self.block_size) - len(req_blocks)
+364:    def allocate_new_blocks(
+394:        num_required_blocks = cdiv(num_tokens, self.block_size)
+406:    def records_new_block_ids(self) -> bool:
+410:    def take_new_block_ids(self) -> list[int]:
+416:    def take_pending_cow_copies(
+424:    def take_pending_boundary_state_offloads(
+439:    def finalize_partial_tail_offload(
+442:        num_computed_tokens: int,
+448:    def _apply_cow(
+470:    def cache_blocks(
+487:                boundary; a positive multiple of ``scheduler_block_size`` keeps
+493:        num_full_blocks = num_tokens // self.block_size
+520:            block_size=self.block_size,
+528:    def reachable_block_mask(
+554:    def pop_blocks_for_free(self, request_id: str) -> list[KVCacheBlock]:
+573:    def free(self, request_id: str) -> None:
+584:    def get_num_common_prefix_blocks(self, running_request_id: str) -> int:
+601:    def find_longest_cache_hit(
+639:                be set to the block_size.
+654:    def _remove_blocks_in_range(
+681:    def remove_skipped_blocks(
+712:        num_skipped_blocks = num_skipped_tokens // self.block_size
+720:    def get_num_skipped_tokens(self, num_computed_tokens: int) -> int:
+725:            num_computed_tokens: The number of tokens that have been computed.
+733:    def new_step_starts(self) -> None:
+737:class FullAttentionManager(SingleTypeKVCacheManager):
+741:    def find_longest_cache_hit(
+759:        block_size = kv_cache_spec.block_size
+763:            block_size *= dcp_world_size
+766:            block_pool.hash_block_size,
+767:            block_size,
+772:        # Fine-grained mode (alignment_tokens == hash_block_size <
+773:        # block_size): resolve_block_hashes kept the raw hash-granularity
+776:            alignment_tokens < block_size and block_size % alignment_tokens == 0
+782:                block_hashes, alignment_tokens, block_size
+792:        for block_hash in itertools.islice(full_block_hashes, max_length // block_size):
+798:        hit_length = len(computed_blocks[0]) * block_size
+805:            scale_factor = block_size // alignment_tokens
+828:            hit_length -= min(alignment_tokens, block_size)
+831:        # block_size. Then trim blocks past the new tail.
+833:        num_blocks = cdiv(hit_length, block_size)
+838:    def cache_blocks(
+852:        hash_block_size = self.block_pool.hash_block_size
+853:        if self.block_size == hash_block_size:
+857:    def _cache_partial_tail_block(
+868:        hash_block_size = self.block_pool.hash_block_size
+869:        boundary_tokens = request.num_prompt_tokens // hash_block_size * hash_block_size
+872:        if boundary_tokens % self.block_size == 0:
+876:        block_idx = boundary_tokens // self.block_size
+884:            block_size=self.block_size,
+887:    def get_num_common_prefix_blocks(self, running_request_id: str) -> int:
+898:class RSWAManager(FullAttentionManager):
+907:    def __init__(self, kv_cache_spec: RSWASpec, **kwargs) -> None:
+911:    def remove_skipped_blocks(
+920:            [ceil(prefix_len / block_size) * block_size,
+933:        bs = self.block_size
+944:class SlidingWindowManager(SingleTypeKVCacheManager):
+945:    def __init__(self, kv_cache_spec: SlidingWindowSpec, **kwargs) -> None:
+954:    def _contiguous_blocks_for_hit(
+955:        cls, window_size: int, block_size: int, use_eagle: bool
+957:        blocks = cdiv(window_size - 1, block_size)
+967:    def find_longest_cache_hit(
+986:        # that view when the hybrid-cache alignment is smaller than block_size.
+989:            block_pool.hash_block_size,
+990:            kv_cache_spec.block_size,
+997:            kv_cache_spec.sliding_window, kv_cache_spec.block_size, drop_eagle_block
+1005:        max_num_blocks = max_length // kv_cache_spec.block_size
+1010:        block_size = kv_cache_spec.block_size
+1020:                if num_contiguous_blocks == 0 and block_size != alignment_tokens:
+1022:                    if (post_pop_blocks * block_size) % alignment_tokens != 0:
+1044:                block_size != alignment_tokens  # Faster for common case.
+1045:                and len(computed_blocks[0]) * block_size % alignment_tokens != 0
+1053:            # when block_size != alignment_tokens (hybrid models with
+1056:                block_size != alignment_tokens
+1057:                and len(computed_blocks[0]) * block_size % alignment_tokens != 0
+1061:        hit_length = len(computed_blocks[0]) * block_size
+1065:    def reachable_block_mask(
+1081:        block_size = kv_cache_spec.block_size * dcp_world_size
+1082:        if alignment_tokens % block_size != 0:
+1094:            block_size=block_size,
+1114:            per_segment = segment_tokens // block_size
+1140:                end = aligned // block_size + shift
+1146:    def get_num_skipped_tokens(self, num_computed_tokens: int) -> int:
+1154:        sliding_window=4, num_computed_tokens=7
+1173:            num_computed_tokens: The number of tokens that have been computed.
+1180:            num_computed_tokens - self.sliding_window + 1 - self.extra_retained_tokens,
+1183:    def get_num_common_prefix_blocks(self, running_request_id: str) -> int:
+1193:class CircularBufferManager(FullAttentionManager):
+1198:    def _claim_ring_block(self, request_id: str) -> list[KVCacheBlock]:
+1208:    def get_num_blocks_to_allocate(
+1220:    def allocate_new_blocks(
+1225:    def allocate_external_computed_blocks(
+1234:    def find_longest_cache_hit(
+1248:    def cache_blocks(
+1258:    def add_local_computed_blocks(
+1267:    def remove_skipped_blocks(
+1275:    def get_num_common_prefix_blocks(self, running_request_id: str) -> int:
+1278:    def get_num_skipped_tokens(self, num_computed_tokens: int) -> int:
+1282:class KpoolTailManager(CircularBufferManager):
+1286:class ChunkedLocalAttentionManager(SingleTypeKVCacheManager):
+1287:    def __init__(self, kv_cache_spec: ChunkedLocalAttentionSpec, **kwargs) -> None:
+1292:    def find_longest_cache_hit(
+1348:        assert kv_cache_spec.block_size == alignment_tokens, (
+1354:            block_pool.hash_block_size,
+1355:            kv_cache_spec.block_size,
+1359:        max_num_blocks = max_length // kv_cache_spec.block_size
+1373:            local_attention_start_idx // kv_cache_spec.block_size
+1388:        hit_length = len(computed_blocks[0]) * kv_cache_spec.block_size
+1391:    def get_num_skipped_tokens(self, num_computed_tokens: int) -> int:
+1399:        chunk size = 8, num_computed_tokens = 13
+1409:        chunk size = 8, num_computed_tokens = 8
+1418:        chunk size = 8, num_computed_tokens = 7
+1427:            num_computed_tokens: The number of tokens that have been computed.
+1433:            num_computed_tokens // self.attention_chunk_size
+1437:    def get_num_common_prefix_blocks(self, running_request_id: str) -> int:
+1444:class MambaManager(SingleTypeKVCacheManager):
+1448:    def has_positionally_stable_blocks(self) -> bool:
+1453:    def __init__(
+1458:        # recurrent state. Undo the DCP/PCP block_size scaling that the base
+1459:        # class applies for attention groups whose KV cache is partitioned.
+1460:        self.block_size = kv_cache_spec.block_size
+1487:    def find_longest_cache_hit(
+1506:            block_pool.hash_block_size,
+1507:            kv_cache_spec.block_size,
+1516:        block_size = kv_cache_spec.block_size
+1517:        if alignment_tokens < block_size and block_size % alignment_tokens == 0:
+1520:            hash_block_size = alignment_tokens
+1521:            scale_factor = block_size // hash_block_size
+1523:                max_length // hash_block_size, len(block_hashes)
+1526:                num_tokens = (fine_idx + 1) * hash_block_size
+1539:        max_num_blocks = max_length // block_size
+1545:                # When enable Mamba prefix caching, `block_size` will be aligned
+1549:                    block_size != alignment_tokens  # Faster for common case.
+1550:                    and (i + 1) * block_size % alignment_tokens != 0
+1556:                    #               * self.other_block_size
+1560:                hit_length = (i + 1) * block_size
+1566:    def reachable_block_mask(
+1594:        block_size = kv_cache_spec.block_size
+1600:        # ``(i + 1) * block_size``.
+1603:            per_segment = segment_tokens // block_size
+1619:            boundary_block = aligned // block_size - 1
+1625:    def _remove_blocks_in_range(
+1646:    def remove_skipped_blocks(
+1669:                < cdiv(processed_computed_tokens, self.block_size) - 1
+1676:    def get_num_common_prefix_blocks(self, running_request_id: str) -> int:
+1682:    def _needs_internal_checkpoint(
+1690:        checkpoint_idx = cdiv(query_end, self.block_size) - 2
+1698:                hash_block_size=self.block_pool.hash_block_size,
+1699:                mamba_block_size=self.block_size,
+1713:    def get_num_blocks_to_allocate(
+1738:                    self.kv_cache_spec.block_size * self.num_speculative_blocks
+1751:            # x * block_size tokens are scheduled, num_tokens is
+1752:            # x * block_size + num_lookahead_tokens and breaks the alignment.
+1760:                cdiv(num_tokens, self.block_size) + self.num_speculative_blocks
+1777:                self.block_pool.hash_block_size,
+1790:                    checkpoint_idx = cdiv(num_tokens, self.block_size) - 2
+1809:    def allocate_new_blocks(
+1817:                num_tokens += self.block_size * self.num_speculative_blocks
+1823:            # x * block_size tokens are scheduled, num_tokens is
+1824:            # x * block_size + num_lookahead_tokens and breaks the alignment.
+1832:                cdiv(num_tokens, self.block_size) + self.num_speculative_blocks
+1935:    def _relocate_speculative_block(
+1946:    def finalize_partial_tail_offload(
+1949:        num_computed_tokens: int,
+1958:        if num_in_flight_tokens != 0 or num_computed_tokens != boundary_tokens:
+1962:    def pop_blocks_for_free(self, request_id: str) -> list[KVCacheBlock]:
+1981:    def get_num_skipped_tokens(self, num_computed_tokens: int) -> int:
+1985:        num_computed_tokens - 1.
+1987:        return num_computed_tokens - 1
+1989:    def cache_blocks(
+2036:    def new_step_starts(self) -> None:
+2039:    def _cache_partial_tail_block(
+2045:        hash_block_size = self.block_pool.hash_block_size
+2071:                block_size=self.block_size,
+2074:        if self.block_size == hash_block_size:
+2076:        if num_tokens % self.block_size == 0:
+2078:        if num_tokens % hash_block_size != 0:
+2081:            request.num_prompt_tokens // hash_block_size
+2082:        ) * hash_block_size
+2087:                latest_prompt_hash_boundary - hash_block_size, 0
+2097:            and request.num_computed_tokens < num_tokens <= request.num_prompt_tokens
+2101:        block_idx = num_tokens // self.block_size
+2114:            block_size=self.block_size,
+2130:class CrossAttentionManager(SingleTypeKVCacheManager):
+2133:    def add_local_computed_blocks(
+2144:    def allocate_external_computed_blocks(
+2153:    def cache_blocks(
+2165:    def get_num_common_prefix_blocks(self, running_request_id: str) -> int:
+2171:    def find_longest_cache_hit(
+2195:class SinkFullAttentionManager(FullAttentionManager):
+2196:    def __init__(
+2202:        scheduler_block_size: int,
+2211:            scheduler_block_size=scheduler_block_size,
+2216:        assert sink_len is not None and sink_len > 0 and sink_len % self.block_size == 0
+2219:class HiSparseSourceManager(FullAttentionManager):
+2231:    def records_new_block_ids(self) -> bool:
+2234:    def take_new_block_ids(self) -> list[int]:
+2238:    def bind_host_pool(self, num_blocks: int) -> None:
+2244:            hash_block_size=device_pool.hash_block_size,
+2252:    def take_pending_cow_copies(self) -> list[tuple[KVCacheBlock, KVCacheBlock]]:
+2256:    def take_host_cow_copies(self) -> list[tuple[KVCacheBlock, KVCacheBlock]]:
+2262:    def get_num_blocks_to_allocate(
+2294:    def allocate_new_blocks(
+2298:        num_required = cdiv(num_tokens, self.block_size)
+2305:            fit_blocks * self.block_size,
+2306:            min(num_tokens_main_model, fit_blocks * self.block_size),
+2311:    def allocate_external_computed_blocks(
+2329:    def cache_blocks(
+2345:    def publish_blocks(
+2360:    def pop_blocks_for_free(self, request_id: str) -> list[KVCacheBlock]:
+2366:class _HiSparseAuxiliaryManager(SingleTypeKVCacheManager):
+2371:    def __init__(self, kv_cache_spec: KVCacheSpec, **kwargs) -> None:
+2377:    def cache_blocks(
+2387:    def get_num_common_prefix_blocks(self, running_request_id: str) -> int:
+2391:    def find_longest_cache_hit(
+2406:class HiSparseHotManager(_HiSparseAuxiliaryManager):
+2409:    def __init__(self, kv_cache_spec: HiSparseHotSpec, **kwargs) -> None:
+2414:    def require_hot(self, request_id: str) -> None:
+2417:    def has_hot(self, request_id: str) -> bool:
+2420:    def get_num_blocks_to_allocate(
+2442:    def get_num_required_blocks(self, request_id: str) -> int:
+2448:    def add_local_computed_blocks(
+2461:    def allocate_external_computed_blocks(
+2469:    def allocate_new_blocks(
+2484:    def pop_blocks_for_free(self, request_id: str) -> list[KVCacheBlock]:
+2489:class HiSparseResidentManager(_HiSparseAuxiliaryManager):
+2492:    def get_num_blocks_to_allocate(
+2507:            imported_pages = cdiv(total_computed_tokens, self.block_size)
+2511:                cdiv(num_tokens, self.block_size) - max(imported_pages, existing), 0
+2514:        host_pages = cdiv(num_local_computed_tokens, self.block_size)
+2515:        required = cdiv(num_tokens, self.block_size)
+2521:    def allocate_external_computed_blocks(
+2531:        tail_page = (num_tokens - 1) // self.block_size
+2537:    def add_local_computed_blocks(
+2547:        num_host_pages = cdiv(num_local_computed_tokens, self.block_size)
+2553:    def cache_blocks(
+2565:    def allocate_new_blocks(
+2570:        num_new_blocks = cdiv(num_tokens, self.block_size) - len(req_blocks)
+2577:    def pop_blocks_for_free(self, request_id: str) -> list[KVCacheBlock]:
+2582:    def adopt_resident_page(
+2592:    def get_resident_page(self, request_id: str, block_idx: int) -> KVCacheBlock | None:
+2600:def get_manager_for_kv_cache_spec(
+2622:    manager_class = KVCacheSpecRegistry.get_manager_class(kv_cache_spec, role)
+2623:    assert manager_class is not None, (
+2646:def register_all_kvcache_specs(vllm_config):
+=== the kit: fused precopy + token_bias semantics
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:12:    num_accepted_tokens[spec_sequence_masks_cpu]
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:96:    num_accepted_tokens=None,
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:110:            or num_accepted_tokens is None):
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:115:            num_accepted_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:129:            num_accepted_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:146:            num_accepted_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:155:            num_accepted_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:166:            num_accepted_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:184:            num_accepted_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:196:    num_accepted = num_accepted_tokens[:num_spec_decodes]
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:232:    self.num_accepted_tokens[:num_spec_decodes].copy_(num_accepted, non_blocking=True)
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:233:    num_accepted_tokens = self.num_accepted_tokens[:batch_size]
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:234:    num_accepted_tokens[num_spec_decodes:].fill_(1)
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/gdn_metadata_fastpath.py:258:        num_accepted_tokens=num_accepted_tokens,
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_hybrid_snap_glue.py:224:                        f"nacc={int(self.num_accepted_tokens_gpu[_slot].item())} "
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:273:        fused.token_bias.np[:num_reqs] = 0
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:325:            accept_token_bias = int(input_batch.num_accepted_tokens_cpu[i]) - 1
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:327:                assert accept_token_bias >= 0
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:329:                fused.token_bias.np[i] = accept_token_bias
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:338:                    accept_token_bias,
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:342:            input_batch.num_accepted_tokens_cpu[i] = 1
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:366:        fused.token_bias.copy_to_gpu(num_reqs)
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:371:            token_bias_gpu=fused.token_bias.gpu,
+=== the adapter: the stash + row-loop head (the sweep inputs)
+L1+4133		        if self.mamba_engine is not None and self._mamba_kvcaches:
+L2+4133		            from vllm.v1.worker.mamba_utils import _LMC_BOUNDARY_REGISTRY
+L3+4133		
+L4+4133		            # llm-scaler v139: token-id stash for the finish/lag flush
+L5+4133		            # below. A request's final wfs row can be dropped by the
+L6+4133		            # async-overlap empty-row class (P84/v60c) or its deepest
+L7+4133		            # boundary can materialize one step AFTER its last wfs, so at
+L8+4133		            # flush time the registry entry is the only witness and the
+L9+4133		            # token_ids must come from here. Keeps the LAST cumulative span
+L10+4133		            # seen per request; FIFO-bounded.
+L11+4133		            _stash = getattr(self, "_lmc_token_stash", None)
+L12+4133		            if _stash is None:
+L13+4133		                _stash = self._lmc_token_stash = {}
+L14+4133		            for _r in connector_metadata.requests:
+L15+4133		                _tok = getattr(_r, "token_ids", None)
+L16+4133		                # arc p43a fork delta (2026-10-29): monotonic — keep the
+L17+4133		                # LONGEST cumulative span. A later short row (decode rows
+L18+4133		                # can carry only their new tokens) would clobber the only
+L19+4133		                # token witness for the re-serve sweep below.
+L20+4133		                if _tok and len(_tok) > len(_stash.get(_r.req_id, ())):
+L21+4133		                    _stash[_r.req_id] = list(_tok)
+L22+4133		            while len(_stash) > 64:
+L23+4133		                _stash.pop(next(iter(_stash)))
+L24+4133		            # arc p43a fork delta (2026-10-29): per-request deepest-served
+L25+4133		            # ledger for the re-serve sweep below.
+L26+4133		            _served = getattr(self, "_lmc_mamba_served", None)
+L27+4133		            if _served is None:
+L28+4133		                _served = self._lmc_mamba_served = {}
+L29+4133		            # arc p43b fork delta (2026-10-29): boot-scoped content-key memo.
+L30+4133		            # Measured law (r43c clean boot, first-traffic WARM5): every warm
+L31+4133		            # re-hit carries a FRESH req_id -> served=0 -> the row loop/sweep
+L32+4133		            # re-store the SAME content m-keys the cold already banked (83-94
+L33+4133		            # ms blocked inside each warm's wfs; store#3-8 in the leg log —
+L34+4133		            # the difference between warm[0] 788 and warm[1-4] 873 flat).
+L35+4133		            # m-keys are content-addressed (hash of tokens[0:B]), so a key
+L36+4133		            # already banked this boot needs no re-store. Staleness: if the
+L37+4133		            # pool evicts the page the memo still claims banked, later
+L38+4133		            # re-hits of that content recompute (graceful) until the FIFO
+L39+4133		            # ages the entry out — no pressure at the 100 GiB pool vs the
+L40+4133		            # battery's 24x8k working set (r30/r32 churn cells: no eviction).
+L41+4133		            _banked = getattr(self, "_lmc_mkey_banked", None)
+L42+4133		            if _banked is None:
+L43+4133		                _banked = self._lmc_mkey_banked = {}
+L44+4133		
+L45+4133		            for request in connector_metadata.requests:
+L46+4133		                save_spec = request.save_spec
+L47+4133		                if (
+L48+4133		                    save_spec is None or not save_spec.can_save
+L49+4133		                ) and self.kv_role != "kv_producer":
+L50+4133		                    continue
+L51+4133		                assert save_spec is not None
+L52+4133		
+L53+4133		                token_ids = request.token_ids
+L54+4133		                m_skip = save_spec.skip_leading_tokens
+L55+4133		                if self.kv_role == "kv_producer":
+L56+4133		                    assert request.disagg_spec is not None
+L57+4133		                    m_skip = min(
+L58+4133		                        m_skip, request.disagg_spec.num_transferred_tokens
+L59+4133		                    )
+L60+4133		                # chunk_size == mamba tokens_per_page, so chunk alignment IS
+L61+4133		                # page alignment here
+L62+4133		                m_skip = (
+L63+4133		                    m_skip // self._lmcache_chunk_size * self._lmcache_chunk_size
+L64+4133		                )
+L65+4133		
+L66+4133		                if not request.is_last_prefill:
+L67+4133		                    token_ids = token_ids[
+L68+4133		                        : len(token_ids)
+L69+4133		                        // self._lmcache_chunk_size
+L70+4133		                        * self._lmcache_chunk_size
+L71+4133		                    ]
+L72+4133		
+L73+4133		                boundaries = _LMC_BOUNDARY_REGISTRY.pop(request.req_id, None)
+L74+4133		                if os.environ.get("ARC_SNAP_PROBE"):
+L75+4133		                    print(
+L76+4133		                        "[r31probe mrow req=%s tok=%d last_pf=%s bnd=%s]" % (
+L77+4133		                            request.req_id,
+L78+4133		                            len(token_ids),
+L79+4133		                            getattr(request, "is_last_prefill", "?"),
+L80+4133		                            [b for b, _ in (boundaries or [])],
+L81+4133		                        ),
+L82+4133		                        flush=True,

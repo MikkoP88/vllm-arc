@@ -1,0 +1,411 @@
+FILE vllm/v1/worker/kv_connector_model_runner_mixin.py md5=a6c22e732f77a9d302e8d9a81a1a4aa1 lines=110
+=== vllm/v1/worker/kv_connector_model_runner_mixin.py (whole file)
+     1	# SPDX-License-Identifier: Apache-2.0
+     2	# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+     3	"""
+     4	Define KV connector functionality mixin for model runners.
+     5	"""
+     6	
+     7	from collections.abc import Generator
+     8	from contextlib import AbstractContextManager, contextmanager, nullcontext
+     9	from typing import TYPE_CHECKING
+    10	
+    11	from vllm.config import VllmConfig
+    12	from vllm.distributed.kv_transfer import get_kv_transfer_group, has_kv_transfer_group
+    13	from vllm.distributed.kv_transfer.kv_connector.base import KVConnectorBase
+    14	from vllm.forward_context import get_forward_context, set_forward_context
+    15	from vllm.v1.outputs import (
+    16	    KVConnectorOutput,
+    17	    ModelRunnerOutput,
+    18	)
+    19	
+    20	if TYPE_CHECKING:
+    21	    from vllm.v1.core.sched.output import SchedulerOutput
+    22	
+    23	
+    24	# Defined as a kv connector functionality mixin for ModelRunner (GPU, TPU)
+    25	class KVConnectorModelRunnerMixin:
+    26	    @staticmethod
+    27	    def kv_connector_no_forward(
+    28	        scheduler_output: "SchedulerOutput", vllm_config: VllmConfig
+    29	    ) -> ModelRunnerOutput:
+    30	        # KV send/recv even if no work to do.
+    31	        with (
+    32	            set_forward_context(None, vllm_config),
+    33	            KVConnectorModelRunnerMixin._get_kv_connector_output(
+    34	                scheduler_output, wait_for_save=False
+    35	            ) as kv_connector_output,
+    36	        ):
+    37	            pass
+    38	
+    39	        return ModelRunnerOutput.with_kv_conn_output_only(kv_connector_output)
+    40	
+    41	    @staticmethod
+    42	    def maybe_get_kv_connector_output(
+    43	        scheduler_output: "SchedulerOutput",
+    44	        defer_finalize: bool = False,
+    45	    ) -> AbstractContextManager[KVConnectorOutput | None]:
+    46	        return (
+    47	            KVConnectorModelRunnerMixin._get_kv_connector_output(
+    48	                scheduler_output, defer_finalize=defer_finalize
+    49	            )
+    50	            if has_kv_transfer_group()
+    51	            else nullcontext()
+    52	        )
+    53	
+    54	    @staticmethod
+    55	    def finalize_kv_connector() -> None:
+    56	        """Finalize the KV connector: wait_for_save and clear metadata.
+    57	
+    58	        Call after draft model forward when defer_finalize=True was used.
+    59	        """
+    60	        if has_kv_transfer_group():
+    61	            kv_connector = get_kv_transfer_group()
+    62	            kv_connector.wait_for_save()
+    63	            kv_connector.clear_connector_metadata()
+    64	
+    65	    # This context manager must be used within an active forward context.
+    66	    # It encapsulates the entire KV connector lifecycle within execute_model
+    67	    @staticmethod
+    68	    @contextmanager
+    69	    def _get_kv_connector_output(
+    70	        scheduler_output: "SchedulerOutput",
+    71	        wait_for_save: bool = True,
+    72	        defer_finalize: bool = False,
+    73	    ) -> Generator[KVConnectorOutput, None, None]:
+    74	        output = KVConnectorOutput()
+    75	
+    76	        # Update KVConnector with the KVConnector metadata forward().
+    77	        kv_connector = get_kv_transfer_group()
+    78	        assert isinstance(kv_connector, KVConnectorBase)
+    79	        assert scheduler_output.kv_connector_metadata is not None
+    80	        kv_connector.bind_connector_metadata(scheduler_output.kv_connector_metadata)
+    81	
+    82	        # Start this step's KV loads, ordered after any in-flight KV block
+    83	        # zeroing. Sync loads feed this step's forward so must precede it;
+    84	        # otherwise start (async) loads after the forward launch, keeping
+    85	        # their host-side submission cost off the critical path.
+    86	        start_after_forward = not scheduler_output.has_sync_kv_loads
+    87	        if not start_after_forward:
+    88	            kv_connector.start_load_kv(get_forward_context())
+    89	        try:
+    90	            yield output
+    91	        finally:
+    92	            if start_after_forward:
+    93	                kv_connector.start_load_kv(get_forward_context())
+    94	            if wait_for_save and not defer_finalize:
+    95	                kv_connector.wait_for_save()
+    96	
+    97	            transfer_results = kv_connector.get_transfer_results(
+    98	                scheduler_output.finished_req_ids
+    99	            )
+   100	            output.finished_sending = transfer_results.finished_sending
+   101	            output.finished_recving = transfer_results.finished_recving
+   102	            output.failed_recving = transfer_results.failed_recving
+   103	            output.invalid_block_ids = kv_connector.get_block_ids_with_load_errors()
+   104	
+   105	            output.kv_connector_stats = kv_connector.get_kv_connector_stats()
+   106	            output.kv_cache_events = kv_connector.get_kv_connector_kv_cache_events()
+   107	            output.kv_connector_worker_meta = kv_connector.build_connector_worker_meta()
+   108	
+   109	            if not defer_finalize:
+   110	                kv_connector.clear_connector_metadata()
+FILE vllm/v1/worker/gpu/kv_connector.py md5=4fb89f9c41664154e06890beb6285305 lines=151
+=== vllm/v1/worker/gpu/kv_connector.py (whole file)
+     1	# SPDX-License-Identifier: Apache-2.0
+     2	# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+     3	from typing import TYPE_CHECKING, Any
+     4	
+     5	import torch
+     6	
+     7	from vllm.config import VllmConfig
+     8	from vllm.distributed.kv_transfer import (
+     9	    get_kv_transfer_group,
+    10	    has_kv_transfer_group,
+    11	    kv_transfer_state,
+    12	)
+    13	from vllm.distributed.kv_transfer.kv_connector.utils import copy_kv_blocks
+    14	from vllm.forward_context import (
+    15	    get_forward_context,
+    16	    is_forward_context_available,
+    17	    set_forward_context,
+    18	)
+    19	from vllm.v1.outputs import (
+    20	    EMPTY_MODEL_RUNNER_OUTPUT,
+    21	    KVConnectorOutput,
+    22	    ModelRunnerOutput,
+    23	)
+    24	
+    25	if TYPE_CHECKING:
+    26	    from vllm.v1.core.sched.output import SchedulerOutput
+    27	
+    28	
+    29	class KVConnector:
+    30	    """KVConnector interface used by GPUModelRunner."""
+    31	
+    32	    def pre_forward(self, scheduler_output: "SchedulerOutput", **kwargs: Any) -> None:
+    33	        pass
+    34	
+    35	    def finish_forward(self) -> None:
+    36	        pass
+    37	
+    38	    def post_forward(
+    39	        self, finished_req_ids: set[str], wait_for_save: bool = True
+    40	    ) -> KVConnectorOutput | None:
+    41	        return None
+    42	
+    43	    def no_forward(self, scheduler_output: "SchedulerOutput") -> ModelRunnerOutput:
+    44	        return EMPTY_MODEL_RUNNER_OUTPUT
+    45	
+    46	    def set_disabled(self, disabled: bool) -> None:
+    47	        pass
+    48	
+    49	    def reset_capture_state(self) -> None:
+    50	        pass
+    51	
+    52	
+    53	class ActiveKVConnector(KVConnector):
+    54	    def __init__(
+    55	        self, vllm_config: VllmConfig, kv_caches_dict: dict[str, torch.Tensor]
+    56	    ):
+    57	        self.vllm_config = vllm_config
+    58	        self.kv_connector = get_kv_transfer_group()
+    59	        # Register kv caches with KV Connector if applicable.
+    60	        self.kv_connector.register_kv_caches(kv_caches_dict)
+    61	        self.kv_connector.set_host_xfer_buffer_ops(copy_kv_blocks)
+    62	
+    63	        self._pending_load_kwargs: dict[str, Any] | None = None
+    64	        self._disabled = False
+    65	
+    66	    def pre_forward(self, scheduler_output: "SchedulerOutput", **kwargs: Any) -> None:
+    67	        if self._disabled:
+    68	            return
+    69	
+    70	        kv_connector_metadata = scheduler_output.kv_connector_metadata
+    71	        assert kv_connector_metadata is not None
+    72	        self.kv_connector.handle_preemptions(kv_connector_metadata)
+    73	        self.kv_connector.bind_connector_metadata(kv_connector_metadata)
+    74	        self._pending_load_kwargs = kwargs
+    75	
+    76	        if scheduler_output.has_sync_kv_loads:
+    77	            # Sync loads need to run before this step's forward.
+    78	            self._start_load_kv()
+    79	        # Otherwise start the async load after forward to keep submission
+    80	        # off the critical path.
+    81	
+    82	    def _start_load_kv(self) -> None:
+    83	        load_kwargs = self._pending_load_kwargs
+    84	        assert load_kwargs is not None
+    85	        self._pending_load_kwargs = None
+    86	        # TODO: sort out KV Connectors' use of forward_context
+    87	        if is_forward_context_available():
+    88	            self.kv_connector.start_load_kv(get_forward_context(), **load_kwargs)
+    89	        else:
+    90	            with set_forward_context(None, self.vllm_config):
+    91	                self.kv_connector.start_load_kv(get_forward_context(), **load_kwargs)
+    92	
+    93	    def finish_forward(self) -> None:
+    94	        if not self._disabled:
+    95	            self.kv_connector.finish_forward()
+    96	
+    97	    def reset_capture_state(self) -> None:
+    98	        self.kv_connector.reset_capture_state()
+    99	
+   100	    def post_forward(
+   101	        self, finished_req_ids: set[str], wait_for_save: bool = True
+   102	    ) -> KVConnectorOutput | None:
+   103	        if self._disabled:
+   104	            return None
+   105	
+   106	        if self._pending_load_kwargs is not None:
+   107	            self._start_load_kv()
+   108	
+   109	        output = KVConnectorOutput()
+   110	        if wait_for_save:
+   111	            self.kv_connector.wait_for_save()
+   112	        transfer_results = self.kv_connector.get_transfer_results(finished_req_ids)
+   113	        output.finished_sending = transfer_results.finished_sending or None
+   114	        output.finished_recving = transfer_results.finished_recving or None
+   115	        output.failed_recving = transfer_results.failed_recving
+   116	        output.invalid_block_ids = self.kv_connector.get_block_ids_with_load_errors()
+   117	        output.kv_connector_stats = self.kv_connector.get_kv_connector_stats()
+   118	        output.kv_cache_events = self.kv_connector.get_kv_connector_kv_cache_events()
+   119	        output.kv_connector_worker_meta = (
+   120	            self.kv_connector.build_connector_worker_meta()
+   121	        )
+   122	        self.kv_connector.clear_connector_metadata()
+   123	        return output
+   124	
+   125	    def no_forward(self, scheduler_output: "SchedulerOutput") -> ModelRunnerOutput:
+   126	        if self._disabled:
+   127	            return EMPTY_MODEL_RUNNER_OUTPUT
+   128	
+   129	        self.pre_forward(scheduler_output)
+   130	        self.finish_forward()
+   131	        finished_req_ids = scheduler_output.finished_req_ids
+   132	        kv_connector_output = self.post_forward(finished_req_ids, wait_for_save=False)
+   133	        return ModelRunnerOutput.with_kv_conn_output_only(kv_connector_output)
+   134	
+   135	    def set_disabled(self, disabled: bool) -> None:
+   136	        # Ensure that layer-wise connector hooks aren't called when disabled.
+   137	        kv_transfer_state._KV_CONNECTOR_AGENT = None if disabled else self.kv_connector
+   138	        self._disabled = disabled
+   139	
+   140	
+   141	NO_OP_KV_CONNECTOR = KVConnector()
+   142	
+   143	
+   144	def get_kv_connector(
+   145	    vllm_config: VllmConfig, kv_caches_dict: dict[str, torch.Tensor]
+   146	) -> KVConnector:
+   147	    if not has_kv_transfer_group():
+   148	        # No-op connector.
+   149	        return NO_OP_KV_CONNECTOR
+   150	
+   151	    return ActiveKVConnector(vllm_config, kv_caches_dict)
+FILE vllm/v1/worker/gpu_model_runner.py md5=c89020c9e0aca4bdde62e892319e75d4 lines=7664
+=== gpu_model_runner: every connector seat
+44:from vllm.distributed.kv_transfer import get_kv_transfer_group, has_kv_transfer_group
+4216:            kv_connector_metadata = scheduler_output.kv_connector_metadata
+4217:            assert kv_connector_metadata is not None
+4218:            get_kv_transfer_group().handle_preemptions(kv_connector_metadata)
+4436:        # (wait_for_save + clear metadata) until after draft model runs.
+4458:            self.maybe_get_kv_connector_output(
+4767:        # Finalize KV connector (wait_for_save + clear metadata) after
+7473:            kv_transfer_group = get_kv_transfer_group()
+=== vllm/v1/worker/gpu_model_runner.py [4205,4225]
+L1+4204		            num_scheduled_tokens_copy = scheduler_output.num_scheduled_tokens.copy()
+L2+4204		            spec_decode_tokens_copy = (
+L3+4204		                scheduler_output.scheduled_spec_decode_tokens.copy()
+L4+4204		            )
+L5+4204		            scheduler_output = replace(
+L6+4204		                scheduler_output,
+L7+4204		                num_scheduled_tokens=num_scheduled_tokens_copy,
+L8+4204		                scheduled_spec_decode_tokens=spec_decode_tokens_copy,
+L9+4204		            )
+L10+4204		
+L11+4204		        if has_kv_transfer_group():
+L12+4204		            kv_connector_metadata = scheduler_output.kv_connector_metadata
+L13+4204		            assert kv_connector_metadata is not None
+L14+4204		            get_kv_transfer_group().handle_preemptions(kv_connector_metadata)
+L15+4204		
+L16+4204		        num_scheduled_tokens = scheduler_output.total_num_scheduled_tokens
+L17+4204		        with (
+L18+4204		            record_function_or_nullcontext("gpu_model_runner: preprocess"),
+L19+4204		            self.synchronize_input_prep(),
+L20+4204		        ):
+L21+4204		            # Update persistent batch states.
+=== vllm/v1/worker/gpu_model_runner.py [4425,4475]
+L1+4424		
+L2+4424		        # Encoder-decoder models can only compile the pure decode steps where no
+L3+4424		        # encoder inputs are present. Use eager for the first pass.
+L4+4424		        num_encoder_reqs = len(scheduler_output.scheduled_encoder_inputs)
+L5+4424		        has_encoder_input = (
+L6+4424		            self.model_config.is_encoder_decoder and num_encoder_reqs > 0
+L7+4424		        )
+L8+4424		
+L9+4424		        # Run the model.
+L10+4424		        # Use persistent buffers for CUDA graphs.
+L11+4424		        # When spec decode is enabled, defer connector finalization
+L12+4424		        # (wait_for_save + clear metadata) until after draft model runs.
+L13+4424		        defer_kv_connector_finalize = self.speculative_config is not None
+L14+4424		        # Update the EPLB meta.
+L15+4424		        if self.eplb_state is not None:
+L16+4424		            self.eplb_state.prepare_forward(
+L17+4424		                self.model_config,
+L18+4424		                num_tokens_unpadded,
+L19+4424		                ubatch_slices_padded,
+L20+4424		            )
+L21+4424		        with (
+L22+4424		            set_forward_context(
+L23+4424		                attn_metadata,
+L24+4424		                self.vllm_config,
+L25+4424		                num_tokens=num_tokens_padded,
+L26+4424		                num_tokens_across_dp=num_tokens_across_dp,
+L27+4424		                cudagraph_runtime_mode=cudagraph_mode,
+L28+4424		                batch_descriptor=batch_desc,
+L29+4424		                ubatch_slices=ubatch_slices_padded,
+L30+4424		                slot_mapping=slot_mappings,
+L31+4424		                skip_compiled=has_encoder_input,
+L32+4424		            ),
+L33+4424		            record_function_or_nullcontext("gpu_model_runner: forward"),
+L34+4424		            self.maybe_get_kv_connector_output(
+L35+4424		                scheduler_output,
+L36+4424		                defer_finalize=defer_kv_connector_finalize,
+L37+4424		            ) as kv_connector_output,
+L38+4424		        ):
+L39+4424		            model_output = self._model_forward(
+L40+4424		                input_ids=input_ids,
+L41+4424		                positions=positions,
+L42+4424		                intermediate_tensors=intermediate_tensors,
+L43+4424		                inputs_embeds=inputs_embeds,
+L44+4424		                **model_kwargs,
+L45+4424		            )
+L46+4424		
+L47+4424		        with record_function_or_nullcontext("gpu_model_runner: postprocess"):
+L48+4424		            if self.use_aux_hidden_state_outputs:
+L49+4424		                # True when EAGLE 3 is used.
+L50+4424		                hidden_states, aux_hidden_states = model_output
+L51+4424		            else:
+=== vllm/v1/worker/gpu_model_runner.py [4760,4800]
+L1+4759		                    | DFlashProposer
+L2+4759		                    | DraftModelProposer
+L3+4759		                    | ExtractHiddenStatesProposer
+L4+4759		                    | Gemma4Proposer,
+L5+4759		                )
+L6+4759		                self.drafter.dummy_run(num_tokens=1)
+L7+4759		
+L8+4759		        # Finalize KV connector (wait_for_save + clear metadata) after
+L9+4759		        # draft model runs. Deferred from target model forward to allow
+L10+4759		        # draft model to also save its KV cache.
+L11+4759		        if spec_config is not None:
+L12+4759		            self.finalize_kv_connector()
+L13+4759		
+L14+4759		        with record_function_or_nullcontext("gpu_model_runner: eplb"):
+L15+4759		            self.eplb_step()
+L16+4759		
+L17+4759		        # self.kv_connector_output may be modified during drafting
+L18+4759		        kv_connector_output = self.kv_connector_output
+L19+4759		        self.kv_connector_output = None
+L20+4759		
+L21+4759		        with record_function_or_nullcontext("gpu_model_runner: ModelRunnerOutput"):
+L22+4759		            output = ModelRunnerOutput(
+L23+4759		                req_ids=req_ids_output_copy,
+L24+4759		                req_id_to_index=req_id_to_index_output_copy,
+L25+4759		                sampled_token_ids=valid_sampled_token_ids,
+L26+4759		                logprobs=logprobs_lists,
+L27+4759		                prompt_logprobs_dict=prompt_logprobs_dict,
+L28+4759		                kv_connector_output=kv_connector_output,
+L29+4759		                ec_connector_output=ec_connector_output
+L30+4759		                if self.supports_mm_inputs
+L31+4759		                else None,
+L32+4759		                num_nans_in_logits=num_nans_in_logits,
+L33+4759		                cudagraph_stats=cudagraph_stats,
+L34+4759		                routed_experts=None,
+L35+4759		            )
+L36+4759		
+L37+4759		        if not self.use_async_scheduling:
+L38+4759		            if self.routed_experts_initialized:
+L39+4759		                # Sync path: D2H was issued in ``_bookkeeping_sync`` and
+L40+4759		                # synchronized by ``_to_list``'s event.synchronize(), so
+L41+4759		                # the pinned buffers are ready to be wrapped as numpy.
+=== the kit adapter: its connector classes
+104:class LoadSpec:
+114:class SaveSpec:
+122:class DisaggSpec:
+154:class RequestTracker:
+289:class ReqMeta:
+1047:class MambaPageConnector(GPUConnectorInterface):
+1330:class QSAIdxPageConnector(GPUConnectorInterface):
+1729:class LMCacheConnectorMetadata(KVConnectorMetadata):
+1748:class LMCacheConnectorV1Impl:
+=== the scheduler-side wrapper
+FILE vllm/v1/core/sched/scheduler.py md5=849cc72e032b672f310e32cfc42eaef8 lines=3250
+     1	            self._update_after_schedule(scheduler_output)
+     2	        return scheduler_output
+     3	
+     4	    def _build_kv_connector_meta(
+     5	        self, connector: KVConnectorBase_V1, scheduler_output: SchedulerOutput
+     6	    ) -> KVConnectorMetadata:
+     7	        return connector.build_connector_meta(scheduler_output)
+     8	

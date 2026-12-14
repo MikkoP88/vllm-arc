@@ -1,0 +1,148 @@
+=== vllm/logging_utils/__init__.py (full) + vllm/logger.py format/config lines
+     1	# SPDX-License-Identifier: Apache-2.0
+     2	# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+     3	
+     4	from vllm.logging_utils.access_log_filter import (
+     5	    UvicornAccessLogFilter,
+     6	    create_uvicorn_log_config,
+     7	)
+     8	from vllm.logging_utils.formatter import ColoredFormatter, NewLineFormatter
+     9	from vllm.logging_utils.lazy import lazy
+    10	from vllm.logging_utils.log_time import logtime
+    11	from vllm.logging_utils.torch_tensor import tensors_str_no_data
+    12	
+    13	__all__ = [
+    14	    "NewLineFormatter",
+    15	    "ColoredFormatter",
+    16	    "UvicornAccessLogFilter",
+    17	    "create_uvicorn_log_config",
+    18	    "lazy",
+    19	    "logtime",
+    20	    "tensors_str_no_data",
+    21	]
+     1	from vllm.logging_utils import ColoredFormatter, NewLineFormatter
+     2	
+     3	_FORMAT = (
+     4	    f"{envs.VLLM_LOGGING_PREFIX}%(levelname)s %(asctime)s "
+     5	    "[%(fileinfo)s:%(lineno)d] %(message)s"
+     6	)
+     7	_DATE_FORMAT = "%m-%d %H:%M:%S"
+     8	
+     9	
+    10	def _use_color() -> bool:
+    11	    if envs.NO_COLOR or envs.VLLM_LOGGING_COLOR == "0":
+    12	        return False
+    13	    if envs.VLLM_LOGGING_COLOR == "1":
+    14	        return True
+    15	    if envs.VLLM_LOGGING_STREAM == "ext://sys.stdout":  # stdout
+    16	        return hasattr(sys.stdout, "isatty") and sys.stdout.isatty()
+    17	    elif envs.VLLM_LOGGING_STREAM == "ext://sys.stderr":  # stderr
+    18	        return hasattr(sys.stderr, "isatty") and sys.stderr.isatty()
+    19	    return False
+    20	
+    21	
+    22	DEFAULT_LOGGING_CONFIG: dict[str, dict[str, Any] | Any] = {
+    23	    "formatters": {
+    24	        "vllm": {
+    25	            "class": "vllm.logging_utils.NewLineFormatter",
+    26	            "datefmt": _DATE_FORMAT,
+    27	            "format": _FORMAT,
+    28	        },
+    29	        "vllm_color": {
+    30	            "class": "vllm.logging_utils.ColoredFormatter",
+    31	            "datefmt": _DATE_FORMAT,
+    32	            "format": _FORMAT,
+    33	        },
+    34	    },
+    35	    "handlers": {
+    36	        "vllm": {
+    37	            "class": "logging.StreamHandler",
+    38	            # Choose formatter based on color setting.
+    39	            "formatter": "vllm_color" if _use_color() else "vllm",
+    40	            "level": envs.VLLM_LOGGING_LEVEL,
+    41	            "stream": envs.VLLM_LOGGING_STREAM,
+=== the pid= construction sites (vllm, vllm_gaudi, lmcache)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:60:    decorate_logs,
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:62:    set_process_title,
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:284:            f"({self.parallel_config.nnodes_within_dp}). "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:667:        self.setup_proc_title_and_log_prefix(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:674:        self.setup_proc_title_and_log_prefix(
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:1062:    def setup_proc_title_and_log_prefix(enable_ep: bool) -> None:
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:1066:            set_process_title(name="Worker")
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:1067:            decorate_logs("Worker")
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:1094:        set_process_title(name=process_name)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py:1095:        decorate_logs(process_name)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/coordinator.py:15:from vllm.utils.system_utils import get_mp_context, set_process_title
+/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/coordinator.py:153:        set_process_title("DPCoordinator")
+/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py:46:from vllm.utils.system_utils import decorate_logs, set_process_title
+/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py:1301:            set_process_title(process_title)
+/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py:1303:            decorate_logs()
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/encoder_cudagraph.py:118:                    f"({self.max_batch_size}) must be <= smallest token "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/xpu_worker.py:69:                            f"({visible_device_count})."
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/xpu_worker.py:124:                f"({visible_device_count})."
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/utils.py:546:            f"({format_gib(init_snapshot.free_memory)}/"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/utils.py:549:            f"({cache_config.gpu_memory_utilization}, "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py:611:                        f"({len(assigned_physical_gpu_ids)})"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py:1074:                f"({format_gib(self.init_snapshot.free_memory)}/"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py:1077:                f"({self.cache_config.gpu_memory_utilization}, "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py:1086:                f"({format_gib(kv_cache_memory_bytes_to_requested_limit)} GiB) to fit "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py:1089:                f"({format_gib(kv_cache_memory_bytes_to_gpu_limit)} GiB) to fully "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/cpu_worker.py:87:                f"({format_gib(available_memory)}/"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/cpu_worker.py:90:                f"({vllm_config.cache_config.gpu_memory_utilization}, "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/cpu_worker.py:232:                    f"({format_gib(available_memory)}/"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/cpu_worker.py:235:                    f"({format_gib(explicit_kv_cache_size)} GiB). "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/cpu_worker.py:254:                    f"({format_gib(available_memory)}/"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/cpu_worker.py:257:                    f"({format_gib(requested_memory_for_kv)}/"
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/pool/pooling_runner.py:201:                f"({task=}) with {num_reqs} dummy requests. Please try "
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py:6426:                    f"({task=}) with {num_reqs} dummy requests. Please try "
+/opt/venv/lib/python3.12/site-packages/vllm/utils/sparse_utils.py:66:                f"({dense_bytes / MiB_bytes:.0f} MiB) once densified, "
+/opt/venv/lib/python3.12/site-packages/vllm/utils/system_utils.py:184:def set_process_title(
+/opt/venv/lib/python3.12/site-packages/vllm/utils/system_utils.py:191:        import setproctitle
+/opt/venv/lib/python3.12/site-packages/vllm/utils/system_utils.py:198:    setproctitle.setproctitle(f"{prefix}::{name}")
+/opt/venv/lib/python3.12/site-packages/vllm/utils/system_utils.py:209:        prefix = f"({worker_name} pid={pid}) "
+/opt/venv/lib/python3.12/site-packages/vllm/utils/system_utils.py:211:        prefix = f"{CYAN}({worker_name} pid={pid}){RESET} "
+/opt/venv/lib/python3.12/site-packages/vllm/utils/system_utils.py:237:def decorate_logs(
+/opt/venv/lib/python3.12/site-packages/vllm/utils/tensor_schema.py:44:        return f"({', '.join(dim_strs)})"
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/scale_out/derender/serving.py:94:                            f"({len(choice.logprobs.content)}) in "
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/scale_out/derender/serving.py:106:                                f"({len(entry.top_logprobs)}) in "
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/scale_out/token_in_token_out/serving.py:135:                f"({max_num_seqs}), got {sampling_params.n}."
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/cli/openai.py:77:        f"({completion_tokens} tokens in {total_time:.2f}s)"
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py:22:from vllm.utils.system_utils import decorate_logs
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py:166:    decorate_logs("APIServer", skip_if_decorated=True)
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/dp_supervisor.py:28:    decorate_logs,
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/dp_supervisor.py:30:    set_process_title,
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/dp_supervisor.py:262:    set_process_title(name)
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/dp_supervisor.py:263:    decorate_logs(name)
+/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/dp_supervisor.py:290:        decorate_logs("DPSupervisor")
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_hybrid_snap_glue.py:413:                f"[p41c] wrap live (pid={os.getpid()} bs={bs} "
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_hybrid_snap_glue.py:421:    print(f"[p41c] mamba_hybrid snap glue installed (pid={os.getpid()})", flush=True)
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:1076:            f"({chunk_size} != {tokens_per_page}); recurrent state is only "
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:1365:            f"({chunk_size} != {block_size}); one engine chunk must cover "
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:3331:                                f"({len(g_layers)}*{_g_psb}) nor psb -- "
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcache_hma_connector.py:149:                f" (pid={os.getpid()})",
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/sched_kv_config_handoff.py:86:                f"({e!r}) -- the lmcint scheduler walk would use the "
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmc_mx_boot_gate.py:142:                        f"({why}) — the pre-r249 adapter classed MX lanes "
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/expert_offload.py:2646:                    f"({absent.size} absent, {free_slots.size} free)")
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/entrypoints/openai/multi_model_api_server.py:43:from vllm.utils.system_utils import decorate_logs
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/entrypoints/openai/multi_model_api_server.py:722:    decorate_logs("APIServer")
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/extension/profiler.py:374:                f"({format_bytes(self.final_device_memory)}/"
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/extension/profiler.py:377:                f"({format_bytes(self.final_host_memory)}/"
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/distributed/kv_transfer/kv_connector/v1/hetero_hpu_nixl_connector.py:935:                           f"({num_slots} slots x {joint_block_bytes * len(kv_caches) /
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/maru_backend.py:206:                "[Maru] allocate rid=%d pid=%d",
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/maru_backend.py:359:                "[Maru] store key=%s rid=%d pid=%d",
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/maru_backend.py:465:                "[Maru] get_blocking pool miss rid=%d pid=%d",
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/maru_backend.py:474:            "[Maru] get_blocking rid=%d pid=%d size=%d",
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/storage_backend/connector/infinistore_connector.py:156:                f"({self.buffer_size} bytes). Please decrease chunk_size."
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/gpu_connector/gds_backends/phx.py:35:            f"({', '.join(missing)}); reinstall "
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/gpu_connector/_phx_async.py:76:            f"({', '.join(missing)}); reinstall "
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/mp_coordinator/api.py:139:                f"({UNKNOWN_TOKEN_OFFSET}), got {self.token_offset}"
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/platform/_device_detect.py:86:                    f"({entry_point.name!r} != {spec.backend_name!r})"
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/multiprocess/transfer_context/base.py:601:            f"({blocks_per_chunk})"
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/multiprocess/config.py:177:                f"({reap}s); got {grace}"
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/l2_adapters/valkey_l2_adapter.py:544:                f"({len(keys)} vs {len(objects)})"
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/l2_adapters/valkey_l2_adapter.py:846:                f"({len(keys)} vs {len(objects)})"
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/storage_manager.py:923:                    f"({', '.join(incompatible)}); their transfers cover "
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/storage_manager.py:932:                    f"({', '.join(device_owners)})",
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/transfer_channel/impl/mooncake_te_impl.py:122:                f"({len(local_addresses)} != {len(remote_addresses)})"
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/distributed/transfer_channel/impl/nixl_impl.py:136:                f"({len(local_addresses)} != {len(remote_addresses)})"
+/opt/venv/lib/python3.12/site-packages/lmcache/v1/hidden_state_store.py:172:                f"({n_toks})]"

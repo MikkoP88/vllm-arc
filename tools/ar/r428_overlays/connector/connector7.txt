@@ -1,0 +1,546 @@
+FILE vllm/v1/worker/gpu_model_runner.py md5=c89020c9e0aca4bdde62e892319e75d4 lines=7664
+=== gpu_model_runner: every connector seat
+4216:            kv_connector_metadata = scheduler_output.kv_connector_metadata
+4217:            assert kv_connector_metadata is not None
+4218:            get_kv_transfer_group().handle_preemptions(kv_connector_metadata)
+4436:        # (wait_for_save + clear metadata) until after draft model runs.
+4458:            self.maybe_get_kv_connector_output(
+4767:        # Finalize KV connector (wait_for_save + clear metadata) after
+--- vllm/v1/worker/gpu_model_runner.py : /def maybe_get_kv_connector/ NOT FOUND
+=== where the connector context manager lives + every wait_for_save caller
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/kv_connector_model_runner_mixin.py:42:    def maybe_get_kv_connector_output(
+grep: /opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/__pycache__/worker.cpython-312.pyc: binary file matches
+grep: /opt/venv/lib/python3.12/site-packages/vllm/distributed/ec_transfer/ec_connector/__pycache__/base.cpython-312.pyc: binary file matches
+grep: /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/__pycache__/base.cpython-312.pyc: binary file matches
+grep: /opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/__pycache__/worker.cpython-312.pyc: binary file matches
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/kv_connector_model_runner_mixin.py:62:            kv_connector.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/kv_connector_model_runner_mixin.py:95:                kv_connector.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/kv_connector.py:111:            self.kv_connector.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/worker.py:256:        self.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/worker.py:263:        # issued in wait_for_save().
+/opt/venv/lib/python3.12/site-packages/vllm/v1/simple_kv_offload/worker.py:310:        Loads are submitted in start_load_kv() and stores in wait_for_save().
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/ec_transfer/ec_connector/base.py:19:        wait_for_save() - blocks until all saves are done
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py:363:        self.connector_worker.wait_for_save(self._connector_metadata)
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py:328:            c.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/base.py:35:        wait_for_save() - blocks until all saves are done
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py:135:        # when wait_for_save() is skipped (e.g. kv_connector_no_forward).
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/simple_cpu_offload_connector.py:217:        pass  # Always save asynchronously, issued in wait_for_save()
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/simple_cpu_offload_connector.py:221:            self.worker_handler.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/lmcache_connector.py:212:        self._lmcache_engine.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/worker.py:2157:        Loads are issued in start_load_kv() and stores in wait_for_save().
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py:352:        self.connector_worker.wait_for_save(metadata)
+/opt/venv/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/flexkv_connector.py:150:        self._flexkv_connector.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/lmcache_connector_v1.py:116:        self._lmcache_engine.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/lmcache_connector_v1_085.py:92:        self._lmcache_engine.wait_for_save()
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/experimental/dispatcher.py:194:            feature.wait_for_save(event)
+FILE vllm/v1/core/sched/scheduler.py md5=849cc72e032b672f310e32cfc42eaef8 lines=3250
+=== scheduler: the build_connector_meta call site
+1437:            scheduler_output.kv_connector_metadata = meta
+1441:            ec_meta: ECConnectorMetadata = self.ec_connector.build_connector_meta(
+1461:        return connector.build_connector_meta(scheduler_output)
+--- vllm/v1/core/sched/scheduler.py : /build_connector_meta/ first hit L1441 [14,6]
+L1+1426		            num_spec_tokens_to_schedule=num_spec_tokens_to_schedule,
+L2+1426		            ec_manager_metadata=self.encoder_cache_manager.get_manager_metadata(),
+L3+1426		        )
+L4+1426		
+L5+1426		        # NOTE(Kuntai): this function is designed for multiple purposes:
+L6+1426		        # 1. Plan the KV cache store
+L7+1426		        # 2. Wrap up all the KV cache load / save ops into an opaque object
+L8+1426		        # 3. Clear the internal states of the connector
+L9+1426		        if self.connector is not None:
+L10+1426		            meta = self._build_kv_connector_meta(self.connector, scheduler_output)
+L11+1426		            scheduler_output.kv_connector_metadata = meta
+L12+1426		
+L13+1426		        # Build the connector meta for ECConnector
+L14+1426		        if self.ec_connector is not None:
+L15+1426		            ec_meta: ECConnectorMetadata = self.ec_connector.build_connector_meta(
+L16+1426		                scheduler_output
+L17+1426		            )
+L18+1426		            scheduler_output.ec_connector_metadata = ec_meta
+L19+1426		
+L20+1426		        # Connector-only block state must not be dispatched to workers.
+L21+1426		        scheduler_output.kv_connector_block_state = None
+FILE vllm/v1/core/sched/output.py md5=176477cb79d50778d2d189e4ccf2e9c3 lines=327
+279:    kv_connector_metadata: KVConnectorMetadata | None = None
+FILE vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py md5=49f4d10b7920539151493044fbaab328 lines=5514
+FILE vllm_gaudi/xpu/patches/mamba_lmcache_glue.py md5=631473074ec3ac3a4e2ef5c3226f534e lines=472
+=== the installed kit: the ARC_SNAP_PROBE seats
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:151:        if os.environ.get("ARC_SNAP_PROBE"):  # r31 diagnostic (silent off)
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:241:    if os.environ.get("ARC_SNAP_PROBE"):  # r31 diagnostic (silent off)
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:354:                if os.environ.get("ARC_SNAP_PROBE"):  # r31 diagnostic
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/mamba_lmcache_glue.py:439:    if os.environ.get("ARC_SNAP_PROBE"):  # r31 diagnostic (silent off)
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:1089:        if os.environ.get("ARC_SNAP_PROBE"):  # r31 diagnostic (silent off)
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:1254:                if os.environ.get("ARC_SNAP_PROBE"):  # r31 diagnostic
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:1519:    if os.environ.get("ARC_SNAP_PROBE"):  # r31 diagnostic (silent off)
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:4207:                if os.environ.get("ARC_SNAP_PROBE"):
+/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:4363:                    if os.environ.get("ARC_SNAP_PROBE"):
+=== lmcache: the store path (through the image OWN interpreter)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+[32;20m[2026-12-14 10:55:32,276] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+LMCACHE_VERSION 0.5.6
+FILE /opt/venv/lib/python3.12/site-packages/lmcache/v1/cache_engine.py md5 d311f903bd00882f6e4c0f94bf0748f4 lines 2259
+FILE /opt/venv/lib/python3.12/site-packages/lmcache/v1/token_database.py md5 fb2ab784d56a2816b5b1a1a65d1c40a7 lines 580
+=== LMCacheEngine.store
+L120	    @_lmcache_nvtx_annotate
+L121	    @torch.inference_mode()
+L122	    def store(
+L123	        self,
+L124	        tokens: Optional[Union[torch.Tensor, list[int]]] = None,
+L125	        hashes: Optional[List[int]] = None,
+L126	        offsets: Optional[List[int]] = None,
+L127	        mask: Optional[torch.Tensor] = None,
+L128	        **kwargs,
+L129	    ) -> None:
+L130	        """Store the tokens/hashes and mask into the cache engine.
+L131	
+L132	        :param Optional[torch.Tensor] tokens: The tokens of the corresponding KV caches.
+L133	
+L134	        :param Optional[List[int]] hashes: The hashes of the corresponding KV caches.
+L135	
+L136	        :param Optional[torch.Tensor] mask: The mask for the tokens. Should
+L137	            have the same length as tokens. And the mask should ALWAYS be like
+L138	            FFFFFTTTTTTT, where True means the tokens needs to be matched,
+L139	            and the Falses will ALWAYS be at the PREFIX of the tensor.
+L140	
+L141	        :param **kwargs: The additional arguments for the storage backend which
+L142	            will be passed into the gpu_connector.
+L143	            Should include KV cache specific information (e.g., paged KV buffer
+L144	            and the page tables).
+L145	
+L146	        :raises: ValueError if the number of Falses in the mask is not a
+L147	            multiple of the chunk size.
+L148	        """
+L149	        # Health check: block operation if LMCache is unhealthy
+L150	        if not self.is_healthy():
+L151	            logger.warning("LMCache is unhealthy, skipping store operation")
+L152	            return
+L153	
+L154	        assert self.gpu_connector is not None, (
+L155	            "gpu_connector is required for store operation"
+L156	        )
+L157	
+L158	        if self._is_passive():
+L159	            logger.debug("rank=%d ignore store", self.metadata.worker_id)
+L160	            return
+L161	
+L162	        assert self.storage_manager is not None
+L163	
+L164	        # Get req_id for logging
+L165	        req_id = self._get_req_id(kwargs)
+L166	
+L167	        # Initialize num_to_store_tokens to avoid reference before assignment
+L168	        num_to_store_tokens = 0
+L169	
+L170	        if mask is not None:
+L171	            num_to_store_tokens = torch.sum(mask).item()
+L172	        elif tokens is not None:
+L173	            num_to_store_tokens = len(tokens)
+L174	        elif hashes is not None:
+L175	            assert offsets is not None, (
+L176	                "Offsets should be set when hashes are provided during store"
+L177	            )
+L178	            num_to_store_tokens = sum(offsets)
+L179	            kwargs["slot_mapping"] = torch.tensor(
+L180	                kwargs["slot_mapping"], dtype=torch.long, device=torch_device_type
+L181	            )
+L182	
+L183	        assert tokens is not None or hashes is not None, (
+L184	            "Either 'tokens' or 'hashes' must be provided."
+L185	        )
+L186	
+L187	        # KVCache Check logging
+L188	        self._log_kvcache_for_check(
+L189	            operation="Store",
+L190	            kwargs=kwargs,
+L191	            token_count=num_to_store_tokens,
+L192	            require_req_id=False,
+L193	        )
+L194	
+L195	        # Check if freeze mode is enabled
+L196	        if self.is_frozen():
+L197	            logger.debug(
+L198	                "Freeze mode enabled, skipping store operation for %d tokens",
+L199	                num_to_store_tokens,
+L200	            )
+L201	            return
+L202	
+L203	        store_stats = self.stats_monitor.on_store_request(num_to_store_tokens)
+L204	
+L205	        starts: List[int] = []
+L206	        ends: List[int] = []
+L207	        keys: List[CacheEngineKey] = []
+L208	        memory_objs: List[MemoryObj] = []
+L209	
+L210	        tot_kv_size = 0
+L211	        tot_token_num = 0
+L212	
+L213	        request_configs = kwargs.get("request_configs")
+L214	        if request_configs is not None and len(request_configs) != 0:
+L215	            assert isinstance(request_configs, dict)
+L216	
+L217	        with store_stats.profile_process_tokens():
+L218	            prev_key = 0
+L219	            for start, end, key in self.token_database.process_tokens(
+L220	                tokens,
+L221	                hashes,
+L222	                offsets,
+L223	                mask,
+L224	                request_configs=request_configs,
+L225	            ):
+L226	                assert isinstance(key, CacheEngineKey)
+L227	                # A degenerate range carries no tokens (for example a separator
+L228	                # at the very end of a blend input). Skip it: a zero-byte
+L229	                # allocation is invalid, and the allocation stack reacts to a
+L230	                # rejected request by evicting cached objects or spinning in a
+L231	                # busy loop.
+L232	                if end <= start:
+L233	                    logger.debug(
+L234	                        "Skipping empty token range [%d, %d) during store", start, end
+L235	                    )
+L236	                    continue
+L237	
+L238	                # Allocate the memory object
+L239	                num_tokens = end - start
+L240	                kv_shapes = self.metadata.get_shapes(num_tokens)
+L241	                kv_dtypes = self.metadata.get_dtypes()
+L242	
+L243	                # TODO (Jiayi): should be batched in the future
+L244	                memory_obj = self.storage_manager.allocate(
+L245	                    kv_shapes,
+L246	                    kv_dtypes,
+L247	                    busy_loop=self.config.get_extra_config_value(
+L248	                        "force_store_wait", False
+L249	                    ),
+L250	                    fmt=self.fmt,
+L251	                )
+L252	                if memory_obj is None:
+L253	                    logger.warning(
+L254	                        "Local cpu memory under pressure so"
+L255	                        " choosing to store only "
+L256	                        " %d total chunks of KV cache.",
+L257	                        len(memory_objs),
+L258	                    )
+L259	                    break
+L260	
+L261	                starts.append(start)
+L262	                ends.append(end)
+L263	                keys.append(key)
+L264	                memory_objs.append(memory_obj)
+L265	                tot_kv_size += memory_obj.get_size()
+L266	                tot_token_num += num_tokens
+L267	
+L268	                # Create KV event
+L269	                if self.kv_events_enabled:
+L270	                    stored_event = CacheStoreEvent(
+L271	                        block_hashes=[key.chunk_hash],
+L272	                        parent_block_hash=None if start == 0 else prev_key,
+L273	                        token_ids=[],
+L274	                        block_size=num_tokens,
+L275	                        lora_id=None,
+L276	                        medium="cpu",
+L277	                        lora_name=None,
+L278	                    )
+L279	                    if tokens is not None:
+L280	                        stored_event.token_ids = convert_tokens_to_list(
+L281	                            tokens,
+L282	                            start,
+L283	                            end,
+L284	                        )
+L285	                        if isinstance(tokens, torch.Tensor):
+L286	                            stored_event.medium = tokens.device
+L287	                    elif hashes is not None:
+L288	                        stored_event.token_ids = hashes[start : end + 1]
+L289	                    logger.debug(
+L290	                        (
+L291	                            "Added kv cache event '%s' to kv cache events queue"
+L292	                            % stored_event
+L293	                        )
+L294	                    )
+L295	                    self.kv_events.append(stored_event)
+L296	                    prev_key = key.chunk_hash
+L297	
+L298	        # memory_objs might be empty, directly return to avoid sending tokens
+L299	        if not memory_objs:
+L300	            return
+L301	
+L302	        with store_stats.profile_from_gpu():
+L303	            self.gpu_connector.batched_from_gpu(memory_objs, starts, ends, **kwargs)
+L304	
+L305	        with store_stats.profile_put():
+L306	            transfer_spec = kwargs.get("transfer_spec", None)
+L307	            # TODO: we implicitly rely on batched_put to call ref_count_down
+L308	            # this management should be done in a cleaner way
+L309	            self.storage_manager.batched_put(
+L310	                keys,
+L311	                memory_objs,
+L312	                transfer_spec=transfer_spec,
+L313	                location=self.store_location,
+L314	            )
+L315	
+L316	        self.stats_monitor.on_store_finished(
+L317	            store_stats,
+L318	            tot_token_num,
+L319	        )
+L320	        tot_time = store_stats.time_to_store()
+L321	
+L322	        logger.info(
+L323	            "[req_id=%s] Stored %d out of total %d tokens. "
+L324	            "size: %.4f GB, cost %.4f ms, throughput: %.4f GB/s; "
+L325	            "offload_time: %.4f ms, put_time: %.4f ms",
+L326	            req_id,
+L327	            tot_token_num,
+L328	            num_to_store_tokens,
+L329	            tot_kv_size / 1024**3,
+L330	            tot_time * 1000,
+L331	            tot_kv_size / tot_time / 1024**3 if tot_time > 0 else 0,
+L332	            (store_stats.process_tokens_time + store_stats.from_gpu_time) * 1000,
+L333	            store_stats.put_time * 1000,
+L334	        )
+L335	
+=== LMCacheEngine.lookup
+L1160	    @_lmcache_nvtx_annotate
+L1161	    def lookup(
+L1162	        self,
+L1163	        tokens: Optional[Union[torch.Tensor, List[int]]] = None,
+L1164	        hashes: Optional[List[int]] = None,
+L1165	        offsets: Optional[List[int]] = None,
+L1166	        search_range: Optional[List[str]] = None,
+L1167	        lookup_id: Optional[str] = None,
+L1168	        pin: bool = False,
+L1169	        request_configs: Optional[dict] = None,
+L1170	    ) -> int:
+L1171	        """
+L1172	        Checks the existence of KV cache of the tokens from the cache engine.
+L1173	
+L1174	        :param Optional[Union[torch.Tensor, List[int]]] tokens: the input tokens,
+L1175	        with shape [seq_len]
+L1176	
+L1177	        :param Optional[List[int]] hashes: the input hashes, with length [num_chunks]
+L1178	        :param Optional[List[int]] offsets: the offsets of each chunk,
+L1179	        with length [num_chunks]
+L1180	
+L1181	        :param Optional[List[str]] search_range: The range of storage backends
+L1182	        to search in. Should be a subset of
+L1183	        ["LocalCPUBackend", "LocalDiskBackend"] for now.
+L1184	        If None, search in all backends.
+L1185	
+L1186	        :param Optional[str] lookup_id: The lookup ID to
+L1187	            associate with the lookup. When pin is true, this argument is
+L1188	            required to be not None.
+L1189	
+L1190	        :param bool pin: If True, pin the KV cache in the storage.
+L1191	
+L1192	        :param Optional[dict] request_configs: the configs of the request.
+L1193	
+L1194	        :return: An int indicating how many prefix tokens exist inside LMCache.
+L1195	        """
+L1196	        # Health check: block operation if LMCache is unhealthy
+L1197	        if not self.is_healthy():
+L1198	            logger.warning("LMCache is unhealthy, skipping lookup operation")
+L1199	            return 0
+L1200	
+L1201	        assert self.storage_manager is not None
+L1202	
+L1203	        if tokens is not None:
+L1204	            lookup_stats = self.stats_monitor.on_lookup_request(len(tokens))
+L1205	        else:
+L1206	            assert offsets is not None
+L1207	            assert hashes is not None
+L1208	            lookup_stats = self.stats_monitor.on_lookup_request(sum(offsets))
+L1209	
+L1210	        if search_range is None:
+L1211	            search_range = self.retrieve_locations
+L1212	
+L1213	        res = 0
+L1214	        try:
+L1215	            chunk_info_iterator = self.token_database.process_tokens(
+L1216	                tokens=tokens,
+L1217	                hashes=hashes,
+L1218	                offsets=offsets,
+L1219	                request_configs=request_configs,
+L1220	            )
+L1221	
+L1222	            # llm-scaler v136 (llm-scaler fork): mamba boundary-state
+L1223	            # lookups (lookup_id "m-*"). This engine banks ONE state
+L1224	            # object per materialized 512-token boundary (scheduler chunk
+L1225	            # ends), so early chunk keys may legitimately be absent while
+L1226	            # deeper boundary objects exist — stock consecutive-prefix
+L1227	            # semantics would return 0 forever. For this flavor, return
+L1228	            # the deepest PRESENT chunk end and pin just that object
+L1229	            # (stock lookup_pins format, released by lookup_unpin from
+L1230	            # the worker connector).
+L1231	            if lookup_id is not None and str(lookup_id).startswith("m-"):
+L1232	                deep_end = 0
+L1233	                deep_key = None
+L1234	                for _s, _e, _k in chunk_info_iterator:
+L1235	                    if self.storage_manager.contains(_k, search_range):
+L1236	                        deep_end = _e
+L1237	                        deep_key = _k
+L1238	                if pin and deep_key is not None:
+L1239	                    _loc = self.storage_manager.contains(
+L1240	                        deep_key, search_range, True
+L1241	                    )
+L1242	                    if _loc is not None:
+L1243	                        self.lookup_pins[lookup_id] = {_loc: [deep_key]}
+L1244	                        self._lookup_released.discard(lookup_id)
+L1245	                res = deep_end
+L1246	                return res
+L1247	
+L1248	            # TODO: support batched_contains when layerwise is enabled
+L1249	            if self.use_layerwise:
+L1250	                for start, end, key in chunk_info_iterator:
+L1251	                    assert isinstance(key, CacheEngineKey)
+L1252	
+L1253	                    # TODO(Jiayi): Optimize by checking only the existence of the key
+L1254	                    # of one layer
+L1255	                    key_all_layers = key.split_layers(self.num_layers)
+L1256	
+L1257	                    hit_chunks, block_mapping = self.storage_manager.batched_contains(
+L1258	                        key_all_layers,  # type: ignore
+L1259	                        search_range,
+L1260	                        pin,
+L1261	                    )
+L1262	                    # Only all layers are hit and hit in one location,
+L1263	                    # we consider this key as a hit
+L1264	                    if hit_chunks == self.num_layers and len(block_mapping) == 1:
+L1265	                        if pin:
+L1266	                            assert lookup_id is not None, (
+L1267	                                "lookup_id is required when pin is True"
+L1268	                            )
+L1269	                            location = next(iter(block_mapping.keys()))
+L1270	                            self.lookup_pins[lookup_id][location].extend(key_all_layers)
+L1271	                        res = end
+L1272	                        continue
+L1273	                    return res
+L1274	            else:
+L1275	                chunk_info_list = []
+L1276	                keys = []
+L1277	                for chunk_info in chunk_info_iterator:
+L1278	                    assert isinstance(chunk_info[2], CacheEngineKey)
+L1279	                    start, end, _ = chunk_info
+L1280	                    chunk_info_list.append(chunk_info)
+L1281	                    # chunk_info contains (start, end, key)
+L1282	                    # chunk_info[2] is the key
+L1283	                    keys.append(chunk_info[2])
+L1284	                # hit chunks by prefix matching
+L1285	                hit_chunks, block_mapping = self.storage_manager.batched_contains(
+L1286	                    keys, search_range, pin
+L1287	                )
+L1288	                if pin and block_mapping:
+L1289	                    assert lookup_id is not None, (
+L1290	                        "lookup_id is required when pin is True"
+L1291	                    )
+L1292	                    self.lookup_pins[lookup_id] = block_mapping
+L1293	                    self._lookup_released.discard(lookup_id)
+L1294	                for idx, (start, end, key) in enumerate(chunk_info_list):
+L1295	                    if idx < hit_chunks:
+L1296	                        res = end
+L1297	                        continue
+L1298	                    return res
+L1299	
+L1300	            # all tokens where found, return the maximal end
+L1301	            return res
+L1302	        finally:
+L1303	            self.stats_monitor.on_lookup_finished(lookup_stats, res)
+L1304	            # vllm lookup sets pin to True
+L1305	            if pin:
+L1306	                # touch_cache is tightly coupled with batched_contains
+L1307	                self.storage_manager.touch_cache()
+L1308	
+=== ChunkedTokenDatabase.process_tokens
+L367	    @_lmcache_nvtx_annotate
+L368	    def process_tokens(
+L369	        self,
+L370	        tokens: Optional[Union[torch.Tensor, List[int]]] = None,
+L371	        hashes: Optional[List[int]] = None,
+L372	        offsets: Optional[List[int]] = None,
+L373	        mask: Optional[torch.Tensor] = None,
+L374	        make_key: bool = True,
+L375	        request_configs: Optional[dict] = None,
+L376	    ) -> Iterable[ProcessTokensResult]:
+L377	        """Process the tokens/hashes and return the corresponding cache engine keys.
+L378	
+L379	        :param Optional[Union[torch.Tensor, List[int]]] tokens: The tokens to process.
+L380	
+L381	        :param Optional[List[int]] hashes: The hashes to process. If provided,
+L382	            it will be used instead of tokens to generate cache engine keys.
+L383	
+L384	        :param Optional[List[int]] offsets: The number of tokens in each chunk.
+L385	
+L386	        :param Optional[torch.Tensor] mask: The mask for the tokens. Should
+L387	            have the same length as tokens. And the mask should ALWAYS be like
+L388	            FFFFFTTTTTTT, where True means the tokens needs to be matched,
+L389	            and the Falses will ALWAYS be at the PREFIX of the tensor.
+L390	
+L391	        :param bool make_key: Whether to make the cache engine key or not.
+L392	            If False, the hash value will be returned instead.
+L393	
+L394	        :param Optional[dict] request_configs: The configs of the request.
+L395	
+L396	        :returns: A iterable of tuples with three elements. The first element
+L397	            is the start index of the tokens for the key. The second element
+L398	            is the end index of the tokens for the key. The third element is
+L399	            the cache engine key (or hash) for the tokens.
+L400	
+L401	        :raises: ValueError if the number of Falses in the mask is not a
+L402	            multiple of the chunk size.
+L403	        """
+L404	        if mask is not None:
+L405	            num_falses = mask.numel() - mask.long().sum().item()
+L406	        else:
+L407	            num_falses = 0
+L408	
+L409	        if num_falses % self.chunk_size != 0:
+L410	            raise ValueError(
+L411	                "The number of Falses in the mask is not a multiple of the chunk size."
+L412	            )
+L413	
+L414	        if tokens is not None:
+L415	            total_len = len(tokens)
+L416	            token_chunks = self._chunk_tokens(tokens)
+L417	            prefix_hashes = self._prefix_hash(token_chunks)
+L418	            for chunk_id, hash_val in enumerate(prefix_hashes):
+L419	                start_idx = chunk_id * self.chunk_size
+L420	                end_idx = min(start_idx + self.chunk_size, total_len)
+L421	                if start_idx < num_falses:
+L422	                    continue
+L423	                else:
+L424	                    if make_key:
+L425	                        yield (
+L426	                            start_idx,
+L427	                            end_idx,
+L428	                            self._make_key_by_hash(hash_val, request_configs),
+L429	                        )
+L430	                    else:
+L431	                        yield start_idx, end_idx, hash_val
+L432	        elif hashes is not None:
+L433	            assert offsets is not None, (
+L434	                "If hashes are provided, offsets must also be provided."
+L435	            )
+L436	            start_idx = 0
+L437	            for hash_val, offset in zip(hashes, offsets, strict=False):
+L438	                end_idx = start_idx + offset
+L439	                if make_key:
+L440	                    yield (
+L441	                        start_idx,
+L442	                        end_idx,
+L443	                        self._make_key_by_hash(hash_val, request_configs),
+L444	                    )
+L445	                else:
+L446	                    yield start_idx, end_idx, hash_val
+L447	                start_idx = end_idx
+L448	        else:
+L449	            raise ValueError("Either tokens or hashes must be provided.")
+L450	
+=== lmcache: the seed-bytes branch (the mamba store payload seat)
+grep: /opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/__pycache__/vllm_v1_adapter.cpython-312.pyc: binary file matches
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/vllm_v1_adapter.py:829:        # llm-scaler v136: store path. `lmc_seed_bytes` carries the frozen
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/vllm_v1_adapter.py:835:        seeds = kwargs.pop("lmc_seed_bytes", None)
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/vllm_v1_adapter.py:2052:        # (batched_from_gpu lmc_seed_bytes branch), never from pool pages:
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/vllm_v1_adapter.py:2159:                        lmc_seed_bytes=seeds,
+/opt/venv/lib/python3.12/site-packages/lmcache/integration/vllm/vllm_v1_adapter.py:2225:                        lmc_seed_bytes=_seeds,

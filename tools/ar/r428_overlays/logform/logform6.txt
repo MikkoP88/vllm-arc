@@ -1,0 +1,64 @@
+FILE vllm/utils/system_utils.py md5=03fbcb99e68dac3619abb41050633df7 lines=333
+=== vllm/utils/system_utils.py 1-40 (the import seat)
+     1	# SPDX-License-Identifier: Apache-2.0
+     2	# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+     3	
+     4	from __future__ import annotations
+     5	
+     6	import contextlib
+     7	import multiprocessing
+     8	import os
+     9	import signal
+    10	import sys
+    11	from collections.abc import Callable, Iterator
+    12	from pathlib import Path
+    13	from typing import TextIO
+    14	
+    15	import psutil
+    16	
+    17	import vllm.envs as envs
+    18	from vllm.logger import init_logger
+    19	from vllm.platforms import current_platform
+    20	from vllm.platforms.interface import in_wsl
+    21	from vllm.ray.lazy_utils import is_in_ray_actor
+    22	
+    23	from .platform_utils import cuda_is_initialized, xpu_is_initialized
+    24	
+    25	logger = init_logger(__name__)
+    26	
+    27	CYAN = "\033[0;36m"
+    28	RESET = "\033[0;0m"
+    29	
+    30	
+    31	# Environment variable utilities
+    32	
+    33	
+    34	def update_environment_variables(envs_dict: dict[str, str]):
+    35	    """Update multiple environment variables with logging."""
+    36	    for k, v in envs_dict.items():
+    37	        if k in os.environ and os.environ[k] != v:
+    38	            logger.warning(
+    39	                "Overwriting environment variable %s from '%s' to '%s'",
+    40	                k,
+=== the CYAN / RESET construction sites (vllm/utils)
+/opt/venv/lib/python3.12/site-packages/vllm/utils/system_utils.py:27:CYAN = "\033[0;36m"
+/opt/venv/lib/python3.12/site-packages/vllm/utils/system_utils.py:28:RESET = "\033[0;0m"
+=== the envs fields the branch reads (vllm/envs.py)
+829:    "VLLM_CONFIGURE_LOGGING": lambda: bool(
+830:        int(os.getenv("VLLM_CONFIGURE_LOGGING", "1"))
+841:    "VLLM_LOGGING_COLOR": lambda: os.getenv("VLLM_LOGGING_COLOR", "auto"),
+843:    "NO_COLOR": lambda: os.getenv("NO_COLOR", "0") != "0",
+2297:        "VLLM_LOGGING_COLOR",
+2340:        "NO_COLOR",
+=== live values through the image OWN interpreter
+INFO 12-14 10:05:15 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-14 10:05:15 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-14 10:05:15 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-14 10:05:15 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ImportError: cannot import name 'envs' from 'vllm.envs' (/opt/venv/lib/python3.12/site-packages/vllm/envs.py)
