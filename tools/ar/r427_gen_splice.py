@@ -19,7 +19,13 @@ above it):
        derivation source + the mx proof) + the overlay refusal text
   (6)  the mx proof preflight BEFORE the W14 stop (its docker command
        carries the r420 proof block's own SP/LD_LIBRARY_PATH prefix,
-       extracted from the body, never retyped)
+       extracted from the body, never retyped) + THE VERIFIED W14 STOP
+       (the attempt-1 record: the stop is a GATE -- no radiance-test
+       process AND no listener on host port 8000, else exit 1)
+  (6b) the identity gate -> A HARD STOP (the responder on host port 8000
+       must be this leg's identity AND its own live EngineCore, else exit 1)
+  (6c) THE QUOTE LAW over the final body: every proof command line ends
+       OUTSIDE its single quotes and is followed by its host redirect
   (7)  the banner + the verdict terms + the NEXT lines + the head + the ship
 """
 
@@ -73,6 +79,19 @@ PINS_OLD_END = "OVERLAY_DET_MD5=7efb846eb1563d9e356d0db29e038f2d\n"
 OVERLAY_SHIP_OLD = "ship tools/ar/r424_overlays/r424_rt_probe_det.py to $R/r424/ first"
 OVERLAY_SHIP_NEW = "ship tools/ar/r427_overlays/r427_mxrt_probe_det.py to $R/r427/ first"
 W14_STOP = "# ---- W14 stop (owns host port 8000; stopped, never killed) ----\n"
+# the whole carried stop (read AFTER the id swap of step 4): the comment +
+# the bare docker stop + the unverified STOPPED echo -- the attempt-1 leg
+# never reached these lines (a stray quote swallowed them), and had it
+# reached them they carried no gate
+W14_STOP_OLD = (W14_STOP + 'docker stop radiance-test\n'
+                + 'echo "R427_W14_STOPPED $(date -u +%H:%M:%SZ)"\n')
+# the carried cell-C identity gate (read after the id swap): counted its
+# FAIL and ran on -- the attempt-1 leg measured W14's engine through it
+IDENT_OLD = ('if curl -sf -m 10 http://127.0.0.1:8000/v1/models | grep -q "$SERVED"; then\n'
+             '  echo "R427_C_IDENTITY_OK"\n'
+             'else\n'
+             '  echo "R427_C_IDENTITY: FAIL"; GATE_FAIL=$((GATE_FAIL+1))\n'
+             'fi\n')
 VTERMS_OLD = "_cellf_${CELLF_V:-NA}"
 VTERMS_NEW = "_mx_${MXV:-NA}"
 
@@ -80,6 +99,37 @@ VTERMS_NEW = "_mx_${MXV:-NA}"
 # opens on the SP=.../export LD_LIBRARY_PATH=... prefix -- the SAME prefix
 # the r424 block carries; the mx proof block takes it from these bytes
 R420_CMD_RE = re.compile(r"(?m)^  '(SP=[^\n]*?torch/lib;) /opt/venv/bin/python /tmp/x\.py ")
+
+# THE QUOTE LAW's host-redirect line: the line that MUST follow every proof
+# command (the proof output lands on the HOST; inside the -c operand it
+# lands in the container -- the attempt-1 signature)
+REDIRECT_RE = re.compile(r'  > "\$D/[a-z0-9]+proof\.txt" 2>&1 \|\| true')
+
+
+def quote_law(body, report):
+    """THE QUOTE LAW (the attempt-1 record): every offline-proof docker
+    command opens its single-quoted -c operand on the  'SP=  line; that
+    line must END OUTSIDE the single quotes (an even quote count) and the
+    NEXT line must be its host redirect. ONE stray trailing quote re-opens
+    the segment and swallows every host line through the next apostrophe
+    (the OK echo, the W14 stop, the STOPPED echo). bash -n is BLIND to the
+    class -- the total quoting balances later in the file; this reader is
+    not: the attempt-1 line carried 7 quotes, the emitted line carries 6."""
+    lines = body.split("\n")
+    seats = [i for i, ln in enumerate(lines) if ln.startswith("  'SP=")]
+    bad = []
+    for i in seats:
+        n = lines[i].count("'")
+        if n % 2:
+            bad.append("body line {} ENDS INSIDE its single quotes ({} quotes)".format(i + 1, n))
+        nxt = lines[i + 1] if i + 1 < len(lines) else "<EOF>"
+        if not REDIRECT_RE.fullmatch(nxt):
+            bad.append("body line {}: the host redirect did not follow ({!r})".format(i + 2, nxt[:70]))
+    report.append("    [quote law] proof command seats={} (want 3) violations={}".format(len(seats), len(bad)))
+    for b in bad:
+        report.append("    [quote law] " + b)
+    if len(seats) != 3 or bad:
+        prev._fail("the quote law", "{} seats (want 3), {} violations: {}".format(len(seats), len(bad), bad[:3]))
 
 
 def _maker(tool, marker, what):
@@ -195,11 +245,14 @@ def derive():
     body = prev.brep(body, PINS_OLD_START, PINS_OLD_END, pins, "the overlay pins block")
     body = prev.rep1(body, OVERLAY_SHIP_OLD, OVERLAY_SHIP_NEW, "the overlay refusal text")
 
-    # ---- (6) the mx proof preflight before the W14 stop ----
+    # ---- (6) the mx proof preflight + THE VERIFIED W14 stop ----
     mx_block = (prev.J(text.MXPROOF_BLOCK_HEAD)
                 + base.fill(text.MXPROOF_BLOCK_DOCKER, {"MX_PREFIX": mx_prefix}, set())
                 + prev.J(text.MXPROOF_BLOCK_TAIL))
-    body = prev.rep1(body, W14_STOP, mx_block + W14_STOP, "the mx proof seat")
+    body = prev.rep1(body, W14_STOP_OLD, mx_block + prev.J(text.W14_STOP_BLOCK), "the mx proof seat")
+
+    # ---- (6b) the identity gate -> a hard stop ----
+    body = prev.rep1(body, IDENT_OLD, prev.J(text.IDENTITY_BLOCK), "the identity hard stop")
 
     # ---- (7) the banner + the verdict terms + the NEXT lines ----
     body = prev.lrep(body, 'echo "R427_LMC_BEGIN ', text.BEGIN, "the leg banner")
@@ -208,6 +261,9 @@ def derive():
                      text.NEXT_GREEN, "the GREEN next line")
     body = prev.lrep(body, '  echo "R427_NEXT: read the corpora FIRST -- ', text.NEXT_RED,
                      "the RED next line")
+
+    # ---- (6c) THE QUOTE LAW over the final body (every proof command seat) ----
+    quote_law(body, report)
 
     # ---- the head + the ship ----
     head = base.fill(text.HEAD_A, {"SRC_MD5": SRC_MD5, "LAUNCH": LAUNCH}, set()) + text.HEAD_B
@@ -239,7 +295,8 @@ def build_ship(stext, runner):
     launch = prev.bext(stext, "# Then the LAUNCH in a SEPARATE ssh call (the ssh-ship-race law; the\n",
                        "#   EXIT-trap W14 CLEAN restore fires at the runner's close-out)\n", "the ship launch block")
     head = (text.SHIP_INTRO + text.SHIP_MX_BULLETS + b416 + b420 + brt + text.SHIP_RUNNER_BULLET
-            + base.fill(text.SHIP_DERIVED, {"SHIP_SRC_MD5": SHIP_SRC_MD5}, set()) + refuse + launch)
+            + base.fill(text.SHIP_DERIVED, {"SHIP_SRC_MD5": SHIP_SRC_MD5}, set()) + refuse + launch
+            + text.SHIP_HARDSTOP)
     head = prev.rep1(head, "the six files are TRACKED-COMMITTED-CLEAN",
                      "the eight files are TRACKED-COMMITTED-CLEAN", "the header file count")
     head = prev.rep_n(head, "r426_oracle_stab_p74t.sh", "r427_degrate_mxrt_p74t.sh", 1,

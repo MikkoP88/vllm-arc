@@ -38,6 +38,16 @@
 #   4. THE MX PROOF joins the preflight: three offline CPU proofs gate the
 #      vehicles BEFORE the W14 stop (a REFUSAL = the shipped bytes, no
 #      boot happened).
+#   5. THE LAUNCH-CHAIN HARDENING (the attempt-1 record, banked at
+#      results/2026-12-14-p77-r427-degrate-mxrt/leg/attempt1): ONE stray
+#      quote on the mx proof command swallowed the host lines after it --
+#      W14 was never stopped, the arc server died on the port W14 owns,
+#      and every cell measured W14's engine while the leg only COUNTED a
+#      failed identity gate. Two gates are now HARD (exit 1; the EXIT trap
+#      restores W14): the W14 stop is VERIFIED (no radiance-test process +
+#      no listener on host port 8000) and the identity responder must be
+#      this leg's own live EngineCore. The quote law rides the generator
+#      (quote_law) and the selftest convicts the attempt-1 bytes.
 # W14 is restored CLEAN at close-out (the EXIT trap; never left on an
 # arc image).
 #
@@ -2511,7 +2521,7 @@ docker run --rm --network none \
   -v "$OVERLAY_DET":/tmp/ov.py:ro \
   -v "$R424_DET":/tmp/r424.py:ro \
   --entrypoint /bin/bash "$IMG" -c \
-  'SP=/opt/venv/lib/python3.12/site-packages; find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true; export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib; /opt/venv/bin/python /tmp/mx.py --overlay /tmp/ov.py --overlay-md5 '"$OVERLAY_DET_MD5"' --r424 /tmp/r424.py --r424-md5 '"$R424_DET_MD5"' --adapter $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py --adapter-md5 '"$KIT_MD5"' \
+  'SP=/opt/venv/lib/python3.12/site-packages; find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true; export LD_LIBRARY_PATH=/opt/venv/lib:$SP/torch/lib; /opt/venv/bin/python /tmp/mx.py --overlay /tmp/ov.py --overlay-md5 '"$OVERLAY_DET_MD5"' --r424 /tmp/r424.py --r424-md5 '"$R424_DET_MD5"' --adapter $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py --adapter-md5 '"$KIT_MD5" \
   > "$D/mxproof.txt" 2>&1 || true
 tail -3 "$D/mxproof.txt" 2>/dev/null || true
 if grep -q "^R427_MXPROOF_OK" "$D/mxproof.txt" 2>/dev/null; then
@@ -2521,8 +2531,21 @@ else
 fi
 
 # ---- W14 stop (owns host port 8000; stopped, never killed) ----
+# VERIFIED r427 (the attempt-1 record): a stop whose host lines a quoting
+# defect swallowed left W14 serving port 8000 -- the arc server died on
+# "Address already in use" and every cell measured W14's engine. The stop
+# is a GATE: the leg STOPS unless radiance-test is gone AND host port 8000
+# has no listener (the EXIT trap restores W14).
 docker stop radiance-test
-echo "R427_W14_STOPPED $(date -u +%H:%M:%SZ)"
+if docker ps --format '{{.Names}}' | grep -qx radiance-test; then
+  echo "R427_W14_STOP: FAIL (radiance-test still running after docker stop -- never boot the arc server beside the port owner; the leg STOPS HERE, the trap restores W14)"; exit 1
+fi
+command -v ss >/dev/null 2>&1 \
+  || { echo "R427_W14_STOP: FAIL (ss absent -- the host port gate cannot read; never boot blind; the leg STOPS HERE, the trap restores W14)"; exit 1; }
+if ss -ltn 2>/dev/null | grep -qE ':8000[[:space:]]'; then
+  echo "R427_W14_STOP: FAIL (host port 8000 still has a listener after the W14 stop -- an unknown server owns the port; never boot beside it; the leg STOPS HERE, the trap restores W14)"; exit 1
+fi
+echo "R427_W14_STOPPED $(date -u +%H:%M:%SZ) (verified: no radiance-test process, host port 8000 unbound)"
 
 # ================= CELL C (r424: THE CONTENT ROUND-TRIP LEG) ==================
 # THE VEHICLE is the r420 leg's + ONE ADDITION: the probe derives from
@@ -2617,10 +2640,17 @@ if boot_wait "cellC_probe_fmfid"; then
 else
   echo "R427_C_BOOT: FAIL (cell C did not reach health -- the probe-overlay class: read $D/bootC.txt; the overlay derives from the COMMITTED detector bytes [the preflight md5-gated], so a boot death here is the knob/mount class, never the image) $(date -u +%H:%M:%SZ)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
-if curl -sf -m 10 http://127.0.0.1:8000/v1/models | grep -q "$SERVED"; then
-  echo "R427_C_IDENTITY_OK"
+# r427: THE IDENTITY GATE IS A HARD STOP (the attempt-1 record): W14's own
+# health-200 answered boot_wait while the arc server lay dead on "Address
+# already in use" -- this gate FAILED and the leg merely COUNTED it: every
+# cell measured W14's engine. The responder on host port 8000 must be THIS
+# leg's identity AND this leg's own live EngineCore; anything else stops
+# the leg (the EXIT trap restores W14).
+if curl -sf -m 10 http://127.0.0.1:8000/v1/models | grep -q "$SERVED" \
+   && docker exec $CNAME pgrep -f EngineCore >/dev/null 2>&1; then
+  echo "R427_C_IDENTITY_OK (the responder on host port 8000 is $CNAME's own live EngineCore at the identity $SERVED)"
 else
-  echo "R427_C_IDENTITY: FAIL"; GATE_FAIL=$((GATE_FAIL+1))
+  echo "R427_C_IDENTITY: FAIL (the responder on host port 8000 is NOT this leg's own live EngineCore at the identity $SERVED -- ANOTHER SERVER OWNS THE PORT or the engine died; every cell would measure the wrong engine; the leg STOPS HERE, the trap restores W14; read $D/bootC.txt + $D/serveC_final.log)"; exit 1
 fi
 
 # ---- the r421 BOOT census (r423: a CAPTURE POINT, never a gate -- the
@@ -3462,5 +3492,5 @@ if [ "$GATE_FAIL" = "0" ]; then
   echo "R427_NEXT: the GREEN close-out through THE GATED LANDING TOOL (pull, bank, VERDICT + SHA256SUMS + born-redaction [the serve logs carry the address classes -- the STAGED leak_sweep re-run is the arbiter] + the bank-time two-reader recounts [rt_lines / rt_map / the bound + arm files / r421_lines / fm_capture_lines / the chunk windows + load term / the battery v2 census + oracle + records + the 42 raw responses / the mx census: the 42 window files + mx_census.txt + the whole-log mx_boot line] + the docs re-tells with the span law + the freeze chain) -- THE LEG'S DELIVERABLES: THE DEGENERATE-RATE RESOLUTION [the battery v2: 17+17 Fisher + the isolation arm, the contract ladder's verdict -- the r426 honest FAIL resolved as the small-population noise its verdict named OR convicted as a real loaded-side class] + THE MX CENSUS [the idx + mamba round trip at the connector seams: identity hit / key lineage pos / the armed lineage on the FIRST external load] + cell C's carried verdicts [the round-trip + lineage + the MTP discriminator + the r421 gates + the FM census] -- then the frozen-snapshot compare -> the EXTHR window-accounting capture point + the MIX1 CPU-LRU class (armed: mix1_probe.json) -> the per-lane LMC matrix (fp8 / mxfp8 / mxfp4 / mxk8v4) -> the dense qwen3.8 churn-cell load proof -> the NEW gemma LMC leg -> the multimodal + compile-lane rungs -> P7.8 the faces battery (the pre-upgrade baseline) -> P8.0-P8.6 the v0.33.0 base upgrade -> P7.8b the professionalization sweep -> P7.9 cert (the WIDENED all-models precondition, ON THE UPGRADED BASE) -> P7.10 the docs-currency final phase (the LAST phase)"
 else
   echo "R427_DEGRATE_VERDICT RED GATE_FAIL=$GATE_FAIL CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmok_${R421_HM_OK:-NA}_idx11_${R421_IDX11:-NA}_reg=${FMREG_TOT:-NA}_unreg=${UNREG_C:-NA}_mtp=${MTP_CLS_C:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_mx_${MXV:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA} KVFMT_C=${KVF_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "R427_NEXT: read the corpora FIRST -- $D/mxproof.txt [the mx registry's preflight proof] + $D/rtproof.txt [the rt registry's preflight proof] + $D/probeproof.txt [the vehicle preflight proof] + $D/markers.txt [the r421_boot_census + fmwrap_seat + r421_census + fm_census + fmreg_census + unreg_census + the mtp marks + the discriminator + rep_guard + rt_census + the rt_drain / rt_lineage lines + churn_class [the RECORDED pair covariate] + the chunk_gate + chunk_load lines + the warm_trigger lines + bat_mark + the battery_sig / oracle / battery_verdict lines + the r43_presence_c record + the cellC_record + the mx_census / mx_boot / mx_gate lines + the R427_C_MX* lines + R427_MX_END + r427_hypotheses] + $D/rt_lines.txt + $D/rt_map.txt + $D/rt_line_lo.txt + $D/rt_line_hi.txt + $D/rt_arm_lo.txt + $D/rt_arm_hi.txt + $D/r421_lines.txt + $D/fm_capture_lines.txt + $D/serveC_final.log + $D/serveC_afterbat.log + $D/bootC.txt + $D/chunkwin/ [pre.txt + win.txt] + $D/chunk_load.txt + $D/bat/ [census.txt + oracle.txt + records.txt + manifest.txt + marks.txt + payloads.txt + the .out records + the raw _resp.json responses + win/ (the 42 window logs)] + $D/mx_census.txt + $D/churn_pass1.out + $D/churn_pass2.out + $D/load_event_lines.txt + $D/ram_*.txt + $D/w14_restore.log -- the honest decomposition: an MXPROOF / RTPROOF / PROBEPROOF REFUSAL = the shipped bytes (fix + re-ship, no boot happened); the RTCOUNT / RTMISS / RTLINE FAILs = the r425 record [read rt_census + rt_map + the lineage states]; the churn_class line = the RECORDED pair covariate (THE ROBUST CONTRACT is R427_BAT_CONTRACT); the R427_A_P1WINDOW FAIL = the warm trigger did not flush [pre=EXACT at the interlock census: the accounting still closes; win DRIFT = a plan violation -- read $D/chunkwin/win.txt]; the R427_A_CHUNKLOAD FAIL = a load event off the k-set (read $D/chunk_load.txt); the R427_BAT_* FAILs = the battery's own decomposition [UNREADABLE = a record missing/unparseable; SIGNATURE-BROKEN = a pass ran outside its mode; ISOLATION-CONVICTED = the R*L repeats degenerate 4/4 loaded and 0/4 native -- a deterministic loaded-content class; BROKEN-DEGENERATE-RATE = the loaded-side enrichment real at p < 0.05 over 17+17; ORACLE-UNSTABLE = no coherent native record; BROKEN-INFERIOR = the loaded known-rate under native by > 0.15; HELD-* = green]; the R427_C_MX* FAILs = the mx census's own decomposition [MXWRAP = the registry seat died or a capture raised; MXARM = no ARMED store at a tier; MXLOAD = miss>0 [the wrong-object class at idx/mamba] or an empty loaded pass; MXPOS = posm>0 [the key-lineage class] or posk=0 [UNREADABLE on this leg]; MXP1 = the FIRST external load returned bytes whose store lay outside the armed pass-1 window; MXNAT = a native pass loaded an external object; MXVAC = only all-zero objects matched; MXWINDOWS = a window file missing] -- read $D/mx_census.txt; the MTPACC / FM2 / FM3 / SEEDDROP / SEEDGUARD / EXTHR / traceback / RAM / KHEALTH classes carry the r425/r423 records; a boot death = the overlay/mount class or the r421 fail-loud raise, fix, re-leg (the honest record)"
+  echo "R427_NEXT: read the corpora FIRST -- $D/mxproof.txt [the mx registry's preflight proof] + $D/rtproof.txt [the rt registry's preflight proof] + $D/probeproof.txt [the vehicle preflight proof] + $D/markers.txt [the r421_boot_census + fmwrap_seat + r421_census + fm_census + fmreg_census + unreg_census + the mtp marks + the discriminator + rep_guard + rt_census + the rt_drain / rt_lineage lines + churn_class [the RECORDED pair covariate] + the chunk_gate + chunk_load lines + the warm_trigger lines + bat_mark + the battery_sig / oracle / battery_verdict lines + the r43_presence_c record + the cellC_record + the mx_census / mx_boot / mx_gate lines + the R427_C_MX* lines + R427_MX_END + r427_hypotheses] + $D/rt_lines.txt + $D/rt_map.txt + $D/rt_line_lo.txt + $D/rt_line_hi.txt + $D/rt_arm_lo.txt + $D/rt_arm_hi.txt + $D/r421_lines.txt + $D/fm_capture_lines.txt + $D/serveC_final.log + $D/serveC_afterbat.log + $D/bootC.txt + $D/chunkwin/ [pre.txt + win.txt] + $D/chunk_load.txt + $D/bat/ [census.txt + oracle.txt + records.txt + manifest.txt + marks.txt + payloads.txt + the .out records + the raw _resp.json responses + win/ (the 42 window logs)] + $D/mx_census.txt + $D/churn_pass1.out + $D/churn_pass2.out + $D/load_event_lines.txt + $D/ram_*.txt + $D/w14_restore.log -- the honest decomposition: an MXPROOF / RTPROOF / PROBEPROOF REFUSAL = the shipped bytes (fix + re-ship, no boot happened); a HARD STOP [R427_W14_STOP: FAIL = W14 still running or host port 8000 still held after the stop; R427_C_IDENTITY: FAIL = the port's responder is not this leg's own live EngineCore] ends the leg BEFORE the verdict line, the trap restored W14 -- the launch-chain class [read the leg log tail + $D/bootC.txt + $D/serveC_final.log; fix the chain, re-leg]; the RTCOUNT / RTMISS / RTLINE FAILs = the r425 record [read rt_census + rt_map + the lineage states]; the churn_class line = the RECORDED pair covariate (THE ROBUST CONTRACT is R427_BAT_CONTRACT); the R427_A_P1WINDOW FAIL = the warm trigger did not flush [pre=EXACT at the interlock census: the accounting still closes; win DRIFT = a plan violation -- read $D/chunkwin/win.txt]; the R427_A_CHUNKLOAD FAIL = a load event off the k-set (read $D/chunk_load.txt); the R427_BAT_* FAILs = the battery's own decomposition [UNREADABLE = a record missing/unparseable; SIGNATURE-BROKEN = a pass ran outside its mode; ISOLATION-CONVICTED = the R*L repeats degenerate 4/4 loaded and 0/4 native -- a deterministic loaded-content class; BROKEN-DEGENERATE-RATE = the loaded-side enrichment real at p < 0.05 over 17+17; ORACLE-UNSTABLE = no coherent native record; BROKEN-INFERIOR = the loaded known-rate under native by > 0.15; HELD-* = green]; the R427_C_MX* FAILs = the mx census's own decomposition [MXWRAP = the registry seat died or a capture raised; MXARM = no ARMED store at a tier; MXLOAD = miss>0 [the wrong-object class at idx/mamba] or an empty loaded pass; MXPOS = posm>0 [the key-lineage class] or posk=0 [UNREADABLE on this leg]; MXP1 = the FIRST external load returned bytes whose store lay outside the armed pass-1 window; MXNAT = a native pass loaded an external object; MXVAC = only all-zero objects matched; MXWINDOWS = a window file missing] -- read $D/mx_census.txt; the MTPACC / FM2 / FM3 / SEEDDROP / SEEDGUARD / EXTHR / traceback / RAM / KHEALTH classes carry the r425/r423 records; a boot death = the overlay/mount class or the r421 fail-loud raise, fix, re-leg (the honest record)"
 fi

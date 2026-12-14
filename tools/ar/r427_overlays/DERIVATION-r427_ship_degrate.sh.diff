@@ -40,7 +40,7 @@
  #   - the r416 control overlay (the committed r416 bytes: the N2 twin --
  #     the stride-blind readback stays INERT beside the wrap)
  #   - the offline CPU proof (r420_probeproof_p74s.py: the r418 recipe,
-@@ -26,67 +39,70 @@
+@@ -26,67 +39,75 @@
  #     + the zero-row + THE ARMED-WINDOW arms; it prints ITS OWN
  #     R424_RTPROOF_OK marker, which the runner greps by that name; a
  #     FAIL = REFUSAL, no live leg on an unreadable registry)
@@ -89,6 +89,11 @@
 -#   /root/build/p77_r426_oracle_stab/leg.log for R426_ORACLE_VERDICT; the
 +#   /root/build/p77_r427_degrate_mxrt/leg.log for R427_DEGRATE_VERDICT; the
  #   EXIT-trap W14 CLEAN restore fires at the runner's close-out)
++#   (a HARD STOP -- R427_W14_STOP: FAIL [W14 still running or host port
++#   8000 still held after the stop] or R427_C_IDENTITY: FAIL [the port's
++#   responder is not this leg's own live EngineCore] -- ends the leg
++#   BEFORE the verdict line; the leg log's last line is the trap's
++#   W14_RESTORE rc=; fix the chain, re-leg)
  set -euo pipefail
  export SSH_ASKPASS=/tmp/askpass.sh SSH_ASKPASS_REQUIRE=force DISPLAY=:0
  RIG=${ARC_RIG:?set ARC_RIG=<user>@<rig-host> before running}
@@ -113,7 +118,7 @@
 +MXOVERLAY_MD5=52cef638be7e194a0e3baacf780c246f
 +MXPROOF=tools/ar/r427_mxproof.py
 +MXPROOF_MD5=9e2a35bf955cad52900011a5c7cbb4ba
-+RUNNER_MD5=4a95b2c0f0010140c35df65f350f1f7e
++RUNNER_MD5=1886ecc86f08ac119f05cdb5b9cd3ddd
  SERVE_MD5=c02fa7a2ea0b999eb6c74b3316e53ecc   # the rig-side r386 build pin
  SERVE_BAK_MD5=3039353f870d7912c489d1ee00357833  # the rig-side r383 backup
  
@@ -137,7 +142,7 @@
  done
  # the local md5s == the pinned constants (a HEAD that drifted from the
  # pin -- e.g. a regenerated runner without the ship update -- refuses)
-@@ -94,71 +110,81 @@
+@@ -94,71 +115,81 @@
    local got
    got=$(md5sum "$REPO/$1" | cut -d' ' -f1)
    [ "$got" = "$2" ] \

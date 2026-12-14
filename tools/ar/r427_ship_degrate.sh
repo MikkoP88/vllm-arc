@@ -67,6 +67,11 @@
 #   (the log dir is pre-made by this ship [the launch-window law]; poll
 #   /root/build/p77_r427_degrate_mxrt/leg.log for R427_DEGRATE_VERDICT; the
 #   EXIT-trap W14 CLEAN restore fires at the runner's close-out)
+#   (a HARD STOP -- R427_W14_STOP: FAIL [W14 still running or host port
+#   8000 still held after the stop] or R427_C_IDENTITY: FAIL [the port's
+#   responder is not this leg's own live EngineCore] -- ends the leg
+#   BEFORE the verdict line; the leg log's last line is the trap's
+#   W14_RESTORE rc=; fix the chain, re-leg)
 set -euo pipefail
 export SSH_ASKPASS=/tmp/askpass.sh SSH_ASKPASS_REQUIRE=force DISPLAY=:0
 RIG=${ARC_RIG:?set ARC_RIG=<user>@<rig-host> before running}
@@ -88,7 +93,7 @@ MXOVERLAY=tools/ar/r427_overlays/r427_mxrt_probe_det.py
 MXOVERLAY_MD5=52cef638be7e194a0e3baacf780c246f
 MXPROOF=tools/ar/r427_mxproof.py
 MXPROOF_MD5=9e2a35bf955cad52900011a5c7cbb4ba
-RUNNER_MD5=4a95b2c0f0010140c35df65f350f1f7e
+RUNNER_MD5=1886ecc86f08ac119f05cdb5b9cd3ddd
 SERVE_MD5=c02fa7a2ea0b999eb6c74b3316e53ecc   # the rig-side r386 build pin
 SERVE_BAK_MD5=3039353f870d7912c489d1ee00357833  # the rig-side r383 backup
 

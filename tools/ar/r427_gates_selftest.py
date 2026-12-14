@@ -6,9 +6,10 @@ reader and gate block is EXTRACTED from tools/ar/r427_degrate_mxrt_p74t.sh
 extraction is then asserted byte-equal to its authoring constant, so the
 derived file, the authoring set and this test all agree).
 
-  ARM A  the five extractions (the mx census heredoc, the mx gate block,
+  ARM A  the six extractions (the mx census heredoc, the mx gate block,
          the oracle v2 heredoc == the tracked r427_oracle_v2.py, vfield,
-         the battery_cell gate wrapper)
+         the battery_cell gate wrapper, THE VERIFIED W14 STOP + THE
+         IDENTITY HARD STOP == their authoring constants)
   ARM B  THE MX CENSUS over three synthetic corpora -- HEALTHY / BROKEN /
          UNREADABLE -- the mx_gate line exact against a hand-derived want
   ARM C  THE MX GATE BLOCK (the exact emitted bytes) under REAL bash over
@@ -20,6 +21,22 @@ derived file, the authoring set and this test all agree).
   ARM E  THE BATTERY GATE WRAPPER (the exact emitted bytes of
          battery_cell's census tail) under REAL bash, fed ARM D's OWN
          oracle output: the R427_BAT_* markers + GATE_FAIL per class
+  ARM F  THE LAUNCH-CHAIN HARDENING (the attempt-1 record: ONE stray quote
+         on the mx proof command swallowed the host lines after it -- the
+         host never ran its OK echo or `docker stop radiance-test`; the arc
+         server died on the port W14 owns and every cell measured W14's
+         engine while the leg only COUNTED a failed identity gate;
+         bash -n is BLIND to the class): every docker proof block + the two
+         hard-stop gates, the EXACT emitted bytes under REAL bash with a
+         STUBBED docker (never the host's), each over its own cases --
+         F1-F3 the three proof blocks (ONE -c operand, the host OK echo,
+         the proof output ON THE HOST + each block's refusal twin), F4-F7
+         the verified W14 stop (clean / still running / port held / ss
+         absent), F8-F10 the identity hard stop (own / foreign / dead),
+         F11 THE RED CONTROL -- the BANKED ATTEMPT-1 RUNNER under the same
+         stubs is CONVICTED in the incident's own signature, F12 the
+         generator's quote_law (the very reader the emit gates through)
+         over both bodies: 1 violation on the attempt-1, 0 on the emitted
 
 No engine, no GPU, no network: a pre-rig record, printed as
 R427_GATES_SELFTEST_OK. Run from any cwd (every path is HERE-relative).
@@ -39,10 +56,20 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import r424_make_runner as base  # noqa: E402
+import r425_make_runner as prev  # noqa: E402  (LENIENT / PROBLEMS: the quote-law twin's lenient mode)
+import r427_gen_splice as gs  # noqa: E402  (quote_law: the emit's own quote reader)
+import r427_gen_text as gt  # noqa: E402  (the two new blocks' authoring constants)
 import r427_shell_blocks as sb  # noqa: E402
 
 RUNNER = HERE / "r427_degrate_mxrt_p74t.sh"
 ORACLE_V2 = HERE / "r427_overlays" / "r427_oracle_v2.py"
+# the attempt-1 as-run bytes (the launch that measured W14's engine): banked
+# beside the leg evidence -- ARM F's red control convicts THESE bytes
+ATT1 = (HERE.parents[1] / "results" / "2026-12-14-p77-r427-degrate-mxrt" / "leg" / "attempt1"
+        / "as_run_tools" / "r427_degrate_mxrt_p74t.sh")
+ATT1_MD5 = "4a95b2c0f0010140c35df65f350f1f7e"
+MX_OK = "R427_MXPROOF_OK (the mx registry's offline CPU proof GREEN"
+W14_STOP_OK = "R427_W14_STOPPED "
 
 TAGS = (["P1", "P2"] + ["L{}".format(n) for n in range(1, 11)] + ["N{}".format(n) for n in range(1, 11)]
         + ["LS{}".format(n) for n in range(1, 7)] + ["NS{}".format(n) for n in range(1, 7)]
@@ -183,9 +210,10 @@ def heredoc(text, fn_head):
     return "\n".join(lines[i + 1:j]) + "\n"
 
 
-def span(text, start_prefix, end_prefix):
+def span(text, start_prefix, end_prefix, extra=0):
     """The whole-line span from the unique start line through the first
-    later line that starts with end_prefix (both inclusive)."""
+    later line that starts with end_prefix (both inclusive) + `extra`
+    further whole lines (the one-line ``fi`` that closes a gate block)."""
     lines = text.split("\n")
     starts = [i for i, ln in enumerate(lines) if ln.startswith(start_prefix)]
     assert len(starts) == 1, (start_prefix, len(starts))
@@ -193,7 +221,7 @@ def span(text, start_prefix, end_prefix):
     j = i + 1
     while not lines[j].startswith(end_prefix):
         j += 1
-    return "\n".join(lines[i:j + 1]) + "\n"
+    return "\n".join(lines[i:j + 1 + extra]) + "\n"
 
 
 def posix(t):
@@ -326,6 +354,122 @@ def run_wrapper(vfield, wrap, oracle_out):
     return got, gate_fail(txt), txt
 
 
+# ---- ARM F: the stubbed-docker harness (THE LAUNCH-CHAIN HARDENING) ----
+# the stubs SHADOW the host's own docker/curl (a function beats PATH): the
+# extracted blocks never reach a real daemon from this test
+STUBS = r"""docker() {
+  # every call recorded (its argc, then the argv NUL-separated) + the canned
+  # proof output a transient would print
+  printf '%s\n' "$#" >> "$STUB_NCALLS"
+  printf '%s\0' "$@" >> "$STUB_ARGS"
+  case "$1" in
+    run) printf '%s\n' "STUB line one" "STUB line two" "$STUB_MARKER";;
+    ps) if [ "$STUB_W14_UP" = 1 ]; then printf '%s\n' radiance-test vxk-arc3-builder; fi;;
+    exec) return "$STUB_EXEC_RC";;
+  esac
+  return 0
+}
+ss() { if [ "$STUB_PORT_HELD" = 1 ]; then printf '%s\n' "LISTEN 0 4096 0.0.0.0:8000 0.0.0.0:*"; fi; return 0; }
+curl() { if [ "$STUB_OWN" = 1 ]; then printf '%s\n' "qwen4-35b-a3b-fp8"; else printf '%s\n' "qwen3.8-flashnext"; fi; }
+"""
+VEHICLES = (("x.py", "PROOF"), ("rt.py", "RTPROOF"), ("mx.py", "MXPROOF"), ("ov.py", "OVERLAY_DET"),
+            ("r416.py", "R416_DET"), ("r424.py", "R424_DET"))
+# (the block's first line, its REFUSED echo, the proof file, the marker the
+# block greps, the host OK echo, the -c operand's tail [a switch, its md5
+# variable]): each block's OWN forms, read from the emitted bytes
+PROOFS = (
+    ("F1 x.py -- the r420 vehicle proof", "PMD=$(md5sum \"$PROOF\"",
+     '  echo "R427_PROBEPROOF: REFUSED (the offline proof did not reach', "probeproof.txt",
+     "R420_PROBEPROOF_OK checks=42 fails=0", "R427_PROBEPROOF_OK (the offline CPU proof GREEN",
+     "--r416-md5 ", "R416_DET"),
+    ("F2 rt.py -- the rt registry proof", "RTMD=$(md5sum \"$RTPROOF\"",
+     '  echo "R427_RTPROOF: REFUSED (the rt proof did not reach', "rtproof.txt",
+     "R424_RTPROOF_OK checks=33 fails=0", "R424_RTPROOF_OK (the rt registry's offline CPU proof GREEN",
+     "--overlay-md5 ", "OVERLAY_DET"),
+    ("F3 mx.py -- the mx registry proof", "MXMD=$(md5sum \"$MXPROOF\"",
+     '  echo "R427_MXPROOF: REFUSED (the mx proof did not reach', "mxproof.txt",
+     "R427_MXPROOF_OK checks=45 fails=0", MX_OK, "--adapter-md5 ", "KIT_MD5"),
+)
+MX_MARK = "R427_MXPROOF_OK checks=45 fails=0"
+# (label, a script prefix, the stub case, rc, a line the output must carry,
+#  the STOPPED line's witness [rc 0 only], the docker call verbs)
+W14_CASES = (
+    ("F4 W14 stop clean", "", {}, 0, W14_STOP_OK,
+     "verified: no radiance-test process, host port 8000 unbound", ["run", "stop", "ps"]),
+    ("F5 W14 still running", "", {"STUB_W14_UP": "1"}, 1,
+     "R427_W14_STOP: FAIL (radiance-test still running after docker stop", None, ["run", "stop", "ps"]),
+    ("F6 host port 8000 held", "", {"STUB_PORT_HELD": "1"}, 1,
+     "R427_W14_STOP: FAIL (host port 8000 still has a listener after the W14 stop", None, ["run", "stop", "ps"]),
+    ("F7 ss absent", "unset -f ss\n", {}, 1, "R427_W14_STOP: FAIL (ss absent", None, ["run", "stop", "ps"]),
+)
+ID_FAIL = "R427_C_IDENTITY: FAIL (the responder on host port 8000 is NOT this leg's"
+ID_OK = ("R427_C_IDENTITY_OK (the responder on host port 8000 is arc-p74t's own live EngineCore at the "
+         "identity qwen4-35b-a3b-fp8)")
+ID_PROBE = [["exec", "arc-p74t", "pgrep", "-f", "EngineCore"]]
+# (label, the stub case, rc, a line the output must carry, the docker calls)
+ID_CASES = (
+    ("F8 identity: this leg's own live EngineCore", {"STUB_OWN": "1"}, 0, ID_OK, ID_PROBE),
+    ("F9 identity foreign -- the attempt-1 shape (W14 answers)", {}, 1, ID_FAIL, []),
+    ("F10 identity this leg's, the engine dead", {"STUB_OWN": "1", "STUB_EXEC_RC": "1"}, 1, ID_FAIL, ID_PROBE),
+)
+
+
+def proof_vars(t):
+    """The three proof blocks' own variables over REAL temp files with their
+    REAL md5s (a block's md5 gate must pass for its docker command to be
+    reached): the prelude + the md5 dict."""
+    d = posix(t)
+    md5 = {}
+    for name, var in VEHICLES:
+        with open(os.path.join(t, name), "wb") as fh:
+            fh.write(("stub " + name + "\n").encode())
+        md5[var] = base._md5_file(Path(t, name))
+    os.mkdir(os.path.join(t, "leg"))
+    md5["KIT_MD5"] = "49f4d10b7920539151493044fbaab328"  # the installed kit adapter's pin (a literal)
+    pre = "".join("{}={}/{}\n{}_MD5={}\n".format(var, d, name, var, md5[var]) for name, var in VEHICLES)
+    pre += "R={}\nD={}/leg\nIMG=vllm-arc:v0.30.0-b70-p74t\nKIT_MD5={}\n".format(d, d, md5["KIT_MD5"])
+    return pre, md5
+
+
+def stub_run(t, script, marker, **case):
+    """The script (a variable prelude + an EXTRACTED block) under REAL bash
+    with docker/ss/curl STUBBED and the STUB_* case variables set -- NO rc
+    assertion (the hard stops must be able to return 1). Returns the rc, the
+    output and the recorded docker calls, each its own argv."""
+    calls_p, args_p = os.path.join(t, "ncalls.txt"), os.path.join(t, "args.bin")
+    for p in (calls_p, args_p):
+        with open(p, "wb") as fh:
+            fh.write(b"")
+    varz = {"STUB_NCALLS": posix(calls_p), "STUB_ARGS": posix(args_p), "STUB_MARKER": marker,
+            "STUB_W14_UP": "0", "STUB_PORT_HELD": "0", "STUB_EXEC_RC": "0", "STUB_OWN": "0"}
+    varz.update(case)
+    pre = ("#!/bin/bash\n" + STUBS
+           + "".join("{}='{}'\n".format(k, v) for k, v in varz.items()) + "set -uo pipefail\n")
+    p = subprocess.run([base._bash_exe(), "--norc"],
+                       input=(pre + script + "\necho SELFTEST_RC=0\n").encode("utf-8"),
+                       capture_output=True, timeout=120)
+    txt = p.stdout.decode("utf-8", "replace") + p.stderr.decode("utf-8", "replace")
+    with open(calls_p, "rb") as fh:
+        counts = [int(x) for x in fh.read().split()]
+    with open(args_p, "rb") as fh:
+        flat = fh.read().split(b"\0")
+    calls, k = [], 0
+    for n in counts:
+        calls.append([a.decode("utf-8", "replace") for a in flat[k:k + n]])
+        k += n
+    return p.returncode, txt, calls
+
+
+def quote_read(text):
+    """The generator's OWN quote reader (the function the emit gates through)
+    over a runner body in its lenient mode: its report lines + PROBLEMS."""
+    prev.PROBLEMS.clear()
+    prev.LENIENT = True
+    rep = []
+    gs.quote_law(text[text.index("set -uo pipefail"):], rep)
+    return rep, list(prev.PROBLEMS)
+
+
 def main():
     assert len(TAGS) == 42 and len(LOADED) == 21, (len(TAGS), len(LOADED))
     runner = RUNNER.read_bytes().decode("utf-8")
@@ -367,6 +511,17 @@ def main():
     assert wrap.count("GATE_FAIL=$((GATE_FAIL+1))") == 3, "NONVACUOUS + SIGNATURE + CONTRACT arms"
     print("  A5 battery gate wrapper lines={} == battery_cell's census tail; 3 GATE_FAIL arms".format(
         wrap.count("\n")))
+    w14b = span(runner, "# ---- W14 stop (owns host port 8000; stopped, never killed) ----",
+                'echo "R427_W14_STOPPED ')
+    assert w14b == gt.W14_STOP_BLOCK, "the embedded W14 stop != the authoring constant"
+    identb = span(runner, "# r427: THE IDENTITY GATE IS A HARD STOP", '  echo "R427_C_IDENTITY: FAIL', 1)
+    assert identb == gt.IDENTITY_BLOCK, "the embedded identity gate != the authoring constant"
+    for blk, what in ((w14b, "the W14 stop"), (identb, "the identity gate")):
+        assert not re.search(r"^[ \t]+\+", blk, re.M), what
+        assert "GATE_FAIL" not in blk, what + " must STOP the leg, never count it"
+    assert (w14b.count("exit 1"), identb.count("exit 1")) == (3, 1), "3 + 1 hard stops"
+    print("  A6 W14 stop + identity   lines={} + {} == the r427_gen_text constants; 3 + 1 hard stops, "
+          "zero GATE_FAIL arms".format(w14b.count("\n"), identb.count("\n")))
 
     # ---- ARM B: the census (the EXTRACTED reader, host python)
     census = {}
@@ -425,8 +580,106 @@ def main():
                 "full" if got[4] else "FAIL"))
     print("ARM D+E: R427_BATORACLE_SELFTEST_OK arms={} (the oracle classes x the wrapper's own markers)"
           .format(len(ORACLE_WANT)))
-    print("R427_GATES_SELFTEST_OK A5 B3 C3 D4 E4 (runner md5 " + base._md5_file(RUNNER)
-          + ", oracle v2 md5 " + base._md5_file(ORACLE_V2) + ")")
+
+    # ---- ARM F: THE LAUNCH-CHAIN HARDENING under a stubbed docker (the exact
+    # emitted bytes; the hard stops must be able to return 1 -- no rc assert)
+    exe = base._bash_exe()
+    for label, start, end, pf, marker, ok_echo, tail, var in PROOFS:
+        blk = span(runner, start, end, 1)
+        # each block = its md5 gate(s) + the docker command + the grep gate:
+        # every top-level if closes in its own fi, the last line the gate's
+        assert blk.endswith("fi\n") and blk.count("\nif ") == blk.count("\nfi\n"), "the block's if/fi balance"
+        with tempfile.TemporaryDirectory(prefix="r427f1_") as t:
+            pre, md5 = proof_vars(t)
+            rc, txt, calls = stub_run(t, pre + blk, marker)
+            assert rc == 0 and "SELFTEST_RC=0" in txt, txt[-400:]
+            assert len(calls) == 1 and calls[0][0] == "run", calls
+            argv = calls[0]
+            # THE OPERAND LAW: the -c operand is the command's LAST word (the
+            # attempt-1 form carried 14 words after it)
+            assert argv.count("-c") == 1 and len(argv) == argv.index("-c") + 2, \
+                "{} words followed the -c operand".format(len(argv) - argv.index("-c") - 2)
+            assert argv[-1].endswith(tail + md5[var]), argv[-1][-90:]
+            assert ok_echo in txt, "the HOST never ran its OK echo -- the attempt-1 signature\n" + txt[-400:]
+            proof = Path(t, "leg", pf)
+            assert proof.is_file(), "the proof output never reached the HOST -- the attempt-1 signature"
+            assert proof.read_bytes().decode("utf-8").split("\n") == ["STUB line one", "STUB line two",
+                                                                     marker, ""], "the host redirect"
+            assert txt.count(marker) == 1, "the host tail -3 prints the marker ONCE"
+            # the refusal twin: the transient's marker is not the block's own
+            rc2, txt2, _c2 = stub_run(t, pre + blk, "R999_NOT_THE_MARKER")
+            refused = end.split('"', 1)[1]  # the block's own REFUSED echo (the span's end line)
+            assert rc2 == 1 and refused in txt2 and ok_echo not in txt2 and "SELFTEST_RC=0" not in txt2, txt2[-400:]
+        print("  {} ONE -c operand (…{}), the host OK echo, the proof ON the host, the tail -3; "
+              "refusal twin rc=1".format(label, argv[-1][-22:]))
+    print("ARM F1-F3: R427_PROOFBLOCK_SELFTEST_OK arms={} under {}".format(len(PROOFS), exe))
+
+    mxw = span(runner, "MXMD=$(md5sum \"$MXPROOF\"", "# THE VEHICLE is the r420 leg's")
+    assert mxw.count("docker stop radiance-test") == 1, "the span must carry the W14 stop"
+    assert mxw.rstrip("\n").endswith("ONE ADDITION: the probe derives from"), mxw[-120:]
+    for label, prefix, case, want_rc, needle, witness, want_calls in W14_CASES:
+        with tempfile.TemporaryDirectory(prefix="r427f2_") as t:
+            pre, _md5 = proof_vars(t)
+            rc, txt, calls = stub_run(t, pre + prefix + mxw, MX_MARK, **case)
+            assert MX_OK in txt, "the mx proof runs FIRST in every case\n" + txt[-300:]
+            assert rc == want_rc and needle in txt, (label, rc, txt[-300:])
+            assert [c[0] for c in calls] == want_calls, (label, calls)
+            if want_rc:
+                assert W14_STOP_OK not in txt and "SELFTEST_RC=0" not in txt, (label, txt[-200:])
+            else:
+                assert witness in txt and "SELFTEST_RC=0" in txt, txt[-300:]
+        print("  {} rc={} docker_calls={}".format(label, rc, ",".join(c[0] for c in calls)))
+    print("ARM F4-F7: R427_W14STOP_SELFTEST_OK arms={} (the stop is a GATE: three FAIL arms + the clean stop)"
+          .format(len(W14_CASES)))
+
+    for label, case, want_rc, needle, want_calls in ID_CASES:
+        with tempfile.TemporaryDirectory(prefix="r427f3_") as t:
+            pre, _md5 = proof_vars(t)
+            rc, txt, calls = stub_run(t, pre + "CNAME=arc-p74t\nSERVED=qwen4-35b-a3b-fp8\n" + identb, "x", **case)
+            assert rc == want_rc and needle in txt, (label, rc, txt[-400:])
+            assert calls == want_calls, (label, calls)
+            assert ("SELFTEST_RC=0" in txt) == (want_rc == 0), (label, txt[-200:])
+        print("  {} rc={} docker_calls={}".format(label, rc, ",".join(c[0] for c in calls) or "-"))
+    print("ARM F8-F10: R427_IDENTITY_SELFTEST_OK arms={} (a health-200 from ANY OTHER server stops the leg)"
+          .format(len(ID_CASES)))
+
+    # THE RED CONTROL: the banked attempt-1 runner -- the launch that measured
+    # W14's engine -- under the SAME stubs, W14 still up (the incident's own
+    # precondition): the conviction is the incident's own signature
+    att1 = ATT1.read_bytes().decode("utf-8")
+    assert base._md5_file(ATT1) == ATT1_MD5, "the banked attempt-1 runner drifted from its as-run md5"
+    att1_span = span(att1, "MXMD=$(md5sum \"$MXPROOF\"", "# THE VEHICLE is the r420 leg's")
+    assert att1_span.count("docker stop radiance-test") == 1, "the attempt-1 span carries the W14 stop"
+    with tempfile.TemporaryDirectory(prefix="r427f4_") as t:
+        pre, _md5 = proof_vars(t)
+        rc, txt, calls = stub_run(t, pre + att1_span, MX_MARK, STUB_W14_UP="1")
+        argv = calls[0] if calls else []
+        i = argv.index("-c") if "-c" in argv else -1
+        extra = argv[i + 2:] if i >= 0 else []
+        script_lines = len(argv[i + 1].split("\n")) if i >= 0 else 0
+        convicted = (rc == 0 and "SELFTEST_RC=0" in txt       # the leg RAN ON: no refusal, no stop
+                     and MX_OK not in txt                     # the host never ran its OK echo
+                     and W14_STOP_OK not in txt               # nor the stop confirmation
+                     and [c[0] for c in calls] == ["run"]     # `docker stop radiance-test` was SWALLOWED
+                     and extra[:1] == ["offline"]             # the incident's own bash $0
+                     and script_lines == 5                    # a 5-line container-side script
+                     and not Path(t, "leg", "mxproof.txt").is_file())  # the host redirect was swallowed
+        assert convicted, (rc, txt[-300:], [c[0] for c in calls], extra[:3], script_lines)
+    print("  F11 THE ATTEMPT-1 BYTES CONVICTED: the leg ran on (rc=0), NO host OK echo, NO docker stop call, "
+          "{} words after the -c operand (the first: {}), a {}-line container-side script, no mxproof.txt"
+          .format(len(extra), extra[0], script_lines))
+    # the static twin: the generator's OWN reader (the emit's gate) over both
+    # bodies -- the same verdict the stubs reached
+    rep_att, prob_att = quote_read(att1)
+    rep_new, prob_new = quote_read(runner)
+    assert any("ENDS INSIDE its single quotes (7 quotes)" in r for r in rep_att) and prob_att, (rep_att, prob_att)
+    assert any("seats=3 (want 3) violations=0" in r for r in rep_new) and not prob_new, (rep_new, prob_new)
+    print("  F12 quote_law   attempt-1: {}".format([r.split("] ")[1] for r in rep_att if "violations" in r][0]))
+    print("                  emitted  : {}".format([r.split("] ")[1] for r in rep_new if "violations" in r][0]))
+    print("ARM F: R427_LAUNCHCHAIN_SELFTEST_OK arms=12 (3 proof blocks + 4 W14-stop cases + 3 identity cases "
+          "+ the attempt-1 red control + the quote-law twin)")
+    print("R427_GATES_SELFTEST_OK A6 B3 C3 D4 E4 F12 (runner md5 " + base._md5_file(RUNNER)
+          + ", oracle v2 md5 " + base._md5_file(ORACLE_V2) + ", attempt-1 md5 " + ATT1_MD5 + ")")
     return 0
 
 

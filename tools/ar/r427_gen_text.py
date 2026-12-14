@@ -49,6 +49,16 @@ HEAD_A = r"""# r427_degrate_mxrt_p74t.sh -- THE r427 DEGENERATE-RATE RESOLUTION 
 #   4. THE MX PROOF joins the preflight: three offline CPU proofs gate the
 #      vehicles BEFORE the W14 stop (a REFUSAL = the shipped bytes, no
 #      boot happened).
+#   5. THE LAUNCH-CHAIN HARDENING (the attempt-1 record, banked at
+#      results/2026-12-14-p77-r427-degrate-mxrt/leg/attempt1): ONE stray
+#      quote on the mx proof command swallowed the host lines after it --
+#      W14 was never stopped, the arc server died on the port W14 owns,
+#      and every cell measured W14's engine while the leg only COUNTED a
+#      failed identity gate. Two gates are now HARD (exit 1; the EXIT trap
+#      restores W14): the W14 stop is VERIFIED (no radiance-test process +
+#      no listener on host port 8000) and the identity responder must be
+#      this leg's own live EngineCore. The quote law rides the generator
+#      (quote_law) and the selftest convicts the attempt-1 bytes.
 # W14 is restored CLEAN at close-out (the EXIT trap; never left on an
 # arc image).
 #
@@ -102,8 +112,12 @@ NEXT_RED = J(r'''  echo "R427_NEXT: read the corpora FIRST -- $D/mxproof.txt [th
 + manifest.txt + marks.txt + payloads.txt + the .out records + the raw _resp.json responses + win/ (the 42
 + window logs)] + $D/mx_census.txt + $D/churn_pass1.out + $D/churn_pass2.out + $D/load_event_lines.txt +
 + $D/ram_*.txt + $D/w14_restore.log -- the honest decomposition: an MXPROOF / RTPROOF / PROBEPROOF REFUSAL
-+ = the shipped bytes (fix + re-ship, no boot happened); the RTCOUNT / RTMISS / RTLINE FAILs = the r425
-+ record [read rt_census + rt_map + the lineage states]; the churn_class line = the RECORDED pair covariate
++ = the shipped bytes (fix + re-ship, no boot happened); a HARD STOP [R427_W14_STOP: FAIL = W14 still running
++ or host port 8000 still held after the stop; R427_C_IDENTITY: FAIL = the port's responder is not this leg's
++ own live EngineCore] ends the leg BEFORE the verdict line, the trap restored W14 -- the launch-chain class
++ [read the leg log tail + $D/bootC.txt + $D/serveC_final.log; fix the chain, re-leg]; the RTCOUNT / RTMISS /
++ RTLINE FAILs = the r425 record [read rt_census + rt_map + the lineage states]; the churn_class line = the
++ RECORDED pair covariate
 + (THE ROBUST CONTRACT is R427_BAT_CONTRACT); the R427_A_P1WINDOW FAIL = the warm trigger did not flush
 + [pre=EXACT at the interlock census: the accounting still closes; win DRIFT = a plan violation -- read
 + $D/chunkwin/win.txt]; the R427_A_CHUNKLOAD FAIL = a load event off the k-set (read $D/chunk_load.txt); the
@@ -179,7 +193,16 @@ fi
 '''
 
 # the docker command (token @@MX_PREFIX@@ = the r420 proof block's own
-# SP=.../export LD_LIBRARY_PATH=... prefix, extracted from the body)
+# SP=.../export LD_LIBRARY_PATH=... prefix, extracted from the body).
+# THE QUOTE LAW (the attempt-1 record): the single-quoted command OPENS on
+# the 'SP= line and CLOSES on the last md5 argument's own quote -- the
+# line ends OUTSIDE the single quotes and the host redirect follows on the
+# continued line. The attempt-1 form carried ONE stray trailing quote after
+# the adapter md5; it re-opened the single-quote segment and swallowed every
+# host line through the next apostrophe (the OK echo, `docker stop
+# radiance-test`, the STOPPED echo). The generator's quote_law counts the
+# quotes on every proof command line (the attempt-1 line: 7, odd; this
+# line: 6, even) and the selftest executes the block under a stubbed docker.
 MXPROOF_BLOCK_DOCKER = J(r'''docker run --rm --network none \
   -v "$MXPROOF":/tmp/mx.py:ro \
   -v "$OVERLAY_DET":/tmp/ov.py:ro \
@@ -187,7 +210,7 @@ MXPROOF_BLOCK_DOCKER = J(r'''docker run --rm --network none \
   --entrypoint /bin/bash "$IMG" -c \
   '@@MX_PREFIX@@ /opt/venv/bin/python /tmp/mx.py --overlay /tmp/ov.py --overlay-md5 '"$OVERLAY_DET_MD5"'
 + --r424 /tmp/r424.py --r424-md5 '"$R424_DET_MD5"'
-+ --adapter $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py --adapter-md5 '"$KIT_MD5"' \
++ --adapter $SP/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py --adapter-md5 '"$KIT_MD5" \
   > "$D/mxproof.txt" 2>&1 || true
 ''')
 
@@ -205,6 +228,59 @@ else
 fi
 
 '''
+
+# THE LAUNCH-CHAIN HARDENING (the attempt-1 record, banked at
+# results/2026-12-14-p77-r427-degrate-mxrt/leg/attempt1): ONE stray single
+# quote on the mx proof command line swallowed the host lines that followed
+# it into the container-side script -- the host never ran its OK echo,
+# `docker stop radiance-test` or the STOPPED echo; W14 kept host port 8000,
+# the arc server died on "Address already in use", W14's own health-200
+# answered boot_wait, the identity gate FAILED and the leg only COUNTED it:
+# every cell measured W14's engine. Two gates are now HARD (exit 1; the EXIT
+# trap at the top of the runner restores W14): the W14 stop is VERIFIED (no
+# radiance-test process AND no listener on host port 8000), and the identity
+# responder must be THIS leg's own live EngineCore at THIS leg's identity.
+# The static quote law rides the generator (r427_gen_splice.quote_law);
+# the selftest's ARM F executes every proof block under a stubbed docker and
+# convicts the banked attempt-1 bytes.
+W14_STOP_BLOCK = J(r'''# ---- W14 stop (owns host port 8000; stopped, never killed) ----
+# VERIFIED r427 (the attempt-1 record): a stop whose host lines a quoting
+# defect swallowed left W14 serving port 8000 -- the arc server died on
+# "Address already in use" and every cell measured W14's engine. The stop
+# is a GATE: the leg STOPS unless radiance-test is gone AND host port 8000
+# has no listener (the EXIT trap restores W14).
+docker stop radiance-test
+if docker ps --format '{{.Names}}' | grep -qx radiance-test; then
+  echo "R427_W14_STOP: FAIL (radiance-test still running after docker stop -- never boot the arc server
++ beside the port owner; the leg STOPS HERE, the trap restores W14)"; exit 1
+fi
+command -v ss >/dev/null 2>&1 \
+  || { echo "R427_W14_STOP: FAIL (ss absent -- the host port gate cannot read; never boot blind; the leg
++ STOPS HERE, the trap restores W14)"; exit 1; }
+if ss -ltn 2>/dev/null | grep -qE ':8000[[:space:]]'; then
+  echo "R427_W14_STOP: FAIL (host port 8000 still has a listener after the W14 stop -- an unknown server owns
++ the port; never boot beside it; the leg STOPS HERE, the trap restores W14)"; exit 1
+fi
+echo "R427_W14_STOPPED $(date -u +%H:%M:%SZ) (verified: no radiance-test process, host port 8000 unbound)"
+''')
+
+IDENTITY_BLOCK = J(r'''# r427: THE IDENTITY GATE IS A HARD STOP (the attempt-1 record): W14's own
+# health-200 answered boot_wait while the arc server lay dead on "Address
+# already in use" -- this gate FAILED and the leg merely COUNTED it: every
+# cell measured W14's engine. The responder on host port 8000 must be THIS
+# leg's identity AND this leg's own live EngineCore; anything else stops
+# the leg (the EXIT trap restores W14).
+if curl -sf -m 10 http://127.0.0.1:8000/v1/models | grep -q "$SERVED" \
+   && docker exec $CNAME pgrep -f EngineCore >/dev/null 2>&1; then
+  echo "R427_C_IDENTITY_OK (the responder on host port 8000 is $CNAME's own
++ live EngineCore at the identity $SERVED)"
+else
+  echo "R427_C_IDENTITY: FAIL (the responder on host port 8000 is NOT this leg's
++ own live EngineCore at the identity $SERVED -- ANOTHER SERVER OWNS THE PORT or
++ the engine died; every cell would measure the wrong engine; the leg STOPS HERE,
++ the trap restores W14; read $D/bootC.txt + $D/serveC_final.log)"; exit 1
+fi
+''')
 
 SHIP_INTRO = r"""# r427_ship_degrate.sh -- ship the r427 DEGENERATE-RATE RESOLUTION leg
 # tool set to the rig. NO image, NO engine bytes: the p74t image is BUILT
@@ -263,3 +339,13 @@ SHIP_BANNER = J(r'''echo "== r427 degenerate-rate ship (the r427 vehicle [the r4
 SHIP_MD5_OK = J(r'''echo "R427_SHIP_MD5_OK (7 files: the r427 overlay $MXOVERLAY_MD5 + the mx proof $MXPROOF_MD5
 + + the r424 overlay $OVERLAY_MD5 + the r416 control $R416_MD5 + the r420 proof $PROOF_MD5 + the rt proof
 + $RTPROOF_MD5 + the runner $RUNNER_MD5)"''')
+
+# the hard-stop note under the ship's launch block (the attempt-1 record: a
+# swallowed host chain ran the whole leg on the WRONG engine -- the leg now
+# STOPS at the W14 stop or the identity gate, before any cell)
+SHIP_HARDSTOP = r"""#   (a HARD STOP -- R427_W14_STOP: FAIL [W14 still running or host port
+#   8000 still held after the stop] or R427_C_IDENTITY: FAIL [the port's
+#   responder is not this leg's own live EngineCore] -- ends the leg
+#   BEFORE the verdict line; the leg log's last line is the trap's
+#   W14_RESTORE rc=; fix the chain, re-leg)
+"""

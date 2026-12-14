@@ -39,6 +39,17 @@ population):
      natives carry the control. Every cell-F marker must be GONE.
   4. THE MX PROOF        joins the preflight: three offline CPU proofs gate
      the vehicles BEFORE the W14 stop (a REFUSAL = the shipped bytes).
+  5. THE LAUNCH-CHAIN    HARDENING (the attempt-1 record, banked at
+     results/2026-12-14-p77-r427-degrate-mxrt/leg/attempt1): ONE stray quote
+     on the mx proof command swallowed the host lines after it -- W14 was
+     never stopped, the arc server died on the port W14 owns, and every cell
+     measured W14's engine while the leg only COUNTED a failed identity
+     gate. The W14 stop is now a VERIFIED gate and the identity gate a HARD
+     STOP (exit 1; the EXIT trap restores W14); THE QUOTE LAW
+     (r427_gen_splice.quote_law) reads every proof command line (the
+     attempt-1 line: 7 quotes, odd; the emitted: 6, even) and the selftest's
+     ARM F executes every proof block under a stubbed docker, convicting the
+     banked attempt-1 bytes.
 
   --measure   the lenient pass: every anchor + census term MEASURED and
               printed (got vs the current expect), nothing written -- the
@@ -154,8 +165,19 @@ RUNNER_CENSUS = (
     # the hardened W14 trap grep
     ("ENGINE_SETTLE|BOOT_STALL|GPU_MEM_BEFORE_BOOT|KERNEL_EVENTS|ATTEMPT", 1),
     # the boot-death cleanup + the cell teardown + every FAIL gate's
-    # increment (one row for the gate-count itself -- a new gate shifts it)
-    ("docker rm -f $CNAME", 2), ("GATE_FAIL=$((GATE_FAIL+1))", 70),
+    # increment (one row for the gate-count itself -- a new gate shifts it:
+    # 69 = the carried 70 minus the identity gate's counted arm, now a
+    # HARD STOP)
+    ("docker rm -f $CNAME", 2), ("GATE_FAIL=$((GATE_FAIL+1))", 69),
+    # THE LAUNCH-CHAIN HARDENING (the attempt-1 record): the W14 stop is a
+    # VERIFIED gate (x3 FAIL arms: still running / ss absent / port held,
+    # + the NEXT_RED mention) and the identity gate a HARD STOP (its FAIL
+    # echo + the NEXT_RED mention); the EngineCore liveness probe = the
+    # boot_wait idiom + the identity gate
+    ("docker stop radiance-test", 1), ("R427_W14_STOPPED", 1), ("R427_W14_STOP: FAIL", 4),
+    ("command -v ss >/dev/null 2>&1", 1), ("ss -ltn 2>/dev/null | grep -qE ':8000[[:space:]]'", 1),
+    ("R427_C_IDENTITY_OK", 1), ("R427_C_IDENTITY: FAIL", 2),
+    ("docker exec $CNAME pgrep -f EngineCore >/dev/null 2>&1", 2),
     # the prior-image ancestry mentions, PINNED (carried provenance: the sha
     # rows + their grep/mismatch echoes + the lineage comments + the r420
     # proof filename) -- a NEW stale mention shifts the pin = the census
@@ -177,13 +199,14 @@ SHIP_CENSUS = (
     # (RUNNER= / the scp / the md5 poll / the mismatch echo / the launch echo)
     ("r427_degrate_mxrt_p74t.sh", 7),
     ("p77_r427_degrate_mxrt", 3), ("tools/ar/r427_ship_degrate.sh", 2),
-    ("R427_", 28), ("RUNNER_MD5=", 1), ("set -euo pipefail", 1),
+    ("R427_", 30), ("RUNNER_MD5=", 1), ("set -euo pipefail", 1),
     ("an r427 runner process is live", 1),
     # the carried proof bullets + the r427 vehicle bullets; each vehicle
     # name x5 = its bullet + its variable + its scp + its md5 poll + its
     # mismatch echo; DST427 x6 = the definition + the mkdir + two scp + two
-    # polls; R427_ x28 = the carried 24 + the two new mismatch echoes + the
-    # header's poll marker + the mx proof bullet's marker mention
+    # polls; R427_ x30 = the carried 24 + the two new mismatch echoes + the
+    # header's poll marker + the mx proof bullet's marker mention + the
+    # hard-stop note's two markers (the attempt-1 record)
     ("R424_RTPROOF_OK", 1), ("R420_PROBEPROOF_OK", 1), ("R427_MXPROOF_OK", 1),
     ("r424_rt_probe_det.py", 5), ("r424_rtproof.py", 5),
     ("r427_mxrt_probe_det.py", 5), ("r427_mxproof.py", 5),
