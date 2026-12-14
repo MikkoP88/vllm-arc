@@ -1,0 +1,20 @@
+payload L1 salt=arcL1 tag=None seed=None
+payload L2 salt=arcL2 tag=None seed=None
+payload L3 salt=arcL3 tag=None seed=None
+payload L4 salt=arcL4 tag=None seed=None
+payload N1 salt=arcN1 tag=n1 seed=None
+payload N2 salt=arcN2 tag=n2 seed=None
+payload N3 salt=arcN3 tag=n3 seed=None
+payload LS1 salt=arcLS1 tag=None seed=42601
+payload LS2 salt=arcLS2 tag=None seed=42602
+payload LS3 salt=arcLS3 tag=None seed=42603
+payload LS4 salt=arcLS4 tag=None seed=42604
+payload LS5 salt=arcLS5 tag=None seed=42605
+payload LS6 salt=arcLS6 tag=None seed=42606
+payload NS1 salt=arcNS1 tag=ns1 seed=42621
+payload NS2 salt=arcNS2 tag=ns2 seed=42622
+payload NS3 salt=arcNS3 tag=ns3 seed=42623
+payload NS4 salt=arcNS4 tag=ns4 seed=42624
+payload NS5 salt=arcNS5 tag=ns5 seed=42625
+payload NS6 salt=arcNS6 tag=ns6 seed=42626
+battery_payloads /root/build/p77_r426_oracle_stab/bat l_greedy=4 n_greedy=3 l_sampled=6 n_sampled=6 cap 1024

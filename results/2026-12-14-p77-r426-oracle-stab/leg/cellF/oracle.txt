@@ -1,0 +1,14 @@
+oracle F0 ok=1 src=json finish=stop ct=383 pt=14931 cls=coherent rep=0.0095/0.5172 answer=1001 stated=1001 grade=2 nan=0 n_ids=383 ids_md5=136a65fbc913 text_md5=2fa1e600775a36a4f1050d2926bb516a p1=differ p2=differ
+oracle F0b ok=1 src=json finish=stop ct=387 pt=14931 cls=coherent rep=0.0118/0.5397 answer=1400 stated=1400 grade=2 nan=0 n_ids=387 ids_md5=39ea5b2bbb00 text_md5=e8e68784dc4b2582c517deea6278427c p1=differ p2=differ
+oracle F1 ok=1 src=json finish=stop ct=109 pt=14931 cls=coherent rep=0.0168/0.6833 answer=1400 stated=1400 grade=2 nan=0 n_ids=109 ids_md5=d2db28170293 text_md5=d19bcc55d6d0e8a28653666c0b087eee p1=differ p2=differ
+oracle FS1 ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.0238/0.1786 answer=140 stated=140 grade=1 nan=0 n_ids=1024 ids_md5=d3b288e8a53a text_md5=d0d39b2c33177f11effd2b233c78db66 p1=differ p2=differ
+oracle FS2 ok=1 src=json finish=stop ct=155 pt=14931 cls=coherent rep=0.018/0.6196 answer=1400 stated=1400 grade=2 nan=0 n_ids=155 ids_md5=6d90f54831af text_md5=c8bcf1ce9957bc13bbdf8bd2219b8b78 p1=differ p2=differ
+oracle FS3 ok=1 src=json finish=length ct=1024 pt=14931 cls=repetition rep=0.238/0.042 answer=999999999999 stated=NA grade=0 nan=0 n_ids=1024 ids_md5=c380131b20fb text_md5=8df942943466f9ca3fcc67212d5d27b0 p1=differ p2=differ
+oracle FS4 ok=1 src=json finish=stop ct=604 pt=14931 cls=coherent rep=0.0109/0.4941 answer=1400 stated=1400 grade=2 nan=0 n_ids=604 ids_md5=54a19543f22b text_md5=76513971c2d50f20acc5b62f8d2a2a1f p1=differ p2=differ
+oracle FS5 ok=1 src=json finish=stop ct=61 pt=14931 cls=coherent rep=0.012/0.6759 answer=1400 stated=1400 grade=2 nan=0 n_ids=61 ids_md5=60485a9ae6d9 text_md5=49a04a7306f53346191cb6f9b075f222 p1=differ p2=differ
+oracle FS6 ok=1 src=json finish=stop ct=373 pt=14931 cls=coherent rep=0.0123/0.5714 answer=1400 stated=1400 grade=2 nan=0 n_ids=373 ids_md5=c0d9be169c39 text_md5=224f7ca1770bf94a16c81b61f897b602 p1=differ p2=differ
+f_det warm=NONDET:22 salt=NONDET:1 xboot=NONDET:1 cellc_greedy=NONDET:1
+oracle_fd xboot idx=1 P1=1tok N1=1.0 N2=2.375 N3=1.4375 F0=1tok F0b=1tok F1=1.625
+oracle_fd f_warm idx=22 F0=1tok F0b=1tok
+oracle_fd f_salt idx=1 F0=1tok F1=1.625
+f_verdict parsed=9 expected=9 degenerate=1 greedy_degenerate=0 capped=2 nan=0 known=6 majority=1400 voters=8 cellc_maj=1400 warm=NONDET wfd=22 salt=NONDET sfd=1 xboot=NONDET xbfd=1 cellc_det=NONDET cellc_fd=1
