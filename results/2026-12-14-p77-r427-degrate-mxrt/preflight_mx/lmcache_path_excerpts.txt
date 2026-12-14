@@ -1,0 +1,525 @@
+0.5.6
+=== cache_engine.py md5 + lines
+d311f903bd00882f6e4c0f94bf0748f4  /opt/venv/lib/python3.12/site-packages/lmcache/v1/cache_engine.py
+2259 /opt/venv/lib/python3.12/site-packages/lmcache/v1/cache_engine.py
+=== store (392-606)
+    def store(
+        self,
+        tokens: Optional[Union[torch.Tensor, list[int]]] = None,
+        hashes: Optional[List[int]] = None,
+        offsets: Optional[List[int]] = None,
+        mask: Optional[torch.Tensor] = None,
+        **kwargs,
+    ) -> None:
+        """Store the tokens/hashes and mask into the cache engine.
+
+        :param Optional[torch.Tensor] tokens: The tokens of the corresponding KV caches.
+
+        :param Optional[List[int]] hashes: The hashes of the corresponding KV caches.
+
+        :param Optional[torch.Tensor] mask: The mask for the tokens. Should
+            have the same length as tokens. And the mask should ALWAYS be like
+            FFFFFTTTTTTT, where True means the tokens needs to be matched,
+            and the Falses will ALWAYS be at the PREFIX of the tensor.
+
+        :param **kwargs: The additional arguments for the storage backend which
+            will be passed into the gpu_connector.
+            Should include KV cache specific information (e.g., paged KV buffer
+            and the page tables).
+
+        :raises: ValueError if the number of Falses in the mask is not a
+            multiple of the chunk size.
+        """
+        # Health check: block operation if LMCache is unhealthy
+        if not self.is_healthy():
+            logger.warning("LMCache is unhealthy, skipping store operation")
+            return
+
+        assert self.gpu_connector is not None, (
+            "gpu_connector is required for store operation"
+        )
+
+        if self._is_passive():
+            logger.debug("rank=%d ignore store", self.metadata.worker_id)
+            return
+
+        assert self.storage_manager is not None
+
+        # Get req_id for logging
+        req_id = self._get_req_id(kwargs)
+
+        # Initialize num_to_store_tokens to avoid reference before assignment
+        num_to_store_tokens = 0
+
+        if mask is not None:
+            num_to_store_tokens = torch.sum(mask).item()
+        elif tokens is not None:
+            num_to_store_tokens = len(tokens)
+        elif hashes is not None:
+            assert offsets is not None, (
+                "Offsets should be set when hashes are provided during store"
+            )
+            num_to_store_tokens = sum(offsets)
+            kwargs["slot_mapping"] = torch.tensor(
+                kwargs["slot_mapping"], dtype=torch.long, device=torch_device_type
+            )
+
+        assert tokens is not None or hashes is not None, (
+            "Either 'tokens' or 'hashes' must be provided."
+        )
+
+        # KVCache Check logging
+        self._log_kvcache_for_check(
+            operation="Store",
+            kwargs=kwargs,
+            token_count=num_to_store_tokens,
+            require_req_id=False,
+        )
+
+        # Check if freeze mode is enabled
+        if self.is_frozen():
+            logger.debug(
+                "Freeze mode enabled, skipping store operation for %d tokens",
+                num_to_store_tokens,
+            )
+            return
+
+        store_stats = self.stats_monitor.on_store_request(num_to_store_tokens)
+
+        starts: List[int] = []
+        ends: List[int] = []
+        keys: List[CacheEngineKey] = []
+        memory_objs: List[MemoryObj] = []
+
+        tot_kv_size = 0
+        tot_token_num = 0
+
+        request_configs = kwargs.get("request_configs")
+        if request_configs is not None and len(request_configs) != 0:
+            assert isinstance(request_configs, dict)
+
+        with store_stats.profile_process_tokens():
+            prev_key = 0
+            for start, end, key in self.token_database.process_tokens(
+                tokens,
+                hashes,
+                offsets,
+                mask,
+                request_configs=request_configs,
+            ):
+                assert isinstance(key, CacheEngineKey)
+                # A degenerate range carries no tokens (for example a separator
+                # at the very end of a blend input). Skip it: a zero-byte
+                # allocation is invalid, and the allocation stack reacts to a
+                # rejected request by evicting cached objects or spinning in a
+                # busy loop.
+                if end <= start:
+                    logger.debug(
+                        "Skipping empty token range [%d, %d) during store", start, end
+                    )
+                    continue
+
+                # Allocate the memory object
+                num_tokens = end - start
+                kv_shapes = self.metadata.get_shapes(num_tokens)
+                kv_dtypes = self.metadata.get_dtypes()
+
+                # TODO (Jiayi): should be batched in the future
+                memory_obj = self.storage_manager.allocate(
+                    kv_shapes,
+                    kv_dtypes,
+                    busy_loop=self.config.get_extra_config_value(
+                        "force_store_wait", False
+                    ),
+                    fmt=self.fmt,
+                )
+                if memory_obj is None:
+                    logger.warning(
+                        "Local cpu memory under pressure so"
+                        " choosing to store only "
+                        " %d total chunks of KV cache.",
+                        len(memory_objs),
+                    )
+                    break
+
+                starts.append(start)
+                ends.append(end)
+                keys.append(key)
+                memory_objs.append(memory_obj)
+                tot_kv_size += memory_obj.get_size()
+                tot_token_num += num_tokens
+
+                # Create KV event
+                if self.kv_events_enabled:
+                    stored_event = CacheStoreEvent(
+                        block_hashes=[key.chunk_hash],
+                        parent_block_hash=None if start == 0 else prev_key,
+                        token_ids=[],
+                        block_size=num_tokens,
+                        lora_id=None,
+                        medium="cpu",
+                        lora_name=None,
+                    )
+                    if tokens is not None:
+                        stored_event.token_ids = convert_tokens_to_list(
+                            tokens,
+                            start,
+                            end,
+                        )
+                        if isinstance(tokens, torch.Tensor):
+                            stored_event.medium = tokens.device
+                    elif hashes is not None:
+                        stored_event.token_ids = hashes[start : end + 1]
+                    logger.debug(
+                        (
+                            "Added kv cache event '%s' to kv cache events queue"
+                            % stored_event
+                        )
+                    )
+                    self.kv_events.append(stored_event)
+                    prev_key = key.chunk_hash
+
+        # memory_objs might be empty, directly return to avoid sending tokens
+        if not memory_objs:
+            return
+
+        with store_stats.profile_from_gpu():
+            self.gpu_connector.batched_from_gpu(memory_objs, starts, ends, **kwargs)
+
+        with store_stats.profile_put():
+            transfer_spec = kwargs.get("transfer_spec", None)
+            # TODO: we implicitly rely on batched_put to call ref_count_down
+            # this management should be done in a cleaner way
+            self.storage_manager.batched_put(
+                keys,
+                memory_objs,
+                transfer_spec=transfer_spec,
+                location=self.store_location,
+            )
+
+        self.stats_monitor.on_store_finished(
+            store_stats,
+            tot_token_num,
+        )
+        tot_time = store_stats.time_to_store()
+
+        logger.info(
+            "[req_id=%s] Stored %d out of total %d tokens. "
+            "size: %.4f GB, cost %.4f ms, throughput: %.4f GB/s; "
+            "offload_time: %.4f ms, put_time: %.4f ms",
+            req_id,
+            tot_token_num,
+            num_to_store_tokens,
+            tot_kv_size / 1024**3,
+            tot_time * 1000,
+            tot_kv_size / tot_time / 1024**3 if tot_time > 0 else 0,
+            (store_stats.process_tokens_time + store_stats.from_gpu_time) * 1000,
+            store_stats.put_time * 1000,
+        )
+
+    @_lmcache_nvtx_annotate
+=== retrieve (801-975)
+        yield
+
+    @_lmcache_nvtx_annotate
+    @torch.inference_mode()
+    def retrieve(
+        self,
+        tokens: Union[torch.Tensor, list[int]],
+        mask: Optional[torch.Tensor] = None,
+        **kwargs,
+    ) -> torch.Tensor:
+        """Retrieve the KV caches from the cache engine. And put the retrieved
+        KV cache to the serving engine via the GPU connector.
+
+        :param torch.Tensor tokens: The tokens of the corresponding KV caches.
+
+        :param Optional[torch.Tensor] mask: The mask for the tokens. Should
+            have the same length as tokens. And the mask should ALWAYS be like
+            FFFFFTTTTTTT, where True means the tokens needs to be matched,
+            and the Falses will ALWAYS be at the PREFIX of the tensor.
+
+        :param **kwargs: The additional arguments for the storage backend which
+            will be passed into the gpu_connector.
+            Should include KV cache specific information (e.g., paged KV buffer
+            and the page tables).
+
+        :return: the boolean mask indicating which tokens are retrieved. The
+            length of the mask should be the same as the tokens. On CPU.
+
+        :raises: ValueError if the number of Falses in the mask is not a
+            multiple of the chunk size.
+
+        Active synchronous retrieval does not release lookup pins. After
+        retrieval, the caller must release its pins with ``lookup_unpin(lookup_id)``
+        before issuing further blocking retrievals that may need cache space.
+        """
+        # Health check: block operation if LMCache is unhealthy
+        if not self.is_healthy():
+            logger.warning("LMCache is unhealthy, skipping retrieve operation")
+            return torch.zeros(len(tokens), dtype=torch.bool)
+
+        assert self.gpu_connector is not None, (
+            "gpu_connector is required for retrieve operation"
+        )
+
+        # Get req_id for logging
+        req_id = self._get_req_id(kwargs)
+
+        tot_kv_size = 0
+
+        if mask is not None:
+            num_required_tokens = torch.sum(mask).item()
+        else:
+            num_required_tokens = len(tokens)
+
+        # KVCache Check logging
+        self._log_kvcache_for_check(
+            operation="retrieve",
+            kwargs=kwargs,
+            token_count=num_required_tokens,
+            require_req_id=True,
+        )
+
+        retrieve_stats = self.stats_monitor.on_retrieve_request(num_required_tokens)
+
+        ret_mask = torch.zeros(len(tokens), dtype=torch.bool, device="cpu")
+
+        reordered_chunks: List[ProcessedChunk] = []
+        if not self._is_passive():
+            with retrieve_stats.profile_process_tokens():
+                if self.async_loading:
+                    reordered_chunks, tot_kv_size = self._async_process_tokens_internal(  # noqa: E501
+                        tokens,
+                        mask,
+                        ret_mask,
+                        **kwargs,
+                    )
+                else:
+                    reordered_chunks, tot_kv_size = self._process_tokens_internal(
+                        tokens,
+                        mask,
+                        ret_mask,
+                        **kwargs,
+                    )
+
+        if self.save_only_first_rank:
+            with retrieve_stats.profile_broadcast():
+                with torch_dev.stream(self.broadcast_stream):
+                    self._broadcast_or_receive_memory_objs(
+                        reordered_chunks,
+                        ret_mask,
+                    )
+
+                # if self.gpu_connector has load_stream, self.broadcast_stream is equals
+                # to self.gpu_connector.load_stream, the broadcast and to_gpu operation
+                # will execute sequentially within the stream.
+                # if self.gpu_connector does not have load_stream, self.broadcast_stream
+                # is created by torch_dev.Stream(), we need to synchronize broadcast
+                # operation, and then process to_cpu operation.
+                if not hasattr(self.gpu_connector, "load_stream"):
+                    self.broadcast_stream.synchronize()
+
+        # NOTE(Jiayi): memory_obj doesn't have to be a pinned
+        # cpu tensor for the sake of performance.
+        # For example, disk->gpu is faster than disk->cpu->gpu.
+        # RDMA is another example.
+        if len(reordered_chunks) > 0:
+            with retrieve_stats.profile_to_gpu():
+                _, memory_objs, starts, ends = zip(*reordered_chunks, strict=False)
+                # When save_only_first_rank is enabled, the leader rank's
+                # memory_objs from L1 are CPU-resident. The broadcast above
+                # already created GPU-resident copies on the leader to use as
+                # the NCCL send buffer. Substitute those here so this kernel
+                # reads from HBM rather than re-reading the same L1 bytes
+                # over PCIe via zero-copy mapped pinned memory. Without this
+                # swap, batched_to_gpu on the leader takes ~9 ms (PCIe-bound)
+                # while passive ranks take ~0.5 ms (HBM-bound) — a structural
+                # asymmetry on the critical path of every retrieve.
+                if self.save_only_first_rank and self.metadata.is_first_rank():
+                    if len(self._leader_gpu_substitute_objs) == len(memory_objs):
+                        memory_objs_for_togpu = self._leader_gpu_substitute_objs
+                    else:
+                        # Substitute list should always match memory_objs after
+                        # _broadcast_or_receive_memory_objs has run on the
+                        # leader.  A mismatch indicates a bug or stale state;
+                        # fall back to the CPU L1 source so retrieval is still
+                        # correct, but warn so the issue is visible.
+                        logger.warning(
+                            "Leader rank: GPU substitute count (%d) does not "
+                            "match memory_objs count (%d); falling back to "
+                            "CPU L1 source for batched_to_gpu (PCIe-bound, "
+                            "~9 ms slower).",
+                            len(self._leader_gpu_substitute_objs),
+                            len(memory_objs),
+                        )
+                        memory_objs_for_togpu = list(memory_objs)
+                else:
+                    memory_objs_for_togpu = list(memory_objs)
+                try:
+                    self.gpu_connector.batched_to_gpu(
+                        memory_objs_for_togpu, list(starts), list(ends), **kwargs
+                    )
+                finally:
+                    # Release GPU substitute references so the temporary
+                    # buffers can be freed; original memory_objs in
+                    # reordered_chunks are still tracked for the cleanup
+                    # loop below. Done in `finally` so a raise from
+                    # batched_to_gpu (e.g. CUDA OOM) does not leave the
+                    # references dangling on this long-lived engine.
+                    if self.save_only_first_rank and self.metadata.is_first_rank():
+                        self._leader_gpu_substitute_objs = []
+
+        # TODO(Jiayi): Remove the following for loop with batched operations
+        # TODO(Jiayi): Need to refactor the `remove_after_retrieve` logic.
+        for key, memory_obj, _, _ in reordered_chunks:
+            if self.remove_after_retrieve and not self._is_passive():
+                assert self.storage_manager is not None
+                self.storage_manager.remove(key, self.retrieve_locations)
+                # Sync PDBackend.remove() does NOT call ref_count_down() internally
+                # (unlike async PD and other backends), so we must call it manually.
+                # See pd_backend.py line 605 TODO comment.
+                if self._is_sync_pd_backend():
+                    memory_obj.ref_count_down()
+            else:
+                # Blocking gets acquire references, not ownership of lookup pins.
+                # The lookup owner releases those pins through lookup_unpin().
+                if (self.async_loading or self._is_passive()) and memory_obj.is_pinned:
+                    memory_obj.unpin()
+                memory_obj.ref_count_down()
+
+        retrieved_tokens = torch.sum(ret_mask)
+        self.stats_monitor.on_retrieve_finished(
+            retrieve_stats,
+            retrieved_tokens,
+        )
+        onload_time = retrieve_stats.time_to_retrieve()
+=== _process_tokens_internal (1774-1880)
+    def _process_tokens_internal(
+        self,
+        tokens,
+        mask,
+        ret_mask,
+        **kwargs,
+    ) -> ProcessTokensInternalResult:
+        """Process tokens and populate the reordered lists.
+
+        This function is used to process tokens and populate the reordered lists.
+
+        Args:
+            tokens: Input tokens to process
+            mask: Mask indicating valid token positions
+            ret_mask: Output mask updated with cache hit positions
+            **kwargs: Additional keyword arguments
+        """
+        assert self.storage_manager is not None
+
+        tot_kv_size = 0
+        reordered_chunks: List[ProcessedChunk] = []
+        request_configs = kwargs.get("request_configs")
+        if request_configs is not None and len(request_configs) != 0:
+            assert isinstance(request_configs, dict)
+
+        chunk_infos = []
+        for start, end, key in self.token_database.process_tokens(
+            tokens=tokens,
+            mask=mask,
+            request_configs=request_configs,
+        ):
+            assert isinstance(key, CacheEngineKey)
+            chunk_infos.append((key, start, end))
+
+        # block_mapping: location -> [(CacheEngineKey, start, end)]
+        if (
+            "req_id" in kwargs
+            and kwargs["req_id"] in self.lookup_pins
+            and len(self.lookup_pins[kwargs["req_id"]]) == 1
+        ):
+            location = next(iter(self.lookup_pins[kwargs["req_id"]].keys()))
+            block_mapping = {location: chunk_infos}
+        else:
+            block_mapping = self.storage_manager.get_block_mapping(chunk_infos)
+
+        last_failed_block_start = None
+        for location, blocks in block_mapping.items():
+            keys = [key for key, _, _ in blocks]
+            memory_objs = self.storage_manager.batched_get(
+                keys=keys,
+                location=location,
+            )
+
+            used_keys: set[CacheEngineKey] = set()
+            for (key, start, end), memory_obj in zip(blocks, memory_objs, strict=False):
+                if memory_obj is None:
+                    logger.warning(
+                        "The cache block is in the storage, but it can't be retrieved"
+                    )
+                    if (
+                        last_failed_block_start is None
+                        # The minimum value should be taken here to ensure that
+                        # the prefix keys are all consecutive successful.
+                        or last_failed_block_start > start
+                    ):
+                        last_failed_block_start = start
+                    break
+                reordered_chunks.append((key, memory_obj, start, end))
+                tot_kv_size += memory_obj.get_size()
+                ret_mask[start:end] = True
+                used_keys.add(key)
+
+            for (key, _, _), memory_obj in zip(blocks, memory_objs, strict=False):
+                if memory_obj is not None and key not in used_keys:
+                    logger.debug(
+                        "ref_count_down for %s of %s as the previous key failed",
+                        key,
+                        location,
+                    )
+                    memory_obj.ref_count_down()
+
+        if last_failed_block_start is not None:
+            ret_mask[last_failed_block_start:] = False
+
+            kept_chunks: List[ProcessedChunk] = []
+            for key, memory_obj, start, end in reordered_chunks:
+                if end <= last_failed_block_start:
+                    kept_chunks.append((key, memory_obj, start, end))
+                else:
+                    tot_kv_size -= memory_obj.get_size()
+                    # This chunk will not be used. If the engine is configured
+                    # to remove-after-retrieve, the caller would normally call
+                    # remove (which frees the block), but since we are dropping
+                    # these chunks here, we must free them ourselves to avoid
+                    # leaking PD buffer pool memory.
+                    if self.remove_after_retrieve:
+                        assert self.storage_manager is not None
+                        self.storage_manager.remove(key, self.retrieve_locations)
+                        # Sync PDBackend.remove() does NOT call ref_count_down()
+                        # internally (unlike async PD and other backends), so we
+                        # must call it manually. See pd_backend.py line 605.
+                        if self._is_sync_pd_backend():
+                            memory_obj.ref_count_down()
+                    else:
+                        memory_obj.ref_count_down()
+            reordered_chunks = kept_chunks
+        return reordered_chunks, tot_kv_size
+=== local_cpu_backend.py get_blocking (205-224)
+        # TODO(Jiayi): optimize this with batching
+        for key, memory_obj in zip(keys, memory_objs, strict=False):
+            self.submit_put_task(
+                key, memory_obj, on_complete_callback=on_complete_callback
+            )
+
+    def get_blocking(
+        self,
+        key: CacheEngineKey,
+    ) -> Optional[MemoryObj]:
+        with self.cpu_lock:
+            if key not in self.hot_cache:
+                return None
+            memory_obj = self.hot_cache[key]
+            # ref count up for caller to avoid situation where the memory_obj
+            # is evicted from the local cpu backend before the caller calls
+            # ref count up themselves
+            memory_obj.ref_count_up()
+            return memory_obj
+

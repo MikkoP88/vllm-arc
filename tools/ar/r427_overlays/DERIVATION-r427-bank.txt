@@ -1,0 +1,8 @@
+the r427 oracle v2 = the r426 runner's own classifier defs (byte-identical,
+extracted from the oracle_read heredoc) + the constants read from the r426
+bank (oracle.txt md5 578ca09901fdd7f37ffb6eb70d4a538f, manifest md5 2841d0b483ee4cdb475cc04a36ff0999, census md5 09a7ac12a456d1098369cf217c231b7b).
+CAP=1024 KNOWN=1400 P1_MD5=2fa1e600775a36a4f1050d2926bb516a P2_MD5=68724289fb7f208766f0e363b1443575 L4_MD5=e5a6efa97f67629de06f491f89e88e3d LS2_MD5=eb9608d24d0d0c23e0c480ed29607a59
+PRIOR=contract=BROKEN-DEGENERATE why=deg_n=0_deg_l=2 parsed_n=10 parsed_l=11 nat_det=NONDET nat_fd=1 ld_det=NONDET ld_fd=1 x_det=NONDET x_fd=1 known_n=9 known_l=8 maj_n=1400 maj_l=1400 deg_n=0 deg_l=2 cap_n=3 cap_l=6 sigbad=0
+the r426 shape on the v2 scale: fisher_p(2, 11, 0, 10) = 0.2619 -- the count monopoly's own counts
+read p >= 0.05 on the one-sided scale (the r426 FAIL 1 retired as the
+small-population comparison its verdict said it was).

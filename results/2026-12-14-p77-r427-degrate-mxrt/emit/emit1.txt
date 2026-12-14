@@ -1,0 +1,252 @@
+R425_PINS_OK kit_rows=5 consts=17 image=vllm-arc:v0.30.0-b70-p74t
+R427_MXRT R427_MXRT_BLOCK_OK src=7efb846eb1563d9e356d0db29e038f2d new=52cef638be7e194a0e3baacf780c246f src_bytes=40634 new_bytes=49512 block_lines=216
+R427_BANK R427_BANK_OK defs_lines=126 cap=1024 known=1400 p1=2fa1e600775a36a4f1050d2926bb516a p2=68724289fb7f208766f0e363b1443575 l4=e5a6efa97f67629de06f491f89e88e3d ls2=eb9608d24d0d0c23e0c480ed29607a59 exp=21/21/17/17 prior_len=219 oracle_v2_md5=7b4fa12490dd853f96fe74e55a9bc34f bytes=18393
+R427_VEHICLES_OK overlay=52cef638be7e194a0e3baacf780c246f r424=7efb846eb1563d9e356d0db29e038f2d mxproof=9e2a35bf955cad52900011a5c7cbb4ba oracle_v2=7b4fa12490dd853f96fe74e55a9bc34f
+R427_MXPREFIX_OK len=179 oracle_v2_bytes=18393
+    'R426_'                                              got=0 expect=0
+    'R427_ORACLE_VERDICT'                                got=0 expect=0
+    'r426_oracle_stab_p74t.sh'                           got=0 expect=0
+    'p77_r426_oracle_stab'                               got=0 expect=0
+    'results/2026-12-14-p77-r426-oracle-stab'            got=0 expect=0
+    'R427_DEGRATE_VERDICT'                               got=3 expect=3
+    'r427_hypotheses'                                    got=2 expect=2
+    'p77_r427_degrate_mxrt'                              got=3 expect=3
+    'r427_degrate_mxrt_p74t.sh'                          got=3 expect=3
+    'nohup setsid bash /root/build/r427_degrate_mxrt_'   got=1 expect=1
+    'R427_NEXT:'                                         got=2 expect=2
+    'R427_LMC_BEGIN'                                     got=1 expect=1
+    'THE r427 DEGENERATE-RATE RESOLUTION LEG ON p74t'    got=2 expect=2
+    'set -uo pipefail'                                   got=1 expect=1
+    'R427_STALE_LEGDIR: FAIL'                            got=1 expect=1
+    'PROBE_CAP=1024'                                     got=1 expect=1
+    'PROBE_CAP=$PROBE_CAP'                               got=1 expect=1
+    'contract_class() {'                                 got=1 expect=1
+    'contract_class "$P1C"'                              got=1 expect=1
+    'RT_STORES_LO=$prev'                                 got=1 expect=1
+    'RT_STORES_HI=$prev'                                 got=1 expect=1
+    'wnobound'                                           got=3 expect=3
+    'R424_RTPROOF_OK'                                    got=3 expect=3
+    'the RAM-budget gate'                                got=1 expect=1
+    'churn_probe_pass CHURND'                            got=0 expect=0
+    'Stored [1-9][0-9]* out of total .* tokens'          got=0 expect=0
+    'R427_A_CHURNSCORE class=HELD'                       got=1 expect=1
+    'R427_A_CHURNSCORE class=BROKEN'                     got=1 expect=1
+    'build_warm_payloads() {'                            got=1 expect=1
+    'warm_trigger() {'                                   got=1 expect=1
+    'warm_trigger "before cell churn"'                   got=1 expect=1
+    'warm_trigger "before the battery"'                  got=1 expect=1
+    'stores_now=$n1 polls=$polls'                        got=1 expect=1
+    'chunk_read() {'                                     got=1 expect=1
+    'chunk_gate() {'                                     got=1 expect=1
+    'chunk_load_term() {'                                got=1 expect=1
+    'chunk_gate "$MTP_S1" "$MTP_E1" "$STORES1" "$D/ch'   got=1 expect=1
+    'chunk_gate pre=$CP_PRE'                             got=1 expect=1
+    'R427_A_P1WINDOW_OK'                                 got=1 expect=1
+    'R427_A_P1WINDOW: FAIL'                              got=1 expect=1
+    'R427_A_CHUNKLOAD_OK'                                got=1 expect=1
+    'R427_A_CHUNKLOAD: FAIL'                             got=1 expect=1
+    'P = 1152'                                           got=1 expect=1
+    'B = 8192'                                           got=1 expect=1
+    'KS = [11]'                                          got=1 expect=1
+    'OVERLAY_DET=$R/r427/r427_mxrt_probe_det.py'         got=1 expect=1
+    'OVERLAY_DET_MD5=52cef638be7e194a0e3baacf780c246f'   got=1 expect=1
+    'R424_DET=$R/r424/r424_rt_probe_det.py'              got=1 expect=1
+    'R424_DET_MD5=7efb846eb1563d9e356d0db29e038f2d'      got=1 expect=1
+    'MXPROOF=$R/r427/r427_mxproof.py'                    got=1 expect=1
+    'MXPROOF_MD5=9e2a35bf955cad52900011a5c7cbb4ba'       got=1 expect=1
+    'ARC_PD_LMCDIAG_DET=$OVERLAY_DET'                    got=1 expect=1
+    'R427_OVERLAY: FAIL'                                 got=1 expect=1
+    'ship tools/ar/r427_overlays/r427_mxrt_probe_det.'   got=1 expect=1
+    'R427_MXPROOF_OK'                                    got=3 expect=3
+    'R427_MXPROOF: REFUSED'                              got=3 expect=3
+    'grep -q "^R427_MXPROOF_OK" "$D/mxproof.txt"'        got=1 expect=1
+    '-v "$MXPROOF":/tmp/mx.py:ro'                        got=1 expect=1
+    '-v "$R424_DET":/tmp/r424.py:ro'                     got=1 expect=1
+    '/tmp/mx.py --overlay /tmp/ov.py --overlay-md5 '     got=1 expect=1
+    '/tmp/x.py --overlay /tmp/ov.py --overlay-md5 '      got=1 expect=1
+    '/tmp/rt.py --overlay /tmp/ov.py --overlay-md5 '     got=1 expect=1
+    '--r424 /tmp/r424.py --r424-md5 '                    got=1 expect=1
+    '--adapter $SP/vllm_gaudi/xpu/patches/lmcint/vllm'   got=1 expect=1
+    'R420_PROBEPROOF_OK'                                 got=2 expect=2
+    'build_battery_payloads() {'                         got=1 expect=1
+    'bat_pass() {'                                       got=1 expect=1
+    'bat_census() {'                                     got=1 expect=1
+    'vfield() {'                                         got=1 expect=1
+    'oracle_read() {'                                    got=1 expect=1
+    'battery_cell() {'                                   got=1 expect=1
+    'battery_cell\n'                                     got=1 expect=1
+    'bat_mark $1 s=$s e=$e'                              got=1 expect=1
+    'R427_BAT_PAYLOADS: WARN'                            got=1 expect=1
+    'R427_BAT_NONVACUOUS'                                got=2 expect=2
+    'R427_BAT_SIGNATURE'                                 got=2 expect=2
+    'R427_BAT_NATIVE_DET'                                got=1 expect=1
+    'R427_BAT_LOADED_DET'                                got=1 expect=1
+    'R427_BAT_CONTRACT_OK'                               got=1 expect=1
+    'R427_BAT_CONTRACT: FAIL'                            got=1 expect=1
+    'def majority(pop):'                                 got=1 expect=1
+    'def fisher_p('                                      got=1 expect=1
+    'local RAW="${2%.out}_resp.json"'                    got=1 expect=1
+    '-o "$RAW" 2>/dev/null || : > "$RAW"'                got=1 expect=1
+    '"$1" "$RAW" > "$2" 2>&1'                            got=1 expect=1
+    'churn_pass1_resp.json churn_pass2_resp.json'        got=2 expect=2
+    'mx_census_all() {'                                  got=1 expect=1
+    'mx_census_all > "$D/mx_census.txt"'                 got=1 expect=1
+    '_mx_${MXV:-NA}'                                     got=2 expect=2
+    '_idv_${IDV_CLS:-NA}_seat_instance_'                 got=2 expect=2
+    'R427_CELLF_BEGIN'                                   got=0 expect=0
+    'R427_CELLF_END'                                     got=0 expect=0
+    'boot_has() {'                                       got=0 expect=0
+    'build_cellf_payloads() {'                           got=0 expect=0
+    'cellf_reads() {'                                    got=0 expect=0
+    'r421_census_F'                                      got=0 expect=0
+    'R427_F_'                                            got=0 expect=0
+    'cellF'                                              got=0 expect=0
+    'CELLF'                                              got=0 expect=0
+    'cellf'                                              got=0 expect=0
+    'ARC_LMC=0'                                          got=0 expect=0
+    'f_verdict'                                          got=0 expect=0
+    'churn_cell_mixed'                                   got=1 expect=1
+    'ENGINE_SETTLE|BOOT_STALL|GPU_MEM_BEFORE_BOOT|KER'   got=1 expect=1
+    'docker rm -f $CNAME'                                got=2 expect=2
+    'GATE_FAIL=$((GATE_FAIL+1))'                         got=70 expect=70
+    'p74s'                                               got=12 expect=12
+    'p74r'                                               got=6 expect=6
+    'p74q'                                               got=6 expect=6
+    'p74p'                                               got=5 expect=5
+    '512'                                                got=5 expect=5
+    'gemma'                                              got=1 expect=1
+    'R427_C_MXWRAP_OK'                                   got=1 expect=1
+    'R427_C_MXARM_OK'                                    got=1 expect=1
+    'R427_C_MXLOAD_OK'                                   got=1 expect=1
+    'R427_C_MXPOS_OK'                                    got=1 expect=1
+    'R427_C_MXP1_OK'                                     got=1 expect=1
+    'R427_C_MXNAT_OK'                                    got=1 expect=1
+    'R427_C_MXVAC_OK'                                    got=1 expect=1
+    'R427_C_MXWINDOWS_OK'                                got=1 expect=1
+    'R427_C_MXWRAP: FAIL'                                got=1 expect=1
+    'R427_C_MXARM: FAIL'                                 got=1 expect=1
+    'R427_C_MXLOAD: FAIL'                                got=1 expect=1
+    'R427_C_MXPOS: FAIL'                                 got=1 expect=1
+    'R427_C_MXP1: FAIL'                                  got=1 expect=1
+    'R427_C_MXNAT: FAIL'                                 got=1 expect=1
+    'R427_C_MXVAC: FAIL'                                 got=1 expect=1
+    'R427_C_MXWINDOWS: FAIL'                             got=1 expect=1
+    'CAP = 1024'                                         got=1 expect=1
+    'KNOWN = 1400'                                       got=1 expect=1
+    'P1_MD5 = "2fa1e600775a36a4f1050d2926bb516a"'        got=1 expect=1
+    'P2_MD5 = "68724289fb7f208766f0e363b1443575"'        got=1 expect=1
+    'L4_MD5 = "e5a6efa97f67629de06f491f89e88e3d"'        got=1 expect=1
+    'LS2_MD5 = "eb9608d24d0d0c23e0c480ed29607a59"'       got=1 expect=1
+    'EXP = {"C": (21, 21), "FISHER": (17, 17), "ISO":'   got=1 expect=1
+    runner stale 1: PARENT=0646e7066dceae57a1454660de5d1b714f6371eb   # p74s
+    runner stale 2: GRAND=166e69b8f10557c14e3796fff67d6f8352dff0e8   # p74r
+    runner stale 3: GREAT=5b724a4fdef693300955621df4530ac93311d148   # p74q
+    runner stale 4: GGREAT=c95a9744eddb61184c7d3530bd8e1e24491ee8a5   # p74p
+    runner stale 5: KIT_MD5=49f4d10b7920539151493044fbaab328         # the r421 kit adapter (the p74s CONVERGED set + th
+    runner stale 6: DET_MD5=563832177444610436af5d15639ed46c         # the r418 kit detector (the registry publish: the 
+    runner stale 7: XFER_MD5=6c4dd9f4372b895a8bfa7811b3ab9619        # the r418 transfer shadow (the ptrs-branch page-vi
+    runner stale 8: || { echo "R427_PARENT_PIN_MISMATCH (need the p74s parent pin 0646e706)"; exit 1; }
+    runner stale 9: || { echo "R427_GRANDPARENT_PIN_MISMATCH (need the p74r grandparent pin 166e69b8)"; exit 1; }
+    runner stale 10: || { echo "R427_GREATGRANDPARENT_PIN_MISMATCH (need the p74q great-grandparent pin 5b724a4f)"; exit 
+    runner stale 11: || { echo "R427_GREATGREATGRANDPARENT_PIN_MISMATCH (need the p74p great-great-grandparent pin c95a97
+    runner stale 12: # p74m/p74n/p74o/p74p/p74q/p74r/p74s/p74t
+    runner stale 13: # overlays: p74q touched the adapter + the detector; p74r the detector
+    runner stale 14: # only; p74s the detector + the transfer shadow -- the 2-FILE lmcint
+    runner stale 15: || { echo "R427_LMCKIT_STALE (lmcint/vllm_v1_adapter.py md5='$KITMD5_A' != $KIT_MD5 -- the r421 adap
+    runner stale 16: echo "R427_MANIFEST_OK (p74t @ $PIN, the r422 build, p74s parent, p74r grandparent, p74q great-grand
+    runner old 1: # CELL C -- the r426 cell-C leg carried VERBATIM (the r423 gates + the FM
+    runner old 2: #      tiers): the r427 overlay = the r424 vehicle + THE IDX/MAMBA
+    runner old 3: #      ROUND-TRIP REGISTRY at the two connectors the r424 scope law named.
+    runner old 4: # probe overlay + THE r424 ROUND-TRIP
+    runner old 5: # r424 vehicle, md5-gated: its committed
+    runner old 6: R424_DET=$R/r424/r424_rt_probe_det.py  # the r427 overlay's DERIVATION
+    runner old 7: # + r424 proofs ran GREEN over the r427
+    runner old 8: R416_DET=$R/r424/r416_probe_det.py   # the committed r416 control
+    runner old 9: PROOF=$R/r424/r420_probeproof_p74s.py  # the offline CPU proof (the
+    runner old 10: RTPROOF=$R/r424/r424_rtproof.py  # the rt registry's offline CPU
+    runner old 11: # r388b-r424 cap of 512 completion tokens. In the 26-record banked churn
+    runner old 12: # A RECORDED COVARIATE, never a contract leg: the r424 p2 record STATES
+    runner old 13: # THE ZERO-COUNT-BOUND LAW (r425 -- the r424 leg's FAIL 1, a READER
+    runner old 14: # represents (the r424 lo bound was read BEFORE pass 1: stores=0),
+    runner old 15: # the r424 record's FAIL 2: BOTH passes ran to the cap and the old
+    runner old 16: # r394g cellC + rig pairs and the r424 cellC pair; every SALAD,
+    runner old 17: # answered 1400 [r394f] and 1001 [r409b]). r425 adds what the r424
+    runner old 18: # r423 class was a REPETITION the byte bands alone read coherent);
+    runner old 19: # completion, read through cue-calibrated patterns -- the r424 tail
+    runner old 20: # answered 1400 [r394f] / 1001 [r409b] / 1400 [the r423 bank] /
+    runner old 21: # 1399-at-the-cap [r424]) -- the native side of ONE pair is not
+    runner old 22: echo "R427_LMC_BEGIN $(date -u +%Y-%m-%dT%H:%M:%SZ) image=$IMG cellC=$MODELM+ARC_SPEC=3+ARC_SPEC_IND
+    runner old 23: echo "R427_R416CONTROL: FAIL (r416=$RMD want=$R416_DET_MD5 -- ship tools/ar/r416_overlays/r416_probe
+    runner old 24: echo "R427_PROBEPROOF: REFUSED (proof=$PMD want=$PROOF_MD5 -- ship tools/ar/r420_probeproof_p74s.py 
+    runner old 25: # ---- THE r424 RT PROOF PREFLIGHT (the registry's own offline CPU
+    runner old 26: echo "R427_RTPROOF: REFUSED (rt proof=$RTMD want=$RTPROOF_MD5 -- ship tools/ar/r424_rtproof.py to $R
+    runner old 27: # the census cannot read. The docker block below is the r424 proof
+    runner old 28: # its r424 derivation source + the installed adapter's md5 mounted beside
+    runner old 29: echo "R427_MXPROOF: REFUSED (the r424 derivation source=$R4MD want=$R424_DET_MD5 -- ship tools/ar/r4
+    runner old 30: -v "$R424_DET":/tmp/r424.py:ro \
+    runner old 31: 'SP=/opt/venv/lib/python3.12/site-packages; find $SP/vllm_gaudi -name __pycache__ -type d -exec rm -
+    runner old 32: echo "R427_MXPROOF_OK (the mx registry's offline CPU proof GREEN on this image's own bytes + the shi
+    runner old 33: # ================= CELL C (r424: THE CONTENT ROUND-TRIP LEG) ==================
+    runner old 34: # REGISTERED-READBACK capture block (BYTE-IDENTICAL to the r420/r423
+    runner old 35: # probe-proven live at r420 + r423; the image bytes never touched) --
+    runner old 36: # registry (the r424 addition; its own offline proof preflights it).
+    runner old 37: # WHAT r423 PROVED, AND WHAT IT LEFT OPEN: the r421 fix ENGAGED live --
+    runner old 38: echo "R427_CELLC_BEGIN (the FM2/FM3 byte-fidelity probe boot + the r424 round-trip registry: the cel
+    runner old 39: # ---- the r421 BOOT census (r423: a CAPTURE POINT, never a gate -- the
+    runner old 40: # ---- THE r421 SLOT-PLAN GATES (r423 NEW: THE FIX AT THE LIVE SEAM. The
+    runner old 41: # re-told r423 under the CORRECTED CENSUS LAW -- the r420 lesson: the
+    runner old 42: # (r420 NEW; re-told r424: the marks bound the windows inside churn_cell;
+    runner old 43: # never a recovery [r423: 0.98 loaded acceptance on the uniform
+    runner old 44: # the r423 class again (RED); an unreadable guard = RED (never green over
+    runner old 45: # THE ZERO-COUNT-BOUND LAW (r425 -- the r424 leg's FAIL 1, a READER
+    runner old 46: # of zero. An ABSENT bound row IS the count 0 it represents (the r424
+    runner old 47: echo "R427_C_MTPACC: FAIL (REP-INFLATED -- acceptance read on a REPETITIVE output: a draft trivially
+    runner old 48: # ---- THE HYPOTHESIS LEDGER, CLASS-ROUTED (r425: the r424 content round
+    runner old 49: # a verdict on the engine -- the r424 leg routed it FOREIGN-LINEAGE:
+    runner old 50: RTV="LINEAGE-UNREADABLE (every loaded row HIT + zero offset misses BUT the lineage reader returned $
+    runner old 51: MTV="REP-INFLATED (acceptance read on a REPETITIVE output -- a draft trivially predicts a repeated t
+    runner old 52: HELD_TXT="held behind the repetition guard -- the r420 p2-SALAD class and the r423 p2-REPETITION cla
+    runner old 53: IDV="HELD-CAPPED (the content contract held -- p2 coherent [byte bands + NO repetition] + the SAME l
+    runner old 54: # r423 bank, 1399-at-the-cap in r424) while the LOADED pass stated 1400
+    runner old 55: # The r424 registry closed the external store's two ends at the armed
+    runner old 56: # r424 scope law named (the r409b consumer-side set) at their connector
+    runner old 57: echo "R427_NEXT: read the corpora FIRST -- $D/mxproof.txt [the mx registry's preflight proof] + $D/r
+    'R426_'                                              got=0 expect=0
+    'r426_oracle_stab_p74t.sh'                           got=0 expect=0
+    'p77_r426_oracle_stab'                               got=0 expect=0
+    'tools/ar/r426_ship_oracle.sh'                       got=0 expect=0
+    'R427_ORACLE_VERDICT'                                got=0 expect=0
+    'R427_DEGRATE_VERDICT'                               got=2 expect=2
+    'r427_degrate_mxrt_p74t.sh'                          got=7 expect=7
+    'p77_r427_degrate_mxrt'                              got=3 expect=3
+    'tools/ar/r427_ship_degrate.sh'                      got=2 expect=2
+    'R427_'                                              got=28 expect=28
+    'RUNNER_MD5='                                        got=1 expect=1
+    'set -euo pipefail'                                  got=1 expect=1
+    'an r427 runner process is live'                     got=1 expect=1
+    'R424_RTPROOF_OK'                                    got=1 expect=1
+    'R420_PROBEPROOF_OK'                                 got=1 expect=1
+    'R427_MXPROOF_OK'                                    got=1 expect=1
+    'r424_rt_probe_det.py'                               got=5 expect=5
+    'r424_rtproof.py'                                    got=5 expect=5
+    'r427_mxrt_probe_det.py'                             got=5 expect=5
+    'r427_mxproof.py'                                    got=5 expect=5
+    'DST427'                                             got=6 expect=6
+    'check_md5 "'                                        got=7 expect=7
+    'R427_LOCAL_MD5_OK'                                  got=1 expect=1
+    'R427_SHIP_MD5_MISMATCH'                             got=7 expect=7
+    'the eight files are TRACKED-COMMITTED-CLEAN'        got=1 expect=1
+    'the eight shipped/plumbed files TRACKED-COMMITTE'   got=1 expect=1
+    'THREE offline CPU proof preflights'                 got=1 expect=1
+    'p74s'                                               got=5 expect=5
+    ship old 1: #     the committed r424 vehicle -- its bytes BYTE-IDENTICAL + ONE blank
+    ship old 2: #   - the r424 probe overlay (tools/ar/r424_overlays/r424_rt_probe_det.py
+    ship old 3: #     proof mounts both for the prefix law; the r420 + r424 proofs ran
+    ship old 4: DST=/root/build/r424
+    ship old 5: echo "== r427 degenerate-rate ship (the r427 vehicle [the r420 probe + the r424 round-trip registry 
+    ship old 6: echo "R427_SHIP_MD5_OK (7 files: the r427 overlay $MXOVERLAY_MD5 + the mx proof $MXPROOF_MD5 + the r
+    [embedded] the oracle v2            got=1 expect=1
+    [embedded] the mx census reader     got=1 expect=1
+    [embedded] the mx gate block        got=1 expect=1
+R427_EMIT_OK md5 runner=5dfd91323dbfcb3db9e7d1db7ab88c52 ship=89b5cc5b162906e50499435a1a80774a
+R427_RUNNER_OK (the degenerate-rate runner + the ship tool + both derivation diffs)
