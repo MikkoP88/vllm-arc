@@ -1,0 +1,174 @@
+FILE vllm/utils/system_utils.py md5=03fbcb99e68dac3619abb41050633df7 lines=333
+=== vllm/utils/system_utils.py 150-262 (the proxy class + decorate_logs)
+L1+149	    elif xpu_is_initialized():
+L2+149	        reasons.append("XPU is initialized")
+L3+149	
+L4+149	    if in_wsl():
+L5+149	        reasons.append("WSL is detected and NVML is not compatible with fork")
+L6+149	
+L7+149	    if reasons:
+L8+149	        logger.warning(
+L9+149	            "We must use the `spawn` multiprocessing start method. "
+L10+149	            "Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. "
+L11+149	            "See https://docs.vllm.ai/en/latest/usage/"
+L12+149	            "troubleshooting.html#python-multiprocessing "
+L13+149	            "for more information. Reasons: %s",
+L14+149	            "; ".join(reasons),
+L15+149	        )
+L16+149	        os.environ["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
+L17+149	
+L18+149	
+L19+149	def get_mp_context():
+L20+149	    """Get a multiprocessing context with a particular method (spawn or fork).
+L21+149	    By default we follow the value of the VLLM_WORKER_MULTIPROC_METHOD to
+L22+149	    determine the multiprocessing method (default is fork). However, under
+L23+149	    certain conditions, we may enforce spawn and override the value of
+L24+149	    VLLM_WORKER_MULTIPROC_METHOD.
+L25+149	    """
+L26+149	    _maybe_force_spawn()
+L27+149	    # (ROCm): Sync GPU visibility env vars so spawned children inherit
+L28+149	    # consistent values. Must run after _maybe_force_spawn and regardless
+L29+149	    # of whether spawn was already set.
+L30+149	    _sync_visible_devices_env_vars()
+L31+149	    mp_method = envs.VLLM_WORKER_MULTIPROC_METHOD
+L32+149	    return multiprocessing.get_context(mp_method)
+L33+149	
+L34+149	
+L35+149	def set_process_title(
+L36+149	    name: str,
+L37+149	    suffix: str = "",
+L38+149	    prefix: str = envs.VLLM_PROCESS_NAME_PREFIX,
+L39+149	) -> None:
+L40+149	    """Set the current process title with optional suffix."""
+L41+149	    try:
+L42+149	        import setproctitle
+L43+149	    except ImportError:
+L44+149	        return
+L45+149	
+L46+149	    if suffix:
+L47+149	        name = f"{name}_{suffix}"
+L48+149	
+L49+149	    setproctitle.setproctitle(f"{prefix}::{name}")
+L50+149	
+L51+149	
+L52+149	def _add_prefix(file: TextIO, worker_name: str, pid: int) -> None:
+L53+149	    """Add colored prefix to file output for log decoration."""
+L54+149	    is_tty = hasattr(file, "isatty") and file.isatty()
+L55+149	    if (
+L56+149	        envs.NO_COLOR
+L57+149	        or envs.VLLM_LOGGING_COLOR == "0"
+L58+149	        or (envs.VLLM_LOGGING_COLOR != "1" and not is_tty)
+L59+149	    ):
+L60+149	        prefix = f"({worker_name} pid={pid}) "
+L61+149	    else:
+L62+149	        prefix = f"{CYAN}({worker_name} pid={pid}){RESET} "
+L63+149	    # Use the original write to avoid nesting prefixes on repeated calls.
+L64+149	    file_write = getattr(file, "_original_write", file.write)
+L65+149	
+L66+149	    def write_with_prefix(s: str):
+L67+149	        if not s:
+L68+149	            return
+L69+149	        if file.start_new_line:  # type: ignore[attr-defined]
+L70+149	            file_write(prefix)
+L71+149	        idx = 0
+L72+149	        while (next_idx := s.find("\n", idx)) != -1:
+L73+149	            next_idx += 1
+L74+149	            file_write(s[idx:next_idx])
+L75+149	            if next_idx == len(s):
+L76+149	                file.start_new_line = True  # type: ignore[attr-defined]
+L77+149	                return
+L78+149	            file_write(prefix)
+L79+149	            idx = next_idx
+L80+149	        file_write(s[idx:])
+L81+149	        file.start_new_line = False  # type: ignore[attr-defined]
+L82+149	
+L83+149	    file.start_new_line = True  # type: ignore[attr-defined]
+L84+149	    file._original_write = file_write  # type: ignore[attr-defined]
+L85+149	    file.write = write_with_prefix  # type: ignore[method-assign]
+L86+149	
+L87+149	
+L88+149	def decorate_logs(
+L89+149	    process_name: str | None = None, *, skip_if_decorated: bool = False
+L90+149	) -> None:
+L91+149	    """Decorate stdout/stderr with process name and PID prefix."""
+L92+149	    # Respect VLLM_CONFIGURE_LOGGING environment variable
+L93+149	    if not envs.VLLM_CONFIGURE_LOGGING:
+L94+149	        return
+L95+149	
+L96+149	    if skip_if_decorated and hasattr(sys.stdout, "_original_write"):
+L97+149	        return
+L98+149	
+L99+149	    if process_name is None:
+L100+149	        process_name = get_mp_context().current_process().name
+L101+149	
+L102+149	    pid = os.getpid()
+L103+149	    _add_prefix(sys.stdout, process_name, pid)
+L104+149	    _add_prefix(sys.stderr, process_name, pid)
+L105+149	
+L106+149	
+L107+149	def kill_process_tree(pid: int):
+L108+149	    """
+L109+149	    Kills all descendant processes of the given pid by sending SIGKILL.
+L110+149	
+L111+149	    Args:
+L112+149	        pid (int): Process ID of the parent process
+L113+149	    """
+=== vllm/v1/engine/core.py 1285-1306 (the EngineCore decorator)
+
+        # Ensure we can serialize transformer config after spawning
+        maybe_register_config_serialize_by_value()
+
+        engine_core: EngineCoreProc | None = None
+        signal_callback: SignalCallback | None = None
+        clean_shutdown = False
+        try:
+            vllm_config: VllmConfig = kwargs["vllm_config"]
+            parallel_config: ParallelConfig = vllm_config.parallel_config
+            data_parallel = parallel_config.data_parallel_size > 1 or dp_rank > 0
+            if data_parallel:
+                parallel_config.data_parallel_rank_local = local_dp_rank
+                process_title = f"EngineCore_DP{dp_rank}"
+            else:
+                process_title = "EngineCore"
+            set_process_title(process_title)
+            maybe_init_worker_tracer("vllm.engine_core", "engine_core", process_title)
+            decorate_logs()
+            if parallel_config.numa_bind:
+                numa_utils.log_current_affinity_state(process_title)
+
+=== vllm/v1/executor/multiproc_executor.py 1062-1096 (the worker decorator)
+    def setup_proc_title_and_log_prefix(enable_ep: bool) -> None:
+        # Check if parallel groups are initialized first
+        if not model_parallel_is_initialized():
+            # Parallel groups not yet initialized, use default process name
+            set_process_title(name="Worker")
+            decorate_logs("Worker")
+            return
+
+        dp_size = get_dp_group().world_size
+        dp_rank = get_dp_group().rank_in_group
+        pp_size = get_pp_group().world_size
+        pp_rank = get_pp_group().rank_in_group
+        pcp_size = get_pcp_group().world_size
+        pcp_rank = get_pcp_group().rank_in_group
+        tp_size = get_tp_group().world_size
+        tp_rank = get_tp_group().rank_in_group
+        dcp_size = get_dcp_group().world_size
+        dcp_rank = get_dcp_group().rank_in_group
+        process_name = "Worker"
+        if dp_size > 1:
+            process_name += f"_DP{dp_rank}"
+        if pp_size > 1:
+            process_name += f"_PP{pp_rank}"
+        if pcp_size > 1:
+            process_name += f"_PCP{pcp_rank}"
+        if tp_size > 1:
+            process_name += f"_TP{tp_rank}"
+        if dcp_size > 1:
+            process_name += f"_DCP{dcp_rank}"
+        if enable_ep:
+            ep_rank = get_ep_group().rank_in_group
+            process_name += f"_EP{ep_rank}"
+        set_process_title(name=process_name)
+        decorate_logs(process_name)
+

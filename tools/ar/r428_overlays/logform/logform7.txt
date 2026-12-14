@@ -1,0 +1,20 @@
+t0=2026-12-14T11:40:23Z
+INFO 12-14 11:40:25 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-14 11:40:25 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-14 11:40:25 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-14 11:40:25 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+IMPORT_OK secs=5.1 file=/opt/venv/lib/python3.12/site-packages/vllm/utils/system_utils.py md5=03fbcb99e68dac3619abb41050633df7 lines=333
+ENV module False 'auto'
+SIG (file: 'TextIO', worker_name: 'str', pid: 'int') -> 'None'
+PREFIX_BYTES '\x1b[0;36m' '\x1b[0;0m'
+FILE plain.log colored=False bytes=265 has_cyan=False has_cr=False
+b'(Worker_TP0 pid=4242) [r427mx] store tier=idx si=0 start=1152 bytes=64 zero=0 p1=0 pid=8\n(Worker_TP0 pid=4242) [r427mx] load tier=mam li=0 start=11520 bytes=17399808 hit=1 miss=0 zero=0 zhit=0 pos=0 p1n=1 src_si=2 src_start=0 nstarts=1 pid=8\n(Worker_TP0 pid=4242) \n'
+FILE color.log colored=True bytes=304 has_cyan=True has_cr=False
+b'\x1b[0;36m(Worker_TP0 pid=4242)\x1b[0;0m [r427mx] store tier=idx si=0 start=1152 bytes=64 zero=0 p1=0 pid=8\n\x1b[0;36m(Worker_TP0 pid=4242)\x1b[0;0m [r427mx] load tier=mam li=0 start=11520 bytes=17399808 hit=1 miss=0 zero=0 zhit=0 pos=0 p1n=1 src_si=2 src_start=0 nstarts=1 pid=8\n\x1b[0;36m(Worker_TP0 pid=4242)\x1b[0;0m \n'
+BARE b'[r427mx] store tier=idx si=0 start=1152 bytes=64 zero=0 p1=0 pid=8\n[r427mx] load tier=mam li=0 start=11520 bytes=17399808 hit=1 miss=0 zero=0 zhit=0 pos=0 p1n=1 src_si=2 src_start=0 nstarts=1 pid=8\n'
+ENV_AFTER False 'auto'
+IMPORT_RC=0
