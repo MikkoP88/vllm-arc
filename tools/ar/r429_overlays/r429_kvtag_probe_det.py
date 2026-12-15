@@ -1768,8 +1768,22 @@ def _kv_boot():
                          f"deferred=0 pid={_KV_PID}")
         else:
             _mx_bootline(f"[kvseedwrap] deferred seed-absent pid={_KV_PID}")
-            threading.Thread(target=_kv_poll_seed, name="r429kvs",
-                             daemon=True).start()
+            # the seed seats are worker-side by construction (the p41 glue
+            # + mamba_utils import in the TP workers' init only); the
+            # EngineCore never imports them, so a 600-s waiter there is
+            # structurally doomed and its NOT-INSTALLED timeout reads as a
+            # seed_fail the census cannot tell from a real one (the live
+            # leg's single RED). The EngineCore is identified at boot by
+            # its own running module -- vllm.v1.engine.core is in
+            # sys.modules there before lmcache's chain fires, and the
+            # worker graph never imports it (probed on the image's own
+            # bytes: gpu_worker's graph + after-mamba both False); the
+            # deferred line above is the EngineCore's healthy TERMINAL
+            # form. Arm the waiter only where the seed can still appear;
+            # a genuinely broken worker still times out LOUD (seed_fail).
+            if "vllm.v1.engine.core" not in sys.modules:
+                threading.Thread(target=_kv_poll_seed, name="r429kvs",
+                                 daemon=True).start()
     except Exception as e:  # noqa: BLE001
         _mx_bootline(f"[kvseedwrap] PROBE-FAIL {e!r} pid={_KV_PID}")
 
