@@ -1,0 +1,225 @@
+(Worker_TP0 pid=962) [kvkey] n=2121 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5366019293884913898 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2121 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5366019293884913898 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2122 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3665830355770625599 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2122 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3665830355770625599 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2123 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-9147548258672090050 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2123 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-9147548258672090050 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2124 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=470144558739466562 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2124 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=470144558739466562 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2125 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3775238827630523117 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2125 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3775238827630523117 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2126 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-4008112712178045171 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2126 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-4008112712178045171 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2127 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=766503401075609759 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2127 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=766503401075609759 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2128 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-237521454308809233 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2128 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-237521454308809233 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2129 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6887909044114008779 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2129 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6887909044114008779 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2130 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5232647318208601409 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2130 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5232647318208601409 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2131 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=7141775150881251012 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2131 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=7141775150881251012 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2132 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6647510624861312356 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2132 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6647510624861312356 pid=1068
+(Worker_TP0 pid=962) [kvhit] eng=vllm-instance n=12 hit=0 tag=12 pin=1 pid=962
+(Worker_TP1 pid=1068) [kvhit] eng=vllm-instance n=12 hit=0 tag=12 pin=1 pid=1068
+(Worker_TP0 pid=962) [kvop] op=lookup eng=vllm-instance tier=attn cfg=1 keys=12 tag=12 walk=a kn=2133 kt=2133 ku=0 kl=0 ret=0 pid=962
+(Worker_TP1 pid=1068) [kvop] op=lookup eng=vllm-instance tier=attn cfg=1 keys=12 tag=12 walk=a kn=2133 kt=2133 ku=0 kl=0 ret=0 pid=1068
+(APIServer pid=13) INFO 12-15 20:21:13 [loggers.py:315] Engine 000: Avg prompt throughput: 0.7 tokens/s, Avg generation throughput: 0.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.5%
+(APIServer pid=13) INFO 12-15 20:21:13 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.00, Accepted throughput: 0.40 tokens/s, Drafted throughput: 1.20 tokens/s, Accepted: 4 tokens, Drafted: 12 tokens, Per-position acceptance rate: 0.500, 0.250, 0.250, Avg Draft acceptance rate: 33.3%
+(APIServer pid=13) INFO 12-15 20:21:23 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 11.3%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.1%
+(Worker_TP1 pid=1068) [kvkey] n=2133 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5366019293884913898 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2133 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5366019293884913898 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2134 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3665830355770625599 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2134 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3665830355770625599 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2135 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-9147548258672090050 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2135 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-9147548258672090050 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2136 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=470144558739466562 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2137 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3775238827630523117 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2138 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-4008112712178045171 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2136 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=470144558739466562 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2137 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3775238827630523117 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2139 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=766503401075609759 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2138 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-4008112712178045171 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2139 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=766503401075609759 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=565 start=0 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=565 start=0 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=566 start=1152 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=566 start=1152 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=567 start=2304 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=567 start=2304 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=568 start=3456 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=568 start=3456 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=569 start=4608 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=569 start=4608 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=570 start=5760 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=570 start=5760 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=571 start=6912 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-15 20:21:28,408] LMCache INFO:[0m [req_id=unspecified] Stored 8064 out of total 8064 tokens. size: 0.0026 GB, cost 47.1120 ms, throughput: 0.0561 GB/s; offload_time: 46.9540 ms, put_time: 0.0867 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=7 tag=7 walk=- kn=2140 kt=2140 ku=0 kl=0 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2140 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5366019293884913898 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2141 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3665830355770625599 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2142 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-9147548258672090050 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=571 start=6912 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2143 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=470144558739466562 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2144 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3775238827630523117 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2145 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-4008112712178045171 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2146 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=766503401075609759 pid=1068
+(Worker_TP0 pid=962) [32;20m[2026-12-15 20:21:28,409] LMCache INFO:[0m [req_id=unspecified] Stored 8064 out of total 8064 tokens. size: 0.0026 GB, cost 47.4191 ms, throughput: 0.0557 GB/s; offload_time: 47.2607 ms, put_time: 0.0883 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=7 tag=7 walk=- kn=2140 kt=2140 ku=0 kl=0 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2140 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5366019293884913898 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2141 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3665830355770625599 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2142 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-9147548258672090050 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2143 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=470144558739466562 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2144 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=3775238827630523117 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2145 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-4008112712178045171 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2146 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=766503401075609759 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=203-203of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=203-203of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=565 rows=1152 blk=203-203 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=565 rows=1152 blk=203-203 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=167-167of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=167-167of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=566 rows=1152 blk=167-167 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=566 rows=1152 blk=167-167 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=130-130of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=130-130of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=567 rows=1152 blk=130-130 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=567 rows=1152 blk=130-130 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=121-121of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=121-121of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=568 rows=1152 blk=121-121 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=568 rows=1152 blk=121-121 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=71-71of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=71-71of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=569 rows=1152 blk=71-71 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=569 rows=1152 blk=71-71 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=188-188of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=188-188of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=570 rows=1152 blk=188-188 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=570 rows=1152 blk=188-188 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=212-212of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=212-212of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=571 rows=1152 blk=212-212 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-15 20:21:32,189] LMCache INFO:[0m [req_id=unspecified] Stored 8064 out of total 8064 tokens. size: 0.0436 GB, cost 3779.8464 ms, throughput: 0.0115 GB/s; offload_time: 3779.7037 ms, put_time: 0.1023 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=7 tag=7 walk=- kn=2147 kt=2147 ku=0 kl=0 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2147 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-237521454308809233 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2148 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6887909044114008779 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2149 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5232647318208601409 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2150 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=7141775150881251012 pid=1068
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=572 start=8064 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=573 start=9216 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=571 rows=1152 blk=212-212 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=574 start=10368 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [32;20m[2026-12-15 20:21:32,205] LMCache INFO:[0m [req_id=unspecified] Stored 8064 out of total 8064 tokens. size: 0.0436 GB, cost 3795.6677 ms, throughput: 0.0115 GB/s; offload_time: 3795.5288 ms, put_time: 0.1012 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=7 tag=7 walk=- kn=2147 kt=2147 ku=0 kl=0 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=575 start=11520 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-15 20:21:32,208] LMCache INFO:[0m [req_id=unspecified] Stored 4608 out of total 4608 tokens. size: 0.0015 GB, cost 16.6307 ms, throughput: 0.0908 GB/s; offload_time: 16.5342 ms, put_time: 0.0625 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=4 tag=4 walk=- kn=2151 kt=2151 ku=0 kl=0 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2147 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-237521454308809233 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2151 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-237521454308809233 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2148 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6887909044114008779 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2149 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5232647318208601409 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2152 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6887909044114008779 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2150 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=7141775150881251012 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2153 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5232647318208601409 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2154 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=7141775150881251012 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=572 start=8064 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=573 start=9216 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=574 start=10368 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=575 start=11520 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-15 20:21:32,226] LMCache INFO:[0m [req_id=unspecified] Stored 4608 out of total 4608 tokens. size: 0.0015 GB, cost 18.4541 ms, throughput: 0.0819 GB/s; offload_time: 18.3645 ms, put_time: 0.0586 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=4 tag=4 walk=- kn=2151 kt=2151 ku=0 kl=0 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2151 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-237521454308809233 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2152 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6887909044114008779 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2153 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-5232647318208601409 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2154 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=7141775150881251012 pid=962
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=198-198of293 fails=[]
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=198-198of293 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=572 rows=1152 blk=198-198 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [r424rt] store si=572 rows=1152 blk=198-198 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=219-219of293 fails=[]
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=219-219of293 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=573 rows=1152 blk=219-219 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [r424rt] store si=573 rows=1152 blk=219-219 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=213-213of293 fails=[]
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=213-213of293 fails=[]
+(Worker_TP0 pid=962) [r424rt] store si=574 rows=1152 blk=213-213 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [r424rt] store si=574 rows=1152 blk=213-213 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=192-192of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=192-192of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=575 rows=1152 blk=192-192 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=575 rows=1152 blk=192-192 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP1 pid=1068) [32;20m[2026-12-15 20:21:32,708] LMCache INFO:[0m [req_id=unspecified] Stored 4608 out of total 4608 tokens. size: 0.0249 GB, cost 500.3339 ms, throughput: 0.0498 GB/s; offload_time: 500.2264 ms, put_time: 0.0753 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=4 tag=4 walk=- kn=2155 kt=2155 ku=0 kl=0 pid=1068
+(Worker_TP0 pid=962) [32;20m[2026-12-15 20:21:32,709] LMCache INFO:[0m [req_id=unspecified] Stored 4608 out of total 4608 tokens. size: 0.0249 GB, cost 482.6961 ms, throughput: 0.0516 GB/s; offload_time: 482.5814 ms, put_time: 0.0821 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=4 tag=4 walk=- kn=2155 kt=2155 ku=0 kl=0 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2155 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6647510624861312356 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2155 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6647510624861312356 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=576 start=12672 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-15 20:21:32,716] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 6.6524 ms, throughput: 0.0568 GB/s; offload_time: 6.5831 ms, put_time: 0.0361 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=1 tag=1 walk=- kn=2156 kt=2156 ku=0 kl=0 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2156 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6647510624861312356 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=576 start=12672 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-15 20:21:32,716] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 6.4799 ms, throughput: 0.0583 GB/s; offload_time: 6.4058 ms, put_time: 0.0409 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=1 tag=1 walk=- kn=2156 kt=2156 ku=0 kl=0 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2156 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-6647510624861312356 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=194-194of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=194-194of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=576 rows=1152 blk=194-194 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-15 20:21:32,931] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0062 GB, cost 215.0156 ms, throughput: 0.0290 GB/s; offload_time: 214.9357 ms, put_time: 0.0506 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=1 tag=1 walk=- kn=2157 kt=2157 ku=0 kl=0 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=576 rows=1152 blk=194-194 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-15 20:21:32,934] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0062 GB, cost 217.7173 ms, throughput: 0.0286 GB/s; offload_time: 217.6373 ms, put_time: 0.0521 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=1 tag=1 walk=- kn=2157 kt=2157 ku=0 kl=0 pid=962
+(APIServer pid=13) INFO 12-15 20:21:33 [loggers.py:315] Engine 000: Avg prompt throughput: 1493.0 tokens/s, Avg generation throughput: 1.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.3%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.1%
+(APIServer pid=13) INFO 12-15 20:21:33 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.25, Accepted throughput: 0.25 tokens/s, Drafted throughput: 0.60 tokens/s, Accepted: 5 tokens, Drafted: 12 tokens, Per-position acceptance rate: 0.500, 0.500, 0.250, Avg Draft acceptance rate: 41.7%
+(Worker_TP0 pid=962) [kvkey] n=2157 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-3196620155737476728 pid=962
+(Worker_TP1 pid=1068) [kvkey] n=2157 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-3196620155737476728 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=mam si=59 start=0 bytes=17399808 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-15 20:21:35,841] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0162 GB, cost 37.6731 ms, throughput: 0.4301 GB/s; offload_time: 37.5955 ms, put_time: 0.0448 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [r427mx] store tier=mam si=59 start=0 bytes=17399808 zero=0 p1=0 pid=1068
+(Worker_TP0 pid=962) [kvop] op=store eng=mamba tier=mam cfg=1 keys=1 tag=1 walk=- kn=2158 kt=2158 ku=0 kl=0 pid=962
+(Worker_TP1 pid=1068) [32;20m[2026-12-15 20:21:35,841] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0162 GB, cost 37.8748 ms, throughput: 0.4279 GB/s; offload_time: 37.8004 ms, put_time: 0.0410 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvop] op=store eng=mamba tier=mam cfg=1 keys=1 tag=1 walk=- kn=2158 kt=2158 ku=0 kl=0 pid=1068
+(Worker_TP1 pid=1068) [kvkey] n=2158 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-3196620155737476728 pid=1068
+(Worker_TP0 pid=962) [kvkey] n=2158 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-3196620155737476728 pid=962
+(Worker_TP1 pid=1068) [r427mx] store tier=idx si=577 start=13824 bytes=405504 zero=0 p1=0 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-15 20:21:36,097] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 112.3797 ms, throughput: 0.0034 GB/s; offload_time: 112.3065 ms, put_time: 0.0399 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=1 tag=1 walk=- kn=2159 kt=2159 ku=0 kl=0 pid=1068
+(Worker_TP0 pid=962) [r427mx] store tier=idx si=577 start=13824 bytes=405504 zero=0 p1=0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-15 20:21:36,098] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 113.0040 ms, throughput: 0.0033 GB/s; offload_time: 112.9321 ms, put_time: 0.0401 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvkey] n=2159 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-3196620155737476728 pid=1068
+(Worker_TP0 pid=962) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=1 tag=1 walk=- kn=2159 kt=2159 ku=0 kl=0 pid=962
+(Worker_TP0 pid=962) [kvkey] n=2159 cfg=1 tag=1 lost=0 sig8=dba83a48 dt=torch.uint8 h=-3196620155737476728 pid=962
+(Worker_TP1 pid=1068) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=159-159of293 fails=[]
+(Worker_TP0 pid=962) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=159-159of293 fails=[]
+(Worker_TP1 pid=1068) [r424rt] store si=577 rows=1152 blk=159-159 zero=0 p1=0 dev=xpu:1 pid=1068
+(Worker_TP1 pid=1068) [32;20m[2026-12-15 20:21:36,205] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0062 GB, cost 107.1443 ms, throughput: 0.0582 GB/s; offload_time: 107.0589 ms, put_time: 0.0544 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1068) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=1 tag=1 walk=- kn=2160 kt=2160 ku=0 kl=0 pid=1068
+(Worker_TP0 pid=962) [r424rt] store si=577 rows=1152 blk=159-159 zero=0 p1=0 dev=xpu:0 pid=962
+(Worker_TP0 pid=962) [32;20m[2026-12-15 20:21:36,210] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0062 GB, cost 111.6796 ms, throughput: 0.0558 GB/s; offload_time: 111.5887 ms, put_time: 0.0587 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=962) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=1 tag=1 walk=- kn=2160 kt=2160 ku=0 kl=0 pid=962
+(Worker_TP1 pid=1068) INFO 12-15 20:21:38 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16384 p50=0.50ms p90=0.53ms max=2.99ms fallbacks=432 {'zero-spec': 429, 'mixed': 3}
+(Worker_TP0 pid=962) INFO 12-15 20:21:38 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16384 p50=0.49ms p90=0.53ms max=3.08ms fallbacks=432 {'zero-spec': 429, 'mixed': 3}
+(APIServer pid=13) INFO 12-15 20:21:43 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.6%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.1%
+(APIServer pid=13) INFO 12-15 20:21:43 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.67, Accepted throughput: 13.00 tokens/s, Drafted throughput: 23.40 tokens/s, Accepted: 130 tokens, Drafted: 234 tokens, Per-position acceptance rate: 0.859, 0.538, 0.269, Avg Draft acceptance rate: 55.6%
+(Worker_TP1 pid=1068) INFO 12-15 20:21:49 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16640 p50=0.49ms p90=0.53ms max=2.99ms fallbacks=432 {'zero-spec': 429, 'mixed': 3}
+(Worker_TP0 pid=962) INFO 12-15 20:21:49 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16640 p50=0.49ms p90=0.62ms max=3.08ms fallbacks=432 {'zero-spec': 429, 'mixed': 3}
+(APIServer pid=13) INFO 12-15 20:21:53 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.6%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.1%
+(APIServer pid=13) INFO 12-15 20:21:53 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.62, Accepted throughput: 12.80 tokens/s, Drafted throughput: 23.70 tokens/s, Accepted: 128 tokens, Drafted: 237 tokens, Per-position acceptance rate: 0.937, 0.506, 0.177, Avg Draft acceptance rate: 54.0%
+(Worker_TP1 pid=1068) WARNING 12-15 20:21:57 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=5200 mods=1 fast=136 fallback=227 over=119 host=111.3 ms/step rows/step=56 failed=''
+(Worker_TP0 pid=962) WARNING 12-15 20:21:57 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=5200 mods=1 fast=136 fallback=227 over=119 host=111.2 ms/step rows/step=56 failed=''
+(Worker_TP1 pid=1068) INFO 12-15 20:22:00 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16896 p50=0.49ms p90=0.53ms max=0.77ms fallbacks=432 {'zero-spec': 429, 'mixed': 3}
+(Worker_TP0 pid=962) INFO 12-15 20:22:00 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=16896 p50=0.49ms p90=0.63ms max=0.71ms fallbacks=432 {'zero-spec': 429, 'mixed': 3}
+(APIServer pid=13) INFO 12-15 20:22:03 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.6%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.1%
+(APIServer pid=13) INFO 12-15 20:22:03 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.73, Accepted throughput: 13.70 tokens/s, Drafted throughput: 23.70 tokens/s, Accepted: 137 tokens, Drafted: 237 tokens, Per-position acceptance rate: 1.000, 0.570, 0.165, Avg Draft acceptance rate: 57.8%
+(Worker_TP1 pid=1068) INFO 12-15 20:22:11 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17152 p50=0.49ms p90=0.53ms max=0.68ms fallbacks=432 {'zero-spec': 429, 'mixed': 3}
+(Worker_TP0 pid=962) INFO 12-15 20:22:11 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=17152 p50=0.50ms p90=0.63ms max=0.80ms fallbacks=432 {'zero-spec': 429, 'mixed': 3}
+(APIServer pid=13) INFO 12-15 20:22:13 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 23.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.6%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.1%
+(APIServer pid=13) INFO 12-15 20:22:13 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.91, Accepted throughput: 15.30 tokens/s, Drafted throughput: 24.00 tokens/s, Accepted: 153 tokens, Drafted: 240 tokens, Per-position acceptance rate: 1.000, 0.688, 0.225, Avg Draft acceptance rate: 63.7%
+(APIServer pid=13) INFO:     127.0.0.1:48676 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 12-15 20:22:23 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 15.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 20.1%
+(APIServer pid=13) INFO 12-15 20:22:23 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.73, Accepted throughput: 9.50 tokens/s, Drafted throughput: 16.50 tokens/s, Accepted: 95 tokens, Drafted: 165 tokens, Per-position acceptance rate: 1.000, 0.564, 0.164, Avg Draft acceptance rate: 57.6%
+(APIServer pid=13) INFO:     127.0.0.1:51776 - "POST /v1/completions HTTP/1.1" 200 OK
