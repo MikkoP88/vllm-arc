@@ -1,0 +1,1223 @@
+INFO 12-15 06:08:59 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-15 06:08:59 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-15 06:08:59 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+WARNING 12-15 06:09:12 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+WARNING 12-15 06:09:14 [argparse_utils.py:276] With `vllm serve`, you should provide the model as a positional argument or in a config file instead of via the `--model` option. The `--model` option will be removed in a future version.
+(APIServer pid=64) INFO 12-15 06:09:14 [api_utils.py:347] 
+(APIServer pid=64) INFO 12-15 06:09:14 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=64) INFO 12-15 06:09:14 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=64) INFO 12-15 06:09:14 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/target
+(APIServer pid=64) INFO 12-15 06:09:14 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=64) INFO 12-15 06:09:14 [api_utils.py:347] 
+(APIServer pid=64) INFO 12-15 06:09:14 [api_utils.py:286] non-default args: {'model_tag': '/models/target', 'chat_template': '/root/chat_template_qwen38_high.jinja', 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen3_coder', 'model': '/models/target', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 32768, 'served_model_name': ['qwen3.8-flashnext'], 'reasoning_parser': 'qwen3', 'tensor_parallel_size': 2, 'block_size': 64, 'gpu_memory_utilization': 0.955, 'kv_cache_dtype': 'fp8_e4m3', 'enable_prefix_caching': True, 'mamba_ssm_cache_dtype': 'float16', 'language_model_only': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 32, 'disable_hybrid_kv_cache_manager': False, 'speculative_config': {'method': 'mtp', 'num_speculative_tokens': 3, 'index_share_for_mtp_iteration': True}, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [4, 8, 16, 32, 64], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': 64, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}}
+(APIServer pid=64) WARNING 12-15 06:09:14 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_GUIDED_DECODING_BACKEND
+(APIServer pid=64) WARNING 12-15 06:09:14 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_QUANTIZE_Q40_LIB
+(APIServer pid=64) WARNING 12-15 06:09:14 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_RPC_TIMEOUT
+(APIServer pid=64) WARNING 12-15 06:09:14 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_PLE_NVME_DIR
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) INFO 12-15 06:09:14 [model.py:692] Resolved architecture: Qwen4ExpForConditionalGeneration
+(APIServer pid=64) INFO 12-15 06:09:14 [model.py:2030] Using max model len 32768
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) INFO 12-15 06:09:16 [registry.py:146] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=64) INFO 12-15 06:09:16 [model.py:900] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=64) INFO 12-15 06:09:16 [cache.py:343] Using fp8_e4m3 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(APIServer pid=64) INFO 12-15 06:09:16 [model.py:692] Resolved architecture: Qwen4ExpMTP
+(APIServer pid=64) INFO 12-15 06:09:16 [model.py:2030] Using max model len 262144
+(APIServer pid=64) WARNING 12-15 06:09:16 [speculative.py:1361] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+(APIServer pid=64) INFO 12-15 06:09:16 [speculative.py:1651] Overriding draft model max model len from 262144 to 32768
+(APIServer pid=64) INFO 12-15 06:09:16 [scheduler.py:288] Chunked prefill is enabled with max_num_batched_tokens=4096.
+(APIServer pid=64) WARNING 12-15 06:09:16 [config.py:819] Qwen3.5 model specifies mamba_ssm_dtype='bfloat16' in its config, but --mamba-ssm-cache-dtype='float16' was passed. Using the user-specified value.
+(APIServer pid=64) INFO 12-15 06:09:16 [config.py:625] Mamba cache mode is set to 'align' for Qwen4ExpForConditionalGeneration by default when prefix caching is enabled
+(APIServer pid=64) INFO 12-15 06:09:16 [vllm.py:762] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(APIServer pid=64) INFO 12-15 06:09:16 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(APIServer pid=64) WARNING 12-15 06:09:16 [vllm.py:2135] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(APIServer pid=64) WARNING 12-15 06:09:16 [xpu.py:308] XPU Graph support is experimental and currently only supports single-GPU execution.
+(APIServer pid=64) INFO 12-15 06:09:16 [xpu.py:382] XPU platform: set server shutdown_timeout=5.
+(APIServer pid=64) INFO 12-15 06:09:16 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+INFO 12-15 06:09:23 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-15 06:09:23 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-15 06:09:23 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+(EngineCore pid=355) mxfp4 linear W4A16: XPU has no weight-only mxfp4 kernel; forced W4A4 deviates 3-5% per call from the input_activations=null intent (shared-expert garbage root cause) — serving dequantized bf16 weights instead (mode=1)
+(EngineCore pid=355) gdn zero-new-requests: SYCL gdn_attention reads the mamba pool as-is, leaking stale conv/ssm windows into fresh prefills — zeroing has_initial_state=False slots before the op
+(EngineCore pid=355) breakable XPU graphs: decode-only dispatch (ragged multi-token runs piecewise eager; uniform verify <=4q x <=2r dispatches stock — IEXP_W8K_VERIFY_MAXQ=4 IEXP_W8K_VERIFY_MAXREQS=2)
+(EngineCore pid=355) expert offload: IEXP_EXPERT_OFFLOAD=1 with IEXP_W8B=1 -> MXFP4 routed experts run the W8b zero-copy decode path, XPU graphs stay on (IEXP_W8B_GRAPH=1); arena residency freezes at capture and cold pairs read the host tier every replay
+(EngineCore pid=355) WARNING 12-15 06:09:34 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(EngineCore pid=355) W8l engine-loop host decomposition active (IEXP_W8L=1) — readouts every 200 steps: IEXP_W8L_ENGINE (EngineCore proc), IEXP_W8L_WORK (workers)
+(EngineCore pid=355) ar_quant: quantized-transport all-reduce patch installed (IEXP_AR_QUANT=1)
+(EngineCore pid=355) INFO 12-15 06:09:35 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='/models/target', speculative_config=SpeculativeConfig(method='mtp', model='/models/target', num_spec_tokens=3), tokenizer='/models/target', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=fp8_e4m3, device_config=xpu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='qwen3', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=qwen3.8-flashnext, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'all', '+quant_fp8'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [4, 8, 16, 32, 64], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 64, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=355) INFO 12-15 06:09:35 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=<rig-addr> (local), world_size=2, local_world_size=2
+INFO 12-15 06:09:37 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-15 06:09:37 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-15 06:09:37 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-15 06:09:38 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-15 06:09:38 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-15 06:09:38 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+mxfp4 linear W4A16: XPU has no weight-only mxfp4 kernel; forced W4A4 deviates 3-5% per call from the input_activations=null intent (shared-expert garbage root cause) — serving dequantized bf16 weights instead (mode=1)
+gdn zero-new-requests: SYCL gdn_attention reads the mamba pool as-is, leaking stale conv/ssm windows into fresh prefills — zeroing has_initial_state=False slots before the op
+breakable XPU graphs: decode-only dispatch (ragged multi-token runs piecewise eager; uniform verify <=4q x <=2r dispatches stock — IEXP_W8K_VERIFY_MAXQ=4 IEXP_W8K_VERIFY_MAXREQS=2)
+expert offload: IEXP_EXPERT_OFFLOAD=1 with IEXP_W8B=1 -> MXFP4 routed experts run the W8b zero-copy decode path, XPU graphs stay on (IEXP_W8B_GRAPH=1); arena residency freezes at capture and cold pairs read the host tier every replay
+mxfp4 linear W4A16: XPU has no weight-only mxfp4 kernel; forced W4A4 deviates 3-5% per call from the input_activations=null intent (shared-expert garbage root cause) — serving dequantized bf16 weights instead (mode=1)
+gdn zero-new-requests: SYCL gdn_attention reads the mamba pool as-is, leaking stale conv/ssm windows into fresh prefills — zeroing has_initial_state=False slots before the op
+breakable XPU graphs: decode-only dispatch (ragged multi-token runs piecewise eager; uniform verify <=4q x <=2r dispatches stock — IEXP_W8K_VERIFY_MAXQ=4 IEXP_W8K_VERIFY_MAXREQS=2)
+expert offload: IEXP_EXPERT_OFFLOAD=1 with IEXP_W8B=1 -> MXFP4 routed experts run the W8b zero-copy decode path, XPU graphs stay on (IEXP_W8B_GRAPH=1); arena residency freezes at capture and cold pairs read the host tier every replay
+WARNING 12-15 06:09:49 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+W8l engine-loop host decomposition active (IEXP_W8L=1) — readouts every 200 steps: IEXP_W8L_ENGINE (EngineCore proc), IEXP_W8L_WORK (workers)
+WARNING 12-15 06:09:49 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+W8l engine-loop host decomposition active (IEXP_W8L=1) — readouts every 200 steps: IEXP_W8L_ENGINE (EngineCore proc), IEXP_W8L_WORK (workers)
+ar_quant: quantized-transport all-reduce patch installed (IEXP_AR_QUANT=1)
+ar_quant: quantized-transport all-reduce patch installed (IEXP_AR_QUANT=1)
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+INFO 12-15 06:09:52 [registry.py:146] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+INFO 12-15 06:09:52 [registry.py:146] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(Worker pid=591) INFO 12-15 06:09:52 [parallel_state.py:1827] world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_aa1c2920b3f34e8cb1572993f0d95ffb backend=xccl
+(Worker pid=592) INFO 12-15 06:09:52 [parallel_state.py:1827] world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_aa1c2920b3f34e8cb1572993f0d95ffb backend=xccl
+(Worker pid=591) INFO 12-15 06:09:52 [parallel_state.py:2267] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+2026:12:15-06:09:52:  591 |CCL_WARN| value of CCL_ATL_TRANSPORT changed to be ofi (default:mpi)
+2026:12:15-06:09:52:  591 |CCL_WARN| value of CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD changed to be 1048576 (default:1073741824)
+2026:12:15-06:09:52:  591 |CCL_WARN| value of CCL_TOPO_P2P_ACCESS changed to be 1 (default:-1)
+2026:12:15-06:09:52:  591 |CCL_WARN| value of CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK changed to be 0 (default:1)
+2026:12:15-06:09:52:  591 |CCL_WARN| could not get local_idx/count from environment variables, trying to get them from ATL
+2026:12:15-06:09:52:  592 |CCL_WARN| value of CCL_ATL_TRANSPORT changed to be ofi (default:mpi)
+2026:12:15-06:09:52:  592 |CCL_WARN| value of CCL_SYCL_ALLGATHERV_SCALEOUT_THRESHOLD changed to be 1048576 (default:1073741824)
+2026:12:15-06:09:52:  592 |CCL_WARN| value of CCL_TOPO_P2P_ACCESS changed to be 1 (default:-1)
+2026:12:15-06:09:52:  592 |CCL_WARN| value of CCL_TOPO_FABRIC_VERTEX_CONNECTION_CHECK changed to be 0 (default:1)
+2026:12:15-06:09:52:  592 |CCL_WARN| could not get local_idx/count from environment variables, trying to get them from ATL
+(Worker pid=591) INFO 12-15 06:09:53 [xpu_worker.py:169] Using V2 Model Runner
+(Worker_TP0 pid=591) INFO 12-15 06:09:54 [model_runner.py:396] Loading model from scratch...
+(Worker_TP1 pid=592) expert offload: 299 slots/layer (17.45 GiB arena for 48 layers), 8 pinned, 1305600 bytes/expert/layer
+(Worker_TP0 pid=591) INFO 12-15 06:09:54 [__init__.py:726] Selected XPUFp8BlockScaledMMKernel for CompressedTensorsW8A8Fp8
+(Worker_TP0 pid=591) INFO 12-15 06:09:54 [qwen_gdn_linear_attn.py:176] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(Worker_TP0 pid=591) INFO 12-15 06:09:54 [qwen_gdn_linear_attn.py:528] GDN decode kernel: cuda
+(Worker_TP0 pid=591) INFO 12-15 06:09:54 [__init__.py:969] Using XPUMxFp4LinearKernel for MXFP4 GEMM
+(Worker_TP0 pid=591) INFO 12-15 06:09:54 [compressed_tensors_moe_w4a4_mxfp4.py:67] Using XPUExpertsMxFp4 for MXFP4 MoE on XPU platform
+(Worker_TP0 pid=591) expert offload: 299 slots/layer (17.45 GiB arena for 48 layers), 8 pinned, 1305600 bytes/expert/layer
+(Worker_TP0 pid=591) INFO 12-15 06:09:55 [flash_attn.py:1116] Using FlashAttention version 2
+(Worker_TP0 pid=591) INFO 12-15 06:09:55 [weight_utils.py:895] Filesystem type for checkpoints: EXT4. Checkpoint size: 110.60 GiB. Available RAM: 363.86 GiB.
+(Worker_TP0 pid=591) INFO 12-15 06:09:55 [weight_utils.py:918] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:   0% Completed | 0/23 [00:00<?, ?it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:   4% Completed | 1/23 [00:01<00:24,  1.11s/it]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:   9% Completed | 2/23 [00:01<00:11,  1.84it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  43% Completed | 10/23 [00:02<00:02,  4.48it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  48% Completed | 11/23 [00:04<00:04,  2.56it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  52% Completed | 12/23 [00:05<00:06,  1.81it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  57% Completed | 13/23 [00:06<00:07,  1.41it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  61% Completed | 14/23 [00:08<00:07,  1.16it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  65% Completed | 15/23 [00:09<00:07,  1.03it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  70% Completed | 16/23 [00:11<00:07,  1.07s/it]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  74% Completed | 17/23 [00:12<00:06,  1.15s/it]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  78% Completed | 18/23 [00:13<00:06,  1.20s/it]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  83% Completed | 19/23 [00:15<00:04,  1.23s/it]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  87% Completed | 20/23 [00:16<00:03,  1.25s/it]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  91% Completed | 21/23 [00:17<00:02,  1.26s/it]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  96% Completed | 22/23 [00:18<00:01,  1.01s/it]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards: 100% Completed | 23/23 [00:18<00:00,  1.27it/s]
+(Worker_TP0 pid=591) 
+(Worker_TP0 pid=591) INFO 12-15 06:10:14 [default_loader.py:430] Loading weights took 18.10 seconds
+(Worker_TP0 pid=591) INFO 12-15 06:10:15 [mxfp4.py:1996] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP0 pid=591) INFO 12-15 06:10:15 [mxfp4.py:1997] Using XPUExpertsMxFp4
+(Worker_TP0 pid=591) expert offload: 48 layers armed (299 slots each, 8 pinned), host tier 29.94 GiB
+(Worker_TP0 pid=591) WARNING 12-15 06:10:39 [config.py:819] Qwen3.5 model specifies mamba_ssm_dtype='bfloat16' in its config, but --mamba-ssm-cache-dtype='float16' was passed. Using the user-specified value.
+(Worker_TP0 pid=591) INFO 12-15 06:10:39 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(Worker_TP0 pid=591) WARNING 12-15 06:10:39 [vllm.py:2135] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(Worker_TP0 pid=591) WARNING 12-15 06:10:39 [xpu.py:308] XPU Graph support is experimental and currently only supports single-GPU execution.
+(Worker_TP0 pid=591) INFO 12-15 06:10:39 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+(Worker_TP0 pid=591) INFO 12-15 06:10:39 [unquantized.py:319] Using XPU Unquantized MoE backend out of potential backends: ['XPU'].
+(Worker_TP0 pid=591) INFO 12-15 06:10:39 [weight_utils.py:895] Filesystem type for checkpoints: EXT4. Checkpoint size: 110.60 GiB. Available RAM: 283.25 GiB.
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:   0% Completed | 0/23 [00:00<?, ?it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:   4% Completed | 1/23 [00:00<00:21,  1.03it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards:  91% Completed | 21/23 [00:02<00:00, 11.61it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards: 100% Completed | 23/23 [00:02<00:00, 11.97it/s]
+(Worker_TP0 pid=591) Loading safetensors checkpoint shards: 100% Completed | 23/23 [00:02<00:00, 10.44it/s]
+(Worker_TP0 pid=591) 
+(Worker_TP1 pid=592) expert offload: 48 layers armed (299 slots each, 8 pinned), host tier 29.94 GiB
+(Worker_TP1 pid=592) WARNING 12-15 06:10:42 [config.py:819] Qwen3.5 model specifies mamba_ssm_dtype='bfloat16' in its config, but --mamba-ssm-cache-dtype='float16' was passed. Using the user-specified value.
+(Worker_TP1 pid=592) INFO 12-15 06:10:42 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(Worker_TP0 pid=591) W13 timer: hpu eagle patch failed (ModuleNotFoundError: No module named 'habana_frameworks')
+(Worker_TP0 pid=591) W13 timer: fork runner patch failed (ModuleNotFoundError: No module named 'habana_frameworks')
+(Worker_TP0 pid=591) W13 draft timer installed (v2 host-wall, no events/no syncs; print every 40 proposes) on AutoRegressiveSpeculator+GPUModelRunner+RejectionSampler+qsa.ops
+(Worker_TP0 pid=591) W13b fused draft decode armed: QSAMetadataBuilder declares supports_draft_decode_metadata_update; speculator will fuse the k-step draft loop into one FULL graph [IEXP_W13B=1]
+(Worker_TP0 pid=591) INFO 12-15 06:10:45 [default_loader.py:430] Loading weights took 6.28 seconds
+(Worker_TP0 pid=591) INFO 12-15 06:10:45 [unquantized.py:400] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP0 pid=591) INFO 12-15 06:10:45 [unquantized.py:401] Using XPUExperts MoE backend
+(Worker_TP0 pid=591) INFO 12-15 06:10:46 [model_runner.py:428] Model loading took 24.74 GiB memory and 52.812648 seconds
+(Worker_TP0 pid=591) INFO 12-15 06:10:46 [interface.py:933] Setting attention block size to 1664 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP0 pid=591) INFO 12-15 06:10:46 [interface.py:957] Padding mamba page size by 0.48% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP1 pid=592) W13 timer: hpu eagle patch failed (ModuleNotFoundError: No module named 'habana_frameworks')
+(Worker_TP1 pid=592) W13 timer: fork runner patch failed (ModuleNotFoundError: No module named 'habana_frameworks')
+(Worker_TP1 pid=592) W13 draft timer installed (v2 host-wall, no events/no syncs; print every 40 proposes) on AutoRegressiveSpeculator+GPUModelRunner+RejectionSampler+qsa.ops
+(Worker_TP1 pid=592) W13b fused draft decode armed: QSAMetadataBuilder declares supports_draft_decode_metadata_update; speculator will fuse the k-step draft loop into one FULL graph [IEXP_W13B=1]
+(Worker_TP1 pid=592) INFO 12-15 06:10:49 [model_runner.py:428] Model loading took 24.74 GiB memory and 55.153612 seconds
+(Worker_TP1 pid=592) INFO 12-15 06:10:49 [interface.py:933] Setting attention block size to 1664 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP1 pid=592) INFO 12-15 06:10:49 [interface.py:957] Padding mamba page size by 0.48% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=355) INFO 12-15 06:10:49 [torch_utils.py:287] Reducing Torch threads from 32 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=355) INFO 12-15 06:10:49 [utils.py:320] Using BLNHC KV cache layout.
+(Worker_TP1 pid=592) W8j PLE staging hook live at model_state.prepare_inputs (V2)
+(Worker_TP0 pid=591) W8j PLE staging hook live at model_state.prepare_inputs (V2)
+(Worker_TP1 pid=592) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP1 pid=592)   return func(*args, **kwargs)
+(Worker_TP0 pid=591) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP0 pid=591)   return func(*args, **kwargs)
+(Worker_TP1 pid=592) ar_quant: quantized-transport all-reduce active (peer e4m3 per-row, local exact; 4096x2560 payloads)
+(Worker_TP0 pid=591) ar_quant: quantized-transport all-reduce active (peer e4m3 per-row, local exact; 4096x2560 payloads)
+(Worker_TP0 pid=591) expert offload: layer 0 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 0 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: W8m overlapped eager path active (slots=299 num_experts=512)
+(Worker_TP1 pid=592) expert offload: W8m overlapped eager path active (slots=299 num_experts=512)
+(Worker_TP1 pid=592) /opt/venv/lib/python3.12/site-packages/vllm_gaudi/models/qwen4_exp/offload/ple_nvme.py:221: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:1556.)
+(Worker_TP1 pid=592)   return torch.frombuffer(bytes(buf), dtype=torch.float16).reshape(
+(Worker_TP0 pid=591) /opt/venv/lib/python3.12/site-packages/vllm_gaudi/models/qwen4_exp/offload/ple_nvme.py:221: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:1556.)
+(Worker_TP0 pid=591)   return torch.frombuffer(bytes(buf), dtype=torch.float16).reshape(
+(Worker_TP0 pid=591) expert offload: layer 1 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 1 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 2 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 2 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 3 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 3 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 4 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 4 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 5 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 5 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 6 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 6 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 7 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 7 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 8 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 8 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 9 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 9 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 10 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 10 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 11 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 11 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 12 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 12 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 13 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 13 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 14 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 14 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 15 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 15 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 16 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 16 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 17 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 17 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 18 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 18 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 19 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 19 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 20 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 20 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 21 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 21 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 22 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 22 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 23 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 23 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 24 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 24 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 25 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 25 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 26 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 26 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 27 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 27 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 28 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 28 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 29 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 29 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 30 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 30 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 31 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 31 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 32 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 32 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 33 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 33 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 34 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 34 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 35 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 35 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 36 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 36 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 37 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 37 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 38 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 38 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 39 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 39 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 40 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 40 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 41 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 41 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 42 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 42 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 43 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 43 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 44 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 44 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 45 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 45 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 46 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 46 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP1 pid=592) expert offload: layer 47 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) expert offload: layer 47 primed XpuFusedMoe singleton over the arena with num_experts=299
+(Worker_TP0 pid=591) INFO 12-15 06:10:55 [gpu_worker.py:640] Available KV cache memory: 1.99 GiB
+(EngineCore pid=355) WARNING 12-15 06:10:55 [kv_cache_utils.py:2206] Speculative decoding (method=mtp) is enabled but no KV cache group could be identified as the draft model's.
+(EngineCore pid=355) INFO 12-15 06:10:55 [kv_cache_utils.py:2395] XPU KV cache size: 136,666 tokens, Maximum concurrency for 32,768 tokens per request: 4.17x
+(Worker_TP1 pid=592) INFO 12-15 06:10:55 [kernel_warmup.py:172] JIT kernel warmup starting.
+(Worker_TP1 pid=592) INFO 12-15 06:10:55 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(Worker_TP0 pid=591) INFO 12-15 06:10:55 [kernel_warmup.py:172] JIT kernel warmup starting.
+(Worker_TP0 pid=591) INFO 12-15 06:10:55 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(Worker_TP1 pid=592) expert offload: host_view ext ready in 0.0s (/tmp/iexp_host_view_592)
+(Worker_TP1 pid=592) expert offload: layer 0 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: W12 fused LRU planner active (K=128/layer, 1.25 MiB/expert/layer, variable-n swap)
+(Worker_TP0 pid=591) expert offload: host_view ext ready in 0.0s (/tmp/iexp_host_view_591)
+(Worker_TP0 pid=591) expert offload: layer 0 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: W12 fused LRU planner active (K=128/layer, 1.25 MiB/expert/layer, variable-n swap)
+(Worker_TP1 pid=592) expert offload: layer 1 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 1 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 2 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 2 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) [W14] esimd gate: env=1 fp8=True kvh=1 hd=256 width=2051 q=((45, 12, 256)s(3072, 256, 1)) out=((45, 12, 256)s(3072, 256, 1),torch.bfloat16) bt_s=20
+(Worker_TP0 pid=591) [W14] esimd gate: env=1 fp8=True kvh=1 hd=256 width=2051 q=((45, 12, 256)s(3072, 256, 1)) out=((45, 12, 256)s(3072, 256, 1),torch.bfloat16) bt_s=20
+(Worker_TP1 pid=592) expert offload: layer 3 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 3 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 4 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 5 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 4 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 6 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 5 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 6 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 7 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 8 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 7 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 9 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 8 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 10 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 9 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 10 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 11 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 12 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 11 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 13 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 12 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 13 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 14 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 14 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 15 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 15 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 16 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 16 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 17 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 17 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 18 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 18 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 19 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 19 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 20 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 20 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 21 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 21 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 22 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 22 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 23 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 23 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 24 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 24 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 25 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 25 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 26 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 26 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 27 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 27 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 28 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 29 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 28 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 30 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 29 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 30 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 31 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 31 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 32 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 33 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 32 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 34 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 33 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 34 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 35 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 35 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 36 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 37 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 36 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 38 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 37 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 38 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 39 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 40 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 39 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 41 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 40 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 42 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 41 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 42 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 43 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 44 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 43 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 45 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 44 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 46 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 45 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) expert offload: layer 46 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) expert offload: layer 47 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP1 pid=592) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP1 pid=592)   return func(*args, **kwargs)
+(Worker_TP0 pid=591) expert offload: layer 47 armed W8b cold pass over 513-row host tier (zero-copy XPU views)
+(Worker_TP0 pid=591) /opt/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+(Worker_TP0 pid=591)   return func(*args, **kwargs)
+(EngineCore pid=355) INFO 12-15 06:11:56 [shm_broadcast.py:801] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(EngineCore pid=355) INFO 12-15 06:12:57 [shm_broadcast.py:801] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(Worker_TP0 pid=591) INFO 12-15 06:12:58 [breakable_cudagraph.py:293] Breakable CUDA graph enabled
+(Worker_TP0 pid=591) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/5 [00:00<?, ?it/s](Worker_TP1 pid=592) [w8c-3] QSA transaction recording into XPU graph capture (IEXP_QSA_EAGER_BREAK=1 restores the W8c-2 eager break)
+(Worker_TP0 pid=591) [w8c-3] QSA transaction recording into XPU graph capture (IEXP_QSA_EAGER_BREAK=1 restores the W8c-2 eager break)
+Capturing CUDA graphs (PIECEWISE):  20%|██        | 1/5 [00:01<00:07,  1.84s/it]Capturing CUDA graphs (PIECEWISE):  40%|████      | 2/5 [00:02<00:03,  1.22s/it]Capturing CUDA graphs (PIECEWISE):  60%|██████    | 3/5 [00:03<00:01,  1.00it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 4/5 [00:04<00:00,  1.13it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 5/5 [00:04<00:00,  1.23it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 5/5 [00:04<00:00,  1.05it/s]
+(Worker_TP0 pid=591) Capturing CUDA graphs (FULL):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  20%|██        | 1/5 [00:00<00:03,  1.17it/s]Capturing CUDA graphs (FULL):  40%|████      | 2/5 [00:01<00:02,  1.34it/s]Capturing CUDA graphs (FULL):  60%|██████    | 3/5 [00:02<00:01,  1.41it/s]Capturing CUDA graphs (FULL):  80%|████████  | 4/5 [00:02<00:00,  1.44it/s]Capturing CUDA graphs (FULL): 100%|██████████| 5/5 [00:03<00:00,  1.48it/s]Capturing CUDA graphs (FULL): 100%|██████████| 5/5 [00:03<00:00,  1.43it/s]
+(Worker_TP1 pid=592) INFO 12-15 06:13:07 [speculator.py:151] Capturing model for speculator...
+(Worker_TP0 pid=591) INFO 12-15 06:13:07 [speculator.py:151] Capturing model for speculator...
+(Worker_TP0 pid=591) Capturing prefill CUDA graphs (PIECEWISE):   0%|          | 0/5 [00:00<?, ?it/s]Capturing prefill CUDA graphs (PIECEWISE):  20%|██        | 1/5 [00:00<00:01,  2.02it/s]Capturing prefill CUDA graphs (PIECEWISE): 100%|██████████| 5/5 [00:00<00:00, 10.35it/s]Capturing prefill CUDA graphs (PIECEWISE): 100%|██████████| 5/5 [00:00<00:00,  8.30it/s]
+(Worker_TP0 pid=591) Capturing prefill CUDA graphs (FULL):   0%|          | 0/5 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):  60%|██████    | 3/5 [00:00<00:00, 29.52it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 5/5 [00:00<00:00, 31.65it/s]
+(Worker_TP0 pid=591) Capturing decode CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing decode CUDA graphs (FULL):  75%|███████▌  | 3/4 [00:00<00:00, 23.63it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 4/4 [00:00<00:00, 24.05it/s]
+(Worker_TP0 pid=591) INFO 12-15 06:13:08 [model_runner.py:1066] Graph capturing finished in 10 secs, took 0.51 GiB
+(Worker_TP0 pid=591) INFO 12-15 06:13:08 [gpu_worker.py:888] Free memory on device (30.73/31.89 GiB) on startup. Desired GPU memory utilization is (0.955, 30.46 GiB). Actual usage is 27.49 GiB for consumed memory (weights + non-torch), 0.98 GiB for peak activation, and 0.51 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=1429890581` (1.33 GiB) to fit into requested memory, or `--kv-cache-memory=1723381760` (1.61 GiB) to fully utilize gpu memory. Current kv cache memory in use is 1.99 GiB.
+(Worker_TP0 pid=591) INFO 12-15 06:13:08 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=592) INFO 12-15 06:13:08 [model_runner.py:1066] Graph capturing finished in 10 secs, took 0.49 GiB
+(Worker_TP1 pid=592) INFO 12-15 06:13:08 [gpu_worker.py:888] Free memory on device (30.93/31.89 GiB) on startup. Desired GPU memory utilization is (0.955, 30.46 GiB). Actual usage is 27.49 GiB for consumed memory (weights + non-torch), 0.98 GiB for peak activation, and 0.49 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=1446868501` (1.35 GiB) to fit into requested memory, or `--kv-cache-memory=1955018752` (1.82 GiB) to fully utilize gpu memory. Current kv cache memory in use is 1.99 GiB.
+(Worker_TP1 pid=592) INFO 12-15 06:13:08 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=591) INFO 12-15 06:13:09 [torch_utils.py:287] Reducing Torch threads from 32 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=355) INFO 12-15 06:13:09 [core.py:379] init engine (profile, create kv cache, warmup model) took 139.87 s
+(EngineCore pid=355) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(EngineCore pid=355) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(EngineCore pid=355) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(EngineCore pid=355) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(EngineCore pid=355) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+(EngineCore pid=355) INFO 12-15 06:13:10 [kv_cache_utils.py:748] kv cache group sizes [1664, 1664, 1664, 1664, 8, 1664]
+(EngineCore pid=355) INFO 12-15 06:13:10 [kv_cache_utils.py:749] kv lcm block sizes 1664
+(EngineCore pid=355) INFO 12-15 06:13:10 [registry.py:146] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(EngineCore pid=355) INFO 12-15 06:13:11 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+(EngineCore pid=355) WARNING 12-15 06:13:11 [vllm.py:2135] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(EngineCore pid=355) WARNING 12-15 06:13:11 [xpu.py:308] XPU Graph support is experimental and currently only supports single-GPU execution.
+(EngineCore pid=355) INFO 12-15 06:13:11 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=64) INFO 12-15 06:13:11 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=64) INFO 12-15 06:13:11 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+(APIServer pid=64) INFO 12-15 06:13:11 [parser_manager.py:36] "auto" tool choice has been enabled.
+(APIServer pid=64) INFO 12-15 06:13:11 [hf.py:642] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=64) WARNING 12-15 06:13:11 [model.py:1772] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=64) INFO 12-15 06:13:11 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:61] Available routes are:
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /docs, Methods: GET, HEAD
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=64) INFO 12-15 06:13:11 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=64) INFO:     Started server process [64]
+(APIServer pid=64) INFO:     Waiting for application startup.
+(APIServer pid=64) INFO:     Application startup complete.
+(APIServer pid=64) INFO:     <rig-addr2>:47986 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47982 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48012 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47996 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48026 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48030 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48040 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:36486 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:36494 - "GET /health HTTP/1.1" 200 OK
+(Worker_TP0 pid=591) WARNING 12-15 06:13:26 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _compute_local_logits_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=591) WARNING 12-15 06:13:26 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _rejection_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=591) WARNING 12-15 06:13:26 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _resample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=64) INFO:     127.0.0.1:36510 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=64) INFO 12-15 06:13:32 [loggers.py:315] Engine 000: Avg prompt throughput: 0.5 tokens/s, Avg generation throughput: 0.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=64) INFO 12-15 06:13:32 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.00, Accepted throughput: 0.19 tokens/s, Drafted throughput: 0.57 tokens/s, Accepted: 4 tokens, Drafted: 12 tokens, Per-position acceptance rate: 0.500, 0.500, 0.000, Avg Draft acceptance rate: 33.3%
+(APIServer pid=64) INFO:     <rig-addr>:56350 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56360 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56390 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56374 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56406 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56368 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56376 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:41692 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO 12-15 06:13:42 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=64) INFO:     127.0.0.1:56728 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55356 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55372 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55408 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55394 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55382 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55402 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55400 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56016 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56066 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56060 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56048 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56036 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56032 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56030 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:45428 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39468 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39454 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39446 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39486 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39512 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39470 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39502 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56286 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56362 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56350 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56338 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56322 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56310 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56296 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:55852 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60748 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60728 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60726 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60702 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60738 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60704 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60720 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38850 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38910 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38900 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38898 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38882 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38874 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38858 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:60734 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60856 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60850 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60838 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60826 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60864 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60880 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60886 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34958 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35002 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34996 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34988 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34974 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34970 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34964 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:48368 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:41886 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:41876 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:41904 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:41878 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:41862 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:41906 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:41898 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37698 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37756 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37742 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37734 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37732 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37718 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37706 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:46402 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:38190 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:38196 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39796 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39808 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39838 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39828 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39848 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39820 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39862 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34908 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34962 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34946 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34942 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34936 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34934 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34924 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:45308 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33170 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33150 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33178 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33162 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33148 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33188 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33186 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37914 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37970 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37962 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37946 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37942 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37936 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:37920 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:46318 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55398 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55444 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55430 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55456 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55458 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55414 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55462 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38758 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38800 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38790 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38778 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38774 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38770 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:38760 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:48504 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52314 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52298 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52316 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52346 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52332 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52374 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52360 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:39316 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:39366 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:39358 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:39350 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:39344 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:39328 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:39320 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:53662 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42248 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42262 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42232 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42220 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42286 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42272 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42276 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:43616 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:43666 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:43656 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:43646 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:43642 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:43632 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:43628 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:48576 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43976 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43974 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:44020 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:44010 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:44004 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43988 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:44022 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:46590 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:46628 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:46626 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:46614 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:46606 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:46602 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:46594 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:47940 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60084 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60064 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60074 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60054 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60092 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60096 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60094 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33024 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33076 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33066 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33050 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33044 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33036 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33026 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:41810 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46732 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46724 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46756 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46730 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46748 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46780 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46766 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52572 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52626 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52614 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52608 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52592 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52590 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52584 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:52752 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51632 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51642 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51622 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51654 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51680 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51674 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51658 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44874 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44924 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44916 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44904 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44892 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44886 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44876 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:54484 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56066 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56088 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56100 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56122 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56080 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56090 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56110 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:49082 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:49126 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:49124 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:49118 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:49112 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:49098 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:49086 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:35838 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:36128 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:36102 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:36110 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:36116 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:36132 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:36144 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:36134 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45188 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45250 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45248 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45244 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45230 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45214 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45204 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:47992 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:54590 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:54592 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:54594 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:54604 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:54602 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:54612 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:54620 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47872 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47928 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47912 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47900 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47896 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47890 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47884 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:40850 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55222 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55236 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55232 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55196 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55212 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55210 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55230 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54140 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54220 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54214 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54204 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54188 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54172 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54156 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:35998 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52694 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52702 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52682 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52668 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52678 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52712 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52716 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:51948 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:51996 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:51994 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:51980 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:51970 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:51966 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:51960 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:42750 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53372 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53390 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53370 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53376 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53404 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53412 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53424 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50702 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50740 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50736 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50732 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50722 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50718 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50706 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:33402 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60664 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60674 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60658 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60666 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60690 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60684 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60702 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:60420 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:60474 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:60466 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:60462 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:60460 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:60452 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:60436 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:59414 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33340 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33344 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33338 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33306 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33324 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33310 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33352 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35988 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36026 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36016 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36012 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36008 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36006 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35994 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:58602 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:32996 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33014 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:32980 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:32982 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33026 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33028 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:33004 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59516 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59580 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59566 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59564 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59556 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59542 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59528 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:39380 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:49436 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:49432 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:49440 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:49430 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:49452 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:49462 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:49460 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47332 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47390 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47388 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47372 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47364 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47352 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:47342 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:35154 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:50240 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:50236 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:50260 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:50248 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:50300 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:50288 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:50276 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53380 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53442 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53430 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53418 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53406 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53400 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53392 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:35912 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58234 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58244 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58236 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58264 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58256 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58288 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58272 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52992 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53024 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53020 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53018 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:53004 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52998 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52994 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:45894 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53734 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53736 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53718 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53722 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53724 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53740 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53738 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:42126 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:42174 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:42172 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:42164 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:42156 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:42142 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:42130 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:38768 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46984 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46980 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46996 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47024 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47004 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:46990 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47016 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57654 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57718 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57710 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57708 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57696 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57680 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57664 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:32874 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60720 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60768 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60756 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60736 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60782 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60746 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60774 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56308 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56366 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56356 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56342 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56330 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56320 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56318 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:34854 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58068 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58044 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58078 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58056 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58084 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58104 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:58094 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35010 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35068 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35060 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35048 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35032 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35026 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35022 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:45798 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:32788 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60998 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:32802 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:32778 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60982 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:32818 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:32830 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:58710 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:58764 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:58758 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:58742 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:58728 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:58716 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:58712 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:35484 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:35758 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:35744 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:35760 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:35738 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:35776 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:35762 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:35782 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35878 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35938 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35924 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35910 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35904 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35900 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:35886 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:53346 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60810 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60796 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60814 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60824 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60794 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60836 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60826 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56806 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56868 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56856 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56854 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56840 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56832 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56816 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:57320 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52592 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52570 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52608 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52580 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52614 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52632 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:52630 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54920 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54958 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54952 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54944 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54934 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54928 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:54924 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:59962 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60040 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60034 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60072 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60088 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60056 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60114 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:60104 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57852 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57924 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57908 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57894 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57882 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57876 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57866 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:60440 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43486 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43502 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43462 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43478 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43504 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43518 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:43528 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50774 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50836 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50824 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50814 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50810 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50804 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:50790 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:47896 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55416 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55384 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55430 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55402 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55388 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55454 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:55442 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59946 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59998 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59992 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59980 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59974 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59966 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:59952 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:37350 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53092 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53094 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53096 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53104 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53144 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53118 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53132 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57596 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57646 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57642 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57640 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57628 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57614 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57610 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:48592 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:59284 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:59270 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:59248 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:59254 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:59236 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:59302 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:59294 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:55874 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:55916 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:55900 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:55898 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:55892 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:55884 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:55876 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:42630 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:40540 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:40528 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:40550 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:40564 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:40586 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:40558 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:40574 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45608 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45652 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45646 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45636 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45622 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45614 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:45610 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:37498 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56188 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56186 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56176 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56174 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56226 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56210 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:56196 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36718 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36770 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36764 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36750 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36736 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36726 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36722 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:42890 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42264 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42246 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42260 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42276 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42282 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42286 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:42300 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57226 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57290 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57288 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57278 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57266 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57250 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:57240 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:48496 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:34972 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:34950 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:34980 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:34962 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:34992 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:35024 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:35008 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36330 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36394 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36392 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36388 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36372 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36362 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:36346 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:37874 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47724 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47776 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47740 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47766 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47762 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47756 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:47780 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52286 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52342 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52334 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52324 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52318 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52302 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:52290 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:36842 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:37408 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:37404 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:37418 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:37424 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:37432 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:37446 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:37444 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56762 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56828 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56822 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56810 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56794 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56782 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:56776 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:49636 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48520 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48534 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48504 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48538 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48488 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48472 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:48482 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:48652 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:48698 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:48686 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:48676 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:48664 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:48662 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:48654 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:46710 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:36196 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:36204 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51996 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51968 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51950 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51980 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:51960 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44308 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44342 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44340 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44328 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44316 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44314 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:44312 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:34094 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53966 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53970 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53984 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53958 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53942 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53948 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:53986 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33974 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34028 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34012 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:34010 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33996 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33994 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr>:33982 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:47916 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:49986 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:49998 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:58428 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39130 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39088 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39120 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39136 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39104 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39152 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     <rig-addr2>:39166 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=64) INFO:     127.0.0.1:36142 - "GET /v1/models HTTP/1.1" 200 OK

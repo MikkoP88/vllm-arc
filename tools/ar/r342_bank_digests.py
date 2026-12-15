@@ -643,6 +643,7 @@ results/2026-12-14-p77-r427-degrate-mxrt|e8f7605c170da67db999ce138f01758cc3f7790
 results/2026-12-14-p77-r428-genfix-mxrt|65ff4c951c9a7251f645c1f1afe7e3d19869d28bd5fb07305f8648c5f3c9064f|1
 results/2026-12-15-p77-r429-preflight|a1524a131924a25fad5b3b340f795d0539f5dbe5144f2ad447147e74bd508f72|1
 results/2026-12-15-p77-r429-kvtag-ladder|8e7b24c78d36dfa9dc9fa821cd01f5a0650628a5e26ae4a35616121f76a482b2|1
+results/2026-12-15-p77-r430-lmc-mxfp8|3c715ab4a6643bb2a44a86c83b97373c038b8bf41b2e7ac42ac8e158e35a5cf6|1
 """
 
 PRE_CONVENTION = """
@@ -1360,6 +1361,7 @@ results/REDACTION-2026-12-14-p77-r426.md|ea4a64e03d57915a7a1bc39fa7ca693faa8acd1
 results/REDACTION-2026-12-14-p77-r427.md|07b605db0a18235fb7de1f806884d61dfd287fb73ef066d719a0f95381737137
 results/REDACTION-2026-12-14-p77-r428.md|e8c99fe0eba0e04b3fbb8da80d11a48f27e4bb59bf27a2eb1b87257e6cbcd723
 results/REDACTION-2026-12-15-p77-r429.md|e1aaf9ac6eedccda2f3fd8c8d04f78952df3cf832a84cc52c1446acb008186e0
+results/REDACTION-2026-12-15-p77-r430.md|74ca35ad156bdc73a399508f65dee9a075360ec9420e0bb42aed0aad0ad99ef6
 """
 
 # r350: the unpinned pre-convention non-VERDICT working dirs (the C

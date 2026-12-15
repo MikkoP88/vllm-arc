@@ -1,0 +1,14 @@
+f2_record fmt=mxfp8 head_size=256 slot_bytes=528
+f2_module_bytes=4317
+f2_src """mx_layout.py — MXFP4/MXFP8 KV-cache slot layout + pool arithmetic (P6.47,
+f2_src cache-shape integration (cache slot sizing), the offline harness, and
+f2_src cache = torch.empty(num_blocks, block_size, Hk, slot_bytes, uint8)
+f2_src One slot holds ONE (token, head-of-Hk) pair — K block then V block,
+f2_src each immediately followed by its own E8M0 scale bytes so a block walk
+f2_src touches contiguous bytes (no separate scale tensor, no gather):
+f2_src kernel writes per-Hk-head slots exactly like the wheel's TQ kernels
+f2_src slot_bytes(D, fmt)   bytes per (token, head)
+f2_src byte-compatibility contract mirrors the wheel's turboquant slot
+f2_src def slot_bytes(d: int, fmt: str) -> int:
+f2_src """Bytes per (token, head) slot; fmt in {"mxfp4", "mxfp8", "mxk8v4"}.
+f2_src Mirrors mx_quant.slot_bytes (kept here so engine/report layers can
