@@ -71,9 +71,9 @@ span, heredoc, posix, bash, gate_fail, field = (st28.span, st28.heredoc, st28.po
                                                st28.field)
 ROOT = HERE.parents[1]
 RUNNER = HERE / "r429_kvtag_ladder_p74t.sh"
-RUNNER_MD5 = "217e9b1ca22d8dfdc266e0547e250a4e"
+RUNNER_MD5 = "698f5d4063b6c491f1c0242045d79566"
 SHIP = HERE / "r429_ship_kvtag.sh"
-SHIP_MD5 = "eee8d14f06c6e6e6f2e5aa5d0f14c41a"
+SHIP_MD5 = "9734b046db01fb02908465d506d7e0ee"
 WRAP = HERE / "r429_serve_delta.sh"
 WRAP_MD5 = "b2142b2a244de16c6f95e32e4a9706bb"
 DELTA_TOOL = HERE / "r429_serve_delta.py"  # the serve-delta tool itself (not the per-case DELTA dict below)
@@ -88,7 +88,7 @@ LEGDIR = Path("root", "build", "p77_r429_kvtag_ladder")
 # nine vehicles the proofs + the leg bind: typed here, read from the tracked
 # bytes, and carried by the emitted runner AND ship under their own names
 VEHICLES = (
-    ("tools/ar/r429_overlays/r429_kvtag_probe_det.py", "d829388faa762317003287f379d2524a", "OVERLAY_DET_MD5",
+    ("tools/ar/r429_overlays/r429_kvtag_probe_det.py", "ea6156c4711f17c478417c97af0a713e", "OVERLAY_DET_MD5",
      "TAGOVERLAY_MD5"),
     ("tools/ar/r429_tagproof.py", "5f51503170439cb8aea0a65d21ea63a9", "TAGPROOF_MD5", "TAGPROOF_MD5"),
     ("vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py", "a7b3bbf6ac5d6f5270550bdc09dd444e", "ADAPTER_PATCH_MD5",

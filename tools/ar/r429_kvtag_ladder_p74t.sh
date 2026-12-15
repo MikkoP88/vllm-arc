@@ -134,7 +134,7 @@ OVERLAY_DET=$R/r429/r429_kvtag_probe_det.py  # the cell-C FM2/FM3
                         # INERT unless VLLM_ARC_R429_LADDER=1;
                         # container-layer bind, the image bytes never
                         # touched)
-OVERLAY_DET_MD5=d829388faa762317003287f379d2524a
+OVERLAY_DET_MD5=ea6156c4711f17c478417c97af0a713e
 VEHICLE_DET=$R/r427/r427_mxrt_probe_det.py  # the r429 overlay's
                         # DERIVATION SOURCE, shipped beside it: the mx
                         # proof reads it (its P0c prefix law is the
