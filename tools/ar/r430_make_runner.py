@@ -175,6 +175,9 @@ SHIP_CENSUS = carried(mr29.SHIP_CENSUS, SHIP_DROP) + (
      " ${LEGDIR}_mxk8v4 ${LEGDIR}_mxfp4", 1),
     ("pgrep -fc '[r]429_kvtag_ladder_p74t.sh'", 0),
     ("pgrep -fc '[r]430_lmc_matrix_p74t.sh'", 1),
+    ("poll $LEGDIR/leg.log", 0),
+    ("poll the launched lane's ${LEGDIR}_<lane>/leg.log"
+     " [mxfp8 | mxk8v4 | mxfp4] for R430_LMC_VERDICT", 1),
     ("LEGDIR=" + gs.LEGDIR_BASE, 1),
 )
 

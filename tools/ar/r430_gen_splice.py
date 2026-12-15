@@ -378,6 +378,13 @@ def build_ship(stext, runner):
     # under the blanket swap -- THIS leg's poll line names THIS leg's marker
     # (the r429 splice's own law: the poll id is renamed by its own seat)
     s = prev.rep_n(s, "R430_KVTAG_VERDICT", "R430_LMC_VERDICT", 1, "the ship verdict poll id")
+    # the footer's poll prose still named the r429 single-legdir form -- the
+    # lane axis splits the log dir per lane (the launch command names it);
+    # the prose names the lane dir too
+    s = prev.rep1(s, "poll $LEGDIR/leg.log for R430_LMC_VERDICT",
+                  "poll the launched lane's ${LEGDIR}_<lane>/leg.log"
+                  " [mxfp8 | mxk8v4 | mxfp4] for R430_LMC_VERDICT",
+                  "the ship poll prose")
     # the post-swap seats: the runner md5 pin + the banner + the NEXT echo
     s = prev.lrep(s, "RUNNER_MD5=", "RUNNER_MD5=" + runner_md5, "the emitted runner md5 pin")
     s = prev.lrep(s, 'echo "== r429 kvtag-ladder ship (',
