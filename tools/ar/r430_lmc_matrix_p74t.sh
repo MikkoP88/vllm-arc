@@ -3,7 +3,7 @@
 # (cell C + the battery v2 + THE MX CENSUS v2 + THE KVTAG CENSUS carried
 # VERBATIM from the r429 chain under the r430 id), ONE lane, ONE verdict.
 # DERIVED, NEVER HAND-EDITED: the output of tools/ar/r430_make_runner.py
-# over the tracked r429 runner (md5 698f5d4063b6c491f1c0242045d79566) -- the derivation diff
+# over the tracked r429 runner (md5 47668b9e3e75438b5ffc093ef2166f8e) -- the derivation diff
 # ships at tools/ar/r430_overlays/DERIVATION-r430_lmc_matrix_p74t.sh.diff
 #
 # THE LANE AXIS (this leg's own deliverable): ONE KV-dtype lane per
@@ -36,20 +36,32 @@
 #   the same model NEVER share a key space -- a store under one dtype is
 #   not loadable by an engine running another, the cross-load conviction
 #   the tag exists to make impossible.
-#   THE r430 DELIVERABLES at the boot gate seat:
-#   - THE LANE-FORM GATES: the KNOBS render (the lane reached the engine
-#     args), the serve tool's explicit-ARC_LMC=1 NOTE line, the QSA
-#     packed-row construction record x2 TP ranks EXACT.
-#   - THE BOOT-INV ROW-WIDTH TRIAD (the r248 triage law as a standing
-#     boot gate on every LMC lane): the image's OWN mx_layout slot_bytes
-#     read LIVE in-container == the QSA construction record's slot_bytes
-#     == every [fmreg] announce's row bytes (stride[-2] x stride[-1]).
-#     The reader is FORM-TOLERANT (the r427 lesson: parse the observed
-#     tuples, never a pinned geometry -- the r429 pinned fp8 form
-#     (301, 1152, 2, 256)/(6893568, 512, 256, 1) is RETIRED at its seat,
-#     replaced by this lane-parameterized consistency law), every
-#     observed announce banked to fmreg_shapes_boot.txt, the x2 law the
-#     banked r429 fp8 census (fmreg_census tot=2 ok=2 fail=0).
+#   THE r430 DELIVERABLES at the boot gate seat + THE POST-FIRST-STORE SEAT:
+#   - THE LANE-FORM GATES (at the boot seat): the KNOBS render (the lane
+#     reached the engine args), the serve tool's explicit-ARC_LMC=1 NOTE
+#     line, the QSA packed-row construction record x2 TP ranks EXACT.
+#   - THE BOOT-INV ROW-WIDTH TRIAD (the r248 triage law as a standing gate
+#     on every LMC lane, seated POST-FIRST-STORE -- the r430 mxfp8 bank's
+#     own honest red closed: the [fmreg] announce is a FIRST-STORE EVENT
+#     [_FM_REG_SAID, once per process]; the fp8 lanes store at the boot
+#     probe, the MX lanes first store at the pass-1 chunk window, so the
+#     boot-seat census read tot=0 there and false-red'd a CLEAN engine
+#     -- the banked announce proved the triad HELD): the image's OWN
+#     mx_layout slot_bytes read LIVE in-container == the QSA construction
+#     record's slot_bytes == every [fmreg] announce's strides[1] (the
+#     row IS strides[1] on the observed fp8-element pool view: the r430
+#     mxfp8 announce strides=(7096320, 528, 264, 1), strides[1]=528 ==
+#     slot_bytes; the r429 fp8 form (6893568, 512, 256, 1),
+#     strides[1]=512 -- the law holds on BOTH lane forms; the OLD
+#     stride[-2] x stride[-1] product law read 264 x 1 and was WRONG for
+#     this view). The reader is FORM-TOLERANT (the r427 lesson: parse the
+#     observed tuples, never a pinned geometry) and RANK-JOINED (the D18
+#     law's own form: BOTH TP ranks must announce, exactly once each --
+#     the rank read from the live prefix, missing/duplicate/malformed =
+#     FAIL), every observed announce banked (the boot seat's capture to
+#     fmreg_shapes_boot.txt, the gate seat's census to fmreg_shapes.txt),
+#     the x2 law the banked r429 fp8 census (fmreg_census tot=2 ok=2
+#     fail=0).
 #   - THE F2 SCALE-COVERAGE RECORD: the MX slots pack K + K-scales +
 #     V + V-scales per (token, head) BY CONSTRUCTION
 #     (vllm_gaudi/xpu/patches/mx_kv/mx_layout.py:8-19 -- the slot packing
@@ -2230,7 +2242,8 @@ def census(path):
           "op_retrieve": 0, "opfail": 0, "op_tagged": 0, "op_bad": 0,
           "op_kn": 0, "op_ret": 0, "hits": 0, "hit_sum": 0, "hit_zero": 0,
           "hitfail": 0, "cap1": 0, "cap2": 0, "cap3": 0, "cap3_miss": 0,
-          "cap4": 0, "capfail": 0, "cap3_judged": 0, "cap3_rt": 0, "wrap": 0,
+          "cap4": 0, "capfail": 0, "cap3_judged": 0, "cap3_rt": 0,
+          "cap3_bad": 0, "cap3_ranks": {}, "wrap": 0,
           "wrap_full": 0, "wrap_fail": 0, "wrap_deferred": 0, "seed": 0,
           "seed_seats": 0, "seed_fail": 0, "seed_deferred": 0, "adapter": 0,
           "role_worker": 0, "role_sched": 0, "sig_none": 0, "compose_err": 0,
@@ -2359,7 +2372,16 @@ def census(path):
             # THE GET READBACK (batched_get: judged = the object was in the
             # armed registry; rt = 1 the stored digest == the retrieved
             # bytes -- THE BYTE ROUND TRIP; a miss= line = a get the armed
-            # registry never answered)
+            # registry never answered). THE D18 JUDGE LAW (the r430 bank's
+            # review): every judged object counts its OWN verdict -- a max()
+            # roll-up lets one good TP0 object mask a broken TP1 readback
+            # (cap3_bad, summed per object, closes the mask) -- and the
+            # rank join (cap3_ranks) names WHICH TP ranks READ BACK [a
+            # judged>=1 line -- a judged=0 line never read back, it counts
+            # bad + stays out of the join]: the CAPS gate demands BOTH TP
+            # ranks (an absent rank = FAIL). The max terms judged / rt stay
+            # on the gate line as the recorded covariates they always
+            # were; the gate no longer trusts them alone.
             rest = s[len("[cap3] "):]
             if rest.startswith("CAP-FAIL"):
                 st["capfail"] += 1
@@ -2367,10 +2389,16 @@ def census(path):
                 d = kv(s)
                 if "judged" in d:
                     st["cap3"] += 1
-                    st["cap3_judged"] = max(st["cap3_judged"], _int(d.get("judged")))
+                    j = _int(d.get("judged"))
+                    if j >= 1 and m:
+                        nm = m.group("name")
+                        st["cap3_ranks"][nm] = st["cap3_ranks"].get(nm, 0) + 1
+                    st["cap3_judged"] = max(st["cap3_judged"], j)
                     rt = _int(d.get("rt"), -1)
                     if rt >= 0:
                         st["cap3_rt"] = max(st["cap3_rt"], rt)
+                    if j < 1 or rt != 1:
+                        st["cap3_bad"] += 1
                 else:
                     st["cap3_miss"] += 1
             parsed = True
@@ -2430,6 +2458,7 @@ tot = dict(keys=0, keys_tagged=0, keys_untagged=0, keys_lost=0, keycap=0,
            opfail=0, op_tagged=0, op_bad=0, op_kn=0, op_ret=0, hits=0,
            hit_sum=0, hit_zero=0, hitfail=0, cap1=0, cap2=0, cap3=0,
            cap3_miss=0, cap4=0, capfail=0, cap3_judged=0, cap3_rt=0,
+           cap3_bad=0,
            wrap=0, wrap_full=0, wrap_fail=0, wrap_deferred=0, seed=0,
            seed_seats=0, seed_fail=0, seed_deferred=0, adapter=0,
            role_worker=0, role_sched=0, sig_none=0, compose_err=0,
@@ -2444,7 +2473,7 @@ for tag in sorted(LOADED | NATIVE, key=lambda t: (t not in LOADED, t)):
               "keycap", "keyfail", "ops", "op_store", "op_lookup",
               "op_retrieve", "opfail", "op_tagged", "op_bad", "hits",
               "hit_sum", "hit_zero", "hitfail", "cap1", "cap2", "cap3",
-              "cap3_miss", "cap4", "capfail", "wrap", "wrap_full", "wrap_fail",
+              "cap3_miss", "cap4", "capfail", "cap3_bad", "wrap", "wrap_full", "wrap_fail",
               "wrap_deferred", "seed", "seed_fail", "seed_deferred",
               "adapter", "role_worker", "role_sched", "sig_none",
               "compose_err", "true", "true_sig_none", "true_rows_bad",
@@ -2506,7 +2535,8 @@ print("kvtag_gate keys={} tagged={} untagged={} lost={} keycap={} "
       "keyfail={} ops={} store={} lookup={} retrieve={} opfail={} "
       "op_tagged={} op_bad={} op_kn={} op_ret={} hits={} hit_sum={} "
       "hit_zero={} hitfail={} cap1={} cap2={} cap3={} cap4={} capfail={} "
-      "judged={} rt={} miss3={} wrap={} wrap_full={} wrap_fail={} seed={} "
+      "judged={} rt={} miss3={} bad3={} ranks={} capranks={} wrap={} "
+      "wrap_full={} wrap_fail={} seed={} "
       "seed_seats={} seed_fail={} adapter={} role_worker={} role_sched={} "
       "sig_none={} compose_err={} nsigs={} sigs={} true={} true_sig_none={} "
       "true_rows_bad={} true_dt_bad={} true_engines={} missing={} "
@@ -2518,7 +2548,10 @@ print("kvtag_gate keys={} tagged={} untagged={} lost={} keycap={} "
           boot["op_ret"], boot["hits"], boot["hit_sum"], boot["hit_zero"],
           boot["hitfail"], boot["cap1"], boot["cap2"], boot["cap3"],
           boot["cap4"], boot["capfail"], boot["cap3_judged"], boot["cap3_rt"],
-          boot["cap3_miss"], boot["wrap"], boot["wrap_full"], boot["wrap_fail"],
+          boot["cap3_miss"], boot["cap3_bad"], len(boot["cap3_ranks"]),
+          ",".join("{}:{}".format(nm, c) for nm, c in
+                   sorted(boot["cap3_ranks"].items())) or "-",
+          boot["wrap"], boot["wrap_full"], boot["wrap_fail"],
           boot["seed"], boot["seed_seats"], boot["seed_fail"], boot["adapter"],
           boot["role_worker"], boot["role_sched"], boot["sig_none"],
           boot["compose_err"], len(boot["sigs"]),
@@ -2559,6 +2592,62 @@ churn_cell() {  # THE CHURN-CELL GATE: pass 1 (native + store) ->
   echo "churn_pass1_store_lines=$STORES1 (expect >= 1: the probe's prefix chunks stored to the CPU tier)" | tee -a "$D/markers.txt"
   chunk_gate "$MTP_S1" "$MTP_E1" "$STORES1" "$D/churn_pass1.out"
   rt_boundary hi "by the end of pass 1" upper
+  # THE BOOT-INV ROW-WIDTH TRIAD, seated POST-FIRST-STORE (the r430 mxfp8
+  # bank's honest red closed: the [fmreg] announce is a FIRST-STORE event
+  # [_FM_REG_SAID, once per process] -- the fp8 lanes store at the boot
+  # probe, the MX lanes first store at THIS pass-1 chunk window, so the
+  # boot-seat census read tot=0 on the mxfp8 lane and false-red'd a CLEAN
+  # engine while the banked announce proved the triad HELD; THIS seat --
+  # immediately after the pass-1 chunk gate -- is the earliest seat at
+  # which both ranks' announces are guaranteed in the live log). The r248
+  # triage law: metadata row == pool-view row == mx_layout.slot_bytes --
+  # the three seats: the image's own mx_layout (the F2 record at the boot
+  # seat), the QSA construction record (the MXREC gate at the boot seat),
+  # and every [fmreg] announce's strides[1] here (the row IS strides[1]
+  # on the observed fp8-element pool view: the banked mxfp8 announce
+  # strides=(7096320, 528, 264, 1) -- strides[1]=528 == slot_bytes; the
+  # fp8 form (6893568, 512, 256, 1) -- strides[1]=512; the OLD
+  # stride[-2] x stride[-1] product law read 264 x 1 and was WRONG for
+  # this view). The reader is FORM-TOLERANT (the r427 lesson: the
+  # observed tuple parsed generically, never a pinned geometry) and
+  # RANK-JOINED (the D18 law's own form: the rank read from the live
+  # prefix -- BOTH TP ranks must announce exactly once each; missing /
+  # duplicate / malformed = FAIL). Every observed announce banks to
+  # fmreg_shapes.txt; the verdict's reg= term reads this census's total.
+  docker exec $CNAME sh -c "grep -E '\[fmreg\] reg_n=[0-9]+ shape=\([0-9, ]+\) strides=\([0-9, ]+\)' /root/serve_full.log" > "$D/fmreg_shapes.txt" 2>/dev/null || true
+  FM_ROW=$(awk -v want="$EXP_SLOT" '
+    {tot++
+     rk = "?"
+     if (match($0, /\(Worker_TP[0-9]+ pid=/)) {
+       rk = substr($0, RSTART + 1, RLENGTH - 6)
+     }
+     n = index($0, "strides=(")
+     if (n == 0 || rk == "?") { bad++; next }
+     s = substr($0, n + 9)
+     sub(/\).*/, "", s)
+     m = split(s, d, ",")
+     if (m < 2) { bad++; next }
+     gsub(/[^0-9]/, "", d[2]); b = d[2] + 0
+     if (b > 0 && b == want) { ok++; cnt[rk]++ } else bad++
+    }
+    END { printf "%d/%d/%d/%d/%d", ok, tot, bad, cnt["Worker_TP0"], cnt["Worker_TP1"] }' "$D/fmreg_shapes.txt" 2>/dev/null || echo "0/0/1/0/0")
+  FM_OKN=${FM_ROW%%/*}
+  FM_TAIL=${FM_ROW#*/}
+  FM_TOTN=${FM_TAIL%%/*}
+  FM_TAIL2=${FM_TAIL#*/}
+  FM_BADN=${FM_TAIL2%%/*}
+  FM_TAIL3=${FM_TAIL2#*/}
+  FM_TP0=${FM_TAIL3%%/*}
+  FM_TP1=${FM_TAIL3#*/}
+  FM_FAILN=$(gcount "\[fmreg\] .*-FAIL")
+  FMREG_TOT=$FM_TOTN
+  echo "bootinv_census fmreg_row_ok=$FM_OKN fmreg_tot=$FM_TOTN tp0=$FM_TP0 tp1=$FM_TP1 fmreg_bad=$FM_BADN fmreg_fail=$FM_FAILN want_slot=$EXP_SLOT seat=post-first-store" | tee -a "$D/markers.txt" >/dev/null
+  if [ "${FM_TP0:-0}" = "1" ] && [ "${FM_TP1:-0}" = "1" ] && [ "${FM_OKN:-0}" = "${FM_TOTN:-0}" ] && [ "${FM_FAILN:-1}" = "0" ]; then
+    echo "R430_C_BOOTINV_OK (the row-width triad held at the post-first-store seat: the image's mx_layout slot_bytes == the QSA construction record == every [fmreg] announce's strides[1] [x$FM_OKN, both TP ranks exactly once each: tp0=$FM_TP0 tp1=$FM_TP1], zero announce failures -- metadata row == pool-view row == mx_layout.slot_bytes at $EXP_SLOT B)"
+  else
+    echo "R430_C_BOOTINV: FAIL (fmreg strides[1] ok=$FM_OKN of tot=$FM_TOTN tp0=$FM_TP0 tp1=$FM_TP1 bad=$FM_BADN fail=$FM_FAILN want=$EXP_SLOT -- the registered pool view's row diverged from the lane's slot width, a rank absent or duplicated, or the announce never fired [no store reached the pool -- read the R430_A_CHURNSTORE line]; read $D/fmreg_shapes.txt + the [fmreg] lines in the engine log)"
+    GATE_FAIL=$((GATE_FAIL+1))
+  fi
   [ "${STORES1:-0}" -ge 1 ] \
     && echo "R430_A_CHURNSTORE_OK (the STORE events fired x$STORES1 -- the lag-path capture + the mamba -> idx -> attn flush replay through the repaired walk)" \
     || { echo "R430_A_CHURNSTORE: FAIL (no store events for the probe -- the store set never captured; read the serve log store window)"; GATE_FAIL=$((GATE_FAIL+1)); }
@@ -3379,46 +3468,19 @@ else
   echo "R430_C_F2REC: FAIL (the image's own mx_layout printed slot_bytes='${MXLAY_SLOT:-absent}' != $EXP_SLOT -- the module + the banked record diverge; read the f2_ lines in $D/markers.txt + $D/f2_record.txt)"
   GATE_FAIL=$((GATE_FAIL+1))
 fi
-# THE BOOT-INV ROW-WIDTH TRIAD (the r248 triage law as a standing boot
-# gate: metadata row == pool-view row == mx_layout.slot_bytes). The
-# three seats that print on this lane: the image's own mx_layout (the
-# F2 record gate above), the QSA construction record (the MXREC gate
-# above), and the [fmreg] announce -- the registered pool view's row
-# BYTES (stride[-2] x stride[-1]; on the packed uint8 LBNHC view the
-# row IS the slot). The reader is FORM-TOLERANT (the r427 lesson):
-# every observed announce is parsed generically and BANKED to
-# fmreg_shapes_boot.txt, never matched against a pinned geometry; the
-# announce count law is the banked r429 fp8 census (fmreg_census
-# tot=2 ok=2 fail=0 -- both TP ranks). A divergence NAMES its seat.
-docker exec $CNAME sh -c "grep -oE '\[fmreg\] reg_n=[0-9]+ shape=\([0-9, ]+\) strides=\([0-9, ]+\)' /root/serve_full.log" > "$D/fmreg_shapes.txt" 2>/dev/null || true
-FM_ROW=$(awk -v want="$EXP_SLOT" '
-  {tot++
-   n = index($0, "strides=(")
-   if (n == 0) { bad++; next }
-   s = substr($0, n + 9)
-   sub(/\).*/, "", s)
-   m = split(s, d, ",")
-   if (m < 2) { bad++; next }
-   a = d[m-1] + 0
-   gsub(/[^0-9]/, "", d[m]); b = d[m] + 0
-   if (a > 0 && b > 0 && a * b == want) ok++
-   else bad++
-  }
-  END { printf "%d/%d/%d", ok, tot, bad }' "$D/fmreg_shapes.txt" 2>/dev/null || echo "0/0/1")
-FM_OKN=${FM_ROW%%/*}
-FM_TAIL=${FM_ROW#*/}
-FM_TOTN=${FM_TAIL%%/*}
-FM_BADN=${FM_TAIL#*/}
-FM_FAILN=$(gcount "\[fmreg\] .*-FAIL")
-FMREG_TOT=$FM_TOTN
-echo "bootinv_census fmreg_row_ok=$FM_OKN fmreg_tot=$FM_TOTN fmreg_bad=$FM_BADN fmreg_fail=$FM_FAILN want_slot=$EXP_SLOT" | tee -a "$D/markers.txt" >/dev/null
-cp "$D/fmreg_shapes.txt" "$D/fmreg_shapes_boot.txt" 2>/dev/null || true
-if [ "${FM_OKN:-0}" -ge 2 ] && [ "${FM_OKN:-0}" = "${FM_TOTN:-0}" ] && [ "${FM_FAILN:-1}" = "0" ]; then
-  echo "R430_C_BOOTINV_OK (the row-width triad held at boot: the image's mx_layout slot_bytes == the QSA construction record == every [fmreg] announce's row bytes [x$FM_OKN, both ranks], zero announce failures -- metadata row == pool-view row == mx_layout.slot_bytes at $EXP_SLOT B)"
-else
-  echo "R430_C_BOOTINV: FAIL (fmreg row-bytes ok=$FM_OKN of tot=$FM_TOTN bad=$FM_BADN fail=$FM_FAILN want=$EXP_SLOT -- the registered pool view's row diverged from the lane's slot width; read $D/fmreg_shapes_boot.txt + the [fmreg] lines in the engine log)"
-  GATE_FAIL=$((GATE_FAIL+1))
-fi
+# THE BOOT-SEAT ANNOUNCE CAPTURE (diagnostic ONLY, never a gate -- the
+# r430 mxfp8 bank's honest red: the [fmreg] announce is a FIRST-STORE
+# event [_FM_REG_SAID, once per process]; the fp8 lanes store at the
+# boot probe so this seat reads tot=2 there [the banked r429 census],
+# the MX lanes first store at the pass-1 chunk window so this seat
+# reads tot=0 and the OLD boot-seat GATE false-red'd a CLEAN engine
+# while the banked announce proved the triad HELD. The GATE now lives
+# POST-FIRST-STORE [the BOOT-INV block inside the churn cell, after
+# the pass-1 chunk gate]; THIS capture banks what the boot window
+# holds -- either posture legible, never gated)
+docker exec $CNAME sh -c "grep -E '\[fmreg\]' /root/serve_full.log" > "$D/fmreg_shapes_boot.txt" 2>/dev/null || true
+BOOTCAP=$(wc -l < "$D/fmreg_shapes_boot.txt" 2>/dev/null || echo 0)
+echo "bootinv_boot_capture lines=${BOOTCAP:-0} (BANKED diagnostic, never a gate -- the announce is a first-store event; the MX lanes fire it at the pass-1 window)" | tee -a "$D/markers.txt" >/dev/null
 # ---- the r421 BOOT census (r423: a CAPTURE POINT, never a gate -- the
 # gated counts run post-churn over the full serve log; this copy is
 # taken the moment the boot is healthy, so a LATER death still leaves
@@ -3622,14 +3684,22 @@ fi
 # strides=(6893568, 512, 256, 1) -- is lane-specific, and this leg runs the
 # MX packed lanes whose registered pool view is the uint8 LBNHC
 # (NB, H_kv, N, slot_bytes) form. Its LAW is subsumed and lane-generalized
-# by THE BOOT-INV ROW-WIDTH TRIAD at the boot gate seat: every [fmreg]
-# announce's row bytes (stride[-2] x stride[-1]) must equal the lane's
-# mx_layout.slot_bytes, every announce identical, x2 TP ranks, zero
-# FROMPTR-FAIL / ANNOUNCE-FAIL lines -- the same fail term the retired
-# gate carried, the geometry term now the lane's own constant. The
+# by THE BOOT-INV ROW-WIDTH TRIAD seated POST-FIRST-STORE (inside the churn
+# cell, after the pass-1 chunk gate -- the announce is a FIRST-STORE event,
+# [_FM_REG_SAID, once per process]: the fp8 lanes store at the boot probe,
+# the MX lanes first store at the pass-1 window, so a boot-seat census reads
+# tot=0 on the MX lanes -- the r430 mxfp8 bank's own honest red): every
+# [fmreg] announce's strides[1] must equal the lane's mx_layout.slot_bytes
+# (the row IS strides[1] on the observed fp8-element pool view -- the
+# banked mxfp8 announce strides=(7096320, 528, 264, 1), strides[1]=528 ==
+# slot_bytes; the fp8 form (6893568, 512, 256, 1), strides[1]=512 -- the
+# law holds on BOTH lane forms), BOTH TP ranks announcing exactly once each
+# (the rank read from the live prefix -- missing / duplicate / malformed =
+# FAIL), zero FROMPTR-FAIL / ANNOUNCE-FAIL lines -- the same fail term the
+# retired gate carried, the geometry term now the lane's own constant. The
 # verdict line's reg= census term rides LIVE on the successor count
 # [the BOOT-INV triad sets FMREG_TOT from its own parsed announce census];
-# the announce bytes bank to fmreg_shapes_boot.txt either way.)
+# the boot seat's own capture banks to fmreg_shapes_boot.txt either way.)
 # ---- THE UNREGISTERED-FALLBACK ABSENCE GATE (r420: the r418 fix's
 # loud C-contiguous fallback [the shadow's once-only line] + the
 # overlay's readback gap marker [UNREG-READBACK in a fails list] --
@@ -4329,6 +4399,8 @@ TGC4=$(vfield "$TGG" cap4)
 TGCF=$(vfield "$TGG" capfail)
 TGJ=$(vfield "$TGG" judged)
 TGRT=$(vfield "$TGG" rt)
+TGBAD3=$(vfield "$TGG" bad3)
+TGRANKS=$(vfield "$TGG" ranks)
 TGBW=$(vfield "$TGG" wrap)
 TGBWF=$(vfield "$TGG" wrap_full)
 TGBWFL=$(vfield "$TGG" wrap_fail)
@@ -4391,10 +4463,10 @@ else
   echo "R430_TAG_HITS: FAIL (hits=${TGH:-NA} hit_sum=${TGHF:-NA} hitfail=${TGHF2:-NA} -- the [kvhit] seat absent or raised; read $D/kvtag_census.txt)"
   GATE_FAIL=$((GATE_FAIL+1))
 fi
-if [ "${TGC1:-0}" -ge 1 ] && [ "${TGC2:-0}" -ge 1 ] && [ "${TGC3:-0}" -ge 1 ] && [ "${TGC4:-0}" -ge 1 ] && [ "${TGCF:-1}" = "0" ] && [ "${TGJ:-0}" -ge 1 ] && [ "${TGRT:-1}" = "1" ]; then
-  echo "R430_TAG_CAPS_OK (cap1=${TGC1:-NA} cap2=${TGC2:-NA} cap3=${TGC3:-NA} cap4=${TGC4:-NA} capfail=0 judged=${TGJ:-NA} rt=${TGRT:-NA} -- THE CAP LADDER LIVE: every capture seat fired [the armed pass-1 stores' gather + digest, the gets' readback judged against the armed registry, the loads' pool readback + the mamba seed writes], the byte round trip EXACT [rt=1: the stored digest == the retrieved bytes])"
+if [ "${TGC1:-0}" -ge 1 ] && [ "${TGC2:-0}" -ge 1 ] && [ "${TGC3:-0}" -ge 1 ] && [ "${TGC4:-0}" -ge 1 ] && [ "${TGCF:-1}" = "0" ] && [ "${TGJ:-0}" -ge 1 ] && [ "${TGRT:-1}" = "1" ] && [ "${TGBAD3:-1}" = "0" ] && [ "${TGRANKS:-0}" -ge 2 ]; then
+  echo "R430_TAG_CAPS_OK (cap1=${TGC1:-NA} cap2=${TGC2:-NA} cap3=${TGC3:-NA} cap4=${TGC4:-NA} capfail=0 judged=${TGJ:-NA} rt=${TGRT:-NA} bad3=0 ranks=${TGRANKS:-NA} -- THE CAP LADDER LIVE: every capture seat fired [the armed pass-1 stores' gather + digest, the gets' readback judged against the armed registry, the loads' pool readback + the mamba seed writes], the byte round trip EXACT PER OBJECT [rt=1 on every judged get: bad3=0 -- the D18 mask CLOSED, one good rank can no longer hide a broken one], BOTH TP ranks read back [ranks>=2, capranks names who])"
 else
-  echo "R430_TAG_CAPS: FAIL (cap1=${TGC1:-NA} cap2=${TGC2:-NA} cap3=${TGC3:-NA} cap4=${TGC4:-NA} capfail=${TGCF:-NA} judged=${TGJ:-NA} rt=${TGRT:-NA} -- a cap term 0 = that capture seat never fired [cap1/cap2 need the armed pass-1 window: the /root/rt_p1.on flag; cap3 the gets; cap4 the loads -- read the [cap*] lines in $D/serveC_afterbat.log]; judged=0 = no get of an armed-stored object; rt!=1 = THE BYTE ROUND TRIP BROKEN [the corruption the whole ladder exists to catch]; capfail>0 = a capture raised)"
+  echo "R430_TAG_CAPS: FAIL (cap1=${TGC1:-NA} cap2=${TGC2:-NA} cap3=${TGC3:-NA} cap4=${TGC4:-NA} capfail=${TGCF:-NA} judged=${TGJ:-NA} rt=${TGRT:-NA} bad3=${TGBAD3:-NA} ranks=${TGRANKS:-NA} -- a cap term 0 = that capture seat never fired [cap1/cap2 need the armed pass-1 window: the /root/rt_p1.on flag; cap3 the gets; cap4 the loads -- read the [cap*] lines in $D/serveC_afterbat.log]; judged=0 = no get of an armed-stored object; rt!=1 = THE BYTE ROUND TRIP BROKEN [the corruption the whole ladder exists to catch]; bad3>0 = a judged get whose OWN readback failed [the D18 mask class: the max() roll-up let one good TP0 object hide a broken TP1 -- every judged object now counts its own verdict]; ranks<2 = a TP rank absent from the judged readback [capranks names who did]; capfail>0 = a capture raised)"
   GATE_FAIL=$((GATE_FAIL+1))
 fi
 KTV="keys_${TGK:-NA}_tagged_${TGTG:-NA}_untagged_${TGU:-NA}_lost_${TGL:-NA}_ops_${TGO:-NA}_store_${TGS:-NA}_lookup_${TGLO:-NA}_retrieve_${TGRV:-NA}_hits_${TGH:-NA}_hitsum_${TGHF:-NA}_cap_${TGC1:-NA}_${TGC2:-NA}_${TGC3:-NA}_${TGC4:-NA}_judged_${TGJ:-NA}_rt_${TGRT:-NA}_wrap_${TGBW:-NA}_${TGBWF:-NA}_seed_${TGBSD:-NA}_adapter_${TGAD:-NA}_true_${TGTR:-NA}_nsigs_${TGNS:-NA}_pfx_${TGPFX:-NA}_stray_${TGSTRAY:-NA}"
@@ -4427,5 +4499,5 @@ if [ "$GATE_FAIL" = "0" ]; then
   echo "R430_NEXT: the GREEN close-out through THE GATED LANDING TOOL (pull, bank, VERDICT + SHA256SUMS + born-redaction [the serve logs carry the address classes -- the STAGED leak_sweep re-run is the arbiter] + the bank-time two-reader recounts [rt_lines / rt_map / the bound + arm files / r421_lines / fm_capture_lines / the chunk windows + load term / the battery v2 census + oracle + records + the 42 raw responses + the mx census: the 42 window files + mx_census.txt + the mx_boot / mx_gate lines + the prefix census + the mx_stray lines + THE KVTAG CENSUS: kvtag_census.txt + the kvtag_gate / kvtag_boot lines + the kvtag_stray lines + the tagproof preflight] + the docs re-tells with the span law + the freeze chain) -- THE LEG'S DELIVERABLES: THE LANE MATRIX GREEN LIVE [the lane's MX packed-row ARC_LMC=1 boot: the QSA construction record x2 TP ranks EXACT at the banked constants, THE BOOT-INV ROW-WIDTH TRIAD held (metadata row == pool-view row == mx_layout.slot_bytes), THE F2 SCALE-COVERAGE RECORD banked, the cross-lane isolation STRUCTURAL by construction (the tag composes the cache_dtype name VERBATIM: kv-mxfp8 / kv-mxk8v4 / kv-mxfp4 never share a key space)] + the r429 chain's carried verdicts [THE KVTAG LADDER: every key through every seat tagged, untagged=0 lost=0; the mamba tier ONE key space; the CAP ladder rt=1 -- THE BYTE ROUND TRIP EXACT; the role-symmetric signature in both roles] + the r428 generator-fix round's carried verdicts [THE PREFIX LAW: every tagged registry line READ, stray=0; MXPOS idx-scoped; the crossing class named (cross=SKIP or LAND)] + the battery v2's carried verdict [the contract class side-specific: the r427 bank read iso_l_deg=0/4 loaded vs iso_n_deg=2/4 native] + cell C's carried verdicts [the round-trip + lineage + the MTP discriminator + the r421 gates + the FM census] -- then the REMAINING matrix lanes (ONE lane per launch: mxk8v4 -> mxfp4; the fp8_e4m3 lane r429's own banked GREEN; all four lanes GREEN on the matrix verdict) -> r431 the NEW gemma LMC leg -> r432 the qwen3.8 MX-lane ladder re-proof -> the frozen-snapshot compare -> the EXTHR window-accounting capture point + the MIX1 CPU-LRU class (armed: mix1_probe.json) -> the dense qwen3.8 churn-cell load proof -> the multimodal + compile-lane rungs -> P7.8 the faces battery (the pre-upgrade baseline) -> P8.0-P8.6 the v0.33.0 base upgrade -> P7.8b the professionalization sweep -> P7.9 cert (the WIDENED all-models precondition, ON THE UPGRADED BASE) -> P7.10 the docs-currency final phase (the LAST phase)"
 else
   echo "R430_LMC_VERDICT RED GATE_FAIL=$GATE_FAIL lane=${KVD}_${EXP_SLOT}_${EXP_PAGE} CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmok_${R421_HM_OK:-NA}_idx11_${R421_IDX11:-NA}_reg=${FMREG_TOT:-NA}_unreg=${UNREG_C:-NA}_mtp=${MTP_CLS_C:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_mx_${MXV:-NA}_kvtag_${KTV:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA} KVFMT_C=${KVF_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "R430_NEXT: read the corpora FIRST -- $D/tagproof.txt [THE KVTAG LADDER's preflight proof incl. arm T: THIS runner's census seat through the image's own prefix law] + $D/mxproof.txt [the mx registry's preflight proof incl. arm T: the prefix coupling] + $D/rtproof.txt [the rt registry's preflight proof] + $D/probeproof.txt [the vehicle preflight proof] + $D/markers.txt [the r421_boot_census + fmwrap_seat + r421_census + fm_census + bootinv_census + unreg_census + the mtp marks + the discriminator + rep_guard + rt_census + the rt_drain / rt_lineage lines + churn_class [the RECORDED pair covariate] + the chunk_gate + chunk_load lines + the warm_trigger lines + bat_mark + the battery_sig / oracle / battery_verdict lines + the r43_presence_c record + the cellC_record + the mx_census / mx_stray / mx_boot / mx_gate lines + the R430_C_MX* lines + R430_MX_END + the kvtag_census / kvtag_stray / kvtag_boot / kvtag_gate lines + the R430_TAG_* lines + R430_TAG_END + r430_hypotheses] + $D/rt_lines.txt + $D/rt_map.txt + $D/rt_line_lo.txt + $D/rt_line_hi.txt + $D/rt_arm_lo.txt + $D/rt_arm_hi.txt + $D/r421_lines.txt + $D/fm_capture_lines.txt + $D/serveC_final.log + $D/serveC_afterbat.log + $D/bootC.txt + $D/chunkwin/ [pre.txt + win.txt] + $D/chunk_load.txt + $D/bat/ [census.txt + oracle.txt + records.txt + manifest.txt + marks.txt + payloads.txt + the .out records + the raw _resp.json responses + win/ (the 42 window logs)] + $D/mx_census.txt + $D/kvtag_census.txt + $D/f2_record.txt [the F2 scale-coverage record: the running image's own mx_layout composition bytes] + $D/fmreg_shapes_boot.txt [every observed [fmreg] announce -- the BOOT-INV triad's banked census] + $D/churn_pass1.out + $D/churn_pass2.out + $D/load_event_lines.txt + $D/ram_*.txt + $D/w14_restore.log -- the honest decomposition: a TAGPROOF / MXPROOF / RTPROOF / PROBEPROOF REFUSAL = the shipped bytes (fix + re-ship, no boot happened); an R430_SERVESCRIPT_REFUSED = the serve build [the r429 chain's md5 or a passthrough FORM -- run tools/ar/r429_serve_delta.sh, re-ship]; a HARD STOP [R430_W14_STOP: FAIL = W14 still running or host port 8000 still held after the stop; R430_C_IDENTITY: FAIL = the port's responder is not this leg's own live EngineCore] ends the leg BEFORE the verdict line, the trap restored W14 -- the launch-chain class [read the leg log tail + $D/bootC.txt + $D/serveC_final.log; fix the chain, re-leg]; the RTCOUNT / RTMISS / RTLINE FAILs = the r425 record [read rt_census + rt_map + the lineage states]; the churn_class line = the RECORDED pair covariate (THE ROBUST CONTRACT is R430_BAT_CONTRACT); the R430_A_P1WINDOW FAIL = the warm trigger did not flush [pre=EXACT at the interlock census: the accounting still closes; win DRIFT = a store shape the plan does not model [the chunk_class line names the extra + missing cells per worker + the crossing class: cross=LAND / SKIP are the legitimate classes [the MTP walk lands on the first decode page boundary exactly or jumps it]; cross=SPLIT = ONE worker's third mamba object alone -- the two TP workers read ONE scheduler count, a real class to read] -- read $D/chunkwin/win.txt]; the R430_A_CHUNKLOAD FAIL = a load event off the k-set (read $D/chunk_load.txt); the R430_BAT_* FAILs = the battery's own decomposition [UNREADABLE = a record missing/unparseable; SIGNATURE-BROKEN = a pass ran outside its mode; ISOLATION-CONVICTED = the R*L repeats degenerate 4/4 loaded and 0/4 native -- a deterministic loaded-content class; BROKEN-DEGENERATE-RATE = the loaded-side enrichment real at p < 0.05 over 17+17; ORACLE-UNSTABLE = no coherent native record; BROKEN-INFERIOR = the loaded known-rate under native by > 0.15; HELD-* = green]; the R430_TAG_* FAILs = the kvtag census's own decomposition [FORM = stray>0: a tagged kvtag registry line no known form parsed -- the census PARTIALLY BLIND, read the kvtag_stray lines; WRAP = the overlay's boot seats absent or degraded [the arm env VLLM_ARC_R429_LADDER=1 or the ARC_PD_LMCDIAG_DET bind]; ADAPTER = the funnel's boot lines absent or degraded [the ARC_PD_LMCDIAG_AD bind, a role's line missing, a compose_error or the VLLM_ARC_LMC_KVTAG=0 switch]; TRUE = the [kvtag-true] inventory absent or a row off [rows_bad = a metadata row != its pool row; dt_bad = an engine's kv_dtype is not the lane's claim]; KEYS = untagged>0 [a key-making path OUTSIDE the funnel -- the pre-r429 counterfactual class, LIVE] or lost>0 [a tag the configs carried that the made key DROPPED] or keyfail>0 [the key seat raised]; OPS = an op_bad>0 kn==kt+ku conservation break, an op seat raised, or no lookup answered; HITS = the [kvhit] seat absent or raised; CAPS = a capture seat never fired [cap1/cap2 need the armed pass-1 window: the /root/rt_p1.on flag; cap3 the gets; cap4 the loads], judged=0 [no get of an armed-stored object], or rt!=1 [THE BYTE ROUND TRIP BROKEN -- the corruption the whole ladder exists to catch]]; R430_TAG_BOOT: FAIL = the boot log carries neither the [kvwrap] seat nor the [kvtag] role line [the arm env, either bind -- read $D/bootC.txt]; the R430_LANE_REFUSED = the lane argv is not a matrix lane (mxfp8 | mxk8v4 | mxfp4, ONE lane per leg; the fp8_e4m3 lane is r429's own banked GREEN); the R430_C_KNOBS / R430_C_LMCFORCE FAILs = the lane selection did not reach the engine args / the MX auto-off posture was not overridden by EXPLICIT ARC_LMC=1 [read $D/bootC.txt: the KNOBS render must show kvdtype=<lane> + the serve tool's own NOTE line]; the R430_C_MXREC FAIL = the QSA packed-row construction record absent or off-constant [want x2 TP ranks EXACT at the banked slot/page -- read the QSA main-KV cache lines in the engine log]; the R430_C_F2REC FAIL = the running image's own mx_layout diverged from the banked record [read $D/f2_record.txt]; the R430_C_BOOTINV FAIL = the row-width triad broke [metadata row != pool-view row != mx_layout.slot_bytes -- read $D/fmreg_shapes_boot.txt + the [fmreg] lines in the engine log]; the R430_C_MX* FAILs = the mx census's own decomposition [MXFORM = stray>0: a tagged registry line no known form parsed -- the census PARTIALLY BLIND, read the mx_stray lines; MXWRAP = the registry seat died or a capture raised; MXARM = no ARMED store at a tier; MXLOAD = miss>0 [the wrong-object class at idx/mamba] or an empty loaded pass; MXPOS = posm_idx>0 [the key-lineage class at the idx tier] or posk_idx=0 [UNREADABLE on this leg]; MXP1 = the FIRST external load returned bytes whose store lay outside the armed pass-1 window; MXNAT = a native pass loaded an external object; MXVAC = only all-zero objects matched; MXWINDOWS = a window file missing] -- read $D/mx_census.txt; the MTPACC / FM2 / FM3 / SEEDDROP / SEEDGUARD / EXTHR / traceback / RAM / KHEALTH classes carry the r425/r423 records; a boot death = the overlay/mount class or the r421 fail-loud raise, fix, re-leg (the honest record)"
+  echo "R430_NEXT: read the corpora FIRST -- $D/tagproof.txt [THE KVTAG LADDER's preflight proof incl. arm T: THIS runner's census seat through the image's own prefix law] + $D/mxproof.txt [the mx registry's preflight proof incl. arm T: the prefix coupling] + $D/rtproof.txt [the rt registry's preflight proof] + $D/probeproof.txt [the vehicle preflight proof] + $D/markers.txt [the r421_boot_census + fmwrap_seat + r421_census + fm_census + bootinv_census + unreg_census + the mtp marks + the discriminator + rep_guard + rt_census + the rt_drain / rt_lineage lines + churn_class [the RECORDED pair covariate] + the chunk_gate + chunk_load lines + the warm_trigger lines + bat_mark + the battery_sig / oracle / battery_verdict lines + the r43_presence_c record + the cellC_record + the mx_census / mx_stray / mx_boot / mx_gate lines + the R430_C_MX* lines + R430_MX_END + the kvtag_census / kvtag_stray / kvtag_boot / kvtag_gate lines + the R430_TAG_* lines + R430_TAG_END + r430_hypotheses] + $D/rt_lines.txt + $D/rt_map.txt + $D/rt_line_lo.txt + $D/rt_line_hi.txt + $D/rt_arm_lo.txt + $D/rt_arm_hi.txt + $D/r421_lines.txt + $D/fm_capture_lines.txt + $D/serveC_final.log + $D/serveC_afterbat.log + $D/bootC.txt + $D/chunkwin/ [pre.txt + win.txt] + $D/chunk_load.txt + $D/bat/ [census.txt + oracle.txt + records.txt + manifest.txt + marks.txt + payloads.txt + the .out records + the raw _resp.json responses + win/ (the 42 window logs)] + $D/mx_census.txt + $D/kvtag_census.txt + $D/f2_record.txt [the F2 scale-coverage record: the running image's own mx_layout composition bytes] + $D/fmreg_shapes.txt [the POST-FIRST-STORE BOOT-INV census: both TP ranks' [fmreg] announce rows] + $D/fmreg_shapes_boot.txt [the BOOT-SEAT CAPTURE: what the boot window held, diagnostic only -- the announce is a first-store event] + $D/churn_pass1.out + $D/churn_pass2.out + $D/load_event_lines.txt + $D/ram_*.txt + $D/w14_restore.log -- the honest decomposition: a TAGPROOF / MXPROOF / RTPROOF / PROBEPROOF REFUSAL = the shipped bytes (fix + re-ship, no boot happened); an R430_SERVESCRIPT_REFUSED = the serve build [the r429 chain's md5 or a passthrough FORM -- run tools/ar/r429_serve_delta.sh, re-ship]; a HARD STOP [R430_W14_STOP: FAIL = W14 still running or host port 8000 still held after the stop; R430_C_IDENTITY: FAIL = the port's responder is not this leg's own live EngineCore] ends the leg BEFORE the verdict line, the trap restored W14 -- the launch-chain class [read the leg log tail + $D/bootC.txt + $D/serveC_final.log; fix the chain, re-leg]; the RTCOUNT / RTMISS / RTLINE FAILs = the r425 record [read rt_census + rt_map + the lineage states]; the churn_class line = the RECORDED pair covariate (THE ROBUST CONTRACT is R430_BAT_CONTRACT); the R430_A_P1WINDOW FAIL = the warm trigger did not flush [pre=EXACT at the interlock census: the accounting still closes; win DRIFT = a store shape the plan does not model [the chunk_class line names the extra + missing cells per worker + the crossing class: cross=LAND / SKIP are the legitimate classes [the MTP walk lands on the first decode page boundary exactly or jumps it]; cross=SPLIT = ONE worker's third mamba object alone -- the two TP workers read ONE scheduler count, a real class to read] -- read $D/chunkwin/win.txt]; the R430_A_CHUNKLOAD FAIL = a load event off the k-set (read $D/chunk_load.txt); the R430_BAT_* FAILs = the battery's own decomposition [UNREADABLE = a record missing/unparseable; SIGNATURE-BROKEN = a pass ran outside its mode; ISOLATION-CONVICTED = the R*L repeats degenerate 4/4 loaded and 0/4 native -- a deterministic loaded-content class; BROKEN-DEGENERATE-RATE = the loaded-side enrichment real at p < 0.05 over 17+17; ORACLE-UNSTABLE = no coherent native record; BROKEN-INFERIOR = the loaded known-rate under native by > 0.15; HELD-* = green]; the R430_TAG_* FAILs = the kvtag census's own decomposition [FORM = stray>0: a tagged kvtag registry line no known form parsed -- the census PARTIALLY BLIND, read the kvtag_stray lines; WRAP = the overlay's boot seats absent or degraded [the arm env VLLM_ARC_R429_LADDER=1 or the ARC_PD_LMCDIAG_DET bind]; ADAPTER = the funnel's boot lines absent or degraded [the ARC_PD_LMCDIAG_AD bind, a role's line missing, a compose_error or the VLLM_ARC_LMC_KVTAG=0 switch]; TRUE = the [kvtag-true] inventory absent or a row off [rows_bad = a metadata row != its pool row; dt_bad = an engine's kv_dtype is not the lane's claim]; KEYS = untagged>0 [a key-making path OUTSIDE the funnel -- the pre-r429 counterfactual class, LIVE] or lost>0 [a tag the configs carried that the made key DROPPED] or keyfail>0 [the key seat raised]; OPS = an op_bad>0 kn==kt+ku conservation break, an op seat raised, or no lookup answered; HITS = the [kvhit] seat absent or raised; CAPS = a capture seat never fired [cap1/cap2 need the armed pass-1 window: the /root/rt_p1.on flag; cap3 the gets; cap4 the loads], judged=0 [no get of an armed-stored object], or rt!=1 [THE BYTE ROUND TRIP BROKEN -- the corruption the whole ladder exists to catch]]; R430_TAG_BOOT: FAIL = the boot log carries neither the [kvwrap] seat nor the [kvtag] role line [the arm env, either bind -- read $D/bootC.txt]; the R430_LANE_REFUSED = the lane argv is not a matrix lane (mxfp8 | mxk8v4 | mxfp4, ONE lane per leg; the fp8_e4m3 lane is r429's own banked GREEN); the R430_C_KNOBS / R430_C_LMCFORCE FAILs = the lane selection did not reach the engine args / the MX auto-off posture was not overridden by EXPLICIT ARC_LMC=1 [read $D/bootC.txt: the KNOBS render must show kvdtype=<lane> + the serve tool's own NOTE line]; the R430_C_MXREC FAIL = the QSA packed-row construction record absent or off-constant [want x2 TP ranks EXACT at the banked slot/page -- read the QSA main-KV cache lines in the engine log]; the R430_C_F2REC FAIL = the running image's own mx_layout diverged from the banked record [read $D/f2_record.txt]; the R430_C_BOOTINV FAIL = the row-width triad broke at the post-first-store seat [a strides[1] != the lane's slot width, a TP rank absent or duplicated [the tp0/tp1 terms name who announced], or the announce never fired -- no store reached the pool [read the R430_A_CHURNSTORE line]; read $D/fmreg_shapes.txt + $D/fmreg_shapes_boot.txt + the [fmreg] lines in the engine log]; the R430_C_MX* FAILs = the mx census's own decomposition [MXFORM = stray>0: a tagged registry line no known form parsed -- the census PARTIALLY BLIND, read the mx_stray lines; MXWRAP = the registry seat died or a capture raised; MXARM = no ARMED store at a tier; MXLOAD = miss>0 [the wrong-object class at idx/mamba] or an empty loaded pass; MXPOS = posm_idx>0 [the key-lineage class at the idx tier] or posk_idx=0 [UNREADABLE on this leg]; MXP1 = the FIRST external load returned bytes whose store lay outside the armed pass-1 window; MXNAT = a native pass loaded an external object; MXVAC = only all-zero objects matched; MXWINDOWS = a window file missing] -- read $D/mx_census.txt; the MTPACC / FM2 / FM3 / SEEDDROP / SEEDGUARD / EXTHR / traceback / RAM / KHEALTH classes carry the r425/r423 records; a boot death = the overlay/mount class or the r421 fail-loud raise, fix, re-leg (the honest record)"
 fi

@@ -71,9 +71,9 @@ span, heredoc, posix, bash, gate_fail, field = (st28.span, st28.heredoc, st28.po
                                                st28.field)
 ROOT = HERE.parents[1]
 RUNNER = HERE / "r429_kvtag_ladder_p74t.sh"
-RUNNER_MD5 = "698f5d4063b6c491f1c0242045d79566"
+RUNNER_MD5 = "47668b9e3e75438b5ffc093ef2166f8e"
 SHIP = HERE / "r429_ship_kvtag.sh"
-SHIP_MD5 = "9734b046db01fb02908465d506d7e0ee"
+SHIP_MD5 = "2d97822869ace914d5952bbe49e93b48"
 WRAP = HERE / "r429_serve_delta.sh"
 WRAP_MD5 = "b2142b2a244de16c6f95e32e4a9706bb"
 DELTA_TOOL = HERE / "r429_serve_delta.py"  # the serve-delta tool itself (not the per-case DELTA dict below)
@@ -214,10 +214,13 @@ PFX = {"ns": None}  # ARM H sets it: the fixture module's namespace (its _add_pr
 # (4/4) + [kvseedwrap] installed (5 seats), both worker role lines, both
 # [kvtag-true] inventory lines, two keys + the KEYMAX CAP line, the lookup
 # (EngineCore) + the retrieve (Worker_TP0) + the store (Worker_TP1 -- the OPS
-# gate demands it), the hit, cap1-4; the last line is the untagged noise
-# every real log carries (filtered, counted nowhere)
-I_SCHED, I_WRAP, I_SEED, I_WROLE, I_TRUE, I_KEY, I_CAP, I_LOOKUP, I_RETR, I_HIT, I_C3 = (
-    0, (1, 2), (3, 4), (5, 6), (7, 8), (9, 10), 11, 12, 13, 14, 17)
+# gate demands it), the hit, cap1-4 + THE CAP3 GET READBACK ON BOTH WORKERS
+# (the D18 rank law: the CAPS gate demands both TP ranks' judged readback,
+# ranks=2 -- one rank's line alone is the r430 bank's own RED class); the
+# last line is the untagged noise every real log carries (filtered, counted
+# nowhere)
+I_SCHED, I_WRAP, I_SEED, I_WROLE, I_TRUE, I_KEY, I_CAP, I_LOOKUP, I_RETR, I_HIT, I_C3, I_C3B = (
+    0, (1, 2), (3, 4), (5, 6), (7, 8), (9, 10), 11, 12, 13, 14, 17, 18)
 
 
 def srv():
@@ -240,6 +243,7 @@ def srv():
         ("[cap1] tier=idx blocks=8", W0),
         ("[cap2] obj=abc digest=deadbeef", W0),
         ("[cap3] judged=1 rt=1", W0),
+        ("[cap3] judged=1 rt=1", W1),
         ("[kvop] op=store kn=8 kt=8 ku=0 ret=0 tag=1", W1),
         ("[cap4] tier=idx blocks=8", W1),
         ("INFO 12-14 13:15:33 [vllm_v1_adapter.py:400] init engine took 650 s", W0),
@@ -316,6 +320,9 @@ CASES = (
     ("caprt", lambda: sub(healthy(), I_C3, "[cap3] judged=1 rt=0")),
     ("capfail", lambda: add(healthy(), I_C3, [("[cap2] CAP-FAIL boom", W0)])),
     ("nocap3", lambda: drop(healthy(), I_C3)),
+    ("nocap3b", lambda: drop(healthy(), I_C3B)),
+    ("capjudged0", lambda: sub(healthy(), I_C3B, "[cap3] judged=0 rt=1")),
+    ("caprtboth", lambda: sub(sub(healthy(), I_C3, "[cap3] judged=1 rt=0"), I_C3B, "[cap3] judged=1 rt=0")),
     ("stray", lambda: add(healthy(), I_WROLE[0], [("[kvtag] frobnicate x=1", W0)])),
     ("wrapfail", lambda: add(healthy(), I_WRAP[1], [("[kvwrap] PROBE-FAIL seat=x", W0)])),
     ("nowrap", lambda: drop(healthy(), *I_WRAP)),
@@ -334,27 +341,30 @@ CASES = (
 )
 
 # the kvtag_gate term ORDER (the reader's own print order) + the hand-derived
-# healthy population: the serve log's 20 tagged lines (EngineCore 3, Worker_TP0
-# 11, Worker_TP1 6 -- the store op rides Worker_TP1) + 42 windows x 2 lines (all
-# under Worker_TP0 -> 95). The OPS gate demands store >= 1 beside lookup /
-# retrieve (the healthy corpus is the gate's own healthy shape)
+# healthy population: the serve log's 21 tagged lines (EngineCore 3, Worker_TP0
+# 11, Worker_TP1 7 -- the store op + the cap3 get-readback twin ride Worker_TP1)
+# + 42 windows x 2 lines (all under Worker_TP0 -> 95). The OPS gate demands
+# store >= 1 beside lookup / retrieve; the CAPS gate demands BOTH TP ranks'
+# judged readback (bad3=0 ranks=2, capranks names who -- the D18 mask law; the
+# healthy corpus is the gates' own healthy shape)
 ORDER = ("keys", "tagged", "untagged", "lost", "keycap", "keyfail", "ops", "store", "lookup", "retrieve", "opfail",
          "op_tagged", "op_bad", "op_kn", "op_ret", "hits", "hit_sum", "hit_zero", "hitfail", "cap1", "cap2", "cap3",
-         "cap4", "capfail", "judged", "rt", "miss3", "wrap", "wrap_full", "wrap_fail", "seed", "seed_seats",
-         "seed_fail", "adapter", "role_worker", "role_sched", "sig_none", "compose_err", "nsigs", "sigs", "true",
-         "true_sig_none", "true_rows_bad", "true_dt_bad", "true_engines", "missing", "pfx", "nopfx", "stray", "names",
-         "bnames")
+         "cap4", "capfail", "judged", "rt", "miss3", "bad3", "ranks", "capranks", "wrap", "wrap_full", "wrap_fail",
+         "seed", "seed_seats", "seed_fail", "adapter", "role_worker", "role_sched", "sig_none", "compose_err",
+         "nsigs", "sigs", "true", "true_sig_none", "true_rows_bad", "true_dt_bad", "true_engines", "missing", "pfx",
+         "nopfx", "stray", "names", "bnames")
 HEAD = (("keys", "2"), ("tagged", "2"), ("untagged", "0"), ("lost", "0"), ("keycap", "1"), ("keyfail", "0"),
         ("ops", "3"), ("store", "1"), ("lookup", "1"), ("retrieve", "1"), ("opfail", "0"), ("op_tagged", "3"),
         ("op_bad", "0"), ("op_kn", "8"), ("op_ret", "1024"), ("hits", "1"), ("hit_sum", "1024"), ("hit_zero", "0"),
-        ("hitfail", "0"), ("cap1", "1"), ("cap2", "1"), ("cap3", "1"), ("cap4", "1"), ("capfail", "0"),
-        ("judged", "1"), ("rt", "1"), ("miss3", "0"), ("wrap", "2"), ("wrap_full", "2"), ("wrap_fail", "0"),
+        ("hitfail", "0"), ("cap1", "1"), ("cap2", "1"), ("cap3", "2"), ("cap4", "1"), ("capfail", "0"),
+        ("judged", "1"), ("rt", "1"), ("miss3", "0"), ("bad3", "0"), ("ranks", "2"),
+        ("capranks", "Worker_TP0:1,Worker_TP1:1"), ("wrap", "2"), ("wrap_full", "2"), ("wrap_fail", "0"),
         ("wrap_deferred", "0"), ("seed", "2"), ("seed_seats", "5"), ("seed_fail", "0"), ("seed_deferred", "0"),
         ("adapter", "3"), ("role_worker", "2"), ("role_sched", "1"), ("sig_none", "0"), ("compose_err", "0"),
         ("nsigs", "1"), ("sigs", SIG), ("true", "2"), ("true_sig_none", "0"), ("true_rows_bad", "0"),
-        ("true_dt_bad", "0"), ("true_engines", "2"), ("missing", "0"), ("pfx", "104"), ("nopfx", "0"),
-        ("stray", "0"), ("names", "EngineCore_TP0:3,Worker_TP0:95,Worker_TP1:6"),
-        ("bnames", "EngineCore_TP0:3,Worker_TP0:11,Worker_TP1:6"))
+        ("true_dt_bad", "0"), ("true_engines", "2"), ("missing", "0"), ("pfx", "105"), ("nopfx", "0"),
+        ("stray", "0"), ("names", "EngineCore_TP0:3,Worker_TP0:95,Worker_TP1:7"),
+        ("bnames", "EngineCore_TP0:3,Worker_TP0:11,Worker_TP1:7"))
 
 
 def names(w0, w1, ec=3):
@@ -362,62 +372,76 @@ def names(w0, w1, ec=3):
 
 
 # (the gate-line deltas, the boot line's own pfx, its nopfx) -- the boot
-# census reads the serve log alone (20 prefixed lines healthy); every
+# census reads the serve log alone (21 prefixed lines healthy); every
 # defect is visible in its own term. The per-name counts: the gate line's
 # Worker_TP0 = 84 window lines + the serve log's own; the boot line's = the
-# serve log's own (11 under Worker_TP0, 6 under Worker_TP1, 3 under the
+# serve log's own (11 under Worker_TP0, 7 under Worker_TP1, 3 under the
 # EngineCore, healthy)
-ADD_W0 = {"pfx": "105", "names": names(96, 6), "bnames": names(12, 6)}
-ADD_EC = {"pfx": "105", "names": names(95, 6, ec=4), "bnames": names(11, 6, ec=4)}
-ADD_W1 = {"pfx": "105", "names": names(95, 7), "bnames": names(11, 7)}
-DEL_EC = {"pfx": "103", "names": names(95, 6, ec=2), "bnames": names(11, 6, ec=2)}
-DEL_W0 = {"pfx": "103", "names": names(94, 6), "bnames": names(10, 6)}
-DEL_W0_W1 = {"pfx": "102", "names": names(94, 5), "bnames": names(10, 5)}
+ADD_W0 = {"pfx": "106", "names": names(96, 7), "bnames": names(12, 7)}
+ADD_EC = {"pfx": "106", "names": names(95, 7, ec=4), "bnames": names(11, 7, ec=4)}
+ADD_W1 = {"pfx": "106", "names": names(95, 8), "bnames": names(11, 8)}
+DEL_EC = {"pfx": "104", "names": names(95, 7, ec=2), "bnames": names(11, 7, ec=2)}
+DEL_W0 = {"pfx": "104", "names": names(94, 7), "bnames": names(10, 7)}
+DEL_W1 = {"pfx": "104", "names": names(95, 6), "bnames": names(11, 6)}
+DEL_W0_W1 = {"pfx": "103", "names": names(94, 6), "bnames": names(10, 6)}
 DELTA = {
-    "healthy": ({}, 20, 0),
+    "healthy": ({}, 21, 0),
     # P2's two window lines ride the colored Worker_TP1 prefix (84 -> 82 + 11)
-    "colored": ({"names": names(93, 8)}, 20, 0),
-    "bare": ({"pfx": "0", "nopfx": "104", "names": "-", "bnames": "-"}, 0, 20),
-    "untagged": ({"keys": "3", "untagged": "1", **ADD_W0}, 21, 0),
-    "lost": ({"keys": "3", "tagged": "3", "lost": "1", **ADD_W0}, 21, 0),  # tagged counts tag=1, lost its own term
-    "keyfail": ({"keyfail": "1", **ADD_W0}, 21, 0),
-    "keycap": ({"keycap": "2", **ADD_W1}, 21, 0),
-    "opbad": ({"ops": "4", "store": "2", "op_tagged": "4", "op_bad": "1", **ADD_W0}, 21, 0),
-    "opfail": ({"opfail": "1", **ADD_W0}, 21, 0),
-    "nolookup": ({"ops": "2", "lookup": "0", "op_tagged": "2", **DEL_EC}, 19, 0),
-    "noretrieve": ({"ops": "2", "retrieve": "0", "op_tagged": "2", **DEL_W0}, 19, 0),
-    "hitzero": ({"hits": "2", "hit_zero": "1", **ADD_EC}, 21, 0),
-    "hitfail": ({"hitfail": "1", **ADD_EC}, 21, 0),
-    "nohits": ({"hits": "0", "hit_sum": "0", **DEL_EC}, 19, 0),
-    "caprt": ({"rt": "0"}, 20, 0),
-    "capfail": ({"capfail": "1", **ADD_W0}, 21, 0),
-    "nocap3": ({"cap3": "0", "judged": "0", "rt": "0", **DEL_W0}, 19, 0),
+    "colored": ({"names": names(93, 9)}, 21, 0),
+    # the bare form (the offline proof's prefixer-less corpus): the rank join
+    # is prefix-attributed, so it reads ranks=0 capranks=- -- the CAPS gate
+    # FAILs there (unreadable != verified; the live engine always carries the
+    # prefixer, ranks>=2 is a live-posture law)
+    "bare": ({"pfx": "0", "nopfx": "105", "names": "-", "bnames": "-", "ranks": "0", "capranks": "-"}, 0, 21),
+    "untagged": ({"keys": "3", "untagged": "1", **ADD_W0}, 22, 0),
+    "lost": ({"keys": "3", "tagged": "3", "lost": "1", **ADD_W0}, 22, 0),  # tagged counts tag=1, lost its own term
+    "keyfail": ({"keyfail": "1", **ADD_W0}, 22, 0),
+    "keycap": ({"keycap": "2", **ADD_W1}, 22, 0),
+    "opbad": ({"ops": "4", "store": "2", "op_tagged": "4", "op_bad": "1", **ADD_W0}, 22, 0),
+    "opfail": ({"opfail": "1", **ADD_W0}, 22, 0),
+    "nolookup": ({"ops": "2", "lookup": "0", "op_tagged": "2", **DEL_EC}, 20, 0),
+    "noretrieve": ({"ops": "2", "retrieve": "0", "op_tagged": "2", **DEL_W0}, 20, 0),
+    "hitzero": ({"hits": "2", "hit_zero": "1", **ADD_EC}, 22, 0),
+    "hitfail": ({"hitfail": "1", **ADD_EC}, 22, 0),
+    "nohits": ({"hits": "0", "hit_sum": "0", **DEL_EC}, 20, 0),
+    # THE D18 MASK CASE: Worker_TP0's readback BROKEN, Worker_TP1's good -- the
+    # max() terms still read judged=1 rt=1 (the healthy twin owns the max),
+    # bad3=1 carries the broken object's OWN verdict; the OLD reader passed
+    # this corpus (the mask), the new CAPS gate FAILs it
+    "caprt": ({"bad3": "1"}, 21, 0),
+    "capfail": ({"capfail": "1", **ADD_W0}, 22, 0),
+    # the D18 rank family: a judged rank absent (either side) or an unjudged
+    # get line -> ranks<2 + capranks names the survivor
+    "nocap3": ({"cap3": "1", "ranks": "1", "capranks": "Worker_TP1:1", **DEL_W0}, 20, 0),
+    "nocap3b": ({"cap3": "1", "ranks": "1", "capranks": "Worker_TP0:1", **DEL_W1}, 20, 0),
+    "capjudged0": ({"bad3": "1", "ranks": "1", "capranks": "Worker_TP0:1"}, 21, 0),
+    "caprtboth": ({"rt": "0", "bad3": "2"}, 21, 0),
     # the stray line is counted in neither pfx nor nopfx
-    "stray": ({"stray": "1"}, 20, 0),
-    "wrapfail": ({"wrap_fail": "1", **ADD_W0}, 21, 0),
-    "nowrap": ({"wrap": "0", "wrap_full": "0", **DEL_W0_W1}, 18, 0),
-    "deferred": ({"wrap": "0", "wrap_full": "0", "wrap_deferred": "2"}, 20, 0),
-    "signone": ({"sig_none": "1"}, 20, 0),
-    "composeerr": ({"compose_err": "1", **ADD_W1}, 21, 0),
+    "stray": ({"stray": "1"}, 21, 0),
+    "wrapfail": ({"wrap_fail": "1", **ADD_W0}, 22, 0),
+    "nowrap": ({"wrap": "0", "wrap_full": "0", **DEL_W0_W1}, 19, 0),
+    "deferred": ({"wrap": "0", "wrap_full": "0", "wrap_deferred": "2"}, 21, 0),
+    "signone": ({"sig_none": "1"}, 21, 0),
+    "composeerr": ({"compose_err": "1", **ADD_W1}, 22, 0),
     # idx-L40Tfp8_e4m3 sorts before idx-L40Tuint8: the census names both sigs
-    "sigmismatch": ({"nsigs": "2", "sigs": SIG2 + "|" + SIG}, 20, 0),
-    "noworker": ({"adapter": "1", "role_worker": "0", **DEL_W0_W1}, 18, 0),
-    "nosched": ({"adapter": "2", "role_sched": "0", **DEL_EC}, 19, 0),
-    "norole": ({"adapter": "0", "role_worker": "0", "role_sched": "0", "pfx": "101",
-                "names": names(94, 5, ec=2), "bnames": names(10, 5, ec=2)}, 17, 0),
-    "truesig": ({"true_sig_none": "1"}, 20, 0),
-    "truerows": ({"true_rows_bad": "1"}, 20, 0),
-    "truedt": ({"true_dt_bad": "1"}, 20, 0),
-    "notrue": ({"true": "0", "true_engines": "0", **DEL_W0_W1}, 18, 0),
-    # R4N absent: its two window lines gone too (82 + 20); recorded, never gated
-    "missingwin": ({"missing": "1", "pfx": "102", "names": names(93, 6)}, 20, 0),
+    "sigmismatch": ({"nsigs": "2", "sigs": SIG2 + "|" + SIG}, 21, 0),
+    "noworker": ({"adapter": "1", "role_worker": "0", **DEL_W0_W1}, 19, 0),
+    "nosched": ({"adapter": "2", "role_sched": "0", **DEL_EC}, 20, 0),
+    "norole": ({"adapter": "0", "role_worker": "0", "role_sched": "0", "pfx": "102",
+                "names": names(94, 6, ec=2), "bnames": names(10, 6, ec=2)}, 18, 0),
+    "truesig": ({"true_sig_none": "1"}, 21, 0),
+    "truerows": ({"true_rows_bad": "1"}, 21, 0),
+    "truedt": ({"true_dt_bad": "1"}, 21, 0),
+    "notrue": ({"true": "0", "true_engines": "0", **DEL_W0_W1}, 19, 0),
+    # R4N absent: its two window lines gone too (82 + 21); recorded, never gated
+    "missingwin": ({"missing": "1", "pfx": "103", "names": names(93, 7)}, 21, 0),
 }
 OTHERS = [g for g in GATES if g != "X"]  # the template every one-gate case slices
 # (the OK set, the FAIL set, GATE_FAIL) -- every defect in its own gate
 GATE_WANT = {
     "healthy": (list(GATES), [], 0), "colored": (list(GATES), [], 0), "keycap": (list(GATES), [], 0),
     "hitzero": (list(GATES), [], 0), "missingwin": (list(GATES), [], 0),
-    "bare": ([g for g in GATES if g != "FORM"], ["FORM"], 1),
+    "bare": ([g for g in GATES if g not in ("FORM", "CAPS")], ["FORM", "CAPS"], 2),
     "untagged": ([g for g in GATES if g != "KEYS"], ["KEYS"], 1),
     "lost": ([g for g in GATES if g != "KEYS"], ["KEYS"], 1),
     "keyfail": ([g for g in GATES if g != "KEYS"], ["KEYS"], 1),
@@ -430,6 +454,9 @@ GATE_WANT = {
     "caprt": ([g for g in GATES if g != "CAPS"], ["CAPS"], 1),
     "capfail": ([g for g in GATES if g != "CAPS"], ["CAPS"], 1),
     "nocap3": ([g for g in GATES if g != "CAPS"], ["CAPS"], 1),
+    "nocap3b": ([g for g in GATES if g != "CAPS"], ["CAPS"], 1),
+    "capjudged0": ([g for g in GATES if g != "CAPS"], ["CAPS"], 1),
+    "caprtboth": ([g for g in GATES if g != "CAPS"], ["CAPS"], 1),
     "stray": ([g for g in GATES if g != "FORM"], ["FORM"], 1),
     "wrapfail": ([g for g in GATES if g != "WRAP"], ["WRAP"], 1),
     "nowrap": ([g for g in GATES if g != "WRAP"], ["WRAP"], 1),
@@ -1023,9 +1050,13 @@ def main():
         if name == "noretrieve":
             assert "R429_TAG_OPS: FAIL (ops=2 store=1 lookup=1 retrieve=0 " in txt, "the BLIND retrieve seat named"
         if name == "stray":
-            assert "R429_TAG_FORM: FAIL (pfx=104 nopfx=0 stray=1" in txt, txt[-400:]
+            assert "R429_TAG_FORM: FAIL (pfx=105 nopfx=0 stray=1" in txt, txt[-400:]
         if name == "caprt":
-            assert "judged=1 rt=0 -- a cap term" in txt, txt[-500:]
+            # THE MASK CASE: the max() terms still read judged=1 rt=1 (the
+            # healthy W1 twin owns both maxes) -- the FAIL prose must carry
+            # the broken object's OWN verdict (bad3=1) + the mask class
+            assert "judged=1 rt=1 bad3=1 ranks=2 -- a cap term" in txt, txt[-500:]
+            assert "the D18 mask class" in txt, txt[-500:]
         print("  C {:10s} ok={} bad={} gate_fail={}".format(name, ",".join(ok) or "-", ",".join(bad) or "-", n))
     print("ARM C: R429_KVTAGMAIN_SELFTEST_OK arms={} gates={} under {}".format(len(CASES), len(GATES), exe))
 

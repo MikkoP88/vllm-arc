@@ -22,14 +22,22 @@ above it):
        law subsumed + lane-generalized by THE BOOT-INV ROW-WIDTH TRIAD;
        the verdict's reg= census term rides LIVE on the successor
        count)
-  (4)  THE LANE-FORM GATES + THE BOOT-INV TRIAD + THE F2 SCALE-COVERAGE
-       RECORD (inserted after the identity gate, before the r421 boot
-       census: the KNOBS render + the serve tool's own NOTE line [the
-       MX auto-off posture overridden by EXPLICIT ARC_LMC=1] + the QSA
-       packed-row construction record x2 TP ranks EXACT + the running
-       image's OWN mx_layout read live in-container + every [fmreg]
-       announce's row bytes [stride[-2] x stride[-1]] == the lane's
-       slot width -- metadata row == pool-view row == mx_layout.slot_bytes)
+  (4)  THE LANE-FORM GATES + THE F2 SCALE-COVERAGE RECORD + THE BOOT-SEAT
+       ANNOUNCE CAPTURE (inserted after the identity gate, before the
+       r421 boot census: the KNOBS render + the serve tool's own NOTE
+       line [the MX auto-off posture overridden by EXPLICIT ARC_LMC=1] +
+       the QSA packed-row construction record x2 TP ranks EXACT + the
+       running image's OWN mx_layout read live in-container + the boot
+       window's own [fmreg] capture banked to fmreg_shapes_boot.txt --
+       DIAGNOSTIC ONLY, never a gate: the announce is a FIRST-STORE
+       event and the MX lanes fire it after the boot)
+  (4b) THE BOOT-INV TRIAD AT THE POST-FIRST-STORE SEAT (spliced inside
+       the churn cell, immediately after the pass-1 chunk gate -- the
+       earliest seat at which both ranks' [fmreg] announces are
+       guaranteed: the [strides[1] == slot_bytes] law on the observed
+       fp8-element pool view, RANK-JOINED -- both TP ranks exactly once
+       each, missing/duplicate/malformed = FAIL; the verdict's reg=
+       census term rides LIVE on this census's own total)
   (5)  THE VERDICT LANE TERMS (both verdict lines carry the lane +
        its packed-slot constants, so the poll line names the lane
        without a second read)
@@ -67,9 +75,9 @@ import r425_make_runner as prev
 base = prev.base
 
 SRC_REL = "tools/ar/r429_kvtag_ladder_p74t.sh"
-SRC_MD5 = "698f5d4063b6c491f1c0242045d79566"
+SRC_MD5 = "47668b9e3e75438b5ffc093ef2166f8e"
 SHIP_SRC_REL = "tools/ar/r429_ship_kvtag.sh"
-SHIP_SRC_MD5 = "9734b046db01fb02908465d506d7e0ee"
+SHIP_SRC_MD5 = "2d97822869ace914d5952bbe49e93b48"
 
 OUT_REL = "tools/ar/r430_lmc_matrix_p74t.sh"
 SHIP_OUT_REL = "tools/ar/r430_ship_lmc_matrix.sh"
@@ -213,16 +221,40 @@ def derive():
     body = body[:i0] + sb.FMREG_RETIRE + body[i1:]
     report.append(f"R430_FMREG_RETIRE_OK sliced={i1 - i0} bytes note={len(sb.FMREG_RETIRE)}")
 
-    # ---- (4) THE LANE-FORM GATES (the seat between the identity gate and
-    # the r421 boot census -- the engine is healthy + bootC.txt banked
-    # there; the block header is unique) ----
+    # ---- (4) THE LANE-FORM GATES + THE BOOT-SEAT ANNOUNCE CAPTURE (the
+    # seat between the identity gate and the r421 boot census -- the engine
+    # is healthy + bootC.txt banked there; the block header is unique; the
+    # BOOT-INV arm rides at the post-first-store seat below -- the boot
+    # window banks only the diagnostic capture, never a gate) ----
     body = _rep1(body, R421_BOOT_HEAD,
                  "\n" + sb.LANE_GATES + R421_BOOT_HEAD[1:], "the lane-form gates seat")
     n_fail_arm = sb.LANE_GATES.count("GATE_FAIL=$((GATE_FAIL+1))")
-    if n_fail_arm != 5:
-        prev._fail("the lane gates", f"{n_fail_arm} FAIL arms (want 5: KNOBS + LMCFORCE + "
-                   "MXREC + F2REC + BOOTINV)")
-    report.append("R430_LANE_GATES_OK arms=5 gates=kvobs,lmforce,mxrec,f2rec,bootinv")
+    if n_fail_arm != 4:
+        prev._fail("the lane gates", f"{n_fail_arm} FAIL arms (want 4: KNOBS + LMCFORCE + "
+                   "MXREC + F2REC -- the BOOTINV arm rides at the post-first-store seat)")
+    report.append("R430_LANE_GATES_OK arms=4 gates=kvobs,lmforce,mxrec,f2rec"
+                  " + the bootinv_boot_capture diagnostic")
+
+    # ---- (4b) THE BOOT-INV TRIAD AT THE POST-FIRST-STORE SEAT (inside the
+    # churn cell, immediately after the pass-1 chunk gate: the [fmreg]
+    # announce is a FIRST-STORE event [_FM_REG_SAID, once per process] --
+    # the r430 mxfp8 honest red closed; the fp8 lanes store at the boot
+    # probe, the MX lanes first store at the pass-1 chunk window, so the
+    # boot-seat census read tot=0 on the mxfp8 lane and false-red'd a
+    # CLEAN engine while the banked announce proved the triad HELD; THIS
+    # seat is the earliest at which both ranks' announces are guaranteed
+    # in the live log, and the verdict's reg= term reads this census) ----
+    late_anchor = ('  chunk_gate "$MTP_S1" "$MTP_E1" "$STORES1" "$D/churn_pass1.out"\n'
+                   '  rt_boundary hi "by the end of pass 1" upper\n')
+    if body.count(late_anchor) != 1:
+        prev._fail("the bootinv late seat",
+                   f"the pass-1 chunk-gate anchor x{body.count(late_anchor)} (want 1)")
+    body = body.replace(late_anchor, late_anchor + sb.LANE_BOOTINV_LATE, 1)
+    n_late_arm = sb.LANE_BOOTINV_LATE.count("GATE_FAIL=$((GATE_FAIL+1))")
+    if n_late_arm != 1:
+        prev._fail("the bootinv late seat", f"{n_late_arm} FAIL arms (want 1: BOOTINV)")
+    report.append("R430_BOOTINV_LATE_OK bytes={} arms=1 seat=post-first-store".format(
+        len(sb.LANE_BOOTINV_LATE)))
 
     # ---- (5) THE VERDICT LANE TERMS (pre-swap, the R429_KVTAG_VERDICT forms;
     # the id swap turns them into the R430_ forms, the verdict-marker rename
@@ -271,8 +303,9 @@ def derive():
     ship, runner_md5 = build_ship(stext, runner)
     oracle_v2 = gs27._oracle_text()
     raw_extra = [text.HEAD_A, text.HEAD_B, sb.LANE_ARG, sb.LANE_GATES, sb.FMREG_RETIRE,
-                 text.BEGIN, text.NEXT_GREEN_DELIV_NEW, text.NEXT_GREEN_TAIL_NEW,
-                 text.NEXT_RED_CORPORA_NEW, text.NEXT_RED_DECOMP_NEW, oracle_v2]
+                 sb.LANE_BOOTINV_LATE, text.BEGIN, text.NEXT_GREEN_DELIV_NEW,
+                 text.NEXT_GREEN_TAIL_NEW, text.NEXT_RED_CORPORA_NEW,
+                 text.NEXT_RED_DECOMP_NEW, oracle_v2]
     report.append("R430_DERIVE_BODY_OK carried={} body={} runner_md5={}".format(
         len(carried), len(body), runner_md5))
     report.append("R430_SHIP_OK (the r429 ship under the three-sentinel id swap + the"

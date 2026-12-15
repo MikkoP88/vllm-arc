@@ -22,22 +22,40 @@ vehicle this leg). The NEW bytes this module authors:
                ARC_LMC=1 NOTE line (the MX auto-off posture overridden
                -- the r249-repealed legality + the r176 perf posture
                both on the record), the QSA packed-row construction
-               record x2 TP ranks EXACT; then THE r430 BOOT-INV
-               ROW-WIDTH TRIAD (the r248 triage law as a standing boot
-               gate on every LMC lane) -- the image's OWN mx_layout
-               slot_bytes read LIVE in-container (the F2 scale-coverage
-               record riding the same read), the QSA construction
-               record's slot_bytes, and the [fmreg] announce's row
-               bytes (stride[-2] x stride[-1] -- on the packed uint8
-               LBNHC view the row IS the slot): all three must equal
-               the lane's EXP_SLOT. The reader is FORM-TOLERANT (the
-               r427 lesson: parse the observed tuples, never a pinned
-               geometry -- the fp8 lane's pinned (301, 1152, 2, 256)/
-               (6893568, 512, 256, 1) form is RETIRED, a
-               lane-parameterized consistency law) and every observed
-               announce is banked to fmreg_shapes_boot.txt so a
-               divergence NAMES its seat. The x2 law is the banked r429
-               fp8 census (fmreg_census tot=2 ok=2 fail=0).
+               record x2 TP ranks EXACT; then THE BOOT-SEAT ANNOUNCE
+               CAPTURE (diagnostic ONLY, never a gate: the [fmreg]
+               announce is a FIRST-STORE event [_FM_REG_SAID, once per
+               process] -- the fp8 lanes store at the boot probe, the
+               MX lanes first store at the pass-1 chunk window, so the
+               r430 mxfp8 bank's boot-seat census read tot=0 and
+               false-red'd a CLEAN engine; the capture banks what the
+               boot window holds, either posture legible)
+  LANE_BOOTINV_LATE
+               THE r430 BOOT-INV ROW-WIDTH TRIAD seated POST-FIRST-STORE
+               (the r248 triage law as a standing gate on every LMC
+               lane): the image's OWN mx_layout slot_bytes read LIVE
+               in-container (the F2 record at the boot seat), the QSA
+               construction record's slot_bytes, and every [fmreg]
+               announce's strides[1] -- the row IS strides[1] on the
+               observed fp8-element pool view (the r430 mxfp8 bank's own
+               announce: both ranks strides=(7096320, 528, 264, 1),
+               strides[1]=528 == slot_bytes; the r429 fp8 form
+               (6893568, 512, 256, 1), strides[1]=512 -- the law holds
+               on BOTH lane forms; the OLD stride[-2] x stride[-1]
+               product read 264 x 1 and was WRONG for this view). The
+               reader is FORM-TOLERANT (the r427 lesson: parse the
+               observed tuples, never a pinned geometry) and
+               RANK-JOINED (the D18 law's own form: BOTH TP ranks must
+               announce, exactly once each, the rank read from the live
+               prefix -- missing / duplicate / malformed = FAIL);
+               every observed announce is banked to fmreg_shapes.txt so
+               a divergence NAMES its seat. The x2 law is the banked
+               r429 fp8 census (fmreg_census tot=2 ok=2 fail=0).
+               SEATED inside the churn cell, immediately after the
+               pass-1 chunk gate (the first-store seat -- the earliest
+               seat at which both ranks' announces are guaranteed in
+               the log); the verdict's reg= term rides on the late
+               census's own total.
   FMREG_RETIRE the note that replaces the r429 pinned-geometry FMREG
                gate at its own site (the block is REMOVED whole by the
                anchor slice in r430_gen_splice -- FMREG_HEAD through
@@ -98,14 +116,22 @@ FMREG_RETIRE = '''# ---- THE r430 FMREG RETIREMENT (the r420 pinned-geometry ann
 # strides=(6893568, 512, 256, 1) -- is lane-specific, and this leg runs the
 # MX packed lanes whose registered pool view is the uint8 LBNHC
 # (NB, H_kv, N, slot_bytes) form. Its LAW is subsumed and lane-generalized
-# by THE BOOT-INV ROW-WIDTH TRIAD at the boot gate seat: every [fmreg]
-# announce's row bytes (stride[-2] x stride[-1]) must equal the lane's
-# mx_layout.slot_bytes, every announce identical, x2 TP ranks, zero
-# FROMPTR-FAIL / ANNOUNCE-FAIL lines -- the same fail term the retired
-# gate carried, the geometry term now the lane's own constant. The
+# by THE BOOT-INV ROW-WIDTH TRIAD seated POST-FIRST-STORE (inside the churn
+# cell, after the pass-1 chunk gate -- the announce is a FIRST-STORE event,
+# [_FM_REG_SAID, once per process]: the fp8 lanes store at the boot probe,
+# the MX lanes first store at the pass-1 window, so a boot-seat census reads
+# tot=0 on the MX lanes -- the r430 mxfp8 bank's own honest red): every
+# [fmreg] announce's strides[1] must equal the lane's mx_layout.slot_bytes
+# (the row IS strides[1] on the observed fp8-element pool view -- the
+# banked mxfp8 announce strides=(7096320, 528, 264, 1), strides[1]=528 ==
+# slot_bytes; the fp8 form (6893568, 512, 256, 1), strides[1]=512 -- the
+# law holds on BOTH lane forms), BOTH TP ranks announcing exactly once each
+# (the rank read from the live prefix -- missing / duplicate / malformed =
+# FAIL), zero FROMPTR-FAIL / ANNOUNCE-FAIL lines -- the same fail term the
+# retired gate carried, the geometry term now the lane's own constant. The
 # verdict line's reg= census term rides LIVE on the successor count
 # [the BOOT-INV triad sets FMREG_TOT from its own parsed announce census];
-# the announce bytes bank to fmreg_shapes_boot.txt either way.)
+# the boot seat's own capture banks to fmreg_shapes_boot.txt either way.)
 '''
 
 # ---- THE LANE-FORM GATES + THE BOOT-INV TRIAD + THE F2 RECORD --------------
@@ -186,53 +212,104 @@ LANE_GATES = (
     '-- the module + the banked record diverge; read the f2_ lines in $D/markers.txt + $D/f2_record.txt)"\n'
     '  GATE_FAIL=$((GATE_FAIL+1))\n'
     'fi\n'
-    '# THE BOOT-INV ROW-WIDTH TRIAD (the r248 triage law as a standing boot\n'
-    '# gate: metadata row == pool-view row == mx_layout.slot_bytes). The\n'
-    '# three seats that print on this lane: the image\'s own mx_layout (the\n'
-    '# F2 record gate above), the QSA construction record (the MXREC gate\n'
-    '# above), and the [fmreg] announce -- the registered pool view\'s row\n'
-    '# BYTES (stride[-2] x stride[-1]; on the packed uint8 LBNHC view the\n'
-    '# row IS the slot). The reader is FORM-TOLERANT (the r427 lesson):\n'
-    '# every observed announce is parsed generically and BANKED to\n'
-    '# fmreg_shapes_boot.txt, never matched against a pinned geometry; the\n'
-    '# announce count law is the banked r429 fp8 census (fmreg_census\n'
-    '# tot=2 ok=2 fail=0 -- both TP ranks). A divergence NAMES its seat.\n'
-    'docker exec $CNAME sh -c "grep -oE \'\\[fmreg\\] reg_n=[0-9]+ shape=\\([0-9, ]+\\) strides=\\([0-9, ]+\\)\' '
-    '/root/serve_full.log" > "$D/fmreg_shapes.txt" 2>/dev/null || true\n'
-    'FM_ROW=$(awk -v want="$EXP_SLOT" \'\n'
-    '  {tot++\n'
-    '   n = index($0, "strides=(")\n'
-    '   if (n == 0) { bad++; next }\n'
-    '   s = substr($0, n + 9)\n'
-    '   sub(/\\).*/, "", s)\n'
-    '   m = split(s, d, ",")\n'
-    '   if (m < 2) { bad++; next }\n'
-    '   a = d[m-1] + 0\n'
-    '   gsub(/[^0-9]/, "", d[m]); b = d[m] + 0\n'
-    '   if (a > 0 && b > 0 && a * b == want) ok++\n'
-    '   else bad++\n'
-    '  }\n'
-    '  END { printf "%d/%d/%d", ok, tot, bad }\' "$D/fmreg_shapes.txt" 2>/dev/null || echo "0/0/1")\n'
-    'FM_OKN=${FM_ROW%%/*}\n'
-    'FM_TAIL=${FM_ROW#*/}\n'
-    'FM_TOTN=${FM_TAIL%%/*}\n'
-    'FM_BADN=${FM_TAIL#*/}\n'
-    'FM_FAILN=$(gcount "\\[fmreg\\] .*-FAIL")\n'
-    'FMREG_TOT=$FM_TOTN\n'
-    'echo "bootinv_census fmreg_row_ok=$FM_OKN fmreg_tot=$FM_TOTN fmreg_bad=$FM_BADN fmreg_fail=$FM_FAILN '
-    'want_slot=$EXP_SLOT" | tee -a "$D/markers.txt" >/dev/null\n'
-    'cp "$D/fmreg_shapes.txt" "$D/fmreg_shapes_boot.txt" 2>/dev/null || true\n'
-    'if [ "${FM_OKN:-0}" -ge 2 ] && [ "${FM_OKN:-0}" = "${FM_TOTN:-0}" ] && [ "${FM_FAILN:-1}" = "0" ]; then\n'
-    '  echo "R430_C_BOOTINV_OK (the row-width triad held at boot: the image\'s mx_layout slot_bytes == the QSA '
-    'construction record == every [fmreg] announce\'s row bytes [x$FM_OKN, both ranks], zero announce failures -- '
-    'metadata row == pool-view row == mx_layout.slot_bytes at $EXP_SLOT B)"\n'
-    'else\n'
-    '  echo "R430_C_BOOTINV: FAIL (fmreg row-bytes ok=$FM_OKN of tot=$FM_TOTN bad=$FM_BADN fail=$FM_FAILN '
-    'want=$EXP_SLOT -- the registered pool view\'s row diverged from the lane\'s slot width; read '
-    '$D/fmreg_shapes_boot.txt + the [fmreg] lines in the engine log)"\n'
-    '  GATE_FAIL=$((GATE_FAIL+1))\n'
-    'fi\n'
+    '# THE BOOT-SEAT ANNOUNCE CAPTURE (diagnostic ONLY, never a gate -- the\n'
+    '# r430 mxfp8 bank\'s honest red: the [fmreg] announce is a FIRST-STORE\n'
+    '# event [_FM_REG_SAID, once per process]; the fp8 lanes store at the\n'
+    '# boot probe so this seat reads tot=2 there [the banked r429 census],\n'
+    '# the MX lanes first store at the pass-1 chunk window so this seat\n'
+    '# reads tot=0 and the OLD boot-seat GATE false-red\'d a CLEAN engine\n'
+    '# while the banked announce proved the triad HELD. The GATE now lives\n'
+    '# POST-FIRST-STORE [the BOOT-INV block inside the churn cell, after\n'
+    '# the pass-1 chunk gate]; THIS capture banks what the boot window\n'
+    '# holds -- either posture legible, never gated)\n'
+    'docker exec $CNAME sh -c "grep -E \'\\[fmreg\\]\' /root/serve_full.log" > "$D/fmreg_shapes_boot.txt" '
+    '2>/dev/null || true\n'
+    'BOOTCAP=$(wc -l < "$D/fmreg_shapes_boot.txt" 2>/dev/null || echo 0)\n'
+    'echo "bootinv_boot_capture lines=${BOOTCAP:-0} (BANKED diagnostic, never a gate -- the announce is a '
+    'first-store event; the MX lanes fire it at the pass-1 window)" | tee -a "$D/markers.txt" >/dev/null\n'
     ''
+)
+
+# ---- THE BOOT-INV TRIAD AT THE POST-FIRST-STORE SEAT (spliced INSIDE the
+# churn cell, immediately after the pass-1 chunk gate -- the first-store
+# seat: the earliest point at which both ranks' [fmreg] announces are
+# guaranteed in the live log) -----------------------------------------------
+LANE_BOOTINV_LATE = (
+    '  # THE BOOT-INV ROW-WIDTH TRIAD, seated POST-FIRST-STORE (the r430 mxfp8\n'
+    '  # bank\'s honest red closed: the [fmreg] announce is a FIRST-STORE event\n'
+    '  # [_FM_REG_SAID, once per process] -- the fp8 lanes store at the boot\n'
+    '  # probe, the MX lanes first store at THIS pass-1 chunk window, so the\n'
+    '  # boot-seat census read tot=0 on the mxfp8 lane and false-red\'d a CLEAN\n'
+    '  # engine while the banked announce proved the triad HELD; THIS seat --\n'
+    '  # immediately after the pass-1 chunk gate -- is the earliest seat at\n'
+    '  # which both ranks\' announces are guaranteed in the live log). The r248\n'
+    '  # triage law: metadata row == pool-view row == mx_layout.slot_bytes --\n'
+    '  # the three seats: the image\'s own mx_layout (the F2 record at the boot\n'
+    '  # seat), the QSA construction record (the MXREC gate at the boot seat),\n'
+    '  # and every [fmreg] announce\'s strides[1] here (the row IS strides[1]\n'
+    '  # on the observed fp8-element pool view: the banked mxfp8 announce\n'
+    '  # strides=(7096320, 528, 264, 1) -- strides[1]=528 == slot_bytes; the\n'
+    '  # fp8 form (6893568, 512, 256, 1) -- strides[1]=512; the OLD\n'
+    '  # stride[-2] x stride[-1] product law read 264 x 1 and was WRONG for\n'
+    '  # this view). The reader is FORM-TOLERANT (the r427 lesson: the\n'
+    '  # observed tuple parsed generically, never a pinned geometry) and\n'
+    '  # RANK-JOINED (the D18 law\'s own form: the rank read from the live\n'
+    '  # prefix -- BOTH TP ranks must announce exactly once each; missing /\n'
+    '  # duplicate / malformed = FAIL). Every observed announce banks to\n'
+    '  # fmreg_shapes.txt; the verdict\'s reg= term reads this census\'s total.\n'
+    '  docker exec $CNAME sh -c "grep -E \'\\[fmreg\\] reg_n=[0-9]+ '
+    'shape=\\([0-9, ]+\\) strides=\\([0-9, ]+\\)\' /root/serve_full.log" > '
+    '"$D/fmreg_shapes.txt" 2>/dev/null || true\n'
+    '  FM_ROW=$(awk -v want="$EXP_SLOT" \'\n'
+    '    {tot++\n'
+    '     rk = "?"\n'
+    '     if (match($0, /\\(Worker_TP[0-9]+ pid=/)) {\n'
+    '       rk = substr($0, RSTART + 1, RLENGTH - 6)\n'
+    '     }\n'
+    '     n = index($0, "strides=(")\n'
+    '     if (n == 0 || rk == "?") { bad++; next }\n'
+    '     s = substr($0, n + 9)\n'
+    '     sub(/\\).*/, "", s)\n'
+    '     m = split(s, d, ",")\n'
+    '     if (m < 2) { bad++; next }\n'
+    '     gsub(/[^0-9]/, "", d[2]); b = d[2] + 0\n'
+    '     if (b > 0 && b == want) { ok++; cnt[rk]++ } else bad++\n'
+    '    }\n'
+    '    END { printf "%d/%d/%d/%d/%d", ok, tot, bad, cnt["Worker_TP0"], '
+    'cnt["Worker_TP1"] }\' "$D/fmreg_shapes.txt" 2>/dev/null || echo '
+    '"0/0/1/0/0")\n'
+    '  FM_OKN=${FM_ROW%%/*}\n'
+    '  FM_TAIL=${FM_ROW#*/}\n'
+    '  FM_TOTN=${FM_TAIL%%/*}\n'
+    '  FM_TAIL2=${FM_TAIL#*/}\n'
+    '  FM_BADN=${FM_TAIL2%%/*}\n'
+    '  FM_TAIL3=${FM_TAIL2#*/}\n'
+    '  FM_TP0=${FM_TAIL3%%/*}\n'
+    '  FM_TP1=${FM_TAIL3#*/}\n'
+    '  FM_FAILN=$(gcount "\\[fmreg\\] .*-FAIL")\n'
+    '  FMREG_TOT=$FM_TOTN\n'
+    '  echo "bootinv_census fmreg_row_ok=$FM_OKN fmreg_tot=$FM_TOTN '
+    'tp0=$FM_TP0 tp1=$FM_TP1 fmreg_bad=$FM_BADN fmreg_fail=$FM_FAILN '
+    'want_slot=$EXP_SLOT seat=post-first-store" | tee -a "$D/markers.txt" '
+    '>/dev/null\n'
+    '  if [ "${FM_TP0:-0}" = "1" ] && [ "${FM_TP1:-0}" = "1" ] && '
+    '[ "${FM_OKN:-0}" = "${FM_TOTN:-0}" ] && [ "${FM_FAILN:-1}" = "0" ]; '
+    'then\n'
+    '    echo "R430_C_BOOTINV_OK (the row-width triad held at the '
+    'post-first-store seat: the image\'s mx_layout slot_bytes == the QSA '
+    'construction record == every [fmreg] announce\'s strides[1] [x$FM_OKN, '
+    'both TP ranks exactly once each: tp0=$FM_TP0 tp1=$FM_TP1], zero '
+    'announce failures -- metadata row == pool-view row == '
+    'mx_layout.slot_bytes at $EXP_SLOT B)"\n'
+    '  else\n'
+    '    echo "R430_C_BOOTINV: FAIL (fmreg strides[1] ok=$FM_OKN of '
+    'tot=$FM_TOTN tp0=$FM_TP0 tp1=$FM_TP1 bad=$FM_BADN fail=$FM_FAILN '
+    'want=$EXP_SLOT -- the registered pool view\'s row diverged from the '
+    'lane\'s slot width, a rank absent or duplicated, or the announce never '
+    'fired [no store reached the pool -- read the R430_A_CHURNSTORE line]; '
+    'read $D/fmreg_shapes.txt + the [fmreg] lines in the engine log)"\n'
+    '    GATE_FAIL=$((GATE_FAIL+1))\n'
+    '  fi\n'
 )
 
 # ---- THE VERDICT LANE TERM (prepended to the CELLC composition on both
@@ -242,7 +319,7 @@ V_NEW = "R429_KVTAG_VERDICT GREEN GATE_FAIL=0 lane=${KVD}_${EXP_SLOT}_${EXP_PAGE
 VR_OLD = "R429_KVTAG_VERDICT RED GATE_FAIL=$GATE_FAIL CELLC=fm2_"
 VR_NEW = "R429_KVTAG_VERDICT RED GATE_FAIL=$GATE_FAIL lane=${KVD}_${EXP_SLOT}_${EXP_PAGE} CELLC=fm2_"
 
-RAW_NEW = (LANE_ARG, LANE_GATES)
+RAW_NEW = (LANE_ARG, LANE_GATES, LANE_BOOTINV_LATE)
 
 # the r429 census rows this leg RETIRES by name (the pinned-geometry
 # gate's rows; every other r429 row rides the id swap -- restated with

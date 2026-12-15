@@ -60,20 +60,32 @@ HEAD_A = """# r430_lmc_matrix_p74t.sh -- THE r430 QWEN4 PER-LANE LMC MATRIX ON p
 #   the same model NEVER share a key space -- a store under one dtype is
 #   not loadable by an engine running another, the cross-load conviction
 #   the tag exists to make impossible.
-#   THE r430 DELIVERABLES at the boot gate seat:
-#   - THE LANE-FORM GATES: the KNOBS render (the lane reached the engine
-#     args), the serve tool's explicit-ARC_LMC=1 NOTE line, the QSA
-#     packed-row construction record x2 TP ranks EXACT.
-#   - THE BOOT-INV ROW-WIDTH TRIAD (the r248 triage law as a standing
-#     boot gate on every LMC lane): the image's OWN mx_layout slot_bytes
-#     read LIVE in-container == the QSA construction record's slot_bytes
-#     == every [fmreg] announce's row bytes (stride[-2] x stride[-1]).
-#     The reader is FORM-TOLERANT (the r427 lesson: parse the observed
-#     tuples, never a pinned geometry -- the r429 pinned fp8 form
-#     (301, 1152, 2, 256)/(6893568, 512, 256, 1) is RETIRED at its seat,
-#     replaced by this lane-parameterized consistency law), every
-#     observed announce banked to fmreg_shapes_boot.txt, the x2 law the
-#     banked r429 fp8 census (fmreg_census tot=2 ok=2 fail=0).
+#   THE r430 DELIVERABLES at the boot gate seat + THE POST-FIRST-STORE SEAT:
+#   - THE LANE-FORM GATES (at the boot seat): the KNOBS render (the lane
+#     reached the engine args), the serve tool's explicit-ARC_LMC=1 NOTE
+#     line, the QSA packed-row construction record x2 TP ranks EXACT.
+#   - THE BOOT-INV ROW-WIDTH TRIAD (the r248 triage law as a standing gate
+#     on every LMC lane, seated POST-FIRST-STORE -- the r430 mxfp8 bank's
+#     own honest red closed: the [fmreg] announce is a FIRST-STORE EVENT
+#     [_FM_REG_SAID, once per process]; the fp8 lanes store at the boot
+#     probe, the MX lanes first store at the pass-1 chunk window, so the
+#     boot-seat census read tot=0 there and false-red'd a CLEAN engine
+#     -- the banked announce proved the triad HELD): the image's OWN
+#     mx_layout slot_bytes read LIVE in-container == the QSA construction
+#     record's slot_bytes == every [fmreg] announce's strides[1] (the
+#     row IS strides[1] on the observed fp8-element pool view: the r430
+#     mxfp8 announce strides=(7096320, 528, 264, 1), strides[1]=528 ==
+#     slot_bytes; the r429 fp8 form (6893568, 512, 256, 1),
+#     strides[1]=512 -- the law holds on BOTH lane forms; the OLD
+#     stride[-2] x stride[-1] product law read 264 x 1 and was WRONG for
+#     this view). The reader is FORM-TOLERANT (the r427 lesson: parse the
+#     observed tuples, never a pinned geometry) and RANK-JOINED (the D18
+#     law's own form: BOTH TP ranks must announce, exactly once each --
+#     the rank read from the live prefix, missing/duplicate/malformed =
+#     FAIL), every observed announce banked (the boot seat's capture to
+#     fmreg_shapes_boot.txt, the gate seat's census to fmreg_shapes.txt),
+#     the x2 law the banked r429 fp8 census (fmreg_census tot=2 ok=2
+#     fail=0).
 #   - THE F2 SCALE-COVERAGE RECORD: the MX slots pack K + K-scales +
 #     V + V-scales per (token, head) BY CONSTRUCTION
 #     (vllm_gaudi/xpu/patches/mx_kv/mx_layout.py:8-19 -- the slot packing
@@ -189,8 +201,11 @@ NEXT_RED_CORPORA_OLD = (" + $D/mx_census.txt + $D/kvtag_census.txt +")
 NEXT_RED_CORPORA_NEW = (" + $D/mx_census.txt + $D/kvtag_census.txt +"
                         " $D/f2_record.txt [the F2 scale-coverage record: the"
                         " running image's own mx_layout composition bytes] +"
-                        " $D/fmreg_shapes_boot.txt [every observed [fmreg]"
-                        " announce -- the BOOT-INV triad's banked census] +")
+                        " $D/fmreg_shapes.txt [the POST-FIRST-STORE BOOT-INV"
+                        " census: both TP ranks' [fmreg] announce rows] +"
+                        " $D/fmreg_shapes_boot.txt [the BOOT-SEAT CAPTURE: what"
+                        " the boot window held, diagnostic only -- the announce"
+                        " is a first-store event] +")
 
 # the RED read line's decomposition insert (the r430 lane classes, after
 # the TAG_BOOT clause and before the MX census decomposition)
@@ -211,9 +226,12 @@ NEXT_RED_DECOMP_NEW = (
     " slot/page -- read the QSA main-KV cache lines in the engine log]; the"
     " R430_C_F2REC FAIL = the running image's own mx_layout diverged from"
     " the banked record [read $D/f2_record.txt]; the R430_C_BOOTINV FAIL ="
-    " the row-width triad broke [metadata row != pool-view row !="
-    " mx_layout.slot_bytes -- read $D/fmreg_shapes_boot.txt + the [fmreg]"
-    " lines in the engine log];")
+    " the row-width triad broke at the post-first-store seat [a strides[1]"
+    " != the lane's slot width, a TP rank absent or duplicated [the"
+    " tp0/tp1 terms name who announced], or the announce never fired -- no"
+    " store reached the pool [read the R430_A_CHURNSTORE line]; read"
+    " $D/fmreg_shapes.txt + $D/fmreg_shapes_boot.txt + the [fmreg] lines"
+    " in the engine log];")
 
 # ---- the ship texts ----------------------------------------------------------
 # The r430 ship: the r429 ship's own bytes under the id swap + the runner

@@ -115,7 +115,8 @@ NEW_STATE = '''\
           "op_retrieve": 0, "opfail": 0, "op_tagged": 0, "op_bad": 0,
           "op_kn": 0, "op_ret": 0, "hits": 0, "hit_sum": 0, "hit_zero": 0,
           "hitfail": 0, "cap1": 0, "cap2": 0, "cap3": 0, "cap3_miss": 0,
-          "cap4": 0, "capfail": 0, "cap3_judged": 0, "cap3_rt": 0, "wrap": 0,
+          "cap4": 0, "capfail": 0, "cap3_judged": 0, "cap3_rt": 0,
+          "cap3_bad": 0, "cap3_ranks": {}, "wrap": 0,
           "wrap_full": 0, "wrap_fail": 0, "wrap_deferred": 0, "seed": 0,
           "seed_seats": 0, "seed_fail": 0, "seed_deferred": 0, "adapter": 0,
           "role_worker": 0, "role_sched": 0, "sig_none": 0, "compose_err": 0,
@@ -240,7 +241,16 @@ NEW_BRANCHES = '''\
             # THE GET READBACK (batched_get: judged = the object was in the
             # armed registry; rt = 1 the stored digest == the retrieved
             # bytes -- THE BYTE ROUND TRIP; a miss= line = a get the armed
-            # registry never answered)
+            # registry never answered). THE D18 JUDGE LAW (the r430 bank's
+            # review): every judged object counts its OWN verdict -- a max()
+            # roll-up lets one good TP0 object mask a broken TP1 readback
+            # (cap3_bad, summed per object, closes the mask) -- and the
+            # rank join (cap3_ranks) names WHICH TP ranks READ BACK [a
+            # judged>=1 line -- a judged=0 line never read back, it counts
+            # bad + stays out of the join]: the CAPS gate demands BOTH TP
+            # ranks (an absent rank = FAIL). The max terms judged / rt stay
+            # on the gate line as the recorded covariates they always
+            # were; the gate no longer trusts them alone.
             rest = s[len("[cap3] "):]
             if rest.startswith("CAP-FAIL"):
                 st["capfail"] += 1
@@ -248,10 +258,16 @@ NEW_BRANCHES = '''\
                 d = kv(s)
                 if "judged" in d:
                     st["cap3"] += 1
-                    st["cap3_judged"] = max(st["cap3_judged"], _int(d.get("judged")))
+                    j = _int(d.get("judged"))
+                    if j >= 1 and m:
+                        nm = m.group("name")
+                        st["cap3_ranks"][nm] = st["cap3_ranks"].get(nm, 0) + 1
+                    st["cap3_judged"] = max(st["cap3_judged"], j)
                     rt = _int(d.get("rt"), -1)
                     if rt >= 0:
                         st["cap3_rt"] = max(st["cap3_rt"], rt)
+                    if j < 1 or rt != 1:
+                        st["cap3_bad"] += 1
                 else:
                     st["cap3_miss"] += 1
             parsed = True
@@ -337,7 +353,8 @@ print("kvtag_gate keys={} tagged={} untagged={} lost={} keycap={} "
       "keyfail={} ops={} store={} lookup={} retrieve={} opfail={} "
       "op_tagged={} op_bad={} op_kn={} op_ret={} hits={} hit_sum={} "
       "hit_zero={} hitfail={} cap1={} cap2={} cap3={} cap4={} capfail={} "
-      "judged={} rt={} miss3={} wrap={} wrap_full={} wrap_fail={} seed={} "
+      "judged={} rt={} miss3={} bad3={} ranks={} capranks={} wrap={} "
+      "wrap_full={} wrap_fail={} seed={} "
       "seed_seats={} seed_fail={} adapter={} role_worker={} role_sched={} "
       "sig_none={} compose_err={} nsigs={} sigs={} true={} true_sig_none={} "
       "true_rows_bad={} true_dt_bad={} true_engines={} missing={} "
@@ -349,7 +366,10 @@ print("kvtag_gate keys={} tagged={} untagged={} lost={} keycap={} "
           boot["op_ret"], boot["hits"], boot["hit_sum"], boot["hit_zero"],
           boot["hitfail"], boot["cap1"], boot["cap2"], boot["cap3"],
           boot["cap4"], boot["capfail"], boot["cap3_judged"], boot["cap3_rt"],
-          boot["cap3_miss"], boot["wrap"], boot["wrap_full"], boot["wrap_fail"],
+          boot["cap3_miss"], boot["cap3_bad"], len(boot["cap3_ranks"]),
+          ",".join("{}:{}".format(nm, c) for nm, c in
+                   sorted(boot["cap3_ranks"].items())) or "-",
+          boot["wrap"], boot["wrap_full"], boot["wrap_fail"],
           boot["seed"], boot["seed_seats"], boot["seed_fail"], boot["adapter"],
           boot["role_worker"], boot["role_sched"], boot["sig_none"],
           boot["compose_err"], len(boot["sigs"]),
@@ -365,6 +385,7 @@ NEW_TOTALS = (
     "           opfail=0, op_tagged=0, op_bad=0, op_kn=0, op_ret=0, hits=0,\n"
     "           hit_sum=0, hit_zero=0, hitfail=0, cap1=0, cap2=0, cap3=0,\n"
     "           cap3_miss=0, cap4=0, capfail=0, cap3_judged=0, cap3_rt=0,\n"
+    "           cap3_bad=0,\n"
     "           wrap=0, wrap_full=0, wrap_fail=0, wrap_deferred=0, seed=0,\n"
     "           seed_seats=0, seed_fail=0, seed_deferred=0, adapter=0,\n"
     "           role_worker=0, role_sched=0, sig_none=0, compose_err=0,\n"
@@ -376,7 +397,7 @@ NEW_TOTALS = (
               "keycap", "keyfail", "ops", "op_store", "op_lookup",
               "op_retrieve", "opfail", "op_tagged", "op_bad", "hits",
               "hit_sum", "hit_zero", "hitfail", "cap1", "cap2", "cap3",
-              "cap3_miss", "cap4", "capfail", "wrap", "wrap_full", "wrap_fail",
+              "cap3_miss", "cap4", "capfail", "cap3_bad", "wrap", "wrap_full", "wrap_fail",
               "wrap_deferred", "seed", "seed_fail", "seed_deferred",
               "adapter", "role_worker", "role_sched", "sig_none",
               "compose_err", "true", "true_sig_none", "true_rows_bad",
@@ -456,6 +477,8 @@ KV_MAIN = (
     'TGCF=$(vfield "$TGG" capfail)\n'
     'TGJ=$(vfield "$TGG" judged)\n'
     'TGRT=$(vfield "$TGG" rt)\n'
+    'TGBAD3=$(vfield "$TGG" bad3)\n'
+    'TGRANKS=$(vfield "$TGG" ranks)\n'
     'TGBW=$(vfield "$TGG" wrap)\n'
     'TGBWF=$(vfield "$TGG" wrap_full)\n'
     'TGBWFL=$(vfield "$TGG" wrap_fail)\n'
@@ -562,17 +585,23 @@ KV_MAIN = (
     '  GATE_FAIL=$((GATE_FAIL+1))\n'
     'fi\n'
     'if [ "${TGC1:-0}" -ge 1 ] && [ "${TGC2:-0}" -ge 1 ] && [ "${TGC3:-0}" -ge 1 ] && [ "${TGC4:-0}" -ge 1 ] && [ '
-    '"${TGCF:-1}" = "0" ] && [ "${TGJ:-0}" -ge 1 ] && [ "${TGRT:-1}" = "1" ]; then\n'
+    '"${TGCF:-1}" = "0" ] && [ "${TGJ:-0}" -ge 1 ] && [ "${TGRT:-1}" = "1" ] && [ "${TGBAD3:-1}" = "0" ] && [ '
+    '"${TGRANKS:-0}" -ge 2 ]; then\n'
     '  echo "R429_TAG_CAPS_OK (cap1=${TGC1:-NA} cap2=${TGC2:-NA} cap3=${TGC3:-NA} cap4=${TGC4:-NA} capfail=0 '
-    'judged=${TGJ:-NA} rt=${TGRT:-NA} -- THE CAP LADDER LIVE: every capture seat fired [the armed pass-1 stores\' '
-    'gather + digest, the gets\' readback judged against the armed registry, the loads\' pool readback + the mamba '
-    'seed writes], the byte round trip EXACT [rt=1: the stored digest == the retrieved bytes])"\n'
+    'judged=${TGJ:-NA} rt=${TGRT:-NA} bad3=0 ranks=${TGRANKS:-NA} -- THE CAP LADDER LIVE: every capture seat '
+    'fired [the armed pass-1 stores\' gather + digest, the gets\' readback judged against the armed registry, '
+    'the loads\' pool readback + the mamba seed writes], the byte round trip EXACT PER OBJECT [rt=1 on every '
+    'judged get: bad3=0 -- the D18 mask CLOSED, one good rank can no longer hide a broken one], BOTH TP ranks '
+    'read back [ranks>=2, capranks names who])"\n'
     'else\n'
     '  echo "R429_TAG_CAPS: FAIL (cap1=${TGC1:-NA} cap2=${TGC2:-NA} cap3=${TGC3:-NA} cap4=${TGC4:-NA} '
-    'capfail=${TGCF:-NA} judged=${TGJ:-NA} rt=${TGRT:-NA} -- a cap term 0 = that capture seat never fired [cap1/cap2 '
-    'need the armed pass-1 window: the /root/rt_p1.on flag; cap3 the gets; cap4 the loads -- read the [cap*] lines in '
-    '$D/serveC_afterbat.log]; judged=0 = no get of an armed-stored object; rt!=1 = THE BYTE ROUND TRIP BROKEN [the '
-    'corruption the whole ladder exists to catch]; capfail>0 = a capture raised)"\n'
+    'capfail=${TGCF:-NA} judged=${TGJ:-NA} rt=${TGRT:-NA} bad3=${TGBAD3:-NA} ranks=${TGRANKS:-NA} -- a cap term '
+    '0 = that capture seat never fired [cap1/cap2 need the armed pass-1 window: the /root/rt_p1.on flag; cap3 '
+    'the gets; cap4 the loads -- read the [cap*] lines in $D/serveC_afterbat.log]; judged=0 = no get of an '
+    'armed-stored object; rt!=1 = THE BYTE ROUND TRIP BROKEN [the corruption the whole ladder exists to catch]; '
+    'bad3>0 = a judged get whose OWN readback failed [the D18 mask class: the max() roll-up let one good TP0 '
+    'object hide a broken TP1 -- every judged object now counts its own verdict]; ranks<2 = a TP rank absent '
+    'from the judged readback [capranks names who did]; capfail>0 = a capture raised)"\n'
     '  GATE_FAIL=$((GATE_FAIL+1))\n'
     'fi\n'
     'KTV="keys_${TGK:-NA}_tagged_${TGTG:-NA}_untagged_${TGU:-NA}_lost_${TGL:-NA}_ops_${TGO:-NA}_store_${TGS:-NA}_lookup'

@@ -131,23 +131,27 @@ RUNNER_CENSUS = carried(mr29.RUNNER_CENSUS, RUNNER_DROP) + (
     ("fm_census + bootinv_census + unreg_census", 1),
     # THE FMREG RETIREMENT's own record: the pinned-geometry gcount needle
     # GONE whole; the leg's own provenance prose quotes the banked r429
-    # census (the head's x2-law citation x1 contiguous + the lane-gates
-    # comment x1 split) + the pinned strides in the retire note + the
-    # two r429 prose comments the slice never touched
+    # census (the retire note's x1 contiguous citation + the head's x1
+    # split citation) + the strides[1]-law prose citations (the head x2 +
+    # the retire note x3 + the late bootinv block x2) beside the two r429
+    # prose comments the slice never touched (the 512-token cap)
     ("shape=(301, 1152, 2, 256) strides=(6893568, 512, 256, 1)", 0),
-    ("fmreg_census tot=", 1), ("fmreg_census", 2), ("512", 4),
-    # THE LANE-FORM GATES (five FAIL arms at the boot gate seat)
+    ("fmreg_census tot=", 1), ("fmreg_census", 1), ("512", 9),
+    # THE LANE-FORM GATES (four FAIL arms at the boot gate seat + the
+    # BOOT-INV arm at the post-first-store seat inside the churn cell)
     ("R430_C_KNOBS_OK", 1), ("R430_C_KNOBS: FAIL", 1),
     ("R430_C_LMCFORCE_OK", 1), ("R430_C_LMCFORCE: FAIL", 1),
     ("R430_C_MXREC_OK", 1), ("R430_C_MXREC: FAIL", 1),
     ("R430_C_F2REC_OK", 1), ("R430_C_F2REC: FAIL", 1),
     ("R430_C_BOOTINV_OK", 1), ("R430_C_BOOTINV: FAIL", 1),
     ("lane_census rec_exact=$MXREC rec_fmt=$MXRECN rec_nosrc=$MXRECSRC", 1),
-    ("bootinv_census fmreg_row_ok=$FM_OKN fmreg_tot=$FM_TOTN", 1),
-    ("FMREG_TOT=$FM_TOTN", 1),
+    ("bootinv_boot_capture lines=", 1),
+    ("bootinv_census fmreg_row_ok=$FM_OKN fmreg_tot=$FM_TOTN tp0=$FM_TP0 tp1=$FM_TP1", 1),
+    ("FMREG_TOT=$FM_TOTN", 1), ("seat=post-first-store", 1),
     ("R430_CELLC_BEGIN lane=$KVD", 1),
     # THE GATE-FAIL census: the retired FMREG arm's site replaced by the
-    # five lane arms (79 - 1 + 5 = 83)
+    # five lane arms (four at the boot gate seat + the BOOT-INV arm at
+    # the post-first-store seat; 79 - 1 + 5 = 83)
     ("GATE_FAIL=$((GATE_FAIL+1))", 83),
 ) + tuple(("R430_TAG_" + g + "_OK", 1) for g in KV_GATES) \
   + tuple(("R430_TAG_" + g + ": FAIL", 1) for g in KV_GATES)

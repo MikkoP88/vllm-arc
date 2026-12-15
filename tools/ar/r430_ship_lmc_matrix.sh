@@ -84,7 +84,7 @@
 #     verdict per lane)
 # DERIVED, NEVER HAND-EDITED: this file too is the output of
 # tools/ar/r430_make_runner.py (over the tracked r429 ship tool, md5
-# 9734b046db01fb02908465d506d7e0ee) -- the runner md5 pin below is computed from the
+# 2d97822869ace914d5952bbe49e93b48) -- the runner md5 pin below is computed from the
 # EMITTED runner bytes, never typed; the derivation diff ships at
 # tools/ar/r430_overlays/DERIVATION-r430_ship_lmc_matrix.sh.diff
 # The ship REFUSES unless: the eleven files are TRACKED-COMMITTED-CLEAN
@@ -144,7 +144,7 @@ TAGPROOF=tools/ar/r429_tagproof.py
 TAGPROOF_MD5=5f51503170439cb8aea0a65d21ea63a9
 ADAPTER=vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
 ADAPTER_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e
-RUNNER_MD5=5409d954c9e4c35a57aa3b883ab3a428
+RUNNER_MD5=1c063a2eec995b48ed7ae8e69acd5dee
 SERVE_MD5=24017a9544c43d3b0397e3003bfcdbd3   # the rig-side r429 build pin
 SERVE_BAK_MD5=c02fa7a2ea0b999eb6c74b3316e53ecc  # the rig-side r386 backup
 
