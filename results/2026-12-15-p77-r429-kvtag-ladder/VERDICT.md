@@ -251,6 +251,19 @@ the r429 build with its `.r386bak` — the r430 leg reuses it as-is.
   (`md5s.txt`); the four proofs are the preflight bank's own
   outputs re-run in-image.
 
+## THE r428 LANDING STAGE LOG (a commit cannot carry the record of its own merge)
+
+Derived from the LIVE gh record (`gh pr view 416` + `git log 8646e389`,
+never drafting memory): PR #416, head `feat/arc-p77-r428-genfix-mxrt`
+→ base `main`, 3 commits, body empty, MERGED 2026-12-14T15:59:25Z →
+squash `8646e389`, subject-only ZERO trailers (verified: one body line,
+zero trailer lines, 8742 bytes), pushed to BOTH remotes (origin main +
+github main == `8646e389`), the branch absent on both remotes. The
+landed subject is the PR head commit's own subject BYTE-EXACT (`f48ff41e`
+== `8646e389`, `cmp` identical — the three-way proof held). The landing
+rode the gated tool end-to-end (`tools/ar/r422_land_gated.py` — every
+stage refuses on a gate miss; the merge's existence is the receipt).
+
 ## POSTURE + NEXT
 
 The qwen4 lane's first full LMC leg is GREEN end-to-end: the KV
