@@ -172,7 +172,10 @@ R429_STALE_LEGDIR: FAIL (/root/build/p77_r429_kvtag_ladder holds a prior leg's a
 What survived untouched (the runner exits at the stale gate before
 any write): `run1-red/kvtag_census.txt` (44 lines, the full census),
 `run1-red/kvtag_boot_lines.txt` (12 lines, the boot extraction),
-`run1-red/markers.txt` (311 lines, the census summary lines). The
+`run1-red/markers.txt` (311 lines, the census summary lines),
+`run1-red/w14_restore.log` (run1's own close-out: W14_STOPPED
+03:38:20Z -> HEALTH_OK 04:48:16Z, W14_FINAL rc=0 — the outage 4196 s
+= 69 min 56 s, the trap restore clean after the RED verdict). The
 smoking-gun serve segment was banked at close-out from the extracted
 pull tree (`run1-red/serveC_afterbat.log`, born-redacted per the
 REDACTION note). What is preserved ONLY in the session transcript
@@ -212,9 +215,12 @@ The EXIT-trap W14 restore ran after the re-leg and verified with a
 real generation: container `radiance-test` healthy at identity
 `qwen3.8-flashnext`, evidence `leg/w14_restore.log` +
 `closeout/w14_restore.log` (rig side
-`/root/build/logs/w14_restore_20261215_060456`). No arc container
-left running. The rig's serve build remains the r429 build with its
-`.r386bak` — the r430 leg reuses it as-is.
+`/root/build/logs/w14_restore_20261215_060456`) — KERNEL_EVENTS n=0,
+HEALTH_OK 2026-12-15T06:13:20Z, W14_FINAL rc=0; the re-leg's outage
+W14_STOPPED 05:05:25Z -> 06:13:20Z = 4075 s = 67 min 55 s. Run1's own
+close-out is banked under `run1-red/w14_restore.log` (the outage
+4196 s). No arc container left running. The rig's serve build remains
+the r429 build with its `.r386bak` — the r430 leg reuses it as-is.
 
 ## HYGIENE
 
