@@ -105,7 +105,7 @@ FROZEN_TOOLS = {
     'tools/ar/r293_truthcheck.py': '3dfe000f1e2bc847cba56acfaceee515ff8d4bf7fd89603f2fa4b7c82ec54ef0',
     'tools/ar/r318_reverify.py': '43ce33f861dc71dc240fc3723723b3fef7b3a04499f28a068773d567cc9e538e',
     'tools/ar/r319_form_census.py': '9f05c839888bc2c7880077310f295fc668361d961ec305f8e3b616746bbbc149',
-    'tools/ar/r342_bank_digests.py': '65e42bdfc34f3b02011af2761c522376a361ecd65129110d0c7687e2d1fac901',
+    'tools/ar/r342_bank_digests.py': '05cca6e4bc29514c59fa36641fd7b2a20e8785d385b574f76034b8ef3a286709',
     'tools/ar/r346_guide_digests.py': 'f5d1e47b51d25b71129502e0cc6507a45a2af3f30b476a4c6d0345a3c833fd7b',
     'tools/ar/r347_history_digests.py': '375bc679e49d5b9a102086a2dbd620cb92f760acbabfc69ae274adab579d3d67',
 }
