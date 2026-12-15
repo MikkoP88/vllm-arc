@@ -1,0 +1,311 @@
+r421_boot_census walk_handoff=1 wrap=4 hook_ok=4 hook_failed=0 hybrid_prefix=0 lines=42
+kvtag_boot_live wrap_installed=3 wrap_full=3 wrap_deferred_or_absent=3 wrap_probe_fail=0 seedwrap_installed=2 role_sched=1 role_worker=2 sig_none=0 compose_err=0 distinct_sigs=1 lines=12
+pool_c=316888 tokens (the probe boot's own pool read)
+churn_target=pool*5/4=396110 tokens (the LRU eviction margin, cell C's own read)
+warm_trigger before cell churn stores_now=10 polls=3 2026-12-15T05:20:06Z
+mtp_mark s1=892 (the pass-1 native window opens)
+rt_drain_lo stores=14 polls=4 drain=idle (the off-thread lag path before the arm signal moved: BEFORE pass 1)
+rt_lineage_lo       7 1068;      7 962; arm=1 (the per-worker store-line count BEFORE pass 1 = THE ARMED WINDOW's lower bound: the armed store indices must equal [lo, hi))
+mtp_mark e1=1210 (the pass-1 native window closes; the banked shape: rate ~0.5x)
+churn_pass1_store_lines=32 (expect >= 1: the probe's prefix chunks stored to the CPU tier)
+chunk_census PRE stored=10 loads=0 loadk=- loadbad=0 fm3=0 fm2=14 fm2exp=14 retrieved=0 w0=idx{6912:1,1152:1}|attn{6912:1,1152:1}|mam{1152:1} w1=idx{6912:1,1152:1}|attn{6912:1,1152:1}|mam{1152:1}
+chunk_class PRE EXACT pt=-1 ct=-1 stored=10 exp=5 extra=0 missing=0 extra1=0 missing1=0 mam3=0 mtail=4,4 cross=NA
+chunk_census P1WIN stored=22 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:3} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:3}
+chunk_class P1WIN EXACT pt=14931 ct=396 stored=22 exp=10 extra=0 missing=0 extra1=0 missing1=0 mam3=2 mtail=2,2 cross=LAND
+chunk_gate pre=EXACT win=EXACT cross=LAND pre_stored=10 win_stored=22 stores1=32 s1eq=1
+rt_drain_hi stores=40 polls=4 drain=idle (the off-thread lag path before the arm signal moved: by the end of pass 1)
+rt_lineage_hi      20 1068;     20 962; arm=0 (the per-worker store-line count by the end of pass 1 = THE ARMED WINDOW's upper bound: the armed store indices must equal [lo, hi))
+churn_total_tokens=402566 (target 396110; the GPU pool 316888 -- the probe's blocks are LRU-evicted once cum exceeds the pool)
+load_events_pre_pass2=0 (must be 0 -- the instrument's vacuity control)
+mtp_mark s2=6404 (the pass-2 loaded window opens)
+mtp_mark e2=6817 (the pass-2 loaded window closes; the discriminator reads it)
+load_events_after_pass2=2 (expect >= 1 -- the retrieval must fire AND the workers survive it)
+chunk_load loads=2 ks=11 loadbad=0 cls=EXACT allowed=[11]
+churn_identity: BYTE-IDENTICAL (the strongest signal -- banked, never gated)
+churn_completion_tokens: native=396 lmc=396 (BANKED -- lengths may differ natively; the termination is a RECORDED COVARIATE on the churn_class line [term= / atcap=], never a contract leg)
+churn_known_answer_1400: native=1 lmc=1 (BANKED secondary evidence, never gated -- the r409b greedy-divergence law: the load-faithful proof is answer-IDENTITY, not the literal)
+churn_class: p1 nonascii=5 distinct=1 trans=0 rep=0.016/0.522 class=coherent answer=1400 stated=1400 atcap=0 ct=396 | p2 nonascii=5 distinct=1 trans=0 rep=0.016/0.522 class=coherent answer=1400 stated=1400 atcap=0 ct=396 | cap=1024 dec=11 | contract=HELD cause=- | term=p2-completed
+fmwrap_seat instance=3 module=0 pending=0 probe_fail=0 (the seat census: the instance seat is the live route; module = the class-delegate window; pending = the shadow not yet landed)
+r421_census hook_ok=4 wrap=4 walk=1 walk_total=1 walk_enginecore=1 source_fallback=0 hybrid_ok=3 hybrid_prefix=0 idx11=3 idx22=0 raise=0 hook_failed=0 attach_failed=0 lines=42
+fm_census fm2=714 seam=714 clean=714 concurrent_writer=0 nz=714 nullblk=0 fm3=22 clean3=22 nz3=22 nullblk3=0 fmcap=0 fmskip=0 fmroute=0
+fmreg_census tot=2 ok=2 fail=0
+unreg_census shadow_fallback=0 readback_gap=0
+p1_acc=239 p1_dr=468 p1_rate=0.5107 p1_win=318 | p2_acc=240 p2_dr=471 p2_rate=0.5096 p2_win=413 | ratio=0.9978 | class=RECOVERED
+rep_guard len_p1=1153 len_p2=1153 p1_dom=0.0157 p1_zr=0.5219 p2_dom=0.0157 p2_zr=0.5219 class=CLEAN
+rt_census store=714_of_714_fm2 load=22_of_22_fm3 rows=25344 hit=25344 miss=0 zero_miss=0 distinct_miss=0 off_miss=0 zero_hit=0 zero_stored=0 srcsum=22 same_block_hit=0 skip=0 rtfail=0 empty=0 uncounted=0 lines=736 (the content round trip across the external store: the attention-tier rows the registry saw)
+rt_lineage window=1068:7-20,962:7-20 sig=1 loads=22 hits=25344 p1=25344 nonp1=0 smin=7 smax=17 early=0 late=0 wbad=0 ex=[] seq_bad=0 unread=0 nofile=0 sumbad=0 tbl_extra=0 zdef=0 lineage=IDENTITY
+r429_hypotheses: slot_plan=FIXED (the scheduler-role walk through the handoff in the EngineCore -- fa_gidx=5, the REAL full-attention table, the selector the slot formula reads -- + ZERO null-block labels across 714 store + 22 load transfers; a per-event table identity is not observable at the label level -- the outcome verdicts are the cross-read) | round_trip=IDENTITY (every loaded row HIT the stored rows -- 25344 of 25344 over 22 load events, zero misses, zero offset misses; zero_hit=0 of 0 all-zero rows stored [the non-zero identity count 25344]; lineage=IDENTITY [every hit CARRIED by an ARMED pass-1 store event: the probe's rows, not another request's]; SCOPE the armed TWO_HS attention tier ONLY [the idx + mamba tiers ride other routes]: the external store handed back WHAT IT WAS GIVEN at that tier -- the hunt moves to the other tiers + the consumer side [the r409b set]; srcsum=22 same_block_hit=0) | lineage=IDENTITY | mtp_acceptance=RECOVERED-CLEAN (the loaded pass restored the draft acceptance on a NON-REPETITIVE output -- consistent with the wrong-slot-plan cause, ONE leg; cross-read the round_trip verdict) | identity_contract=HELD (p2 coherent [byte bands + NO repetition] + the SAME last stated count + p2 COMPLETED inside the cap -- held behind the repetition guard -- the r420 p2-SALAD class and the r423 p2-REPETITION class both absent; cross-read the round_trip verdict) [HELD] | fm2_postread=clean_714_concurrent_writer_0_of_714
+r43_presence_c kvfmt=2 strided=2 form=2 xfer=2
+fm_captures=741
+warm_trigger before the battery stores_now=472 polls=3 2026-12-15T05:31:26Z
+chunk_census P1 stored=22 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:3} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:3}
+chunk_class P1 FREE stored=22 wsplit=0
+chunk_census P2 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class P2 FREE stored=8 wsplit=0
+chunk_census L1 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class L1 FREE stored=8 wsplit=0
+chunk_census L2 stored=10 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1}|mam{1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}|mam{1152:1}
+chunk_class L2 FREE stored=10 wsplit=0
+chunk_census L3 stored=10 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1}|mam{1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}|mam{1152:1}
+chunk_class L3 FREE stored=10 wsplit=0
+chunk_census L4 stored=10 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1}|mam{1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}|mam{1152:1}
+chunk_class L4 FREE stored=10 wsplit=0
+chunk_census L5 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class L5 FREE stored=8 wsplit=0
+chunk_census L6 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class L6 FREE stored=8 wsplit=0
+chunk_census L7 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class L7 FREE stored=8 wsplit=0
+chunk_census L8 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class L8 FREE stored=8 wsplit=0
+chunk_census L9 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class L9 FREE stored=8 wsplit=0
+chunk_census L10 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class L10 FREE stored=8 wsplit=0
+chunk_census N1 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class N1 FREE stored=16 wsplit=0
+chunk_census N2 stored=18 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1}
+chunk_class N2 FREE stored=18 wsplit=0
+chunk_census N3 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class N3 FREE stored=16 wsplit=0
+chunk_census N4 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class N4 FREE stored=16 wsplit=0
+chunk_census N5 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class N5 FREE stored=16 wsplit=0
+chunk_census N6 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class N6 FREE stored=16 wsplit=0
+chunk_census N7 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class N7 FREE stored=16 wsplit=0
+chunk_census N8 stored=18 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1}
+chunk_class N8 FREE stored=18 wsplit=0
+chunk_census N9 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class N9 FREE stored=16 wsplit=0
+chunk_census N10 stored=18 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1}
+chunk_class N10 FREE stored=18 wsplit=0
+chunk_census LS1 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class LS1 FREE stored=8 wsplit=0
+chunk_census LS2 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class LS2 FREE stored=8 wsplit=0
+chunk_census LS3 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class LS3 FREE stored=8 wsplit=0
+chunk_census LS4 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class LS4 FREE stored=8 wsplit=0
+chunk_census LS5 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class LS5 FREE stored=8 wsplit=0
+chunk_census LS6 stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class LS6 FREE stored=8 wsplit=0
+chunk_census NS1 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class NS1 FREE stored=16 wsplit=0
+chunk_census NS2 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class NS2 FREE stored=16 wsplit=0
+chunk_census NS3 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class NS3 FREE stored=16 wsplit=0
+chunk_census NS4 stored=18 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1}
+chunk_class NS4 FREE stored=18 wsplit=0
+chunk_census NS5 stored=18 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1}
+chunk_class NS5 FREE stored=18 wsplit=0
+chunk_census NS6 stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class NS6 FREE stored=16 wsplit=0
+chunk_census R1L stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class R1L FREE stored=8 wsplit=0
+chunk_census R2L stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class R2L FREE stored=8 wsplit=0
+chunk_census R3L stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class R3L FREE stored=8 wsplit=0
+chunk_census R4L stored=8 loads=2 loadk=11 loadbad=0 fm3=22 fm2=26 fm2exp=26 retrieved=6 w0=idx{13824:1,1152:1}|attn{13824:1,1152:1} w1=idx{13824:1,1152:1}|attn{13824:1,1152:1}
+chunk_class R4L FREE stored=8 wsplit=0
+chunk_census R1N stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class R1N FREE stored=16 wsplit=0
+chunk_census R2N stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class R2N FREE stored=16 wsplit=0
+chunk_census R3N stored=18 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}|mam{1152:1}
+chunk_class R3N FREE stored=18 wsplit=0
+chunk_census R4N stored=16 loads=0 loadk=- loadbad=0 fm3=0 fm2=26 fm2exp=26 retrieved=0 w0=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2} w1=idx{8064:1,4608:1,1152:2}|attn{8064:1,4608:1,1152:2}
+chunk_class R4N FREE stored=16 wsplit=0
+oracle P1 ok=1 src=json finish=stop ct=396 pt=14931 cls=coherent rep=0.0118/0.5368 answer=1400 stated=1400 grade=2 nan=0 n_ids=396 ids_md5=7d30dd084908 text_md5=ef9367a6f1712cb6c258cc3e77eb7f96 p1=differ p2=differ
+oracle P2 ok=1 src=json finish=stop ct=396 pt=14931 cls=coherent rep=0.0118/0.5368 answer=1400 stated=1400 grade=2 nan=0 n_ids=396 ids_md5=7d30dd084908 text_md5=ef9367a6f1712cb6c258cc3e77eb7f96 p1=differ p2=differ
+oracle L1 ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.0184/0.2773 answer=140 stated=1400 grade=1 nan=0 n_ids=1024 ids_md5=04adff6751d4 text_md5=b180086047c18f0a96d0828dd2b55789 p1=differ p2=differ
+oracle L2 ok=1 src=json finish=length ct=1024 pt=14931 cls=repetition rep=0.0101/0.0819 answer=1400 stated=1400 grade=0 nan=0 n_ids=1024 ids_md5=c4470c0a5e3e text_md5=e8961ac08be070206edc87c9b6594ae6 p1=differ p2=differ
+oracle L3 ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.0226/0.1306 answer=1400 stated=1400 grade=1 nan=0 n_ids=1024 ids_md5=63febfff1ce9 text_md5=e114c3426f519ad91a8134ac5af71317 p1=differ p2=differ
+oracle L4 ok=1 src=json finish=length ct=1024 pt=14931 cls=repetition rep=0.7605/0.1784 answer=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 stated=1400 grade=0 nan=0 n_ids=1024 ids_md5=0e780e1d2879 text_md5=8b31fc9c1259fe276a9fbcc588733986 p1=differ p2=differ
+oracle L5 ok=1 src=json finish=stop ct=80 pt=14931 cls=coherent rep=0.0132/0.7522 answer=1400 stated=1400 grade=2 nan=0 n_ids=80 ids_md5=fc77b1a06091 text_md5=ee02bfe703d30b89578e18acf6088945 p1=differ p2=differ
+oracle L6 ok=1 src=json finish=stop ct=383 pt=14931 cls=coherent rep=0.0095/0.5172 answer=1001 stated=1001 grade=2 nan=0 n_ids=383 ids_md5=136a65fbc913 text_md5=2fa1e600775a36a4f1050d2926bb516a p1=match p2=differ
+oracle L7 ok=1 src=json finish=stop ct=373 pt=14931 cls=coherent rep=0.0124/0.5428 answer=1400 stated=1400 grade=2 nan=0 n_ids=373 ids_md5=35a90c9b0945 text_md5=890647e520f8a4d57e72161fac471e14 p1=differ p2=differ
+oracle L8 ok=1 src=json finish=stop ct=384 pt=14931 cls=coherent rep=0.0106/0.5182 answer=1001 stated=1001 grade=2 nan=0 n_ids=384 ids_md5=a028c9403677 text_md5=a9c598ad04855aa7d96e7e93d090f078 p1=differ p2=differ
+oracle L9 ok=1 src=json finish=stop ct=430 pt=14931 cls=coherent rep=0.011/0.523 answer=1400 stated=1400 grade=2 nan=0 n_ids=430 ids_md5=79dd2ac06ed4 text_md5=52431e173b1875fa4eaf1db023e9c7ba p1=differ p2=differ
+oracle L10 ok=1 src=json finish=stop ct=427 pt=14931 cls=coherent rep=0.0103/0.5212 answer=1401 stated=1401 grade=2 nan=0 n_ids=427 ids_md5=e702808b2382 text_md5=3731d2a23417745daff16903de850670 p1=differ p2=differ
+oracle N1 ok=1 src=json finish=stop ct=637 pt=14931 cls=coherent rep=0.0086/0.4957 answer=1001 stated=1001 grade=2 nan=0 n_ids=637 ids_md5=9fb37af4f823 text_md5=60719f18c7d58d181c26dcb4dcdfd6b2 p1=differ p2=differ
+oracle N2 ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.0053/0.5447 answer=9741 stated=NA grade=1 nan=0 n_ids=1024 ids_md5=f4c9e2be78e0 text_md5=f0f847701aaf1eb8048869cd09ef7f45 p1=differ p2=differ
+oracle N3 ok=1 src=json finish=stop ct=447 pt=14931 cls=coherent rep=0.0121/0.5467 answer=1400 stated=1400 grade=2 nan=0 n_ids=447 ids_md5=661e70b398c3 text_md5=dae4b673a35c15dccf8f74d0595deda6 p1=differ p2=differ
+oracle N4 ok=1 src=json finish=stop ct=383 pt=14931 cls=coherent rep=0.0106/0.5203 answer=1001 stated=1001 grade=2 nan=0 n_ids=383 ids_md5=8f6f3063f02a text_md5=027917cc6e0afe5ed5bebc12fb936118 p1=differ p2=differ
+oracle N5 ok=1 src=json finish=stop ct=432 pt=14931 cls=coherent rep=0.0132/0.548 answer=1400 stated=1400 grade=2 nan=0 n_ids=432 ids_md5=2aa1050eb963 text_md5=8cd79c1748c0bbd08f8751cca025f73b p1=differ p2=differ
+oracle N6 ok=1 src=json finish=stop ct=391 pt=14931 cls=coherent rep=0.0112/0.5396 answer=1400 stated=1400 grade=2 nan=0 n_ids=391 ids_md5=daf7c953ed2d text_md5=1991f13a3490380c5c20f42b019aa27f p1=differ p2=differ
+oracle N7 ok=1 src=json finish=stop ct=546 pt=14931 cls=coherent rep=0.0119/0.5257 answer=1001 stated=1001 grade=2 nan=0 n_ids=546 ids_md5=bcee58acb644 text_md5=48190a5b46e806d86cd7c2a245de76d9 p1=differ p2=differ
+oracle N8 ok=1 src=json finish=stop ct=169 pt=14931 cls=coherent rep=0.0163/0.3907 answer=1400 stated=1400 grade=2 nan=0 n_ids=169 ids_md5=57cbc5a39b46 text_md5=2e879b8e6da61f4bef6d6c062f6fef35 p1=differ p2=differ
+oracle N9 ok=1 src=json finish=stop ct=507 pt=14931 cls=coherent rep=0.0101/0.5207 answer=1400 stated=1400 grade=2 nan=0 n_ids=507 ids_md5=63ddca9799e2 text_md5=9d5549e9cf14f5319429202bdc35e07e p1=differ p2=differ
+oracle N10 ok=1 src=json finish=stop ct=299 pt=14931 cls=coherent rep=0.016/0.5249 answer=1400 stated=1400 grade=2 nan=0 n_ids=299 ids_md5=3f73e5e87792 text_md5=7c034e20e8f77a40b277c2cebd033558 p1=differ p2=differ
+oracle LS1 ok=1 src=json finish=stop ct=468 pt=14931 cls=coherent rep=0.0105/0.5265 answer=1400 stated=1400 grade=2 nan=0 n_ids=468 ids_md5=7bcf6af77f35 text_md5=c93a769705f60e63fca4d3d97aa9281a p1=differ p2=differ
+oracle LS2 ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.0225/0.4492 answer=9433 stated=NA grade=1 nan=0 n_ids=1024 ids_md5=53215c0c06d9 text_md5=4de604de431502b8863149edd5657570 p1=differ p2=differ
+oracle LS3 ok=1 src=json finish=stop ct=101 pt=14931 cls=coherent rep=0.0158/0.7281 answer=1399 stated=1399 grade=2 nan=0 n_ids=101 ids_md5=2762239ae0e5 text_md5=7d4a51861e934c67c46e9275d1352eef p1=differ p2=differ
+oracle LS4 ok=1 src=json finish=stop ct=524 pt=14931 cls=coherent rep=0.0097/0.5031 answer=1399 stated=1399 grade=2 nan=0 n_ids=524 ids_md5=bd4e2e25dd15 text_md5=a915b9b1bb9a8ab99494f09ca2facc3a p1=differ p2=differ
+oracle LS5 ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.0066/0.5594 answer=1400 stated=1400 grade=1 nan=0 n_ids=1024 ids_md5=f0f55321ab8b text_md5=d6e301d5c100115d6ba35466fd16249e p1=differ p2=differ
+oracle LS6 ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.0151/0.1147 answer=0 stated=1400 grade=1 nan=0 n_ids=1024 ids_md5=1f79c4a90fad text_md5=4172fe5c70984420d276f25a82f8d52e p1=differ p2=differ
+oracle NS1 ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.02/0.2474 answer=6490 stated=NA grade=1 nan=0 n_ids=1024 ids_md5=921eff661033 text_md5=4de566c11786fdbef0519ce0822ab0e9 p1=differ p2=differ
+oracle NS2 ok=1 src=json finish=stop ct=715 pt=14931 cls=coherent rep=0.0109/0.4659 answer=1400 stated=1400 grade=2 nan=0 n_ids=715 ids_md5=4be6dd256a1d text_md5=2e5f0872ac0802599eae3e5a78cd960b p1=differ p2=differ
+oracle NS3 ok=1 src=json finish=stop ct=620 pt=14931 cls=coherent rep=0.0088/0.505 answer=1400 stated=1400 grade=2 nan=0 n_ids=620 ids_md5=dcdc41408ecd text_md5=7253371bee8ac96e12af7d459e8b1a53 p1=differ p2=differ
+oracle NS4 ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.0172/0.2132 answer=1400 stated=1400 grade=1 nan=0 n_ids=1024 ids_md5=195b7f7a7624 text_md5=6bf74ade12154bfaa5e201afba9f8f41 p1=differ p2=differ
+oracle NS5 ok=1 src=json finish=stop ct=503 pt=14931 cls=coherent rep=0.0197/0.3832 answer=1400 stated=1400 grade=2 nan=0 n_ids=503 ids_md5=d2fc921d97ca text_md5=ab24c7b52330ca43764bc3fead981e10 p1=differ p2=differ
+oracle NS6 ok=1 src=json finish=stop ct=122 pt=14931 cls=coherent rep=0.1826/0.6763 answer=1400 stated=1400 grade=2 nan=0 n_ids=122 ids_md5=db99acdd26ba text_md5=b4ffe11df5f73b3da51d48bd0cdfb723 p1=differ p2=differ
+oracle R1L ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.0349/0.2802 answer=1400 stated=1400 grade=1 nan=0 n_ids=1024 ids_md5=61f90df50394 text_md5=addf531c38d80d91d9aff945d228ce51 p1=differ p2=differ
+oracle R2L ok=1 src=json finish=stop ct=437 pt=14931 cls=coherent rep=0.0093/0.5374 answer=1001 stated=1001 grade=2 nan=0 n_ids=437 ids_md5=b3a54291c547 text_md5=99c082910361f2ba9d513c926dde55a2 p1=differ p2=differ
+oracle R3L ok=1 src=json finish=stop ct=383 pt=14931 cls=coherent rep=0.0106/0.5203 answer=1001 stated=1001 grade=2 nan=0 n_ids=383 ids_md5=8f6f3063f02a text_md5=027917cc6e0afe5ed5bebc12fb936118 p1=differ p2=differ
+oracle R4L ok=1 src=json finish=stop ct=323 pt=14931 cls=coherent rep=0.0098/0.5685 answer=1400 stated=1400 grade=2 nan=0 n_ids=323 ids_md5=85877142b6a9 text_md5=7a0c59371219dffc475a8876bc4f715b p1=differ p2=differ
+oracle R1N ok=1 src=json finish=length ct=1024 pt=14931 cls=coherent rep=0.005/0.5314 answer=94 stated=NA grade=1 nan=0 n_ids=1024 ids_md5=f296167dc931 text_md5=180f26f41a2ec2010bd5c456cf0edec5 p1=differ p2=differ
+oracle R2N ok=1 src=json finish=stop ct=901 pt=14931 cls=coherent rep=0.0172/0.3342 answer=1400 stated=1400 grade=2 nan=0 n_ids=901 ids_md5=5080f3b63242 text_md5=7489b0f923ce7e25228113e77942b66a p1=differ p2=differ
+oracle R3N ok=1 src=json finish=stop ct=390 pt=14931 cls=coherent rep=0.0105/0.5573 answer=1400 stated=1400 grade=2 nan=0 n_ids=390 ids_md5=3b04878e9f1f text_md5=9cda308fc18cc7c8eb9dabf04acccd24 p1=differ p2=differ
+oracle R4N ok=1 src=json finish=stop ct=396 pt=14931 cls=coherent rep=0.0104/0.5153 answer=1001 stated=1001 grade=2 nan=0 n_ids=396 ids_md5=da45f71b1214 text_md5=096992fdd697cd5a97eb51d72d590391 p1=differ p2=differ
+battery_sig P1 nat loads=0 fm3=0 loadbad=0 stored=22 fm2=26 sig=OK
+battery_sig P2 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig L1 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig L2 ld loads=2 fm3=22 loadbad=0 stored=10 fm2=26 sig=OK
+battery_sig L3 ld loads=2 fm3=22 loadbad=0 stored=10 fm2=26 sig=OK
+battery_sig L4 ld loads=2 fm3=22 loadbad=0 stored=10 fm2=26 sig=OK
+battery_sig L5 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig L6 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig L7 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig L8 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig L9 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig L10 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig N1 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig N2 nat loads=0 fm3=0 loadbad=0 stored=18 fm2=26 sig=OK
+battery_sig N3 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig N4 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig N5 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig N6 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig N7 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig N8 nat loads=0 fm3=0 loadbad=0 stored=18 fm2=26 sig=OK
+battery_sig N9 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig N10 nat loads=0 fm3=0 loadbad=0 stored=18 fm2=26 sig=OK
+battery_sig LS1 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig LS2 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig LS3 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig LS4 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig LS5 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig LS6 ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig NS1 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig NS2 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig NS3 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig NS4 nat loads=0 fm3=0 loadbad=0 stored=18 fm2=26 sig=OK
+battery_sig NS5 nat loads=0 fm3=0 loadbad=0 stored=18 fm2=26 sig=OK
+battery_sig NS6 nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig R1L ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig R2L ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig R3L ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig R4L ld loads=2 fm3=22 loadbad=0 stored=8 fm2=26 sig=OK
+battery_sig R1N nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig R2N nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_sig R3N nat loads=0 fm3=0 loadbad=0 stored=18 fm2=26 sig=OK
+battery_sig R4N nat loads=0 fm3=0 loadbad=0 stored=16 fm2=26 sig=OK
+battery_pop nat n=21 parsed=21 degenerate=0 capped=4 known=14 maj=1400 voters=18
+battery_pop ld n=21 parsed=21 degenerate=2 capped=8 known=13 maj=1400 voters=18
+battery_fisher nat=0/17 ld=2/17 p=0.2424 (one-sided: the loaded-side degenerate enrichment; convicts only at p < 0.05)
+battery_iso nat=0/4 ld=0/4 p=1.0 (the R*L vs R*N repeats: a deterministic loaded-content class reads 4/0)
+battery_prior contract=BROKEN-DEGENERATE why=deg_n=0_deg_l=2 parsed_n=10 parsed_l=11 nat_det=NONDET nat_fd=1 ld_det=NONDET ld_fd=1 x_det=NONDET x_fd=1 known_n=9 known_l=8 maj_n=1400 maj_l=1400 deg_n=0 deg_l=2 cap_n=3 cap_l=6 sigbad=0
+r426_repro L4=differ LS2=differ (the r426 banked degenerate texts vs THIS boot: match = the same degenerate trajectory across boots)
+battery_det nat_greedy=NONDET:1 ld_greedy=NONDET:0 cross_greedy=NONDET:0
+oracle_fd nat_greedy idx=1 P1=1tok N1=0.375 N2=0.8125 N3=1.5 N4=0.625 N5=1.25 N6=3.5 N7=0.0 N8=1.0 N9=0.0 N10=1.625 R1N=2.125 R2N=0.375 R3N=0.4375 R4N=0.6875
+oracle_fd ld_greedy idx=0 P2=1tok L1=3.5 L2=1.375 L3=0.25 L4=0.75 L5=3.875 L6=3.9375 L7=3.625 L8=4.375 L9=2.0 L10=2.4375 R1L=2.8125 R2L=1.875 R3L=3.8125 R4L=3.625
+oracle_fd cross_greedy idx=0 P1=1tok N1=0.75 N2=3.375 N3=1.625 N4=4.25 N5=1.9375 N6=2.125 N7=1.125 N8=1.375 N9=3.625 N10=2.75 R1N=3.375 R2N=3.9375 R3N=2.75 R4N=0.875 P2=1tok L1=3.5 L2=1.375 L3=0.25 L4=0.75 L5=3.875 L6=3.9375 L7=3.625 L8=4.375 L9=2.0 L10=2.4375 R1L=2.8125 R2L=1.875 R3L=3.8125 R4L=3.625
+battery_verdict contract=HELD-NONINF why=the_loaded_side_is_not_inferior_to_native_(majority_1400_vs_1400) parsed_n=21 parsed_l=21 fisher_n=17 fisher_l=17 iso_n=4 iso_l=4 deg_n=0 deg_l=2 iso_n_deg=0 iso_l_deg=0 fisher_p=0.2424 iso_p=1.0 r426_l4=differ r426_ls2=differ nat_det=NONDET nat_fd=1 ld_det=NONDET ld_fd=0 x_det=NONDET x_fd=0 known_n=14 known_l=13 maj_n=1400 maj_l=1400 cap_n=4 cap_l=8 sigbad=0
+R429_BAT_RECORD battery_verdict contract=HELD-NONINF why=the_loaded_side_is_not_inferior_to_native_(majority_1400_vs_1400) parsed_n=21 parsed_l=21 fisher_n=17 fisher_l=17 iso_n=4 iso_l=4 deg_n=0 deg_l=2 iso_n_deg=0 iso_l_deg=0 fisher_p=0.2424 iso_p=1.0 r426_l4=differ r426_ls2=differ nat_det=NONDET nat_fd=1 ld_det=NONDET ld_fd=0 x_det=NONDET x_fd=0 known_n=14 known_l=13 maj_n=1400 maj_l=1400 cap_n=4 cap_l=8 sigbad=0
+cellC_record: fm2=714clean+0concurrent/714 fm3=22/22 nullblk2=0 nullblk3=0 fmwrap=3 loads_c=2 churn_cum_c=402566 rt_store=714_rt_load=22_rt_hit=25344_rt_miss=0 _rt_zhit=0 zero_stored=0 rt_lineage=IDENTITY (the seam-fidelity cross-check record)
+mx_census L1 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census L10 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census L2 ok stores=28 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=2 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=52 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census L3 ok stores=28 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=2 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=52 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census L4 ok stores=28 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=2 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=52 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census L5 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census L6 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census L7 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census L8 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census L9 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census LS1 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census LS2 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census LS3 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census LS4 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census LS5 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census LS6 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census P2 ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census R1L ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census R2L ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census R3L ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census R4L ok stores=26 loads=24 hit=24 miss=0 pos=22 posk=22 posm=2 posunk=0 zhit=0 p1n=24 idx_stores=26 idx_loads=22 mam_stores=0 mam_loads=2 zero_store=0 armed=0 rtfail=0 pfx=50 nopfx=0 stray=0 posk_idx=22 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=2 posunk_mam=0
+mx_census N1 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census N10 ok stores=28 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=2 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=28 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census N2 ok stores=28 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=2 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=28 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census N3 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census N4 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census N5 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census N6 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census N7 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census N8 ok stores=28 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=2 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=28 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census N9 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census NS1 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census NS2 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census NS3 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census NS4 ok stores=28 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=2 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=28 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census NS5 ok stores=28 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=2 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=28 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census NS6 ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census P1 ok stores=32 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=6 mam_loads=0 zero_store=0 armed=32 rtfail=0 pfx=32 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census R1N ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census R2N ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census R3N ok stores=28 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=2 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=28 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_census R4N ok stores=26 loads=0 hit=0 miss=0 pos=0 posk=0 posm=0 posunk=0 zhit=0 p1n=0 idx_stores=26 idx_loads=0 mam_stores=0 mam_loads=0 zero_store=0 armed=0 rtfail=0 pfx=26 nopfx=0 stray=0 posk_idx=0 posm_idx=0 posunk_idx=0 posk_mam=0 posm_mam=0 posunk_mam=0
+mx_boot ok wrap_installed=3 wfail=0 deferred=3 notinst=0 wholelog_stores=1888 wholelog_loads=504 rtfail=0 pfx=2398 nopfx=0 stray=0 names=EngineCore:2,Worker_TP0:1198,Worker_TP1:1198 mam_s0=134 mam_s1=0 (the [mxwrap] seat lines per process + the whole-log registry totals + the line forms [pfx = the live prefixed lines read; nopfx = the bare offline form; stray = tagged but unparsed; names = the prefix census per process])
+mx_gate lw=21 lwin0=0 lloads=504 lhit=504 lmiss=0 lposk=462 lposm=42 lposunk=0 lp1n=504 nloads=0 idx_hit=462 idx_zhit=0 mam_hit=42 mam_zhit=0 a_idx=26 a_mam=6 p1_stores=32 p1_armed=32 p1_idx=26 p1_mam=6 p2_loads=24 p2_p1n=24 wrap=3 wfail=0 rtfail=0 missing=0 lposki=462 lposmi=0 lposuki=0 lposkm=0 lposmm=42 lposukm=0 pfx=4018 nopfx=0 stray=0 names=EngineCore:2,Worker_TP0:2008,Worker_TP1:2008 bnames=EngineCore:2,Worker_TP0:1198,Worker_TP1:1198 mam_s0=134 mam_s1=0
+kvtag_census L1 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census L10 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census L2 ok keys=148 tagged=148 untagged=0 lost=0 keycap=0 keyfail=0 ops=20 store=10 lookup=4 retrieve=6 opfail=0 op_tagged=20 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=242 nopfx=0 stray=0
+kvtag_census L3 ok keys=148 tagged=148 untagged=0 lost=0 keycap=0 keyfail=0 ops=20 store=10 lookup=4 retrieve=6 opfail=0 op_tagged=20 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=242 nopfx=0 stray=0
+kvtag_census L4 ok keys=148 tagged=148 untagged=0 lost=0 keycap=0 keyfail=0 ops=20 store=10 lookup=4 retrieve=6 opfail=0 op_tagged=20 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=242 nopfx=0 stray=0
+kvtag_census L5 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census L6 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census L7 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census L8 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census L9 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census LS1 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census LS2 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census LS3 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census LS4 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census LS5 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census LS6 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census P2 ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census R1L ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census R2L ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census R3L ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census R4L ok keys=146 tagged=146 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=8 lookup=4 retrieve=6 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=24 hit_zero=0 cap1=0 cap2=0 cap3=46 cap4=26 capfail=0 wrap=0 seed=0 adapter=0 pfx=238 nopfx=0 stray=0
+kvtag_census N1 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census N10 ok keys=78 tagged=78 untagged=0 lost=0 keycap=0 keyfail=0 ops=20 store=18 lookup=2 retrieve=0 opfail=0 op_tagged=20 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=100 nopfx=0 stray=0
+kvtag_census N2 ok keys=78 tagged=78 untagged=0 lost=0 keycap=0 keyfail=0 ops=20 store=18 lookup=2 retrieve=0 opfail=0 op_tagged=20 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=100 nopfx=0 stray=0
+kvtag_census N3 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census N4 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census N5 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census N6 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census N7 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census N8 ok keys=78 tagged=78 untagged=0 lost=0 keycap=0 keyfail=0 ops=20 store=18 lookup=2 retrieve=0 opfail=0 op_tagged=20 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=100 nopfx=0 stray=0
+kvtag_census N9 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census NS1 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census NS2 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census NS3 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census NS4 ok keys=78 tagged=78 untagged=0 lost=0 keycap=0 keyfail=0 ops=20 store=18 lookup=2 retrieve=0 opfail=0 op_tagged=20 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=100 nopfx=0 stray=0
+kvtag_census NS5 ok keys=78 tagged=78 untagged=0 lost=0 keycap=0 keyfail=0 ops=20 store=18 lookup=2 retrieve=0 opfail=0 op_tagged=20 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=100 nopfx=0 stray=0
+kvtag_census NS6 ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census P1 ok keys=82 tagged=82 untagged=0 lost=0 keycap=0 keyfail=0 ops=24 store=22 lookup=2 retrieve=0 opfail=0 op_tagged=24 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=32 cap2=58 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=198 nopfx=0 stray=0
+kvtag_census R1N ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census R2N ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_census R3N ok keys=78 tagged=78 untagged=0 lost=0 keycap=0 keyfail=0 ops=20 store=18 lookup=2 retrieve=0 opfail=0 op_tagged=20 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=100 nopfx=0 stray=0
+kvtag_census R4N ok keys=76 tagged=76 untagged=0 lost=0 keycap=0 keyfail=0 ops=18 store=16 lookup=2 retrieve=0 opfail=0 op_tagged=18 op_bad=0 hits=2 hit_sum=0 hit_zero=2 cap1=0 cap2=0 cap3=0 cap4=0 capfail=0 wrap=0 seed=0 adapter=0 pfx=96 nopfx=0 stray=0
+kvtag_boot ok wrap=3 wrap_full=3 wrap_fail=0 wrap_deferred=3 seed=2 seed_seats=2 seed_fail=0 seed_deferred=1 adapter=3 role_worker=2 role_sched=1 sig_none=0 compose_err=0 nsigs=1 sigs=v1,kv-fp8_e4m3,dt-bfloat16,attn-L11G1Tuint8,idx-L11Tfloat8_e4m3fn,mam-Dbfloat16+float16MalignP589824x1152 true=2 true_sig_none=0 true_rows_bad=0 true_dt_bad=0 true_engines=3 keys=6782 tagged=6782 untagged=0 lost=0 ops=1278 pfx=9815 nopfx=1 stray=0 names=EngineCore:4,Worker_TP0:4906,Worker_TP1:4905 (the r429 registry's boot lines [kvwrap / kvseedwrap] + the patched adapter's [kvtag] role / [kvtag-true] inventory + the whole-log key / op counts over the serve log [pfx = the live prefixed lines read; nopfx = the bare offline form; stray = tagged but unparsed; names = the prefix census per process; nsigs / sigs = the DISTINCT real signatures over the role + inventory lines -- ONE in a healthy engine])
+kvtag_gate keys=6782 tagged=6782 untagged=0 lost=0 keycap=0 keyfail=0 ops=1278 store=970 lookup=182 retrieve=126 opfail=0 op_tagged=1278 op_bad=0 op_kn=3391 op_ret=13824 hits=140 hit_sum=504 hit_zero=98 hitfail=0 cap1=32 cap2=58 cap3=966 cap4=546 capfail=0 judged=1 rt=1 miss3=0 wrap=3 wrap_full=3 wrap_fail=0 seed=2 seed_seats=2 seed_fail=0 adapter=3 role_worker=2 role_sched=1 sig_none=0 compose_err=0 nsigs=1 sigs=v1,kv-fp8_e4m3,dt-bfloat16,attn-L11G1Tuint8,idx-L11Tfloat8_e4m3fn,mam-Dbfloat16+float16MalignP589824x1152 true=2 true_sig_none=0 true_rows_bad=0 true_dt_bad=0 true_engines=3 missing=0 pfx=16967 nopfx=1 stray=0 names=EngineCore:4,Worker_TP0:8482,Worker_TP1:8481 bnames=EngineCore:4,Worker_TP0:4906,Worker_TP1:4905
+oom_lines=0
+kernel_fault_lines=0
