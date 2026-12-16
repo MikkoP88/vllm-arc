@@ -1,0 +1,436 @@
+(Worker_TP1 pid=1076) [kvkey] n=3150 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3150 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3151 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3151 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3152 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3152 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3153 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3153 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3154 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3154 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3155 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3155 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3156 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3156 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3157 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3157 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3158 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3158 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3159 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3159 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3160 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3160 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3161 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6647510624861312356 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3161 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6647510624861312356 pid=970
+(Worker_TP1 pid=1076) [kvhit] eng=vllm-instance n=12 hit=12 tag=12 pin=1 pid=1076
+(Worker_TP0 pid=970) [kvhit] eng=vllm-instance n=12 hit=12 tag=12 pin=1 pid=970
+(Worker_TP1 pid=1076) [kvop] op=lookup eng=vllm-instance tier=attn cfg=1 keys=12 tag=12 walk=a kn=3162 kt=3162 ku=0 kl=0 ret=13824 pid=1076
+(Worker_TP0 pid=970) [kvop] op=lookup eng=vllm-instance tier=attn cfg=1 keys=12 tag=12 walk=a kn=3162 kt=3162 ku=0 kl=0 ret=13824 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3162 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3162 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3163 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3163 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3164 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3164 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3165 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3165 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3166 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3166 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3167 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3167 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3168 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3168 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3169 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3169 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3170 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3170 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3171 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3171 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3172 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3172 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3173 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6647510624861312356 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3173 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6647510624861312356 pid=970
+(Worker_TP1 pid=1076) [kvop] op=lookup eng=mamba tier=mam cfg=1 keys=12 tag=12 walk=m kn=3174 kt=3174 ku=0 kl=0 ret=12672 pid=1076
+(Worker_TP0 pid=970) [kvop] op=lookup eng=mamba tier=mam cfg=1 keys=12 tag=12 walk=m kn=3174 kt=3174 ku=0 kl=0 ret=12672 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3174 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3175 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3176 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3177 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3178 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3174 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3179 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3175 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3180 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3181 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3176 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3182 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3177 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3183 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3178 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3184 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3179 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3180 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3181 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3182 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3183 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3184 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=300 h=-5366019293884913898 dg=67c62884c4237e6b5b3380d50b8584dc bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=300 h=-5366019293884913898 dg=bae4abb8816acac3fdf8531a53ad5a48 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=301 h=3665830355770625599 dg=180778488e70f4025f1f95ac58441caa bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=301 h=3665830355770625599 dg=08c2cdfbbd3a4de06a6db5cb13519a8c bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=302 h=-9147548258672090050 dg=7724a3fe303f688eae545a6275717a90 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=302 h=-9147548258672090050 dg=47485fbc9f1f92e81ecb55b6033c4d59 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=303 h=470144558739466562 dg=98460cd5f5f6d905c231c16a18c6d19d bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=303 h=470144558739466562 dg=f94ffde419cf1090c0356e4b79343d58 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=304 h=3775238827630523117 dg=94d93b78a243a3cdf28e5c875b5f2904 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=304 h=3775238827630523117 dg=f661c4a784adb3ada09916e4051f3c35 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=305 h=-4008112712178045171 dg=b8d8c1503ea93e141e1ffe0286f0e520 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=305 h=-4008112712178045171 dg=fcad142430113723e24473dbc040c888 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=306 h=766503401075609759 dg=95668abfde84537cb20eb37dca66d4a9 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=306 h=766503401075609759 dg=6f90093f887ecc3e358be36fae29d29e bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=307 h=-237521454308809233 dg=2d5cae80e83e2ae61c93b2f2733b3015 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=307 h=-237521454308809233 dg=daf9afa1029069f1c9bb4af0ae92945a bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=308 h=-6887909044114008779 dg=c3f6f190e547ee623216b464ba539495 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=308 h=-6887909044114008779 dg=20cb10487efb5636c0d8ccfc3441f125 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=309 h=-5232647318208601409 dg=5b94418cd31b6f13917ba2580c28f7e8 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=309 h=-5232647318208601409 dg=bd079e564ce607b1fb77e966aa4ee6b7 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=vllm-instance i=310 h=7141775150881251012 dg=fcb7e65db484d093f037721ff0c2b6c5 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=vllm-instance i=310 h=7141775150881251012 dg=48e2b02f7088af1f9d4e7ec887515088 bytes=3446784 tag=1 judged=1 rt=1 c1=rt:1152/1152:p1152:z0 pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=228-228of540 fails=[]
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=228-228of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=143 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=7 smax=7 blk=228-228 src0=7 srcblk=24 src=7.24x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [r424rt] load li=143 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=7 smax=7 blk=228-228 src0=7 srcblk=24 src=7.24x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=197-197of540 fails=[]
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=197-197of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=144 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=8 smax=8 blk=197-197 src0=8 srcblk=40 src=8.40x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [r424rt] load li=144 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=8 smax=8 blk=197-197 src0=8 srcblk=40 src=8.40x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=195-195of540 fails=[]
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=195-195of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=145 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=9 smax=9 blk=195-195 src0=9 srcblk=41 src=9.41x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [r424rt] load li=145 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=9 smax=9 blk=195-195 src0=9 srcblk=41 src=9.41x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=309-309of540 fails=[]
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=309-309of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=146 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=10 smax=10 blk=309-309 src0=10 srcblk=42 src=10.42x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [r424rt] load li=146 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=10 smax=10 blk=309-309 src0=10 srcblk=42 src=10.42x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=202-202of540 fails=[]
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=202-202of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=147 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=11 smax=11 blk=202-202 src0=11 srcblk=43 src=11.43x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [r424rt] load li=147 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=11 smax=11 blk=202-202 src0=11 srcblk=43 src=11.43x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=191-191of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=148 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=12 smax=12 blk=191-191 src0=12 srcblk=44 src=12.44x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=191-191of540 fails=[]
+(Worker_TP0 pid=970) [r424rt] load li=148 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=12 smax=12 blk=191-191 src0=12 srcblk=44 src=12.44x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=143-143of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=149 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=13 smax=13 blk=143-143 src0=13 srcblk=45 src=13.45x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=143-143of540 fails=[]
+(Worker_TP0 pid=970) [r424rt] load li=149 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=13 smax=13 blk=143-143 src0=13 srcblk=45 src=13.45x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=257-257of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=150 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=14 smax=14 blk=257-257 src0=14 srcblk=46 src=14.46x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=257-257of540 fails=[]
+(Worker_TP0 pid=970) [r424rt] load li=150 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=14 smax=14 blk=257-257 src0=14 srcblk=46 src=14.46x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=253-253of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=151 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=15 smax=15 blk=253-253 src0=15 srcblk=53 src=15.53x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=253-253of540 fails=[]
+(Worker_TP0 pid=970) [r424rt] load li=151 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=15 smax=15 blk=253-253 src0=15 srcblk=53 src=15.53x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=214-214of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=152 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=16 smax=16 blk=214-214 src0=16 srcblk=54 src=16.54x1152 dev=cpu pid=1076
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=214-214of540 fails=[]
+(Worker_TP0 pid=970) [r424rt] load li=152 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=16 smax=16 blk=214-214 src0=16 srcblk=54 src=16.54x1152 dev=cpu pid=970
+(Worker_TP1 pid=1076) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=192-192of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] load li=153 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=17 smax=17 blk=192-192 src0=17 srcblk=55 src=17.55x1152 dev=cpu pid=1076
+(Worker_TP1 pid=1076) [32;20m[2026-12-16 02:31:11,966] LMCache INFO:[0m [req_id=cmpl-9a9bdd0eb1298113-0-a831b41f] Retrieved 12672 out of 12672 required tokens (from 12672 total tokens). size: 0.0353 gb, cost 843.7961 ms, throughput: 0.0418 GB/s; [3m(cache_engine.py:989:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1076) [kvop] op=retrieve eng=vllm-instance tier=attn cfg=1 keys=11 tag=11 walk=- kn=3185 kt=3185 ku=0 kl=0 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3185 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3186 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3187 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3188 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3189 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3190 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3191 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3192 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3193 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3194 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3195 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=311 h=-5366019293884913898 dg=fb19a248882c1cbb62bcc59ba0f6f36e bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=312 h=3665830355770625599 dg=2680c91548c6df1abeffd3a55566b7c8 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=313 h=-9147548258672090050 dg=c77f96f758a0b575c5a991ef95c04a0b bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=314 h=470144558739466562 dg=f65c40f7f53c0fae3c57905fce47a6c9 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=315 h=3775238827630523117 dg=24a871fc6c092e61b83bdc783c3f840e bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=316 h=-4008112712178045171 dg=571e05206113e2c24f2942f296e4db51 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP0 pid=970) [fm3] H2D layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=0/0 nz=1 blk=192-192of540 fails=[]
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=317 h=766503401075609759 dg=16544d8d37f78a7f750a23fa230c6445 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=318 h=-237521454308809233 dg=a76f44ac0a23faba71e4390af2b629eb bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=319 h=-6887909044114008779 dg=5414693746c8be13a511c945ddd0c4be bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=320 h=-5232647318208601409 dg=c6dc4c834af970186dda8e59a2bbe353 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [cap3] eng=qsa_idx i=321 h=7141775150881251012 dg=9e14d1a4658023d18e989b3084a24990 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=143 start=0 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=7 src_start=0 nstarts=1 pid=1076
+(Worker_TP1 pid=1076) [cap4] tier=idx start=0 blocks=[228] dg=fb19a248882c1cbb62bcc59ba0f6f36e eq=11/11 arm=0 pid=1076
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=144 start=1152 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=8 src_start=1152 nstarts=1 pid=1076
+(Worker_TP1 pid=1076) [cap4] tier=idx start=1152 blocks=[197] dg=2680c91548c6df1abeffd3a55566b7c8 eq=11/11 arm=0 pid=1076
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=145 start=2304 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=9 src_start=2304 nstarts=1 pid=1076
+(Worker_TP1 pid=1076) [cap4] tier=idx start=2304 blocks=[195] dg=c77f96f758a0b575c5a991ef95c04a0b eq=11/11 arm=0 pid=1076
+(Worker_TP0 pid=970) [r424rt] load li=153 rows=1152 hit=1152 miss=0 mzero=0 muniq=0 off_miss=0 zhit=0 p1n=1152 srcn=1 sbhit=0 smin=17 smax=17 blk=192-192 src0=17 srcblk=55 src=17.55x1152 dev=cpu pid=970
+(Worker_TP0 pid=970) [32;20m[2026-12-16 02:31:11,998] LMCache INFO:[0m [req_id=cmpl-9a9bdd0eb1298113-0-a831b41f] Retrieved 12672 out of 12672 required tokens (from 12672 total tokens). size: 0.0353 gb, cost 875.3755 ms, throughput: 0.0403 GB/s; [3m(cache_engine.py:989:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=970) [kvop] op=retrieve eng=vllm-instance tier=attn cfg=1 keys=11 tag=11 walk=- kn=3185 kt=3185 ku=0 kl=0 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3185 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3186 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3187 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3188 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3189 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3190 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3191 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3192 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3193 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3194 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3195 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=970
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=146 start=3456 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=10 src_start=3456 nstarts=1 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=311 h=-5366019293884913898 dg=fb19a248882c1cbb62bcc59ba0f6f36e bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=idx start=3456 blocks=[309] dg=f65c40f7f53c0fae3c57905fce47a6c9 eq=11/11 arm=0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=312 h=3665830355770625599 dg=2680c91548c6df1abeffd3a55566b7c8 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=147 start=4608 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=11 src_start=4608 nstarts=1 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=313 h=-9147548258672090050 dg=c77f96f758a0b575c5a991ef95c04a0b bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=idx start=4608 blocks=[202] dg=24a871fc6c092e61b83bdc783c3f840e eq=11/11 arm=0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=314 h=470144558739466562 dg=f65c40f7f53c0fae3c57905fce47a6c9 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=315 h=3775238827630523117 dg=24a871fc6c092e61b83bdc783c3f840e bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=148 start=5760 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=12 src_start=5760 nstarts=1 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=316 h=-4008112712178045171 dg=571e05206113e2c24f2942f296e4db51 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=idx start=5760 blocks=[191] dg=571e05206113e2c24f2942f296e4db51 eq=11/11 arm=0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=317 h=766503401075609759 dg=16544d8d37f78a7f750a23fa230c6445 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=149 start=6912 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=13 src_start=6912 nstarts=1 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=318 h=-237521454308809233 dg=a76f44ac0a23faba71e4390af2b629eb bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=idx start=6912 blocks=[143] dg=16544d8d37f78a7f750a23fa230c6445 eq=11/11 arm=0 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=319 h=-6887909044114008779 dg=5414693746c8be13a511c945ddd0c4be bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=320 h=-5232647318208601409 dg=c6dc4c834af970186dda8e59a2bbe353 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=150 start=8064 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=14 src_start=8064 nstarts=1 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=qsa_idx i=321 h=7141775150881251012 dg=9e14d1a4658023d18e989b3084a24990 bytes=405504 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=idx start=8064 blocks=[257] dg=a76f44ac0a23faba71e4390af2b629eb eq=11/11 arm=0 pid=1076
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=151 start=9216 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=15 src_start=9216 nstarts=1 pid=1076
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=143 start=0 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=7 src_start=0 nstarts=1 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=idx start=9216 blocks=[253] dg=5414693746c8be13a511c945ddd0c4be eq=11/11 arm=0 pid=1076
+(Worker_TP0 pid=970) [cap4] tier=idx start=0 blocks=[228] dg=fb19a248882c1cbb62bcc59ba0f6f36e eq=11/11 arm=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=152 start=10368 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=16 src_start=10368 nstarts=1 pid=1076
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=144 start=1152 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=8 src_start=1152 nstarts=1 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=idx start=10368 blocks=[214] dg=c6dc4c834af970186dda8e59a2bbe353 eq=11/11 arm=0 pid=1076
+(Worker_TP0 pid=970) [cap4] tier=idx start=1152 blocks=[197] dg=2680c91548c6df1abeffd3a55566b7c8 eq=11/11 arm=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] load tier=idx li=153 start=11520 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=17 src_start=11520 nstarts=1 pid=1076
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=145 start=2304 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=9 src_start=2304 nstarts=1 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=idx start=11520 blocks=[192] dg=9e14d1a4658023d18e989b3084a24990 eq=11/11 arm=0 pid=1076
+(Worker_TP1 pid=1076) [32;20m[2026-12-16 02:31:12,029] LMCache INFO:[0m [req_id=cmpl-9a9bdd0eb1298113-0-a831b41f] Retrieved 12672 out of 12672 required tokens (from 12672 total tokens). size: 0.0042 gb, cost 63.1524 ms, throughput: 0.0658 GB/s; [3m(cache_engine.py:989:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1076) [kvop] op=retrieve eng=qsa_idx tier=idx cfg=1 keys=11 tag=11 walk=- kn=3196 kt=3196 ku=0 kl=0 pid=1076
+(Worker_TP1 pid=1076) [32;20m[2026-12-16 02:31:12,030] LMCache INFO:[0m LMCache load event: req=cmpl-9a9bdd0eb1298113-0-a831b41f attn=12672 idx=12672 extras=0 tokens [3m(vllm_v1_adapter.py:4141:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP1 pid=1076) [kvkey] n=3196 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=1076
+(Worker_TP0 pid=970) [cap4] tier=idx start=2304 blocks=[195] dg=c77f96f758a0b575c5a991ef95c04a0b eq=11/11 arm=0 pid=970
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=146 start=3456 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=10 src_start=3456 nstarts=1 pid=970
+(Worker_TP0 pid=970) [cap4] tier=idx start=3456 blocks=[309] dg=f65c40f7f53c0fae3c57905fce47a6c9 eq=11/11 arm=0 pid=970
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=147 start=4608 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=11 src_start=4608 nstarts=1 pid=970
+(Worker_TP0 pid=970) [cap4] tier=idx start=4608 blocks=[202] dg=24a871fc6c092e61b83bdc783c3f840e eq=11/11 arm=0 pid=970
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=148 start=5760 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=12 src_start=5760 nstarts=1 pid=970
+(Worker_TP0 pid=970) [cap4] tier=idx start=5760 blocks=[191] dg=571e05206113e2c24f2942f296e4db51 eq=11/11 arm=0 pid=970
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=149 start=6912 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=13 src_start=6912 nstarts=1 pid=970
+(Worker_TP0 pid=970) [cap4] tier=idx start=6912 blocks=[143] dg=16544d8d37f78a7f750a23fa230c6445 eq=11/11 arm=0 pid=970
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=150 start=8064 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=14 src_start=8064 nstarts=1 pid=970
+(Worker_TP0 pid=970) [cap4] tier=idx start=8064 blocks=[257] dg=a76f44ac0a23faba71e4390af2b629eb eq=11/11 arm=0 pid=970
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=151 start=9216 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=15 src_start=9216 nstarts=1 pid=970
+(Worker_TP0 pid=970) [cap4] tier=idx start=9216 blocks=[253] dg=5414693746c8be13a511c945ddd0c4be eq=11/11 arm=0 pid=970
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=152 start=10368 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=16 src_start=10368 nstarts=1 pid=970
+(Worker_TP0 pid=970) [cap4] tier=idx start=10368 blocks=[214] dg=c6dc4c834af970186dda8e59a2bbe353 eq=11/11 arm=0 pid=970
+(Worker_TP0 pid=970) [r427mx] load tier=idx li=153 start=11520 bytes=405504 hit=1 miss=0 zero=0 zhit=0 pos=1 p1n=1 src_si=17 src_start=11520 nstarts=1 pid=970
+(Worker_TP0 pid=970) [cap4] tier=idx start=11520 blocks=[192] dg=9e14d1a4658023d18e989b3084a24990 eq=11/11 arm=0 pid=970
+(Worker_TP0 pid=970) [32;20m[2026-12-16 02:31:12,068] LMCache INFO:[0m [req_id=cmpl-9a9bdd0eb1298113-0-a831b41f] Retrieved 12672 out of 12672 required tokens (from 12672 total tokens). size: 0.0042 gb, cost 70.1071 ms, throughput: 0.0593 GB/s; [3m(cache_engine.py:989:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=970) [kvop] op=retrieve eng=qsa_idx tier=idx cfg=1 keys=11 tag=11 walk=- kn=3196 kt=3196 ku=0 kl=0 pid=970
+(Worker_TP0 pid=970) [32;20m[2026-12-16 02:31:12,069] LMCache INFO:[0m LMCache load event: req=cmpl-9a9bdd0eb1298113-0-a831b41f attn=12672 idx=12672 extras=0 tokens [3m(vllm_v1_adapter.py:4141:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=970) [kvkey] n=3196 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=970
+(Worker_TP1 pid=1076) [cap3] eng=mamba i=322 h=7141775150881251012 dg=90fd9031cd1b75147e34c2bd6ecd4bc6 bytes=17399808 tag=1 judged=1 rt=1 c1=mx:1 pid=1076
+(Worker_TP0 pid=970) [cap3] eng=mamba i=322 h=7141775150881251012 dg=fe1bc7a75f486bf0da3fbb87deedf4b6 bytes=17399808 tag=1 judged=1 rt=1 c1=mx:1 pid=970
+(Worker_TP1 pid=1076) [r427mx] load tier=mam li=13 start=11520 bytes=17399808 hit=1 miss=0 zero=0 zhit=0 pos=0 p1n=1 src_si=2 src_start=0 nstarts=1 pid=1076
+(Worker_TP0 pid=970) [r427mx] load tier=mam li=13 start=11520 bytes=17399808 hit=1 miss=0 zero=0 zhit=0 pos=0 p1n=1 src_si=2 src_start=0 nstarts=1 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=mam hold tokens=12672 nobj=1 dg=90fd9031cd1b75147e34c2bd6ecd4bc6 odg=90fd9031cd1b75147e34c2bd6ecd4bc6 hold=1 pid=1076
+(Worker_TP1 pid=1076) [32;20m[2026-12-16 02:31:12,218] LMCache INFO:[0m [req_id=cmpl-9a9bdd0eb1298113-0-a831b41f] Retrieved 1152 out of 1152 required tokens (from 12672 total tokens). size: 0.0162 gb, cost 187.5010 ms, throughput: 0.0864 GB/s; [3m(cache_engine.py:989:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1076) [kvop] op=retrieve eng=mamba tier=mam cfg=1 keys=1 tag=1 walk=- kn=3197 kt=3197 ku=0 kl=0 pid=1076
+(Worker_TP0 pid=970) [cap4] tier=mam hold tokens=12672 nobj=1 dg=fe1bc7a75f486bf0da3fbb87deedf4b6 odg=fe1bc7a75f486bf0da3fbb87deedf4b6 hold=1 pid=970
+(Worker_TP0 pid=970) [32;20m[2026-12-16 02:31:12,256] LMCache INFO:[0m [req_id=cmpl-9a9bdd0eb1298113-0-a831b41f] Retrieved 1152 out of 1152 required tokens (from 12672 total tokens). size: 0.0162 gb, cost 187.2009 ms, throughput: 0.0866 GB/s; [3m(cache_engine.py:989:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=970) [kvop] op=retrieve eng=mamba tier=mam cfg=1 keys=1 tag=1 walk=- kn=3197 kt=3197 ku=0 kl=0 pid=970
+(Worker_TP1 pid=1076) [cap4] tier=mam write req=cmpl-9a9bdd0eb1298113-0-a831b41f B=12672 idx=10 bytes=17399808 dg=90fd9031cd1b75147e34c2bd6ecd4bc6 eqp=61/61 eq3=1 eqh=1 pid=1076
+(Worker_TP0 pid=970) [cap4] tier=mam write req=cmpl-9a9bdd0eb1298113-0-a831b41f B=12672 idx=10 bytes=17399808 dg=fe1bc7a75f486bf0da3fbb87deedf4b6 eqp=61/61 eq3=1 eqh=1 pid=970
+(APIServer pid=13) INFO 12-16 02:31:12 [loggers.py:315] Engine 000: Avg prompt throughput: 0.7 tokens/s, Avg generation throughput: 0.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 8.2%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 16.6%
+(APIServer pid=13) INFO 12-16 02:31:12 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.00, Accepted throughput: 0.40 tokens/s, Drafted throughput: 1.20 tokens/s, Accepted: 4 tokens, Drafted: 12 tokens, Per-position acceptance rate: 0.500, 0.250, 0.250, Avg Draft acceptance rate: 33.3%
+(Worker_TP1 pid=1076) [kvkey] n=3197 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3197 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3198 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3198 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3199 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3199 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3200 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3200 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3201 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3201 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3202 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3202 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3203 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3203 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3204 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3204 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3205 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3205 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3206 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3206 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3207 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3207 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3208 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6647510624861312356 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3208 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6647510624861312356 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=871 start=0 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=871 start=0 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=872 start=1152 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=872 start=1152 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=873 start=2304 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=873 start=2304 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=874 start=3456 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=874 start=3456 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=875 start=4608 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=875 start=4608 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=876 start=5760 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=876 start=5760 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=877 start=6912 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=877 start=6912 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=878 start=8064 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=878 start=8064 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=879 start=9216 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=879 start=9216 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=880 start=10368 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=880 start=10368 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=881 start=11520 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=881 start=11520 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=882 start=12672 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=882 start=12672 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP1 pid=1076) [32;20m[2026-12-16 02:31:16,128] LMCache INFO:[0m [req_id=unspecified] Stored 13824 out of total 13824 tokens. size: 0.0045 GB, cost 158.4186 ms, throughput: 0.0286 GB/s; offload_time: 158.1987 ms, put_time: 0.1801 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1076) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=12 tag=12 walk=- kn=3209 kt=3209 ku=0 kl=0 pid=1076
+(Worker_TP0 pid=970) [32;20m[2026-12-16 02:31:16,129] LMCache INFO:[0m [req_id=unspecified] Stored 13824 out of total 13824 tokens. size: 0.0045 GB, cost 158.5906 ms, throughput: 0.0286 GB/s; offload_time: 158.3548 ms, put_time: 0.1886 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=970) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=12 tag=12 walk=- kn=3209 kt=3209 ku=0 kl=0 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3209 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3210 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3209 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5366019293884913898 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3211 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=1076
+(Worker_TP1 pid=1076) [kvkey] n=3212 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3210 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3665830355770625599 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3213 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3211 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-9147548258672090050 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3214 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3212 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=470144558739466562 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3215 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3213 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=3775238827630523117 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3216 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3214 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-4008112712178045171 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3217 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3215 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=766503401075609759 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3218 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3216 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-237521454308809233 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3219 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3217 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6887909044114008779 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3220 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6647510624861312356 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3218 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-5232647318208601409 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3219 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=7141775150881251012 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3220 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=-6647510624861312356 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=228-228of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=228-228of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=871 rows=1152 blk=228-228 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=871 rows=1152 blk=228-228 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=197-197of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=197-197of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=872 rows=1152 blk=197-197 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=872 rows=1152 blk=197-197 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=195-195of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=195-195of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=873 rows=1152 blk=195-195 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=873 rows=1152 blk=195-195 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=309-309of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=309-309of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=874 rows=1152 blk=309-309 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=874 rows=1152 blk=309-309 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=202-202of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=202-202of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=875 rows=1152 blk=202-202 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=875 rows=1152 blk=202-202 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=191-191of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=191-191of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=876 rows=1152 blk=191-191 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=876 rows=1152 blk=191-191 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=143-143of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=143-143of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=877 rows=1152 blk=143-143 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=877 rows=1152 blk=143-143 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=257-257of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=257-257of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=878 rows=1152 blk=257-257 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=878 rows=1152 blk=257-257 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=253-253of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=253-253of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=879 rows=1152 blk=253-253 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=879 rows=1152 blk=253-253 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=214-214of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=214-214of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=880 rows=1152 blk=214-214 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=880 rows=1152 blk=214-214 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=192-192of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=881 rows=1152 blk=192-192 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=192-192of540 fails=[]
+(Worker_TP0 pid=970) [r424rt] store si=881 rows=1152 blk=192-192 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=241-241of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=882 rows=1152 blk=241-241 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=241-241of540 fails=[]
+(Worker_TP1 pid=1076) [32;20m[2026-12-16 02:31:16,770] LMCache INFO:[0m [req_id=unspecified] Stored 13824 out of total 13824 tokens. size: 0.0385 GB, cost 641.1739 ms, throughput: 0.0601 GB/s; offload_time: 640.9435 ms, put_time: 0.1981 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1076) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=12 tag=12 walk=- kn=3221 kt=3221 ku=0 kl=0 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=882 rows=1152 blk=241-241 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP0 pid=970) [32;20m[2026-12-16 02:31:16,784] LMCache INFO:[0m [req_id=unspecified] Stored 13824 out of total 13824 tokens. size: 0.0385 GB, cost 654.7504 ms, throughput: 0.0588 GB/s; offload_time: 654.5216 ms, put_time: 0.1928 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=970) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=12 tag=12 walk=- kn=3221 kt=3221 ku=0 kl=0 pid=970
+(Worker_TP0 pid=970) [kvkey] n=3221 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=6979112873396058093 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3221 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=6979112873396058093 pid=1076
+(Worker_TP0 pid=970) [r427mx] store tier=idx si=883 start=13824 bytes=405504 zero=0 p1=0 pid=970
+(Worker_TP0 pid=970) [32;20m[2026-12-16 02:31:19,261] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 3.1474 ms, throughput: 0.1200 GB/s; offload_time: 3.0683 ms, put_time: 0.0430 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1076) [r427mx] store tier=idx si=883 start=13824 bytes=405504 zero=0 p1=0 pid=1076
+(Worker_TP0 pid=970) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=1 tag=1 walk=- kn=3222 kt=3222 ku=0 kl=0 pid=970
+(Worker_TP1 pid=1076) [32;20m[2026-12-16 02:31:19,261] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0004 GB, cost 3.3942 ms, throughput: 0.1113 GB/s; offload_time: 3.3201 ms, put_time: 0.0391 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1076) [kvop] op=store eng=qsa_idx tier=idx cfg=1 keys=1 tag=1 walk=- kn=3222 kt=3222 ku=0 kl=0 pid=1076
+(Worker_TP0 pid=970) [kvkey] n=3222 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=6979112873396058093 pid=970
+(Worker_TP1 pid=1076) [kvkey] n=3222 cfg=1 tag=1 lost=0 sig8=81c8626c dt=torch.uint8 h=6979112873396058093 pid=1076
+(Worker_TP1 pid=1076) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=242-242of540 fails=[]
+(Worker_TP0 pid=970) [fm2] D2H layers=11/11 views=11/11 n=1152 form=ptrs readback=reg=11/11 slice=11/11 frozen=11/11 nz=1 blk=242-242of540 fails=[]
+(Worker_TP1 pid=1076) [r424rt] store si=883 rows=1152 blk=242-242 zero=0 p1=0 dev=xpu:1 pid=1076
+(Worker_TP0 pid=970) [r424rt] store si=883 rows=1152 blk=242-242 zero=0 p1=0 dev=xpu:0 pid=970
+(Worker_TP1 pid=1076) [32;20m[2026-12-16 02:31:19,441] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0032 GB, cost 179.4002 ms, throughput: 0.0179 GB/s; offload_time: 179.3265 ms, put_time: 0.0438 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP1 pid=1076) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=1 tag=1 walk=- kn=3223 kt=3223 ku=0 kl=0 pid=1076
+(Worker_TP0 pid=970) [32;20m[2026-12-16 02:31:19,441] LMCache INFO:[0m [req_id=unspecified] Stored 1152 out of total 1152 tokens. size: 0.0032 GB, cost 180.3365 ms, throughput: 0.0178 GB/s; offload_time: 180.2635 ms, put_time: 0.0437 ms [3m(cache_engine.py:592:lmcache.v1.cache_engine)[0m
+(Worker_TP0 pid=970) [kvop] op=store eng=vllm-instance tier=attn cfg=1 keys=1 tag=1 walk=- kn=3223 kt=3223 ku=0 kl=0 pid=970
+(Worker_TP0 pid=970) INFO 12-16 02:31:19 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=37632 p50=0.48ms p90=0.65ms max=1.94ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP1 pid=1076) INFO 12-16 02:31:19 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=37632 p50=0.49ms p90=0.63ms max=1.48ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(APIServer pid=13) INFO 12-16 02:31:22 [loggers.py:315] Engine 000: Avg prompt throughput: 225.9 tokens/s, Avg generation throughput: 11.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 7.2%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 16.6%
+(APIServer pid=13) INFO 12-16 02:31:22 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.51, Accepted throughput: 6.80 tokens/s, Drafted throughput: 13.50 tokens/s, Accepted: 68 tokens, Drafted: 135 tokens, Per-position acceptance rate: 0.889, 0.489, 0.133, Avg Draft acceptance rate: 50.4%
+(Worker_TP1 pid=1076) INFO 12-16 02:31:26 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=37888 p50=0.49ms p90=0.59ms max=1.48ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP0 pid=970) INFO 12-16 02:31:26 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=37888 p50=0.49ms p90=0.65ms max=1.94ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP1 pid=1076) WARNING 12-16 02:31:29 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=7200 mods=1 fast=141 fallback=296 over=188 host=110.2 ms/step rows/step=64 failed=''
+(Worker_TP0 pid=970) WARNING 12-16 02:31:29 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=7200 mods=1 fast=141 fallback=296 over=188 host=110.7 ms/step rows/step=64 failed=''
+(APIServer pid=13) INFO 12-16 02:31:32 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 7.2%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 16.6%
+(APIServer pid=13) INFO 12-16 02:31:32 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.60, Accepted throughput: 12.50 tokens/s, Drafted throughput: 23.40 tokens/s, Accepted: 125 tokens, Drafted: 234 tokens, Per-position acceptance rate: 0.885, 0.487, 0.231, Avg Draft acceptance rate: 53.4%
+(Worker_TP1 pid=1076) INFO 12-16 02:31:32 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=38144 p50=0.49ms p90=0.55ms max=0.73ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP0 pid=970) INFO 12-16 02:31:32 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=38144 p50=0.49ms p90=0.63ms max=0.70ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP0 pid=970) INFO 12-16 02:31:39 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=38400 p50=0.49ms p90=0.63ms max=0.92ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP1 pid=1076) INFO 12-16 02:31:39 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=38400 p50=0.49ms p90=0.63ms max=0.80ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(APIServer pid=13) INFO 12-16 02:31:42 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 7.2%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 16.6%
+(APIServer pid=13) INFO 12-16 02:31:42 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.53, Accepted throughput: 11.90 tokens/s, Drafted throughput: 23.40 tokens/s, Accepted: 119 tokens, Drafted: 234 tokens, Per-position acceptance rate: 0.897, 0.487, 0.141, Avg Draft acceptance rate: 50.9%
+(Worker_TP1 pid=1076) INFO 12-16 02:31:46 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=38656 p50=0.49ms p90=0.63ms max=0.80ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP0 pid=970) INFO 12-16 02:31:46 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=38656 p50=0.49ms p90=0.63ms max=0.92ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(APIServer pid=13) INFO 12-16 02:31:52 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 7.2%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 16.6%
+(APIServer pid=13) INFO 12-16 02:31:52 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.67, Accepted throughput: 13.00 tokens/s, Drafted throughput: 23.40 tokens/s, Accepted: 130 tokens, Drafted: 234 tokens, Per-position acceptance rate: 0.910, 0.564, 0.192, Avg Draft acceptance rate: 55.6%
+(Worker_TP1 pid=1076) INFO 12-16 02:31:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=38912 p50=0.49ms p90=0.63ms max=0.71ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP0 pid=970) INFO 12-16 02:31:52 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=38912 p50=0.49ms p90=0.63ms max=0.88ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP0 pid=970) WARNING 12-16 02:31:55 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=7400 mods=1 fast=141 fallback=296 over=188 host=110.8 ms/step rows/step=64 failed=''
+(Worker_TP1 pid=1076) WARNING 12-16 02:31:55 [ple_layer.py:229] IEXP_W8I_PLE prefetch n=7400 mods=1 fast=141 fallback=296 over=188 host=110.4 ms/step rows/step=64 failed=''
+(Worker_TP1 pid=1076) INFO 12-16 02:31:59 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=39168 p50=0.49ms p90=0.63ms max=0.71ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP0 pid=970) INFO 12-16 02:31:59 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=39168 p50=0.49ms p90=0.63ms max=0.70ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(APIServer pid=13) INFO 12-16 02:32:02 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 7.2%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 16.6%
+(APIServer pid=13) INFO 12-16 02:32:02 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.62, Accepted throughput: 12.60 tokens/s, Drafted throughput: 23.40 tokens/s, Accepted: 126 tokens, Drafted: 234 tokens, Per-position acceptance rate: 0.936, 0.513, 0.167, Avg Draft acceptance rate: 53.8%
+(Worker_TP1 pid=1076) INFO 12-16 02:32:05 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=39424 p50=0.49ms p90=0.63ms max=0.75ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(Worker_TP0 pid=970) INFO 12-16 02:32:05 [gdn_metadata_fastpath.py:76] [arc-p10] gdn fast build: n=39424 p50=0.49ms p90=0.63ms max=0.70ms fallbacks=1090 {'zero-spec': 1085, 'mixed': 5}
+(APIServer pid=13) INFO:     127.0.0.1:60008 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=13) INFO 12-16 02:32:12 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 9.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 16.6%
+(APIServer pid=13) INFO 12-16 02:32:12 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.61, Accepted throughput: 6.10 tokens/s, Drafted throughput: 11.40 tokens/s, Accepted: 61 tokens, Drafted: 114 tokens, Per-position acceptance rate: 0.763, 0.579, 0.263, Avg Draft acceptance rate: 53.5%
+(APIServer pid=13) INFO:     127.0.0.1:53708 - "POST /v1/completions HTTP/1.1" 200 OK

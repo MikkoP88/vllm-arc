@@ -649,6 +649,7 @@ results/2026-12-15-p77-r430-lmc-mxfp8-releg|8a1a0f5e00b55139bf1a3f97c42186ed223e
 results/2026-12-15-p77-r430-lmc-mxk8v4|0444b58b2a262fa4ba54efe28c2d1532ce4b3600bda798385a1775c06848a1a3|1
 results/2026-12-16-p77-r430-fixround2|e4af67f2e21e311f46ef8511450294322040e604efef63849e952382d78cc5f5|1
 results/2026-12-16-p77-r430-lmc-mxk8v4-releg|61ce49f9094decb9c686fe88ed057b059a77ec7e94daeca813a69779d8dd4a29|1
+results/2026-12-16-p77-r430-lmc-mxfp4|22fead2dda2c7ed38745b734ff05b4741c8f120cde1e3fde3aa61e0ad99297b2|1
 """
 
 PRE_CONVENTION = """
@@ -1370,6 +1371,7 @@ results/REDACTION-2026-12-15-p77-r430-mxk8v4.md|855a1fb91493986b4006cbda310e0860
 results/REDACTION-2026-12-15-p77-r430-releg.md|2806fb2f0cf69eade97a3a6990dafa35aa43471753b6251faeae017fdd2f6c62
 results/REDACTION-2026-12-15-p77-r430.md|74ca35ad156bdc73a399508f65dee9a075360ec9420e0bb42aed0aad0ad99ef6
 results/REDACTION-2026-12-16-p77-r430-mxk8v4-releg.md|c6a9b425129559802043449e4557003fec2ae4300cf05a1c4e15a8f66c2cc8b6
+results/REDACTION-2026-12-16-p77-r430-mxfp4.md|505688c3aedb3dae8e3f42991164794e855133e9f9a0ca3e71669817fe6e56f6
 """
 
 # r350: the unpinned pre-convention non-VERDICT working dirs (the C
