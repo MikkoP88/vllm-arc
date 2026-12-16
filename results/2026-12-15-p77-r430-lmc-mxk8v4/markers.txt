@@ -1,0 +1,24 @@
+lane_census rec_exact=2 rec_fmt=2 rec_nosrc=2 exp_slot=400 exp_page=25600
+f2_record fmt=mxk8v4 head_size=256 slot_bytes=400
+f2_module_bytes=4317
+f2_src """mx_layout.py — MXFP4/MXFP8 KV-cache slot layout + pool arithmetic (P6.47,
+f2_src cache-shape integration (cache slot sizing), the offline harness, and
+f2_src cache = torch.empty(num_blocks, block_size, Hk, slot_bytes, uint8)
+f2_src One slot holds ONE (token, head-of-Hk) pair — K block then V block,
+f2_src each immediately followed by its own E8M0 scale bytes so a block walk
+f2_src touches contiguous bytes (no separate scale tensor, no gather):
+f2_src kernel writes per-Hk-head slots exactly like the wheel's TQ kernels
+f2_src slot_bytes(D, fmt)   bytes per (token, head)
+f2_src byte-compatibility contract mirrors the wheel's turboquant slot
+f2_src def slot_bytes(d: int, fmt: str) -> int:
+f2_src """Bytes per (token, head) slot; fmt in {"mxfp4", "mxfp8", "mxk8v4"}.
+f2_src Mirrors mx_quant.slot_bytes (kept here so engine/report layers can
+bootinv_boot_capture lines=0 (BANKED diagnostic, never a gate -- the announce is a first-store event; the MX lanes fire it at the pass-1 window)
+r421_boot_census walk_handoff=1 wrap=4 hook_ok=4 hook_failed=0 hybrid_prefix=0 lines=42
+kvtag_boot_live wrap_installed=3 wrap_full=3 wrap_deferred_or_absent=3 wrap_probe_fail=0 seedwrap_installed=2 role_sched=1 role_worker=2 sig_none=0 compose_err=0 distinct_sigs=1 lines=12
+pool_c=392183 tokens (the probe boot's own pool read)
+churn_target=pool*5/4=490228 tokens (the LRU eviction margin, cell C's own read)
+warm_trigger before cell churn stores_now=0 polls=3 2026-12-15T21:26:39Z
+mtp_mark s1=912 (the pass-1 native window opens)
+rt_drain_lo stores=0 polls=4 drain=idle (the off-thread lag path before the arm signal moved: BEFORE pass 1)
+rt_lineage_lo  arm=1 (the per-worker store-line count BEFORE pass 1 = THE ARMED WINDOW's lower bound: the armed store indices must equal [lo, hi))
