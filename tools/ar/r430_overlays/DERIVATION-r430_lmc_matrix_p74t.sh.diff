@@ -225,7 +225,24 @@
    exit 1
  fi
  
-@@ -331,7 +345,7 @@
+@@ -247,6 +261,16 @@
+ }
+ 
+ w14_restore() {
++  # r430: THE LIVE MIRROR CLOSE-OUT (the crash-evidence salvage -- the
++  # kill lands BEFORE the docker rm: the host-side bytes survive the
++  # container's death, the kill only stops the stream. Every deref of
++  # this round's own variables guarded -- the lane-refusal path exits
++  # before D is set, TAIL_PID may never have been assigned, and never
++  # `kill 0` -- that would signal the process group)
++  if [ -n "${TAIL_PID:-}" ]; then kill "$TAIL_PID" >/dev/null 2>&1 || true; fi
++  if [ -n "${D:-}" ] && [ -f "$D/serve_live_tail.log" ]; then
++    echo "SERVE_TAIL_MIRROR bytes=$(wc -c < "$D/serve_live_tail.log") (the live serve-log mirror banked at $D/serve_live_tail.log -- the crash-evidence salvage)"
++  fi
+   docker rm -f $CNAME >/dev/null 2>&1
+   if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
+     echo "W14_RESTORE_SKIPPED (arc leg in flight -- its trap owns the restore)"
+@@ -331,7 +355,7 @@
  print("WARM_FULL", repr(t))' > "$CD/probe_warm.out" 2>&1
    cat "$CD/probe_warm.out"
    grep -q "WARM_OK" "$CD/probe_warm.out" \
@@ -234,7 +251,7 @@
    # the hit-line census from the serve log (bank, never gate -- the
    # observable-level question is the run's own discovery)
    : > "$CD/lmc_hit_lines.txt"
-@@ -345,9 +359,9 @@
+@@ -345,9 +369,9 @@
    P1=$(grep -m1 "^PROMPT_FULL" "$CD/probe_cellA.out" 2>/dev/null || true)
    P2=$(grep -m1 "^WARM_FULL" "$CD/probe_warm.out" 2>/dev/null || true)
    if [ -n "$P1" ] && [ "$P1" = "PROMPT_FULL${P2#WARM_FULL}" ]; then
@@ -246,7 +263,7 @@
    fi
  }
  
-@@ -1191,9 +1205,9 @@
+@@ -1191,9 +1215,9 @@
    fi
    echo "chunk_gate pre=$CP_PRE win=$CP_CLS cross=${crs:-NA} pre_stored=${pw:-NA} win_stored=${ww:-NA} stores1=$3 s1eq=$s1eq" | tee -a "$D/markers.txt"
    if [ "$CP_CLS" = "EXACT" ] && [ "$s1eq" = "1" ] && { [ "$CP_PRE" = "EMPTY" ] || [ "$CP_PRE" = "EXACT" ]; }; then
@@ -258,7 +275,7 @@
      GATE_FAIL=$((GATE_FAIL+1))
    fi
  }
-@@ -1203,9 +1217,9 @@
+@@ -1203,9 +1227,9 @@
    cat "$D/chunk_load.txt" | tee -a "$D/markers.txt"
    CL_CLS=$(sed -n 's/^chunk_load .*cls=\([A-Z]*\) .*/\1/p' "$D/chunk_load.txt" 2>/dev/null | head -1)
    if [ "${CL_CLS:-UNREAD}" = "EXACT" ]; then
@@ -270,7 +287,7 @@
      GATE_FAIL=$((GATE_FAIL+1))
    fi
  }
-@@ -1845,7 +1859,7 @@
+@@ -1845,7 +1869,7 @@
    mkdir -p "$D/bat/win"
    build_battery_payloads "$D/bat" "$D/churn/churn_probe.json" > "$D/bat/payloads.txt" 2>&1 || true
    grep -q "^battery_payloads " "$D/bat/payloads.txt" 2>/dev/null \
@@ -279,7 +296,7 @@
    for tag in L1 L2 L3 L4 L5 L6 L7 L8 L9 L10 N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 \
               LS1 LS2 LS3 LS4 LS5 LS6 NS1 NS2 NS3 NS4 NS5 NS6 \
               R1L R2L R3L R4L R1N R2N R3N R4N; do
-@@ -1871,7 +1885,7 @@
+@@ -1871,7 +1895,7 @@
    BATV_CLS=$(printf '%s\n' "$v" | sed -n 's/^battery_verdict contract=\([^ ]*\) .*/\1/p' | head -1)
    BATV_CLS=${BATV_CLS:-UNREAD}
    RBV="rc=$rc ${v:-battery_verdict MISSING}"
@@ -288,7 +305,7 @@
    pn=$(vfield "$v" parsed_n)
    pl=$(vfield "$v" parsed_l)
    sb=$(vfield "$v" sigbad)
-@@ -1889,27 +1903,27 @@
+@@ -1889,27 +1913,27 @@
    xd=$(vfield "$v" x_det)
    xfd=$(vfield "$v" x_fd)
    if [ "${pn:-0}" = "21" ] && [ "${pl:-0}" = "21" ]; then
@@ -326,7 +343,7 @@
        GATE_FAIL=$((GATE_FAIL+1))
        ;;
    esac
-@@ -2560,7 +2574,7 @@
+@@ -2560,7 +2584,7 @@
    build_churn_corpus "$D/churn"
    build_warm_payloads "$D" > "$D/warm_payloads.txt" 2>&1 || true
    warm_trigger "before cell churn"
@@ -335,7 +352,7 @@
    # PASS 1 -- the long probe through the NATIVE path (fresh: no cache
    # anywhere; the store events fire on completion)
    MTP_S1=$(logmark)
-@@ -2568,9 +2582,9 @@
+@@ -2568,9 +2592,9 @@
    rt_boundary lo "BEFORE pass 1" lower
    churn_probe_pass CHURN1 "$D/churn_pass1.out"
    grep -q "^CHURN1_OK" "$D/churn_pass1.out" \
@@ -347,7 +364,7 @@
    sleep 20   # the lag-path store flush (off-thread) completes
    MTP_E1=$(logmark)
    echo "mtp_mark e1=$MTP_E1 (the pass-1 native window closes; the banked shape: rate ~0.5x)" | tee -a "$D/markers.txt" 
-@@ -2578,9 +2592,65 @@
+@@ -2578,9 +2602,65 @@
    echo "churn_pass1_store_lines=$STORES1 (expect >= 1: the probe's prefix chunks stored to the CPU tier)" | tee -a "$D/markers.txt"
    chunk_gate "$MTP_S1" "$MTP_E1" "$STORES1" "$D/churn_pass1.out"
    rt_boundary hi "by the end of pass 1" upper
@@ -415,7 +432,7 @@
    # CHURN -- unique prompts until cum >= CHURN_TARGET (the native GPU
    # prefix cache is LRU: once the churn exceeds the pool every cached
    # block from before the churn -- the probe's included -- evicts)
-@@ -2610,17 +2680,17 @@
+@@ -2610,17 +2690,17 @@
    LOADS0=$(gcount "LMCache load event: req=")
    echo "load_events_pre_pass2=$LOADS0 (must be 0 -- the instrument's vacuity control)" | tee -a "$D/markers.txt"
    [ "${LOADS0:-1}" = "0" ] \
@@ -437,7 +454,7 @@
    sleep 12   # the loaded pass's last 10s spec interval flushes
    MTP_E2=$(logmark)
    echo "mtp_mark e2=$MTP_E2 (the pass-2 loaded window closes; the discriminator reads it)" | tee -a "$D/markers.txt"
-@@ -2631,15 +2701,15 @@
+@@ -2631,15 +2711,15 @@
    LOADS2=$(wc -l < "$D/load_event_lines.txt")
    echo "load_events_after_pass2=$LOADS2 (expect >= 1 -- the retrieval must fire AND the workers survive it)" | tee -a "$D/markers.txt"
    [ "${LOADS2:-0}" -ge 1 ] \
@@ -457,7 +474,7 @@
    chunk_load_term
    # THE SCORE-LEVEL IDENTITY GATE -- r425: THE CONTENT CONTRACT through
    # ONE shared classifier (contract_class, defined above churn_cell; the
-@@ -2678,7 +2748,7 @@
+@@ -2678,7 +2758,7 @@
    PYOUT=$(contract_class "$P1C" "$P2C" "$OK1C" "$OK2C" "$PROBE_CAP" churn_class)
    printf '%s\n' "$PYOUT" | tee -a "$D/markers.txt" >/dev/null
    # r426: the single-read pair score is a RECORDED COVARIATE, never a gate
@@ -466,7 +483,7 @@
    # conviction -- the pair's NATIVE pass stated 1001 on BOTH legs of one
    # image+posture while the loaded pass stated 1400 CORRECT (the native
    # answered 1400 [r394f] / 1001 [r409b] / 1400 [the r423 bank] /
-@@ -2686,10 +2756,10 @@
+@@ -2686,10 +2766,10 @@
    # evidence; the majority over coherent completions is.
    case "$PYOUT" in
      *"contract=HELD"*)
@@ -479,7 +496,7 @@
        ;;
    esac
    # the eviction/hit-rate + store evidence (bank)
-@@ -2730,13 +2800,13 @@
+@@ -2730,13 +2810,13 @@
    local MIX2C=""
    local P1C_MX=""
    if ! grep -q "^CHURN1_OK" "$D/churn_pass1.out" 2>/dev/null; then
@@ -495,7 +512,7 @@
    # MIX-CHURN -- fresh-seed prompts until cum >= CHURN_TARGET (the GPU
    # LRU evicts the probe's pass-2 blocks -- the newest -- LAST)
    : > "$D/mix_churn_cum.txt"
-@@ -2764,30 +2834,30 @@
+@@ -2764,30 +2844,30 @@
    # RECORD (the truncation carries no question -- never compared).
    churn_probe_pass MIX1 "$D/mix1_pass.out" "$D/churn/mix1_probe.json"
    grep -q "^MIX1_OK" "$D/mix1_pass.out" \
@@ -534,7 +551,7 @@
    # THE ARITHMETIC TRIPLE (the mask-depth law): PASS2_ATTN (the full-
    # external span, local 0) - MIX2_ATTN (the tail-only span, local =
    # MIX1's resident blocks) ~= MIX1's chunk-aligned external span
-@@ -2806,8 +2876,8 @@
+@@ -2806,8 +2886,8 @@
  a, b, c = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
  sys.exit(0 if abs((a - b) - c) <= 1152 and a > b > 0 else 1)' \
      "$PASS2_ATTN" "$MIX2_ATTN" "$MIX1_ATTN" \
@@ -545,7 +562,7 @@
    # THE EXTRAS=0 CENSUS on every fired line so far (the qwen4 single-
    # attn-group record -- gated here because a NONZERO extras on qwen4
    # would mean the group census changed = a defect, and extras>0 with
-@@ -2815,8 +2885,8 @@
+@@ -2815,8 +2895,8 @@
    # place the extras field is censused)
    MIXEXTRA=$(sed -n "1,${MIXTOT}p" "$D/load_event_all.txt" 2>/dev/null | grep -vc "extras=0 " || true)
    [ "${MIXEXTRA:-0}" = "0" ] \
@@ -556,7 +573,7 @@
    # THE MIXED-SOURCE SALAD DISCRIMINATOR, r394h-CALIBRATED (the
    # same contract as the churn cell -- the r409b greedy-divergence
    # law applies to MIX2 identically: it is the SAME probe file, and
-@@ -2845,10 +2915,10 @@
+@@ -2845,10 +2925,10 @@
    printf '%s\n' "$PYMIX" | tee -a "$D/markers.txt" >/dev/null
    case "$PYMIX" in
      *"contract=HELD"*)
@@ -569,7 +586,7 @@
        ;;
    esac
    # the bank evidence (records, never gates): MIX1's full completion +
-@@ -2859,34 +2929,35 @@
+@@ -2859,34 +2939,35 @@
  }
  
  # ---- preflight ----
@@ -612,7 +629,7 @@
  # the installed FORM pins the lane DEPENDS ON (the r363b law): the r383
  # trio verbatim (unchanged bytes -- the
  # p74m/p74n/p74o/p74p/p74q/p74r/p74s/p74t
-@@ -2899,43 +2970,43 @@
+@@ -2899,43 +2980,43 @@
    'grep -c "^                \"QSA indexer cache: raw_key=bfloat16 compressed=%s source=%s\",$" /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/qwen4/indexer_qsa.py' 2>/dev/null)
  IDXN=$(echo "${IDXN:-IDX_ABSENT}" | head -1 | tr -d '[:space:]')
  [ "$IDXN" = "1" ] \
@@ -664,7 +681,7 @@
  # THE LMC KIT SET (the stale-image refusal): the r421 adapter + hook +
  # platform md5s + the r418 detector + transfer shadow md5s + the
  # unchanged HMA connector -- the r422 build's in-image asserts
-@@ -2945,63 +3016,63 @@
+@@ -2945,63 +3026,63 @@
  KITMD5_A=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
    'md5sum /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py 2>/dev/null | cut -d" " -f1' 2>/dev/null | head -1)
  [ "${KITMD5_A:-x}" = "$KIT_MD5" ] \
@@ -744,7 +761,7 @@
  MTPN=$(python3 -c 'import json
  c = json.load(open("'"$MODELM"'/config.json"))
  t = c.get("text_config") or c
-@@ -3009,8 +3080,8 @@
+@@ -3009,8 +3090,8 @@
  v = t.get("mtp_num_hidden_layers", m.get("num_hidden_layers", "ABSENT"))
  print(v)' 2>&1 | tail -1)
  [ "$MTPN" = "1" ] \
@@ -755,7 +772,7 @@
  # THE REGISTER-CENSUS EXPECTATION derivation (the r387 layer-census law:
  # the config's own layer_types array -- the gate's expected count derives
  # from the staged bytes, never guessed)
-@@ -3020,23 +3091,23 @@
+@@ -3020,23 +3101,23 @@
  lt = t.get("layer_types") or []
  print(sum(1 for x in lt if x == "full_attention"))' 2>&1 | tail -1)
  case "$FA" in
@@ -786,7 +803,7 @@
  fi
  
  # ---- THE r420 OVERLAY + CONTROL + PROOF PREFLIGHT (the cell-C
-@@ -3048,15 +3119,15 @@
+@@ -3048,15 +3129,15 @@
  # image) ----
  OMD=$(md5sum "$OVERLAY_DET" 2>/dev/null | cut -d' ' -f1)
  if [ "$OMD" = "$OVERLAY_DET_MD5" ]; then
@@ -808,7 +825,7 @@
  fi
  # ---- THE OFFLINE CPU PROOF (the r418 recipe: a docker run --rm
  # --network none transient over the image's OWN bytes -- NO engine
-@@ -3067,7 +3138,7 @@
+@@ -3067,7 +3148,7 @@
  # allocation error], re-run once after checking free -g) ----
  PMD=$(md5sum "$PROOF" 2>/dev/null | cut -d' ' -f1)
  if [ "$PMD" != "$PROOF_MD5" ]; then
@@ -817,7 +834,7 @@
  fi
  docker run --rm --network none \
    -v "$PROOF":/tmp/x.py:ro \
-@@ -3078,9 +3149,9 @@
+@@ -3078,9 +3159,9 @@
    > "$D/probeproof.txt" 2>&1 || true
  tail -3 "$D/probeproof.txt" 2>/dev/null || true
  if grep -q "^R420_PROBEPROOF_OK checks=[0-9]* fails=0$" "$D/probeproof.txt" 2>/dev/null; then
@@ -830,7 +847,7 @@
  fi
  
  # ---- THE r424 RT PROOF PREFLIGHT (the registry's own offline CPU
-@@ -3093,7 +3164,7 @@
+@@ -3093,7 +3174,7 @@
  # host redirect sits on the continued line) ----
  RTMD=$(md5sum "$RTPROOF" 2>/dev/null | cut -d' ' -f1)
  if [ "$RTMD" != "$RTPROOF_MD5" ]; then
@@ -839,7 +856,7 @@
  fi
  docker run --rm --network none \
    -v "$RTPROOF":/tmp/rt.py:ro \
-@@ -3105,7 +3176,7 @@
+@@ -3105,7 +3186,7 @@
  if grep -q "^R424_RTPROOF_OK checks=[0-9]* fails=0$" "$D/rtproof.txt" 2>/dev/null; then
    echo "R424_RTPROOF_OK (the rt registry's offline CPU proof GREEN on this image's own bytes + the shipped overlay -- the store + load line forms in the census form, the HIT arm [stored-object == retrieved-object on the twin], the deliberate-miss control, the first-match law, the skip-prefix + the mixed-lineage arms, the zero-row arm, the armed-window arms [the flag joins / leaves the armed set; p1n names the per-process false-green class], the armed-gate silence, the line-form census; the full run banked at $D/rtproof.txt)"
  else
@@ -848,7 +865,7 @@
  fi
  
  # ---- THE r428 MX PROOF PREFLIGHT (the idx/mamba registry's own offline
-@@ -3124,23 +3195,23 @@
+@@ -3124,23 +3205,23 @@
  # the continued line) ----
  MXMD=$(md5sum "$MXPROOF" 2>/dev/null | cut -d' ' -f1)
  if [ "$MXMD" != "$MXPROOF_MD5" ]; then
@@ -877,7 +894,7 @@
  fi
  docker run --rm --network none \
    -v "$MXPROOF":/tmp/mx.py:ro \
-@@ -3155,7 +3226,7 @@
+@@ -3155,7 +3236,7 @@
  if grep -q "^R428_MXPROOF_OK checks=[0-9]* fails=0$" "$D/mxproof.txt" 2>/dev/null; then
    echo "R428_MXPROOF_OK (the mx registry's offline CPU proof GREEN on this image's own bytes + the r427 vehicle [the proof's own P0c operand] + its committed r424 source + the r429-patched adapter [the live bind's own bytes] -- the store + load line forms in the census form, the HIT arm [stored-object == retrieved-object at both connector seats], the miss arm, the zero-row law, the batched delegation, the deferred install, the capture-failure law [an RT-FAIL line, never a raised engine]; ARM T = THE PREFIX COUPLING: THIS runner's census seat extracted, the proof's OWN registry lines printed through the image's system_utils._add_prefix [plain + colored + bare] and read back by that census [the r427 column-0 tests run beside as the blind control]; the full run banked at $D/mxproof.txt)"
  else
@@ -886,7 +903,7 @@
  fi
  
  # ---- THE r429 TAGPROOF PREFLIGHT (THE KVTAG LADDER's own offline CPU
-@@ -3172,19 +3243,19 @@
+@@ -3172,19 +3253,19 @@
  # line) ----
  TAGMD=$(md5sum "$TAGPROOF" 2>/dev/null | cut -d' ' -f1)
  if [ "$TAGMD" != "$TAGPROOF_MD5" ]; then
@@ -910,7 +927,7 @@
  fi
  docker run --rm --network none \
    -v "$TAGPROOF":/tmp/tag.py:ro \
-@@ -3199,7 +3270,7 @@
+@@ -3199,7 +3280,7 @@
  if grep -q "^R429_TAGPROOF_OK checks=[0-9]* fails=0$" "$D/tagproof.txt" 2>/dev/null; then
    echo "R429_TAGPROOF_OK (THE KVTAG LADDER's offline CPU proof GREEN on this image's own bytes + the shipped r429 overlay + its committed r427 vehicle + the r429-patched adapter -- the overlay's own derivation law, the adapter funnel extracted verbatim, the factory contract arm D0, the identity-isolation A/B D1-D6 on a REAL LMCacheEngine [the same-tag hit, the mxfp8 cross-tag and the untagged lookup MISS ALWAYS, the pre-tag counterfactual HITS the untagged space -- the pre-r429 cross-load class live, additive never destructive], the lookup server E1, the CAP ladder R1-R6 on marked stub seats, KEYMAX exact, the line-form census + the stream law; ARM T = THE PREFIX COUPLING: THIS runner's kvtag census seat extracted, the proof's OWN registry lines printed through the image's system_utils._add_prefix and read back by that census; the full run banked at $D/tagproof.txt)"
  else
@@ -919,7 +936,7 @@
  fi
  
  # ---- W14 stop (owns host port 8000; stopped, never killed) ----
-@@ -3210,14 +3281,14 @@
+@@ -3210,14 +3291,14 @@
  # has no listener (the EXIT trap restores W14).
  docker stop radiance-test
  if docker ps --format '{{.Names}}' | grep -qx radiance-test; then
@@ -939,7 +956,7 @@
  
  # ================= CELL C (r424: THE CONTENT ROUND-TRIP LEG) ==================
  # THE VEHICLE is the r420 leg's + ONE ADDITION: the probe derives from
-@@ -3248,11 +3319,11 @@
+@@ -3248,11 +3329,11 @@
  # THIS LEG closes the two ends of the EXTERNAL STORE BY CONTENT: at
  # every store the registry hashes each token row of the frozen snapshot
  # (what the store was GIVEN); at every load it hashes each row the
@@ -954,7 +971,7 @@
  # LINEAGE, THE ARMED WINDOW: rt_boundary lo ARMS the registry right
  # before pass 1 (a flag file in the container), rt_boundary hi DISARMS
  # it after; a store that sees the flag joins its rows to the armed set
-@@ -3287,7 +3358,7 @@
+@@ -3287,7 +3368,7 @@
  # A RED outcome verdict over a FIXED plan is the honest result, the next
  # hunt's input.
  free -g > "$D/ram_between_cellsBC.txt" 2>/dev/null || true
@@ -963,7 +980,7 @@
  # THE STALE-CONTAINER LAW (r429): the serve build's freshness check
  # keys on the image id + the model mount + the skin / PLE labels
  # ONLY -- the detector + adapter binds are creation-time. A stopped
-@@ -3303,23 +3374,23 @@
+@@ -3303,23 +3384,36 @@
      ARC_PLE_CACHE_GB=$CACHE_GB \
      ARC_QSA_FUSED=1 \
      ARC_INDEXER_KV_DTYPE=fp8 \
@@ -973,6 +990,19 @@
      ARC_PD_LMCDIAG_AD=$ADAPTER_PATCH \
      VLLM_ARC_R429_LADDER=1 \
      bash $R/serve_arc_b70.sh > "$D/bootC.txt" 2>&1
++# ---- THE r430 LIVE SERVE-LOG MIRROR (the crash-evidence salvage: the
++# mxk8v4 honest red -- the EngineCore died at the first LMC store attempt
++# and the --rm container took /root/serve_full.log and the traceback with
++# it; the close-out captures read the container LIVE, so a mid-leg engine
++# death banked NOTHING. THIS mirror is a HOST-side redirect over docker
++# exec tail -F: every byte the engine already wrote is on the host when it
++# dies -- the traceback, the boot window and the whole serve log all
++# survive the container. Started at the launcher seat [the maximal-
++# coverage seat]; killed by the EXIT trap BEFORE the restore's docker rm;
++# joins the leg bank either way -- on a clean leg it cross-checks the
++# close-out captures byte for byte.) ----
++docker exec $CNAME tail -n +1 -F /root/serve_full.log > "$D/serve_live_tail.log" 2>/dev/null &
++TAIL_PID=$!
  grep -q "ARC_SERVE_P7 textonly=1 compile=graph topk=fused plecache=15g idxdtype=fp8" "$D/bootC.txt" \
 -  || { echo "R429_C_P7LINE: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); }
 +  || { echo "R430_C_P7LINE: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); }
@@ -995,7 +1025,7 @@
  fi
  # r427: THE IDENTITY GATE IS A HARD STOP (the attempt-1 record): W14's own
  # health-200 answered boot_wait while the arc server lay dead on "Address
-@@ -3329,11 +3400,87 @@
+@@ -3329,11 +3423,87 @@
  # the leg (the EXIT trap restores W14).
  if curl -sf -m 10 http://127.0.0.1:8000/v1/models | grep -q "$SERVED" \
     && docker exec $CNAME pgrep -f EngineCore >/dev/null 2>&1; then
@@ -1088,7 +1118,7 @@
  # ---- the r421 BOOT census (r423: a CAPTURE POINT, never a gate -- the
  # gated counts run post-churn over the full serve log; this copy is
  # taken the moment the boot is healthy, so a LATER death still leaves
-@@ -3376,9 +3523,9 @@
+@@ -3376,9 +3546,9 @@
  KBT_SIG=$(grep -oE "\[kvtag\] role=(worker|scheduler) sig=[^ ]+" "$D/kvtag_boot_lines.txt" 2>/dev/null | sed 's/.* sig=//' | sort -u | wc -l | awk '{print $1}')
  echo "kvtag_boot_live wrap_installed=${KBT_WI:-NA} wrap_full=${KBT_WF:-NA} wrap_deferred_or_absent=${KBT_WD:-NA} wrap_probe_fail=${KBT_FP:-NA} seedwrap_installed=${KBT_SI:-NA} role_sched=${KBT_RS:-NA} role_worker=${KBT_RW:-NA} sig_none=${KBT_RN:-NA} compose_err=${KBT_CE:-NA} distinct_sigs=${KBT_SIG:-NA} lines=$(wc -l < "$D/kvtag_boot_lines.txt" 2>/dev/null || echo 0)" | tee -a "$D/markers.txt"
  if [ "${KBT_WI:-0}" -ge 1 ] && [ "${KBT_RS:-0}" -ge 1 ] && [ "${KBT_RW:-0}" -ge 1 ] && [ "${KBT_FP:-1}" = "0" ] && [ "${KBT_RN:-1}" = "0" ] && [ "${KBT_CE:-1}" = "0" ] && [ "${KBT_SIG:-0}" = "1" ]; then
@@ -1101,7 +1131,23 @@
    GATE_FAIL=$((GATE_FAIL+1))
  fi
  
-@@ -3428,10 +3575,10 @@
+@@ -3410,7 +3580,14 @@
+ # the store->churn->load cycle under the probe (the markers fire
+ # at the seam: [fmwrap] at the first store's overlay import, [fm2] per store transfer, [fm3] per load transfer)
+ churn_cell
+-CHURN_CUM_C=$CHURN_CUM; STORES1_C=$STORES1; LOADS0_C=$LOADS0; LOADS2_C=$LOADS2
++# r430: the C captures are :-guarded like the A row -- churn_cell's FAIL
++# arms (the pass-1 CHURN1 refusal + the pass-2 CHURN2 refusal) return with
++# the store/load counters unset and set -u killed the runner HERE on the
++# mxk8v4 leg (STORES1: unbound, the verdict line never printed); NA is the
++# honest record on a FAIL arm, every reader of the _C row is itself
++# :-guarded (the cellC_record + both verdict lines), and a FAIL arm MUST
++# reach the verdict line
++CHURN_CUM_C=${CHURN_CUM:-NA}; STORES1_C=${STORES1:-NA}; LOADS0_C=${LOADS0:-NA}; LOADS2_C=${LOADS2:-NA}
+ # ---- THE FMWRAP SEAT GATE (r420: the wrap installed at THE
+ # INSTANCE SEAT -- the r416 seat law: the stock connector invokes
+ # the DeviceOps INSTANCE attribute, which the e01 re-pin binds at
+@@ -3428,10 +3605,10 @@
  FMSPF=$(gcount "\[fmwrap\] PROBE-FAIL")
  echo "fmwrap_seat instance=$FMSI module=$FMSM pending=$FMSP probe_fail=$FMSPF (the seat census: the instance seat is the live route; module = the class-delegate window; pending = the shadow not yet landed)" | tee -a "$D/markers.txt"
  if [ "${FMW:-0}" -ge 1 ]; then
@@ -1114,7 +1160,7 @@
  fi
  # ---- THE r421 SLOT-PLAN GATES (r423 NEW: THE FIX AT THE LIVE SEAM. The
  # r420 leg proved the seam byte-true over a WRONG slot plan; r421
-@@ -3472,19 +3619,19 @@
+@@ -3472,19 +3649,19 @@
  docker exec $CNAME grep -E "arc r421: |LMCache scheduler walk source|LMCache hybrid mode|LMCache compressed idx layers|ArcXpuPlatform: .*wheel hook" /root/serve_full.log > "$D/r421_lines.txt" 2>/dev/null || true
  echo "r421_census hook_ok=$R421_HOOK wrap=$R421_WRAP walk=$R421_WALK walk_total=$R421_WALK_TOT walk_enginecore=$R421_WALK_EC source_fallback=$R421_SRCFALL hybrid_ok=$R421_HM_OK hybrid_prefix=$R421_HM_BAD idx11=$R421_IDX11 idx22=$R421_IDX22 raise=$R421_RAISE hook_failed=$R421_HKFAIL attach_failed=$R421_ATTRFAIL lines=$(wc -l < "$D/r421_lines.txt" 2>/dev/null || echo 0)" | tee -a "$D/markers.txt"
  if [ "${R421_HOOK:-0}" -ge 1 ] && [ "${R421_WRAP:-0}" -ge 1 ]; then
@@ -1143,7 +1189,7 @@
  fi
  # ---- THE FM2/FM3 FIDELITY GATES (the r420 REGISTERED-READBACK re-leg,
  # re-told r423 under the CORRECTED CENSUS LAW -- the r420 lesson: the
-@@ -3523,30 +3670,36 @@
+@@ -3523,30 +3700,36 @@
  FMRTN=$(gcount "\[fmroute\]")
  echo "fm_census fm2=$FM2_TOT seam=$FM2_SEAM clean=$FM2_CLN concurrent_writer=$FM2_N3B nz=$FM2_NZN nullblk=$FM2_NULL fm3=$FM3_TOT clean3=$FM3_CLN nz3=$FM3_NZN nullblk3=$FM3_NULL fmcap=$FMCAPN fmskip=$FMSKIPN fmroute=$FMRTN" | tee -a "$D/markers.txt"
  if [ "${FM2_TOT:-0}" -ge 1 ] && [ "${FM2_TOT:-0}" = "${FM2_SEAM:-0}" ] && [ "${FM2_SEAM:-0}" = "${FM2_NZN:-0}" ] && [ "${FM2_NULL:-1}" = "0" ] && [ "${FMCAPN:-1}" = "0" ] && [ "$(( ${FM2_CLN:-0} + ${FM2_N3B:-0} ))" = "${FM2_TOT:-0}" ] && [ "${FM2_CLN:-0}" -ge 1 ]; then
@@ -1202,7 +1248,7 @@
  # ---- THE UNREGISTERED-FALLBACK ABSENCE GATE (r420: the r418 fix's
  # loud C-contiguous fallback [the shadow's once-only line] + the
  # overlay's readback gap marker [UNREG-READBACK in a fails list] --
-@@ -3558,9 +3711,9 @@
+@@ -3558,9 +3741,9 @@
  UNREGV_C=$(gcount "UNREG-READBACK")
  echo "unreg_census shadow_fallback=$UNREG_C readback_gap=$UNREGV_C" | tee -a "$D/markers.txt"
  if [ "${UNREG_C:-1}" = "0" ] && [ "${UNREGV_C:-1}" = "0" ]; then
@@ -1215,7 +1261,7 @@
  fi
  # ---- THE MTP ACCEPTANCE DISCRIMINATOR BEHIND THE REPETITION GUARD
  # (r420 NEW; re-told r424: the marks bound the windows inside churn_cell;
-@@ -3688,16 +3841,16 @@
+@@ -3688,16 +3871,16 @@
  RTC=0
  if [ "${RT_STORE:-x}" = "${FM2_TOT:-y}" ] && [ "${RT_LOAD:-x}" = "${FM3_TOT:-y}" ] && [ "${RT_STORE:-0}" -ge 1 ] && [ "${RT_SKIP:-1}" = "0" ] && [ "${RT_RTF:-1}" = "0" ] && [ "${RT_EMPTY:-1}" = "0" ] && [ "${RT_UNF:-1}" = "0" ]; then RTC=1; fi
  if [ "$RTC" = "1" ]; then
@@ -1238,7 +1284,7 @@
  fi
  # ---- THE LINEAGE GATE (the identity above is PER PROCESS: a row that
  # ANOTHER request stored through the SAME worker also hits, at the same
-@@ -3888,26 +4041,26 @@
+@@ -3888,26 +4071,26 @@
  RTLG=$(printf '%s\n' "$RTLINE" | grep -o "lineage=[A-Z]*$" || true)
  RTLG_CLS=${RTLG#lineage=}; RTLG_CLS=${RTLG_CLS:-NA}
  if [ "$RTC" = "1" ] && [ "$RTLG_CLS" = "IDENTITY" ]; then
@@ -1273,7 +1319,7 @@
      ;;
  esac
  # ---- THE HYPOTHESIS LEDGER, CLASS-ROUTED (r425: the r424 content round
-@@ -3986,7 +4139,7 @@
+@@ -3986,7 +4169,7 @@
  
      ;;
  esac
@@ -1282,7 +1328,7 @@
  
  # ---- THE r43 PRESENCE + FORM/MAP GATES RE-HOMED (r420: cell A's
  # post-churn gates excised with the cell -- re-homed to THIS cell's
-@@ -4001,39 +4154,39 @@
+@@ -4001,39 +4184,39 @@
  XFERP_C=$(gcount "\[r43xfer\] TWO_HS interleaved branch live")
  echo "r43_presence_c kvfmt=$KVF_C strided=$KVFS_C form=$KVFF_C xfer=$XFERP_C" | tee -a "$D/markers.txt"
  if [ "${KVF_C:-0}" -ge 1 ] && [ "${KVFS_C:-0}" -ge 1 ]; then
@@ -1339,7 +1385,7 @@
  # the corpus bank (the seam evidence)
  docker exec $CNAME grep "\[fm" /root/serve_full.log > "$D/fm_capture_lines.txt" 2>/dev/null || true
  echo "fm_captures=$(wc -l < "$D/fm_capture_lines.txt" 2>/dev/null || echo 0)" | tee -a "$D/markers.txt"
-@@ -4041,13 +4194,13 @@
+@@ -4041,13 +4224,13 @@
  TBC=$(grep -c "Traceback (most recent call last)" "$D/serveC_final.log" 2>/dev/null || true)
  TBC=$(echo "${TBC:-0}" | head -1)
  [ "$TBC" = "0" ] \
@@ -1355,7 +1401,7 @@
  # + 4 loaded greedy + 6 loaded sampled vs 3 native greedy + 6 native
  # sampled (the tagged natives MISS the untagged store through the
  # lmcache.tag.arc key; the salted loads MISS the native prefix cache
-@@ -4112,7 +4265,7 @@
+@@ -4112,7 +4295,7 @@
  # ChunkedTokenDatabase.process_tokens yields a CUMULATIVE DUMMY span per
  # (hash, offset) pair -- start_idx = 0 -- while every mamba LOAD carries
  # the true chunk start), so pos=0 is STRUCTURAL at that tier and is
@@ -1364,7 +1410,7 @@
  # r429's mamba key-lineage registry.
  mx_census_all > "$D/mx_census.txt" 2>&1 || true
  cat "$D/mx_census.txt" | tee -a "$D/markers.txt"
-@@ -4155,62 +4308,62 @@
+@@ -4155,62 +4338,62 @@
  MXS0=$(vfield "$MXG" mam_s0)
  MXS1=$(vfield "$MXG" mam_s1)
  if [ "${MXSTRAY:-1}" = "0" ]; then
@@ -1456,7 +1502,7 @@
  
  # ---- THE KVTAG CENSUS + GATES (the r429 deliverable: the engine KV-dtype
  # identity tag's whole-log truth over the same window set the mx census
-@@ -4269,55 +4422,55 @@
+@@ -4269,55 +4452,55 @@
  TGPNF=$(vfield "$TGG" nopfx)
  TGSTRAY=$(vfield "$TGG" stray)
  if [ "${TGPFX:-0}" -ge 1 ] && [ "${TGSTRAY:-1}" = "0" ]; then
@@ -1537,7 +1583,7 @@
  
  # ---- the RAM-budget gate ----
  dmesg 2>/dev/null | awk -v t0="$KM" \
-@@ -4328,23 +4481,23 @@
+@@ -4328,23 +4511,23 @@
  echo "oom_lines=$OOMN" >> "$D/markers.txt" 2>/dev/null || true
  echo "RAM: oom_lines=$OOMN"
  if [ "$OOMN" = "0" ]; then

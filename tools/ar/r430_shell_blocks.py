@@ -66,6 +66,48 @@ vehicle this leg). The NEW bytes this module authors:
                riding the CELLC composition on both verdict lines, so
                the poll line names the lane without a second read)
 
+THE CRASH-EVIDENCE SALVAGE ROUND (the mxk8v4 honest red, 2026-12-15: the
+EngineCore died at the FIRST LMC store attempt on the 400-B asymmetric
+row [the warm generation hung its full 300 s with zero store lines; pass
+1 got an instant 0-byte refusal -- the port already closed, the process
+dead], and the --rm container took /root/serve_full.log and the
+traceback with it; the runner then died at the bare C-preserve seat
+BEFORE its own verdict line -- TWO runner defects + ONE instrument):
+
+  TAIL_MIRROR  the live serve-log mirror -- a HOST-side redirect over
+               `docker exec tail -n +1 -F`, started at the launcher
+               seat (immediately after the serve launch: the maximal-
+               coverage seat -- the boot window AND every later phase;
+               the tail -F retry swallows the file-open race silently,
+               stderr hidden). Every byte the engine already wrote is
+               on the host when the engine dies, so a mid-leg crash
+               leaves its traceback IN THE LEG DIR. The trap kills the
+               mirror at close-out and reports the byte count; the file
+               joins the bank either way -- on a clean leg it
+               cross-checks the close-out captures byte for byte.
+  TAIL_TRAP    the trap's mirror close-out: the kill lands BEFORE the
+               restore's docker rm (the bytes already survive the
+               container, the kill only stops the stream), then the
+               salvage line with the byte count. EVERY deref of the
+               round's own variables is guarded: the lane-refusal path
+               exits before D is set (the trap must not die on its own
+               unbound variable), TAIL_PID may be unset on an early-
+               failure path, and never `kill 0` -- that would signal
+               the process group.
+  CHURN_GUARD  the C-preserve guard: the post-churn _C captures read
+               the churn globals BARE while the pre-churn _A row is
+               :-guarded -- and churn_cell's FAIL arms (the pass-1
+               CHURN1 refusal + the pass-2 CHURN2 refusal) return
+               with the store/load counters unset, so set -u killed
+               the runner at exactly this seat on the mxk8v4 leg
+               (STORES1: unbound, the verdict line never printed). The
+               guarded form carries NA -- the honest record on a FAIL
+               arm; every reader of the _C row is itself :-guarded
+               (the cellC_record + both verdict lines), so NA reads
+               NA. A FAIL arm MUST reach the verdict line (the honest-
+               record law; the r420 cell-A lesson, now closed at the
+               cell-C seat).
+
 r430_gen_splice.py splices these over the tracked r429 runner's bytes;
 r430_make_runner.py judges the emitted runner. The eight r429 gates are
 imported UNCHANGED from r429_shell_blocks (sb29.KV_GATES) -- under the
@@ -319,7 +361,63 @@ V_NEW = "R429_KVTAG_VERDICT GREEN GATE_FAIL=0 lane=${KVD}_${EXP_SLOT}_${EXP_PAGE
 VR_OLD = "R429_KVTAG_VERDICT RED GATE_FAIL=$GATE_FAIL CELLC=fm2_"
 VR_NEW = "R429_KVTAG_VERDICT RED GATE_FAIL=$GATE_FAIL lane=${KVD}_${EXP_SLOT}_${EXP_PAGE} CELLC=fm2_"
 
-RAW_NEW = (LANE_ARG, LANE_GATES, LANE_BOOTINV_LATE)
+# ---- THE CRASH-EVIDENCE SALVAGE ROUND (the mxk8v4 honest red: the engine
+# died at the first LMC store attempt and the --rm container took the
+# traceback with it, the runner died at the bare C-preserve seat before its
+# verdict line -- two runner defects + one instrument) ----------------------
+# THE LIVE MIRROR (spliced immediately after the serve launch -- the maximal
+# coverage seat: the boot window and every later phase; the -F retry swallows
+# the file-open race, stderr hidden):
+TAIL_SEAT_OLD = '    bash $R/serve_arc_b70.sh > "$D/bootC.txt" 2>&1\n'
+TAIL_MIRROR = (
+    '# ---- THE r430 LIVE SERVE-LOG MIRROR (the crash-evidence salvage: the\n'
+    '# mxk8v4 honest red -- the EngineCore died at the first LMC store attempt\n'
+    '# and the --rm container took /root/serve_full.log and the traceback with\n'
+    '# it; the close-out captures read the container LIVE, so a mid-leg engine\n'
+    '# death banked NOTHING. THIS mirror is a HOST-side redirect over docker\n'
+    '# exec tail -F: every byte the engine already wrote is on the host when it\n'
+    '# dies -- the traceback, the boot window and the whole serve log all\n'
+    '# survive the container. Started at the launcher seat [the maximal-\n'
+    '# coverage seat]; killed by the EXIT trap BEFORE the restore\'s docker rm;\n'
+    '# joins the leg bank either way -- on a clean leg it cross-checks the\n'
+    '# close-out captures byte for byte.) ----\n'
+    'docker exec $CNAME tail -n +1 -F /root/serve_full.log > "$D/serve_live_tail.log" 2>/dev/null &\n'
+    'TAIL_PID=$!\n'
+)
+
+# THE TRAP CLOSE-OUT (spliced at the head of w14_restore, before the docker
+# rm -- the kill stops the stream, the bytes already survive):
+TRAP_HEAD_OLD = "w14_restore() {\n"
+TAIL_TRAP = (
+    '  # r430: THE LIVE MIRROR CLOSE-OUT (the crash-evidence salvage -- the\n'
+    '  # kill lands BEFORE the docker rm: the host-side bytes survive the\n'
+    '  # container\'s death, the kill only stops the stream. Every deref of\n'
+    '  # this round\'s own variables guarded -- the lane-refusal path exits\n'
+    '  # before D is set, TAIL_PID may never have been assigned, and never\n'
+    '  # `kill 0` -- that would signal the process group)\n'
+    '  if [ -n "${TAIL_PID:-}" ]; then kill "$TAIL_PID" >/dev/null 2>&1 || true; fi\n'
+    '  if [ -n "${D:-}" ] && [ -f "$D/serve_live_tail.log" ]; then\n'
+    '    echo "SERVE_TAIL_MIRROR bytes=$(wc -c < "$D/serve_live_tail.log") (the live serve-log '
+    'mirror banked at $D/serve_live_tail.log -- the crash-evidence salvage)"\n'
+    '  fi\n'
+)
+
+# THE C-PRESERVE GUARD (the bare post-churn captures -> the :-NA class of the
+# pre-churn A row; churn_cell's FAIL arms return with the counters unset):
+CHURN_GUARD_OLD = "CHURN_CUM_C=$CHURN_CUM; STORES1_C=$STORES1; LOADS0_C=$LOADS0; LOADS2_C=$LOADS2\n"
+CHURN_GUARD_NEW = (
+    '# r430: the C captures are :-guarded like the A row -- churn_cell\'s FAIL\n'
+    '# arms (the pass-1 CHURN1 refusal + the pass-2 CHURN2 refusal) return with\n'
+    '# the store/load counters unset and set -u killed the runner HERE on the\n'
+    '# mxk8v4 leg (STORES1: unbound, the verdict line never printed); NA is the\n'
+    '# honest record on a FAIL arm, every reader of the _C row is itself\n'
+    '# :-guarded (the cellC_record + both verdict lines), and a FAIL arm MUST\n'
+    '# reach the verdict line\n'
+    'CHURN_CUM_C=${CHURN_CUM:-NA}; STORES1_C=${STORES1:-NA}; LOADS0_C=${LOADS0:-NA}; LOADS2_C=${LOADS2:-NA}\n'
+)
+
+RAW_NEW = (LANE_ARG, LANE_GATES, LANE_BOOTINV_LATE,
+           TAIL_MIRROR, TAIL_TRAP, CHURN_GUARD_NEW)
 
 # the r429 census rows this leg RETIRES by name (the pinned-geometry
 # gate's rows; every other r429 row rides the id swap -- restated with

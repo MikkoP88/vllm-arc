@@ -261,6 +261,16 @@ khealth() {
 }
 
 w14_restore() {
+  # r430: THE LIVE MIRROR CLOSE-OUT (the crash-evidence salvage -- the
+  # kill lands BEFORE the docker rm: the host-side bytes survive the
+  # container's death, the kill only stops the stream. Every deref of
+  # this round's own variables guarded -- the lane-refusal path exits
+  # before D is set, TAIL_PID may never have been assigned, and never
+  # `kill 0` -- that would signal the process group)
+  if [ -n "${TAIL_PID:-}" ]; then kill "$TAIL_PID" >/dev/null 2>&1 || true; fi
+  if [ -n "${D:-}" ] && [ -f "$D/serve_live_tail.log" ]; then
+    echo "SERVE_TAIL_MIRROR bytes=$(wc -c < "$D/serve_live_tail.log") (the live serve-log mirror banked at $D/serve_live_tail.log -- the crash-evidence salvage)"
+  fi
   docker rm -f $CNAME >/dev/null 2>&1
   if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^arc-'; then
     echo "W14_RESTORE_SKIPPED (arc leg in flight -- its trap owns the restore)"
@@ -3379,6 +3389,19 @@ env ARC_IMAGE=$IMG ARC_NAME=$CNAME \
     ARC_PD_LMCDIAG_AD=$ADAPTER_PATCH \
     VLLM_ARC_R429_LADDER=1 \
     bash $R/serve_arc_b70.sh > "$D/bootC.txt" 2>&1
+# ---- THE r430 LIVE SERVE-LOG MIRROR (the crash-evidence salvage: the
+# mxk8v4 honest red -- the EngineCore died at the first LMC store attempt
+# and the --rm container took /root/serve_full.log and the traceback with
+# it; the close-out captures read the container LIVE, so a mid-leg engine
+# death banked NOTHING. THIS mirror is a HOST-side redirect over docker
+# exec tail -F: every byte the engine already wrote is on the host when it
+# dies -- the traceback, the boot window and the whole serve log all
+# survive the container. Started at the launcher seat [the maximal-
+# coverage seat]; killed by the EXIT trap BEFORE the restore's docker rm;
+# joins the leg bank either way -- on a clean leg it cross-checks the
+# close-out captures byte for byte.) ----
+docker exec $CNAME tail -n +1 -F /root/serve_full.log > "$D/serve_live_tail.log" 2>/dev/null &
+TAIL_PID=$!
 grep -q "ARC_SERVE_P7 textonly=1 compile=graph topk=fused plecache=15g idxdtype=fp8" "$D/bootC.txt" \
   || { echo "R430_C_P7LINE: FAIL"; GATE_FAIL=$((GATE_FAIL+1)); }
 grep -q "ARC_SERVE_LAUNCHED .*graph=1 spec=3 gmu=" "$D/bootC.txt" \
@@ -3557,7 +3580,14 @@ done
 # the store->churn->load cycle under the probe (the markers fire
 # at the seam: [fmwrap] at the first store's overlay import, [fm2] per store transfer, [fm3] per load transfer)
 churn_cell
-CHURN_CUM_C=$CHURN_CUM; STORES1_C=$STORES1; LOADS0_C=$LOADS0; LOADS2_C=$LOADS2
+# r430: the C captures are :-guarded like the A row -- churn_cell's FAIL
+# arms (the pass-1 CHURN1 refusal + the pass-2 CHURN2 refusal) return with
+# the store/load counters unset and set -u killed the runner HERE on the
+# mxk8v4 leg (STORES1: unbound, the verdict line never printed); NA is the
+# honest record on a FAIL arm, every reader of the _C row is itself
+# :-guarded (the cellC_record + both verdict lines), and a FAIL arm MUST
+# reach the verdict line
+CHURN_CUM_C=${CHURN_CUM:-NA}; STORES1_C=${STORES1:-NA}; LOADS0_C=${LOADS0:-NA}; LOADS2_C=${LOADS2:-NA}
 # ---- THE FMWRAP SEAT GATE (r420: the wrap installed at THE
 # INSTANCE SEAT -- the r416 seat law: the stock connector invokes
 # the DeviceOps INSTANCE attribute, which the e01 re-pin binds at

@@ -17,6 +17,18 @@ above it):
        banked GREEN, never re-run), the serve env's ONE hardcoded
        ARC_KVDTYPE seat re-told to $KVD, the cell-C begin echo's lane
        term
+  (2b) THE CRASH-EVIDENCE SALVAGE ROUND (the mxk8v4 honest red: the
+       engine died at the first LMC store attempt and the --rm
+       container took the traceback with it, the runner died at the
+       bare C-preserve seat BEFORE its own verdict line): the C
+       captures :-guarded like the pre-churn A row (NA on a FAIL arm --
+       a FAIL arm MUST reach the verdict line, the honest-record law),
+       THE LIVE SERVE-LOG MIRROR started at the launcher seat (a
+       HOST-side redirect over docker exec tail -F -- every byte the
+       engine already wrote is on the host when the engine dies, so a
+       mid-leg crash leaves its traceback in the leg dir), and the
+       trap's mirror close-out (the kill BEFORE the restore's docker rm
+       + the byte-count salvage line, every deref guarded)
   (3)  THE FMREG RETIREMENT (the anchor slice: the r420 pinned-geometry
        announce gate RETIRED whole -- its fp8 pin is lane-specific; its
        law subsumed + lane-generalized by THE BOOT-INV ROW-WIDTH TRIAD;
@@ -210,6 +222,33 @@ def derive():
                  " fm_census + bootinv_census + unreg_census ",
                  " the markers bracket census name")
 
+    # ---- (2b) THE CRASH-EVIDENCE SALVAGE ROUND (the mxk8v4 honest red
+    # 2026-12-15: the EngineCore died at the first LMC store attempt on the
+    # 400-B asymmetric row, the --rm container took /root/serve_full.log and
+    # the traceback with it, and the runner died at the bare C-preserve seat
+    # on `STORES1: unbound variable` BEFORE its own verdict line -- churn_cell's
+    # FAIL arms return with the store/load counters unset. Two runner defects
+    # + one instrument, all authored in r430_shell_blocks: the C captures
+    # guarded like the pre-churn A row [NA is the honest record on a FAIL arm
+    # -- every reader of the _C row is itself :-guarded: the cellC_record +
+    # both verdict lines; a FAIL arm MUST reach the verdict line]; the live
+    # serve-log mirror [a HOST-side redirect over docker exec tail -F started
+    # at the launcher seat -- the maximal-coverage seat: the boot window and
+    # every later phase; the bytes already written survive the container's
+    # death]; the trap's mirror close-out [the kill BEFORE the restore's
+    # docker rm + the byte-count salvage line, every deref guarded -- the
+    # lane-refusal path exits before D is set, and never `kill 0`, that would
+    # signal the process group]. The trap seat is the FUNCTION OPENING, so the
+    # kill lands ahead of the rm by construction) ----
+    body = _rep1(body, sb.CHURN_GUARD_OLD, sb.CHURN_GUARD_NEW, "the C-preserve guard")
+    body = _rep1(body, sb.TAIL_SEAT_OLD, sb.TAIL_SEAT_OLD + sb.TAIL_MIRROR,
+                 "the live mirror seat")
+    body = _rep1(body, sb.TRAP_HEAD_OLD, sb.TRAP_HEAD_OLD + sb.TAIL_TRAP,
+                 "the trap mirror close-out")
+    report.append("R430_SALVAGE_OK (the crash-evidence round: guard=1 mirror=1 trapkill=1"
+                  " -- the FAIL arm reaches the verdict, the traceback survives the"
+                  " container)")
+
     # ---- (3) THE FMREG RETIREMENT (the anchor slice: FMREG_HEAD through
     # the next block's header, replaced by the retirement note) ----
     if body.count(sb.FMREG_HEAD) != 1:
@@ -303,7 +342,8 @@ def derive():
     ship, runner_md5 = build_ship(stext, runner)
     oracle_v2 = gs27._oracle_text()
     raw_extra = [text.HEAD_A, text.HEAD_B, sb.LANE_ARG, sb.LANE_GATES, sb.FMREG_RETIRE,
-                 sb.LANE_BOOTINV_LATE, text.BEGIN, text.NEXT_GREEN_DELIV_NEW,
+                 sb.LANE_BOOTINV_LATE, sb.TAIL_MIRROR, sb.TAIL_TRAP, sb.CHURN_GUARD_NEW,
+                 text.BEGIN, text.NEXT_GREEN_DELIV_NEW,
                  text.NEXT_GREEN_TAIL_NEW, text.NEXT_RED_CORPORA_NEW,
                  text.NEXT_RED_DECOMP_NEW, oracle_v2]
     report.append("R430_DERIVE_BODY_OK carried={} body={} runner_md5={}".format(

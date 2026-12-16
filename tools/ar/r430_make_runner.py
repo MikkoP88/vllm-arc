@@ -149,6 +149,19 @@ RUNNER_CENSUS = carried(mr29.RUNNER_CENSUS, RUNNER_DROP) + (
     ("bootinv_census fmreg_row_ok=$FM_OKN fmreg_tot=$FM_TOTN tp0=$FM_TP0 tp1=$FM_TP1", 1),
     ("FMREG_TOT=$FM_TOTN", 1), ("seat=post-first-store", 1),
     ("R430_CELLC_BEGIN lane=$KVD", 1),
+    # THE CRASH-EVIDENCE SALVAGE ROUND (the mxk8v4 honest red: the engine
+    # died at the first LMC store and the --rm container took the traceback
+    # with it, the runner died at the bare C-preserve seat before its own
+    # verdict line -- the C captures :-guarded like the pre-churn A row [NA
+    # on a FAIL arm, the verdict always reached], the live serve-log mirror
+    # [a host-side redirect over docker exec tail -F started at the launcher
+    # seat, killed by the trap BEFORE the restore's docker rm] + the trap's
+    # byte-count salvage line)
+    ("CHURN_CUM_C=$CHURN_CUM; STORES1_C=$STORES1; LOADS0_C=$LOADS0; LOADS2_C=$LOADS2", 0),
+    ("CHURN_CUM_C=${CHURN_CUM:-NA}; STORES1_C=${STORES1:-NA}; LOADS0_C=${LOADS0:-NA}; "
+     "LOADS2_C=${LOADS2:-NA}", 1),
+    ("docker exec $CNAME tail -n +1 -F /root/serve_full.log", 1),
+    ("serve_live_tail.log", 4), ("TAIL_PID", 4), ("SERVE_TAIL_MIRROR", 1),
     # THE GATE-FAIL census: the retired FMREG arm's site replaced by the
     # five lane arms (four at the boot gate seat + the BOOT-INV arm at
     # the post-first-store seat; 79 - 1 + 5 = 83)
