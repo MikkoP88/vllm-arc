@@ -1,0 +1,12 @@
+(Worker_TP0 pid=968) [kvwrap] deferred lmcache=absent conn=0/4 pid=968
+(Worker_TP1 pid=1080) [kvwrap] deferred lmcache=absent conn=0/4 pid=1080
+(Worker_TP1 pid=1080) [kvseedwrap] installed seats=2 at=vllm.v1.worker.mamba_utils,vllm_gaudi.xpu.patches.mamba_lmcache_glue deferred=0 pid=1080
+(Worker_TP0 pid=968) [kvseedwrap] installed seats=2 at=vllm.v1.worker.mamba_utils,vllm_gaudi.xpu.patches.mamba_lmcache_glue deferred=0 pid=968
+[kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=1 pid=1080
+(Worker_TP1 pid=1080) [32;20m[2026-12-16 00:25:02,695] LMCache INFO:[0m [kvtag] role=worker sig=v1,kv-mxk8v4,dt-bfloat16,attn-L11G1Tuint8,idx-L11Tfloat8_e4m3fn,mam-Dbfloat16+float16MalignP589824x1152 walk=scheduler-config cache_dtype=mxk8v4 model_dtype=bfloat16 attn_groups=1 idx_layers=11 mamba=1 [3m(vllm_v1_adapter.py:2586:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=968) [32;20m[2026-12-16 00:25:02,695] LMCache INFO:[0m [kvtag] role=worker sig=v1,kv-mxk8v4,dt-bfloat16,attn-L11G1Tuint8,idx-L11Tfloat8_e4m3fn,mam-Dbfloat16+float16MalignP589824x1152 walk=scheduler-config cache_dtype=mxk8v4 model_dtype=bfloat16 attn_groups=1 idx_layers=11 mamba=1 [3m(vllm_v1_adapter.py:2586:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=968) [kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=1 pid=968
+(EngineCore pid=724) [kvwrap] deferred lmcache=absent conn=0/4 pid=724
+(EngineCore pid=724) [kvseedwrap] deferred seed-absent pid=724
+[kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=1 pid=724
+(EngineCore pid=724) [32;20m[2026-12-16 00:29:58,064] LMCache INFO:[0m [kvtag] role=scheduler sig=v1,kv-mxk8v4,dt-bfloat16,attn-L11G1Tuint8,idx-L11Tfloat8_e4m3fn,mam-Dbfloat16+float16MalignP589824x1152 walk=handoff cache_dtype=mxk8v4 model_dtype=bfloat16 attn_groups=1 idx_layers=11 mamba=1 [3m(vllm_v1_adapter.py:2586:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m

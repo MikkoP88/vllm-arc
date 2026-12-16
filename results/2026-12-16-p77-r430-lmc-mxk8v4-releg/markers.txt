@@ -1,0 +1,36 @@
+lane_census rec_exact=2 rec_fmt=2 rec_nosrc=2 exp_slot=400 exp_page=25600
+f2_record fmt=mxk8v4 head_size=256 slot_bytes=400
+f2_module_bytes=4317
+f2_src """mx_layout.py — MXFP4/MXFP8 KV-cache slot layout + pool arithmetic (P6.47,
+f2_src cache-shape integration (cache slot sizing), the offline harness, and
+f2_src cache = torch.empty(num_blocks, block_size, Hk, slot_bytes, uint8)
+f2_src One slot holds ONE (token, head-of-Hk) pair — K block then V block,
+f2_src each immediately followed by its own E8M0 scale bytes so a block walk
+f2_src touches contiguous bytes (no separate scale tensor, no gather):
+f2_src kernel writes per-Hk-head slots exactly like the wheel's TQ kernels
+f2_src slot_bytes(D, fmt)   bytes per (token, head)
+f2_src byte-compatibility contract mirrors the wheel's turboquant slot
+f2_src def slot_bytes(d: int, fmt: str) -> int:
+f2_src """Bytes per (token, head) slot; fmt in {"mxfp4", "mxfp8", "mxk8v4"}.
+f2_src Mirrors mx_quant.slot_bytes (kept here so engine/report layers can
+bootinv_boot_capture lines=0 (BANKED diagnostic, never a gate -- the announce is a first-store event; the MX lanes fire it at the pass-1 window)
+r421_boot_census walk_handoff=1 wrap=4 hook_ok=4 hook_failed=0 hybrid_prefix=0 lines=42
+kvtag_boot_live wrap_installed=3 wrap_full=3 wrap_deferred_or_absent=3 wrap_probe_fail=0 seedwrap_installed=2 role_sched=1 role_worker=2 sig_none=0 compose_err=0 distinct_sigs=1 lines=12
+pool_c=392183 tokens (the probe boot's own pool read)
+churn_target=pool*5/4=490228 tokens (the LRU eviction margin, cell C's own read)
+warm_trigger before cell churn stores_now=0 polls=3 2026-12-16T00:35:43Z
+mtp_mark s1=912 (the pass-1 native window opens)
+rt_drain_lo stores=0 polls=4 drain=idle (the off-thread lag path before the arm signal moved: BEFORE pass 1)
+rt_lineage_lo  arm=1 (the per-worker store-line count BEFORE pass 1 = THE ARMED WINDOW's lower bound: the armed store indices must equal [lo, hi))
+fmwrap_seat instance=3 module=0 pending=0 probe_fail=0 (the seat census: the instance seat is the live route; module = the class-delegate window; pending = the shadow not yet landed)
+r421_census hook_ok=4 wrap=4 walk=0 walk_total=1 walk_enginecore=1 source_fallback=0 hybrid_ok=0 hybrid_prefix=0 idx11=3 idx22=0 raise=0 hook_failed=0 attach_failed=0 lines=42
+fm_census fm2=0 seam=0 clean=0 concurrent_writer=0 nz=0 nullblk=0 fm3=0 clean3=0 nz3=0 nullblk3=0 fmcap=0 fmskip=0 fmroute=0
+unreg_census shadow_fallback=0 readback_gap=0
+p1_acc=0 p1_dr=0 p1_rate=0.0000 p1_win=-912 | p2_acc=0 p2_dr=0 p2_rate=0.0000 p2_win=0 | ratio=0.0000 | class=UNRESOLVED
+rep_guard len_p1=0 len_p2=0 p1_dom=0.0000 p1_zr=1.0000 p2_dom=0.0000 p2_zr=1.0000 class=UNREADABLE
+rt_census store=0_of_0_fm2 load=0_of_0_fm3 rows=0 hit=0 miss=0 zero_miss=0 distinct_miss=0 off_miss=0 zero_hit=0 zero_stored=0 srcsum=0 same_block_hit=0 skip=0 rtfail=0 empty=0 uncounted=0 lines=0 (the content round trip across the external store: the attention-tier rows the registry saw)
+rt_lineage window=NA sig=0 loads=0 hits=0 p1=0 nonp1=0 smin=None smax=None early=0 late=0 wbad=0 ex=[] seq_bad=0 unread=0 nofile=2 sumbad=0 tbl_extra=0 zdef=0 lineage=UNREADABLE
+r430_hypotheses: slot_plan=BROKEN (walk_enginecore=1 walk=0 nullblk2=0 nullblk3=0 nz2=0/0 nz3=0/0 -- the wrong plan or an unhooked walk: read the r421_census line) | round_trip=UNRESOLVED (the rt census not green: store=0/0 load=0/0 skip=0 rtfail=0 empty=0 uncounted=0 -- no identity verdict over an unread registry) | lineage=UNREADABLE | mtp_acceptance=UNRESOLVED (thin windows) | identity_contract=OPEN (the contract broke or fired partially -- the r420 state can reproduce [the fix never engaged: the slot plan is not corrected]; read the churn_class line) [OPEN] | fm2_postread=clean_0_concurrent_writer_0_of_0
+r43_presence_c kvfmt=0 strided=0 form=0 xfer=0
+fm_captures=3
+warm_trigger before the battery stores_now=0 polls=3 2026-12-16T00:36:20Z

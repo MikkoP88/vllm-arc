@@ -1,0 +1,166 @@
+R430_LMC_BEGIN 2026-12-16T00:20:43Z image=vllm-arc:v0.30.0-b70-p74t lane=mxk8v4 cellC=/models/qwen4-35b-a3b-fp8+ARC_SPEC=3+ARC_SPEC_INDEX_SHARE=1 +IEXP_W13B=1+ARC_GRAPH=1+ARC_LMC=1+ARC_PD_LMCDIAG_DET(the-r420-probe+the-r424-round-trip-registry +the-r427-idx-mamba-registry+the-r429-kvtag-registry:instance-attr-wrap)+ARC_PD_LMCDIAG_AD(the-r429-patched-adapter) +VLLM_ARC_R429_LADDER=1 kv=mxk8v4 slot=400 idx=fp8 bank=/root/build/p77_r430_lmc_mxk8v4 PROBE_CAP=1024 (THE r430 QWEN4 PER-LANE LMC MATRIX ON p74t: CELL C = the r429 chain carried VERBATIM [the r423 gates + the FM census + the fix-round reader laws + the warm trigger + the chunk-plan gate + the battery v2 + THE MX CENSUS v2 + THE KVTAG LADDER] + THE r430 DELIVERABLE [the lane axis: the FIRST MX packed-row ARC_LMC=1 boots on the qwen4 lane -- the r249-repealed legality + the r176 perf posture overridden by EXPLICIT ARC_LMC=1, the QSA packed-row construction record x2 TP ranks + THE BOOT-INV ROW-WIDTH TRIAD + THE F2 SCALE-COVERAGE RECORD per lane, the cross-lane isolation STRUCTURAL by construction: the tag composes the cache_dtype name VERBATIM so kv-mxfp8 / kv-mxk8v4 / kv-mxfp4 never share a key space] -- the fp8_e4m3 lane r429's own banked GREEN, never re-run; ONE lane, ONE verdict per invocation; FOUR offline proof preflights gate the vehicles BEFORE the boot [the mx + tag proofs mount THIS runner: their own lines through the image's OWN log prefixer, read back by the extracted censuses])
+kernel_mark=905067
+R430_MANIFEST_OK (p74t @ fad813dae7e9aa82b0123c46dc614f4a6b6a99f3, the r422 build, p74s parent, p74r grandparent, p74q great-grandparent, p74p great-great-grandparent; the lane's installed-byte dependencies re-proven: the r383 trio + THE W13B ARM SET + THE LMC KIT SET [the r421 adapter 49f4d10b7920539151493044fbaab328 + the r421 hook 83b4baa183958a4e44618fa0e3c0a062 + platform.py 6dc9ad4bab035cc5955ba2454011070e + the r418 detector 563832177444610436af5d15639ed46c + the r418 transfer shadow 6c4dd9f4372b895a8bfa7811b3ab9619 + the HMA connector 8348b5bbf3d1ea1d318594d2e7740ccf])
+R430_SERVESCRIPT_OK (24017a9544c43d3b0397e3003bfcdbd3 the rig's r429 build [the r386 build + the two default-identical r429 passthroughs, both FORMs counted == 1] + the r386 backup restorable @ c02fa7a2ea0b999eb6c74b3316e53ecc -- the build lineage r372 -> r383 -> r386 -> r429 reproduced from tracked bytes by the generator; the LMC block is the base script's own ARC_LMC-gated model-agnostic path)
+R430_NLAYERS_OK (text_config.num_hidden_layers=40, host python3)
+R430_MTPCFG_OK (the mtp layer count=1 -- the 1-layer draft)
+R430_FACOUNT_OK (the staged config's own layer_types: full_attention=10 -> the register census expects 10 attn tensors)
+R430_PLESTORE_OK (/pleoffload_q4a3b: int6 15360344064 B + scales 1280028672 B)
+R430_OVERLAY_OK (the probe kit in place: detector ea6156c4711f17c478417c97af0a713e -- container-layer bind over the installed detector path, the image bytes untouched)
+R430_R416CONTROL_OK (the committed r416 control overlay in place @ eb7a54157215e5c90bc9b72cd5237bbe -- the offline proof's N2 twin: the inertness + RED controls)
+[r420proof] PASS N6 a geometry disagreement still raises through the wrap (ValueError, arc r418) -- the probe adds capture, never behavior
+[r420proof] checks=42 fails=0 []
+R420_PROBEPROOF_OK checks=42 fails=0
+R430_PROBEPROOF_OK (the offline CPU proof GREEN on this image's own bytes + the shipped overlay + the r416 control -- the wheel-hook route, the registry geometry, the D2H/H2D byte classes, the registered readback, the unregistered loud fallback, the r416 inertness + RED twin, the shape refusal; the full run banked at /root/build/p77_r430_lmc_mxk8v4/probeproof.txt)
+R424_RT_CHECK PASS E the ARMED-GATE silence: block_size=0 (the unarmed route) prints NO [r424rt] line
+R424_RT_CHECK PASS G the LINE-FORM census: every [r424rt] line starts with a census prefix (a line the runner cannot count is a silent shortfall)
+R424_RTPROOF_OK checks=33 fails=0
+R424_RTPROOF_OK (the rt registry's offline CPU proof GREEN on this image's own bytes + the shipped overlay -- the store + load line forms in the census form, the HIT arm [stored-object == retrieved-object on the twin], the deliberate-miss control, the first-match law, the skip-prefix + the mixed-lineage arms, the zero-row arm, the armed-window arms [the flag joins / leaves the armed set; p1n names the per-process false-green class], the armed-gate silence, the line-form census; the full run banked at /root/build/p77_r430_lmc_mxk8v4/rtproof.txt)
+R428_MX_CHECK PASS T6 THE BARE TWIN: unprefixed lines read as nopfx, never stray -- the census reads both forms
+R428_MX_CHECK PASS T7 THE BLIND CONTROL: the r427 column-0 rule reads 0 of the prefixed registry lines (the escape reproduced on these very bytes) while the stripped rule reads them all
+R428_MXPROOF_OK checks=52 fails=0
+R428_MXPROOF_OK (the mx registry's offline CPU proof GREEN on this image's own bytes + the r427 vehicle [the proof's own P0c operand] + its committed r424 source + the r429-patched adapter [the live bind's own bytes] -- the store + load line forms in the census form, the HIT arm [stored-object == retrieved-object at both connector seats], the miss arm, the zero-row law, the batched delegation, the deferred install, the capture-failure law [an RT-FAIL line, never a raised engine]; ARM T = THE PREFIX COUPLING: THIS runner's census seat extracted, the proof's OWN registry lines printed through the image's system_utils._add_prefix [plain + colored + bare] and read back by that census [the r427 column-0 tests run beside as the blind control]; the full run banked at /root/build/p77_r430_lmc_mxk8v4/mxproof.txt)
+R429_TAG_CHECK PASS T6 THE BARE TWIN: unprefixed lines read as nopfx, never stray -- the census reads both forms
+R429_TAG_CHECK PASS T7 THE BLIND CONTROL: the r427 column-0 rule reads 0 of the prefixed registry lines (the escape reproduced on these very bytes) while the stripped rule reads them all
+R429_TAGPROOF_OK checks=53 fails=0
+R429_TAGPROOF_OK (THE KVTAG LADDER's offline CPU proof GREEN on this image's own bytes + the shipped r429 overlay + its committed r427 vehicle + the r429-patched adapter -- the overlay's own derivation law, the adapter funnel extracted verbatim, the factory contract arm D0, the identity-isolation A/B D1-D6 on a REAL LMCacheEngine [the same-tag hit, the mxfp8 cross-tag and the untagged lookup MISS ALWAYS, the pre-tag counterfactual HITS the untagged space -- the pre-r429 cross-load class live, additive never destructive], the lookup server E1, the CAP ladder R1-R6 on marked stub seats, KEYMAX exact, the line-form census + the stream law; ARM T = THE PREFIX COUPLING: THIS runner's kvtag census seat extracted, the proof's OWN registry lines printed through the image's system_utils._add_prefix and read back by that census; the full run banked at /root/build/p77_r430_lmc_mxk8v4/tagproof.txt)
+radiance-test
+R430_W14_STOPPED 00:22:04Z (verified: no radiance-test process, host port 8000 unbound)
+R430_CELLC_BEGIN lane=mxk8v4 (the FM2/FM3 byte-fidelity probe boot + the r424 round-trip registry + the r427 idx/mamba registry + THE r429 KVTAG REGISTRY: the cell-A posture + ARC_LMC=1 + the probe overlay via ARC_PD_LMCDIAG_DET + the r429-patched adapter via ARC_PD_LMCDIAG_AD + the arm env VLLM_ARC_R429_LADDER=1; the image untouched, both binds over the installed paths; a stale arc-p74t removed first [the serve build's freshness law keys on image + model + labels ONLY -- the binds are creation-time])
+R430_C_BOOT_OK (cell C health-200 -- the probe overlay mounted: the detector bind over the installed kit path, the image bytes untouched) 00:30:14Z
+R430_C_IDENTITY_OK (the responder on host port 8000 is arc-p74t's own live EngineCore at the identity qwen4-35b-a3b-fp8)
+R430_C_KNOBS_OK (bootC: kvdtype=mxk8v4 -- the lane's KV dtype resolved at the serve layer, --kv-cache-dtype mxk8v4)
+R430_C_LMCFORCE_OK (the serve tool's own NOTE line: ARC_LMC=1 forced on the MX lane -- the r249-repealed legality + the r176 perf posture, both on the record)
+R430_C_MXREC_OK (the QSA packed-row construction record x2 -- format=mxk8v4 slot_bytes=400 page_bytes=25600 source=cache_dtype, both TP ranks, zero divergent mxk8v4 constructions [the r375/r376/r377a banked form])
+R430_C_F2REC_OK (the running image's own mx_layout derives slot_bytes=400 for mxk8v4 at head_size 256 -- the scales ride the slot BY CONSTRUCTION; the composition source banked to markers.txt + /root/build/p77_r430_lmc_mxk8v4/f2_record.txt)
+r421_boot_census walk_handoff=1 wrap=4 hook_ok=4 hook_failed=0 hybrid_prefix=0 lines=42
+kvtag_boot_live wrap_installed=3 wrap_full=3 wrap_deferred_or_absent=3 wrap_probe_fail=0 seedwrap_installed=2 role_sched=1 role_worker=2 sig_none=0 compose_err=0 distinct_sigs=1 lines=12
+R430_TAG_BOOT_OK (the overlay's [kvwrap] installed seat + the adapter's [kvtag] role line in BOTH roles in the ENGINE's log at the healthy boot, ONE sig over the role lines, zero PROBE-FAIL / sig=none / compose_error -- the arm env VLLM_ARC_R429_LADDER=1 + BOTH binds live: ARC_PD_LMCDIAG_DET the overlay, ARC_PD_LMCDIAG_AD the adapter patch; the boot lines banked at /root/build/p77_r430_lmc_mxk8v4/kvtag_boot_lines.txt)
+pool_c=392183 tokens (the probe boot's own pool read)
+churn_target=pool*5/4=490228 tokens (the LRU eviction margin, cell C's own read)
+warm_trigger before cell churn stores_now=0 polls=3 2026-12-16T00:35:43Z
+R430_CHURN_BEGIN (target=490228 tokens vs pool=392183 -- the LRU eviction arithmetic; corpus=110 prompts)
+mtp_mark s1=912 (the pass-1 native window opens)
+rt_drain_lo stores=0 polls=4 drain=idle (the off-thread lag path before the arm signal moved: BEFORE pass 1)
+rt_lineage_lo  arm=1 (the per-worker store-line count BEFORE pass 1 = THE ARMED WINDOW's lower bound: the armed store indices must equal [lo, hi))
+CHURN1_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+R430_A_CHURN1: FAIL (pass 1 returned nothing -- read /root/build/p77_r430_lmc_mxk8v4/churn_pass1.out)
+fmwrap_seat instance=3 module=0 pending=0 probe_fail=0 (the seat census: the instance seat is the live route; module = the class-delegate window; pending = the shadow not yet landed)
+R430_C_FMWRAP_OK (the seat-fixed probe wrap installed at THE INSTANCE SEAT over the r43 shadow x3 -- the live route the stock caller walks; the r394h module-seat conviction CLOSED live: the captures can now fire)
+r421_census hook_ok=4 wrap=4 walk=0 walk_total=1 walk_enginecore=1 source_fallback=0 hybrid_ok=0 hybrid_prefix=0 idx11=3 idx22=0 raise=0 hook_failed=0 attach_failed=0 lines=42
+R430_C_R421HOOK_OK (the r421 hook ARMED: the platform wheel-hook OK line x4 + the wrap printed x4 -- the worker-config handoff is installed on this engine)
+R430_C_R421WALK: FAIL (walk_total=1 handoff=0 enginecore=1 source_fallback=0 hybrid_fixed=0 hybrid_prefix=0 idx11=3 idx22=0 -- total 0 = no scheduler-role walk line [never printed, or a pre-r421 adapter]; source_fallback>0 or the prefix shape = the WRONG-SLOT-PLAN CLASS LIVE [the walk consumed the flattened config]; total>1 = more than one scheduler-role init; read /root/build/p77_r430_lmc_mxk8v4/r421_lines.txt)
+R430_C_R421QUIET_OK (six absences: no fail-loud raise, no scheduler-config fallback walk, no pre-fix hybrid prefix, no idx-22 shape, no wheel-hook FAILED line, no hook attach failure -- the unhooked-flatten class ABSENT)
+fm_census fm2=0 seam=0 clean=0 concurrent_writer=0 nz=0 nullblk=0 fm3=0 clean3=0 nz3=0 nullblk3=0 fmcap=0 fmskip=0 fmroute=0
+R430_C_FM2: FAIL (lines=0 seam=0 clean=0 concurrent_writer=0 nz=0 nullblk=0 fmcap=0 -- nullblk>0 = a store addressed through the null block [the wrong slot plan LIVE: cross-read the r421 walk gate]; seam<lines = a line off the full route/readback form; clean+concurrent_writer<lines = an unclassified line [a frozen DIVERGENCE = a real store-side scramble: read the fails= entries]; clean=0 = no fully clean store; nz<lines = a vacuous transfer; fmcap>0 = a capture fail: read /root/build/p77_r430_lmc_mxk8v4/fm_capture_lines.txt)
+R430_C_FM3: FAIL (lines=0 clean=0 nz=0 nullblk=0 -- nullblk>0 = a load addressed through the null block [the wrong slot plan LIVE: cross-read the r421 walk gate]; clean<lines = a load-side misplacement at the seam on the true readbacks; nz<clean = a vacuous load [block 0 is no stride proof]: read /root/build/p77_r430_lmc_mxk8v4/fm_capture_lines.txt)
+unreg_census shadow_fallback=0 readback_gap=0
+R430_C_UNREGISTERED_QUIET (zero unregistered-pool-ptr fallbacks + zero readback gaps -- every live pool pointer carried a REGISTERED page view: the r418 registry publish covered the whole live path)
+rt_census store=0_of_0_fm2 load=0_of_0_fm3 rows=0 hit=0 miss=0 zero_miss=0 distinct_miss=0 off_miss=0 zero_hit=0 zero_stored=0 srcsum=0 same_block_hit=0 skip=0 rtfail=0 empty=0 uncounted=0 lines=0 (the content round trip across the external store: the attention-tier rows the registry saw)
+R430_C_RTCOUNT: FAIL (the registry did not see every transfer -- read the rt_census line + /root/build/p77_r430_lmc_mxk8v4/rt_lines.txt: store != fm2 or load != fm3 = a transfer without its registry line [cross-read the FM2/FM3 census]; skip>0 = a store without a frozen snapshot; rtfail>0 = the capture raised [read the RT-FAIL lines]; empty>0 = an armed transfer with an empty valid set; uncounted>0 = a line form this census cannot read)
+R430_C_RTMISS: FAIL (THE WRONG-OBJECT CLASS AT THE STORE -- or a census the gate cannot read: miss>0 = rows HANDED BACK THAT THIS PROCESS NEVER STORED [zero_miss = all-zero rows: unwritten memory; distinct_miss]; read /root/build/p77_r430_lmc_mxk8v4/rt_lines.txt + /root/build/p77_r430_lmc_mxk8v4/rt_map.txt: src= names each hit's store event + block]; off_miss>0 = non-zero hit rows stored at ANOTHER intra-block position; hit less than zero_hit+1 = the identity is VACUOUS (only all-zero rows matched: zeros stored, zeros returned); hit != rows = a census/line-form drift; load=0 or the census not green = cross-read the rt_census line)
+R430_C_RTLINE: FAIL (read the rt_lineage line in markers.txt: lineage=FOREIGN = hits an ARMED pass-1 store did NOT carry [nonp1 > 0: a row another request stored through this same worker, or a row the probe's pass 1 never stored -- THE SAME-WORKER WRONG-OBJECT CLASS; rt_map.txt names each load + its sources; the record terms early / late count the hits whose FIRST store lies outside the window]; lineage=VACUOUS = no hit at all [cross-read R430_C_RTMISS]; UNREADABLE = a READER STATE, never a verdict on the engine -- the line names it: nofile > 0 [a bound or arm file unreadable]; sumbad > 0 [a bound table's row counts do not sum to its boundary's own store-line count]; tbl_extra > 0 [a table names a worker the registry never saw]; unread > 0 [a load line with an unreadable field or an out-of-range p1n]; seq_bad > 0 [si is not the line ordinal among its worker's store lines]; wbad > 0 [the armed store indices != the store-line window: a store raced a bound]; sig=0 [an arm file is not 1 idle at lo / 0 idle at hi]; loads=0; NA = no class read; RTCOUNT not green = never evaluated over an unproven census)
+R430_C_MTPACC: FAIL (the windows are too thin to discriminate -- never green over thin evidence; p1_acc=0 p1_dr=0 p1_rate=0.0000 p1_win=-912 | p2_acc=0 p2_dr=0 p2_rate=0.0000 p2_win=0 | ratio=0.0000 | class=UNRESOLVED)
+r430_hypotheses: slot_plan=BROKEN (walk_enginecore=1 walk=0 nullblk2=0 nullblk3=0 nz2=0/0 nz3=0/0 -- the wrong plan or an unhooked walk: read the r421_census line) | round_trip=UNRESOLVED (the rt census not green: store=0/0 load=0/0 skip=0 rtfail=0 empty=0 uncounted=0 -- no identity verdict over an unread registry) | lineage=UNREADABLE | mtp_acceptance=UNRESOLVED (thin windows) | identity_contract=OPEN (the contract broke or fired partially -- the r420 state can reproduce [the fix never engaged: the slot plan is not corrected]; read the churn_class line) [OPEN] | fm2_postread=clean_0_concurrent_writer_0_of_0
+r43_presence_c kvfmt=0 strided=0 form=0 xfer=0
+R430_C_KVFMT_PRESENT: FAIL (kvfmt=0 strided=0 -- the announce ABSENT in the probe boot = the fix's detector half never engaged: read the discovery window + the kit-md5 preflight)
+R430_C_FORM_PRESENT: FAIL (form=dim1rec absent -- the r412 canonicalization never engaged on the probe boot; NOTE a form=dim2 tail with the rest green = the AS-HANDED class [this boot's register recovery did NOT re-sort] -- cross-read the banked r394g hand-off record before touching anything)
+R430_C_XFER_PRESENT: FAIL (zero [r43xfer] lines in the probe boot -- the shadow never fired a transfer: the FM gates would be vacuous; read the transfer window + the [fmwrap] seat census)
+R430_C_SEEDDROP_QUIET (zero glue drop-warnings under the probe -- the _lmc_seed_write want_idx branch never fired: every retrieved mamba seed written through)
+R430_C_EXTHR: FAIL (every External prefix cache hit rate line reads 0.0% -- the false-pass law: no external retrieval engaged, every load gate vacuous = RED; read /root/build/p77_r430_lmc_mxk8v4/churn_hitrate.txt + /root/build/p77_r430_lmc_mxk8v4/load_event_lines.txt)
+R430_C_SEEDGUARD_QUIET (zero raises under the probe cell too -- the r407 fix green under the overlay)
+fm_captures=3
+R430_C_TRACEBACK: FAIL (5 in the probe cell serve log -- the overlay window)
+warm_trigger before the battery stores_now=0 polls=3 2026-12-16T00:36:20Z
+L1_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L1 s=912 e=912
+L2_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L2 s=912 e=912
+L3_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L3 s=912 e=912
+L4_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L4 s=912 e=912
+L5_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L5 s=912 e=912
+L6_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L6 s=912 e=912
+L7_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L7 s=912 e=912
+L8_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L8 s=912 e=912
+L9_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L9 s=912 e=912
+L10_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark L10 s=912 e=912
+N1_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N1 s=912 e=912
+N2_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N2 s=912 e=912
+N3_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N3 s=912 e=912
+N4_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N4 s=912 e=912
+N5_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N5 s=912 e=912
+N6_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N6 s=912 e=912
+N7_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N7 s=912 e=912
+N8_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N8 s=912 e=912
+N9_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N9 s=912 e=912
+N10_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark N10 s=912 e=912
+LS1_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark LS1 s=912 e=912
+LS2_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark LS2 s=912 e=912
+LS3_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark LS3 s=912 e=912
+LS4_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark LS4 s=912 e=912
+LS5_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark LS5 s=912 e=912
+LS6_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark LS6 s=912 e=912
+NS1_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark NS1 s=912 e=912
+NS2_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark NS2 s=912 e=912
+NS3_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark NS3 s=912 e=912
+NS4_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark NS4 s=912 e=912
+NS5_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark NS5 s=912 e=912
+NS6_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark NS6 s=912 e=912
+R1L_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark R1L s=912 e=912
+R2L_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark R2L s=912 e=912
+R3L_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark R3L s=912 e=912
+R4L_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark R4L s=912 e=912
+R1N_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark R1N s=912 e=912
+R2N_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark R2N s=912 e=912
+R3N_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark R3N s=912 e=912
+R4N_PARSE_FAIL Expecting value: line 1 column 1 (char 0)
+bat_mark R4N s=912 e=912
+/root/build/r430_lmc_matrix_p74t.sh: line 1322: MTP_E1: unbound variable
+SERVE_TAIL_MIRROR bytes=243770 (the live serve-log mirror banked at /root/build/p77_r430_lmc_mxk8v4/serve_live_tail.log -- the crash-evidence salvage)
+W14_ATTEMPT 1 2026-12-16T00:41:56Z
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_GPU_MEM_BEFORE_BOOT dev0=43MiB dev1=43MiB
+W14_ENGINE_SETTLE 2026-12-16T00:45:57Z attempt=1 since_restart=241s (no boot inside 240s of the restart -- the r425 bcs-reset class)
+W14_SERVE_LAUNCHED 2026-12-16T00:45:57Z log=/root/build/logs/w14_restore_20261216_004156/w14_serve_only.out
+W14_HEALTH_OK 2026-12-16T00:50:40Z
+W14_KERNEL_EVENTS n=0 (xe engine resets / coredumps / wedged lines new during this restore; 0 is clean)
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261216_004156
+W14_RESTORE rc=0 2026-12-16T00:50:47Z log=/root/build/p77_r430_lmc_mxk8v4/w14_restore.log
