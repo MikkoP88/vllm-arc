@@ -1319,8 +1319,22 @@ bat_census() {  # every battery window + the P1/P2 windows, sliced from the capt
   docker cp $CNAME:/root/serve_full.log "$D/serveC_afterbat.log" >/dev/null 2>&1 || true
   mkdir -p "$D/bat/win"
   : > "$D/bat/census.txt"
-  sed -n "$((MTP_S1 + 1)),${MTP_E1}p" "$D/serveC_afterbat.log" > "$D/bat/win/P1.log" 2>/dev/null || true
-  sed -n "$((MTP_S2 + 1)),${MTP_E2}p" "$D/serveC_afterbat.log" > "$D/bat/win/P2.log" 2>/dev/null || true
+  # r430 fix round 2: the MTP window markers read BARE under set -u and the
+  # mxk8v4 crash arm killed the runner here (MTP_E1: unbound variable at the
+  # old line 1322 -- the engine died before the P1 window opened, the
+  # verdict line never printed again). An unset marker banks a truly EMPTY
+  # window (NOT the naive ${MTP_E1:-0}: a backward sed range 1,0 captures
+  # serve-log line 1 -- a vacuity trap); a FAIL arm MUST reach the verdict
+  if [ -n "${MTP_S1:-}" ] && [ -n "${MTP_E1:-}" ]; then
+    sed -n "$((MTP_S1 + 1)),${MTP_E1}p" "$D/serveC_afterbat.log" > "$D/bat/win/P1.log" 2>/dev/null || true
+  else
+    : > "$D/bat/win/P1.log" 2>/dev/null || true
+  fi
+  if [ -n "${MTP_S2:-}" ] && [ -n "${MTP_E2:-}" ]; then
+    sed -n "$((MTP_S2 + 1)),${MTP_E2}p" "$D/serveC_afterbat.log" > "$D/bat/win/P2.log" 2>/dev/null || true
+  else
+    : > "$D/bat/win/P2.log" 2>/dev/null || true
+  fi
   chunk_read "P1=free:$D/bat/win/P1.log" >> "$D/bat/census.txt" 2>&1 || true
   chunk_read "P2=free:$D/bat/win/P2.log" >> "$D/bat/census.txt" 2>&1 || true
   while read -r tag s e; do
@@ -3636,10 +3650,10 @@ fi
 R421_HOOK=$(gcount "wheel hook core <- patches.sched_kv_config_handoff OK")
 R421_WRAP=$(gcount "arc r421: generate_scheduler_kv_cache_config wrapped")
 R421_WALK_TOT=$(gcount "LMCache scheduler walk source=")
-R421_WALK=$(gcount "LMCache scheduler walk source=handoff (fa_gidx=5 fa_gidxs=\[5\] idx_layers=11)")
+R421_WALK=$(gcount "LMCache scheduler walk source=handoff (fa_gidx=[1-9][0-9]* fa_gidxs=\[[1-9][0-9]*\] idx_layers=11)")
 R421_WALK_EC=$(gcount "^(EngineCore pid=[0-9]*) .*LMCache scheduler walk source=")
 R421_SRCFALL=$(gcount "LMCache scheduler walk source=scheduler-config")
-R421_HM_OK=$(gcount "LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=5 fa_gidxs=\[5\] ")
+R421_HM_OK=$(gcount "LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=[1-9][0-9]* fa_gidxs=\[[1-9][0-9]*\] ")
 R421_HM_BAD=$(gcount "fa_gidx=0 fa_gidxs=\[\]")
 R421_IDX11=$(gcount "LMCache compressed idx layers: 11 ")
 R421_IDX22=$(gcount "LMCache compressed idx layers: 22 ")
@@ -3647,16 +3661,18 @@ R421_RAISE=$(gcount "arc r421: LMCache scheduler-role walk classified")
 R421_HKFAIL=$(gcount "wheel hook .* FAILED")
 R421_ATTRFAIL=$(gcount "arc r421: sched_kv_config_handoff could not attach")
 docker exec $CNAME grep -E "arc r421: |LMCache scheduler walk source|LMCache hybrid mode|LMCache compressed idx layers|ArcXpuPlatform: .*wheel hook" /root/serve_full.log > "$D/r421_lines.txt" 2>/dev/null || true
-echo "r421_census hook_ok=$R421_HOOK wrap=$R421_WRAP walk=$R421_WALK walk_total=$R421_WALK_TOT walk_enginecore=$R421_WALK_EC source_fallback=$R421_SRCFALL hybrid_ok=$R421_HM_OK hybrid_prefix=$R421_HM_BAD idx11=$R421_IDX11 idx22=$R421_IDX22 raise=$R421_RAISE hook_failed=$R421_HKFAIL attach_failed=$R421_ATTRFAIL lines=$(wc -l < "$D/r421_lines.txt" 2>/dev/null || echo 0)" | tee -a "$D/markers.txt"
+R421_WALK_FA=$(sed -n "s/.*LMCache scheduler walk source=handoff (fa_gidx=\([1-9][0-9]*\).*/\1/p" "$D/r421_lines.txt" 2>/dev/null | head -1)
+R421_HM_FA=$(sed -n "s/.*LMCache hybrid mode: attn layers=11 mamba layers=31 (fa_gidx=\([1-9][0-9]*\).*/\1/p" "$D/r421_lines.txt" 2>/dev/null | head -1)
+echo "r421_census hook_ok=$R421_HOOK wrap=$R421_WRAP walk=$R421_WALK walk_total=$R421_WALK_TOT walk_enginecore=$R421_WALK_EC source_fallback=$R421_SRCFALL hybrid_ok=$R421_HM_OK hybrid_prefix=$R421_HM_BAD idx11=$R421_IDX11 idx22=$R421_IDX22 raise=$R421_RAISE hook_failed=$R421_HKFAIL attach_failed=$R421_ATTRFAIL walk_fa=$R421_WALK_FA hm_fa=$R421_HM_FA lines=$(wc -l < "$D/r421_lines.txt" 2>/dev/null || echo 0)" | tee -a "$D/markers.txt"
 if [ "${R421_HOOK:-0}" -ge 1 ] && [ "${R421_WRAP:-0}" -ge 1 ]; then
   echo "R430_C_R421HOOK_OK (the r421 hook ARMED: the platform wheel-hook OK line x$R421_HOOK + the wrap printed x$R421_WRAP -- the worker-config handoff is installed on this engine)"
 else
   echo "R430_C_R421HOOK: FAIL (hook_ok=${R421_HOOK:-NA} wrap=${R421_WRAP:-NA} hook_failed=${R421_HKFAIL:-NA} attach_failed=${R421_ATTRFAIL:-NA} -- the r421 hook is NOT armed: zero = the _WHEEL_HOOKS entry or the hook file never loaded [the kit-md5 preflight names which]; a FAILED line = the patch raised at install = the unhooked flatten LIVE = RED)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
-if [ "${R421_WALK_TOT:-0}" = "1" ] && [ "${R421_WALK:-0}" = "1" ] && [ "${R421_WALK_EC:-0}" = "1" ] && [ "${R421_HM_OK:-0}" = "3" ] && [ "${R421_IDX11:-0}" = "3" ]; then
-  echo "R430_C_R421WALK_OK (THE r421 FIX AT THE LIVE SEAM: the scheduler-role walk read the worker-config handoff -- walk source=handoff, fa_gidx=5 [the REAL full-attention group], fa_gidxs=[5], idx_layers=11 -- exactly once, in the EngineCore; the hybrid + idx sibling lines in their fixed shapes x$R421_HM_OK / x$R421_IDX11 [two workers + the EngineCore])"
+if [ "${R421_WALK_TOT:-0}" = "1" ] && [ "${R421_WALK:-0}" = "1" ] && [ "${R421_WALK_EC:-0}" = "1" ] && [ "${R421_HM_OK:-0}" = "3" ] && [ "${R421_IDX11:-0}" = "3" ] && [ -n "${R421_WALK_FA:-}" ] && [ "${R421_WALK_FA:-}" = "${R421_HM_FA:-}" ]; then
+  echo "R430_C_R421WALK_OK (THE r421 FIX AT THE LIVE SEAM: the scheduler-role walk read the worker-config handoff -- walk source=handoff, fa_gidx=$R421_WALK_FA [the lane's own full-attention group index -- the kv-cache group list is page-size ordered, so the index is LANE GEOMETRY (fp8/mxfp8 5, mxk8v4 6), never pinned; cross-checked EQUAL to the hybrid sibling's own fa_gidx], idx_layers=11 -- exactly once, in the EngineCore; the hybrid + idx sibling lines in their fixed shapes x$R421_HM_OK / x$R421_IDX11 [two workers + the EngineCore])"
 else
-  echo "R430_C_R421WALK: FAIL (walk_total=${R421_WALK_TOT:-NA} handoff=${R421_WALK:-NA} enginecore=${R421_WALK_EC:-NA} source_fallback=${R421_SRCFALL:-NA} hybrid_fixed=${R421_HM_OK:-NA} hybrid_prefix=${R421_HM_BAD:-NA} idx11=${R421_IDX11:-NA} idx22=${R421_IDX22:-NA} -- total 0 = no scheduler-role walk line [never printed, or a pre-r421 adapter]; source_fallback>0 or the prefix shape = the WRONG-SLOT-PLAN CLASS LIVE [the walk consumed the flattened config]; total>1 = more than one scheduler-role init; read $D/r421_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+  echo "R430_C_R421WALK: FAIL (walk_total=${R421_WALK_TOT:-NA} handoff=${R421_WALK:-NA} enginecore=${R421_WALK_EC:-NA} source_fallback=${R421_SRCFALL:-NA} hybrid_fixed=${R421_HM_OK:-NA} hybrid_prefix=${R421_HM_BAD:-NA} walk_fa=${R421_WALK_FA:-NA} hm_fa=${R421_HM_FA:-NA} idx11=${R421_IDX11:-NA} idx22=${R421_IDX22:-NA} -- total 0 = no scheduler-role walk line [never printed, or a pre-r421 adapter]; source_fallback>0 or the prefix shape = the WRONG-SLOT-PLAN CLASS LIVE [the walk consumed the flattened config]; walk_fa=/hm_fa= empty or UNEQUAL = the walk and the hybrid sibling disagree on the attention group index [D19: the index itself is lane geometry -- the equality is the invariant]; total>1 = more than one scheduler-role init; read $D/r421_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
 if [ "${R421_RAISE:-1}" = "0" ] && [ "${R421_SRCFALL:-1}" = "0" ] && [ "${R421_HM_BAD:-1}" = "0" ] && [ "${R421_IDX22:-1}" = "0" ] && [ "${R421_HKFAIL:-1}" = "0" ] && [ "${R421_ATTRFAIL:-1}" = "0" ]; then
   echo "R430_C_R421QUIET_OK (six absences: no fail-loud raise, no scheduler-config fallback walk, no pre-fix hybrid prefix, no idx-22 shape, no wheel-hook FAILED line, no hook attach failure -- the unhooked-flatten class ABSENT)"
@@ -4105,7 +4121,7 @@ esac
 SPFIX=0
 if [ "${R421_WALK_EC:-0}" = "1" ] && [ "${R421_WALK:-0}" = "1" ] && [ "${FM2_NULL:-1}" = "0" ] && [ "${FM3_NULL:-1}" = "0" ] && [ "${FM2_NZN:-0}" = "${FM2_TOT:-x}" ] && [ "${FM2_TOT:-0}" -ge 1 ] && [ "${FM3_TOT:-0}" -ge 1 ]; then
   SPFIX=1
-  SPV="FIXED (the scheduler-role walk through the handoff in the EngineCore -- fa_gidx=5, the REAL full-attention table, the selector the slot formula reads -- + ZERO null-block labels across $FM2_TOT store + $FM3_TOT load transfers; a per-event table identity is not observable at the label level -- the outcome verdicts are the cross-read)"
+  SPV="FIXED (the scheduler-role walk through the handoff in the EngineCore -- fa_gidx=$R421_WALK_FA, the REAL full-attention table, the selector the slot formula reads -- + ZERO null-block labels across $FM2_TOT store + $FM3_TOT load transfers; a per-event table identity is not observable at the label level -- the outcome verdicts are the cross-read)"
 else
   SPV="BROKEN (walk_enginecore=${R421_WALK_EC:-NA} walk=${R421_WALK:-NA} nullblk2=${FM2_NULL:-NA} nullblk3=${FM3_NULL:-NA} nz2=${FM2_NZN:-NA}/${FM2_TOT:-NA} nz3=${FM3_NZN:-NA}/${FM3_TOT:-NA} -- the wrong plan or an unhooked walk: read the r421_census line)"
 fi

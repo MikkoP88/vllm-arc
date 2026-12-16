@@ -162,6 +162,38 @@ RUNNER_CENSUS = carried(mr29.RUNNER_CENSUS, RUNNER_DROP) + (
      "LOADS2_C=${LOADS2:-NA}", 1),
     ("docker exec $CNAME tail -n +1 -F /root/serve_full.log", 1),
     ("serve_live_tail.log", 4), ("TAIL_PID", 4), ("SERVE_TAIL_MIRROR", 1),
+    # THE D19+D21 FIX ROUND 2 (the mxk8v4 run-2 red: the r421 full-census
+    # needles hard-pinned the fp8/mxfp8 group layout fa_gidx=5 and
+    # false-red'd the mxk8v4 lane whose attn group legitimately lands at
+    # index 6 [page-size-ordered group list -- LANE GEOMETRY, never a
+    # truth; the banked run-2 r421_lines.txt shows the walk fired
+    # CORRECTLY: source=handoff once in the EngineCore, the hybrid
+    # sibling printing the SAME index]; the fixed needles pin the
+    # STRUCTURAL invariants and CROSS-CHECK walk fa == hybrid fa. The
+    # bat_census MTP window markers read BARE under set -u on the crash
+    # arm [MTP_E1: unbound variable, the verdict never printed again] --
+    # the skip-if-unset form banks a truly EMPTY window, never the naive
+    # :-0 backward sed range [1,0 captures serve-log line 1]).
+    # Pins: the two old needles GONE whole (the r423 leg's own historical
+    # comment keeps its measured fa_gidx=5 -- the r423 lane's truth, not
+    # a needle); the two new needles + the two extractions + the echo +
+    # the gate + the prose seats each exactly once.
+    ("fa_gidx=5 fa_gidxs=\\[5\\] idx_layers=11)", 0),
+    ("mamba layers=31 (fa_gidx=5 fa_gidxs=\\[5\\] ", 0),
+    ("fa_gidx=[1-9][0-9]* fa_gidxs=\\[[1-9][0-9]*\\] idx_layers=11)", 1),
+    ("mamba layers=31 (fa_gidx=[1-9][0-9]* fa_gidxs=\\[[1-9][0-9]*\\] ", 1),
+    ("R421_WALK_FA=$(sed -n", 1), ("R421_HM_FA=$(sed -n", 1),
+    ("walk_fa=$R421_WALK_FA hm_fa=$R421_HM_FA", 1),
+    ('[ "${R421_WALK_FA:-}" = "${R421_HM_FA:-}" ]; then', 1),
+    ('if [ -n "${MTP_S1:-}" ] && [ -n "${MTP_E1:-}" ]; then', 1),
+    ('sed -n "$((MTP_S1 + 1)),${MTP_E1}p" "$D/serveC_afterbat.log" > '
+     '"$D/bat/win/P1.log"', 1),
+    (": > \"$D/bat/win/P1.log\" 2>/dev/null", 1),
+    (": > \"$D/bat/win/P2.log\" 2>/dev/null", 1),
+    ("cross-checked EQUAL to the hybrid sibling", 1),
+    ("the index itself is lane geometry -- the equality is the invariant", 1),
+    ("fa_gidx=$R421_WALK_FA, the REAL full-attention table", 1),
+    ("walk_fa=${R421_WALK_FA:-NA} hm_fa=${R421_HM_FA:-NA}", 1),
     # THE GATE-FAIL census: the retired FMREG arm's site replaced by the
     # five lane arms (four at the boot gate seat + the BOOT-INV arm at
     # the post-first-store seat; 79 - 1 + 5 = 83)

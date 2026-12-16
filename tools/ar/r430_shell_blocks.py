@@ -416,8 +416,120 @@ CHURN_GUARD_NEW = (
     'CHURN_CUM_C=${CHURN_CUM:-NA}; STORES1_C=${STORES1:-NA}; LOADS0_C=${LOADS0:-NA}; LOADS2_C=${LOADS2:-NA}\n'
 )
 
+# ---- THE D19+D21 FIX ROUND 2 (the mxk8v4 run-2 red, 2026-12-16) ----
+# D19, THE FORM-INTOLERANT WALK NEEDLES: the r421 full-census needles
+# hard-pinned the fp8/mxfp8 group layout (fa_gidx=5) and false-red'd the
+# mxk8v4 lane whose full-attention group legitimately lands at index 6
+# -- the kv-cache group list is page-size ordered, so the attn group
+# index is LANE GEOMETRY (the 25600-B attn page crosses the idx group's
+# own page where the 33792-B page does not), never a truth. The walk
+# itself fired CORRECTLY on both lanes (source=handoff, exactly once,
+# in the EngineCore, idx_layers=11, the hybrid sibling printing the
+# SAME index -- 5 on mxfp8, 6 on mxk8v4: the banked run-2
+# r421_lines.txt). The fixed needles pin the STRUCTURAL invariants
+# (source, once, EngineCore, idx_layers=11, attn 11 + mamba 31, the
+# single-member fa_gidxs) and CROSS-CHECK the walk's own fa_gidx equal
+# to the hybrid sibling's -- the equality is the truth, the r427
+# form-tolerance law again (parse the observed form, never a pinned
+# geometry). [1-9] leading digit: the only excluded value is the KNOWN
+# bad class fa_gidx=0 fa_gidxs=[] (the not-found form, the HM_BAD
+# needle's own definition).
+# D21, THE BAT_CENSUS WINDOW GUARDS: the MTP window markers read BARE
+# under set -u and the mxk8v4 crash arm killed the runner at its line
+# 1322 (MTP_E1: unbound variable -- the engine died before the P1
+# window opened, so the markers were never set; the verdict line never
+# printed AGAIN, one defect past the C-preserve guard). The honest fix
+# is the skip-if-unset form -- NOT the naive ${MTP_E1:-0} of the
+# spec_window seats: a backward sed range 1,0 captures serve-log line
+# 1, a vacuity trap -- an UNSET marker banks a truly EMPTY window
+# file, the honest vacuous record; a FAIL arm MUST reach the verdict
+# line.
+
+BATC_GUARD_OLD = (
+    '  sed -n "$((MTP_S1 + 1)),${MTP_E1}p" "$D/serveC_afterbat.log" > "$D/bat/win/P1.log" 2>/dev/null || true\n'
+    '  sed -n "$((MTP_S2 + 1)),${MTP_E2}p" "$D/serveC_afterbat.log" > "$D/bat/win/P2.log" 2>/dev/null || true\n'
+)
+BATC_GUARD_NEW = (
+    '  # r430 fix round 2: the MTP window markers read BARE under set -u and the\n'
+    '  # mxk8v4 crash arm killed the runner here (MTP_E1: unbound variable at the\n'
+    '  # old line 1322 -- the engine died before the P1 window opened, the\n'
+    '  # verdict line never printed again). An unset marker banks a truly EMPTY\n'
+    '  # window (NOT the naive ${MTP_E1:-0}: a backward sed range 1,0 captures\n'
+    '  # serve-log line 1 -- a vacuity trap); a FAIL arm MUST reach the verdict\n'
+    '  if [ -n "${MTP_S1:-}" ] && [ -n "${MTP_E1:-}" ]; then\n'
+    '    sed -n "$((MTP_S1 + 1)),${MTP_E1}p" "$D/serveC_afterbat.log" > "$D/bat/win/P1.log" 2>/dev/null || true\n'
+    '  else\n'
+    '    : > "$D/bat/win/P1.log" 2>/dev/null || true\n'
+    '  fi\n'
+    '  if [ -n "${MTP_S2:-}" ] && [ -n "${MTP_E2:-}" ]; then\n'
+    '    sed -n "$((MTP_S2 + 1)),${MTP_E2}p" "$D/serveC_afterbat.log" > "$D/bat/win/P2.log" 2>/dev/null || true\n'
+    '  else\n'
+    '    : > "$D/bat/win/P2.log" 2>/dev/null || true\n'
+    '  fi\n'
+)
+
+WALK_NEEDLE_OLD = ('R421_WALK=$(gcount "LMCache scheduler walk source=handoff '
+                   '(fa_gidx=5 fa_gidxs=\\[5\\] idx_layers=11)")\n')
+WALK_NEEDLE_NEW = ('R421_WALK=$(gcount "LMCache scheduler walk source=handoff '
+                   '(fa_gidx=[1-9][0-9]* fa_gidxs=\\[[1-9][0-9]*\\] idx_layers=11)")\n')
+
+HM_NEEDLE_OLD = ('R421_HM_OK=$(gcount "LMCache hybrid mode: attn layers=11 mamba '
+                 'layers=31 (fa_gidx=5 fa_gidxs=\\[5\\] ")\n')
+HM_NEEDLE_NEW = ('R421_HM_OK=$(gcount "LMCache hybrid mode: attn layers=11 mamba '
+                 'layers=31 (fa_gidx=[1-9][0-9]* fa_gidxs=\\[[1-9][0-9]*\\] ")\n')
+
+# the fa cross-check extractions -- appended at the r421_lines.txt
+# docker-exec seat (the extraction reads the LOCAL census file, so it
+# must follow the file's creation; the walk fires once, the hybrid
+# line x3 with one fa_gidx -- head -1 is unambiguous on both)
+FA_ANCHOR = ('docker exec $CNAME grep -E "arc r421: |LMCache scheduler walk '
+             'source|LMCache hybrid mode|LMCache compressed idx layers|'
+             'ArcXpuPlatform: .*wheel hook" /root/serve_full.log > '
+             '"$D/r421_lines.txt" 2>/dev/null || true\n')
+FA_EXTRACT = (
+    'R421_WALK_FA=$(sed -n "s/.*LMCache scheduler walk source=handoff '
+    '(fa_gidx=\\([1-9][0-9]*\\).*/\\1/p" "$D/r421_lines.txt" 2>/dev/null | head -1)\n'
+    'R421_HM_FA=$(sed -n "s/.*LMCache hybrid mode: attn layers=11 mamba layers=31 '
+    '(fa_gidx=\\([1-9][0-9]*\\).*/\\1/p" "$D/r421_lines.txt" 2>/dev/null | head -1)\n'
+)
+
+CENSUS_ECHO_OLD = 'attach_failed=$R421_ATTRFAIL lines='
+CENSUS_ECHO_NEW = 'attach_failed=$R421_ATTRFAIL walk_fa=$R421_WALK_FA hm_fa=$R421_HM_FA lines='
+
+GATE_COND_OLD = '[ "${R421_IDX11:-0}" = "3" ]; then'
+GATE_COND_NEW = ('[ "${R421_IDX11:-0}" = "3" ] && [ -n "${R421_WALK_FA:-}" ] && '
+                 '[ "${R421_WALK_FA:-}" = "${R421_HM_FA:-}" ]; then')
+
+OK_PROSE_OLD = ('walk source=handoff, fa_gidx=5 [the REAL full-attention group], '
+                'fa_gidxs=[5], idx_layers=11 -- exactly once, in the EngineCore;')
+OK_PROSE_NEW = ('walk source=handoff, fa_gidx=$R421_WALK_FA [the lane\'s own '
+                'full-attention group index -- the kv-cache group list is '
+                'page-size ordered, so the index is LANE GEOMETRY '
+                '(fp8/mxfp8 5, mxk8v4 6), never pinned; cross-checked EQUAL '
+                'to the hybrid sibling\'s own fa_gidx], idx_layers=11 -- '
+                'exactly once, in the EngineCore;')
+
+FAIL_TERMS_OLD = 'hybrid_prefix=${R421_HM_BAD:-NA} idx11=${R421_IDX11:-NA}'
+FAIL_TERMS_NEW = ('hybrid_prefix=${R421_HM_BAD:-NA} walk_fa=${R421_WALK_FA:-NA} '
+                  'hm_fa=${R421_HM_FA:-NA} idx11=${R421_IDX11:-NA}')
+
+FAIL_PROSE_OLD = ('source_fallback>0 or the prefix shape = the WRONG-SLOT-PLAN '
+                  'CLASS LIVE [the walk consumed the flattened config]')
+FAIL_PROSE_NEW = ('source_fallback>0 or the prefix shape = the WRONG-SLOT-PLAN '
+                  'CLASS LIVE [the walk consumed the flattened config]; '
+                  'walk_fa=/hm_fa= empty or UNEQUAL = the walk and the hybrid '
+                  'sibling disagree on the attention group index [D19: the '
+                  'index itself is lane geometry -- the equality is the '
+                  'invariant]')
+
+SPV_OLD = 'fa_gidx=5, the REAL full-attention table'
+SPV_NEW = 'fa_gidx=$R421_WALK_FA, the REAL full-attention table'
+
 RAW_NEW = (LANE_ARG, LANE_GATES, LANE_BOOTINV_LATE,
-           TAIL_MIRROR, TAIL_TRAP, CHURN_GUARD_NEW)
+           TAIL_MIRROR, TAIL_TRAP, CHURN_GUARD_NEW,
+           BATC_GUARD_NEW, WALK_NEEDLE_NEW, HM_NEEDLE_NEW, FA_EXTRACT,
+           CENSUS_ECHO_NEW, GATE_COND_NEW, OK_PROSE_NEW, FAIL_TERMS_NEW,
+           FAIL_PROSE_NEW, SPV_NEW)
 
 # the r429 census rows this leg RETIRES by name (the pinned-geometry
 # gate's rows; every other r429 row rides the id swap -- restated with

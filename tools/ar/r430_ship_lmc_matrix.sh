@@ -144,7 +144,7 @@ TAGPROOF=tools/ar/r429_tagproof.py
 TAGPROOF_MD5=5f51503170439cb8aea0a65d21ea63a9
 ADAPTER=vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
 ADAPTER_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e
-RUNNER_MD5=f01368cfee76beb3e1d38865c2843950
+RUNNER_MD5=3e9db35a66023a88e216f193f4e0b0b9
 SERVE_MD5=24017a9544c43d3b0397e3003bfcdbd3   # the rig-side r429 build pin
 SERVE_BAK_MD5=c02fa7a2ea0b999eb6c74b3316e53ecc  # the rig-side r386 backup
 

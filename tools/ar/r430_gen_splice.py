@@ -29,6 +29,19 @@ above it):
        mid-leg crash leaves its traceback in the leg dir), and the
        trap's mirror close-out (the kill BEFORE the restore's docker rm
        + the byte-count salvage line, every deref guarded)
+  (2c) THE D19+D21 FIX ROUND 2 (the mxk8v4 run-2 red: the r421
+       full-census needles hard-pinned the fp8/mxfp8 group layout
+       fa_gidx=5 and false-red'd the mxk8v4 lane whose attn group
+       legitimately lands at index 6 [the group list is page-size
+       ordered -- LANE GEOMETRY, never a truth; the banked run-2
+       r421_lines.txt shows the walk fired CORRECTLY, the hybrid
+       sibling printing the SAME index]; the needles re-pinned to the
+       STRUCTURAL invariants + the fa_gidx CROSS-CHECK walk == hybrid
+       sibling, the census echo + the gate + both prose arms + the SPV
+       seat re-told; the bat_census MTP window markers read BARE under
+       set -u on the crash arm [MTP_E1: unbound variable, the verdict
+       never printed again] -- the skip-if-unset form banks a truly
+       EMPTY window, never the naive :-0 backward sed range)
   (3)  THE FMREG RETIREMENT (the anchor slice: the r420 pinned-geometry
        announce gate RETIRED whole -- its fp8 pin is lane-specific; its
        law subsumed + lane-generalized by THE BOOT-INV ROW-WIDTH TRIAD;
@@ -248,6 +261,50 @@ def derive():
     report.append("R430_SALVAGE_OK (the crash-evidence round: guard=1 mirror=1 trapkill=1"
                   " -- the FAIL arm reaches the verdict, the traceback survives the"
                   " container)")
+
+    # ---- (2c) THE D19+D21 FIX ROUND 2 (the mxk8v4 run-2 red,
+    # 2026-12-16): TWO reader defects the run-2 leg surfaced after the
+    # salvage round's guard let the runner PAST the C-preserve seat --
+    # D19: the r421 full-census needles hard-pinned the fp8/mxfp8 group
+    # layout (fa_gidx=5) and false-red'd the mxk8v4 lane whose attn group
+    # legitimately lands at index 6 (the group list is page-size ordered;
+    # the banked run-2 r421_lines.txt shows the walk fired CORRECTLY:
+    # source=handoff, exactly once, in the EngineCore, idx_layers=11,
+    # the hybrid sibling printing the SAME index -- the slot plan is
+    # RIGHT, the red is the reader's). The needles re-pinned to the
+    # STRUCTURAL invariants + a fa_gidx CROSS-CHECK (walk == hybrid
+    # sibling; the equality is the truth, the index is lane geometry --
+    # the r427 form-tolerance law), the census echo + the gate + both
+    # prose arms + the SPV seat re-told.
+    # D21: bat_census read the MTP window markers BARE under set -u and
+    # the crash arm killed the runner at its line 1322 (MTP_E1: unbound
+    # variable -- the engine died before the P1 window opened; the
+    # verdict never printed AGAIN). The skip-if-unset form banks a truly
+    # EMPTY window on a FAIL arm -- never the naive :-0 backward sed
+    # range (1,0 captures serve-log line 1, a vacuity trap) ----
+    body = _rep1(body, sb.BATC_GUARD_OLD, sb.BATC_GUARD_NEW,
+                 "the bat_census window guards")
+    body = _rep1(body, sb.WALK_NEEDLE_OLD, sb.WALK_NEEDLE_NEW,
+                 "the walk census needle")
+    body = _rep1(body, sb.HM_NEEDLE_OLD, sb.HM_NEEDLE_NEW,
+                 "the hybrid census needle")
+    body = _rep1(body, sb.FA_ANCHOR, sb.FA_ANCHOR + sb.FA_EXTRACT,
+                 "the fa cross-check extractions")
+    body = _rep1(body, sb.CENSUS_ECHO_OLD, sb.CENSUS_ECHO_NEW,
+                 "the census echo fa terms")
+    body = _rep1(body, sb.GATE_COND_OLD, sb.GATE_COND_NEW,
+                 "the walk gate condition")
+    body = _rep1(body, sb.OK_PROSE_OLD, sb.OK_PROSE_NEW,
+                 "the walk OK prose")
+    body = _rep1(body, sb.FAIL_TERMS_OLD, sb.FAIL_TERMS_NEW,
+                 "the walk FAIL terms")
+    body = _rep1(body, sb.FAIL_PROSE_OLD, sb.FAIL_PROSE_NEW,
+                 "the walk FAIL prose")
+    body = _rep1(body, sb.SPV_OLD, sb.SPV_NEW, "the SPV fa term")
+    report.append("R430_WALKFIX_OK (the D19+D21 round: needles=2 fa_xcheck=1"
+                  " echo=1 gate=1 prose=3 spv=1 batc_guard=1 -- the lane"
+                  " geometry unpinned, the equality cross-checked, every"
+                  " FAIL arm reaches the verdict)")
 
     # ---- (3) THE FMREG RETIREMENT (the anchor slice: FMREG_HEAD through
     # the next block's header, replaced by the retirement note) ----
