@@ -540,7 +540,15 @@ class MxAttentionBackend(TurboQuantAttentionBackend):
     def supports_kv_cache_dtype(cls, kv_cache_dtype: str | None) -> bool:
         if kv_cache_dtype is None:
             return False
-        return kv_cache_dtype.startswith("mxfp")
+        # arc r430 (2026-12-16, the mxk8v4 LMC legs): this predicate
+        # contradicted its own ClassVar since the r376 lane addition --
+        # MX_KV_DTYPES gained mxk8v4 but the predicate kept the mxfp
+        # prefix, so any consumer consulting it (the core's backend
+        # validation path, vllm/v1/attention/backend.py's
+        # invalid_reasons seat in the v0.30.0 wheel) would reject a lane
+        # the ClassVar itself declares supported. Read the ClassVar so
+        # the two can never diverge again.
+        return kv_cache_dtype in cls.supported_kv_cache_dtypes
 
 
 class MxAttentionImpl(TurboQuantAttentionImpl):
