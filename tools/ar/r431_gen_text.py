@@ -211,7 +211,18 @@ NEXT_GREEN_DELIV_NEW = (
     " seat ZERO by the absent-class law (the QSA record never fired, the"
     " hybrid/idx siblings never printed, the tier terms never instantiated,"
     " MTPVACUITY on the spec=0 face), the KVTAG ladder at the"
-    " tier-seat-zero CAPS form] + the carried verdicts [THE KVTAG LADDER:"
+    " tier-seat-zero CAPS form, THE POST-BATTERY LOADFAM CENSUS GREEN (the"
+    " launch-7 re-site conviction, authored from launch-6's honest reds: the"
+    " load-family gates read POST-BATTERY over the host-side full corpus"
+    " [serveC_afterbat.log, docker-cp'd by bat_census before the container"
+    " teardown] -- loads fired + retrieved judged [fm3>0], the store seam"
+    " byte-true under THE CONFINEMENT LAW [eqbad2=0: no readback"
+    " disagreement after the first [fm3] line], the load family green"
+    " under THE ARBITRATION LAW [arbit=0: the content family's own gates"
+    " arbitrate, the probe-verify population corroborates only], the"
+    " full-log registry round trip identity, the external hit rate"
+    " non-zero at the full-log seat)] + the carried verdicts [THE KVTAG"
+    " LADDER:"
     " every key through every seat tagged, untagged=0 lost=0; the CAP"
     " ladder rt=1 -- THE BYTE ROUND TRIP EXACT; the role-symmetric"
     " signature in both roles]")
@@ -239,7 +250,20 @@ NEXT_RED_CORPORA_NEW = (
     " cross-check] + $D/fm_eq_lines.txt [the fm2/fm3 lines the census"
     " read] + $D/fmreg_shapes.txt [THE PER-POOL BOOT-INV CENSUS: both TP"
     " ranks' [fmreg] rows read PER POOL by the r431 overlay -- the"
-    " once-per-process law would read only group 1] +")
+    " once-per-process law would read only group 1] +"
+    " $D/load_event_lines_all.txt + $D/chunk_load_all.txt [THE"
+    " POST-BATTERY LOADFAM CORPUS: the full-log load-event lines + the"
+    " chunk census over them -- the re-seated R431_A_CHURNLOAD /"
+    " R431_A_LOADEQ / R431_A_CHUNKLOAD gates' own record; the mid-leg"
+    " $D/load_event_lines.txt + $D/chunk_load.txt bank the churn-window"
+    " covariates] + $D/fm_eq_census_all.txt + $D/fm_eq_lines_all.txt"
+    " [THE POST-BATTERY FM CENSUS: the full-log fm2/fm3 equality census"
+    " -- eqbad2 the CONFINEMENT LAW's load-era population, eqbad3 the"
+    " ARBITRATION LAW's corroboration population, boundary= the first"
+    " [fm3] line's own seat] + $D/rt_lines_all.txt + $D/rt_map_all.txt"
+    " [THE POST-BATTERY RT CENSUS: the full-log registry round trip --"
+    " the re-seated R431_C_RTCOUNT / R431_C_RTMISS gates' own record]"
+    " +")
 
 # the RED read line's decomposition insert re-told to the gemma gate
 # classes (the six-engine census + the per-pool boot-inv + FMCAP1 + the
@@ -262,7 +286,13 @@ NEXT_RED_CORPORA_NEW = (
 # its TAIL carried verbatim from the span's own continuation -- the tail
 # anchor supplies the 'classes carry the r425/r423 records;' bytes itself,
 # so the NEW must never end with them (the duplicated-tail defect the
-# first measure caught).
+# first measure caught). THE LAUNCH-7 RE-TELL: the classes clause's FM2 /
+# FM3 / EXTHR members move OUT of the carried-tail lump -- they are this
+# leg's own re-seated LOADFAM gates now (each with its named law), told
+# as their own clauses ahead of the tail; the tail's own class list
+# re-tells to the still-carried classes (SEEDDROP / SEEDGUARD /
+# traceback / RAM / KHEALTH) so the anchor still completes them
+# byte-naturally.
 NEXT_RED_DECOMP_NEW = (
     " R431_TAG_BOOT: FAIL = the boot log carries neither the [kvwrap] seat"
     " nor the [kvtag] role line [the arm env, either bind -- read"
@@ -333,8 +363,45 @@ NEXT_RED_DECOMP_NEW = (
     " [cap1/cap4 == 0 by the absent-class law; cap2/cap3 the storage-level"
     " seats; judged>=1 + rt=1 the byte round trip]; the MTPVACUITY class is"
     " the gemma skin law itself [SpecDecoding lines on a spec=0 face = a"
-    " qwen posture under the gemma skin]; the FM2 / FM3 / SEEDDROP /"
-    " SEEDGUARD / EXTHR / traceback / RAM / KHEALTH ")
+    " qwen posture under the gemma skin]; the R431_C_KVFMT_PRESENT /"
+    " R431_C_FORM_PRESENT FAILs = the tail-class disjunction broke"
+    " [kvfmt=0 = the detector's [r43kvfmt] announce never engaged;"
+    " both tails ZERO = the announce carried NEITHER the strided=True"
+    " re-sorted form NOR the dim2 AS-HANDED form -- the launch-7 class-3"
+    " conviction: the register recovery does NOT re-sort; dim2 as-handed"
+    " is a legal tail class, each class named at its own gate seat];"
+    " the R431_C_LOADFAM: FAIL = the host-side full corpus ABSENT"
+    " [bat_census never copied serveC_afterbat.log host-side and the"
+    " container is gone -- a structural capture death, re-leg]; the"
+    " R431_A_CHURNLOAD FAIL (read at the POST-BATTERY LOADFAM seat)"
+    " = ZERO load events across the whole log [the load path truly"
+    " dead end to end -- read the loadfam_census + loadfam_verdict"
+    " lines + $D/load_event_lines_all.txt]; the R431_A_LOADEQ FAIL ="
+    " a full-log load-event line off the idx==attn lockstep [read"
+    " $D/load_event_lines_all.txt]; the R431_A_CHUNKLOAD FAIL = a"
+    " full-log load event off the 1024-B chunk boundary or a nonzero"
+    " idx [read $D/chunk_load_all.txt]; the R431_C_FM2 FAIL = THE"
+    " STORE SEAM BROKE IN THE LOAD ERA under THE CONFINEMENT LAW"
+    " [read the fm_census_all line + $D/fm_eq_census_all.txt +"
+    " $D/fm_eq_lines_all.txt: nullblk>0 = a store through the null"
+    " block; seam<lines = a line off the full route/readback form;"
+    " the corpus cross-check broke = a census BLIND to lines the"
+    " needles read; eqbad2>0 = a readback-count disagreement AFTER"
+    " the first [fm3] line [the census's boundary= field names the"
+    " seat] -- a REAL load-era store break; the pre-load probe-verify"
+    " collision class [the r420 probe's ptr-keyed readback walk over"
+    " the two-geometry shared arena] is COUNTED + RECORDED as eqbad"
+    " minus eqbad2, NEVER a red]; the R431_C_FM3 FAIL = THE LOAD"
+    " FAMILY broke under THE ARBITRATION LAW [read the fm_census_all"
+    " line: fm3=0 = the loads never fired [cross-read"
+    " R431_A_CHURNLOAD]; nullblk3>0 = a load through the null block;"
+    " arbit=1 = THE CONTENT FAMILY REDS [chunk cls off EXACT or"
+    " loadbad>0 -- cross-read R431_A_CHUNKLOAD + the R431_BAT_*"
+    " gates]; the probe-verify eqbad3 population only CORROBORATES,"
+    " never causes a red]; the R431_C_EXTHR FAIL = every hit-rate"
+    " line reads 0.0% across the whole leg [the full-corpus read --"
+    " every load gate vacuous = RED, the false-pass law]; the"
+    " SEEDDROP / SEEDGUARD / traceback / RAM / KHEALTH ")
 
 # the EXTENDED span's tail anchor: the swallowed r430 continuation ENDS at
 # this clause (the span end), after which the r430 line's own
@@ -353,7 +420,15 @@ NEXT_RED_DECOMP_OLD_TAIL = "classes carry the r425/r423 records;"
 # span's own continuation, never duplicated at the NEW's end [the
 # duplicated-tail defect the first measure caught]) ------------------------
 NEXT_RED_CHUNK_OLD_HEAD = "the R431_A_P1WINDOW FAIL = the warm trigger did not flush"
-NEXT_RED_CHUNK_OLD_TAIL = "read $D/chunk_load.txt);"
+# the span EXTENDED at the launch-7 round: the tail moved PAST the whole
+# chunk clause to the battery clause's own head -- the CHUNKLOAD clause
+# re-tells as a re-seated LOADFAM gate (its corpus file is
+# chunk_load_all.txt; the mid-leg chunk_load.txt banks the churn-window
+# covariate), so the swallow must cover the r430 clause's closing bytes
+# too; the battery clause's own bytes carry from the tail (post-swap
+# form, measured unique -- the DECOMP insert's own 'R431_BAT_* gates'
+# cross-reference never matches the needle's 'FAILs' tail)
+NEXT_RED_CHUNK_OLD_TAIL = "the R431_BAT_* FAILs"
 NEXT_RED_CHUNK_NEW = (
     "the R431_A_P1WINDOW FAIL = the structural first-leg laws broke [the"
     " whole-chunk / TP-lockstep / non-vacuous-per-worker / conservation"
@@ -362,9 +437,12 @@ NEXT_RED_CHUNK_NEW = (
     " chunk_class line names the why: nonmul = a stored object off the"
     " 1024 boundary, tp-split = the workers diverged, worker-absent = a"
     " worker stored nothing -- each a real class to read] -- read"
-    " $D/chunkwin/win.txt]; the R431_A_CHUNKLOAD FAIL = a load event off"
-    " the 1024-B chunk boundary or a nonzero idx [the absent-class ZERO"
-    " asserted at the load seat] (")
+    " $D/chunkwin/win.txt]; the R431_A_CHUNKLOAD FAIL (read at the"
+    " POST-BATTERY LOADFAM seat -- the launch-7 re-site) = a full-log"
+    " load event off the 1024-B chunk boundary or a nonzero idx [the"
+    " absent-class ZERO asserted over the whole corpus -- read"
+    " $D/chunk_load_all.txt + the loadfam_verdict line; the mid-leg"
+    " $D/chunk_load.txt banks the churn-window covariate]; ")
 
 # the GREEN close-out line's r428 carried-verdict bracket: the MXPOS +
 # crossing-class clause re-told (the r431 MXPOS gate asserts the pos terms

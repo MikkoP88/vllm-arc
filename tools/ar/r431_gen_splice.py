@@ -618,6 +618,235 @@ def derive():
                   "build_battery_payloads()",
                   sb.CHUNK_LOAD_GEMMA, "the chunk load term")
 
+
+    # ================= (3b) the launch-6 RE-SITE seats (the load family) =================
+    # THE READER-TIMING CONVICTION (launch 6, the two-reader proof): the
+    # loads fire in the WARM phase + the battery -- the first load event
+    # fired 17:40:42Z, AFTER the mid-leg census seats read (~17:39Z) -- so
+    # every load-family gate at the churn census seat reded
+    # timing-vacuously while the engine ran green. The mid-leg seats
+    # RETIRE to COVARIATE echoes here (the counts stay banked in the
+    # cellC_record + the census echoes); the GATES re-seat POST-BATTERY
+    # in sb.LOADFAM_GEMMA over the host-side full corpus, spliced at the
+    # TAG_END seat below. The KVFMT/FORM gates re-tell to the tail-class
+    # disjunction (the as-handed dim2 class the boot's own announce
+    # carries); the ledger re-tells its covariate-seat law.
+    body = _rep1(body,
+                 '  [ "${LOADS2:-0}" -ge 1 ] \\\n'
+                 '    && echo "R430_A_CHURNLOAD_OK (THE LOAD FIRED x$LOADS2 -- the churn cell\'s non-vacuity proof: the'
+                 ' probe served from the LMC store AND the workers SURVIVED the load -- the r394e death site passed,'
+                 ' the seventh defect closed live; the r388b vacuity era CLOSED)" \\\n'
+                 '    || { echo "R430_A_CHURNLOAD: FAIL (the load never fired: cum=$cum vs pool=${TOKC:-NA} -- either'
+                 ' the eviction fell short [honest: record + raise the churn target] or the external path broke; read'
+                 ' $D/churn_cum.txt + the serve log)"; GATE_FAIL=$((GATE_FAIL+1)); }\n',
+                 '  echo "R431_A_CHURNLOAD_COV (RECORDED mid-churn covariate, never gated -- loads=${LOADS2:-0} over'
+                 ' the churn-window capture; THE GATE RE-SEATED POST-BATTERY at the LOADFAM block over the full corpus'
+                 ' [the launch-6 RE-SITE LAW: the loads fire in the warm phase + the battery, never at the churn census'
+                 ' seat])"\n',
+                 'the churn-load gate retirement (the launch-6 re-site)')
+    body = _rep1(body,
+                 '  [ "${MISM:-0}" = "0" ] \\\n'
+                 '    && echo "R430_A_LOADEQ_OK (every fired load event carries idx == attn -- the lockstep'
+                 ' store/retrieve invariant held)" \\\n'
+                 '    || { echo "R430_A_LOADEQ: FAIL ($MISM mismatched load-event lines)"; GATE_FAIL=$((GATE_FAIL+1));'
+                 ' }\n',
+                 '  echo "R431_A_LOADEQ_COV (RECORDED mid-churn covariate, never gated -- mismatches=${MISM:-0} over'
+                 ' the churn-window capture; the gate re-seated post-battery at the LOADFAM block over the full'
+                 ' corpus)"\n',
+                 'the LOADEQ gate retirement (the launch-6 re-site)')
+    body = _rep1(body,
+                 'if [ "$RTC" = "1" ]; then\n'
+                 '  echo "R430_C_RTCOUNT_OK (the registry saw EVERY transfer: rt store lines == the fm2 census AND rt'
+                 ' load lines == the fm3 census, zero skip / RT-FAIL / empty / uncounted lines -- the identity verdict'
+                 ' is non-vacuous; read the rt_census line in markers.txt)"\nelse\n'
+                 '  echo "R430_C_RTCOUNT: FAIL (the registry did not see every transfer -- read the rt_census line +'
+                 ' $D/rt_lines.txt: store != fm2 or load != fm3 = a transfer without its registry line [cross-read the'
+                 ' FM2/FM3 census]; skip>0 = a store without a frozen snapshot; rtfail>0 = the capture raised [read the'
+                 ' RT-FAIL lines]; empty>0 = an armed transfer with an empty valid set; uncounted>0 = a line form this'
+                 ' census cannot read)"; GATE_FAIL=$((GATE_FAIL+1))\nfi\n',
+                 'echo "R431_C_RTCOUNT_COV (RECORDED mid-leg covariate, never gated -- rtc=$RTC'
+                 ' [store=$RT_STORE/$FM2_TOT load=$RT_LOAD/$FM3_TOT] over the churn-window census; THE GATE RE-SEATED'
+                 ' POST-BATTERY at the LOADFAM block over the full corpus [the launch-6 RE-SITE LAW])"\n',
+                 'the RTCOUNT gate retirement (the launch-6 re-site)')
+    body = _rep1(body,
+                 'if [ "$RTM" = "1" ]; then\n'
+                 '  echo "R430_C_RTMISS_OK (THE CONTENT ROUND TRIP IS IDENTITY at the armed attention tier: every'
+                 ' loaded row HIT a row this worker stored [$RT_HITS of $RT_ROWS over $RT_LOAD load events; $RT_ZHIT'
+                 ' all-zero hits of $RT_SZERO all-zero rows stored -- $(( ${RT_HITS:-0} - ${RT_ZHIT:-0} )) non-zero row'
+                 ' identities], zero misses, zero offset misses -- the external store handed back WHAT IT WAS GIVEN'
+                 ' [PER PROCESS: R430_C_RTLINE holds the per-request lineage]; SCOPE: idx + mamba tiers ride other'
+                 ' routes [a green registry NARROWS, never clears])"\nelse\n'
+                 '  echo "R430_C_RTMISS: FAIL (THE WRONG-OBJECT CLASS AT THE STORE -- or a census the gate cannot read:'
+                 ' miss>0 = rows HANDED BACK THAT THIS PROCESS NEVER STORED [zero_miss = all-zero rows: unwritten'
+                 ' memory; distinct_miss]; read $D/rt_lines.txt + $D/rt_map.txt: src= names each hit\'s store event +'
+                 ' block]; off_miss>0 = non-zero hit rows stored at ANOTHER intra-block position; hit less than'
+                 ' zero_hit+1 = the identity is VACUOUS (only all-zero rows matched: zeros stored, zeros returned); hit'
+                 ' != rows = a census/line-form drift; load=0 or the census not green = cross-read the rt_census'
+                 ' line)"; GATE_FAIL=$((GATE_FAIL+1))\nfi\n',
+                 'echo "R431_C_RTMISS_COV (RECORDED mid-leg covariate, never gated -- rtm=$RTM [hit=$RT_HITS'
+                 ' rows=$RT_ROWS miss=$RT_MISS] over the churn-window census; the gate re-seated post-battery at the'
+                 ' LOADFAM block over the full corpus)"\n',
+                 'the RTMISS gate retirement (the launch-6 re-site)')
+    body = _rep1(body,
+                 'if [ "$RTC" = "1" ] && [ "$RTLG_CLS" = "IDENTITY" ]; then\n'
+                 '  echo "R430_C_RTLINE_OK (THE HITS ARE THE PROBE\'S OWN ROWS: every hit was CARRIED by an ARMED'
+                 ' pass-1 store event [p1 == hits; the armed store indices == the store-line window at both bounds --'
+                 ' an ABSENT bound row read as the count 0 it represents, the zero-count-bound law; each bound table'
+                 ' cross-checked against its boundary\'s own store-line count; the arm signal read 1 then 0] [$RTLINE]'
+                 ' -- no loaded row came from a store outside the probe\'s own pass 1; with R430_C_RTMISS this closes'
+                 ' THE CONTENT ROUND TRIP PER LINEAGE at the armed attention tier: stored-object == retrieved-object,'
+                 ' THE PROBE\'S ROWS, across the external store)"\nelse\n'
+                 '  echo "R430_C_RTLINE: FAIL (read the rt_lineage line in markers.txt: lineage=FOREIGN = hits an ARMED'
+                 ' pass-1 store did NOT carry [nonp1 > 0: a row another request stored through this same worker, or a'
+                 ' row the probe\'s pass 1 never stored -- THE SAME-WORKER WRONG-OBJECT CLASS; rt_map.txt names each'
+                 ' load + its sources; the record terms early / late count the hits whose FIRST store lies outside the'
+                 ' window]; lineage=VACUOUS = no hit at all [cross-read R430_C_RTMISS]; UNREADABLE = a READER STATE,'
+                 ' never a verdict on the engine -- the line names it: nofile > 0 [a bound or arm file unreadable];'
+                 ' sumbad > 0 [a bound table\'s row counts do not sum to its boundary\'s own store-line count];'
+                 ' tbl_extra > 0 [a table names a worker the registry never saw]; unread > 0 [a load line with an'
+                 ' unreadable field or an out-of-range p1n]; seq_bad > 0 [si is not the line ordinal among its'
+                 ' worker\'s store lines]; wbad > 0 [the armed store indices != the store-line window: a store raced a'
+                 ' bound]; sig=0 [an arm file is not 1 idle at lo / 0 idle at hi]; loads=0; NA = no class read; RTCOUNT'
+                 ' not green = never evaluated over an unproven census)"\n  GATE_FAIL=$((GATE_FAIL+1))\nfi\n',
+                 'echo "R431_C_RTLINE_COV (the armed-window lineage instrument RETIRED WITH ITS SEAT -- the launch-6'
+                 ' RE-SITE LAW: the bound/arm files describe the churn\'s own pass-1 window and the battery\'s stores'
+                 ' are DISARMED [rt_p1.on off after churn pass 1 -> p1n=0], so a full-corpus lineage read would'
+                 ' false-red FOREIGN by construction; the record is this cell\'s rt_lineage line'
+                 ' [lineage=${RTLG_CLS:-NA} over the churn corpus]; the battery-side lineage protection is the kvtag'
+                 ' CAPS ladder\'s own: judged>=1 + rt=1, the byte round trip over the battery\'s gets)"\n',
+                 'the RTLINE gate retirement (the churn-population instrument law)')
+    body = _rep1(body,
+                 'KVF_C=$(gcount "\\[r43kvfmt\\] arc interleaved attn pool")\nKVFS_C=$(gcount "strided=True")\n'
+                 'KVFF_C=$(gcount "form=dim1rec")\nXFERP_C=$(gcount "\\[r43xfer\\] TWO_HS interleaved branch live")\n'
+                 'echo "r43_presence_c kvfmt=$KVF_C strided=$KVFS_C form=$KVFF_C xfer=$XFERP_C" | tee -a'
+                 ' "$D/markers.txt"\n',
+                 'KVF_C=$(gcount "\\[r43kvfmt\\] arc interleaved attn pool")\nKVFS_C=$(gcount "strided=True")\n'
+                 'KVD2_C=$(gcount "strided=False form=dim2")\nKVFF_C=$(gcount "form=dim1rec")\n'
+                 'XFERP_C=$(gcount "\\[r43xfer\\] TWO_HS interleaved branch live")\n'
+                 'echo "r43_presence_c kvfmt=$KVF_C strided=$KVFS_C dim2=$KVD2_C form=$KVFF_C xfer=$XFERP_C" | tee -a'
+                 ' "$D/markers.txt"\n',
+                 'the r43 presence reads gain the dim2 class (the launch-6 class-3 re-tell)')
+    body = _rep1(body,
+                 'if [ "${KVF_C:-0}" -ge 1 ] && [ "${KVFS_C:-0}" -ge 1 ]; then\n'
+                 '  echo "R430_C_KVFMT_PRESENT_OK (the detector\'s [r43kvfmt] announce x$KVF_C + the strided=True tail'
+                 ' x$KVFS_C in the PROBE cell\'s own log -- the FA2 pool class ADMITTED through the extended pair-row'
+                 ' guard)"\nelse\n'
+                 '  echo "R430_C_KVFMT_PRESENT: FAIL (kvfmt=$KVF_C strided=$KVFS_C -- the announce ABSENT in the probe'
+                 ' boot = the fix\'s detector half never engaged: read the discovery window + the kit-md5 preflight)";'
+                 ' GATE_FAIL=$((GATE_FAIL+1))\nfi\n',
+                 'if [ "${KVF_C:-0}" -ge 1 ] && { [ "${KVFS_C:-0}" -ge 1 ] || [ "${KVD2_C:-0}" -ge 1 ]; }; then\n'
+                 '  echo "R431_C_KVFMT_PRESENT_OK (the detector\'s [r43kvfmt] announce x$KVF_C ENGAGED -- THE'
+                 ' TAIL-CLASS DISJUNCTION [the launch-6 class-3 re-tell]: the strided=True re-sorted tail x$KVFS_C [the'
+                 ' qwen-skin canonicalization class] OR the dim2 AS-HANDED tail x$KVD2_C [the gemma class this boot\'s'
+                 ' register recovery did NOT re-sort -- the announce\'s own strided=False form=dim2 bytes, the exact'
+                 ' class the old gate\'s FAIL text named; cross-read the banked r394g hand-off record])"\nelse\n'
+                 '  echo "R431_C_KVFMT_PRESENT: FAIL (kvfmt=$KVF_C strided=$KVFS_C dim2=$KVD2_C -- the announce ABSENT'
+                 ' in the probe boot = the fix\'s detector half never engaged: read the discovery window + the kit-md5'
+                 ' preflight)"; GATE_FAIL=$((GATE_FAIL+1))\nfi\n',
+                 'the KVFMT gate tail-class disjunction (the launch-6 class-3 re-tell)')
+    body = _rep1(body,
+                 'if [ "${KVFF_C:-0}" -ge 1 ]; then\n'
+                 '  echo "R430_C_FORM_PRESENT_OK (the form=dim1rec tail x$KVFF_C -- the ninth-defect fix\'s'
+                 ' canonicalization ENGAGED in the probe cell: the register-time recovery\'s re-sorted dim-1 form'
+                 ' admitted through the _nh1 flag + canonicalized back metadata-only)"\nelse\n'
+                 '  echo "R430_C_FORM_PRESENT: FAIL (form=dim1rec absent -- the r412 canonicalization never engaged on'
+                 ' the probe boot; NOTE a form=dim2 tail with the rest green = the AS-HANDED class [this boot\'s'
+                 ' register recovery did NOT re-sort] -- cross-read the banked r394g hand-off record before touching'
+                 ' anything)"; GATE_FAIL=$((GATE_FAIL+1))\nfi\n',
+                 'if [ "${KVFF_C:-0}" -ge 1 ] || [ "${KVD2_C:-0}" -ge 1 ]; then\n'
+                 '  echo "R431_C_FORM_PRESENT_OK (THE TAIL-CLASS DISJUNCTION [the launch-6 class-3 re-tell]:'
+                 ' form=dim1rec x$KVFF_C [the ninth-defect fix\'s canonicalization ENGAGED: the register-time'
+                 ' recovery\'s re-sorted dim-1 form admitted through the _nh1 flag + canonicalized back metadata-only]'
+                 ' OR the dim2 AS-HANDED tail x$KVD2_C [this boot\'s register recovery did NOT re-sort -- the class the'
+                 ' old gate\'s own FAIL text named; cross-read the banked r394g hand-off record]; the announce itself'
+                 ' [kvfmt x$KVF_C] is the engagement proof either way)"\nelse\n'
+                 '  echo "R431_C_FORM_PRESENT: FAIL (neither tail class present -- form=$KVFF_C dim2=$KVD2_C: no'
+                 ' [r43kvfmt] announce carried ANY form tail; read the discovery window + $D/bootC.txt)";'
+                 ' GATE_FAIL=$((GATE_FAIL+1))\nfi\n',
+                 'the FORM gate tail-class disjunction (the launch-6 class-3 re-tell)')
+    body = _rep1(body,
+                 'EXTHR_OKV_C=0\n'
+                 'EXTHR1_C=$(docker exec $CNAME grep "External prefix cache hit rate" /root/serve_full.log 2>/dev/null'
+                 ' | grep -v "External prefix cache hit rate: 0.0%" | head -1 || true)\nif [ -n "$EXTHR1_C" ]; then\n'
+                 '  EXTHR_OKV_C=1\n'
+                 '  echo "R430_C_EXTHR_OK (the external hit rate ticked NON-ZERO under the probe -- the load-side gates'
+                 ' NON-VACUOUS: $EXTHR1_C)"\nelse\n'
+                 '  echo "R430_C_EXTHR: FAIL (every External prefix cache hit rate line reads 0.0% -- the false-pass'
+                 ' law: no external retrieval engaged, every load gate vacuous = RED; read $D/churn_hitrate.txt +'
+                 ' $D/load_event_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))\nfi\n',
+                 'EXTHR_OKV_C=0\n'
+                 'EXTHR1_C=$(docker exec $CNAME grep "External prefix cache hit rate" /root/serve_full.log 2>/dev/null'
+                 ' | grep -v "External prefix cache hit rate: 0.0%" | head -1 || true)\n'
+                 'if [ -n "$EXTHR1_C" ]; then EXTHR_OKV_C=1; fi\n'
+                 'echo "R431_C_EXTHR_COV (RECORDED mid-leg covariate, never gated -- the churn-window hit-rate read'
+                 ' [okv=$EXTHR_OKV_C line=${EXTHR1_C:-none}]; THE GATE RE-SEATED POST-BATTERY at the LOADFAM block over'
+                 ' the full corpus [the hit-rate lines tick through the battery: launch 6\'s full log read 27.7% while'
+                 ' the churn-window read 0.0%])"\n',
+                 'the EXTHR gate retirement (the launch-6 re-site)')
+    body = _rep1(body,
+                 '# primary record; the docs re-tell reads it verbatim) ----\n',
+                 "# primary record; the docs re-tell reads it verbatim -- THE LAUNCH-6\n"
+                 "# RE-SITE LAW: this ledger reads the MID-LEG COVARIATE values [the\n"
+                 "# loads fire in the warm phase + the battery, POST-census-seat], so\n"
+                 "# the SPFIX / round_trip arms route on the churn-window reads and\n"
+                 "# NEVER gate; the post-battery primary record is the LOADFAM block's\n"
+                 "# loadfam_verdict line + the re-derived canonical variables the\n# verdict terms read) ----\n",
+                 'the ledger covariate-seat law re-tell')
+    body = _rep1(body,
+                 '  SPV="BROKEN (walk_enginecore=${R421_WALK_EC:-NA} walk=${R421_WALK:-NA} nullblk2=${FM2_NULL:-NA}'
+                 ' nullblk3=${FM3_NULL:-NA} nz2=${FM2_NZN:-NA}/${FM2_TOT:-NA} nz3=${FM3_NZN:-NA}/${FM3_TOT:-NA} -- the'
+                 ' wrong plan or an unhooked walk: read the r421_census line)"\n',
+                 '  SPV="BROKEN (walk_enginecore=${R421_WALK_EC:-NA} walk=${R421_WALK:-NA} nullblk2=${FM2_NULL:-NA}'
+                 ' nullblk3=${FM3_NULL:-NA} nz2=${FM2_NZN:-NA}/${FM2_TOT:-NA} nz3=${FM3_NZN:-NA}/${FM3_TOT:-NA} -- the'
+                 ' wrong plan or an unhooked walk: read the r421_census line; THE COVARIATE-SEAT LAW [the launch-6'
+                 ' RE-SITE LAW]: this arm reads the MID-LEG covariates -- the loads fire post-census-seat, so the'
+                 ' post-battery primary is the LOADFAM block\'s loadfam_verdict slot_plan term)"\n',
+                 'the SPV BROKEN covariate-seat clause')
+    body = _rep1(body,
+                 '  RTV="UNRESOLVED (the rt census not green: store=$RT_STORE/$FM2_TOT load=$RT_LOAD/$FM3_TOT'
+                 ' skip=$RT_SKIP rtfail=$RT_RTF empty=$RT_EMPTY uncounted=$RT_UNF -- no identity verdict over an unread'
+                 ' registry)"\n',
+                 '  RTV="UNRESOLVED (the rt census not green: store=$RT_STORE/$FM2_TOT load=$RT_LOAD/$FM3_TOT'
+                 ' skip=$RT_SKIP rtfail=$RT_RTF empty=$RT_EMPTY uncounted=$RT_UNF -- no identity verdict over an unread'
+                 ' registry; THE COVARIATE-SEAT LAW: the mid-leg covariate routing -- the post-battery reads are the'
+                 ' LOADFAM block\'s loadfam_verdict rtcount/rtmiss terms)"\n',
+                 'the RTV UNRESOLVED covariate-seat clause')
+    # the LOADFAM insertion at the TAG_END seat (the block re-derives the
+    # canonical variables post-battery so the verdict terms read the
+    # full-corpus truth; the authored bytes live in sb.LOADFAM_GEMMA)
+    body = _rep1(body,
+                 'echo "R430_TAG_END $(date -u +%Y-%m-%dT%H:%M:%SZ) $KTV"\n',
+                 'echo "R430_TAG_END $(date -u +%Y-%m-%dT%H:%M:%SZ) $KTV"\n\n' + "".join(sb.LOADFAM_GEMMA),
+                 "the post-battery LOADFAM insertion (the launch-6 re-site)")
+    # the RED-next RT clause re-tell (id-free needle, byte-derived from the
+    # r430 source :4548 -- the RTCOUNT/RTMISS gates re-seated post-battery;
+    # the RTLINE class retired with its churn-population seat)
+    body = _rep1(body,
+                 'the RTCOUNT / RTMISS / RTLINE FAILs = the r425 record [read rt_census + rt_map + the lineage'
+                 ' states];',
+                 'the R431_C_RTCOUNT / R431_C_RTMISS FAILs (read at the POST-BATTERY LOADFAM seat -- the launch-7'
+                 ' re-site) = the full-log registry census broke [read the rt_census_all line + $D/rt_lines_all.txt +'
+                 ' $D/rt_map_all.txt: store != fm2 or load != fm3 = a transfer without its registry line [cross-read'
+                 ' the fm_census_all line]; skip>0 = a store without a frozen snapshot; rtfail>0 = the capture raised'
+                 ' [read the RT-FAIL lines]; empty>0 = an armed transfer with an empty valid set; uncounted>0 = a line'
+                 ' form this census cannot read]; the R431_C_RTLINE class RETIRED with its churn-population seat [the'
+                 ' R431_C_RTLINE_COV line names the law: the armed-window lineage instrument reads the CHURN pass-1'
+                 ' window and the battery stores are DISARMED [rt_p1.on off after churn pass 1], so a full-corpus'
+                 ' lineage read would false-red FOREIGN by construction; the battery-side lineage protection rides the'
+                 ' kvtag CAPS ladder (judged>=1 + rt=1)];',
+                 'the RED-next RT clause re-tell (the launch-7 re-site)')
+    # the RED-next markers.txt bracket extension (the corpora line map gains
+    # the launch-7 covariate + LOADFAM records; the needle tail bytes carry
+    # the id-swap + the lowercase hypotheses swap untouched, count 2 held)
+    body = _rep1(body,
+                 '+ the R430_TAG_* lines + R430_TAG_END + r430_hypotheses]',
+                 '+ the R430_TAG_* lines + R430_TAG_END + the launch-7 covariate + LOADFAM records (the'
+                 ' R431_A_CHURNLOAD_COV / R431_A_LOADEQ_COV / R431_A_CHUNKLOAD_COV / R431_C_RTCOUNT_COV /'
+                 ' R431_C_RTMISS_COV / R431_C_EXTHR_COV / R431_C_FMGATES_RESEATED / R431_C_RTLINE_COV covariate echoes'
+                 ' + the loadfam_census / fm_census_all / rt_census_all / loadfam_verdict lines -- the POST-BATTERY'
+                 ' LOADFAM block record over the host-side full corpus) + r430_hypotheses]',
+                 'the RED-next markers bracket extension (the launch-7 re-site)')
+
     # ================= (4) the sentinel-free id swap + the ledger =================
     pre430 = body.count("R430_")
     body = re.sub(r"R430_", "R431_", body)
@@ -637,6 +866,27 @@ def derive():
     body = _rep_n(body, text.V_REG_OLD, text.V_REG_NEW, 2, "the verdict reg term")
     body = _rep_n(body, text.V_HM_OLD, text.V_HM_NEW, 2, "the verdict walk term")
     body = _rep_n(body, text.V_MTP_OLD, text.V_MTP_NEW, 2, "the verdict mtp term")
+
+    # ================= (4b) the launch-6 verdict-term seats =================
+    # the re-sited load family feeds the verdict terms: the loads_all term
+    # carries the post-battery full-corpus load count (the canonical
+    # LOADS2 re-derived at the LOADFAM block; the loads_c covariate stays),
+    # and the KVFMT/FORM terms gain STRIDED_C + DIM2_C (the tail-class
+    # disjunction the presence gates now read). M1 before M2: the GREEN
+    # fragment is the longer one and would double-match after the RED
+    # gains its STRIDED_C + DIM2_C terms.
+    body = _rep1(body, "loads_c=${LOADS2_C:-NA}_churn_cum_c=",
+                 "loads_c=${LOADS2_C:-NA}_loads_all=${LOADS2:-NA}_churn_cum_c=",
+                 "the GREEN verdict loads_all term")
+    body = _rep1(body, "loads_c=${LOADS2_C:-NA} KVFMT_C=",
+                 "loads_c=${LOADS2_C:-NA}_loads_all=${LOADS2:-NA} KVFMT_C=",
+                 "the RED verdict loads_all term")
+    body = _rep1(body, "KVFMT_C=${KVF_C:-NA}_STRIDED_C=${KVFS_C:-NA}_FORM_C=",
+                 "KVFMT_C=${KVF_C:-NA}_STRIDED_C=${KVFS_C:-NA}_DIM2_C=${KVD2_C:-NA}_FORM_C=",
+                 "the GREEN verdict KVFMT dim2 term")
+    body = _rep1(body, "KVFMT_C=${KVF_C:-NA}_FORM_C=",
+                 "KVFMT_C=${KVF_C:-NA}_STRIDED_C=${KVFS_C:-NA}_DIM2_C=${KVD2_C:-NA}_FORM_C=",
+                 "the RED verdict KVFMT dim2 term")
 
     # ================= (4a) the adapter re-tells (the launch-2 fix round)
     # Every carried seat that names the live-bind artifact re-tells from
@@ -737,7 +987,7 @@ def derive():
                  sb.SIXENG_CENSUS, sb.R421_GATES_GEMMA, sb.FM_GATES_GEMMA,
                  sb.MX_GATES_GEMMA, sb.CAPS_GATE_GEMMA, sb.BOOTINV_PERPOOL,
                  sb.MTPVACUITY, sb.CHUNK_READ_GEMMA, sb.CHUNK_GATE_GEMMA,
-                 sb.CHUNK_LOAD_GEMMA, GEMMA_LANE_BLOCK, MTPN_NEW, PASSN_NEW,
+                 sb.CHUNK_LOAD_GEMMA, sb.LOADFAM_GEMMA, GEMMA_LANE_BLOCK, MTPN_NEW, PASSN_NEW,
                  SERVE_COMMENT_NEW, GDM_BLOCK, TEMPLATE_BLOCK, PLE_NOTE,
                  ENV_NEW, serve_pin_new, gemma_pin_block, oracle_v2]
 

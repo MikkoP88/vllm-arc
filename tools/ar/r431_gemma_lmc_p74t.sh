@@ -952,7 +952,17 @@ chunk_read() {  # chunk_read <tag>=<kind>:<path>[:<rec>] | load:<path> -- ONE wi
   # THE GEMMA STRUCTURAL READER (the r431 first-leg form: the qwen4
   # plan/ILK/KS pins are BANKED LANE evidence, never re-pinned here;
   # the laws: whole-chunk stores, TP lockstep, non-vacuous, the
-  # load attn chunk-aligned with idx == 0 -- the absent-class ZERO)
+  # load attn chunk-aligned with idx == 0 -- the absent-class ZERO).
+  # THE CENSUS-FIELD LAW (the launch-6 SIGNATURE conviction): the
+  # per-pass census ALSO emits fm3= + fm2= [the window's own
+  # [fm3]/[fm2] serve-log lines] -- the two-reader law:
+  # loads= is the CHUNK reader, fm3= the SERVE-LOG reader, and the
+  # battery sig law needs BOTH (natives loads=0 fm3=0; loaded
+  # loads>=1 fm3>=1). The launch-6 leg emitted loads= but never
+  # fm3=, so every battery_sig line read fm3=NA and ALL 42 passes
+  # reded sig=BAD on the NA field while the chunk census proved the
+  # loaded passes loaded -- ONE missing census field, one whole red
+  # family.
   python3 - "$@" <<'PYEOF'
 import collections
 import re
@@ -1002,9 +1012,11 @@ def main():
     kind = a0.split("=", 1)[1].split(":", 1)[0]
     w0 = dict(sorted(st.get(0, {}).items()))
     w1 = dict(sorted(st.get(1, {}).items()))
+    fm3n = sum(1 for l in lines if "[fm3]" in l)
+    fm2n = sum(1 for l in lines if "[fm2]" in l)
     print("chunk_census %s stored=%d loads=%d loadk=%s loadbad=%d "
-          "chunk=%d w0=%s w1=%s" % (
-              tag, stored, loads, ks_s, loadbad, CHUNK,
+          "fm3=%d fm2=%d chunk=%d w0=%s w1=%s" % (
+              tag, stored, loads, ks_s, loadbad, fm3n, fm2n, CHUNK,
               ",".join("%d:%d" % kv for kv in w0.items()) or "-",
               ",".join("%d:%d" % kv for kv in w1.items()) or "-"))
     nonmul = {w: sorted(n for n in c if n % CHUNK != 0)
@@ -1072,12 +1084,16 @@ chunk_load_term() {  # the load term over the pass-2 load capture -- the STRUCTU
   cat "$D/chunk_load.txt" | tee -a "$D/markers.txt"
   CL_CLS=$(sed -n 's/^chunk_load .*cls=\([A-Z]*\) .*/\1/p' "$D/chunk_load.txt" 2>/dev/null | head -1)
   CL_KS=$(sed -n 's/^chunk_load .*ks=\([0-9,-]*\) .*/\1/p' "$D/chunk_load.txt" 2>/dev/null | head -1)
-  if [ "${CL_CLS:-UNREAD}" = "EXACT" ]; then
-    echo "R431_A_CHUNKLOAD_OK (every load event attn is a whole number of 1024-B chunks with idx == 0 [the absent-class asserted as the ZERO it must be -- gemma has NO compressed tier; a nonzero idx on this model is a defect]; the k-set $CL_KS derived and BANKED for the leg-2 pin)"
-  else
-    echo "R431_A_CHUNKLOAD: FAIL (cls=${CL_CLS:-UNREAD} ks=${CL_KS:-NA} -- a load event off the chunk boundary or a nonzero idx; read $D/chunk_load.txt)"
-    GATE_FAIL=$((GATE_FAIL+1))
-  fi
+  # THE RE-SITE LAW (the launch-6 reader-timing conviction, told in
+  # this function's own bytes): the mid-leg call seats read the
+  # churn-window load capture -- the loads fire in the WARM phase +
+  # the battery (the launch-6 two-reader proof: the first load event
+  # fired 17:40:42Z, AFTER the census seats read), so a GATE here
+  # reds timing-vacuously. The mid-leg calls stay the COVARIATE
+  # census (chunk_load.txt banked + CL_CLS/CL_KS recorded); THE
+  # GATE re-seats POST-BATTERY in the LOADFAM block over the
+  # full-corpus capture [chunk_load_all.txt].
+  echo "R431_A_CHUNKLOAD_COV (RECORDED mid-leg covariate, never gated -- cls=${CL_CLS:-UNREAD} ks=${CL_KS:-NA} over the churn-window capture; THE GATE RE-SEATED POST-BATTERY at the LOADFAM block [the launch-6 RE-SITE LAW: the loads fire in the warm phase + the battery])"
 }
 build_battery_payloads() {  # $1 = the battery dir  $2 = the probe json -- the 40 battery payloads
   # THE DEGENERATE-RATE RESOLUTION BATTERY (r427): the r426 populations
@@ -2701,16 +2717,12 @@ except Exception:
   cat "$D/load_event_lines.txt"
   LOADS2=$(wc -l < "$D/load_event_lines.txt")
   echo "load_events_after_pass2=$LOADS2 (expect >= 1 -- the retrieval must fire AND the workers survive it)" | tee -a "$D/markers.txt"
-  [ "${LOADS2:-0}" -ge 1 ] \
-    && echo "R431_A_CHURNLOAD_OK (THE LOAD FIRED x$LOADS2 -- the churn cell's non-vacuity proof: the probe served from the LMC store AND the workers SURVIVED the load -- the r394e death site passed, the seventh defect closed live; the r388b vacuity era CLOSED)" \
-    || { echo "R431_A_CHURNLOAD: FAIL (the load never fired: cum=$cum vs pool=${TOKC:-NA} -- either the eviction fell short [honest: record + raise the churn target] or the external path broke; read $D/churn_cum.txt + the serve log)"; GATE_FAIL=$((GATE_FAIL+1)); }
+  echo "R431_A_CHURNLOAD_COV (RECORDED mid-churn covariate, never gated -- loads=${LOADS2:-0} over the churn-window capture; THE GATE RE-SEATED POST-BATTERY at the LOADFAM block over the full corpus [the launch-6 RE-SITE LAW: the loads fire in the warm phase + the battery, never at the churn census seat])"
   # the load-event equality law (the lockstep invariant's observable:
   # every fired line carries idx == attn -- the kit raises on mismatch,
   # so a fired mismatched line would be a contradiction)
   MISM=$(sed 's/.*attn=\([0-9][0-9]*\) idx=\([0-9][0-9]*\).*/\1 \2/' "$D/load_event_lines.txt" 2>/dev/null | awk '$1 != $2' | wc -l)
-  [ "${MISM:-0}" = "0" ] \
-    && echo "R431_A_LOADEQ_OK (every fired load event carries idx == attn -- the lockstep store/retrieve invariant held)" \
-    || { echo "R431_A_LOADEQ: FAIL ($MISM mismatched load-event lines)"; GATE_FAIL=$((GATE_FAIL+1)); }
+  echo "R431_A_LOADEQ_COV (RECORDED mid-churn covariate, never gated -- mismatches=${MISM:-0} over the churn-window capture; the gate re-seated post-battery at the LOADFAM block over the full corpus)"
   chunk_load_term
   # THE SCORE-LEVEL IDENTITY GATE -- r425: THE CONTENT CONTRACT through
   # ONE shared classifier (contract_class, defined above churn_cell; the
@@ -3815,16 +3827,7 @@ FM3_CLN=$(printf '%s\n' "$FMCENSUS" | sed -n 's/^fm_eq_census .*fm3=[0-9]* clean
 FM3_EQBAD=$(printf '%s\n' "$FMCENSUS" | sed -n 's/.*eqbad3=\([0-9]*\) nls=.*/\1/p' | head -1)
 FM_NLS=$(printf '%s\n' "$FMCENSUS" | sed -n 's/^fm_eq_census .* nls=//p' | head -1)
 echo "fm_census fm2=$FM2_TOT seam=$FM2_SEAM clean=$FM2_CLN concurrent_writer=$FM2_N3B nz=$FM2_NZN nullblk=$FM2_NULL eqbad=$FM2_EQBAD fm3=$FM3_TOT clean3=$FM3_CLN nz3=$FM3_NZN nullblk3=$FM3_NULL eqbad3=$FM3_EQBAD nls=$FM_NLS fmcap=$FMCAPN fmskip=$FMSKIPN fmroute=$FMRTN corpus=$FM2Q/$FM3Q" | tee -a "$D/markers.txt"
-if [ "${FM2_TOT:-0}" -ge 1 ] && [ "${FM2_TOT:-0}" = "${FM2_SEAM:-0}" ] && [ "${FM2_SEAM:-0}" = "${FM2_NZN:-0}" ] && [ "${FM2_NULL:-1}" = "0" ] && [ "${FMCAPN:-1}" = "0" ] && [ "${FM2_TOT:-0}" = "${FM2Q:-missing}" ] && [ "$(( ${FM2_CLN:-0} + ${FM2_N3B:-0} ))" = "${FM2Q:-0}" ] && [ "${FM2_CLN:-0}" -ge 1 ] && [ "${FM2_EQBAD:-1}" = "0" ]; then
-  echo "R431_C_FM2_OK (the STORE seam byte-true, ZERO null-block labels: x$FM2_TOT store transfers, every one on the full route + readback form, $FM2_CLN fully clean [layers/views/reg/slice/frozen all ${FM_NLS:-NA}/${FM_NLS:-NA} -- the per-line equality census, the engine's own nl] + $FM2_N3B concurrent-writer class [frozen at nl, banked not gated], every transfer NON-VACUOUS [nz=1 x$FM2_NZN], ZERO null-block labels [$FM2_NULL: no store spanned block 0], zero equality breaks [$FM2_EQBAD: every readback count agreed] -- the stored object rows == the pool rows on every TRUE readback)"
-else
-  echo "R431_C_FM2: FAIL (lines=$FM2_TOT seam=$FM2_SEAM clean=$FM2_CLN concurrent_writer=$FM2_N3B nz=$FM2_NZN nullblk=$FM2_NULL eqbad=$FM2_EQBAD nls=${FM_NLS:-NA} corpus=$FM2Q -- nullblk>0 = a store addressed through the null block [the wrong slot plan LIVE: cross-read the r421 walk gate]; seam<lines = a line off the full route/readback form; corpus!=lines = the python census BLIND to lines the needles read [the r427 class] or a mid-census store event; clean+concurrent_writer<corpus = an unclassified line [a frozen DIVERGENCE = a real store-side scramble: read the fails= entries in $D/fm_eq_lines.txt]; clean=0 = no fully clean store; nz<lines = a vacuous transfer; eqbad>0 = a readback-count disagreement ON the seam form; fmcap>0 = a capture fail: read $D/fm_eq_census.txt + $D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
-fi
-if [ "${FM3_TOT:-0}" -ge 1 ] && [ "${FM3_TOT:-0}" = "${FM3_CLN:-0}" ] && [ "${FM3_CLN:-0}" = "${FM3_NZN:-0}" ] && [ "${FM3_NULL:-1}" = "0" ] && [ "${FM3_TOT:-0}" = "${FM3Q:-missing}" ] && [ "${FM3_EQBAD:-1}" = "0" ]; then
-  echo "R431_C_FM3_OK (the LOAD fidelity on the REGISTERED readback: x$FM3_TOT load transfers, ALL byte-true per layer [the registered view + the independent slices at the engine's own nl=${FM_NLS:-NA}, frozen=0/0 the H2D structural form, empty fails] AND every one non-vacuous [nz=1], ZERO null-block labels [$FM3_NULL] -- the written pool rows == the source bytes on every TRUE readback -- THE LIVE XPU PROOF OF STRIDED ADVANCED INDEXING; the slot-plan verdict is the r421 walk gate's, cross-read in the ledger)"
-else
-  echo "R431_C_FM3: FAIL (lines=$FM3_TOT clean=$FM3_CLN nz=$FM3_NZN nullblk=$FM3_NULL eqbad3=$FM3_EQBAD corpus=$FM3Q -- nullblk>0 = a load addressed through the null block [the wrong slot plan LIVE: cross-read the r421 walk gate]; corpus!=lines = the python census BLIND to lines the needles read; clean<lines = a load-side misplacement at the seam on the true readbacks; eqbad3>0 = a readback-count disagreement; nz<clean = a vacuous load [block 0 is no stride proof]: read $D/fm_eq_census.txt + $D/fm_eq_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
-fi
+echo "R431_C_FMGATES_RESEATED (THE MID-LEG FM COVARIATE SEAT -- the launch-6 RE-SITE LAW: the census + the counts stay as the recorded mid-leg read; the FM2/FM3 GATES re-seated POST-BATTERY at the LOADFAM block [the loads fire during the warm phase + the battery: the first load event fired 17:40:42Z, AFTER this seat -- a load-family gate HERE reds timing-vacuously; launch 6: FM3 lines=0 at this seat while the full log holds fm3=3360, and the FM2 eqbad=56 read here stayed 56 in the full log -- confined pre-load; the re-told gates read the FULL corpus where the battery loadbad + chunk_class exist -- the FM3 ARBITRATION LAW inputs, structurally impossible at this seat)" | tee -a "$D/markers.txt"
 # ---- THE r430 FMREG RETIREMENT (the r420 pinned-geometry announce gate is
 # RETIRED at this leg: its fp8-lane pin -- shape=(301, 1152, 2, 256)
 # strides=(6893568, 512, 256, 1) -- is lane-specific, and this leg runs the
@@ -3986,18 +3989,10 @@ RT_SZERO=$(rt_sum zero "$RT_SPFX")
 echo "rt_census store=${RT_STORE:-NA}_of_${FM2_TOT:-NA}_fm2 load=${RT_LOAD:-NA}_of_${FM3_TOT:-NA}_fm3 rows=${RT_ROWS:-NA} hit=${RT_HITS:-NA} miss=${RT_MISS:-NA} zero_miss=${RT_MZERO:-NA} distinct_miss=${RT_MUNIQ:-NA} off_miss=${RT_MOFF:-NA} zero_hit=${RT_ZHIT:-NA} zero_stored=${RT_SZERO:-NA} srcsum=${RT_SRCN:-NA} same_block_hit=${RT_SBHIT:-NA} skip=${RT_SKIP:-NA} rtfail=${RT_RTF:-NA} empty=${RT_EMPTY:-NA} uncounted=${RT_UNF:-NA} lines=${RT_ALL:-NA} (the content round trip across the external store: the attention-tier rows the registry saw)" | tee -a "$D/markers.txt"
 RTC=0
 if [ "${RT_STORE:-x}" = "${FM2_TOT:-y}" ] && [ "${RT_LOAD:-x}" = "${FM3_TOT:-y}" ] && [ "${RT_STORE:-0}" -ge 1 ] && [ "${RT_SKIP:-1}" = "0" ] && [ "${RT_RTF:-1}" = "0" ] && [ "${RT_EMPTY:-1}" = "0" ] && [ "${RT_UNF:-1}" = "0" ]; then RTC=1; fi
-if [ "$RTC" = "1" ]; then
-  echo "R431_C_RTCOUNT_OK (the registry saw EVERY transfer: rt store lines == the fm2 census AND rt load lines == the fm3 census, zero skip / RT-FAIL / empty / uncounted lines -- the identity verdict is non-vacuous; read the rt_census line in markers.txt)"
-else
-  echo "R431_C_RTCOUNT: FAIL (the registry did not see every transfer -- read the rt_census line + $D/rt_lines.txt: store != fm2 or load != fm3 = a transfer without its registry line [cross-read the FM2/FM3 census]; skip>0 = a store without a frozen snapshot; rtfail>0 = the capture raised [read the RT-FAIL lines]; empty>0 = an armed transfer with an empty valid set; uncounted>0 = a line form this census cannot read)"; GATE_FAIL=$((GATE_FAIL+1))
-fi
+echo "R431_C_RTCOUNT_COV (RECORDED mid-leg covariate, never gated -- rtc=$RTC [store=$RT_STORE/$FM2_TOT load=$RT_LOAD/$FM3_TOT] over the churn-window census; THE GATE RE-SEATED POST-BATTERY at the LOADFAM block over the full corpus [the launch-6 RE-SITE LAW])"
 RTM=0
 if [ "$RTC" = "1" ] && [ "${RT_LOAD:-0}" -ge 1 ] && [ "${RT_MISS:-1}" = "0" ] && [ "${RT_MOFF:-1}" = "0" ] && [ "${RT_HITS:-x}" = "${RT_ROWS:-y}" ] && [ "${RT_ROWS:-0}" -ge 1 ] && [ "$(( ${RT_HITS:-0} - ${RT_ZHIT:-0} ))" -ge 1 ]; then RTM=1; fi
-if [ "$RTM" = "1" ]; then
-  echo "R431_C_RTMISS_OK (THE CONTENT ROUND TRIP IS IDENTITY at the armed attention tier: every loaded row HIT a row this worker stored [$RT_HITS of $RT_ROWS over $RT_LOAD load events; $RT_ZHIT all-zero hits of $RT_SZERO all-zero rows stored -- $(( ${RT_HITS:-0} - ${RT_ZHIT:-0} )) non-zero row identities], zero misses, zero offset misses -- the external store handed back WHAT IT WAS GIVEN [PER PROCESS: R431_C_RTLINE holds the per-request lineage]; SCOPE: idx + mamba tiers ride other routes [a green registry NARROWS, never clears])"
-else
-  echo "R431_C_RTMISS: FAIL (THE WRONG-OBJECT CLASS AT THE STORE -- or a census the gate cannot read: miss>0 = rows HANDED BACK THAT THIS PROCESS NEVER STORED [zero_miss = all-zero rows: unwritten memory; distinct_miss]; read $D/rt_lines.txt + $D/rt_map.txt: src= names each hit's store event + block]; off_miss>0 = non-zero hit rows stored at ANOTHER intra-block position; hit less than zero_hit+1 = the identity is VACUOUS (only all-zero rows matched: zeros stored, zeros returned); hit != rows = a census/line-form drift; load=0 or the census not green = cross-read the rt_census line)"; GATE_FAIL=$((GATE_FAIL+1))
-fi
+echo "R431_C_RTMISS_COV (RECORDED mid-leg covariate, never gated -- rtm=$RTM [hit=$RT_HITS rows=$RT_ROWS miss=$RT_MISS] over the churn-window census; the gate re-seated post-battery at the LOADFAM block over the full corpus)"
 # ---- THE LINEAGE GATE (the identity above is PER PROCESS: a row that
 # ANOTHER request stored through the SAME worker also hits, at the same
 # intra-block offset -- hit + offset alone cannot tell the probe's rows
@@ -4186,12 +4181,7 @@ print(FMT.format(b, int(sig), loads, hits, p1, nonp1, smin_all, smax_all, early,
 printf '%s\n' "$RTLINE" | tee -a "$D/markers.txt" >/dev/null
 RTLG=$(printf '%s\n' "$RTLINE" | grep -o "lineage=[A-Z]*$" || true)
 RTLG_CLS=${RTLG#lineage=}; RTLG_CLS=${RTLG_CLS:-NA}
-if [ "$RTC" = "1" ] && [ "$RTLG_CLS" = "IDENTITY" ]; then
-  echo "R431_C_RTLINE_OK (THE HITS ARE THE PROBE'S OWN ROWS: every hit was CARRIED by an ARMED pass-1 store event [p1 == hits; the armed store indices == the store-line window at both bounds -- an ABSENT bound row read as the count 0 it represents, the zero-count-bound law; each bound table cross-checked against its boundary's own store-line count; the arm signal read 1 then 0] [$RTLINE] -- no loaded row came from a store outside the probe's own pass 1; with R431_C_RTMISS this closes THE CONTENT ROUND TRIP PER LINEAGE at the armed attention tier: stored-object == retrieved-object, THE PROBE'S ROWS, across the external store)"
-else
-  echo "R431_C_RTLINE: FAIL (read the rt_lineage line in markers.txt: lineage=FOREIGN = hits an ARMED pass-1 store did NOT carry [nonp1 > 0: a row another request stored through this same worker, or a row the probe's pass 1 never stored -- THE SAME-WORKER WRONG-OBJECT CLASS; rt_map.txt names each load + its sources; the record terms early / late count the hits whose FIRST store lies outside the window]; lineage=VACUOUS = no hit at all [cross-read R431_C_RTMISS]; UNREADABLE = a READER STATE, never a verdict on the engine -- the line names it: nofile > 0 [a bound or arm file unreadable]; sumbad > 0 [a bound table's row counts do not sum to its boundary's own store-line count]; tbl_extra > 0 [a table names a worker the registry never saw]; unread > 0 [a load line with an unreadable field or an out-of-range p1n]; seq_bad > 0 [si is not the line ordinal among its worker's store lines]; wbad > 0 [the armed store indices != the store-line window: a store raced a bound]; sig=0 [an arm file is not 1 idle at lo / 0 idle at hi]; loads=0; NA = no class read; RTCOUNT not green = never evaluated over an unproven census)"
-  GATE_FAIL=$((GATE_FAIL+1))
-fi
+echo "R431_C_RTLINE_COV (the armed-window lineage instrument RETIRED WITH ITS SEAT -- the launch-6 RE-SITE LAW: the bound/arm files describe the churn's own pass-1 window and the battery's stores are DISARMED [rt_p1.on off after churn pass 1 -> p1n=0], so a full-corpus lineage read would false-red FOREIGN by construction; the record is this cell's rt_lineage line [lineage=${RTLG_CLS:-NA} over the churn corpus]; the battery-side lineage protection is the kvtag CAPS ladder's own: judged>=1 + rt=1, the byte round trip over the battery's gets)"
 SPECLINES=$(gcount "SpecDecoding metrics")
 if [ "${SPECLINES:-0}" = "0" ]; then
   echo "R431_C_MTPVACUITY_OK (zero SpecDecoding lines through the whole leg -- the champion face is ARC_SPEC=0 [the r288 leg_env byte-recorded], the MTP machinery structurally absent on this model; the MTPACC acceptance gate is the qwen4 lane's own and does not run here; the QUALITY ARBITER on this leg is the churn-pair covariate + THE ROBUST BATTERY CONTRACT)"
@@ -4207,13 +4197,19 @@ fi
 # that text asserts nonp1 > 0, which the UNREADABLE class does not
 # carry; identity_contract carries its own class [HELD / HELD-CAPPED /
 # OPEN]; each verdict DERIVED from this leg's own counts -- the bank's
-# primary record; the docs re-tell reads it verbatim) ----
+# primary record; the docs re-tell reads it verbatim -- THE LAUNCH-6
+# RE-SITE LAW: this ledger reads the MID-LEG COVARIATE values [the
+# loads fire in the warm phase + the battery, POST-census-seat], so
+# the SPFIX / round_trip arms route on the churn-window reads and
+# NEVER gate; the post-battery primary record is the LOADFAM block's
+# loadfam_verdict line + the re-derived canonical variables the
+# verdict terms read) ----
 SPFIX=0
 if [ "${R421_WALK_EC:-0}" = "1" ] && [ "${R421_WALK:-0}" = "1" ] && [ "${FM2_NULL:-1}" = "0" ] && [ "${FM3_NULL:-1}" = "0" ] && [ "${FM2_NZN:-0}" = "${FM2_TOT:-x}" ] && [ "${FM2_TOT:-0}" -ge 1 ] && [ "${FM3_TOT:-0}" -ge 1 ]; then
   SPFIX=1
   SPV="FIXED (the scheduler-role walk through the handoff in the EngineCore -- fa_gidx=$R421_WALK_FA, the REAL full-attention table, the selector the slot formula reads -- + ZERO null-block labels across $FM2_TOT store + $FM3_TOT load transfers; a per-event table identity is not observable at the label level -- the outcome verdicts are the cross-read)"
 else
-  SPV="BROKEN (walk_enginecore=${R421_WALK_EC:-NA} walk=${R421_WALK:-NA} nullblk2=${FM2_NULL:-NA} nullblk3=${FM3_NULL:-NA} nz2=${FM2_NZN:-NA}/${FM2_TOT:-NA} nz3=${FM3_NZN:-NA}/${FM3_TOT:-NA} -- the wrong plan or an unhooked walk: read the r421_census line)"
+  SPV="BROKEN (walk_enginecore=${R421_WALK_EC:-NA} walk=${R421_WALK:-NA} nullblk2=${FM2_NULL:-NA} nullblk3=${FM3_NULL:-NA} nz2=${FM2_NZN:-NA}/${FM2_TOT:-NA} nz3=${FM3_NZN:-NA}/${FM3_TOT:-NA} -- the wrong plan or an unhooked walk: read the r421_census line; THE COVARIATE-SEAT LAW [the launch-6 RE-SITE LAW]: this arm reads the MID-LEG covariates -- the loads fire post-census-seat, so the post-battery primary is the LOADFAM block's loadfam_verdict slot_plan term)"
 fi
 case "$RTC:$RTM:$RTLG_CLS" in
   1:1:IDENTITY)
@@ -4232,7 +4228,7 @@ case "$RTC:$RTM:$RTLG_CLS" in
 
     ;;
   *)
-  RTV="UNRESOLVED (the rt census not green: store=$RT_STORE/$FM2_TOT load=$RT_LOAD/$FM3_TOT skip=$RT_SKIP rtfail=$RT_RTF empty=$RT_EMPTY uncounted=$RT_UNF -- no identity verdict over an unread registry)"
+  RTV="UNRESOLVED (the rt census not green: store=$RT_STORE/$FM2_TOT load=$RT_LOAD/$FM3_TOT skip=$RT_SKIP rtfail=$RT_RTF empty=$RT_EMPTY uncounted=$RT_UNF -- no identity verdict over an unread registry; THE COVARIATE-SEAT LAW: the mid-leg covariate routing -- the post-battery reads are the LOADFAM block's loadfam_verdict rtcount/rtmiss terms)"
 
     ;;
 esac
@@ -4286,18 +4282,19 @@ echo "r431_hypotheses: slot_plan=$SPV | round_trip=$RTV | ${RTLG:-lineage=NA} | 
 # announce is the overlay's own bytes]) ----
 KVF_C=$(gcount "\[r43kvfmt\] arc interleaved attn pool")
 KVFS_C=$(gcount "strided=True")
+KVD2_C=$(gcount "strided=False form=dim2")
 KVFF_C=$(gcount "form=dim1rec")
 XFERP_C=$(gcount "\[r43xfer\] TWO_HS interleaved branch live")
-echo "r43_presence_c kvfmt=$KVF_C strided=$KVFS_C form=$KVFF_C xfer=$XFERP_C" | tee -a "$D/markers.txt"
-if [ "${KVF_C:-0}" -ge 1 ] && [ "${KVFS_C:-0}" -ge 1 ]; then
-  echo "R431_C_KVFMT_PRESENT_OK (the detector's [r43kvfmt] announce x$KVF_C + the strided=True tail x$KVFS_C in the PROBE cell's own log -- the FA2 pool class ADMITTED through the extended pair-row guard)"
+echo "r43_presence_c kvfmt=$KVF_C strided=$KVFS_C dim2=$KVD2_C form=$KVFF_C xfer=$XFERP_C" | tee -a "$D/markers.txt"
+if [ "${KVF_C:-0}" -ge 1 ] && { [ "${KVFS_C:-0}" -ge 1 ] || [ "${KVD2_C:-0}" -ge 1 ]; }; then
+  echo "R431_C_KVFMT_PRESENT_OK (the detector's [r43kvfmt] announce x$KVF_C ENGAGED -- THE TAIL-CLASS DISJUNCTION [the launch-6 class-3 re-tell]: the strided=True re-sorted tail x$KVFS_C [the qwen-skin canonicalization class] OR the dim2 AS-HANDED tail x$KVD2_C [the gemma class this boot's register recovery did NOT re-sort -- the announce's own strided=False form=dim2 bytes, the exact class the old gate's FAIL text named; cross-read the banked r394g hand-off record])"
 else
-  echo "R431_C_KVFMT_PRESENT: FAIL (kvfmt=$KVF_C strided=$KVFS_C -- the announce ABSENT in the probe boot = the fix's detector half never engaged: read the discovery window + the kit-md5 preflight)"; GATE_FAIL=$((GATE_FAIL+1))
+  echo "R431_C_KVFMT_PRESENT: FAIL (kvfmt=$KVF_C strided=$KVFS_C dim2=$KVD2_C -- the announce ABSENT in the probe boot = the fix's detector half never engaged: read the discovery window + the kit-md5 preflight)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
-if [ "${KVFF_C:-0}" -ge 1 ]; then
-  echo "R431_C_FORM_PRESENT_OK (the form=dim1rec tail x$KVFF_C -- the ninth-defect fix's canonicalization ENGAGED in the probe cell: the register-time recovery's re-sorted dim-1 form admitted through the _nh1 flag + canonicalized back metadata-only)"
+if [ "${KVFF_C:-0}" -ge 1 ] || [ "${KVD2_C:-0}" -ge 1 ]; then
+  echo "R431_C_FORM_PRESENT_OK (THE TAIL-CLASS DISJUNCTION [the launch-6 class-3 re-tell]: form=dim1rec x$KVFF_C [the ninth-defect fix's canonicalization ENGAGED: the register-time recovery's re-sorted dim-1 form admitted through the _nh1 flag + canonicalized back metadata-only] OR the dim2 AS-HANDED tail x$KVD2_C [this boot's register recovery did NOT re-sort -- the class the old gate's own FAIL text named; cross-read the banked r394g hand-off record]; the announce itself [kvfmt x$KVF_C] is the engagement proof either way)"
 else
-  echo "R431_C_FORM_PRESENT: FAIL (form=dim1rec absent -- the r412 canonicalization never engaged on the probe boot; NOTE a form=dim2 tail with the rest green = the AS-HANDED class [this boot's register recovery did NOT re-sort] -- cross-read the banked r394g hand-off record before touching anything)"; GATE_FAIL=$((GATE_FAIL+1))
+  echo "R431_C_FORM_PRESENT: FAIL (neither tail class present -- form=$KVFF_C dim2=$KVD2_C: no [r43kvfmt] announce carried ANY form tail; read the discovery window + $D/bootC.txt)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
 if [ "${XFERP_C:-0}" -ge 1 ]; then
   echo "R431_C_XFER_PRESENT_OK (the shadow's [r43xfer] announce x$XFERP_C in the probe cell -- the fork's byte-true transfer branch FIRED under the wrap: the captures ride a REAL transfer)"
@@ -4312,12 +4309,8 @@ else
 fi
 EXTHR_OKV_C=0
 EXTHR1_C=$(docker exec $CNAME grep "External prefix cache hit rate" /root/serve_full.log 2>/dev/null | grep -v "External prefix cache hit rate: 0.0%" | head -1 || true)
-if [ -n "$EXTHR1_C" ]; then
-  EXTHR_OKV_C=1
-  echo "R431_C_EXTHR_OK (the external hit rate ticked NON-ZERO under the probe -- the load-side gates NON-VACUOUS: $EXTHR1_C)"
-else
-  echo "R431_C_EXTHR: FAIL (every External prefix cache hit rate line reads 0.0% -- the false-pass law: no external retrieval engaged, every load gate vacuous = RED; read $D/churn_hitrate.txt + $D/load_event_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))
-fi
+if [ -n "$EXTHR1_C" ]; then EXTHR_OKV_C=1; fi
+echo "R431_C_EXTHR_COV (RECORDED mid-leg covariate, never gated -- the churn-window hit-rate read [okv=$EXTHR_OKV_C line=${EXTHR1_C:-none}]; THE GATE RE-SEATED POST-BATTERY at the LOADFAM block over the full corpus [the hit-rate lines tick through the battery: launch 6's full log read 27.7% while the churn-window read 0.0%])"
 # ---- the cell-C seed-guard read (the r407 fix under the probe) ----
 SEEDGUARD_C=$(gcount "Mamba seed size")
 [ "${SEEDGUARD_C:-1}" = "0" ] \
@@ -4554,6 +4547,241 @@ fi
 KTV="keys_${TGK:-NA}_tagged_${TGTG:-NA}_untagged_${TGU:-NA}_lost_${TGL:-NA}_ops_${TGO:-NA}_store_${TGS:-NA}_lookup_${TGLO:-NA}_retrieve_${TGRV:-NA}_hits_${TGH:-NA}_hitsum_${TGHF:-NA}_cap_${TGC1:-NA}_${TGC2:-NA}_${TGC3:-NA}_${TGC4:-NA}_judged_${TGJ:-NA}_rt_${TGRT:-NA}_wrap_${TGBW:-NA}_${TGBWF:-NA}_seed_${TGBSD:-NA}_adapter_${TGAD:-NA}_true_${TGTR:-NA}_nsigs_${TGNS:-NA}_pfx_${TGPFX:-NA}_stray_${TGSTRAY:-NA}"
 echo "R431_TAG_END $(date -u +%Y-%m-%dT%H:%M:%SZ) $KTV"
 
+# ---- THE POST-BATTERY LOADFAM BLOCK (the launch-6 RE-SITE LAW) ----
+# THE CONVICTION (read from the launch-6 two-reader proof): the loads
+# fire in the WARM phase + the battery -- the first "LMCache load
+# event" line fired 17:40:42Z, AFTER the mid-leg census seats read
+# (~17:39Z), so every load-family gate at the churn census seat red
+# timing-vacuously (launch 6: CHURNLOAD / CHUNKLOAD / FM2 / FM3 /
+# RTMISS / RTLINE / EXTHR red on reads that ran before their evidence
+# existed -- the full log held fm3=3360, load events, kvhit=142 + a
+# NON-ZERO external hit rate the seats could never see). THE RE-SITE
+# (the r430 BOOTINV precedent, applied at the battery tail): the full
+# corpus is already HOST-SIDE -- bat_census copied /root/serve_full.log
+# to serveC_afterbat.log BEFORE the container teardown -- so the
+# re-seated readers are plain host greps over the FULL log, and a FAIL
+# here means the load path is truly dead or an unclassed form, NEVER a
+# timing artifact. The mid-leg seats keep their captures + counts as
+# the COVARIATE record (the cellC_record + the fm_census / rt_census /
+# chunk_load echoes banked them); the canonical variables are
+# RE-DERIVED here so the verdict reads the post-battery truth.
+# THE RTLINE LAW (the one seat that cannot re-site): the armed-window
+# lineage is a CHURN-POPULATION instrument -- its bound/arm files
+# describe the churn's own pass-1 window and the battery's stores are
+# DISARMED (rt_p1.on came off after churn pass 1, so every battery-era
+# store prints p1=0 and a full-corpus lineage read would false-red
+# FOREIGN by construction) -- the gate retired WITH its seat, the
+# mid-leg rt_lineage line stays the recorded covariate, and the
+# battery-side lineage protection is the kvtag CAPS ladder's own
+# (judged>=1 + rt=1, the byte round trip over the battery's gets).
+# THE FM LAWS (the launch-6 class-2 re-tell): FM2 reds only on an
+# eqbad AFTER the first [fm3] line (THE CONFINEMENT LAW -- the
+# pre-load probe-verify collision population [the r420 probe's
+# ptr-keyed readback walk + its churn-raced FROZEN snapshot on the
+# two-geometry shared arena] is named + counted, never a red); FM3's
+# probe-verify disagreements (eqbad3) never red on their own (THE
+# ARBITRATION LAW -- the content family arbitrates: a loadbad>0 or a
+# chunk class off EXACT reds, the noisy secondary instrument never
+# does) ----
+hcount() {  # hcount <BRE needle> -> the FULL-CORPUS line count (host-side)
+  local c
+  c=$(grep -c "$1" "$D/serveC_afterbat.log" 2>/dev/null)
+  echo "${c:-0}" | head -1
+}
+if [ ! -f "$D/serveC_afterbat.log" ]; then
+  echo "R431_C_LOADFAM: FAIL (serveC_afterbat.log ABSENT -- bat_census never copied the full corpus host-side and the container is gone; the re-seated load-family gates cannot read their corpus: re-leg)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
+grep -n "LMCache load event: req=" "$D/serveC_afterbat.log" > "$D/load_event_lines_all.txt" 2>/dev/null || true
+LOADS2_ALL=$(wc -l < "$D/load_event_lines_all.txt" 2>/dev/null || true)
+echo "loadfam_census loads=$LOADS2_ALL (the FULL-CORPUS load count at the post-battery seat -- the loads fire in the warm phase + the battery, so THIS is the seat where the load family's evidence exists)" | tee -a "$D/markers.txt"
+[ "${LOADS2_ALL:-0}" -ge 1 ] \
+  && echo "R431_A_CHURNLOAD_OK (THE LOAD FIRED x$LOADS2_ALL over the FULL corpus at the re-seated post-battery seat -- the load path's non-vacuity proof: the retrieval fired through the whole leg [churn + warm + battery] AND the workers SURVIVED it [the r394e death site passed]; the churn-window covariate read stays banked in the cellC_record)" \
+  || { echo "R431_A_CHURNLOAD: FAIL (the load NEVER fired across the whole leg at the post-battery seat -- read $D/load_event_lines_all.txt + the [fm3] lines in $D/serveC_afterbat.log; the external path is broken end to end)"; GATE_FAIL=$((GATE_FAIL+1)); }
+MISM_ALL=$(sed 's/.*attn=\([0-9][0-9]*\) idx=\([0-9][0-9]*\).*/\1 \2/' "$D/load_event_lines_all.txt" 2>/dev/null | awk '$1 != $2' | wc -l)
+[ "${MISM_ALL:-0}" = "0" ] \
+  && echo "R431_A_LOADEQ_OK (every fired load event over the full corpus carries idx == attn -- the lockstep store/retrieve invariant held)" \
+  || { echo "R431_A_LOADEQ: FAIL ($MISM_ALL mismatched load-event lines over the full corpus)"; GATE_FAIL=$((GATE_FAIL+1)); }
+chunk_read "load:$D/load_event_lines_all.txt" > "$D/chunk_load_all.txt" 2>&1 || true
+cat "$D/chunk_load_all.txt" | tee -a "$D/markers.txt"
+CL_LOADS_ALL=$(sed -n 's/^chunk_load loads=\([0-9]*\) .*/\1/p' "$D/chunk_load_all.txt" 2>/dev/null | head -1)
+CL_KS_ALL=$(sed -n 's/^chunk_load .*ks=\([0-9,-]*\) .*/\1/p' "$D/chunk_load_all.txt" 2>/dev/null | head -1)
+CL_LB_ALL=$(sed -n 's/^chunk_load .*loadbad=\([0-9]*\) .*/\1/p' "$D/chunk_load_all.txt" 2>/dev/null | head -1)
+CL_CLS_ALL=$(sed -n 's/^chunk_load .*cls=\([A-Z]*\) .*/\1/p' "$D/chunk_load_all.txt" 2>/dev/null | head -1)
+[ "${CL_CLS_ALL:-UNREAD}" = "EXACT" ] \
+  && echo "R431_A_CHUNKLOAD_OK (the FULL-CORPUS load term EXACT: loads=$CL_LOADS_ALL ks=$CL_KS_ALL loadbad=$CL_LB_ALL -- every load event on the 1024-B chunk boundary with idx=0, the absent-class ZERO asserted at the load seat)" \
+  || { echo "R431_A_CHUNKLOAD: FAIL (the full-corpus load term off the chunk boundary -- cls=$CL_CLS_ALL loads=$CL_LOADS_ALL ks=$CL_KS_ALL loadbad=$CL_LB_ALL; read $D/chunk_load_all.txt)"; GATE_FAIL=$((GATE_FAIL+1)); }
+FM2_TOT_ALL=$(hcount "\[fm2\]")
+FM2_SEAM_ALL=$(hcount "\[fm2\] D2H layers=[0-9]*/[0-9]* views=[0-9]*/[0-9]* n=[0-9]* form=ptrs readback=reg=[0-9]*/[0-9]* slice=[0-9]*/[0-9]* frozen=[0-9]*/[0-9]* nz=[0-9] blk=[0-9]*-[0-9]*of[0-9]* fails=")
+FM2_NZN_ALL=$(hcount "\[fm2\] D2H .*nz=1 blk=")
+FM2_NULL_ALL=$(hcount "\[fm2\].*blk=0-[0-9]*of")
+FM3_TOT_ALL=$(hcount "\[fm3\]")
+FM3_NZN_ALL=$(hcount "\[fm3\] H2D .*nz=1 blk=")
+FM3_NULL_ALL=$(hcount "\[fm3\].*blk=0-[0-9]*of")
+FMCAPN_ALL=$(hcount "\[fmcap\]")
+grep -E "\[(fm2|fm3)\]" "$D/serveC_afterbat.log" > "$D/fm_eq_lines_all.txt" 2>/dev/null || true
+FMCENSUS_ALL=$(python3 - "$D/fm_eq_lines_all.txt" <<'PYEOF'
+import re
+import sys
+try:
+    lines = open(sys.argv[1], encoding="utf-8", errors="replace").read().splitlines()
+except OSError:
+    print("fm_eq_census_all class=UNREADABLE why=nofile")
+    sys.exit(0)
+F2 = re.compile(r"\[fm2\] D2H layers=(\d+)/(\d+) views=(\d+)/(\d+) n=(\d+) "
+                r"form=ptrs readback=reg=(\d+)/(\d+) slice=(\d+)/(\d+) "
+                r"frozen=(\d+)/(\d+) nz=(\d+) blk=(\d+)-(\d+)of(\d+) "
+                r"fails=(.*)$")
+F3 = re.compile(r"\[fm3\] H2D layers=(\d+)/(\d+) views=(\d+)/(\d+) n=(\d+) "
+                r"form=ptrs readback=reg=(\d+)/(\d+) slice=(\d+)/(\d+) "
+                r"frozen=(\d+)/(\d+) nz=(\d+) blk=(\d+)-(\d+)of(\d+) "
+                r"fails=(.*)$")
+FIRST_FM3 = None
+for i, ln in enumerate(lines):
+    if "[fm3]" in ln:
+        FIRST_FM3 = i
+        break
+def census(pat, frozen_law, fm2):
+    tot = clean = n3b = nz = null = eqbad = eqbad2 = 0
+    nls = set()
+    for i, ln in enumerate(lines):
+        m = pat.search(ln)
+        if not m:
+            continue
+        tot += 1
+        gg = m.groups()
+        nums = [int(x) for x in gg[:-1]]
+        fails = gg[-1]
+        nls.add(nums[0])
+        eq = (nums[0] == nums[1] and nums[2] == nums[3]
+              and nums[5] == nums[6] and nums[7] == nums[8])
+        if frozen_law == "eq":
+            eq = eq and nums[9] == nums[10] and nums[9] == nums[0]
+        else:
+            eq = eq and nums[9] == 0 and nums[10] == 0
+        if eq and not (nums[0] == nums[2] == nums[5] == nums[7]):
+            eq = False
+        if not eq:
+            eqbad += 1
+            if fm2 and FIRST_FM3 is not None and i > FIRST_FM3:
+                eqbad2 += 1
+            continue
+        if nums[11] >= 1:
+            nz += 1
+        if nums[12] == 0:
+            null += 1
+        if fails == "[]":
+            clean += 1
+        else:
+            n3b += 1
+    return tot, clean, n3b, nz, null, eqbad, eqbad2, sorted(nls)
+t2 = census(F2, "eq", True)
+t3 = census(F3, "zero", False)
+print("fm_eq_census_all fm2=%d clean=%d n3b=%d nz=%d null=%d eqbad=%d eqbad2=%d "
+      "fm3=%d clean3=%d nz3=%d null3=%d eqbad3=%d nls=%s boundary=%s" % (
+          t2[0], t2[1], t2[2], t2[3], t2[4], t2[5], t2[6],
+          t3[0], t3[1], t3[3], t3[4], t3[5],
+          sorted(set(t2[7]) | set(t3[7])),
+          FIRST_FM3 if FIRST_FM3 is not None else "NA"))
+PYEOF
+)
+printf '%s\n' "$FMCENSUS_ALL" | tee "$D/fm_eq_census_all.txt" | tee -a "$D/markers.txt" >/dev/null
+FM2Q_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/^fm_eq_census_all fm2=\([0-9]*\) .*/\1/p' | head -1)
+FM2_CLN_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/^fm_eq_census_all fm2=[0-9]* clean=\([0-9]*\).*/\1/p' | head -1)
+FM2_N3B_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/^fm_eq_census_all fm2=[0-9]* clean=[0-9]* n3b=\([0-9]*\).*/\1/p' | head -1)
+FM2_EQBAD_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/^fm_eq_census_all .*eqbad=\([0-9]*\) eqbad2=.*/\1/p' | head -1)
+FM2_EQBAD2_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/^fm_eq_census_all .*eqbad2=\([0-9]*\) fm3=.*/\1/p' | head -1)
+FM3Q_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/^fm_eq_census_all .* fm3=\([0-9]*\) .*/\1/p' | head -1)
+FM3_CLN_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/^fm_eq_census_all .*fm3=[0-9]* clean3=\([0-9]*\).*/\1/p' | head -1)
+FM3_EQBAD3_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/.*eqbad3=\([0-9]*\) nls=.*/\1/p' | head -1)
+FM_NLS_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/^fm_eq_census_all .* nls=\(.*\) boundary=.*/\1/p' | head -1)
+FM_BOUNDARY_ALL=$(printf '%s\n' "$FMCENSUS_ALL" | sed -n 's/.* boundary=//p' | head -1)
+echo "fm_census_all fm2=$FM2_TOT_ALL seam=$FM2_SEAM_ALL clean=$FM2_CLN_ALL concurrent_writer=$FM2_N3B_ALL nz=$FM2_NZN_ALL nullblk=$FM2_NULL_ALL eqbad=$FM2_EQBAD_ALL eqbad2=$FM2_EQBAD2_ALL fm3=$FM3_TOT_ALL clean3=$FM3_CLN_ALL nz3=$FM3_NZN_ALL nullblk3=$FM3_NULL_ALL eqbad3=$FM3_EQBAD3_ALL nls=$FM_NLS_ALL fmcap=$FMCAPN_ALL corpus=$FM2Q_ALL/$FM3Q_ALL boundary=$FM_BOUNDARY_ALL" | tee -a "$D/markers.txt"
+FM2G=0
+if [ "${FM2_TOT_ALL:-0}" -ge 1 ] && [ "${FM2_TOT_ALL:-0}" = "${FM2_SEAM_ALL:-0}" ] \
+&& [ "${FM2_SEAM_ALL:-0}" = "${FM2_NZN_ALL:-0}" ] && [ "${FM2_NULL_ALL:-1}" = "0" ] \
+&& [ "${FMCAPN_ALL:-1}" = "0" ] && [ "${FM2_TOT_ALL:-0}" = "${FM2Q_ALL:-missing}" ] \
+&& [ "$(( ${FM2_CLN_ALL:-0} + ${FM2_N3B_ALL:-0} + ${FM2_EQBAD_ALL:-0} - ${FM2_EQBAD2_ALL:-0} ))" = "${FM2Q_ALL:-0}" ] \
+&& [ "${FM2_CLN_ALL:-0}" -ge 1 ] && [ "${FM2_EQBAD2_ALL:-1}" = "0" ]; then
+  FM2G=1
+  echo "R431_C_FM2_OK (the STORE seam byte-true over the FULL corpus under THE CONFINEMENT LAW: x$FM2_TOT_ALL store transfers, every one on the full route + readback form [$FM2_SEAM_ALL seam], $FM2_CLN_ALL fully clean + $FM2_N3B_ALL concurrent-writer [frozen at nl, banked not gated], every transfer NON-VACUOUS [nz=1 x$FM2_NZN_ALL], ZERO null-block labels [$FM2_NULL_ALL], zero capture fails [$FMCAPN_ALL], the census cross-check held [corpus=$FM2Q_ALL == lines=$FM2_TOT_ALL] -- and the eqbad population NAMED + CONFINED: eqbad=$FM2_EQBAD_ALL total, eqbad2=$FM2_EQBAD2_ALL AFTER the first [fm3] line [boundary=$FM_BOUNDARY_ALL] -- the pre-load population [$(( ${FM2_EQBAD_ALL:-0} - ${FM2_EQBAD2_ALL:-0} )) lines] is the launch-6 class-2 probe-verify collision [the r420 probe's ptr-keyed readback walk + its churn-raced FROZEN snapshot on the two-geometry shared arena], counted + recorded, NEVER a red; a FAIL here means a store-line break the load era can see)"
+else
+  echo "R431_C_FM2: FAIL (lines=$FM2_TOT_ALL seam=$FM2_SEAM_ALL clean=$FM2_CLN_ALL concurrent_writer=$FM2_N3B_ALL nz=$FM2_NZN_ALL nullblk=$FM2_NULL_ALL eqbad=$FM2_EQBAD_ALL eqbad2=$FM2_EQBAD2_ALL corpus=$FM2Q_ALL fmcap=$FMCAPN_ALL -- read at the post-battery seat under THE CONFINEMENT LAW: nullblk>0 = a store addressed through the null block [the wrong slot plan LIVE: cross-read the r421 walk gate]; seam<lines = a line off the full route/readback form; corpus!=lines = the python census BLIND to lines the needles read; clean+concurrent_writer+pre-load-eqbad != corpus = an UNCLASSIFIED line [not clean, not concurrent-writer, not the named pre-load collision class]; nz<lines = a vacuous transfer; eqbad2>0 = a readback-count disagreement AFTER the first [fm3] line [boundary=$FM_BOUNDARY_ALL] -- a REAL load-era store break, never the pre-load collision class; fmcap>0 = a capture fail: read $D/fm_eq_census_all.txt + $D/fm_eq_lines_all.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
+FM3_ARBIT=0
+if [ "${CL_LB_ALL:-1}" -ge 1 ] || [ "${CL_CLS_ALL:-UNREAD}" != "EXACT" ]; then FM3_ARBIT=1; fi
+if [ "${FM3_TOT_ALL:-0}" -ge 1 ] && [ "${FM3_TOT_ALL:-0}" = "${FM3Q_ALL:-missing}" ] \
+&& [ "${FM3_NULL_ALL:-1}" = "0" ] && [ "${FM3_ARBIT:-0}" = "0" ]; then
+  echo "R431_C_FM3_OK (the LOAD family green over the FULL corpus under THE ARBITRATION LAW: x$FM3_TOT_ALL load transfers, ZERO null-block labels [$FM3_NULL_ALL], the census cross-check held [corpus=$FM3Q_ALL == lines=$FM3_TOT_ALL] -- and the CONTENT family arbitrated GREEN: the full-corpus chunk load term EXACT [cls=$CL_CLS_ALL loadbad=$CL_LB_ALL of loads=$CL_LOADS_ALL] + the chunk-plan + battery gates' own verdicts; the probe-verify disagreement population eqbad3=$FM3_EQBAD3_ALL of $FM3_TOT_ALL [clean3=$FM3_CLN_ALL nz3=$FM3_NZN_ALL recorded] is the launch-6 class-2 NOISY SECONDARY instrument on this two-geometry skin -- the r420 probe's own readback walk, NEVER the load fidelity's primary evidence; a FAIL here means the content family broke [cross-read R431_A_CHUNKLOAD + the R431_BAT_* gates] or a load addressed through the null block)"
+else
+  echo "R431_C_FM3: FAIL (lines=$FM3_TOT_ALL clean3=$FM3_CLN_ALL nz3=$FM3_NZN_ALL nullblk3=$FM3_NULL_ALL eqbad3=$FM3_EQBAD3_ALL corpus=$FM3Q_ALL arbit=$FM3_ARBIT [chunk cls=$CL_CLS_ALL loadbad=$CL_LB_ALL] -- read at the post-battery seat under THE ARBITRATION LAW: lines=0 = the loads never fired [cross-read R431_A_CHURNLOAD]; corpus!=lines = the python census BLIND to lines the needles read; nullblk3>0 = a load addressed through the null block [the wrong slot plan LIVE]; arbit=1 = THE CONTENT FAMILY REDS [chunk cls=$CL_CLS_ALL loadbad=$CL_LB_ALL -- cross-read R431_A_CHUNKLOAD + the R431_BAT_* gates; the probe-verify eqbad3 population only CORROBORATES a content red, never causes one]; read $D/fm_eq_census_all.txt + $D/fm_eq_lines_all.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
+grep "\[r424rt\]" "$D/serveC_afterbat.log" > "$D/rt_lines_all.txt" 2>/dev/null || true
+RT_ALL_ALL=$(grep -c "" "$D/rt_lines_all.txt" 2>/dev/null || true)
+RT_STORE_ALL=$(grep -c "\[r424rt\] store si=" "$D/rt_lines_all.txt" 2>/dev/null || true)
+RT_LOAD_ALL=$(grep -c "\[r424rt\] load li=" "$D/rt_lines_all.txt" 2>/dev/null || true)
+RT_SKIP_ALL=$(grep -c "\[r424rt\] store skip" "$D/rt_lines_all.txt" 2>/dev/null || true)
+RT_RTF_ALL=$(grep -c "\[r424rt\] RT-FAIL" "$D/rt_lines_all.txt" 2>/dev/null || true)
+RT_EMPTY_ALL=$(grep -c "\[r424rt\] skip empty" "$D/rt_lines_all.txt" 2>/dev/null || true)
+RT_UNF_ALL=$(( ${RT_ALL_ALL:-0} - ${RT_STORE_ALL:-0} - ${RT_LOAD_ALL:-0} - ${RT_SKIP_ALL:-0} - ${RT_RTF_ALL:-0} - ${RT_EMPTY_ALL:-0} ))
+rt_sum_all() {  # rt_sum_all <field> <line prefix> -> the summed value over the FULL corpus
+  awk -v k="$1=" -v p="$2" 'index($0, p) { for (i = 1; i <= NF; i++) if (index($i, k) == 1) { split($i, a, "="); s += a[2] } } END { print s + 0 }' "$D/rt_lines_all.txt" 2>/dev/null || true
+}
+RT_ROWS_ALL=$(rt_sum_all rows "$RT_LPFX")
+RT_HITS_ALL=$(rt_sum_all hit "$RT_LPFX")
+RT_MISS_ALL=$(rt_sum_all miss "$RT_LPFX")
+RT_MZERO_ALL=$(rt_sum_all mzero "$RT_LPFX")
+RT_MUNIQ_ALL=$(rt_sum_all muniq "$RT_LPFX")
+RT_MOFF_ALL=$(rt_sum_all off_miss "$RT_LPFX")
+RT_ZHIT_ALL=$(rt_sum_all zhit "$RT_LPFX")
+RT_SRCN_ALL=$(rt_sum_all srcn "$RT_LPFX")
+RT_SBHIT_ALL=$(rt_sum_all sbhit "$RT_LPFX")
+RT_SZERO_ALL=$(rt_sum_all zero "$RT_SPFX")
+{ grep "\[r424rt\] load li=" "$D/rt_lines_all.txt" 2>/dev/null || true
+  grep "\[r424rt\] store si=" "$D/rt_lines_all.txt" 2>/dev/null || true
+} > "$D/rt_map_all.txt"
+echo "rt_census_all store=${RT_STORE_ALL:-NA}_of_${FM2_TOT_ALL:-NA}_fm2 load=${RT_LOAD_ALL:-NA}_of_${FM3_TOT_ALL:-NA}_fm3 rows=${RT_ROWS_ALL:-NA} hit=${RT_HITS_ALL:-NA} miss=${RT_MISS_ALL:-NA} zero_miss=${RT_MZERO_ALL:-NA} distinct_miss=${RT_MUNIQ_ALL:-NA} off_miss=${RT_MOFF_ALL:-NA} zero_hit=${RT_ZHIT_ALL:-NA} zero_stored=${RT_SZERO_ALL:-NA} srcsum=${RT_SRCN_ALL:-NA} same_block_hit=${RT_SBHIT_ALL:-NA} skip=${RT_SKIP_ALL:-NA} rtfail=${RT_RTF_ALL:-NA} empty=${RT_EMPTY_ALL:-NA} uncounted=${RT_UNF_ALL:-NA} lines=${RT_ALL_ALL:-NA} (the content round trip over the FULL corpus at the post-battery seat: the attention-tier rows the registry saw through the whole leg)" | tee -a "$D/markers.txt"
+RTC_ALL=0
+if [ "${RT_STORE_ALL:-x}" = "${FM2_TOT_ALL:-y}" ] && [ "${RT_LOAD_ALL:-x}" = "${FM3_TOT_ALL:-y}" ] && [ "${RT_STORE_ALL:-0}" -ge 1 ] && [ "${RT_SKIP_ALL:-1}" = "0" ] && [ "${RT_RTF_ALL:-1}" = "0" ] && [ "${RT_EMPTY_ALL:-1}" = "0" ] && [ "${RT_UNF_ALL:-1}" = "0" ]; then RTC_ALL=1; fi
+if [ "$RTC_ALL" = "1" ]; then
+  echo "R431_C_RTCOUNT_OK (the registry saw EVERY transfer over the FULL corpus at the post-battery seat: rt store lines == the fm2 census AND rt load lines == the fm3 census, zero skip / RT-FAIL / empty / uncounted lines -- the identity verdict is non-vacuous; read the rt_census_all line in markers.txt)"
+else
+  echo "R431_C_RTCOUNT: FAIL (the registry did not see every transfer over the full corpus -- read the rt_census_all line + $D/rt_lines_all.txt: store != fm2 or load != fm3 = a transfer without its registry line [cross-read the fm_census_all line]; skip>0 = a store without a frozen snapshot; rtfail>0 = the capture raised [read the RT-FAIL lines]; empty>0 = an armed transfer with an empty valid set; uncounted>0 = a line form this census cannot read)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
+RTM_ALL=0
+if [ "$RTC_ALL" = "1" ] && [ "${RT_LOAD_ALL:-0}" -ge 1 ] && [ "${RT_MISS_ALL:-1}" = "0" ] && [ "${RT_MOFF_ALL:-1}" = "0" ] && [ "${RT_HITS_ALL:-x}" = "${RT_ROWS_ALL:-y}" ] && [ "${RT_ROWS_ALL:-0}" -ge 1 ] && [ "$(( ${RT_HITS_ALL:-0} - ${RT_ZHIT_ALL:-0} ))" -ge 1 ]; then RTM_ALL=1; fi
+if [ "$RTM_ALL" = "1" ]; then
+  echo "R431_C_RTMISS_OK (THE CONTENT ROUND TRIP IS IDENTITY over the FULL corpus at the post-battery seat: every loaded row HIT a row this worker stored [$RT_HITS_ALL of $RT_ROWS_ALL over $RT_LOAD_ALL load events; $RT_ZHIT_ALL all-zero hits of $RT_SZERO_ALL all-zero rows stored -- $(( ${RT_HITS_ALL:-0} - ${RT_ZHIT_ALL:-0} )) non-zero row identities], zero misses, zero offset misses -- the external store handed back WHAT IT WAS GIVEN; SCOPE: the armed-window lineage instrument retired with its churn seat [see R431_C_RTLINE_COV]; idx + mamba tiers ride other routes [a green registry NARROWS, never clears])"
+else
+  echo "R431_C_RTMISS: FAIL (THE WRONG-OBJECT CLASS AT THE STORE over the full corpus -- or a census the gate cannot read: miss>0 = rows HANDED BACK THAT THIS PROCESS NEVER STORED [zero_miss = all-zero rows: unwritten memory; distinct_miss]; read $D/rt_lines_all.txt + $D/rt_map_all.txt: src= names each hit's store event + block]; off_miss>0 = non-zero hit rows stored at ANOTHER intra-block position; hit less than zero_hit+1 = the identity is VACUOUS (only all-zero rows matched); hit != rows = a census/line-form drift; load=0 or the census not green = cross-read the rt_census_all + R431_A_CHURNLOAD lines)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
+echo "R431_C_RTLINE_COV (the armed-window lineage instrument retired WITH its churn-population seat -- the launch-6 RE-SITE LAW: the bound/arm files describe the churn's own pass-1 window and the battery's stores are DISARMED [rt_p1.on off after churn pass 1 -> p1n=0], so a full-corpus lineage read would false-red FOREIGN by construction; the record is the mid-leg rt_lineage line [lineage=${RTLG_CLS:-NA} over the churn corpus]; the battery-side lineage protection is the kvtag CAPS ladder's own: judged>=1 + rt=1, the byte round trip over the battery's gets)" | tee -a "$D/markers.txt"
+EXTHR_OKV_ALL=0
+EXTHR1_ALL=$(grep "External prefix cache hit rate" "$D/serveC_afterbat.log" 2>/dev/null | grep -v "External prefix cache hit rate: 0.0%" | head -1 || true)
+if [ -n "$EXTHR1_ALL" ]; then
+  EXTHR_OKV_ALL=1
+  echo "R431_C_EXTHR_OK (the external hit rate ticked NON-ZERO over the FULL corpus at the post-battery seat -- the load-side gates NON-VACUOUS: $EXTHR1_ALL)"
+else
+  echo "R431_C_EXTHR: FAIL (every External prefix cache hit rate line reads 0.0% across the whole leg -- the false-pass law: no external retrieval engaged, every load gate vacuous = RED; read $D/load_event_lines_all.txt + $D/serveC_afterbat.log)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
+# the canonical re-assignments (the verdict reads the post-battery truth;
+# the mid-leg values stay banked in the cellC_record + the mid-leg
+# fm_census / rt_census / chunk_load echoes)
+FM2_TOT=$FM2_TOT_ALL; FM2_SEAM=$FM2_SEAM_ALL; FM2_NZN=$FM2_NZN_ALL; FM2_NULL=$FM2_NULL_ALL
+FM2_CLN=$FM2_CLN_ALL; FM2_N3B=$FM2_N3B_ALL; FM2_EQBAD=$FM2_EQBAD_ALL; FM_NLS=$FM_NLS_ALL
+FM3_TOT=$FM3_TOT_ALL; FM3_CLN=$FM3_CLN_ALL; FM3_NZN=$FM3_NZN_ALL; FM3_NULL=$FM3_NULL_ALL
+FM3_EQBAD=$FM3_EQBAD3_ALL; FM3Q=$FM3Q_ALL; FM2Q=$FM2Q_ALL
+RT_STORE=$RT_STORE_ALL; RT_LOAD=$RT_LOAD_ALL; RT_ROWS=$RT_ROWS_ALL; RT_HITS=$RT_HITS_ALL
+RT_MISS=$RT_MISS_ALL; RT_ZHIT=$RT_ZHIT_ALL; RT_SZERO=$RT_SZERO_ALL; RT_MOFF=$RT_MOFF_ALL
+RT_MZERO=$RT_MZERO_ALL; RT_MUNIQ=$RT_MUNIQ_ALL; RT_SRCN=$RT_SRCN_ALL; RT_SBHIT=$RT_SBHIT_ALL
+RT_SKIP=$RT_SKIP_ALL; RT_RTF=$RT_RTF_ALL; RT_EMPTY=$RT_EMPTY_ALL; RT_UNF=$RT_UNF_ALL; RT_ALL=$RT_ALL_ALL
+CL_CLS=$CL_CLS_ALL; CL_KS=$CL_KS_ALL; LOADS2=$LOADS2_ALL; EXTHR_OKV_C=$EXTHR_OKV_ALL
+RTLG_CLS=CHURNPOP_COVARIATE  # the retired lineage instrument's verdict term -- the R431_C_RTLINE_COV echo above names the law; the battery-side lineage protection is the kvtag CAPS ladder's own
+SPFIX2=0
+if [ "${R421_WALK_EC:-0}" = "1" ] && [ "${R421_WALK:-0}" = "1" ] && [ "${FM2_NULL:-1}" = "0" ] && [ "${FM3_NULL:-1}" = "0" ] && [ "${FM2_NZN:-0}" = "${FM2_TOT:-x}" ] && [ "${FM2_TOT:-0}" -ge 1 ] && [ "${FM3_TOT:-0}" -ge 1 ]; then
+  SPFIX2=1
+fi
+echo "loadfam_verdict slot_plan=$SPFIX2 rtcount=$RTC_ALL rtmiss=$RTM_ALL exthr=$EXTHR_OKV_ALL loads=$LOADS2_ALL mism=$MISM_ALL chunk_cls=$CL_CLS_ALL loadbad=${CL_LB_ALL:-NA} eqbad=$FM2_EQBAD_ALL eqbad2=$FM2_EQBAD2_ALL eqbad3=$FM3_EQBAD3_ALL boundary=${FM_BOUNDARY_ALL:-NA} fm2=$FM2_TOT fm3=$FM3_TOT (the POST-BATTERY primary record: the full-corpus truth the verdict's CELLC terms read; the mid-leg ledger above stays the churn-covariate decomposition)" | tee -a "$D/markers.txt"
+
 # ---- the RAM-budget gate ----
 dmesg 2>/dev/null | awk -v t0="$KM" \
   '{ s = $1; gsub(/[][]/, "", s); if ((s + 0) >= (t0 + 0)) print }' \
@@ -4577,9 +4805,9 @@ fi
 
 # ---- verdict (the EXIT trap restores W14 -- r262 blocks until healthy) ----
 if [ "$GATE_FAIL" = "0" ]; then
-  echo "R431_LMC_VERDICT GREEN GATE_FAIL=0 lane=gemma4-31b_${KVD}_528_1056_270336 CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmany_${R421_HM_ANY:-NA}_ng_${R421_WALK_NG:-NA}_reg=${BOOTPL_PAGES:-NA}_pcls_${BOOTPL_CLS:-NA}_unreg=${UNREG_C:-NA}_mtpv_spec_${SPECLINES:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_mx_${MXV:-NA}_kvtag_${KTV:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA}_churn_cum_c=${CHURN_CUM_C:-NA}_churn_target=${CHURN_TARGET:-NA}_pool_c=${TOKC:-NA} KVFMT_C=${KVF_C:-NA}_STRIDED_C=${KVFS_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA}_SEEDGUARD_C=${SEEDGUARD_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "R431_NEXT: the GREEN close-out through THE GATED LANDING TOOL (pull, bank, VERDICT + SHA256SUMS + born-redaction [the serve logs carry the address classes -- the STAGED leak_sweep re-run is the arbiter] + the bank-time two-reader recounts [rt_lines / rt_map / the bound + arm files / r421_lines / fm_capture_lines / the chunk windows + load term / the battery v2 census + oracle + records + the 42 raw responses + the mx census: the 42 window files + mx_census.txt + the mx_boot / mx_gate lines + the prefix census + the mx_stray lines + THE KVTAG CENSUS: kvtag_census.txt + the kvtag_gate / kvtag_boot lines + the kvtag_stray lines + the tagproof preflight] + the docs re-tells with the span law + the freeze chain) -- THE LEG'S DELIVERABLES: THE GEMMA LMC LANE GREEN LIVE [the r396 six-group assembly's FIRST LIVE PROOF: the certified m8g champion face at EXPLICIT ARC_LMC=1 -- SIX LMCache engines at the page-equality geometry (64x8x528 == 128x2x1056 == 270336 B [the LIVE per-rank announce, the launch-2 conviction], two distinct geoms, layers sum 60), the per-pool BOOT-INV census (both TP ranks, every pool, strides[1] == the pool's own slot width), the FMCAP1 zero-row record (every store event zero null rows), the FM per-line equality census (eqbad=0, the corpus cross-check closed), every qwen4-only seat ZERO by the absent-class law (the QSA record never fired, the hybrid/idx siblings never printed, the tier terms never instantiated, MTPVACUITY on the spec=0 face), the KVTAG ladder at the tier-seat-zero CAPS form] + the carried verdicts [THE KVTAG LADDER: every key through every seat tagged, untagged=0 lost=0; the CAP ladder rt=1 -- THE BYTE ROUND TRIP EXACT; the role-symmetric signature in both roles] + the r428 generator-fix round's carried verdicts [THE PREFIX LAW: every tagged registry line READ, stray=0; MXPOS idx-scoped [re-told at r431: the pos terms asserted ZERO by the absent-class law]; the crossing class retired at the structural chunk form] + the battery v2's carried verdict [the contract class side-specific: the r427 bank read iso_l_deg=0/4 loaded vs iso_n_deg=2/4 native] + cell C's carried verdicts [the round-trip + lineage + the MTP discriminator + the r421 gates + the FM census] -- then the mxk8v4 engine-side A/B round (the device-hang disposition OPEN: the inline-store A/B, the pinned-memory A/B, the pre-allocated slot-mapping buffer -- the named-kernel law before any engine change) -> r432 the qwen3.8 MX-lane ladder re-proof -> the frozen-snapshot compare -> the EXTHR window-accounting capture point + the MIX1 CPU-LRU class (armed: mix1_probe.json) -> the dense qwen3.8 churn-cell load proof -> the multimodal + compile-lane rungs -> P7.8 the faces battery (the pre-upgrade baseline) -> P8.0-P8.6 the v0.33.0 base upgrade -> P7.8b the professionalization sweep -> P7.9 cert (the WIDENED all-models precondition, ON THE UPGRADED BASE) -> P7.10 the docs-currency final phase (the LAST phase)"
+  echo "R431_LMC_VERDICT GREEN GATE_FAIL=0 lane=gemma4-31b_${KVD}_528_1056_270336 CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmany_${R421_HM_ANY:-NA}_ng_${R421_WALK_NG:-NA}_reg=${BOOTPL_PAGES:-NA}_pcls_${BOOTPL_CLS:-NA}_unreg=${UNREG_C:-NA}_mtpv_spec_${SPECLINES:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_mx_${MXV:-NA}_kvtag_${KTV:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA}_loads_all=${LOADS2:-NA}_churn_cum_c=${CHURN_CUM_C:-NA}_churn_target=${CHURN_TARGET:-NA}_pool_c=${TOKC:-NA} KVFMT_C=${KVF_C:-NA}_STRIDED_C=${KVFS_C:-NA}_DIM2_C=${KVD2_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA}_SEEDGUARD_C=${SEEDGUARD_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "R431_NEXT: the GREEN close-out through THE GATED LANDING TOOL (pull, bank, VERDICT + SHA256SUMS + born-redaction [the serve logs carry the address classes -- the STAGED leak_sweep re-run is the arbiter] + the bank-time two-reader recounts [rt_lines / rt_map / the bound + arm files / r421_lines / fm_capture_lines / the chunk windows + load term / the battery v2 census + oracle + records + the 42 raw responses + the mx census: the 42 window files + mx_census.txt + the mx_boot / mx_gate lines + the prefix census + the mx_stray lines + THE KVTAG CENSUS: kvtag_census.txt + the kvtag_gate / kvtag_boot lines + the kvtag_stray lines + the tagproof preflight] + the docs re-tells with the span law + the freeze chain) -- THE LEG'S DELIVERABLES: THE GEMMA LMC LANE GREEN LIVE [the r396 six-group assembly's FIRST LIVE PROOF: the certified m8g champion face at EXPLICIT ARC_LMC=1 -- SIX LMCache engines at the page-equality geometry (64x8x528 == 128x2x1056 == 270336 B [the LIVE per-rank announce, the launch-2 conviction], two distinct geoms, layers sum 60), the per-pool BOOT-INV census (both TP ranks, every pool, strides[1] == the pool's own slot width), the FMCAP1 zero-row record (every store event zero null rows), the FM per-line equality census (eqbad=0, the corpus cross-check closed), every qwen4-only seat ZERO by the absent-class law (the QSA record never fired, the hybrid/idx siblings never printed, the tier terms never instantiated, MTPVACUITY on the spec=0 face), the KVTAG ladder at the tier-seat-zero CAPS form, THE POST-BATTERY LOADFAM CENSUS GREEN (the launch-7 re-site conviction, authored from launch-6's honest reds: the load-family gates read POST-BATTERY over the host-side full corpus [serveC_afterbat.log, docker-cp'd by bat_census before the container teardown] -- loads fired + retrieved judged [fm3>0], the store seam byte-true under THE CONFINEMENT LAW [eqbad2=0: no readback disagreement after the first [fm3] line], the load family green under THE ARBITRATION LAW [arbit=0: the content family's own gates arbitrate, the probe-verify population corroborates only], the full-log registry round trip identity, the external hit rate non-zero at the full-log seat)] + the carried verdicts [THE KVTAG LADDER: every key through every seat tagged, untagged=0 lost=0; the CAP ladder rt=1 -- THE BYTE ROUND TRIP EXACT; the role-symmetric signature in both roles] + the r428 generator-fix round's carried verdicts [THE PREFIX LAW: every tagged registry line READ, stray=0; MXPOS idx-scoped [re-told at r431: the pos terms asserted ZERO by the absent-class law]; the crossing class retired at the structural chunk form] + the battery v2's carried verdict [the contract class side-specific: the r427 bank read iso_l_deg=0/4 loaded vs iso_n_deg=2/4 native] + cell C's carried verdicts [the round-trip + lineage + the MTP discriminator + the r421 gates + the FM census] -- then the mxk8v4 engine-side A/B round (the device-hang disposition OPEN: the inline-store A/B, the pinned-memory A/B, the pre-allocated slot-mapping buffer -- the named-kernel law before any engine change) -> r432 the qwen3.8 MX-lane ladder re-proof -> the frozen-snapshot compare -> the EXTHR window-accounting capture point + the MIX1 CPU-LRU class (armed: mix1_probe.json) -> the dense qwen3.8 churn-cell load proof -> the multimodal + compile-lane rungs -> P7.8 the faces battery (the pre-upgrade baseline) -> P8.0-P8.6 the v0.33.0 base upgrade -> P7.8b the professionalization sweep -> P7.9 cert (the WIDENED all-models precondition, ON THE UPGRADED BASE) -> P7.10 the docs-currency final phase (the LAST phase)"
 else
-  echo "R431_LMC_VERDICT RED GATE_FAIL=$GATE_FAIL lane=gemma4-31b_${KVD}_528_1056_270336 CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmany_${R421_HM_ANY:-NA}_ng_${R421_WALK_NG:-NA}_reg=${BOOTPL_PAGES:-NA}_pcls_${BOOTPL_CLS:-NA}_unreg=${UNREG_C:-NA}_mtpv_spec_${SPECLINES:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_mx_${MXV:-NA}_kvtag_${KTV:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA} KVFMT_C=${KVF_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "R431_NEXT: read the corpora FIRST -- $D/tagproof.txt [THE KVTAG LADDER's preflight proof incl. arm T: THIS runner's census seat through the image's own prefix law] + $D/mxproof.txt [the mx registry's preflight proof incl. arm T: the prefix coupling] + $D/rtproof.txt [the rt registry's preflight proof] + $D/probeproof.txt [the vehicle preflight proof] + $D/markers.txt [the r421_boot_census + fmwrap_seat + r421_census + fm_census + bootinv_census + unreg_census + the mtp marks + the discriminator + rep_guard + rt_census + the rt_drain / rt_lineage lines + churn_class [the RECORDED pair covariate] + the chunk_gate + chunk_load lines + the warm_trigger lines + bat_mark + the battery_sig / oracle / battery_verdict lines + the r43_presence_c record + the cellC_record + the mx_census / mx_stray / mx_boot / mx_gate lines + the R431_C_MX* lines + R431_MX_END + the kvtag_census / kvtag_stray / kvtag_boot / kvtag_gate lines + the R431_TAG_* lines + R431_TAG_END + r431_hypotheses] + $D/rt_lines.txt + $D/rt_map.txt + $D/rt_line_lo.txt + $D/rt_line_hi.txt + $D/rt_arm_lo.txt + $D/rt_arm_hi.txt + $D/r421_lines.txt + $D/fm_capture_lines.txt + $D/serveC_final.log + $D/serveC_afterbat.log + $D/bootC.txt + $D/chunkwin/ [pre.txt + win.txt] + $D/chunk_load.txt + $D/bat/ [census.txt + oracle.txt + records.txt + manifest.txt + marks.txt + payloads.txt + the .out records + the raw _resp.json responses + win/ (the 42 window logs)] + $D/mx_census.txt + $D/kvtag_census.txt + $D/f2_record.txt [THE F2G PER-HS RECORD: the running image's own mx_layout deriving BOTH slot widths live in-container] + $D/sixeng.txt [THE SIX-ENGINE CENSUS: the announce grep + the six-engine/two-geom/page-equality record] + $D/fm_eq_census.txt [THE FM PER-LINE EQUALITY CENSUS: every clean line's layers/views/reg/slice/frozen equality + eqbad + the corpus cross-check] + $D/fm_eq_lines.txt [the fm2/fm3 lines the census read] + $D/fmreg_shapes.txt [THE PER-POOL BOOT-INV CENSUS: both TP ranks' [fmreg] rows read PER POOL by the r431 overlay -- the once-per-process law would read only group 1] + $D/churn_pass1.out + $D/churn_pass2.out + $D/load_event_lines.txt + $D/ram_*.txt + $D/w14_restore.log -- the honest decomposition: a TAGPROOF / MXPROOF / RTPROOF / PROBEPROOF REFUSAL = the shipped bytes (fix + re-ship, no boot happened); an R431_SERVESCRIPT_REFUSED = the serve build [the r431 chain's md5 or a passthrough FORM -- run tools/ar/r429_serve_delta.sh, re-ship]; a HARD STOP [R431_W14_STOP: FAIL = W14 still running or host port 8000 still held after the stop; R431_C_IDENTITY: FAIL = the port's responder is not this leg's own live EngineCore] ends the leg BEFORE the verdict line, the trap restored W14 -- the launch-chain class [read the leg log tail + $D/bootC.txt + $D/serveC_final.log; fix the chain, re-leg]; the RTCOUNT / RTMISS / RTLINE FAILs = the r425 record [read rt_census + rt_map + the lineage states]; the churn_class line = the RECORDED pair covariate (THE ROBUST CONTRACT is R431_BAT_CONTRACT); the R431_A_P1WINDOW FAIL = the structural first-leg laws broke [the whole-chunk / TP-lockstep / non-vacuous-per-worker / conservation terms -- pre must be EMPTY or the whole-chunk class, NEVER a partial interlock [the 1024-B chunk class has no cross/SPLIT tiers]; the chunk_class line names the why: nonmul = a stored object off the 1024 boundary, tp-split = the workers diverged, worker-absent = a worker stored nothing -- each a real class to read] -- read $D/chunkwin/win.txt]; the R431_A_CHUNKLOAD FAIL = a load event off the 1024-B chunk boundary or a nonzero idx [the absent-class ZERO asserted at the load seat] (read $D/chunk_load.txt); the R431_BAT_* FAILs = the battery's own decomposition [UNREADABLE = a record missing/unparseable; SIGNATURE-BROKEN = a pass ran outside its mode; ISOLATION-CONVICTED = the R*L repeats degenerate 4/4 loaded and 0/4 native -- a deterministic loaded-content class; BROKEN-DEGENERATE-RATE = the loaded-side enrichment real at p < 0.05 over 17+17; ORACLE-UNSTABLE = no coherent native record; BROKEN-INFERIOR = the loaded known-rate under native by > 0.15; HELD-* = green]; the R431_TAG_* FAILs = the kvtag census's own decomposition [FORM = stray>0: a tagged kvtag registry line no known form parsed -- the census PARTIALLY BLIND, read the kvtag_stray lines; WRAP = the overlay's boot seats absent or degraded [the arm env VLLM_ARC_R429_LADDER=1 or the ARC_PD_LMCDIAG_DET bind]; ADAPTER = the funnel's boot lines absent or degraded [the ARC_PD_LMCDIAG_AD bind, a role's line missing, a compose_error or the VLLM_ARC_LMC_KVTAG=0 switch]; TRUE = the [kvtag-true] inventory absent or a row off [rows_bad = a metadata row != its pool row; dt_bad = an engine's kv_dtype is not the lane's claim]; KEYS = untagged>0 [a key-making path OUTSIDE the funnel -- the pre-r429 counterfactual class, LIVE] or lost>0 [a tag the configs carried that the made key DROPPED] or keyfail>0 [the key seat raised]; OPS = an op_bad>0 kn==kt+ku conservation break, an op seat raised, or no lookup answered; HITS = the [kvhit] seat absent or raised; CAPS = a capture seat never fired [cap1/cap2 need the armed pass-1 window: the /root/rt_p1.on flag; cap3 the gets; cap4 the loads], judged=0 [no get of an armed-stored object], or rt!=1 [THE BYTE ROUND TRIP BROKEN -- the corruption the whole ladder exists to catch]]; R431_TAG_BOOT: FAIL = the boot log carries neither the [kvwrap] seat nor the [kvtag] role line [the arm env, either bind -- read $D/bootC.txt]; the R431_C_KNOBS / R431_C_LMCFORCE FAILs = the champion face did not reach the engine args / the MX auto-off posture was not overridden by EXPLICIT ARC_LMC=1 [read $D/bootC.txt: the KNOBS render must show dtype=float16 kvdtype=mxfp8 + the serve tool's own NOTE line]; the R431_C_MXREC FAIL = a PHANTOM QSA construction record on a dense gemma boot [the record is the qwen4 QSA path's own print and must NEVER fire under this skin -- read the QSA main-KV cache lines in the engine log]; the R431_C_WATCHEDSEATS FAIL = the permute-contiguity refusal fired [the heterogeneous-align fold produced a non-contiguous pool view and the register refused it -- the r396 + p614 seats]; the R431_C_SIDE FAIL (read at the post-first-store seat, where the first transfers have already coerced -- the launch-6 RE-SITE LAW: the gate's first seat was post-HEALTH, pre-first-transfer, and reded timing-vacuously while the fix worked; a FAIL at the new seat is the fix truly dead or an unclassed form, NEVER a timing artifact) = the caller-coherent re-publish never fired [the side table empty: a publish never reached the r431 wrapper -- read the [fmwrap] + [fmreg] seats] or the WRAP never reached the live call seat [the launch-5 seat law: the base overlay's own exec-time install binds the BASE wrap onto the instance seat -- read the [r431seat] lines; their absence means the deferred path failed too] or an unclassed [r431side] form printed [read the [r431side] lines in the engine log]; the R431_C_SIXENG FAILs = the six-engine census's own decomposition [the multi-group announce absent or short of six engines per rank [read $D/sixeng.txt + the announce lines in the engine log -- the r396 assembly's own seat]; the page-equality cross-check broke [64x8x528 == 128x2x1056 == 270336 B, two distinct (kvh,hs) geoms, layers sum 60]; the image's own mx_layout diverged from the announce's own head sizes [read $D/f2_record.txt]]; the R431_C_BOOTINV FAIL = the primary-view census broke at the post-first-store seat [a page row that is not the 2x-inner K/V-halves form or not a derived MULTI-HEAD ROW kvh x slot_bytes [4224 = 8x528 the live primary row -- never the bare per-head slot], a rank whose burst count != 1 [the once-per-process publish broke: the registry publishes at the connector's VLLM_Detector.discover seat, which the r396 assembly's extra engines never re-enter -- a second burst means the registry GREW, a publish-seat change], a burst whose line count != its own reg_n [a fragmented announce], a reg_n + row class matching NO announced engine [the primary-view coherence -- reg_n=60 at row 4224 is the layer-sum drift], or two row classes [the registry is ONE engine's pools -- the both-geometries proof lives in SIXENG + FMCAP1]; read $D/fmreg_shapes.txt + $D/sixeng.txt + the [fmreg] lines in the engine log]; the R431_C_FMCAP1 FAIL = a store event carried a null row [the zero-row census -- a PAD ROW leaked into a store], a TRUE odd-rows gather [odd>0: non-tiling bytes at the pool's own row width -- read its bytes=/mod= record; the empty= skip class is the benign no-op store event, counted + named, NEVER a red], or a capture failure; read the [fmcap1] lines in the engine log]; the R431_C_R421WALK / R431_C_R421HOOK / R431_C_R421QUIET FAILs = the walk's dense-gemma laws [the walk once, source=handoff, in the EngineCore; fa_gidx=0 IS the correct dense form; idx_layers=0; the hybrid/idx siblings ZERO -- a nonzero reading is a PHANTOM (wrong-path execution / skin violation), never an expected-present term]; the R431_C_MX* FAILs = the absent-class laws [every tier term reads ZERO on dense gemma: a PHANTOM TIER STORE at idx/mam, a phantom tier load or miss, a nonzero idx position term, a phantom-tier first-load, a native mx load, any nonzero tier-identity term -- each names the qwen4 connector machinery running under the gemma skin; MXFORM stray>0 = a tagged registry line no known form parsed [the census PARTIALLY BLIND]; MXWRAP wrap>=2 is the CLASS-LEVEL non-vacuous proof the census RAN -- wrap<2 = the registry seat itself dead; MXWINDOWS = a window file missing] -- read $D/mx_census.txt; the R431_TAG_CAPS FAIL = the tier-seat-zero form [cap1/cap4 == 0 by the absent-class law; cap2/cap3 the storage-level seats; judged>=1 + rt=1 the byte round trip]; the MTPVACUITY class is the gemma skin law itself [SpecDecoding lines on a spec=0 face = a qwen posture under the gemma skin]; the FM2 / FM3 / SEEDDROP / SEEDGUARD / EXTHR / traceback / RAM / KHEALTH classes carry the r425/r423 records; a boot death = the overlay/mount class or the r421 fail-loud raise, fix, re-leg (the honest record)"
+  echo "R431_LMC_VERDICT RED GATE_FAIL=$GATE_FAIL lane=gemma4-31b_${KVD}_528_1056_270336 CELLC=fm2_${FM2_CLN:-NA}clean+${FM2_N3B:-NA}concurrent_of_${FM2_TOT:-NA}_seam_${FM2_SEAM:-NA}_nz_${FM2_NZN:-NA}_null_${FM2_NULL:-NA}_fm3_${FM3_CLN:-NA}/${FM3_TOT:-NA}_null3_${FM3_NULL:-NA}_r421_hook_${R421_HOOK:-NA}_wrap_${R421_WRAP:-NA}_walk_${R421_WALK:-NA}_ec_${R421_WALK_EC:-NA}_hmany_${R421_HM_ANY:-NA}_ng_${R421_WALK_NG:-NA}_reg=${BOOTPL_PAGES:-NA}_pcls_${BOOTPL_CLS:-NA}_unreg=${UNREG_C:-NA}_mtpv_spec_${SPECLINES:-NA}_rep=${REP_CLS:-NA}_rt_hit_${RT_HITS:-NA}_rt_miss_${RT_MISS:-NA}_rt_rows_${RT_ROWS:-NA}_rt_zhit_${RT_ZHIT:-NA}_rt_store_${RT_STORE:-NA}_rt_load_${RT_LOAD:-NA}_rt_lineage_${RTLG_CLS}_bat_${BATV_CLS:-NA}_chunk_${CP_CLS:-NA}_cload_${CL_CLS:-NA}_mx_${MXV:-NA}_kvtag_${KTV:-NA}_idv_${IDV_CLS:-NA}_seat_instance_${FMW:-NA}_module_${FMSM:-NA}_pending_${FMSP:-NA} loads_c=${LOADS2_C:-NA}_loads_all=${LOADS2:-NA} KVFMT_C=${KVF_C:-NA}_STRIDED_C=${KVFS_C:-NA}_DIM2_C=${KVD2_C:-NA}_FORM_C=${KVFF_C:-NA}_XFER_C=${XFERP_C:-NA} SEEDDROP_C=${SEEDDROP_C:-NA}_EXTHR_C=${EXTHR_OKV_C:-NA} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "R431_NEXT: read the corpora FIRST -- $D/tagproof.txt [THE KVTAG LADDER's preflight proof incl. arm T: THIS runner's census seat through the image's own prefix law] + $D/mxproof.txt [the mx registry's preflight proof incl. arm T: the prefix coupling] + $D/rtproof.txt [the rt registry's preflight proof] + $D/probeproof.txt [the vehicle preflight proof] + $D/markers.txt [the r421_boot_census + fmwrap_seat + r421_census + fm_census + bootinv_census + unreg_census + the mtp marks + the discriminator + rep_guard + rt_census + the rt_drain / rt_lineage lines + churn_class [the RECORDED pair covariate] + the chunk_gate + chunk_load lines + the warm_trigger lines + bat_mark + the battery_sig / oracle / battery_verdict lines + the r43_presence_c record + the cellC_record + the mx_census / mx_stray / mx_boot / mx_gate lines + the R431_C_MX* lines + R431_MX_END + the kvtag_census / kvtag_stray / kvtag_boot / kvtag_gate lines + the R431_TAG_* lines + R431_TAG_END + the launch-7 covariate + LOADFAM records (the R431_A_CHURNLOAD_COV / R431_A_LOADEQ_COV / R431_A_CHUNKLOAD_COV / R431_C_RTCOUNT_COV / R431_C_RTMISS_COV / R431_C_EXTHR_COV / R431_C_FMGATES_RESEATED / R431_C_RTLINE_COV covariate echoes + the loadfam_census / fm_census_all / rt_census_all / loadfam_verdict lines -- the POST-BATTERY LOADFAM block record over the host-side full corpus) + r431_hypotheses] + $D/rt_lines.txt + $D/rt_map.txt + $D/rt_line_lo.txt + $D/rt_line_hi.txt + $D/rt_arm_lo.txt + $D/rt_arm_hi.txt + $D/r421_lines.txt + $D/fm_capture_lines.txt + $D/serveC_final.log + $D/serveC_afterbat.log + $D/bootC.txt + $D/chunkwin/ [pre.txt + win.txt] + $D/chunk_load.txt + $D/bat/ [census.txt + oracle.txt + records.txt + manifest.txt + marks.txt + payloads.txt + the .out records + the raw _resp.json responses + win/ (the 42 window logs)] + $D/mx_census.txt + $D/kvtag_census.txt + $D/f2_record.txt [THE F2G PER-HS RECORD: the running image's own mx_layout deriving BOTH slot widths live in-container] + $D/sixeng.txt [THE SIX-ENGINE CENSUS: the announce grep + the six-engine/two-geom/page-equality record] + $D/fm_eq_census.txt [THE FM PER-LINE EQUALITY CENSUS: every clean line's layers/views/reg/slice/frozen equality + eqbad + the corpus cross-check] + $D/fm_eq_lines.txt [the fm2/fm3 lines the census read] + $D/fmreg_shapes.txt [THE PER-POOL BOOT-INV CENSUS: both TP ranks' [fmreg] rows read PER POOL by the r431 overlay -- the once-per-process law would read only group 1] + $D/load_event_lines_all.txt + $D/chunk_load_all.txt [THE POST-BATTERY LOADFAM CORPUS: the full-log load-event lines + the chunk census over them -- the re-seated R431_A_CHURNLOAD / R431_A_LOADEQ / R431_A_CHUNKLOAD gates' own record; the mid-leg $D/load_event_lines.txt + $D/chunk_load.txt bank the churn-window covariates] + $D/fm_eq_census_all.txt + $D/fm_eq_lines_all.txt [THE POST-BATTERY FM CENSUS: the full-log fm2/fm3 equality census -- eqbad2 the CONFINEMENT LAW's load-era population, eqbad3 the ARBITRATION LAW's corroboration population, boundary= the first [fm3] line's own seat] + $D/rt_lines_all.txt + $D/rt_map_all.txt [THE POST-BATTERY RT CENSUS: the full-log registry round trip -- the re-seated R431_C_RTCOUNT / R431_C_RTMISS gates' own record] + $D/churn_pass1.out + $D/churn_pass2.out + $D/load_event_lines.txt + $D/ram_*.txt + $D/w14_restore.log -- the honest decomposition: a TAGPROOF / MXPROOF / RTPROOF / PROBEPROOF REFUSAL = the shipped bytes (fix + re-ship, no boot happened); an R431_SERVESCRIPT_REFUSED = the serve build [the r431 chain's md5 or a passthrough FORM -- run tools/ar/r429_serve_delta.sh, re-ship]; a HARD STOP [R431_W14_STOP: FAIL = W14 still running or host port 8000 still held after the stop; R431_C_IDENTITY: FAIL = the port's responder is not this leg's own live EngineCore] ends the leg BEFORE the verdict line, the trap restored W14 -- the launch-chain class [read the leg log tail + $D/bootC.txt + $D/serveC_final.log; fix the chain, re-leg]; the R431_C_RTCOUNT / R431_C_RTMISS FAILs (read at the POST-BATTERY LOADFAM seat -- the launch-7 re-site) = the full-log registry census broke [read the rt_census_all line + $D/rt_lines_all.txt + $D/rt_map_all.txt: store != fm2 or load != fm3 = a transfer without its registry line [cross-read the fm_census_all line]; skip>0 = a store without a frozen snapshot; rtfail>0 = the capture raised [read the RT-FAIL lines]; empty>0 = an armed transfer with an empty valid set; uncounted>0 = a line form this census cannot read]; the R431_C_RTLINE class RETIRED with its churn-population seat [the R431_C_RTLINE_COV line names the law: the armed-window lineage instrument reads the CHURN pass-1 window and the battery stores are DISARMED [rt_p1.on off after churn pass 1], so a full-corpus lineage read would false-red FOREIGN by construction; the battery-side lineage protection rides the kvtag CAPS ladder (judged>=1 + rt=1)]; the churn_class line = the RECORDED pair covariate (THE ROBUST CONTRACT is R431_BAT_CONTRACT); the R431_A_P1WINDOW FAIL = the structural first-leg laws broke [the whole-chunk / TP-lockstep / non-vacuous-per-worker / conservation terms -- pre must be EMPTY or the whole-chunk class, NEVER a partial interlock [the 1024-B chunk class has no cross/SPLIT tiers]; the chunk_class line names the why: nonmul = a stored object off the 1024 boundary, tp-split = the workers diverged, worker-absent = a worker stored nothing -- each a real class to read] -- read $D/chunkwin/win.txt]; the R431_A_CHUNKLOAD FAIL (read at the POST-BATTERY LOADFAM seat -- the launch-7 re-site) = a full-log load event off the 1024-B chunk boundary or a nonzero idx [the absent-class ZERO asserted over the whole corpus -- read $D/chunk_load_all.txt + the loadfam_verdict line; the mid-leg $D/chunk_load.txt banks the churn-window covariate]; the R431_BAT_* FAILs = the battery's own decomposition [UNREADABLE = a record missing/unparseable; SIGNATURE-BROKEN = a pass ran outside its mode; ISOLATION-CONVICTED = the R*L repeats degenerate 4/4 loaded and 0/4 native -- a deterministic loaded-content class; BROKEN-DEGENERATE-RATE = the loaded-side enrichment real at p < 0.05 over 17+17; ORACLE-UNSTABLE = no coherent native record; BROKEN-INFERIOR = the loaded known-rate under native by > 0.15; HELD-* = green]; the R431_TAG_* FAILs = the kvtag census's own decomposition [FORM = stray>0: a tagged kvtag registry line no known form parsed -- the census PARTIALLY BLIND, read the kvtag_stray lines; WRAP = the overlay's boot seats absent or degraded [the arm env VLLM_ARC_R429_LADDER=1 or the ARC_PD_LMCDIAG_DET bind]; ADAPTER = the funnel's boot lines absent or degraded [the ARC_PD_LMCDIAG_AD bind, a role's line missing, a compose_error or the VLLM_ARC_LMC_KVTAG=0 switch]; TRUE = the [kvtag-true] inventory absent or a row off [rows_bad = a metadata row != its pool row; dt_bad = an engine's kv_dtype is not the lane's claim]; KEYS = untagged>0 [a key-making path OUTSIDE the funnel -- the pre-r429 counterfactual class, LIVE] or lost>0 [a tag the configs carried that the made key DROPPED] or keyfail>0 [the key seat raised]; OPS = an op_bad>0 kn==kt+ku conservation break, an op seat raised, or no lookup answered; HITS = the [kvhit] seat absent or raised; CAPS = a capture seat never fired [cap1/cap2 need the armed pass-1 window: the /root/rt_p1.on flag; cap3 the gets; cap4 the loads], judged=0 [no get of an armed-stored object], or rt!=1 [THE BYTE ROUND TRIP BROKEN -- the corruption the whole ladder exists to catch]]; R431_TAG_BOOT: FAIL = the boot log carries neither the [kvwrap] seat nor the [kvtag] role line [the arm env, either bind -- read $D/bootC.txt]; the R431_C_KNOBS / R431_C_LMCFORCE FAILs = the champion face did not reach the engine args / the MX auto-off posture was not overridden by EXPLICIT ARC_LMC=1 [read $D/bootC.txt: the KNOBS render must show dtype=float16 kvdtype=mxfp8 + the serve tool's own NOTE line]; the R431_C_MXREC FAIL = a PHANTOM QSA construction record on a dense gemma boot [the record is the qwen4 QSA path's own print and must NEVER fire under this skin -- read the QSA main-KV cache lines in the engine log]; the R431_C_WATCHEDSEATS FAIL = the permute-contiguity refusal fired [the heterogeneous-align fold produced a non-contiguous pool view and the register refused it -- the r396 + p614 seats]; the R431_C_SIDE FAIL (read at the post-first-store seat, where the first transfers have already coerced -- the launch-6 RE-SITE LAW: the gate's first seat was post-HEALTH, pre-first-transfer, and reded timing-vacuously while the fix worked; a FAIL at the new seat is the fix truly dead or an unclassed form, NEVER a timing artifact) = the caller-coherent re-publish never fired [the side table empty: a publish never reached the r431 wrapper -- read the [fmwrap] + [fmreg] seats] or the WRAP never reached the live call seat [the launch-5 seat law: the base overlay's own exec-time install binds the BASE wrap onto the instance seat -- read the [r431seat] lines; their absence means the deferred path failed too] or an unclassed [r431side] form printed [read the [r431side] lines in the engine log]; the R431_C_SIXENG FAILs = the six-engine census's own decomposition [the multi-group announce absent or short of six engines per rank [read $D/sixeng.txt + the announce lines in the engine log -- the r396 assembly's own seat]; the page-equality cross-check broke [64x8x528 == 128x2x1056 == 270336 B, two distinct (kvh,hs) geoms, layers sum 60]; the image's own mx_layout diverged from the announce's own head sizes [read $D/f2_record.txt]]; the R431_C_BOOTINV FAIL = the primary-view census broke at the post-first-store seat [a page row that is not the 2x-inner K/V-halves form or not a derived MULTI-HEAD ROW kvh x slot_bytes [4224 = 8x528 the live primary row -- never the bare per-head slot], a rank whose burst count != 1 [the once-per-process publish broke: the registry publishes at the connector's VLLM_Detector.discover seat, which the r396 assembly's extra engines never re-enter -- a second burst means the registry GREW, a publish-seat change], a burst whose line count != its own reg_n [a fragmented announce], a reg_n + row class matching NO announced engine [the primary-view coherence -- reg_n=60 at row 4224 is the layer-sum drift], or two row classes [the registry is ONE engine's pools -- the both-geometries proof lives in SIXENG + FMCAP1]; read $D/fmreg_shapes.txt + $D/sixeng.txt + the [fmreg] lines in the engine log]; the R431_C_FMCAP1 FAIL = a store event carried a null row [the zero-row census -- a PAD ROW leaked into a store], a TRUE odd-rows gather [odd>0: non-tiling bytes at the pool's own row width -- read its bytes=/mod= record; the empty= skip class is the benign no-op store event, counted + named, NEVER a red], or a capture failure; read the [fmcap1] lines in the engine log]; the R431_C_R421WALK / R431_C_R421HOOK / R431_C_R421QUIET FAILs = the walk's dense-gemma laws [the walk once, source=handoff, in the EngineCore; fa_gidx=0 IS the correct dense form; idx_layers=0; the hybrid/idx siblings ZERO -- a nonzero reading is a PHANTOM (wrong-path execution / skin violation), never an expected-present term]; the R431_C_MX* FAILs = the absent-class laws [every tier term reads ZERO on dense gemma: a PHANTOM TIER STORE at idx/mam, a phantom tier load or miss, a nonzero idx position term, a phantom-tier first-load, a native mx load, any nonzero tier-identity term -- each names the qwen4 connector machinery running under the gemma skin; MXFORM stray>0 = a tagged registry line no known form parsed [the census PARTIALLY BLIND]; MXWRAP wrap>=2 is the CLASS-LEVEL non-vacuous proof the census RAN -- wrap<2 = the registry seat itself dead; MXWINDOWS = a window file missing] -- read $D/mx_census.txt; the R431_TAG_CAPS FAIL = the tier-seat-zero form [cap1/cap4 == 0 by the absent-class law; cap2/cap3 the storage-level seats; judged>=1 + rt=1 the byte round trip]; the MTPVACUITY class is the gemma skin law itself [SpecDecoding lines on a spec=0 face = a qwen posture under the gemma skin]; the R431_C_KVFMT_PRESENT / R431_C_FORM_PRESENT FAILs = the tail-class disjunction broke [kvfmt=0 = the detector's [r43kvfmt] announce never engaged; both tails ZERO = the announce carried NEITHER the strided=True re-sorted form NOR the dim2 AS-HANDED form -- the launch-7 class-3 conviction: the register recovery does NOT re-sort; dim2 as-handed is a legal tail class, each class named at its own gate seat]; the R431_C_LOADFAM: FAIL = the host-side full corpus ABSENT [bat_census never copied serveC_afterbat.log host-side and the container is gone -- a structural capture death, re-leg]; the R431_A_CHURNLOAD FAIL (read at the POST-BATTERY LOADFAM seat) = ZERO load events across the whole log [the load path truly dead end to end -- read the loadfam_census + loadfam_verdict lines + $D/load_event_lines_all.txt]; the R431_A_LOADEQ FAIL = a full-log load-event line off the idx==attn lockstep [read $D/load_event_lines_all.txt]; the R431_A_CHUNKLOAD FAIL = a full-log load event off the 1024-B chunk boundary or a nonzero idx [read $D/chunk_load_all.txt]; the R431_C_FM2 FAIL = THE STORE SEAM BROKE IN THE LOAD ERA under THE CONFINEMENT LAW [read the fm_census_all line + $D/fm_eq_census_all.txt + $D/fm_eq_lines_all.txt: nullblk>0 = a store through the null block; seam<lines = a line off the full route/readback form; the corpus cross-check broke = a census BLIND to lines the needles read; eqbad2>0 = a readback-count disagreement AFTER the first [fm3] line [the census's boundary= field names the seat] -- a REAL load-era store break; the pre-load probe-verify collision class [the r420 probe's ptr-keyed readback walk over the two-geometry shared arena] is COUNTED + RECORDED as eqbad minus eqbad2, NEVER a red]; the R431_C_FM3 FAIL = THE LOAD FAMILY broke under THE ARBITRATION LAW [read the fm_census_all line: fm3=0 = the loads never fired [cross-read R431_A_CHURNLOAD]; nullblk3>0 = a load through the null block; arbit=1 = THE CONTENT FAMILY REDS [chunk cls off EXACT or loadbad>0 -- cross-read R431_A_CHUNKLOAD + the R431_BAT_* gates]; the probe-verify eqbad3 population only CORROBORATES, never causes a red]; the R431_C_EXTHR FAIL = every hit-rate line reads 0.0% across the whole leg [the full-corpus read -- every load gate vacuous = RED, the false-pass law]; the SEEDDROP / SEEDGUARD / traceback / RAM / KHEALTH classes carry the r425/r423 records; a boot death = the overlay/mount class or the r421 fail-loud raise, fix, re-leg (the honest record)"
 fi

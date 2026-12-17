@@ -224,7 +224,9 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     # reconstruct the original prose BYTE-EXACT, never doubling a clause)
     ("records;classes carry", 0),
     (");read $D/chunk_load", 0),
-    ("(read $D/chunk_load.txt); the R431_BAT_*", 1),
+    ("churn-window covariate]; the R431_BAT_*", 1),  # the launch-7 chunk
+    # span tail moved past the whole CHUNKLOAD clause (the gate re-seated
+    # post-battery; the join rides the re-told covariate clause)
     ("KHEALTH classes carry the r425/r423 records; a boot death", 1),
     ("the skin law: family=gemma REQUIRED on every boot", 1),
     ("R431_CELLC_BEGIN (gemma4-31b the m8g face", 1),
@@ -241,7 +243,9 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     ("THE r431 GEMMA LMC LEG ON p74t", 2),  # the title + the body's own cite of it
     ("fmreg_census", 0),  # the triad reader retired with the per-pool census
     ("R430_", 0),  # the id swap is total on the runner
-    ("GATE_FAIL=$((GATE_FAIL+1))", 84),  # re-measured: the r431 caller-coherent-registry gate adds one arm
+    ("GATE_FAIL=$((GATE_FAIL+1))", 84),  # re-measured at the launch-7 round:
+    # nine mid-leg load-family arms retire to covariate echoes + nine
+    # post-battery arms rise in the LOADFAM block -- the count holds
     # ---- the verdict terms (both verdict lines share the fragments) ----
     # the lane label re-told to the LIVE page bytes (the launch-2
     # conviction: 64x8x528 == 128x2x1056 == 270336 B, never the pre-leg
@@ -293,8 +297,53 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     ("THE RE-SITE LAW (the launch-6 conviction)", 1),
     ("the launch-6 RE-SITE LAW: the gate's first seat was", 1),
     ("the gate at health+34s reded coerced=0", 1),
-    ("timing-vacuously", 2),
+    ("timing-vacuously", 5),  # re-measured at the launch-7 round: the C_SIDE
+    # re-site comment + the NEXT clause (2) + the CHUNK_LOAD / FM_GATES /
+    # LOADFAM header re-site prose (3) -- all five name the same conviction
     ("where the first transfers have already coerced", 1),
+    # ---- THE LAUNCH-7 POST-BATTERY LOADFAM ROWS (the re-seated load
+    # family + its covariate seats, measured over the emitted bytes; the
+    # GATE_FAIL arm count is UNCHANGED: nine mid-leg arms retire to
+    # covariate echoes + nine post-battery arms rise in the LOADFAM block
+    # [CHURNLOAD / LOADEQ / CHUNKLOAD / FM2 / FM3 / RTCOUNT / RTMISS /
+    # EXTHR re-seated + the LOADFAM corpus-absence arm] -- 84 holds)
+    ("R431_C_LOADFAM: FAIL", 2),  # the gate arm + the NEXT decomposition clause
+    ("R431_A_CHURNLOAD_OK", 1), ("R431_A_CHURNLOAD: FAIL", 1),
+    ("R431_A_LOADEQ_OK", 1), ("R431_A_CHUNKLOAD_OK", 1),
+    ("R431_C_FM2_OK", 1), ("R431_C_FM2: FAIL", 1),
+    ("R431_C_FM3_OK", 1), ("R431_C_FM3: FAIL", 1),
+    ("R431_C_RTCOUNT_OK", 1), ("R431_C_RTCOUNT: FAIL", 1),
+    ("R431_C_RTMISS_OK", 1), ("R431_C_RTMISS: FAIL", 1),
+    ("R431_C_EXTHR_OK", 1), ("R431_C_EXTHR: FAIL", 1),
+    # the covariate seats (each mid-leg gate's retirement echo, 1x)
+    ("R431_A_CHURNLOAD_COV (", 1), ("R431_A_LOADEQ_COV (", 1),
+    ("R431_A_CHUNKLOAD_COV (", 1), ("R431_C_RTCOUNT_COV (", 1),
+    ("R431_C_RTMISS_COV (", 1), ("R431_C_EXTHR_COV (", 1),
+    ("R431_C_FMGATES_RESEATED (", 1), ("R431_C_RTLINE_COV (", 2),
+    # (the paren form pins the ECHO + the RTMISS_OK prose cite; the bare
+    # token rides 4 more prose seats -- the markers bracket row, the
+    # RTLG_CLS comment, the decomp clause, the block header)
+    # the LOADFAM block's own record lines (each exactly once)
+    ("loadfam_census loads=", 1), ("fm_census_all fm2=", 1),
+    ("rt_census_all store=", 1), ("loadfam_verdict slot_plan=", 1),
+    ("CHURNPOP_COVARIATE", 1),
+    # the two named LAWS, measured over the emitted bytes (the gate prose
+    # + the census prose + the NEXT decomposition's clauses)
+    ("THE CONFINEMENT LAW", 5), ("THE ARBITRATION LAW", 4),
+    # the launch-7 re-tell seats (the RED-next line + the tail-class
+    # disjunction + the verdict terms, measured)
+    ("the launch-7 covariate + LOADFAM records", 1),
+    ("the R431_C_RTLINE class RETIRED with its churn-population seat", 1),
+    ("THE TAIL-CLASS DISJUNCTION", 2),
+    ('KVD2_C=$(gcount "strided=False form=dim2")', 1),
+    ("KVFMT_C=${KVF_C:-NA}_STRIDED_C=${KVFS_C:-NA}_DIM2_C=", 2),
+    ("_loads_all=${LOADS2:-NA}_", 1),
+    # the retired pre-round forms (must be ABSENT: the r430 chunk join +
+    # the carried-classes lump -- FM2 / FM3 / EXTHR are this leg's own
+    # re-seated gates now, told as their own clauses)
+    ("(read $D/chunk_load.txt); the R431_BAT_*", 0),
+    ("the FM2 / FM3 / SEEDDROP / SEEDGUARD / EXTHR / traceback / RAM / KHEALTH ", 0),
+    ("the RTCOUNT / RTMISS / RTLINE FAILs = the r425 record", 0),
     # ---- the banner + the launch ----
     ("nohup setsid bash /root/build/r431_gemma_lmc_p74t.sh >", 1),
     ("r430_lmc_matrix_p74t.sh", 0), ("r431_gemma_lmc_p74t.sh", 4),
@@ -415,6 +464,7 @@ def judge(out, report):
         ("the chunk read census", sb.CHUNK_READ_GEMMA),
         ("the chunk gate", sb.CHUNK_GATE_GEMMA),
         ("the chunk load term", sb.CHUNK_LOAD_GEMMA),
+        ("the post-battery LOADFAM block", sb.LOADFAM_GEMMA),
         ("the kvtag census function", KV_FUNC31),
         ("the kvtag gate block", KV_MAIN31),
         ("the kvtag boot gate", KV_BOOT31),
