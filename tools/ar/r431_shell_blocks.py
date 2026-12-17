@@ -17,7 +17,7 @@ this module authors:
                tracked r429 kvtag
                overlay (the P0c prefix law: base bytes + ONE blank
                line + the block; the DERIVATION diff banked by the
-               emit tool). TWO exec-time rebinds, both gated by the
+               emit tool). FOUR exec-time rebinds, all gated by the
                arm env VLLM_ARC_R431_GEMMA=1 (the r429 arm law verbatim:
                INERT -- no installs, no boot lines, no rebinds -- unless
                the env names it, so the pinned preflight proofs
@@ -94,6 +94,55 @@ this module authors:
                     ABSENT: the fm seam stays byte-opaque (nan is a
                     property of the DECODED values; the r424 machinery
                     never decodes).
+                 3. _arc_publish_pool_views -> the SIDE-TABLE wrapper
+                    (the launch-4 LOAD-PATH root cause: THE SHARED-POOL
+                    REGISTRY COLLISION). The gemma face's pool arena is
+                    TEN buffers SHARED by all six attention groups (60
+                    layers over 10 buffers -- the budget exact: 5.64
+                    GiB == 10 x 605,282,304 B) and the page equality is
+                    IDENTITY, never padding: both geometries view the
+                    SAME physical pages (64x8x528 == 128x2x1056 ==
+                    270,336 B/page, NB=2239 both). The r418 registry
+                    keys a page by data_ptr ALONE -- last-writer-wins
+                    over ten shared keys with TWO competing geometries:
+                    g5's first-store publish won its own 16 rw=2112
+                    stores, then g4's discover overwrote all ten keys
+                    back to the primary shape, and every later g5
+                    transfer found a foreign-shaped page at its own ptr
+                    and REFUSED -- the 124 refusals, the consistency-law
+                    drops, ZERO complete KV, and the whole zero-load
+                    family downstream (CHURNLOAD / CHUNKLOAD / EXTHR /
+                    TAG_OPS / TAG_CAPS / RTMISS / FM3 all red on ONE
+                    defect). The wrapper saves EVERY connector's
+                    published pages keyed by the connector's OWN
+                    (block_size, hidden_size) -- both geometries
+                    coexist -- reading back the very pages the base
+                    publish JUST validated (never a retype of the
+                    reshape: the registry is the byte source).
+                 4. _fm_wrap -> the WRAP-SCOPE COHERENCE wrapper: the
+                    caller-coherent re-publish (_r431_coerce) fires
+                    INSIDE the wrapped call, before the D2H freeze and
+                    before the shadow's own registry lookup -- overwrite
+                    and lookup share one call stack with no yield point,
+                    so the registry is caller-coherent for the whole
+                    call by construction (the freeze reads the caller's
+                    views, the lookup returns the caller's page, the
+                    verify re-reads the caller's bytes; the load path --
+                    the seat that never fired at launch 4 -- is covered
+                    by the same wrap on H2D). The side key mirrors the
+                    shadow transfer's own derivation (hidden_size =
+                    key_value.size(3), the common path, both
+                    directions). The side MISS stays SILENT -- the
+                    baked fail-loud shape refusal remains the fallback
+                    for a geometry that never published (an unknown
+                    caller still refuses loudly, never a silent wrong
+                    transfer). Writes only on true mismatch (the
+                    single-geometry lanes never churn); the overwrite
+                    never GROWS the registry, so the growth-guarded
+                    [fmreg] announce and the primary-view census laws
+                    hold byte-exact. One [r431side] coerced line per
+                    geometry: the fix's own live proof, counted by the
+                    R431_C_SIDE gate.
   GEMMA_NAT     the gemma serve face, byte-derived from the r288 bank's
                own leg_env.txt (the certified m8g champion chain) with
                exactly TWO deltas: ARC_LMC=0 -> ARC_LMC=1 (the LMC
@@ -376,6 +425,27 @@ SIXENG_CENSUS = (
     '  echo "R431_C_WATCHEDSEATS: FAIL ($WREF_TOT refusal lines -- the heterogeneous-align fold produced a '
     'non-contiguous pool view and the register refused LOUDLY; read the arc r396 / arc p614 raise lines in '
     'the engine log -- the FIRST-WATCHED-SEAT red, the leg\'s own design)"\n'
+    '  GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    '# THE CALLER-COHERENT REGISTRY (the launch-4 LOAD-PATH root cause: the\n'
+    '# SHARED-POOL REGISTRY COLLISION -- the ten pool buffers are SHARED by\n'
+    '# all six attention groups, two geometries over the same physical pages,\n'
+    '# and the r418 registry keys by data_ptr ALONE, a last-writer-wins table\n'
+    '# across competing geometries; the r431 wrap-scope re-publish holds the\n'
+    '# CALLING engine\'s own views at its own ptrs for the whole call. The\n'
+    '# [r431side] line is the fix\'s own once-per-geometry live proof)\n'
+    'R431_SIDE_C=$(gcount "\\[r431side\\] coerced")\n'
+    'R431_SIDE_TOT=$(gcount "\\[r431side\\]")\n'
+    'if [ "${R431_SIDE_C:-0}" -ge 1 ] && [ "${R431_SIDE_TOT:-0}" = "${R431_SIDE_C:-0}" ]; then\n'
+    '  echo "R431_C_SIDE_OK (the caller-coherent re-publish fired live x$R431_SIDE_C -- the shared-pool '
+    'registry collision repaired at the transfer wrap seat: every transfer finds the CALLING engine\'s '
+    'own geometry at its own ptrs [the '
+    'launch-4 conviction: the 124 g5 refusals, the consistency-law drops, ZERO complete KV, the whole zero-load family '
+    '-- CHURNLOAD / CHUNKLOAD / EXTHR / TAG_OPS / TAG_CAPS / RTMISS / FM3 -- red on ONE defect])"\n'
+    'else\n'
+    '  echo "R431_C_SIDE: FAIL (coerced=${R431_SIDE_C:-0} total=${R431_SIDE_TOT:-0} -- the re-publish never fired '
+    '[the side table empty: a publish never reached the r431 wrapper -- read the [fmwrap] + [fmreg] seats] or an '
+    'unclassed [r431side] form printed [read the [r431side] lines in the engine log])"\n'
     '  GATE_FAIL=$((GATE_FAIL+1))\n'
     'fi\n'
 )
@@ -909,12 +979,15 @@ LMCFORCE_NEEDLE_GEMMA = "NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp8"
 # unchanged as the prefix). The LIVE cell-C bind (ARC_PD_LMCDIAG_DET)
 # and the r420/r424 proofs' --overlay operand; the tagproof keeps the
 # r429 operand [its P0c asserts the r429 overlay bytes], the mxproof
-# the r427 vehicle. THE PIN MOVED this round (the launch-4 primary-view
-# re-tell: d0e76be9 -> 52400214, the announce docstring re-told to the
-# publish-seat truth -- the two-pass law: emit first, pin the measured
-# bytes, never a retype) ----
+# the r427 vehicle. THE PIN MOVED this round (the launch-4 LOAD-PATH fix:
+# 52400214 -> 2a3d156d, the CALLER-COHERENT REGISTRY seats added to the
+# block -- the side table saved at every publish + the wrap-scope
+# re-publish before every transfer, the shared-pool registry collision
+# repaired -- the two-pass law: emit first, pin the measured bytes,
+# never a retype; the previous move's record stands: d0e76be9 ->
+# 52400214, the announce docstring re-told to the publish-seat truth) ----
 GEMMA_DET_RIG = "/root/build/r431/r431_gemma_probe_det.py"
-GEMMA_DET_MD5 = "52400214411b1f90a2fe1e4964e9c82c"
+GEMMA_DET_MD5 = "2a3d156dae1f2a35ee6d0969d040d8bf"
 
 # ---- THE r421 SLOT-PLAN GATES, THE GEMMA RE-TELL. The D19 law applied
 # forward: the r430 needles pinned the qwen4 hybrid lane's OWN geometry

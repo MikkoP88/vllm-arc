@@ -1803,8 +1803,12 @@ if _R431_ARM:
     # .numpy() is a tensor method there -- the arm-gated import keeps the
     # unarmed exec byte-identical, the P0c inert law)
     _R431_FREEZE_UNDER = _fm_freeze
+    _R431_WRAP_UNDER = _fm_wrap
+    _R431_PUBLISH_UNDER = _arc_publish_pool_views
     _R431_LASTN = -1
     _R431_TFP_SAID = False
+    _R431_SIDE = {}
+    _R431_SIDE_SAID = {}
 
     def _r431_fm_reg_announce(layer_shape, dtype, device):
         """Per-POOL, GROWTH-GUARDED (the launch-3 conviction, re-told
@@ -1919,6 +1923,99 @@ if _R431_ARM:
             print(f"[fmcap1] CAP-FAIL {e!r}", flush=True)
         return frozen
 
+    def _r431_publish_views(kv_caches, bs):
+        """THE SIDE TABLE (the launch-4 load-path root cause: THE
+        SHARED-POOL REGISTRY COLLISION). The gemma face's pool arena
+        is TEN buffers SHARED by all six attention groups (60 layers
+        over 10 buffers -- the budget is exact: 5.64 GiB == 10 x
+        605,282,304 B) and the page equality is IDENTITY, never
+        padding: both geometries view the SAME physical pages
+        (64x8x528 == 128x2x1056 == 270,336 B/page, NB=2239 both).
+        The r418 registry keys a page by data_ptr ALONE --
+        last-writer-wins over ten shared keys with TWO competing
+        geometries: g5's first-store publish won its own 16 rw=2112
+        stores, then g4's discover overwrote all ten keys back to
+        the primary shape, and every later g5 transfer found a
+        foreign-shaped page at its own ptr and REFUSED -- the 124
+        refusals, the consistency-law drops, ZERO complete KV, and
+        the whole zero-load family downstream (CHURNLOAD / CHUNKLOAD
+        / EXTHR / TAG_OPS / TAG_CAPS / RTMISS / FM3 all red on ONE
+        defect). This wrapper saves EVERY connector's published
+        pages keyed by the connector's OWN (block_size, hidden_size)
+        -- both geometries coexist -- reading back the very pages
+        the base publish JUST validated into the registry (never a
+        retype of the reshape: the registry is the byte source, the
+        side table holds the same objects)."""
+        _R431_PUBLISH_UNDER(kv_caches, bs)
+        reg = _arc_pool_registry()
+        pages = [reg[int(x.data_ptr())] for x in kv_caches]
+        _R431_SIDE[(int(bs), int(pages[0].shape[3]))] = pages
+
+    def _r431_coerce(key_value, block_size):
+        """THE CALLER-COHERENT RE-PUBLISH, at the transfer wrap seat.
+        The side key mirrors the shadow transfer's own derivation
+        (lmc_twohs_transfer.py: hidden_size = key_value.size(3), the
+        COMMON path -- both directions), so the registry lookup that
+        follows in the same call finds the CALLING engine's own view
+        at its own ptr regardless of publish order. The side MISS
+        stays SILENT -- the baked fail-loud shape refusal remains
+        the fallback for a geometry that never published (an
+        unknown caller still refuses loudly, never a silent wrong
+        transfer). Writes only on true mismatch (the single-geometry
+        lanes never churn); the overwrite never GROWS the registry,
+        so the growth-guarded [fmreg] announce and the primary-view
+        census laws hold byte-exact. One [r431side] line per
+        geometry: the fix's own live proof, the coercion that
+        actually fired."""
+        key = (int(block_size), int(key_value.size(3)))
+        pages = _R431_SIDE.get(key)
+        if pages is None:
+            return
+        reg = _arc_pool_registry()
+        want = tuple(pages[0].shape)
+        n = 0
+        for p in pages:
+            k = int(p.data_ptr())
+            cur = reg.get(k)
+            if cur is None or tuple(cur.shape) != want:
+                reg[k] = p
+                n += 1
+        if n and key not in _R431_SIDE_SAID:
+            _R431_SIDE_SAID[key] = True
+            print(f"[r431side] coerced bs={key[0]} hs={key[1]} n={n}",
+                  flush=True)
+
+    def _r431_fm_wrap(key_value, key_value_ptrs, slot_mapping,
+                      paged_memory_device, page_buffer_size, direction,
+                      engine_kv_format, block_size=0, head_size=0,
+                      skip_prefix_n_tokens=0, block_stride_elems=0):
+        """THE WRAP-SCOPE COHERENCE SEAT (the launch-4 fix's vehicle):
+        the re-publish fires INSIDE the wrapped call, before the D2H
+        freeze and before the shadow's own registry lookup --
+        overwrite and lookup share one call stack with no yield
+        point between them, so the registry is caller-coherent for
+        the whole call by construction (the freeze reads the
+        caller's views, the lookup returns the caller's page, the
+        verify re-reads the caller's bytes, and the load path --
+        the seat that never fired at launch 4 -- is covered by the
+        same wrap on H2D). The armed check mirrors the base wrap's
+        own. Passes EVERY argument through untouched beyond the
+        coherence itself."""
+        try:
+            fmt = int(engine_kv_format)
+        except Exception:  # noqa: BLE001
+            fmt = -1
+        if fmt == _FM_TWO_HS and int(block_size) > 0:
+            _r431_coerce(key_value, int(block_size))
+        return _R431_WRAP_UNDER(key_value, key_value_ptrs, slot_mapping,
+                                paged_memory_device, page_buffer_size,
+                                direction, engine_kv_format, block_size,
+                                head_size, skip_prefix_n_tokens,
+                                block_stride_elems)
+
     _fm_freeze = _r431_fm_freeze
     _fm_reg_announce = _r431_fm_reg_announce
+    _arc_publish_pool_views = _r431_publish_views
+    _fm_wrap = _r431_fm_wrap
+    _r431_fm_wrap._arc_fm_wrap_mark = True
     _mx_bootline(f"[r431g] six-group extension armed pid={_KV_PID}")

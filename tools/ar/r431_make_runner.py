@@ -241,7 +241,7 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     ("THE r431 GEMMA LMC LEG ON p74t", 2),  # the title + the body's own cite of it
     ("fmreg_census", 0),  # the triad reader retired with the per-pool census
     ("R430_", 0),  # the id swap is total on the runner
-    ("GATE_FAIL=$((GATE_FAIL+1))", 83),  # re-measured: the region swaps trade arms evenly
+    ("GATE_FAIL=$((GATE_FAIL+1))", 84),  # re-measured: the r431 caller-coherent-registry gate adds one arm
     # ---- the verdict terms (both verdict lines share the fragments) ----
     # the lane label re-told to the LIVE page bytes (the launch-2
     # conviction: 64x8x528 == 128x2x1056 == 270336 B, never the pre-leg
@@ -268,6 +268,18 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     ("reg=${BOOTPL_PAGES:-NA}_pcls_${BOOTPL_CLS:-NA}", 2),
     ("_hmany_${R421_HM_ANY:-NA}_ng_${R421_WALK_NG:-NA}_", 2),
     ("_mtpv_spec_${SPECLINES:-NA}_", 2),
+    # ---- THE LAUNCH-4 LOAD-PATH FIX (the caller-coherent registry): the
+    # shared-pool collision's own gate + the fix's live-proof line, the
+    # [r431side] forms counted at every seat (the two escaped gcount
+    # patterns + the gate comment + the FAIL prose's unclassed-form
+    # reads + the NEXT decomposition's clause -- plain-form total 5;
+    # the escaped forms never match the plain row by construction)
+    ("R431_C_SIDE_OK", 1), ("R431_C_SIDE: FAIL", 1),
+    ('R431_SIDE_C=$(gcount "\\[r431side\\] coerced")', 1),
+    ('R431_SIDE_TOT=$(gcount "\\[r431side\\]")', 1),
+    ("[r431side]", 5),
+    ("the shared-pool registry collision repaired at the transfer wrap seat", 1),
+    ("THE CALLER-COHERENT REGISTRY (the launch-4 LOAD-PATH root cause", 1),
     # ---- the banner + the launch ----
     ("nohup setsid bash /root/build/r431_gemma_lmc_p74t.sh >", 1),
     ("r430_lmc_matrix_p74t.sh", 0), ("r431_gemma_lmc_p74t.sh", 4),
