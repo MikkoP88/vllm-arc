@@ -28,23 +28,33 @@ this module authors:
                     form. The r430 law announced ONCE PER PROCESS (the
                     first registry pool) -- correct for the
                     single-geometry lanes, but the r396 assembly
-                    publishes SIX pools (one per attention group) into
-                    the ONE registry, and the registry grows LAZILY
-                    (each group's pages register at that group's own
-                    freeze seat), so a once-per-process guard reads
-                    only the FIRST group's pages -- the launch-3
-                    conviction: the first burst read reg_n=10 over six
-                    pools, the census's reg_n=60 red the INSTRUMENT's
-                    defect, not the engine's. The growth guard
-                    announces only when the registry GREW since the
-                    last announce: one burst per group's registration,
-                    the LAST burst carrying the full registry (the
-                    census reads the LAST burst; bursts == the engine
-                    count, the growth law). The per-pool form prints
-                    one [fmreg] g=i/n line per pool -- the six-engine
-                    BOOT-INV triad's own record (each line carries its
-                    pool's OWN shape/strides/pitch0_ratio; the from-ptr
-                    probe rides the FIRST burst's g=1 line, the original
+                    builds SIX engines (one per attention group) and
+                    the launch-3 census expected the registry to hold
+                    all sixty pages. THE LAUNCH-4 PUBLISH-SEAT
+                    ROOT-CAUSE (the complete-leg evidence): the
+                    registry publishes ONCE PER RANK, at the
+                    connector's own VLLM_Detector.discover seat (the
+                    r429 vehicle's publish rides discover), and the
+                    assembly's five extra engines are built with
+                    EXPLICIT layouts -- their init never re-enters
+                    discover, so their pools NEVER publish (the
+                    registry held the primary group's 10 pages for
+                    the WHOLE launch-3 leg while all six pools flowed
+                    8224 rw=4224 + 16 rw=2112 good freezes). The
+                    registry is a PRIMARY-VIEW instrument: reg_n is
+                    the primary group's OWN layer count, never the
+                    layer sum. The growth guard announces only when
+                    the registry GREW since the last announce -- the
+                    correct form IF the registry ever grows (one
+                    burst per registration, the LAST burst carrying
+                    the full registry); on this face it fires exactly
+                    once per rank, and the census's primary-view law
+                    reads exactly that one burst. The per-pool form
+                    prints one [fmreg] g=i/n line per pool -- the
+                    six-engine BOOT-INV triad's own record (each
+                    line carries its pool's OWN
+                    shape/strides/pitch0_ratio; the from-ptr probe
+                    rides the FIRST burst's g=1 line, the original
                     first-pool law under its own once-guard).
                  2. _fm_freeze -> the CAP-1 wrapper. The plan's
                     localization design for THE GEMMA FOLD: the
@@ -373,16 +383,21 @@ SIXENG_CENSUS = (
 # ---- THE PER-LAYER-PAGE BOOT-INV CENSUS + THE [fmcap1] ZERO-ROW CENSUS
 # ----
 # Spliced INSIDE the churn cell at the post-first-store seat (replacing
-# the r430 single-row BOOT-INV triad). THE REGISTRY LAW (the banked
-# r430 mxfp8 line, byte-anchored): the fmreg registry holds ONE PAGE PER
-# ATTENTION LAYER -- reg_n=11 on the qwen4 lanes (the 11 full-attention
-# layers), SIXTY on gemma (60 layers across the six per-group pools) --
-# and the r431 overlay's GROWTH-GUARDED announce prints one burst per
-# group's registration (the registry grows lazily: each group's pages
-# register at that group's own freeze seat -- the launch-3 conviction:
-# a once-per-process guard snapshots only group 1's ten pages; the
-# growth guard's LAST burst carries the full registry, and the census
-# reads the LAST burst). The census laws:
+# the r430 single-row BOOT-INV triad). THE REGISTRY LAW (the launch-4
+# publish-seat root-cause, the complete-leg evidence): the fmreg
+# registry is a PRIMARY-VIEW instrument -- it publishes ONCE PER RANK,
+# at the connector's own VLLM_Detector.discover seat (the r429
+# vehicle's publish rides discover), and the r396 assembly's five
+# extra engines are built with EXPLICIT layouts, so their init never
+# re-enters discover and their pools NEVER publish (the registry held
+# the primary group's 10 pages for the WHOLE launch-3 leg while all
+# six pools flowed 8224 rw=4224 + 16 rw=2112 good freezes). reg_n is
+# therefore the PRIMARY group's layer count (10 on gemma; 11 on the
+# qwen4 single-engine lanes), NEVER the layer sum (60), and the
+# observed rows are exactly ONE derived multi-head row class (the
+# primary's) -- the both-geometries proof lives in SIXENG (the
+# announce: two geoms, page equality, layers sum 60) + FMCAP1 (the
+# store population at both rw), never this registry. The census laws:
 #   (1) the STRUCTURAL K/V-halves form strides[1] == 2 x strides[2]
 #       (held on EVERY banked lane form -- the r430 mxfp8 announce
 #       (7096320, 528, 264, 1), the r429 fp8 (6893568, 512, 256, 1);
@@ -390,23 +405,26 @@ SIXENG_CENSUS = (
 #       (270336, 2112, 1056, 1) full -- the law holds at BOTH geoms);
 #   (2) the DERIVED ROW law (the launch-3 conviction, the r248 triad
 #       law at the census): the registered page is the MULTI-HEAD view
-#       -- every strides[1] == kvh x the slot_bytes of its OWN group's
-#       head size (the LIVE rows: 8x528=4224 sliding, 2x1056=2112 full
-#       -- the view ROW == the metadata row, NEVER the bare per-head
-#       slot the pre-leg authoring guessed; the set derives live from
-#       the F2G record x the announced engine geoms -- NEVER a pinned
-#       geometry, the D19 law);
-#   (3) the PAGE-COUNT cross-check: the LAST burst's reg_n == the
-#       engine's own announced layer sum (the adapter's announce and
-#       the overlay's registry read are TWO instruments -- one number);
-#   (4) the TWO-GEOMETRIES law: the distinct observed rows == the
-#       distinct announced (kvh x slot) rows (the 10 hd-512 pages MUST
-#       announce too);
-#   (5) THE GROWTH LAW: bursts == the engine count (one burst per
-#       group's lazy registration, the overlay's growth guard; the
-#       launch-3 once-guard read one -- the census reads the LAST),
-#       Worker_TP-prefixed engine processes only (the scheduler-role
-#       announce is a known extra, skipped).
+#       -- every strides[1] == kvh x the slot_bytes of an announced
+#       head size (the LIVE primary row: 8x528=4224 sliding, the full
+#       group's 2x1056=2112 -- the view ROW == the metadata row, NEVER
+#       the bare per-head slot the pre-leg authoring guessed; the set
+#       derives live from the F2G record x the announced engine geoms
+#       -- NEVER a pinned geometry, the D19 law);
+#   (3) THE PRIMARY-VIEW COHERENCE law: ONE burst per rank [the
+#       once-per-process publish -- a second burst means the registry
+#       GREW, a publish-seat change this census names], the burst's
+#       line count == its own reg_n [the announce prints every page --
+#       a fragmented burst is a red], and reg_n + the observed row
+#       class match ONE announced engine (its layer count AND its
+#       derived row -- the adapter's announce and the overlay's
+#       registry read are TWO instruments over ONE primary engine);
+#   (4) THE ONE-ROW law: the distinct observed rows == exactly ONE
+#       class (the registry is ONE engine's pools -- the full group's
+#       row NEVER appears here; it lives in SIXENG + FMCAP1);
+#   (5) both TP ranks must hold EXACT (Worker_TP-prefixed engine
+#       processes only -- the scheduler-role announce is a known
+#       extra, skipped).
 # THE [fmcap1] CENSUS gates the GEMMA FOLD itself: pad rows are
 # zero-filled, so a store carrying them is named at the store seat
 # (zero_rows > 0 = the pad-fold defect CAUGHT; every good line must
@@ -425,23 +443,26 @@ SIXENG_CENSUS = (
 # banked first-leg census).
 BOOTINV_PERPOOL = (
     '  # THE PER-LAYER-PAGE BOOT-INV CENSUS (the r431 overlay\'s per-page\n'
-    '  # GROWTH-GUARDED [fmreg] announce: the registry holds ONE PAGE PER\n'
-    '  # ATTENTION LAYER -- reg_n=11 on the banked qwen4 lanes (the 11\n'
-    '  # full-attention layers), SIXTY on gemma (60 layers across the six\n'
-    '  # pools) -- and grows LAZILY, one group\'s pages per group\'s own\n'
-    '  # freeze seat, so the announce bursts once per registration and\n'
-    '  # the LAST burst prints every page\'s own geometry (the census\n'
-    '  # reads the LAST burst; the launch-3 once-guard read only group\n'
-    '  # 1\'s ten pages -- the conviction this round fixes). The r248\n'
-    '  # triage law re-told for the six-pool assembly: every page\'s row\n'
-    '  # must carry the structural K/V-halves form + be its group\'s OWN\n'
-    '  # derived MULTI-HEAD row (kvh x the per-head slot: 8x528=4224\n'
-    '  # sliding, 2x1056=2112 full -- the view ROW == the metadata row,\n'
-    '  # never the bare per-head slot) -- NEVER a pinned geometry, the\n'
-    '  # D19 law; the LAST burst\'s page count must equal the engine\'s\n'
-    '  # own announced layer sum [two instruments, one number]; bursts\n'
-    '  # must equal the engine count [the growth law]; both geometries\n'
-    '  # must appear)\n'
+    '  # GROWTH-GUARDED [fmreg] announce, read under the PRIMARY-VIEW\n'
+    '  # law -- the launch-4 publish-seat root-cause: the registry\n'
+    '  # publishes ONCE PER RANK, at the connector\'s own\n'
+    '  # VLLM_Detector.discover seat [the r429 vehicle\'s publish rides\n'
+    '  # discover], and the r396 assembly\'s five extra engines are\n'
+    '  # built with EXPLICIT layouts -- their init never re-enters\n'
+    '  # discover, their pools NEVER publish, so reg_n is the PRIMARY\n'
+    '  # group\'s layer count (10 live -- never the 60 layer sum); the\n'
+    '  # whole launch-3 leg proves it [the registry held 10 pages\n'
+    '  # FOREVER while 8224 rw=4224 + 16 rw=2112 good freezes flowed\n'
+    '  # through all six pools]. The r248 triage law holds at the\n'
+    '  # census: every page\'s row must carry the structural K/V-halves\n'
+    '  # form + be a derived MULTI-HEAD row (kvh x the per-head slot:\n'
+    '  # 8x528=4224 the live primary row -- the view ROW == the metadata\n'
+    '  # row, never the bare per-head slot) -- NEVER a pinned geometry,\n'
+    '  # the D19 law; the burst\'s line count must equal its own reg_n\n'
+    '  # [the announce prints every page]; bursts must be exactly ONE\n'
+    '  # per rank [the once-per-process publish]; reg_n + the row class\n'
+    '  # must match ONE announced engine [the primary-view coherence];\n'
+    '  # exactly ONE row class [the registry is one engine\'s pools])\n'
     '  docker exec $CNAME sh -c "grep -E \'\\[fmreg\\] g=[0-9]+/[0-9]+ reg_n=\' /root/serve_full.log" '
     '> "$D/fmreg_shapes.txt" 2>/dev/null || true\n'
     '  FMCAP1_TOT=$(gcount "\\[fmcap1\\] ")\n'
@@ -526,26 +547,34 @@ BOOTINV_PERPOOL = (
     '    d = ranks[rk]\n'
     '    tot += 1\n'
     '    nb = len(d["bursts"])\n'
-    '    if nb != len(eng):\n'
-    '        why.append("%s:bursts=%d!=eng=%d" % (rk, nb, len(eng)))\n'
+    '    if nb != 1:\n'
+    '        why.append("%s:bursts=%d!=1" % (rk, nb))\n'
     '        continue\n'
-    '    b = d["bursts"][-1]\n'
-    '    if b["reg_n"] != exp_layers:\n'
-    '        why.append("%s:reg_n=%d!=layers_sum=%d" % (rk, b["reg_n"], exp_layers))\n'
-    '        continue\n'
+    '    b = d["bursts"][0]\n'
     '    if b["bad"]:\n'
     '        why.append("%s:%s" % (rk, ",".join(b["bad"][:2])))\n'
     '        continue\n'
-    '    bad_rw = sorted({v for v in b["rws"] if v not in exp_rw})\n'
+    '    if len(b["rws"]) != b["reg_n"]:\n'
+    '        why.append("%s:burst-lines=%d!=reg_n=%d" % (\n'
+    '            rk, len(b["rws"]), b["reg_n"]))\n'
+    '        continue\n'
+    '    rows = set(b["rws"])\n'
+    '    bad_rw = sorted({v for v in rows if v not in exp_rw})\n'
     '    if bad_rw:\n'
     '        why.append("%s:rw-not-derived:%s" % (rk, bad_rw[:3]))\n'
     '        continue\n'
-    '    if len(set(b["rws"])) != len(exp_rw):\n'
-    '        why.append("%s:distinct-rws=%d!=%d" % (rk, len(set(b["rws"])), len(exp_rw)))\n'
+    '    if len(rows) != 1:\n'
+    '        why.append("%s:distinct-rws=%d!=1" % (rk, len(rows)))\n'
+    '        continue\n'
+    '    row = next(iter(rows))\n'
+    '    if not any(e[2] == b["reg_n"] and e[0] * slot.get(e[1], -1) == row\n'
+    '               for e in eng):\n'
+    '        why.append("%s:no-engine(reg_n=%d,row=%d)" % (\n'
+    '            rk, b["reg_n"], row))\n'
     '        continue\n'
     '    ok += 1\n'
     'if ok == tot == 2 and len(ranks) == 2:\n'
-    '    _lb = ranks["0"]["bursts"][-1]["rws"]\n'
+    '    _lb = ranks["0"]["bursts"][0]["rws"]\n'
     '    print("bootinv_perpool class=EXACT ranks=%d pages=%d rws=%s exp=%s layers_sum=%d" % (\n'
     '        len(ranks), len(_lb), sorted(set(_lb)),\n'
     '        sorted(exp_rw), exp_layers))\n'
@@ -558,21 +587,28 @@ BOOTINV_PERPOOL = (
     '  printf \'%s\\n\' "$BOOTPL" | tee -a "$D/markers.txt" >/dev/null\n'
     '  BOOTPL_CLS=$(printf \'%s\\n\' "$BOOTPL" | sed -n \'s/^bootinv_perpool class=\\([A-Z]*\\) .*/\\1/p\' | head -1)\n'
     '  if [ "${BOOTPL_CLS:-UNREAD}" = "EXACT" ]; then\n'
-    '    echo "R431_C_BOOTINV_OK (the per-page row law held at the post-first-store seat: '
-    '[$BOOTPL] -- every registered page\'s strides[1] == 2 x strides[2] [the K/V-halves law, held on '
-    'every banked lane form AND both live gemma geoms] and equals the MULTI-HEAD ROW kvh x '
-    'slot_bytes of its OWN group\'s head size [the r248 triad law: view row == metadata row -- '
-    '4224 = 8x528 sliding, 2112 = 2x1056 full; derived live from the image\'s own mx_layout x the '
-    'announced engine geoms]; the LAST burst\'s page count == the engine\'s own announced layer sum '
-    '[two instruments, one number]; bursts == the engine count [the growth law: the registry '
-    'registers lazily, one group per freeze seat -- the launch-3 once-guard conviction fixed]; '
-    'both geometries present)"\n'
+    '    echo "R431_C_BOOTINV_OK (the per-page row law held at the post-first-store seat under '
+    'the PRIMARY-VIEW law: [$BOOTPL] -- ONE burst per rank [the once-per-process publish: the '
+    'registry fires at the connector\'s VLLM_Detector.discover seat, which the r396 assembly\'s '
+    'extra engines never re-enter -- their pools never publish, proven live across the whole '
+    'launch-3 leg], the burst\'s page count == its own reg_n [every page printed], every '
+    'registered page\'s strides[1] == 2 x strides[2] [the K/V-halves law, held on every banked '
+    'lane form AND the live gemma pages] and equals the MULTI-HEAD ROW kvh x slot_bytes of an '
+    'announced head size [the r248 triad law: view row == metadata row -- 4224 = 8x528 the live '
+    'primary row; derived live from the image\'s own mx_layout x the announced engine geoms], '
+    'reg_n + the row class match ONE announced engine [the primary-view coherence: the primary '
+    'group\'s own layer count x its own derived row -- two instruments, one engine], exactly ONE '
+    'row class [the registry is one engine\'s pools -- the both-geometries proof lives in SIXENG '
+    '+ FMCAP1, never this registry], both ranks EXACT)"\n'
     '  else\n'
     '    echo "R431_C_BOOTINV: FAIL ([$BOOTPL] -- read $D/fmreg_shapes.txt + $D/sixeng.txt + '
-    '$D/f2_record.txt; a page row that is not the 2x-inner form, is not its group\'s derived '
-    'multi-head row, a rank whose burst count != the engine count [a group\'s lazy registration '
-    'missing or fragmented], a LAST-burst page-count != layer-sum divergence, or a missing '
-    'geometry = the per-page row divergence, the seat this census exists to name)"\n'
+    '$D/f2_record.txt; a page row that is not the 2x-inner form or not a derived multi-head row, '
+    'a rank whose burst count != 1 [the once-per-process publish broke -- a second burst means '
+    'the registry GREW, a publish-seat change], a burst whose line count != its own reg_n [a '
+    'fragmented announce], a reg_n + row class matching NO announced engine [the primary-view '
+    'coherence broke -- reg_n=60 at row 4224 is the layer-sum drift this census exists to '
+    'name], or two row classes [the registry is ONE engine\'s pools -- the full group\'s row '
+    'never publishes here] = the per-page row divergence, the seat this census exists to name)"\n'
     '    GATE_FAIL=$((GATE_FAIL+1))\n'
     '  fi\n'
     '  echo "fmcap1_census tot=$FMCAP1_TOT skip=$FMCAP1_SKIP empty=$FMCAP1_EMPTY '
@@ -860,8 +896,11 @@ LMCFORCE_NEEDLE_GEMMA = "NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp8"
 # ---- the r431 gemma extension overlay (the r429 kvtag overlay's own
 # bytes + ONE blank line + the appended r431 block [tools/ar/
 # r431_overlays/r431_gemma_probe_det.py -- the per-pool GROWTH-GUARDED
-# [fmreg] g=i/n announce (one burst per group's lazy registration, the
-# launch-3 fix: a once-per-process guard read only group 1's ten pages)
+# [fmreg] g=i/n announce (one burst when the registry GROWS -- on this
+# face exactly ONE per rank: the registry publishes once at the
+# connector's VLLM_Detector.discover seat, the launch-4 publish-seat
+# root-cause, and the census reads that one burst under the
+# PRIMARY-VIEW law)
 # + the [fmcap1] per-store-event zero-row record with the CLASS-NAMING
 # SKIP form (empty=1 the benign no-op store / bytes=+mod= the true
 # odd-rows gather / rw_nonpos -- the launch-3 fix: the bare odd_rows
@@ -870,11 +909,12 @@ LMCFORCE_NEEDLE_GEMMA = "NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp8"
 # unchanged as the prefix). The LIVE cell-C bind (ARC_PD_LMCDIAG_DET)
 # and the r420/r424 proofs' --overlay operand; the tagproof keeps the
 # r429 operand [its P0c asserts the r429 overlay bytes], the mxproof
-# the r427 vehicle. THE PIN MOVED this round (the launch-3 instrument
-# fix: a3c5f459 -> d0e76be9, the two-pass law -- emit first, pin the
-# measured bytes, never a retype) ----
+# the r427 vehicle. THE PIN MOVED this round (the launch-4 primary-view
+# re-tell: d0e76be9 -> 52400214, the announce docstring re-told to the
+# publish-seat truth -- the two-pass law: emit first, pin the measured
+# bytes, never a retype) ----
 GEMMA_DET_RIG = "/root/build/r431/r431_gemma_probe_det.py"
-GEMMA_DET_MD5 = "d0e76be917a1ac53e2b013c882a7a63e"
+GEMMA_DET_MD5 = "52400214411b1f90a2fe1e4964e9c82c"
 
 # ---- THE r421 SLOT-PLAN GATES, THE GEMMA RE-TELL. The D19 law applied
 # forward: the r430 needles pinned the qwen4 hybrid lane's OWN geometry

@@ -73,12 +73,16 @@ HEAD_A = """# r431_gemma_lmc_p74t.sh -- THE r431 GEMMA LMC LEG ON p74t (the r396
 #   engines, two geoms, the page-equality cross-check, layers sum 60)
 #   + THE F2G PER-HS PROBE (the image's own mx_layout deriving both
 #   slot widths live in-container) + THE PER-POOL BOOT-INV CENSUS (the
-#   r431 overlay's per-pool, GROWTH-GUARDED [fmreg] announce: the
-#   registry grows LAZILY one group per freeze seat -- a once-per-process
-#   guard would read only group 1; one burst per group, the census reads
-#   the LAST burst [bursts == the engine count, its page count == the
-#   layer sum]; both TP ranks, every pool, strides[1] == the multi-head
-#   ROW kvh x slot_bytes == 2 x strides[2]) + THE FMCAP1
+#   r431 overlay's per-pool, GROWTH-GUARDED [fmreg] announce read
+#   under the PRIMARY-VIEW law -- the launch-4 publish-seat
+#   root-cause: the registry publishes ONCE PER RANK at the
+#   connector's VLLM_Detector.discover seat, and the r396 assembly's
+#   five extra engines never re-enter discover, so their pools never
+#   publish; reg_n is the PRIMARY group's layer count [10 live, never
+#   the 60 layer sum]; ONE burst per rank, exactly ONE row class;
+#   both TP ranks; every page's strides[1] == the multi-head ROW
+#   kvh x slot_bytes == 2 x strides[2]; the both-geometries proof
+#   lives in SIXENG + FMCAP1, never this registry) + THE FMCAP1
 #   store-event record (the zero-row census: every store event carries
 #   zero null rows -- the gemma fold's own discriminator; the skip
 #   population named BY CLASS: empty= the benign no-op store event,
@@ -279,17 +283,20 @@ NEXT_RED_DECOMP_NEW = (
     " cross-check broke [64x8x528 == 128x2x1056 == 270336 B, two distinct"
     " (kvh,hs) geoms, layers sum 60]; the image's own mx_layout diverged"
     " from the announce's own head sizes [read $D/f2_record.txt]]; the"
-    " R431_C_BOOTINV FAIL = the growth-law census broke at the"
+    " R431_C_BOOTINV FAIL = the primary-view census broke at the"
     " post-first-store seat [a page row that is not the 2x-inner K/V-halves"
-    " form or not its group's own MULTI-HEAD ROW kvh x slot_bytes [4224 ="
-    " 8x528 sliding, 2112 = 2x1056 full -- never the bare per-head slot], a"
-    " rank whose burst count != the engine count [a group's lazy"
-    " registration missing or fragmented -- the registry grows ONE GROUP"
-    " per freeze seat, the launch-3 conviction], a LAST-burst page count !="
-    " the engine's own announced layer sum, or a geometry missing [both"
-    " (kvh,hs) pairs must live; the R431_A_CHURNSTORE line names the store"
-    " side]; read $D/fmreg_shapes.txt + $D/sixeng.txt + the [fmreg] lines"
-    " in the engine log]; the R431_C_FMCAP1 FAIL = a store event carried a"
+    " form or not a derived MULTI-HEAD ROW kvh x slot_bytes [4224 = 8x528"
+    " the live primary row -- never the bare per-head slot], a rank whose"
+    " burst count != 1 [the once-per-process publish broke: the registry"
+    " publishes at the connector's VLLM_Detector.discover seat, which the"
+    " r396 assembly's extra engines never re-enter -- a second burst means"
+    " the registry GREW, a publish-seat change], a burst whose line count"
+    " != its own reg_n [a fragmented announce], a reg_n + row class"
+    " matching NO announced engine [the primary-view coherence -- reg_n=60"
+    " at row 4224 is the layer-sum drift], or two row classes [the registry"
+    " is ONE engine's pools -- the both-geometries proof lives in SIXENG +"
+    " FMCAP1]; read $D/fmreg_shapes.txt + $D/sixeng.txt + the [fmreg]"
+    " lines in the engine log]; the R431_C_FMCAP1 FAIL = a store event carried a"
     " null row [the zero-row census -- a PAD ROW leaked into a store], a"
     " TRUE odd-rows gather [odd>0: non-tiling bytes at the pool's own row"
     " width -- read its bytes=/mod= record; the empty= skip class is the"

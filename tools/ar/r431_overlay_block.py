@@ -47,21 +47,27 @@ if _R431_ARM:
     _R431_TFP_SAID = False
 
     def _r431_fm_reg_announce(layer_shape, dtype, device):
-        """Per-POOL, GROWTH-GUARDED (the launch-3 conviction, the
-        r431 fix round): the registry grows LAZILY -- each group's pages
-        register at that group's own freeze seat, so a once-per-process
-        guard snapshots only the FIRST group's pages (the launch-3
-        first burst read reg_n=10 over six pools; the census's
-        reg_n=60 red was the INSTRUMENT, not the engine). The guard is
-        GROWTH: announce only when the registry grew since the last
-        announce -- one burst per group's registration, and the LAST
-        burst carries the full registry (the census reads the LAST
-        burst; its burst count == the engine count, the growth law).
-        Every line keeps the original [fmreg] terms (shape= strides=
-        pitch0_ratio=) so every form-tolerant reader of the old form
-        passes; the g=i/n term rides ahead. The from-ptr probe rides
-        the FIRST burst's g=1 line (the original first-pool law, its
-        own once-guard)."""
+        """Per-POOL, GROWTH-GUARDED (the launch-3 conviction, re-told
+        at the launch-4 publish-seat root-cause): the registry
+        publishes ONCE PER RANK, at the connector's own
+        VLLM_Detector.discover seat (the r429 vehicle's publish rides
+        discover), and the r396 assembly builds the five extra engines
+        with EXPLICIT layouts -- their init never re-enters discover,
+        so their pools never publish (the launch-4 live proof: the
+        registry held the primary group's 10 pages for the WHOLE
+        launch-3 leg while all six pools flowed 8224 rw=4224 + 16
+        rw=2112 good freezes). The registry is a PRIMARY-VIEW
+        instrument: reg_n is the primary group's OWN layer count,
+        never the layer sum. The guard stays GROWTH -- announce only
+        when the registry grew since the last announce -- the correct
+        form IF the registry ever grows (one burst per registration,
+        the last burst carrying the full registry); on this face it
+        fires exactly once per rank, and the census's primary-view
+        law reads exactly that one burst. Every line keeps the
+        original [fmreg] terms (shape= strides= pitch0_ratio=) so
+        every form-tolerant reader of the old form passes; the g=i/n
+        term rides ahead. The from-ptr probe rides the FIRST burst's
+        g=1 line (the original first-pool law, its own once-guard)."""
         global _R431_LASTN, _R431_TFP_SAID
         try:
             reg = getattr(lmcache_native, _FM_REG_ATTR, None) or {}
