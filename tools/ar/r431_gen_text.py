@@ -43,10 +43,15 @@ HEAD_A = """# r431_gemma_lmc_p74t.sh -- THE r431 GEMMA LMC LEG ON p74t (the r396
 # 512, 4 kvh), sliding_window 1024, NO mamba/idx tiers, NO MoE,
 # ARC_SPEC=0 (MTP structurally absent), NO PLE (the n-gram table is
 # qwen4-lane machinery). The r396 assembly (the two-head fix): ONE
-# LMCACHE ENGINE PER ATTENTION GROUP -- six groups (5 sliding bs=16 +
-# 1 full bs=32), 10 layers each, the page-equality geometry 16x16x528
-# == 32x4x1056 == 135168 B; the adapter's own multi-group announce
-# names every engine. THE FACE: the certified m8g champion env (the
+# LMCACHE ENGINE PER ATTENTION GROUP -- six groups (5 sliding + 1
+# full), 10 layers each, the page-equality geometry 64x8x528 ==
+# 128x2x1056 == 270336 B (the LIVE per-rank pool form -- the launch-2
+# conviction 2026-12-17 corrected the pre-leg paper form 16x16x528
+# == 32x4x1056 == 135168 B [spec kvh read pre-TP, a bs-16 base
+# guess]; the D19 law held: the announce x the F2G slot widths is the
+# authority, the census derives every term live); the adapter's own
+# multi-group announce names every engine. THE FACE: the certified
+# m8g champion env (the
 # banked r288 leg_env) at EXPLICIT ARC_LMC=1 -- the FIRST LMC-armed
 # gemma boot.
 #   THE ABSENT-CLASS LAWS (the gemma re-tells): a gate family whose
@@ -81,8 +86,9 @@ HEAD_A = """# r431_gemma_lmc_p74t.sh -- THE r431 GEMMA LMC LEG ON p74t (the r396
 #   tier-seat-zero form (cap1/cap4 == 0: the tier capture seats cannot
 #   fire; cap2/cap3 >= 1: the storage-level seats).
 #   THE VEHICLES: the r429 chain's own bytes (the r429 kvtag probe
-#     overlay + the r429-patched adapter [the r396 assembly in it,
-#     md5-proven at the pin] + the four offline proofs) + ONE new
+#     overlay + the r431-patched adapter [the r396 assembly + the
+#     r431 multi-head LBNHC view branch in it, md5-proven at the
+#     pin] + the four offline proofs) + ONE new
 #     vehicle: the r431 gemma extension overlay
 #     (tools/ar/r431_overlays/r431_gemma_probe_det.py), appended to
 #     the r429 kvtag probe per the P0c prefix law (the operand split:
@@ -154,7 +160,7 @@ CELLC_BEGIN_LANE_NEW = ("R430_CELLC_BEGIN (gemma4-31b the m8g face: the FM2/FM3"
 # is fixed -- the page-equality record names the lane, no per-lane argv
 # constants exist on this leg) ----------------------------------------------
 V_LANE_OLD = "lane=${KVD}_${EXP_SLOT}_${EXP_PAGE}"
-V_LANE_NEW = "lane=gemma4-31b_${KVD}_528_1056_135168"
+V_LANE_NEW = "lane=gemma4-31b_${KVD}_528_1056_270336"
 
 # ---- the verdict census-term re-tells (pre-swap seats, x2 GREEN + RED each;
 # every OLD anchor verified x2 against the r430 runner bytes): the per-pool
@@ -186,7 +192,8 @@ NEXT_GREEN_DELIV_NEW = (
     "-- THE LEG'S DELIVERABLES: THE GEMMA LMC LANE GREEN LIVE [the r396"
     " six-group assembly's FIRST LIVE PROOF: the certified m8g champion"
     " face at EXPLICIT ARC_LMC=1 -- SIX LMCache engines at the page-equality"
-    " geometry (16x16x528 == 32x4x1056 == 135168 B, two distinct geoms,"
+    " geometry (64x8x528 == 128x2x1056 == 270336 B [the LIVE per-rank"
+    " announce, the launch-2 conviction], two distinct geoms,"
     " layers sum 60), the per-pool BOOT-INV census (both TP ranks, every"
     " pool, strides[1] == the pool's own slot width), the FMCAP1 zero-row"
     " record (every store event zero null rows), the FM per-line equality"
@@ -263,7 +270,7 @@ NEXT_RED_DECOMP_NEW = (
     " census's own decomposition [the multi-group announce absent or short"
     " of six engines per rank [read $D/sixeng.txt + the announce lines in"
     " the engine log -- the r396 assembly's own seat]; the page-equality"
-    " cross-check broke [16x16x528 == 32x4x1056 == 135168 B, two distinct"
+    " cross-check broke [64x8x528 == 128x2x1056 == 270336 B, two distinct"
     " (kvh,hs) geoms, layers sum 60]; the image's own mx_layout diverged"
     " from the announce's own head sizes [read $D/f2_record.txt]]; the"
     " R431_C_BOOTINV FAIL = the per-pool row law broke at the"

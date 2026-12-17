@@ -535,11 +535,14 @@ BOOTINV_PERPOOL = (
 # actual shapes, and the exact plan gate is the leg-2 upgrade.
 # CHUNK=1024: the serve build's own LMCACHE_CHUNK_SIZE (pinned with the
 # SERVE_MD5 of the delta's output build; the r429 chain). The r396
-# chunk LCM law holds by construction: 1024 % 16 == 0 and 1024 % 32 ==
-# 0 -- every block size the heterogeneous align can produce from the
-# base 16 (the sliding page 16x16x528 = 135,168 B; the full group bumps
-# to bs 32 for the same page -- the bump outcome derives at boot, the
-# announce lines carry it, the census above cross-checks it).
+# chunk LCM law holds by construction: 1024 % 64 == 0 and 1024 % 128
+# == 0 -- every block size the heterogeneous align can produce from
+# the base 64 (the sliding page 64x8x528 = 270,336 B -- the LIVE
+# per-rank announce, corrected by the launch-2 conviction 2026-12-17:
+# the pre-leg paper form 16x16x528 = 135,168 B read spec kvh pre-TP
+# with a bs-16 base guess; the full group bumps to bs 128 at kvh 2
+# for the same page -- the bump outcome derives at boot, the announce
+# lines carry it, the census above cross-checks it).
 # THE STRUCTURAL LAWS:
 #   (1) every stored object is a WHOLE CHUNK (N % CHUNK == 0 -- the
 #       chunked-prefix design stores only at chunk boundaries; every

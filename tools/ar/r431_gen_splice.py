@@ -4,7 +4,27 @@ LMC-matrix runner + ship -> THE r431 GEMMA LMC LEG (gemma4-31b, the m8g
 champion face FIXED at kv=mxfp8 native + dtype float16 + ARC_SPEC=0, NO
 PLE, NO MoE) -- the ALL-MODELS LMCache directive's gemma seat + the r396
 per-group assembly's FIRST LIVE TEST (six LMC engines; the page-equality
-law 16x16x528 == 32x4x1056 == 135168 B).
+law 64x8x528 == 128x2x1056 == 270336 B -- the LIVE per-rank announce,
+corrected by the launch-2 conviction 2026-12-17; the pre-leg paper form
+16x16x528 == 32x4x1056 == 135168 B read spec kvh pre-TP with a bs-16
+base guess).
+
+THE LAUNCH-2 FIX ROUND (2026-12-17): the multi-head MX LBNHC view branch
+(vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py, _arc_attn_pool_view)
+moves the patched-adapter bytes -- the launch-2 boot built all six
+engines (the announces), then the primary g0 register hit the r410
+fail-loud refusal on shape (2239, 8, 64, 528) uint8 [the multi-head
+class no branch recognized; H_kv 2 keeps r43, H_kv 1 keeps r410]. The
+branch adds the p614 law at multi-head: permute(0,2,1,3) contiguous ->
+reshape (NB, BS, 1, TWO=2, H_kv*slot//2) -- the halves-not-K/V row
+split _init_lmcache_engine's MX branch already builds the metadata for
+(the r248 triad law: metadata row == view row). The adapter pin moves
+a7b3bbf6... -> ADAPTER_MD5_R431 (the re-pin idiom: SCOPED + RESTORED
+over the frozen r429 derivations, never a silent pin swap), every
+carried seat that names the live-bind artifact re-tells "the r429-
+patched adapter" -> "the r431-patched adapter" (6 body seats + the
+HEAD_A vehicle seat + the ship banner), and the wrong paper geometry
+re-tells at every seat.
 
 THE ORDER OF EDITS (every seat asserts its anchor count on the live body --
 a drifted anchor kills the emit, never a silent splice):
@@ -35,6 +55,10 @@ a drifted anchor kills the emit, never a silent splice):
       R428_MXPROOF_OK x3 survive BY CONSTRUCTION (disjoint from the
       pattern) + the census (R430_==0, R429_==15, R428_==3) + the
       r430_hypotheses -> r431_hypotheses rep_n x2.
+  (4a) THE ADAPTER RE-TELLS (the launch-2 fix round): the six carried
+      "the r429-patched adapter" seats -> "the r431-patched adapter";
+      the staging label + the staging prose; the ADAPTER_PATCH_MD5 pin
+      moves to the r431 bytes (CONST_RE-asserted post-swap).
   (5) the post-swap seats (R431_-prefixed by construction): the BEGIN
       banner, the NEXT_* families, the RED_NEXT_SERVE re-tell, the
       GREEN_MXPOS clause.
@@ -72,6 +96,17 @@ SRC_REL = "tools/ar/r430_lmc_matrix_p74t.sh"
 SRC_MD5 = "3e9db35a66023a88e216f193f4e0b0b9"
 SHIP_SRC_REL = "tools/ar/r430_ship_lmc_matrix.sh"
 SHIP_SRC_MD5 = "29fc43903c10966a3fcd9ff49bca9c9e"
+
+# ---- THE r431-PATCHED ADAPTER pin (the launch-2 fix round, 2026-12-17).
+# The multi-head MX LBNHC view branch in _arc_attn_pool_view moves the
+# patched-adapter bytes (r429 patch -> r431 patch). The pin is the
+# EXPECTATION; the tracked file's own bytes are the truth -- gs29's
+# derive_adapter/derive_vehicles_r429 re-prove disk == HEAD-blob == pin at
+# emit time under the SCOPED re-pin below (the repin idiom: restored in a
+# finally, never a silent pin swap over the frozen module). The image's
+# INSTALLED adapter stays the r421 kit bytes (gs29.INSTALLED_ADAPTER_MD5,
+# unchanged -- the bind is creation-time over the installed path).
+ADAPTER_MD5_R431 = "3f16604588d11a3286b13baedf225c1f"
 
 OUT_REL = text.RUNNER_REL          # tools/ar/r431_gemma_lmc_p74t.sh
 SHIP_OUT_REL = "tools/ar/r431_ship_gemma_lmc.sh"
@@ -383,8 +418,25 @@ def derive():
     finally:
         prev.RUNNER_CONSTS = tuple(rc)
         prev.KIT_ROWS = tuple(rows)
-    gs29.derive_adapter(body, report)
-    gs29.derive_vehicles_r429(report)
+    # THE r431 ADAPTER RE-PIN over the frozen r429 derivations (the repin
+    # idiom at the RUNNER_CONSTS block above -- SCOPED + RESTORED, never
+    # silent): both r429 adapter derivations read gs29.ADAPTER_MD5 at call
+    # time and this leg's adapter bytes MOVED (the launch-2 fix round:
+    # the r429 patch + the r431 multi-head LBNHC view branch). Re-pin for
+    # the two calls, restore byte-exactly in the finally (any later r429
+    # chain emit in this process still proves the r429 pin). The
+    # no-op guard: an equal pin means the bytes did not move -- the fix
+    # round's whole premise, fail loudly.
+    if ADAPTER_MD5_R431 == gs29.ADAPTER_MD5:
+        prev._fail("the adapter re-pin",
+                   "the r431 pin equals the r429 pin -- the adapter bytes did not move")
+    _saved_adapter_pin = gs29.ADAPTER_MD5
+    gs29.ADAPTER_MD5 = ADAPTER_MD5_R431
+    try:
+        gs29.derive_adapter(body, report)
+        gs29.derive_vehicles_r429(report)
+    finally:
+        gs29.ADAPTER_MD5 = _saved_adapter_pin
     serve_md5, bak_md5 = derive_serve_r431(report)
     if (serve_md5, bak_md5) != (sb.SERVE_MD5_GEMMA, gs29.SERVE_R429_MD5):
         prev._fail("the serve chain", "the replayed pins {}/{} != the r431 pins".format(serve_md5, bak_md5))
@@ -582,6 +634,46 @@ def derive():
     body = _rep_n(body, text.V_HM_OLD, text.V_HM_NEW, 2, "the verdict walk term")
     body = _rep_n(body, text.V_MTP_OLD, text.V_MTP_NEW, 2, "the verdict mtp term")
 
+    # ================= (4a) the adapter re-tells (the launch-2 fix round)
+    # Every carried seat that names the live-bind artifact re-tells from
+    # the r429 name to the r431 name (the bytes moved: the r429 patch +
+    # THE r431 multi-head LBNHC view branch), the staging prose extends,
+    # and the ADAPTER_PATCH_MD5 pin moves to the r431 bytes. The carried
+    # source holds the phrase at SIX body seats (the source's own seventh
+    # seat rides its head comment, which dies with the r430 head at the
+    # body slice); HEAD_A's authored vehicle seat (gt31) carries the
+    # seventh occurrence into the final runner.
+    _adap_n = body.count("the r429-patched adapter")
+    if _adap_n != 6:
+        prev._fail("the adapter phrase re-tell",
+                   "the carried body holds the phrase {}x (want 6)".format(_adap_n))
+    body = body.replace("the r429-patched adapter", "the r431-patched adapter")
+    if body.count("the r429-patched adapter") or \
+            body.count("the r431-patched adapter") != _adap_n:
+        prev._fail("the adapter phrase re-tell", "the swap lost or duplicated a seat")
+    body = _rep1(body,
+                 "ADAPTER_PATCH=$R/r429/vllm_v1_adapter.py  # THE r429-PATCHED ADAPTER",
+                 "ADAPTER_PATCH=$R/r429/vllm_v1_adapter.py  # THE r431-PATCHED ADAPTER",
+                 "the adapter staging label")
+    body = _rep1(body,
+                 "                        # adapter + the engine KV-dtype identity tag\n"
+                 "                        # funnel); bound over the installed adapter\n",
+                 "                        # adapter + the engine KV-dtype identity tag\n"
+                 "                        # funnel + the r431 multi-head LBNHC view\n"
+                 "                        # branch); bound over the installed adapter\n",
+                 "the adapter staging prose")
+    body = _rep1(body, "ADAPTER_PATCH_MD5=" + gs29.ADAPTER_MD5 + "\n",
+                 "ADAPTER_PATCH_MD5=" + ADAPTER_MD5_R431 + "\n",
+                 "the runner adapter pin")
+    _adap_consts = dict(gs29.CONST_RE.findall(body))
+    if _adap_consts.get("ADAPTER_PATCH_MD5") != ADAPTER_MD5_R431:
+        prev._fail("the runner adapter pin",
+                   "post-swap ADAPTER_PATCH_MD5={!r} != the r431 pin (two readers, "
+                   "one pin: the ship's check_md5 seat + this row)".format(
+                       _adap_consts.get("ADAPTER_PATCH_MD5")))
+    report.append("R431_ADAPTER_RETELL_OK carried_phrase={} pin={}".format(
+        _adap_n, ADAPTER_MD5_R431))
+
     # ================= (5) the post-swap seats =================
     body = prev.lrep(body, text.BEGIN_OLD_PREFIX, text.BEGIN, "the leg banner")
     body = _rep1(body, text.NEXT_GREEN_DELIV_OLD, text.NEXT_GREEN_DELIV_NEW,
@@ -647,7 +739,9 @@ def build_ship(stext, runner):
     wholesale + the seat re-tells + the twelve-file law + both
     witnesses).  -> (the ship text, the emitted runner md5)."""
     runner_md5 = hashlib.md5(runner.encode()).hexdigest()
-    adapter_md5 = gs29.ADAPTER_MD5  # the r429-patched adapter (not the installed kit bytes)
+    # the r431-patched adapter (the launch-2 fix round: the r429 patch +
+    # the multi-head LBNHC view branch; NOT the installed kit bytes)
+    adapter_md5 = ADAPTER_MD5_R431
     s = stext
 
     # the header: [top .. the first vehicle bullet) -> the r431 intro (its
@@ -674,12 +768,13 @@ def build_ship(stext, runner):
         'THE LANE AXIS: the qwen4 MX packed lanes at ARC_LMC=1 -- ONE lane per launch, '
         'the fp8_e4m3 lane r429\'s own banked GREEN])"\n',
         'echo "== r431 gemma-lmc ship (the r429 chain\'s own vehicles byte-identical '
-        '[the r429 overlay + the r429-patched adapter + the r427 vehicle + the r416 '
+        '[the r429 overlay + the r431-patched adapter + the r427 vehicle + the r416 '
         'control + the FOUR offline proofs] + the r431 runner [the r430 derivation '
         'carried VERBATIM + THE GEMMA FACE: gemma4-31b the m8g champion lane FIXED '
         'at kv=mxfp8 native + ARC_LMC=1 + ARC_SPEC=0, the r396 per-group assembly\'s '
-        'FIRST LIVE TEST -- six LMC engines, the page equality 16x16x528 == '
-        '32x4x1056 == 135168 B, MTP structurally absent -- no spec decoding this '
+        'FIRST LIVE TEST -- six LMC engines, the page equality 64x8x528 == '
+        '128x2x1056 == 270336 B (the LIVE per-rank announce, the launch-2 '
+        'conviction), MTP structurally absent -- no spec decoding this '
         'leg] + THE r431 GEMMA EXTENSION OVERLAY shipped to /root/build/r431/)"\n',
         "the ship banner")
 
@@ -721,7 +816,8 @@ def build_ship(stext, runner):
               "#     face: gemma4-31b, the m8g champion lane FIXED at kv=mxfp8 native +\n"
               "#     dtype float16 + ARC_SPEC=0 [MTP structurally absent]; the r396\n"
               "#     per-group assembly's FIRST LIVE TEST [six LMC engines, the page\n"
-              "#     equality 16x16x528 == 32x4x1056 == 135168 B]; the per-page BOOT-INV\n"
+              "#     equality 64x8x528 == 128x2x1056 == 270336 B -- the LIVE per-rank\n"
+              "#     announce, corrected by the launch-2 conviction]; the per-page BOOT-INV\n"
               "#     census; the MTPVACUITY + dense-walk absent-class gates; the\n"
               "#     stale-container law, FOUR offline proof preflights + the GDM gemma\n"
               "#     overlay gate] -- ONE verdict, the legdir WHOLE)\n",
@@ -806,7 +902,10 @@ def build_ship(stext, runner):
               "the legdir pin")
     s = _rep1(s, "DST429=/root/build/r429\n", "DST429=/root/build/r429\nDST431=/root/build/r431\n",
               "the dst431 pin")
-    s = _rep1(s, "ADAPTER_MD5=" + adapter_md5 + "\n",
+    # the fill needle reads the r430 SHIP SOURCE's carried pin (gs29's,
+    # the r429 bytes) -- the fill moves it to the r431 pin and appends the
+    # gemma overlay pins (the launch-2 fix round: the adapter bytes moved)
+    s = _rep1(s, "ADAPTER_MD5=" + gs29.ADAPTER_MD5 + "\n",
               "ADAPTER_MD5=" + adapter_md5 + "\n"
               "GEMMAOVERLAY=tools/ar/r431_overlays/r431_gemma_probe_det.py\n"
               "GEMMAOVERLAY_MD5=" + sb.GEMMA_DET_MD5 + "\n",

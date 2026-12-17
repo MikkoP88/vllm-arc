@@ -3123,6 +3123,68 @@ class LMCacheConnectorV1Impl:
             return _perm.reshape(
                 int(t.shape[0]), int(t.shape[2]), 1, 2, int(t.shape[3])
             )
+        # arc r431 (2026-12-17): the multi-head MX-packed LBNHC pool class
+        # (the gemma lane's launch-2 boot conviction, 2026-12-17T02:22:23Z).
+        # The m8g face's attn pools are uint8 (NB, H_kv, BS, slot) with
+        # H_kv >= 3 per rank (the live announce: the primary + g1-g4
+        # bs=64 kvh=8 hs=256 -> slot 528, 2239 blocks, strides (270336,
+        # 528, 4224, 1) -- head-MINOR token-major inside each block, the
+        # p614 LBNHC physical order, so permute(0,2,1,3) IS contiguous).
+        # No prior branch recognizes the class: the TQ branch is flag-gated
+        # off, the r43 guard wants H_kv == 2 (the g5 pool keeps its proven
+        # r43 path), and the r410 FA2 guard wants H_kv == 1 -- so the
+        # launch-2 primary register hit the r410 fail-loud refusal. The
+        # byte-true view is the p614 law at multi-head: the per-(block,
+        # token) row of H_kv*slot bytes is contiguous, and the row split
+        # carries HALVES, not K/V (_init_lmcache_engine's MX branch builds
+        # exactly kv_shape (L, TWO=2, chunk, 1, H_kv*slot//2) from the same
+        # num_kv_heads_override -- the r248 triad law: metadata row ==
+        # view row, both H_kv*slot B/token; store/load stay symmetric =>
+        # byte-true roundtrip, the r396 gemma-twohead precedent generalized
+        # from H_kv=2). Proofs at register (the r396 law, view form): the
+        # permute-contiguity refusal (reshape of a NON-contiguous permute
+        # silently copies -- a store would write the copy and never reach
+        # the pool) plus the data_ptr identity + the stride triple. uint8 +
+        # even slot >= 256 bounds mirror the r410 guard; every certified
+        # lane's pool class is disjoint (fp8/fp16 dense pools are not
+        # uint8; H_kv == 2 keeps r43; H_kv == 1 keeps r410), so this adds
+        # a class without moving any proven lane.
+        if (
+            t.dim() == 4
+            and t.dtype == torch.uint8
+            and int(t.shape[1]) >= 3
+            and int(t.shape[3]) >= 256
+            and int(t.shape[3]) % 2 == 0
+        ):
+            _nb, _nh, _bs, _slot = (int(x) for x in t.shape)
+            _row = _nh * _slot
+            _perm = t.permute(0, 2, 1, 3)
+            if not _perm.is_contiguous():
+                raise ValueError(
+                    "arc r431: multi-head MX attn pool permute is not "
+                    "LBNHC-contiguous "
+                    f"(shape {tuple(t.shape)}, strides {tuple(t.stride())})"
+                    " -- refusing to reshape a silent copy (a store would "
+                    "never reach the pool)"
+                )
+            _view = _perm.reshape(_nb, _bs, 1, 2, _row // 2)
+            _vs = _view.stride()
+            if (
+                _view.data_ptr() != t.data_ptr()
+                or int(_vs[4]) != 1
+                or int(_vs[3]) != _row // 2
+                or int(_vs[1]) != _row
+            ):
+                raise ValueError(
+                    "arc r431: multi-head MX attn pool view is not "
+                    "byte-true "
+                    f"(shape {tuple(t.shape)}, strides {tuple(t.stride())}"
+                    f" -> view strides {tuple(_vs)}, data_ptr "
+                    f"{_view.data_ptr()} != {t.data_ptr()}) -- refusing to "
+                    "register LMCache over a layout-wrong pool (the "
+                    "r394f/r409b salad class)"
+                )
+            return _view
         # arc r410 (2026-12-10): the FlashAttention wrapper pool class (the
         # qwen4 lane's eighth-defect fix). The wheel's FlashAttentionImpl
         # hands its kernel a pool of shape [num_blocks, num_kv_heads,

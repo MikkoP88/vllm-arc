@@ -236,7 +236,21 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     ("R430_", 0),  # the id swap is total on the runner
     ("GATE_FAIL=$((GATE_FAIL+1))", 83),  # re-measured: the region swaps trade arms evenly
     # ---- the verdict terms (both verdict lines share the fragments) ----
-    ("lane=gemma4-31b_${KVD}_528_1056_135168", 2),
+    # the lane label re-told to the LIVE page bytes (the launch-2
+    # conviction: 64x8x528 == 128x2x1056 == 270336 B, never the pre-leg
+    # paper form 135168)
+    ("lane=gemma4-31b_${KVD}_528_1056_270336", 2),
+    ("lane=gemma4-31b_${KVD}_528_1056_135168", 0),
+    # ---- THE ADAPTER RE-TELLS (the launch-2 fix round): every seat that
+    # names the live-bind artifact says r431-patched (the 6 carried body
+    # seats + HEAD_A's authored vehicle seat); the pin row moves to the
+    # r431 bytes; the report line lives in the maker, never the runner ----
+    ("the r431-patched adapter", 7), ("the r429-patched adapter", 0),
+    ("THE r431-PATCHED ADAPTER", 1), ("THE r429-PATCHED ADAPTER", 0),
+    ("ADAPTER_PATCH_MD5=" + gs.ADAPTER_MD5_R431, 1),
+    ("ADAPTER_PATCH_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e", 0),
+    ("the r431 multi-head LBNHC view", 1),
+    ("R431_ADAPTER_RETELL_OK", 0),
     ("reg=${BOOTPL_PAGES:-NA}_pcls_${BOOTPL_CLS:-NA}", 2),
     ("_hmany_${R421_HM_ANY:-NA}_ng_${R421_WALK_NG:-NA}_", 2),
     ("_mtpv_spec_${SPECLINES:-NA}_", 2),
@@ -299,6 +313,12 @@ SHIP_CENSUS = carried(mr30.SHIP_CENSUS, SHIP_DROP) + (
     ("DST431=/root/build/r431", 1),
     ('scp -q "$REPO/$GEMMAOVERLAY" "$RIG:$DST431/r431_gemma_probe_det.py"', 1),
     ("md5sum $DST431/r431_gemma_probe_det.py", 1),
+    # ---- THE ADAPTER RE-TELLS (the launch-2 fix round): the ship banner
+    # names the r431-patched adapter; the ship's pin row carries the r431
+    # bytes (the fill moved it from the r429 source's own line) ----
+    ("the r431-patched adapter", 1), ("the r429-patched adapter", 0),
+    ("ADAPTER_MD5=" + gs.ADAPTER_MD5_R431, 1),
+    ("ADAPTER_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e", 0),
     ("11 files: the r429 overlay $TAGOVERLAY_MD5 + the tag proof $TAGPROOF_MD5"
      " + the patched adapter $ADAPTER_MD5 + the r431 gemma extension overlay"
      " $GEMMAOVERLAY_MD5", 1),
