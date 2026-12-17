@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""r431 -- THE GEMMA SIX-GROUP EXTENSION overlay block + its maker.
+
+Appended to the tracked r429 kvtag overlay per the P0c prefix law (base
+bytes + ONE blank line + this block). The emit chain re-derives the
+overlay through THIS maker at emit time and md5-gates it against the pin
+(the gs27._maker law: the emitted bytes are RE-DERIVED, never read from
+a stale file; the maker's own OK line carries src=/new= md5s, two
+readers, one pin). The block itself is documented at length in the
+module docstring of tools/ar/r431_shell_blocks.py (the leg's constants
+module); the never-retype law holds the authoring: the block was
+authored once there and MOVED byte-exact into this file (the move
+script read the literal and wrote it verbatim -- no human retype, no
+escape drift).
+
+THE ARM LAW (the r429 block's own, verbatim): the block is INERT -- no
+rebinds, no boot lines -- unless VLLM_ARC_R431_GEMMA=1 names it, so the
+pinned preflight proofs (r420 / r424 / r428, exact-slice assertions
+authored against the r427/r429 vehicle) stay green over the extended
+overlay byte-unchanged, and the unarmed exec is a truly zero-delta exec.
+"""
+
+import hashlib
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE_REL = "tools/ar/r429_overlays/r429_kvtag_probe_det.py"
+OUT_REL = "tools/ar/r431_overlays/r431_gemma_probe_det.py"
+BASE_MD5 = "ea6156c4711f17c478417c97af0a713e"  # the r429 overlay (the r430 chain pin)
+
+R431_GEMMA_BLOCK = '''\
+# ============ arc r431 (2026-12-16): THE GEMMA SIX-GROUP EXTENSION ============
+# Appended per the P0c law (base bytes + ONE blank line + this block).
+# THE ARM LAW (the r429 block's own, verbatim): INERT -- no rebinds, no
+# boot lines -- unless the env names it, so the pinned preflight proofs
+# (r420 / r424 / r428, exact-slice assertions authored against the
+# r427/r429 vehicle) stay green over the extended overlay byte-unchanged.
+# The live leg sets the env in the serve launch env.
+_R431_ARM = os.environ.get("VLLM_ARC_R431_GEMMA") == "1"
+if _R431_ARM:
+    import numpy as np  # noqa: E402  (the base overlay never imports it;
+    # .numpy() is a tensor method there -- the arm-gated import keeps the
+    # unarmed exec byte-identical, the P0c inert law)
+    _R431_FREEZE_UNDER = _fm_freeze
+    _R431_SAID = False
+
+    def _r431_fm_reg_announce(layer_shape, dtype, device):
+        """Per-POOL (was per-process): every registered pool announces
+        its own geometry once. The r396 assembly publishes SIX pools
+        (one per attention group) into the one registry; the
+        once-per-process law would read only the first group. Every
+        line keeps the original [fmreg] terms (shape= strides=
+        pitch0_ratio=) so every form-tolerant reader of the old form
+        passes; the g=i/n term rides ahead. The from-ptr probe rides
+        the g=1 line (the original first-pool law)."""
+        global _R431_SAID
+        if _R431_SAID:
+            return
+        _R431_SAID = True
+        try:
+            reg = getattr(lmcache_native, _FM_REG_ATTR, None) or {}
+            pools = [(int(k), v) for k, v in reg.items()]
+            total = len(pools)
+            for gi, (ptr, page) in enumerate(pools):
+                shp = tuple(page.shape)
+                pitch = shp[1] * 2 * shp[3]
+                extra = ""
+                if gi == 0:
+                    tfp = None
+                    if _FM_TFP is not None:
+                        try:
+                            tfp = _FM_TFP(int(page.data_ptr()),
+                                          tuple(layer_shape), dtype,
+                                          device)
+                        except Exception as e:  # noqa: BLE001
+                            print(f"[fmreg] FROMPTR-FAIL {e!r}",
+                                  flush=True)
+                    extra = ("" if tfp is None else
+                             f" fromptr_strides={tuple(tfp.stride())}")
+                print(f"[fmreg] g={gi + 1}/{total} reg_n={total} "
+                      f"ptr={ptr} shape={shp} "
+                      f"strides={tuple(page.stride())}{extra} "
+                      f"pitch0_ratio={page.stride(0) / pitch:.4f}",
+                      flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"[fmreg] R431-ANNOUNCE-FAIL {e!r}", flush=True)
+
+    def _r431_fm_freeze(key_value, key_value_ptrs, slot_mapping,
+                        paged_memory_device, page_buffer_size,
+                        block_size, skip_prefix_n_tokens):
+        """CAP-1: the per-store-event POOL-VIEW record (the plan's
+        localization design for the gemma fold). The heterogeneous-
+        align pads per-group block sizes until page bytes equalize; a
+        pad-row leak into a store passes every equality gate (both
+        sides carry the same pad rows) -- the ZERO-ROW CENSUS is the
+        discriminator (pad rows are zero-filled). One [fmcap1] line
+        per store event (the r429 block owns the [cap1] tag: the
+        idx/mamba tiers -- this attention-side record is a DISTINCT
+        tag), read AFTER the original freeze returns over its own
+        CPU-side bytes -- capture only, never a raised engine."""
+        frozen = _R431_FREEZE_UNDER(key_value, key_value_ptrs,
+                                    slot_mapping, paged_memory_device,
+                                    page_buffer_size, block_size,
+                                    skip_prefix_n_tokens)
+        try:
+            if frozen:
+                rw = 2 * int(key_value.size(3))
+                good = [b for b in frozen if b]
+                if good and rw > 0 and len(good[0]) % rw == 0:
+                    n = len(good[0]) // rw
+                    zr = 0
+                    for b in good:
+                        arr = np.frombuffer(b, dtype=np.uint8)
+                        arr = arr[: (arr.shape[0] // rw) * rw]
+                        zr += int((arr.reshape(-1, rw) == 0)
+                                  .all(axis=1).sum())
+                    h = hashlib.sha256(b"".join(good)).hexdigest()[:12]
+                    print(f"[fmcap1] nl={len(frozen)} rw={rw} n={n} "
+                          f"sha={h} zero_rows={zr}", flush=True)
+                else:
+                    print(f"[fmcap1] SKIP nl={len(frozen)} "
+                          f"rw={rw} odd_rows", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"[fmcap1] CAP-FAIL {e!r}", flush=True)
+        return frozen
+
+    _fm_freeze = _r431_fm_freeze
+    _fm_reg_announce = _r431_fm_reg_announce
+    _mx_bootline(f"[r431g] six-group extension armed pid={_KV_PID}")
+'''
+
+def main() -> int:
+    base_path = ROOT / BASE_REL
+    base = base_path.read_bytes()
+    src_md5 = hashlib.md5(base).hexdigest()
+    if src_md5 != BASE_MD5:
+        print(f"R431_OVERLAY_BLOCK_FAIL base drift: {src_md5} != pin {BASE_MD5}")
+        return 1
+    if b"\r" in base:
+        print("R431_OVERLAY_BLOCK_FAIL CR bytes in the base")
+        return 1
+    block = R431_GEMMA_BLOCK.encode("utf-8")
+    if b"\r" in block:
+        print("R431_OVERLAY_BLOCK_FAIL CR bytes in the block")
+        return 1
+    new = base + b"\n" + block          # the P0c law: ONE blank line + the block
+    out_path = ROOT / OUT_REL
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_bytes(new)
+    new_md5 = hashlib.md5(new).hexdigest()
+    print(f"R431_OVERLAY_BLOCK_OK src={src_md5} new={new_md5} rel={OUT_REL} "
+          f"src_bytes={len(base)} new_bytes={len(new)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

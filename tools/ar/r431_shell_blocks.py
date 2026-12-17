@@ -1,0 +1,1230 @@
+#!/usr/bin/env python3
+"""r431 -- the runner's r431 shell blocks (THE NEW GEMMA LMC LEG).
+
+The r431 leg is the r396 per-group assembly's FIRST LIVE TEST (the
+runtime proof the r396 bank itself owed: "NO GPU, NO serve... the
+runtime proof is owed at the legs"). The lane is the CERTIFIED gemma
+champion face (the m8g lane, the r288 leg_env's own chain) with
+ARC_LMC=1 -- the all-models LMC directive's gemma seat. The new bytes
+this module authors:
+
+  R431_OVERLAY_BLOCK
+               the overlay block -- authored for this leg, then MOVED
+               byte-exact to tools/ar/r431_overlay_block.py (its own
+               module + ITS MAKER, the r429_kvtag_block.py form; the
+               never-retype law held the move: the literal was read and
+               rewritten verbatim, no human retype). APPENDED to the
+               tracked r429 kvtag
+               overlay (the P0c prefix law: base bytes + ONE blank
+               line + the block; the DERIVATION diff banked by the
+               emit tool). TWO exec-time rebinds, both gated by the
+               arm env VLLM_ARC_R431_GEMMA=1 (the r429 arm law verbatim:
+               INERT -- no installs, no boot lines, no rebinds -- unless
+               the env names it, so the pinned preflight proofs
+               [r420/r424/r428, exact-slice assertions authored against
+               the r427/r429 vehicle] stay green over the extended
+               overlay byte-unchanged):
+                 1. _fm_reg_announce -> the PER-POOL form. The r430 law
+                    announced ONCE PER PROCESS (the first registry
+                    pool) -- correct for the single-geometry lanes, but
+                    the r396 assembly publishes SIX pools (one per
+                    attention group) into the ONE registry, so the
+                    once-per-process law would read only the first
+                    group's geometry. The per-pool form prints one
+                    [fmreg] g=i/n line per pool -- the six-engine
+                    BOOT-INV triad's own record (each line carries its
+                    pool's OWN shape/strides/pitch0_ratio; the from-ptr
+                    probe rides the g=1 line, the original law).
+                 2. _fm_freeze -> the CAP-1 wrapper. The plan's
+                    localization design for THE GEMMA FOLD: the
+                    heterogeneous-align pads per-group block sizes until
+                    page bytes equalize, and a pad-row leak into a store
+                    would pass EVERY existing equality gate ([fm2]
+                    compares the snapshot to the SAME gathered bundle
+                    -- pad rows inside both sides read clean; the
+                    round-trip identity returns them faithfully). The
+                    DISCRIMINATOR is the ZERO-ROW CENSUS: pad rows are
+                    zero-filled, so a store carrying them is named at
+                    the store seat by its zero_rows term. One
+                    [fmcap1] line per store event (the r429 block owns
+                    the [cap1] tag -- the idx/mamba tier forms; the
+                    banked kvtag census counts by the exact tag, so
+                    this attention-side record is a DISTINCT tag):
+                    nl, rw (the row width = 2 x
+                    the bundle's size(3) -- 528 B per sliding-group
+                    token, 1056 B per full-group token at mxfp8), n
+                    (rows per layer), sha (the snapshot digest), zero
+                    rows. Read AFTER the original freeze returns, over
+                    CPU-side bytes only -- capture only, the worst case
+                    a *-FAIL line, never a raised engine (the r429
+                    block's own law). The nan term is deliberately
+                    ABSENT: the fm seam stays byte-opaque (nan is a
+                    property of the DECODED values; the r424 machinery
+                    never decodes).
+  GEMMA_NAT     the gemma serve face, byte-derived from the r288 bank's
+               own leg_env.txt (the certified m8g champion chain) with
+               exactly TWO deltas: ARC_LMC=0 -> ARC_LMC=1 (the LMC
+               matrix override -- the r176 auto-off overridden, the
+               r430 lanes' own LMCFORCE law) and the r431 arm env
+               appended. NEVER a qwen env face on a gemma boot (the
+               gemma skin law).
+  SIXENG_NEEDLES
+               the six-engine announce census needles -- STRUCTURAL
+               only (the D19 law: pin structure, never geometry): the
+               announce form (byte-derived from the adapter's own
+               format string), the six-engine count, the two-distinct-
+               (kvh,hs)-pair multiset, the layers-sum-60 term, and
+               PAGE EQUALITY across the groups (the align's own law:
+               bs x kvh x hs x slot_bytes(hs) equal for all six --
+               computed live from each line's own printed terms).
+  WATCHED_SEAT_NEEDLES
+               the first-watched-seat refusal texts, byte-derived from
+               the adapter's own raise sites (the r396 permute-
+               contiguity refusal -- the heterogeneous-align fold's
+               loud refusal -- and the p614 TQ variant it extends).
+               GATES COUNT ZERO (a refusal means the padded pool view
+               drifted and the register refused loudly: an honest
+               engine-side red naming its seat, never silently
+               swallowed).
+
+The mamba/idx tier gates and the MTP seats DO NOT RUN on this leg:
+gemma4-31b has NO mamba layers and the champion face is ARC_SPEC=0
+(the r288 leg_env byte-recorded), so the r430 chunk plan's mam terms
+and the MTPACC gate are structurally absent -- the kvtag [cap] ladder's
+mam/idx seats read zero by construction and the census asserts the
+ZERO form (the absent-class law, never a vacuous pass).
+"""
+
+# The gemma serve face -- byte-derived from the r288 bank's own
+# leg_env.txt (results/2026-11-30-p649-r288-conc-gemma/gkv_m8/leg_env.txt,
+# the certified m8g champion chain) with exactly TWO deltas: ARC_LMC=0
+# -> ARC_LMC=1 (the LMC matrix override, the r430 lanes' own LMCFORCE
+# law) and the r431 arm env (the block above). NEVER a qwen face on a
+# gemma boot (the gemma skin law -- the family case in the serve tool
+# resolves the skin; the face below is the FAMILY= argument record the
+# runner asserts at the launch seat).
+GEMMA_NAT = (
+    "ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_GMU=0.8 "
+    "ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=1 ARC_RPC_TIMEOUT=1200 "
+    "ARC_MAXLEN=65536 ARC_FP8=0 "
+    "ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= "
+    "ARC_TPARSER= ARC_QUANT=fp8 ARC_KVDTYPE=mxfp8 ARC_MXKV_NATIVE=1 "
+    "VLLM_ARC_R431_GEMMA=1 VLLM_ARC_R429_LADDER=1"
+)
+
+# The six-engine announce census needles -- STRUCTURAL only (the D19
+# law: pin structure, never geometry; the bs values are the align's own
+# bump outcome and are NEVER pinned, only cross-checked). The announce
+# form is byte-derived from the adapter's own format string
+# (vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py, the r396 extra-
+# engine assembly loop): "LMCache attn extra engine built: g=%d bs=%d
+# kvh=%d hs=%d dtype=%s (%d layers)". The PRIMARY engine's own announce
+# (the bare ENGINE_NAME seat) is the r429 form the census reads
+# separately. The census asserts per TP rank: SIX engines total (the
+# primary + five extras), the (kvh, hs) pairs take exactly TWO distinct
+# values, the per-engine layer counts SUM to 60, and PAGE EQUALITY
+# holds across all six (bs x kvh x hs x slot_bytes(hs, kv) equal --
+# slot_bytes derived live per the mx_layout formula, the align's own
+# law: the per-group block-size bump exists to make exactly this term
+# equal).
+SIXENG_ANNOUNCE_NEEDLE = "LMCache attn extra engine built: g="
+SIXENG_EXPECT_ENGINES = 6
+SIXENG_EXPECT_LAYERS_SUM = 60
+SIXENG_EXPECT_DISTINCT_GEOMS = 2
+
+# The first-watched-seat refusal texts -- byte-derived from the
+# adapter's own raise sites. GATES COUNT ZERO: a refusal means the
+# padded pool view drifted and the register refused loudly (an honest
+# engine-side red naming its seat -- the silent-copy class the r396
+# law exists to prevent). The p614 TQ variant is carried because the
+# mxfp8 native path enters the TQ branch FIRST (ARC_MXKV_NATIVE=1 on
+# the gemma face) and both refusals name the same fold.
+R4396_PERMUTE_REFUSAL = (
+    "arc r396: attn pool view permute is not contiguous"
+)
+P614_TQ_REFUSAL = (
+    "arc p614: TurboQuant pool is not LBNHC-contiguous"
+)
+
+# ==========================================================================
+# THE GEMMA GATE BLOCKS -- every expectation DERIVED at run time from the
+# engine's own announce lines + the image's own mx_layout (the D19 law:
+# pin structure, never geometry; the gemma pool-view row form is NOT
+# banked yet -- the FIRST leg banks it, the exact multiset gate is the
+# leg-2 upgrade per the improvement-convergence law)
+# ==========================================================================
+
+# The fixed gemma lane constants (NO lane argv on this leg: the lane IS
+# the certified m8g champion face; the legdir is fixed).
+GEMMA_LEGDIR = "/root/build/p77_r431_gemma_lmc"
+GEMMA_RUNNER_SH = "/root/build/r431_gemma_lmc_p74t.sh"
+
+# ---- THE SIX-ENGINE CENSUS + THE F2G RECORD + THE MXREC RECORD ----
+# Inserted at the lane-gates seat (after the identity gate, before the
+# r421 boot census; the same seat the r430 LANE_GATES block rides).
+# EVERY expected value derives at run time: the per-group (kvh, hs, bs,
+# layers) from the adapter's OWN announce lines (byte-forms pinned from
+# vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py: the multi-group
+# print at :2520 + the extra-engine print at :2765-era), the per-head
+# slot bytes from the running image's OWN mx_layout read live
+# in-container, the QSA record's slot/page from the SAME derived terms.
+# The STRUCTURAL pins (the r396 bank's own derivation, cited): SIX
+# groups, EQUAL per-group layer counts, exactly TWO distinct
+# (kvh, hs) geoms, PAGE EQUALITY across all six (the align's own law --
+# bs x kvh x slot_bytes(hs) equal; the per-group block-size bump exists
+# to make exactly this term equal).
+SIXENG_CENSUS = (
+    '# ---- THE r431 SIX-ENGINE CENSUS (the r396 per-group assembly\'s FIRST\n'
+    '# LIVE PROOF: ONE LMCache engine per ATTENTION GROUP, six pools, two\n'
+    '# geometries, page-equal by the heterogeneous align). EVERY expected\n'
+    '# value DERIVES at run time: the per-group terms from the adapter\'s own\n'
+    '# announce lines, the per-head slot bytes from the image\'s own mx_layout\n'
+    '# read LIVE in-container (the F2G record). The STRUCTURAL pins cite the\n'
+    '# r396 bank (results/2026-12-09-p77-r396-gemma-twohead-fix/: SIX groups,\n'
+    '# equal layer counts, TWO distinct geoms, page equality) -- the D19 law:\n'
+    '# pin structure, never geometry) ----\n'
+    'grep -q "ARC_SERVE_KNOBS dtype=float16 kvdtype=mxfp8" "$D/bootC.txt" \\\n'
+    '  || { echo "R431_C_KNOBS: FAIL (the KNOBS render does not show dtype=float16'
+    ' kvdtype=mxfp8 -- the champion face did not reach the engine args; read'
+    ' $D/bootC.txt)"; GATE_FAIL=$((GATE_FAIL+1)); }\n'
+    'grep -q "ARC_SERVE_KNOBS dtype=float16 kvdtype=mxfp8" "$D/bootC.txt" \\\n'
+    '  && echo "R431_C_KNOBS_OK (bootC: dtype=float16 kvdtype=mxfp8 -- the banked'
+    ' r288 champion face at the serve layer, ARC_LMC=1 the leg\'s own override)"\n'
+    'grep -q "NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp8" "$D/bootC.txt" \\\n'
+    '  || { echo "R431_C_LMCFORCE: FAIL (the serve tool\'s explicit-ARC_LMC=1 NOTE'
+    ' line absent -- the MX auto-off posture was not overridden; read'
+    ' $D/bootC.txt)"; GATE_FAIL=$((GATE_FAIL+1)); }\n'
+    'grep -q "NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp8" "$D/bootC.txt" \\\n'
+    '  && echo "R431_C_LMCFORCE_OK (the serve tool\'s own NOTE line: ARC_LMC=1'
+    ' forced on the MX lane -- the r249-repealed legality + the r176 perf'
+    ' posture, both on the record)"\n'
+    'docker exec $CNAME sh -c "grep -E \'LMCache (multi-group attention:|attn extra engine built:)\''
+    ' /root/serve_full.log" > "$D/sixeng.txt" 2>/dev/null || true\n'
+    'GEMMA_HS_SET=$(grep -oE "hs=[0-9]+" "$D/sixeng.txt" 2>/dev/null | sed \'s/hs=//\' | sort -nu '
+    '| tr \'\\n\' \' \' | sed \'s/ $//\')\n'
+    'echo "sixeng_hs_set=${GEMMA_HS_SET:-absent} (the distinct head sizes from the engine\'s own announce lines)" '
+    '| tee -a "$D/markers.txt" >/dev/null\n'
+    'if [ -n "${GEMMA_HS_SET:-}" ]; then\n'
+    'docker exec -e LD_LIBRARY_PATH=/opt/venv/lib:/opt/venv/lib/python3.12/site-packages/torch/lib \\\n'
+    '  -i $CNAME /opt/venv/bin/python - "$GEMMA_HS_SET" > "$D/f2_record.txt" 2>&1 <<\'PYEOF\' || true\n'
+    'import sys\n'
+    'from vllm_gaudi.xpu.patches.mx_kv.mx_layout import slot_bytes\n'
+    'hss = sorted(set(int(x) for x in sys.argv[1].split()))\n'
+    'for hs in hss:\n'
+    '    print("f2g hs=%d slot_bytes=%d" % (hs, slot_bytes(hs, "mxfp8")))\n'
+    'PYEOF\n'
+    'grep -E "^f2g " "$D/f2_record.txt" | tee -a "$D/markers.txt" >/dev/null\n'
+    'fi\n'
+    'SIXENG=$(python3 - "$D/sixeng.txt" "$D/f2_record.txt" <<\'PYEOF\'\n'
+    'import re\n'
+    'import sys\n'
+    'try:\n'
+    '    six = open(sys.argv[1], encoding="utf-8", errors="replace").read()\n'
+    '    f2 = open(sys.argv[2], encoding="utf-8", errors="replace").read()\n'
+    'except OSError:\n'
+    '    print("sixeng_census class=UNREADABLE why=nofile")\n'
+    '    sys.exit(0)\n'
+    'slot = {int(m.group(1)): int(m.group(2))\n'
+    '        for m in re.finditer(r"^f2g hs=(\\d+) slot_bytes=(\\d+)$", f2, re.M)}\n'
+    'def rank(ln):\n'
+    '    m = re.search(r"\\(Worker_TP(\\d+) pid=", ln)\n'
+    '    return m.group(1) if m else "?"\n'
+    'ranks = {}\n'
+    'for ln in six.splitlines():\n'
+    '    rk = rank(ln)\n'
+    '    if rk == "?":\n'
+    '        continue  # the scheduler-role announce (no Worker_TP prefix):\n'
+    '        # a KNOWN extra; the census reads the ENGINE processes only\n'
+    '    m = re.search(r"LMCache multi-group attention: (\\d+) groups, primary g=(\\d+) "\n'
+    '                  r"bs=(\\d+) kvh=(\\d+) hs=(\\d+) dtype=(\\S+) \\((\\d+) layers\\)", ln)\n'
+    '    if m:\n'
+    '        ranks.setdefault(rk, {"n": 0, "prim": None, "ex": [], "why": []})\n'
+    '        g = ranks[rk]\n'
+    '        g["n"] = int(m.group(1))\n'
+    '        g["prim"] = tuple(int(m.group(i)) for i in (2, 3, 4, 5, 7)) + (m.group(6),)\n'
+    '        continue\n'
+    '    m = re.search(r"LMCache attn extra engine built: g=(\\d+) bs=(\\d+) kvh=(\\d+) "\n'
+    '                  r"hs=(\\d+) dtype=(\\S+) \\((\\d+) layers\\)", ln)\n'
+    '    if m:\n'
+    '        ranks.setdefault(rk, {"n": 0, "prim": None, "ex": [], "why": []})\n'
+    '        ranks[rk]["ex"].append(tuple(int(m.group(i)) for i in (1, 2, 3, 4, 6)) + (m.group(5),))\n'
+    'ok = tot = 0\n'
+    'for rk in sorted(ranks):\n'
+    '    g = ranks[rk]\n'
+    '    tot += 1\n'
+    '    eng = ([g["prim"]] if g["prim"] else []) + g["ex"]\n'
+    '    if g["prim"] is None:\n'
+    '        g["why"].append("no-multi-group-line")\n'
+    '        continue\n'
+    '    if g["n"] != 6 or len(eng) != 6:\n'
+    '        g["why"].append("groups=%d engines=%d" % (g["n"], len(eng)))\n'
+    '        continue\n'
+    '    layers = {e[4] for e in eng}\n'
+    '    geoms = {(e[2], e[3]) for e in eng}\n'
+    '    if len(layers) != 1:\n'
+    '        g["why"].append("unequal-layers=%s" % sorted(layers))\n'
+    '        continue\n'
+    '    if len(geoms) != 2:\n'
+    '        g["why"].append("distinct-geoms=%d" % len(geoms))\n'
+    '        continue\n'
+    '    pages = set()\n'
+    '    for e in eng:\n'
+    '        if e[3] not in slot:\n'
+    '            g["why"].append("hs-%d-not-in-f2g" % e[3])\n'
+    '            pages = set()\n'
+    '            break\n'
+    '        pages.add(e[1] * e[2] * slot[e[3]])\n'
+    '    if not pages or len(pages) != 1:\n'
+    '        if not g["why"]:\n'
+    '            g["why"].append("pages=%s" % sorted(pages))\n'
+    '        continue\n'
+    '    ok += 1\n'
+    'nrk = len(ranks)\n'
+    'if ok == tot == 2 and nrk == 2:\n'
+    '    prim = ranks["0"]["prim"]\n'
+    '    eng0 = ([prim] if prim else []) + ranks["0"]["ex"]\n'
+    '    print("sixeng_census class=EXACT ranks=%d ok=%d prim_bs=%d prim_kvh=%d "\n'
+    '          "prim_hs=%d page=%d layers=%d layers_sum=%d geoms=%s" % (\n'
+    '              nrk, ok, prim[1], prim[2], prim[3],\n'
+    '              sorted({e[1] * e[2] * slot[e[3]] for e in eng0})[0],\n'
+    '              prim[4], sum(e[4] for e in eng0),\n'
+    '              sorted({(e[2], e[3]) for e in eng0})))\n'
+    'else:\n'
+    '    print("sixeng_census class=DRIFT ranks=%d ok=%d why=%s" % (\n'
+    '        nrk, ok, ";".join("%s:%s" % (rk, ",".join(ranks[rk]["why"]))\n'
+    '                          for rk in sorted(ranks) if ranks[rk]["why"]) or "-"))\n'
+    'PYEOF\n'
+    ')\n'
+    'printf \'%s\\n\' "$SIXENG" | tee -a "$D/markers.txt" >/dev/null\n'
+    'SIX_CLS=$(printf \'%s\\n\' "$SIXENG" | sed -n \'s/^sixeng_census class=\\([A-Z]*\\) .*/\\1/p\' | head -1)\n'
+    'if [ "${SIX_CLS:-UNREAD}" = "EXACT" ]; then\n'
+    '  echo "R431_C_SIXENG_OK ($SIXENG -- the r396 per-group assembly PROVEN LIVE: six engines per rank, '
+    'equal per-group layer counts, TWO distinct (kvh,hs) geometries, PAGE EQUALITY across all six groups '
+    '[the heterogeneous align\'s own law: bs x kvh x slot_bytes(hs) equal -- the F2G-derived per-head slots])"\n'
+    'else\n'
+    '  echo "R431_C_SIXENG: FAIL ($SIXENG -- read $D/sixeng.txt + $D/f2_record.txt; the r396 assembly\'s '
+    'structural laws: six groups, equal layers, two geoms, page-equal)"\n'
+    '  GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    '# THE MXREC ABSENT-CLASS RECORD (the QSA construction record is the\n'
+    '# qwen4 QSA attention path\'s OWN print [vllm_gaudi/xpu/qwen4/qsa.py:593,\n'
+    '# the QSA_MX_KV_DTYPES branch -- "QSA main-KV cache: format=%s\n'
+    '# slot_bytes=%d page_bytes=%d source=cache_dtype", once per process at\n'
+    '# the first QSA layer]; gemma4-31b is a DENSE standard-attention model\n'
+    '# and the record NEVER fires on its boots -- the banked r288 m8\n'
+    '# champion boot [results/2026-11-30-p649-r288-conc-gemma/gkv_m8/\n'
+    '# boot.txt] holds ZERO QSA records, only the KNOBS render. The lane\'s\n'
+    '# MX packing proof on THIS leg is the KNOBS render + the LMCFORCE\n'
+    '# NOTE + THE F2G RECORD + THE BOOT-INV ROW-WIDTH LAW, each its own\n'
+    '# gate. THE GATE ASSERTS THE ZERO: a phantom QSA record on a dense\n'
+    '# boot = a wrong-path execution [the qwen4 lane machinery must never\n'
+    '# run under a gemma skin])\n'
+    'MXREC=$(gcount "QSA main-KV cache: ")\n'
+    'echo "mxrec_absent_class records=${MXREC:-0} (the dense-lane law: the QSA record is the qwen4 path\'s own print)" '
+    '| tee -a "$D/markers.txt" >/dev/null\n'
+    'if [ "${MXREC:-0}" = "0" ]; then\n'
+    '  echo "R431_C_MXREC_OK (zero QSA construction records -- THE ABSENT-CLASS LAW: the record is the qwen4 QSA '
+    'path\'s own print [qwen4/qsa.py:593] and gemma4-31b is dense standard attention [the banked r288 m8 boot: zero '
+    'records]; the lane\'s MX packing is proven by the KNOBS render + the LMCFORCE NOTE + the F2G per-head slots + '
+    'the BOOT-INV row-width law, each its own gate)"\n'
+    'else\n'
+    '  echo "R431_C_MXREC: FAIL ($MXREC QSA construction records on a DENSE gemma boot -- a phantom QSA path [the '
+    'qwen4 lane machinery must never run under a gemma skin]; read the QSA main-KV cache lines in the engine log)"\n'
+    '  GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    '# THE FIRST-WATCHED-SEAT REFUSALS (gates count ZERO: the heterogeneous-align\n'
+    '# fold\'s loud refusals -- a padded pool view that drifted must refuse at\n'
+    '# register, never silently reshape a copy the store would never reach)\n'
+    'WREF_TOT=$(gcount "refusing to reshape")\n'
+    'if [ "${WREF_TOT:-0}" = "0" ]; then\n'
+    '  echo "R431_C_WATCHEDSEATS_OK (zero permute-contiguity refusals -- the padded per-group pool views '
+    'landed LBNHC-contiguous at register [the r396 + p614 seats])"\n'
+    'else\n'
+    '  echo "R431_C_WATCHEDSEATS: FAIL ($WREF_TOT refusal lines -- the heterogeneous-align fold produced a '
+    'non-contiguous pool view and the register refused LOUDLY; read the arc r396 / arc p614 raise lines in '
+    'the engine log -- the FIRST-WATCHED-SEAT red, the leg\'s own design)"\n'
+    '  GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+)
+
+# ---- THE PER-LAYER-PAGE BOOT-INV CENSUS + THE [fmcap1] ZERO-ROW CENSUS
+# ----
+# Spliced INSIDE the churn cell at the post-first-store seat (replacing
+# the r430 single-row BOOT-INV triad). THE REGISTRY LAW (the banked
+# r430 mxfp8 line, byte-anchored): the fmreg registry holds ONE PAGE PER
+# ATTENTION LAYER -- reg_n=11 on the qwen4 lanes (the 11 full-attention
+# layers), SIXTY on gemma (60 layers across the six per-group pools) --
+# and the r431 overlay's announce prints EVERY page's own geometry in
+# ONE burst per rank. The census laws:
+#   (1) the STRUCTURAL K/V-halves form strides[1] == 2 x strides[2]
+#       (held on EVERY banked lane form -- the r430 mxfp8 announce
+#       (7096320, 528, 264, 1), the r429 fp8 (6893568, 512, 256, 1));
+#   (2) the DERIVED per-head-slot law: every strides[1] == the
+#       slot_bytes of its OWN group's head size (the banked law: every
+#       [fmreg] strides[1] == the QSA record's slot_bytes; the set
+#       derives live from the F2G record at the announced head sizes --
+#       NEVER a pinned geometry, the D19 law);
+#   (3) the PAGE-COUNT cross-check: the burst's reg_n == the engine's
+#       own announced layer sum (the adapter's announce and the
+#       overlay's registry read are TWO instruments -- one number);
+#   (4) the TWO-GEOMETRIES law: the distinct observed rows == the
+#       distinct announced head sizes (the 10 hd-512 pages MUST
+#       announce too);
+#   (5) exactly ONE burst per rank (the said-guard), Worker_TP-prefixed
+#       engine processes only (the scheduler-role announce is a known
+#       extra, skipped).
+# THE [fmcap1] CENSUS gates the GEMMA FOLD itself: pad rows are
+# zero-filled, so a store carrying them is named at the store seat
+# (zero_rows > 0 = the pad-fold defect CAUGHT; every line must also be
+# non-vacuous n > 0 and unskipped; the exact multiset gate is the leg-2
+# upgrade over the banked first-leg census).
+BOOTINV_PERPOOL = (
+    '  # THE PER-LAYER-PAGE BOOT-INV CENSUS (the r431 overlay\'s per-page\n'
+    '  # [fmreg] announce: the registry holds ONE PAGE PER ATTENTION LAYER\n'
+    '  # -- reg_n=11 on the banked qwen4 lanes (the 11 full-attention\n'
+    '  # layers), SIXTY on gemma (60 layers across the six pools) -- and the\n'
+    '  # announce prints every page\'s own geometry in ONE burst per rank.\n'
+    '  # The r248 triage law re-told for the six-pool assembly: every\n'
+    '  # page\'s row must carry the structural K/V-halves form + be its\n'
+    '  # group\'s OWN derived per-head slot -- NEVER a pinned geometry, the\n'
+    '  # D19 law; the page count must equal the engine\'s own announced layer\n'
+    '  # sum [two instruments, one number]; both geometries must appear)\n'
+    '  docker exec $CNAME sh -c "grep -E \'\\[fmreg\\] g=[0-9]+/[0-9]+ reg_n=\' /root/serve_full.log" '
+    '> "$D/fmreg_shapes.txt" 2>/dev/null || true\n'
+    '  FMCAP1_TOT=$(gcount "\\[fmcap1\\] ")\n'
+    '  FMCAP1_SKIP=$(gcount "\\[fmcap1\\] SKIP ")\n'
+    '  FMCAP1_ZR=$(gcount "\\[fmcap1\\] .*zero_rows=[1-9][0-9]*")\n'
+    '  FMCAP1_VAC=$(gcount "\\[fmcap1\\] nl=[0-9]* rw=[0-9]* n=0 ")\n'
+    '  FMCAP1_FAIL=$(gcount "\\[fmcap1\\] CAP-FAIL")\n'
+    '  BOOTPL=$(python3 - "$D/fmreg_shapes.txt" "$D/f2_record.txt" "$D/sixeng.txt" <<\'PYEOF\'\n'
+    'import re\n'
+    'import sys\n'
+    'try:\n'
+    '    fm = open(sys.argv[1], encoding="utf-8", errors="replace").read()\n'
+    '    f2 = open(sys.argv[2], encoding="utf-8", errors="replace").read()\n'
+    '    six = open(sys.argv[3], encoding="utf-8", errors="replace").read()\n'
+    'except OSError:\n'
+    '    print("bootinv_perpool class=UNREADABLE why=nofile")\n'
+    '    sys.exit(0)\n'
+    'slot = {int(m.group(1)): int(m.group(2))\n'
+    '        for m in re.finditer(r"^f2g hs=(\\d+) slot_bytes=(\\d+)$", f2, re.M)}\n'
+    'eng_by_rank = {}\n'
+    'for ln in six.splitlines():\n'
+    '    m = re.search(r"\\(Worker_TP(\\d+) pid=", ln)\n'
+    '    if not m:\n'
+    '        continue\n'
+    '    e = eng_by_rank.setdefault(m.group(1), [])\n'
+    '    m2 = re.search(r"LMCache multi-group attention: \\d+ groups, primary "\n'
+    '                  r"g=\\d+ bs=\\d+ kvh=(\\d+) hs=(\\d+) dtype=\\S+ "\n'
+    '                  r"\\((\\d+) layers\\)", ln)\n'
+    '    if not m2:\n'
+    '        m2 = re.search(r"LMCache attn extra engine built: g=\\d+ bs=\\d+ "\n'
+    '                      r"kvh=(\\d+) hs=(\\d+) dtype=\\S+ \\((\\d+) layers\\)", ln)\n'
+    '    if m2:\n'
+    '        e.append((int(m2.group(1)), int(m2.group(2)), int(m2.group(3))))\n'
+    'if len(eng_by_rank) == 2 and sorted(eng_by_rank["0"]) != sorted(eng_by_rank["1"]):\n'
+    '    print("bootinv_perpool class=DRIFT ranks=0 ok=0 why=sixeng-rank-engines-differ "\n'
+    '          "exp=NA layers_sum=NA")\n'
+    '    sys.exit(0)\n'
+    'eng = eng_by_rank.get("0") or (sorted(eng_by_rank.values())[0]\n'
+    '                               if eng_by_rank else [])\n'
+    'exp_layers = sum(e[2] for e in eng)\n'
+    'exp_rw = {slot[e[1]] for e in eng if e[1] in slot}\n'
+    'ranks = {}\n'
+    'for ln in fm.splitlines():\n'
+    '    m = re.search(r"\\(Worker_TP(\\d+) pid=", ln)\n'
+    '    if not m:\n'
+    '        continue\n'
+    '    rk = m.group(1)\n'
+    '    g = re.search(r"\\[fmreg\\] g=(\\d+)/(\\d+) reg_n=(\\d+)", ln)\n'
+    '    if not g:\n'
+    '        continue\n'
+    '    d = ranks.setdefault(rk, {"bursts": 0, "reg_n": None, "bad": [], "rws": []})\n'
+    '    if g.group(1) == "1":\n'
+    '        d["bursts"] += 1\n'
+    '    d["reg_n"] = int(g.group(3))\n'
+    '    st = re.search(r"strides=\\(([0-9, ]+)\\)", ln)\n'
+    '    if not st:\n'
+    '        d["bad"].append("no-strides")\n'
+    '        continue\n'
+    '    s = [int(x) for x in st.group(1).split(",")]\n'
+    '    if len(s) < 3:\n'
+    '        d["bad"].append("short-strides")\n'
+    '        continue\n'
+    '    d["rws"].append(s[1])\n'
+    '    if s[1] != 2 * s[2]:\n'
+    '        d["bad"].append("rw!=2*inner:%d,%d" % (s[1], s[2]))\n'
+    'ok = tot = 0\n'
+    'why = []\n'
+    'for rk in sorted(ranks):\n'
+    '    d = ranks[rk]\n'
+    '    tot += 1\n'
+    '    if d["bursts"] != 1:\n'
+    '        why.append("%s:bursts=%d" % (rk, d["bursts"]))\n'
+    '        continue\n'
+    '    if d["reg_n"] != exp_layers:\n'
+    '        why.append("%s:reg_n=%d!=layers_sum=%d" % (rk, d["reg_n"], exp_layers))\n'
+    '        continue\n'
+    '    if d["bad"]:\n'
+    '        why.append("%s:%s" % (rk, ",".join(d["bad"][:2])))\n'
+    '        continue\n'
+    '    bad_rw = sorted({v for v in d["rws"] if v not in exp_rw})\n'
+    '    if bad_rw:\n'
+    '        why.append("%s:rw-not-derived:%s" % (rk, bad_rw[:3]))\n'
+    '        continue\n'
+    '    if len(set(d["rws"])) != len(exp_rw):\n'
+    '        why.append("%s:distinct-rws=%d!=%d" % (rk, len(set(d["rws"])), len(exp_rw)))\n'
+    '        continue\n'
+    '    ok += 1\n'
+    'if ok == tot == 2 and len(ranks) == 2:\n'
+    '    print("bootinv_perpool class=EXACT ranks=%d pages=%d rws=%s exp=%s layers_sum=%d" % (\n'
+    '        len(ranks), len(ranks["0"]["rws"]), sorted(set(ranks["0"]["rws"])),\n'
+    '        sorted(exp_rw), exp_layers))\n'
+    'else:\n'
+    '    print("bootinv_perpool class=DRIFT ranks=%d ok=%d why=%s exp=%s layers_sum=%s" % (\n'
+    '        len(ranks), ok, ";".join(why) or "-", sorted(exp_rw),\n'
+    '        exp_layers if exp_layers else "NA"))\n'
+    'PYEOF\n'
+    '  )\n'
+    '  printf \'%s\\n\' "$BOOTPL" | tee -a "$D/markers.txt" >/dev/null\n'
+    '  BOOTPL_CLS=$(printf \'%s\\n\' "$BOOTPL" | sed -n \'s/^bootinv_perpool class=\\([A-Z]*\\) .*/\\1/p\' | head -1)\n'
+    '  if [ "${BOOTPL_CLS:-UNREAD}" = "EXACT" ]; then\n'
+    '    echo "R431_C_BOOTINV_OK (the per-page row law held at the post-first-store seat: '
+    '[$BOOTPL] -- every registered page\'s strides[1] == 2 x strides[2] [the K/V-halves law, held on '
+    'every banked lane form] and equals the slot_bytes of its OWN group\'s head size [the banked '
+    'per-head-slot law, derived live from the image\'s own mx_layout]; the page count == the engine\'s '
+    'own announced layer sum [two instruments, one number]; both geometries present; one announce burst '
+    'per rank)"\n'
+    '  else\n'
+    '    echo "R431_C_BOOTINV: FAIL ([$BOOTPL] -- read $D/fmreg_shapes.txt + $D/sixeng.txt + '
+    '$D/f2_record.txt; a page row that is not the 2x-inner form, is not its group\'s derived slot, a rank '
+    'missing or duplicating its burst, a page-count != layer-sum divergence, or a missing geometry = the '
+    'per-page row divergence, the seat this census exists to name)"\n'
+    '    GATE_FAIL=$((GATE_FAIL+1))\n'
+    '  fi\n'
+    '  echo "fmcap1_census tot=$FMCAP1_TOT skip=$FMCAP1_SKIP zero_rows_hit=$FMCAP1_ZR '
+    'vacuous=$FMCAP1_VAC fail=$FMCAP1_FAIL" | tee -a "$D/markers.txt" >/dev/null\n'
+    '  if [ "${FMCAP1_TOT:-0}" -ge 1 ] && [ "${FMCAP1_SKIP:-1}" = "0" ] && [ "${FMCAP1_ZR:-1}" = "0" ] '
+    '&& [ "${FMCAP1_VAC:-1}" = "0" ] && [ "${FMCAP1_FAIL:-1}" = "0" ]; then\n'
+    '    echo "R431_C_FMCAP1_OK (the GEMMA FOLD gate: x$FMCAP1_TOT per-group store-event records, every '
+    'one zero_rows=0 [NO PAD ROW leaked into a store -- the heterogeneous-align fold\'s own '
+    'discriminator; pad rows are zero-filled, a store that gathered an unwritten slot is caught HERE at '
+    'the store seat], every one non-vacuous n>0, zero skip/capture failures)"\n'
+    '  else\n'
+    '    echo "R431_C_FMCAP1: FAIL (tot=$FMCAP1_TOT skip=$FMCAP1_SKIP zero_rows_hit=$FMCAP1_ZR '
+    'vacuous=$FMCAP1_VAC fail=$FMCAP1_FAIL -- a store event carried ZERO rows [the align\'s padding '
+    'leaked into the store -- the fold defect CAUGHT at the store seat], an odd-row skip, or a capture '
+    'failure; read the [fmcap1] lines in the engine log)"\n'
+    '    GATE_FAIL=$((GATE_FAIL+1))\n'
+    '  fi\n'
+    '  BOOTPL_CLS=$(printf \'%s\\n\' "$BOOTPL" | sed -n \'s/^bootinv_perpool class=\\([A-Z]*\\).*/\\1/p\' | head -1)\n'
+    '  BOOTPL_PAGES=$(printf \'%s\\n\' "$BOOTPL" | sed -n \'s/.*pages=\\([0-9]*\\).*/\\1/p\' | head -1)\n'
+    '  echo "bootinv_census perpool_cls=${BOOTPL_CLS:-UNREAD} pages=${BOOTPL_PAGES:-NA}'
+    ' fmcap1_tot=$FMCAP1_TOT seat=post-first-store" | tee -a "$D/markers.txt" >/dev/null\n'
+)
+
+# ---- THE GEMMA CHUNK BLOCKS (the structural first-leg form) ----
+# The r430 chunk machinery is BANKED-QWEN4 evidence end to end: plan()
+# with P=1152 (the mamba tokens-per-page -- the adapter's hybrid chunk
+# FORCE, :2458, a mamba-tier seat that NEVER FIRES on gemma: the model
+# has no idx/mamba tier), the ILK interlock census, the KS load k-set,
+# the B=8192 span, the idx/attn/mam bytes-per-token tier thresholds
+# (gemma's per-token magnitude ~465 KB lands every store in the mam
+# band). The D19 law + the improvement-convergence law: the FIRST gemma
+# leg gates STRUCTURALLY (the laws that hold on ANY lane), banks the
+# actual shapes, and the exact plan gate is the leg-2 upgrade.
+# CHUNK=1024: the serve build's own LMCACHE_CHUNK_SIZE (pinned with the
+# SERVE_MD5 of the delta's output build; the r429 chain). The r396
+# chunk LCM law holds by construction: 1024 % 16 == 0 and 1024 % 32 ==
+# 0 -- every block size the heterogeneous align can produce from the
+# base 16 (the sliding page 16x16x528 = 135,168 B; the full group bumps
+# to bs 32 for the same page -- the bump outcome derives at boot, the
+# announce lines carry it, the census above cross-checks it).
+# THE STRUCTURAL LAWS:
+#   (1) every stored object is a WHOLE CHUNK (N % CHUNK == 0 -- the
+#       chunked-prefix design stores only at chunk boundaries; every
+#       banked qwen4 shape is all-1152-multiples, the same machinery);
+#   (2) TP LOCKSTEP (the two workers' stored multisets are EQUAL);
+#   (3) NON-VACUOUS (the pass-1 window holds >= 1 store per worker);
+#   (4) the pre-window is EMPTY or all-chunk-multiples (the lagged-span
+#       class; NEVER a pinned multiset -- the ILK is qwen4 evidence);
+#   (5) conservation: pre_stored + win_stored == the gcount (s1eq);
+#   (6) the load events: attn a whole number of chunks, idx == 0 (the
+#       absent-class asserted as the ZERO it must be -- a nonzero idx
+#       on a model with no compressed tier is a defect), the k-set
+#       DERIVED and banked (the leg-2 pin).
+CHUNK_READ_GEMMA = (
+    'chunk_read() {  # chunk_read <tag>=<kind>:<path>[:<rec>] | load:<path> -- ONE window census\n'
+    '  # THE GEMMA STRUCTURAL READER (the r431 first-leg form: the qwen4\n'
+    '  # plan/ILK/KS pins are BANKED LANE evidence, never re-pinned here;\n'
+    '  # the laws: whole-chunk stores, TP lockstep, non-vacuous, the\n'
+    '  # load attn chunk-aligned with idx == 0 -- the absent-class ZERO)\n'
+    '  python3 - "$@" <<\'PYEOF\'\n'
+    'import collections\n'
+    'import re\n'
+    'import sys\n'
+    '\n'
+    'ANSI = re.compile(r"\\x1b\\[[0-9;]*m")\n'
+    'RX = re.compile(r"\\(Worker_TP(\\d) pid=\\d+\\).*?(\\d\\d:\\d\\d:\\d\\d),(\\d+)\\] LMCache INFO.*"\n'
+    '                r"Stored (\\d+) out of total (\\d+) tokens. size: ([\\d.]+) GB")\n'
+    'LOAD = re.compile(r"LMCache load event: req=\\S+ attn=(\\d+) idx=(\\d+)")\n'
+    'CHUNK = 1024  # the serve build\'s own LMCACHE_CHUNK_SIZE (pinned with\n'
+    '              # the SERVE_MD5; the mamba FORCE seat never fires here)\n'
+    '\n'
+    '\n'
+    'def read(path):\n'
+    '    with open(path, encoding="utf-8", errors="replace") as fh:\n'
+    '        return fh.read().split("\\n")\n'
+    '\n'
+    '\n'
+    'def main():\n'
+    '    a0 = sys.argv[1]\n'
+    '    lines = read(a0[a0.index(":") + 1:].split(":")[0])\n'
+    '    st = collections.defaultdict(collections.Counter)\n'
+    '    loads = loadbad = 0\n'
+    '    ks = set()\n'
+    '    for l in lines:\n'
+    '        s = ANSI.sub("", l)\n'
+    '        m = RX.search(s)\n'
+    '        if m:\n'
+    '            st[int(m.group(1))][int(m.group(4))] += 1\n'
+    '        if "LMCache load event: req=" in s:\n'
+    '            loads += 1\n'
+    '            lm = LOAD.search(s)\n'
+    '            if lm and int(lm.group(1)) % CHUNK == 0 and int(lm.group(2)) == 0 \\\n'
+    '                    and int(lm.group(1)) >= CHUNK:\n'
+    '                ks.add(int(lm.group(1)) // CHUNK)\n'
+    '            else:\n'
+    '                loadbad += 1\n'
+    '    stored = sum(sum(c.values()) for c in st.values())\n'
+    '    ks_s = "-" if not ks else ",".join(str(k) for k in sorted(ks))\n'
+    '    if a0.startswith("load:"):\n'
+    '        cls = "EMPTY" if loads == 0 else ("UNREADABLE" if loadbad == loads\n'
+    '              else ("EXACT" if loadbad == 0 else "DRIFT"))\n'
+    '        print("chunk_load loads=%d ks=%s loadbad=%d cls=%s chunk=%d" % (\n'
+    '            loads, ks_s, loadbad, cls, CHUNK))\n'
+    '        return\n'
+    '    tag = a0.split("=", 1)[0]\n'
+    '    kind = a0.split("=", 1)[1].split(":", 1)[0]\n'
+    '    w0 = dict(sorted(st.get(0, {}).items()))\n'
+    '    w1 = dict(sorted(st.get(1, {}).items()))\n'
+    '    print("chunk_census %s stored=%d loads=%d loadk=%s loadbad=%d "\n'
+    '          "chunk=%d w0=%s w1=%s" % (\n'
+    '              tag, stored, loads, ks_s, loadbad, CHUNK,\n'
+    '              ",".join("%d:%d" % kv for kv in w0.items()) or "-",\n'
+    '              ",".join("%d:%d" % kv for kv in w1.items()) or "-"))\n'
+    '    nonmul = {w: sorted(n for n in c if n % CHUNK != 0)\n'
+    '              for w, c in ((0, st.get(0, {})), (1, st.get(1, {})))}\n'
+    '    nonmul = {w: v for w, v in nonmul.items() if v}\n'
+    '    if stored == 0:\n'
+    '        cls = "EMPTY"\n'
+    '        why = "-"\n'
+    '    elif nonmul:\n'
+    '        cls = "DRIFT"\n'
+    '        why = "nonmul=%s" % ";".join("%d:%s" % (w, v[:3])\n'
+    '                                     for w, v in sorted(nonmul.items()))\n'
+    '    elif kind != "pre" and (not w0 or not w1):\n'
+    '        cls = "DRIFT"\n'
+    '        why = "worker-absent w0=%d w1=%d" % (len(w0), len(w1))\n'
+    '    elif w0 != w1:\n'
+    '        cls = "DRIFT"\n'
+    '        why = "tp-split"\n'
+    '    else:\n'
+    '        cls = "EXACT"\n'
+    '        why = "-"\n'
+    '    print("chunk_class %s %s chunk=%d why=%s" % (tag, cls, CHUNK, why))\n'
+    '\n'
+    '\n'
+    'main()\n'
+    'PYEOF\n'
+    '}\n'
+)
+
+CHUNK_GATE_GEMMA = (
+    'chunk_gate() {  # chunk_gate <s1> <e1> <stores1> <rec> -- the pass-1 window, the STRUCTURAL form\n'
+    '  # THE PASS-1 WINDOW GATE (the r431 structural first-leg form): the\n'
+    '  # window\'s stores are ALL whole 1024-chunks, the two workers hold\n'
+    '  # EQUAL multisets (TP lockstep), the window is non-vacuous per worker;\n'
+    '  # the pre-window is EMPTY or the same whole-chunk class (the lagged\n'
+    '  # spans -- NEVER a pinned multiset, the ILK is qwen4 banked evidence);\n'
+    '  # and the three store counts sum to the gcount the flow already read\n'
+    '  # (s1eq). $4 (the probe json) is carried for the call-form law, unused\n'
+    '  # by the structural reader; the exact plan gate is the leg-2 upgrade.\n'
+    '  local pw ww cls pre s1eq\n'
+    '  mkdir -p "$D/chunkwin"\n'
+    '  docker exec $CNAME sed -n "1,${1}p" /root/serve_full.log > "$D/chunkwin/pre.log" 2>/dev/null || true\n'
+    '  docker exec $CNAME sed -n "$(($1 + 1)),${2}p" /root/serve_full.log > "$D/chunkwin/win.log" 2>/dev/null || true\n'
+    '  chunk_read "PRE=pre:$D/chunkwin/pre.log" > "$D/chunkwin/pre.txt" 2>&1 || true\n'
+    '  chunk_read "P1WIN=plan:$D/chunkwin/win.log:$4" > "$D/chunkwin/win.txt" 2>&1 || true\n'
+    '  cat "$D/chunkwin/pre.txt" "$D/chunkwin/win.txt" | tee -a "$D/markers.txt"\n'
+    '  cls=$(sed -n \'s/^chunk_class P1WIN \\([A-Z]*\\) .*/\\1/p\' "$D/chunkwin/win.txt" 2>/dev/null | head -1)\n'
+    '  pre=$(sed -n \'s/^chunk_class PRE \\([A-Z]*\\) .*/\\1/p\' "$D/chunkwin/pre.txt" 2>/dev/null | head -1)\n'
+    '  pw=$(sed -n \'s/^chunk_census PRE stored=\\([0-9]*\\) .*/\\1/p\' "$D/chunkwin/pre.txt" 2>/dev/null | head -1)\n'
+    '  ww=$(sed -n \'s/^chunk_census P1WIN stored=\\([0-9]*\\) .*/\\1/p\' "$D/chunkwin/win.txt" 2>/dev/null '
+    '| head -1)\n'
+    '  CP_PRE=${pre:-UNREAD}\n'
+    '  CP_CLS=${cls:-UNREAD}\n'
+    '  s1eq=NA\n'
+    '  if [ -n "$pw" ] && [ -n "$ww" ]; then\n'
+    '    if [ "$((pw + ww))" = "$3" ]; then s1eq=1; else s1eq=0; fi\n'
+    '  fi\n'
+    '  echo "chunk_gate pre=$CP_PRE win=$CP_CLS pre_stored=${pw:-NA} win_stored=${ww:-NA} stores1=$3 s1eq=$s1eq" '
+    '| tee -a "$D/markers.txt"\n'
+    '  if [ "$CP_CLS" = "EXACT" ] && [ "$s1eq" = "1" ] \\\n'
+    '     && { [ "$CP_PRE" = "EMPTY" ] || [ "$CP_PRE" = "EXACT" ]; }; then\n'
+    '    echo "R431_A_P1WINDOW_OK (pre=$CP_PRE win=EXACT s1eq=1: the pass-1 window\'s stores are ALL whole 1024-B '
+    'chunks [the chunked-prefix boundary law, the same machinery as every banked qwen4 shape], the two workers hold '
+    'EQUAL multisets [TP lockstep], non-vacuous per worker -- the STRUCTURAL first-leg form; the window\'s exact '
+    'multiset is BANKED by this leg for the leg-2 exact-plan gate [the improvement-convergence law])"\n'
+    '  else\n'
+    '    echo "R431_A_P1WINDOW: FAIL (pre=$CP_PRE win=$CP_CLS s1eq=$s1eq -- the structural laws: whole-chunk '
+    'stores / TP lockstep / non-vacuous per worker / pre EMPTY or whole-chunk / conservation; the chunk_class line '
+    'names the why [nonmul = a stored object off the 1024 boundary; tp-split = the workers diverged; worker-absent = '
+    'a worker stored nothing in the window]; read $D/chunkwin/win.txt)"\n'
+    '    GATE_FAIL=$((GATE_FAIL+1))\n'
+    '  fi\n'
+    '}\n'
+)
+
+CHUNK_LOAD_GEMMA = (
+    'chunk_load_term() {  # the load term over the pass-2 load capture -- the STRUCTURAL form\n'
+    '  chunk_read "load:$D/load_event_lines.txt" > "$D/chunk_load.txt" 2>&1 || true\n'
+    '  cat "$D/chunk_load.txt" | tee -a "$D/markers.txt"\n'
+    '  CL_CLS=$(sed -n \'s/^chunk_load .*cls=\\([A-Z]*\\) .*/\\1/p\' "$D/chunk_load.txt" 2>/dev/null | head -1)\n'
+    '  CL_KS=$(sed -n \'s/^chunk_load .*ks=\\([0-9,-]*\\) .*/\\1/p\' "$D/chunk_load.txt" 2>/dev/null | head -1)\n'
+    '  if [ "${CL_CLS:-UNREAD}" = "EXACT" ]; then\n'
+    '    echo "R431_A_CHUNKLOAD_OK (every load event attn is a whole number of 1024-B chunks with idx == 0 '
+    '[the absent-class asserted as the ZERO it must be -- gemma has NO compressed tier; a nonzero idx on this '
+    'model is a defect]; the k-set $CL_KS derived and BANKED for the leg-2 pin)"\n'
+    '  else\n'
+    '    echo "R431_A_CHUNKLOAD: FAIL (cls=${CL_CLS:-UNREAD} ks=${CL_KS:-NA} -- a load event off the chunk '
+    'boundary or a nonzero idx; read $D/chunk_load.txt)"\n'
+    '    GATE_FAIL=$((GATE_FAIL+1))\n'
+    '  fi\n'
+    '}\n'
+)
+
+
+# ---- THE MTPVACUITY GATE (replaces the r430 MTPACC case at the verdict
+# assembly: the gemma champion face is ARC_SPEC=0 [the r288 leg_env
+# byte-recorded] -- the model has NO MTP machinery on this lane, so the
+# acceptance gate is STRUCTURALLY ABSENT; the honest form asserts the
+# ZERO: any SpecDecoding line on a spec=0 face is a SKIN VIOLATION, the
+# gemma skin law [gemma NEVER under a qwen posture]. The block's TAIL
+# re-supplies the HYPOTHESIS LEDGER comment head byte-exact -- the slice's
+# tail anchor consumes that whole line, and the ledger's own continuation
+# lines carry from the source verbatim: the seam is invisible) ----
+MTPVACUITY = (
+    'SPECLINES=$(gcount "SpecDecoding metrics")\n'
+    'if [ "${SPECLINES:-0}" = "0" ]; then\n'
+    '  echo "R431_C_MTPVACUITY_OK (zero SpecDecoding lines through the whole leg -- the champion face is '
+    'ARC_SPEC=0 [the r288 leg_env byte-recorded], the MTP machinery structurally absent on this model; '
+    'the MTPACC acceptance gate is the qwen4 lane\'s own and does not run here; the QUALITY ARBITER on '
+    'this leg is the churn-pair covariate + THE ROBUST BATTERY CONTRACT)"\n'
+    'else\n'
+    '  echo "R431_C_MTPVACUITY: FAIL ($SPECLINES SpecDecoding lines on a spec=0 face -- a skin violation '
+    '[the gemma skin law: gemma NEVER under a qwen posture]; read the lines + the boot env echo in '
+    'bootC.txt)"\n'
+    '  GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    '# ---- THE HYPOTHESIS LEDGER, CLASS-ROUTED (r425: the r424 content round\n'
+)
+
+# ==========================================================================
+# THE ABSENT-CLASS RE-TELL BLOCKS (the four gate families whose r430 forms
+# pin qwen4-lane geometry or tier seats that DO NOT EXIST on the dense
+# gemma model; each re-told to the gemma structural law -- a tier/QSA term
+# that can never fire is asserted ZERO, never expected present) + the
+# serve-form / boot-needle constants (every pin byte-derived: the serve
+# tool's own defaults + the banked boots)
+# ==========================================================================
+
+# ---- the serve-form pins (the r431 build = the r429 build + the ONE
+# VLLM_ARC_R431_GEMMA passthrough [tools/ar/r431_serve_delta.py -- the
+# build lineage r372 -> r383 -> r386 -> r429 -> r431 reproduced from
+# tracked bytes by each stage's own md5 cross-read]; the backup is the
+# r429 build at .r429bak) ----
+SERVE_MD5_GEMMA = "f7215412cee1576cc0ecf7f37c57b305"
+SERVE_BAK_MD5_GEMMA = "24017a9544c43d3b0397e3003bfcdbd3"
+SERVE_BAK_NAME_GEMMA = ".r429bak"
+PASS_FORM_G31 = (
+    "${VLLM_ARC_R431_GEMMA:+"
+    "export VLLM_ARC_R431_GEMMA=${VLLM_ARC_R431_GEMMA};}"
+)
+
+# ---- the gemma boot-gate needles (every term byte-derived: the serve
+# tool's own default seats -- ARC_DTYPE:-float16 at :299 [the gemma
+# family case never clears it; the qwen4-unset case at :403 does], the
+# P7_* all-default resolution [:567/:598/:620/:643] -- plus the BANKED
+# boots: the r288 m8 champion [gkv_m8/boot.txt: dtype=float16
+# kvdtype=mxfp8] and the r417 fork_control boot [the all-default P7
+# line byte-exact]) ----
+P7_NEEDLE_GEMMA = (
+    "ARC_SERVE_P7 textonly=0 compile=default topk=default "
+    "plecache=default idxdtype=default"
+)
+LAUNCHED_NEEDLE_GEMMA = "ARC_SERVE_LAUNCHED .*graph=1 spec=0 gmu="
+SKIN_NEEDLE_GEMMA = "ARC_SERVE_SKIN family=gemma"
+QCFG_NEEDLE_GEMMA = "ARC_SERVE_LAUNCHED .*quant=fp8 qcfg= graph=1"
+KNOBS_NEEDLE_GEMMA = "ARC_SERVE_KNOBS dtype=float16 kvdtype=mxfp8"
+LMCFORCE_NEEDLE_GEMMA = "NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp8"
+
+# ---- the r431 gemma extension overlay (the r429 kvtag overlay's own
+# bytes + ONE blank line + the appended r431 block [tools/ar/
+# r431_overlays/r431_gemma_probe_det.py -- the per-pool [fmreg] g=i/n
+# announce + the [fmcap1] per-store-event zero-row record]; INERT unless
+# VLLM_ARC_R431_GEMMA=1: the direct-prefix law holds, the r429 bytes
+# unchanged as the prefix). The LIVE cell-C bind (ARC_PD_LMCDIAG_DET)
+# and the r420/r424 proofs' --overlay operand; the tagproof keeps the
+# r429 operand [its P0c asserts the r429 overlay bytes], the mxproof
+# the r427 vehicle ----
+GEMMA_DET_RIG = "/root/build/r431/r431_gemma_probe_det.py"
+GEMMA_DET_MD5 = "a3c5f45916a5868157d2a67c842742ca"
+
+# ---- THE r421 SLOT-PLAN GATES, THE GEMMA RE-TELL. The D19 law applied
+# forward: the r430 needles pinned the qwen4 hybrid lane's OWN geometry
+# (fa_gidx 1-9, idx_layers=11, the hybrid + idx sibling lines) -- on the
+# dense gemma six-group assembly the walk prints a DIFFERENT structural
+# form and the tier siblings NEVER print. THE GEMMA WALK LAW: all six
+# attention groups take the adapter's plain-spec arm
+# (vllm_v1_adapter.py:2373-2375 -> fa_group_ids=[0..5]), so the walk
+# prints source=handoff (fa_gidx=0 fa_gidxs=[0, 1, 2, 3, 4, 5]
+# idx_layers=0) -- fa_gidx=0 is CORRECT here; the structural pins are
+# the handoff + a NON-EMPTY group list + idx_layers=0; the fa
+# cross-check vs a hybrid sibling is IMPOSSIBLE on gemma (no hybrid
+# line exists) -> replaced by the GROUP-COUNT cross-check: the walk's
+# own list length MUST equal the r396 assembly's six engines. THE TIER
+# SIBLINGS are ABSENT-CLASS: a hybrid / idx line on a dense gemma boot
+# = a PHANTOM TIER = a defect (the same law as the MXREC gate). The
+# pre-fix FLATTENED-config walk (the r421 defect class) prints the
+# EMPTY list fa_gidxs=[] -- the bad needle re-pins to the empty-list
+# form ONLY (on gemma fa_gidx=0 alone names nothing; the empty list is
+# the broken signature at any fa_gidx) ----
+R421_GATES_GEMMA = (
+    'R421_HOOK=$(gcount "wheel hook core <- patches.sched_kv_config_handoff OK")\n'
+    'R421_WRAP=$(gcount "arc r421: generate_scheduler_kv_cache_config wrapped")\n'
+    'R421_WALK_TOT=$(gcount "LMCache scheduler walk source=")\n'
+    'R421_WALK=$(gcount "LMCache scheduler walk source=handoff '
+    '(fa_gidx=[0-9][0-9]* fa_gidxs=\\[[0-9, ]*\\] idx_layers=0)")\n'
+    'R421_WALK_EC=$(gcount "^(EngineCore pid=[0-9]*) .*LMCache scheduler walk source=")\n'
+    'R421_SRCFALL=$(gcount "LMCache scheduler walk source=scheduler-config")\n'
+    'R421_HM_ANY=$(gcount "LMCache hybrid mode: ")\n'
+    'R421_IDX_ANY=$(gcount "LMCache compressed idx layers: ")\n'
+    'R421_HM_BAD=$(gcount "fa_gidxs=\\[\\]")\n'
+    'R421_RAISE=$(gcount "arc r421: LMCache scheduler-role walk classified")\n'
+    'R421_HKFAIL=$(gcount "wheel hook .* FAILED")\n'
+    'R421_ATTRFAIL=$(gcount "arc r421: sched_kv_config_handoff could not attach")\n'
+    'docker exec $CNAME grep -E "arc r421: |LMCache scheduler walk source|'
+    'LMCache hybrid mode|LMCache compressed idx layers|ArcXpuPlatform: .*wheel hook" '
+    '/root/serve_full.log > "$D/r421_lines.txt" 2>/dev/null || true\n'
+    'R421_WALK_FA=$(sed -n "s/.*LMCache scheduler walk source=handoff '
+    '(fa_gidx=\\([0-9][0-9]*\\).*/\\1/p" "$D/r421_lines.txt" 2>/dev/null | head -1)\n'
+    'R421_WALK_NG=$(sed -n "s/.*LMCache scheduler walk source=handoff '
+    '(fa_gidx=[0-9][0-9]* fa_gidxs=\\[\\([0-9, ]*\\)\\] idx_layers=[0-9]*).*/\\1/p" '
+    '"$D/r421_lines.txt" 2>/dev/null | head -1 | awk -F", " \'{print NF}\')\n'
+    'echo "r421_census hook_ok=$R421_HOOK wrap=$R421_WRAP walk=$R421_WALK '
+    'walk_total=$R421_WALK_TOT walk_enginecore=$R421_WALK_EC '
+    'source_fallback=$R421_SRCFALL hybrid_any=$R421_HM_ANY '
+    'hybrid_emptylist=$R421_HM_BAD idx_any=$R421_IDX_ANY raise=$R421_RAISE '
+    'hook_failed=$R421_HKFAIL attach_failed=$R421_ATTRFAIL '
+    'walk_fa=${R421_WALK_FA:-NA} walk_ng=${R421_WALK_NG:-NA} '
+    'lines=$(wc -l < "$D/r421_lines.txt" 2>/dev/null || echo 0)" '
+    '| tee -a "$D/markers.txt"\n'
+    'if [ "${R421_HOOK:-0}" -ge 1 ] && [ "${R421_WRAP:-0}" -ge 1 ]; then\n'
+    '  echo "R431_C_R421HOOK_OK (the r421 hook ARMED: the platform wheel-hook OK line x$R421_HOOK + '
+    'the wrap printed x$R421_WRAP -- the worker-config handoff is installed on this engine)"\n'
+    'else\n'
+    '  echo "R431_C_R421HOOK: FAIL (hook_ok=${R421_HOOK:-NA} wrap=${R421_WRAP:-NA} '
+    'hook_failed=${R421_HKFAIL:-NA} attach_failed=${R421_ATTRFAIL:-NA} -- the r421 hook is NOT armed: '
+    'zero = the _WHEEL_HOOKS entry or the hook file never loaded [the kit-md5 preflight names which]; '
+    'a FAILED line = the patch raised at install = the unhooked flatten LIVE = RED)"; '
+    'GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${R421_WALK_TOT:-0}" = "1" ] && [ "${R421_WALK:-0}" = "1" ] '
+    '&& [ "${R421_WALK_EC:-0}" = "1" ] && [ "${R421_HM_ANY:-1}" = "0" ] '
+    '&& [ "${R421_IDX_ANY:-1}" = "0" ] && [ "${R421_WALK_NG:-0}" = "6" ] '
+    '&& [ -n "${R421_WALK_FA:-}" ]; then\n'
+    '  echo "R431_C_R421WALK_OK (THE GEMMA WALK LAW held: the scheduler-role walk read the '
+    'worker-config handoff -- source=handoff, fa_gidx=${R421_WALK_FA:-NA} [the first full-attention '
+    'group: all six groups take the plain-spec arm], the fa_gidxs list ng=$R421_WALK_NG '
+    'CROSS-CHECKED equal to the r396 assembly\'s six engines, idx_layers=0 [no compressed tier on a '
+    'dense model] -- exactly once, in the EngineCore; the hybrid + idx sibling lines ABSENT '
+    '[the absent-class law: a dense gemma boot must never print a tier line -- the phantom-tier '
+    'class the MXREC gate names])"\n'
+    'else\n'
+    '  echo "R431_C_R421WALK: FAIL (walk_total=${R421_WALK_TOT:-NA} handoff=${R421_WALK:-NA} '
+    'enginecore=${R421_WALK_EC:-NA} source_fallback=${R421_SRCFALL:-NA} hybrid_any=${R421_HM_ANY:-NA} '
+    'idx_any=${R421_IDX_ANY:-NA} walk_fa=${R421_WALK_FA:-NA} walk_ng=${R421_WALK_NG:-NA} -- total 0 = '
+    'no scheduler-role walk line [never printed, or a pre-r421 adapter]; source_fallback>0 or the '
+    'empty-list form = the WRONG-SLOT-PLAN CLASS LIVE [the walk consumed the flattened config]; '
+    'walk_ng != 6 = the walk\'s group list disagrees with the r396 six-engine assembly '
+    '[cross-read the SIXENG gate]; hybrid_any / idx_any > 0 = a PHANTOM TIER line on a dense boot '
+    '[the skin-violation class]; total>1 = more than one scheduler-role init; read '
+    '$D/r421_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${R421_RAISE:-1}" = "0" ] && [ "${R421_SRCFALL:-1}" = "0" ] '
+    '&& [ "${R421_HM_BAD:-1}" = "0" ] && [ "${R421_IDX_ANY:-1}" = "0" ] '
+    '&& [ "${R421_HKFAIL:-1}" = "0" ] && [ "${R421_ATTRFAIL:-1}" = "0" ]; then\n'
+    '  echo "R431_C_R421QUIET_OK (six absences: no fail-loud raise, no scheduler-config fallback walk, '
+    'no pre-fix empty-list walk, no compressed-idx line, no wheel-hook FAILED line, no hook attach '
+    'failure -- the unhooked-flatten class ABSENT)"\n'
+    'else\n'
+    '  echo "R431_C_R421QUIET: FAIL (raise=${R421_RAISE:-NA} source_fallback=${R421_SRCFALL:-NA} '
+    'hybrid_emptylist=${R421_HM_BAD:-NA} idx_any=${R421_IDX_ANY:-NA} hook_failed=${R421_HKFAIL:-NA} '
+    'attach_failed=${R421_ATTRFAIL:-NA} -- a pre-fix class fired: read $D/r421_lines.txt + '
+    '$D/serveC_final.log)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+)
+
+# ---- THE FM2/FM3 FIDELITY GATES, THE GEMMA RE-TELL (the D19 law: the
+# r430 needles pinned /11 -- the qwen4 hybrid bundle's OWN layer count
+# -- while nl is the ENGINE's bundle layer count, a per-engine term
+# [the r396 assembly: ONE engine per attention group, its own 10-layer
+# bundle each] and is BANKED by the census below, never pinned). The
+# one-term-one-meaning law carries: TOT / SEAM / NZN / NULL keep the
+# gcount needles with every count form-tolerant; CLN / N3B / the EQ law
+# move to a HEREDOC-PYTHON PER-LINE EQUALITY CENSUS over the banked
+# corpus -- every clean line's layers == views == reg == slice ==
+# frozen == ITS OWN nl (fm3: frozen=0/0 structural -- the H2D form
+# never carries a frozen snapshot); eqbad = a line ON the seam form
+# whose readback counts DISAGREE (a real divergence: one readback saw
+# fewer rows than another). THE CORPUS-IDENTITY CROSS-CHECK: the
+# census's fm2/fm3 counts must EQUAL the gcount TOTs -- the census
+# reads the same log the needles read; a disagreement = a line the
+# census is BLIND to (the r427 class) or a mid-census store event (a
+# real anomaly, read honestly). The nls term RECORDS the distinct nl
+# values observed (the first leg BANKS the shape -- leg 2 may pin) ----
+FM_GATES_GEMMA = (
+    'FM2_TOT=$(gcount "\\[fm2\\]")\n'
+    'FM2_SEAM=$(gcount "\\[fm2\\] D2H layers=[0-9]*/[0-9]* views=[0-9]*/[0-9]* '
+    'n=[0-9]* form=ptrs readback=reg=[0-9]*/[0-9]* slice=[0-9]*/[0-9]* '
+    'frozen=[0-9]*/[0-9]* nz=[0-9] blk=[0-9]*-[0-9]*of[0-9]* fails=")\n'
+    'FM2_NZN=$(gcount "\\[fm2\\] D2H .*nz=1 blk=")\n'
+    'FM2_NULL=$(gcount "\\[fm2\\].*blk=0-[0-9]*of")\n'
+    'FM3_TOT=$(gcount "\\[fm3\\]")\n'
+    'FM3_SEAM=$(gcount "\\[fm3\\] H2D layers=[0-9]*/[0-9]* views=[0-9]*/[0-9]* '
+    'n=[0-9]* form=ptrs readback=reg=[0-9]*/[0-9]* slice=[0-9]*/[0-9]* '
+    'frozen=0/0 nz=[0-9] blk=[0-9]*-[0-9]*of[0-9]* fails=")\n'
+    'FM3_NZN=$(gcount "\\[fm3\\] H2D .*nz=1 blk=")\n'
+    'FM3_NULL=$(gcount "\\[fm3\\].*blk=0-[0-9]*of")\n'
+    'FMCAPN=$(gcount "\\[fmcap\\]")\n'
+    'FMSKIPN=$(gcount "\\[fmskip\\]")\n'
+    'FMRTN=$(gcount "\\[fmroute\\]")\n'
+    'docker exec $CNAME grep -E "\\[(fm2|fm3)\\]" /root/serve_full.log '
+    '> "$D/fm_eq_lines.txt" 2>/dev/null || true\n'
+    'FMCENSUS=$(python3 - "$D/fm_eq_lines.txt" <<\'PYEOF\'\n'
+    'import re\n'
+    'import sys\n'
+    'try:\n'
+    '    lines = open(sys.argv[1], encoding="utf-8", errors="replace").read().splitlines()\n'
+    'except OSError:\n'
+    '    print("fm_eq_census class=UNREADABLE why=nofile")\n'
+    '    sys.exit(0)\n'
+    'F2 = re.compile(r"\\[fm2\\] D2H layers=(\\d+)/(\\d+) views=(\\d+)/(\\d+) n=(\\d+) "\n'
+    '                r"form=ptrs readback=reg=(\\d+)/(\\d+) slice=(\\d+)/(\\d+) "\n'
+    '                r"frozen=(\\d+)/(\\d+) nz=(\\d+) blk=(\\d+)-(\\d+)of(\\d+) "\n'
+    '                r"fails=(.*)$")\n'
+    'F3 = re.compile(r"\\[fm3\\] H2D layers=(\\d+)/(\\d+) views=(\\d+)/(\\d+) n=(\\d+) "\n'
+    '                r"form=ptrs readback=reg=(\\d+)/(\\d+) slice=(\\d+)/(\\d+) "\n'
+    '                r"frozen=(\\d+)/(\\d+) nz=(\\d+) blk=(\\d+)-(\\d+)of(\\d+) "\n'
+    '                r"fails=(.*)$")\n'
+    'def census(pat, frozen_law):\n'
+    '    tot = clean = n3b = nz = null = eqbad = 0\n'
+    '    nls = set()\n'
+    '    for ln in lines:\n'
+    '        m = pat.search(ln)\n'
+    '        if not m:\n'
+    '            continue\n'
+    '        tot += 1\n'
+    '        gg = m.groups()\n'
+    '        nums = [int(x) for x in gg[:-1]]\n'
+    '        fails = gg[-1]\n'
+    '        nls.add(nums[0])\n'
+    '        eq = (nums[0] == nums[1] and nums[2] == nums[3]\n'
+    '              and nums[5] == nums[6] and nums[7] == nums[8])\n'
+    '        if frozen_law == "eq":\n'
+    '            eq = eq and nums[9] == nums[10] and nums[9] == nums[0]\n'
+    '        else:\n'
+    '            eq = eq and nums[9] == 0 and nums[10] == 0\n'
+    '        if eq and not (nums[0] == nums[2] == nums[5] == nums[7]):\n'
+    '            eq = False\n'
+    '        if not eq:\n'
+    '            eqbad += 1\n'
+    '            continue\n'
+    '        if nums[11] >= 1:\n'
+    '            nz += 1\n'
+    '        if nums[12] == 0:\n'
+    '            null += 1\n'
+    '        if fails == "[]":\n'
+    '            clean += 1\n'
+    '        else:\n'
+    '            n3b += 1\n'
+    '    return tot, clean, n3b, nz, null, eqbad, sorted(nls)\n'
+    't2 = census(F2, "eq")\n'
+    't3 = census(F3, "zero")\n'
+    'print("fm_eq_census fm2=%d clean=%d n3b=%d nz=%d null=%d eqbad=%d "\n'
+    '      "fm3=%d clean3=%d n3b3=%d nz3=%d null3=%d eqbad3=%d nls=%s" % (\n'
+    '          t2[0], t2[1], t2[2], t2[3], t2[4], t2[5],\n'
+    '          t3[0], t3[1], t3[2], t3[3], t3[4], t3[5],\n'
+    '          sorted(set(t2[6]) | set(t3[6]))))\n'
+    'PYEOF\n'
+    ')\n'
+    'printf \'%s\\n\' "$FMCENSUS" | tee "$D/fm_eq_census.txt" | tee -a "$D/markers.txt" >/dev/null\n'
+    'FM2Q=$(printf \'%s\\n\' "$FMCENSUS" | sed -n \'s/^fm_eq_census fm2=\\([0-9]*\\) .*/\\1/p\' | head -1)\n'
+    'FM2_CLN=$(printf \'%s\\n\' "$FMCENSUS" | sed -n \'s/^fm_eq_census fm2=[0-9]* clean=\\([0-9]*\\).*/\\1/p\' '
+    '| head -1)\n'
+    'FM2_N3B=$(printf \'%s\\n\' "$FMCENSUS" | sed -n \'s/^fm_eq_census fm2=[0-9]* clean=[0-9]* '
+    'n3b=\\([0-9]*\\).*/\\1/p\' | head -1)\n'
+    'FM2_EQBAD=$(printf \'%s\\n\' "$FMCENSUS" | sed -n \'s/^fm_eq_census .*eqbad=\\([0-9]*\\) fm3=.*/\\1/p\' '
+    '| head -1)\n'
+    'FM3Q=$(printf \'%s\\n\' "$FMCENSUS" | sed -n \'s/^fm_eq_census .* fm3=\\([0-9]*\\) .*/\\1/p\' | head -1)\n'
+    'FM3_CLN=$(printf \'%s\\n\' "$FMCENSUS" | sed -n \'s/^fm_eq_census .*fm3=[0-9]* clean3=\\([0-9]*\\).*/\\1/p\' '
+    '| head -1)\n'
+    'FM3_EQBAD=$(printf \'%s\\n\' "$FMCENSUS" | sed -n \'s/.*eqbad3=\\([0-9]*\\) nls=.*/\\1/p\' | head -1)\n'
+    'FM_NLS=$(printf \'%s\\n\' "$FMCENSUS" | sed -n \'s/^fm_eq_census .* nls=//p\' | head -1)\n'
+    'echo "fm_census fm2=$FM2_TOT seam=$FM2_SEAM clean=$FM2_CLN concurrent_writer=$FM2_N3B '
+    'nz=$FM2_NZN nullblk=$FM2_NULL eqbad=$FM2_EQBAD fm3=$FM3_TOT clean3=$FM3_CLN nz3=$FM3_NZN '
+    'nullblk3=$FM3_NULL eqbad3=$FM3_EQBAD nls=$FM_NLS fmcap=$FMCAPN fmskip=$FMSKIPN '
+    'fmroute=$FMRTN corpus=$FM2Q/$FM3Q" | tee -a "$D/markers.txt"\n'
+    'if [ "${FM2_TOT:-0}" -ge 1 ] && [ "${FM2_TOT:-0}" = "${FM2_SEAM:-0}" ] '
+    '&& [ "${FM2_SEAM:-0}" = "${FM2_NZN:-0}" ] && [ "${FM2_NULL:-1}" = "0" ] '
+    '&& [ "${FMCAPN:-1}" = "0" ] && [ "${FM2_TOT:-0}" = "${FM2Q:-missing}" ] '
+    '&& [ "$(( ${FM2_CLN:-0} + ${FM2_N3B:-0} ))" = "${FM2Q:-0}" ] '
+    '&& [ "${FM2_CLN:-0}" -ge 1 ] && [ "${FM2_EQBAD:-1}" = "0" ]; then\n'
+    '  echo "R431_C_FM2_OK (the STORE seam byte-true, ZERO null-block labels: x$FM2_TOT store transfers, '
+    'every one on the full route + readback form, $FM2_CLN fully clean [layers/views/reg/slice/frozen '
+    'all ${FM_NLS:-NA}/${FM_NLS:-NA} -- the per-line equality census, the engine\'s own nl] + '
+    '$FM2_N3B concurrent-writer class [frozen at nl, banked not gated], every transfer NON-VACUOUS '
+    '[nz=1 x$FM2_NZN], ZERO null-block labels [$FM2_NULL: no store spanned block 0], zero equality '
+    'breaks [$FM2_EQBAD: every readback count agreed] -- the stored object rows == the pool rows on '
+    'every TRUE readback)"\n'
+    'else\n'
+    '  echo "R431_C_FM2: FAIL (lines=$FM2_TOT seam=$FM2_SEAM clean=$FM2_CLN '
+    'concurrent_writer=$FM2_N3B nz=$FM2_NZN nullblk=$FM2_NULL eqbad=$FM2_EQBAD nls=${FM_NLS:-NA} '
+    'corpus=$FM2Q -- nullblk>0 = a store addressed through the null block [the wrong slot plan LIVE: '
+    'cross-read the r421 walk gate]; seam<lines = a line off the full route/readback form; '
+    'corpus!=lines = the python census BLIND to lines the needles read [the r427 class] or a '
+    'mid-census store event; clean+concurrent_writer<corpus = an unclassified line [a frozen '
+    'DIVERGENCE = a real store-side scramble: read the fails= entries in $D/fm_eq_lines.txt]; '
+    'clean=0 = no fully clean store; nz<lines = a vacuous transfer; eqbad>0 = a readback-count '
+    'disagreement ON the seam form; fmcap>0 = a capture fail: read $D/fm_eq_census.txt + '
+    '$D/fm_capture_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${FM3_TOT:-0}" -ge 1 ] && [ "${FM3_TOT:-0}" = "${FM3_CLN:-0}" ] '
+    '&& [ "${FM3_CLN:-0}" = "${FM3_NZN:-0}" ] && [ "${FM3_NULL:-1}" = "0" ] '
+    '&& [ "${FM3_TOT:-0}" = "${FM3Q:-missing}" ] && [ "${FM3_EQBAD:-1}" = "0" ]; then\n'
+    '  echo "R431_C_FM3_OK (the LOAD fidelity on the REGISTERED readback: x$FM3_TOT load transfers, '
+    'ALL byte-true per layer [the registered view + the independent slices at the engine\'s own '
+    'nl=${FM_NLS:-NA}, frozen=0/0 the H2D structural form, empty fails] AND every one non-vacuous '
+    '[nz=1], ZERO null-block labels [$FM3_NULL] -- the written pool rows == the source bytes on '
+    'every TRUE readback -- THE LIVE XPU PROOF OF STRIDED ADVANCED INDEXING; the slot-plan verdict '
+    'is the r421 walk gate\'s, cross-read in the ledger)"\n'
+    'else\n'
+    '  echo "R431_C_FM3: FAIL (lines=$FM3_TOT clean=$FM3_CLN nz=$FM3_NZN nullblk=$FM3_NULL '
+    'eqbad3=$FM3_EQBAD corpus=$FM3Q -- nullblk>0 = a load addressed through the null block [the '
+    'wrong slot plan LIVE: cross-read the r421 walk gate]; corpus!=lines = the python census BLIND '
+    'to lines the needles read; clean<lines = a load-side misplacement at the seam on the true '
+    'readbacks; eqbad3>0 = a readback-count disagreement; nz<clean = a vacuous load [block 0 is no '
+    'stride proof]: read $D/fm_eq_census.txt + $D/fm_eq_lines.txt)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+)
+
+# ---- THE MX CENSUS GATES, THE GEMMA ABSENT-CLASS RE-TELL. The
+# mx_census_all FUNCTION carries VERBATIM (the arm-T constraint: the
+# reader never changes at a re-tell); the census itself runs fine over
+# a zero-tagged-line population (the r428 prefix law over zero lines =
+# pfx=0 nopfx=0 stray=0). WHAT CHANGES IS THE LAW THE GATES ENFORCE:
+# the [r428mx] registry tags the idx/mamba CONNECTOR seams -- connector
+# classes a DENSE gemma boot never instantiates -- so every tier
+# transfer term reads ZERO BY CONSTRUCTION and the r430 >=1 gates
+# would false-red a clean engine (the D19 class). THE GEMMA MX LAW:
+# the class-level WRAP still fires (the overlay setattr-patches the
+# connector classes at import regardless of instantiation -> wrap>=2
+# is the NON-VACUOUS proof the census RAN); the FORM gate carries
+# (stray==0 over zero lines = no line went unread); EVERY TIER TERM IS
+# ASSERTED ZERO -- a nonzero tier term is a PHANTOM TIER TRANSFER, the
+# same defect class the MXREC gate names (the qwen4 lane machinery
+# must never run under a gemma skin). MXNAT / MXWINDOWS carry (the
+# same zero/absence laws they already enforced); MXPOSMAM stays a
+# RECORDED line (all zeros on gemma). The ATTENTION-tier byte
+# fidelity -- the store/load round trip gemma's LMC proof rides --
+# is the fm2/fm3 + r424 rt registry's own, gated in their blocks ----
+MX_GATES_GEMMA = (
+    'mx_census_all > "$D/mx_census.txt" 2>&1 || true\n'
+    'cat "$D/mx_census.txt" | tee -a "$D/markers.txt"\n'
+    'MXG=$(grep -m1 "^mx_gate " "$D/mx_census.txt" 2>/dev/null || true)\n'
+    'MXLW=$(vfield "$MXG" lw)\n'
+    'MXL0=$(vfield "$MXG" lwin0)\n'
+    'MXLL=$(vfield "$MXG" lloads)\n'
+    'MXMISS=$(vfield "$MXG" lmiss)\n'
+    'MXPOSK=$(vfield "$MXG" lposk)\n'
+    'MXPOSM=$(vfield "$MXG" lposm)\n'
+    'MXPOSU=$(vfield "$MXG" lposunk)\n'
+    'MXP1N=$(vfield "$MXG" lp1n)\n'
+    'MXNL=$(vfield "$MXG" nloads)\n'
+    'MXAI=$(vfield "$MXG" a_idx)\n'
+    'MXAM=$(vfield "$MXG" a_mam)\n'
+    'MXP2L=$(vfield "$MXG" p2_loads)\n'
+    'MXP2P=$(vfield "$MXG" p2_p1n)\n'
+    'MXIHP=$(vfield "$MXG" idx_hit)\n'
+    'MXIZH=$(vfield "$MXG" idx_zhit)\n'
+    'MXMHP=$(vfield "$MXG" mam_hit)\n'
+    'MXMZH=$(vfield "$MXG" mam_zhit)\n'
+    'MXP1S=$(vfield "$MXG" p1_stores)\n'
+    'MXP1A=$(vfield "$MXG" p1_armed)\n'
+    'MXP1I=$(vfield "$MXG" p1_idx)\n'
+    'MXP1M=$(vfield "$MXG" p1_mam)\n'
+    'MXWRAP=$(vfield "$MXG" wrap)\n'
+    'MXWFAIL=$(vfield "$MXG" wfail)\n'
+    'MXRTF=$(vfield "$MXG" rtfail)\n'
+    'MXMIS=$(vfield "$MXG" missing)\n'
+    'MXSTRAY=$(vfield "$MXG" stray)\n'
+    'MXPFX=$(vfield "$MXG" pfx)\n'
+    'MXNOPFX=$(vfield "$MXG" nopfx)\n'
+    'MXNAMES=$(vfield "$MXG" names)\n'
+    'MXPOSKI=$(vfield "$MXG" lposki)\n'
+    'MXPOSMI=$(vfield "$MXG" lposmi)\n'
+    'MXPOSUKI=$(vfield "$MXG" lposuki)\n'
+    'MXPOSKM=$(vfield "$MXG" lposkm)\n'
+    'MXPOSMM=$(vfield "$MXG" lposmm)\n'
+    'MXPOSUKM=$(vfield "$MXG" lposukm)\n'
+    'MXS0=$(vfield "$MXG" mam_s0)\n'
+    'MXS1=$(vfield "$MXG" mam_s1)\n'
+    'if [ "${MXSTRAY:-1}" = "0" ]; then\n'
+    '  echo "R431_C_MXFORM_OK (pfx=${MXPFX:-NA} nopfx=${MXNOPFX:-NA} stray=0 '
+    'names=${MXNAMES:-NA} -- every tagged registry line READ: zero lines '
+    'tagged IS the dense-lane law [the idx/mamba connectors never '
+    'instantiate], and zero strays over zero lines is the closed form of '
+    'the same law; a tagged line NO form parsed would be the '
+    'silent-shortfall class [read the mx_stray lines in $D/mx_census.txt])"\n'
+    'else\n'
+    '  echo "R431_C_MXFORM: FAIL (stray=${MXSTRAY:-NA} pfx=${MXPFX:-NA} '
+    'nopfx=${MXNOPFX:-NA} -- a tagged registry line no known form parsed: '
+    'the census is PARTIALLY BLIND; read the mx_stray lines in '
+    '$D/mx_census.txt)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${MXWRAP:-0}" -ge 2 ] && [ "${MXWFAIL:-1}" = "0" ] && [ "${MXRTF:-1}" = "0" ]; then\n'
+    '  echo "R431_C_MXWRAP_OK (wrap=${MXWRAP} wfail=0 rtfail=0 -- THE NON-VACUOUS PROOF the census '
+    'ran: the mx registry is CLASS-LEVEL, the overlay setattr-patches the connector classes at import '
+    'on both TP workers regardless of instantiation -- on the dense gemma boot the classes are never '
+    'instantiated and the install still proves the registry live)"\n'
+    'else\n'
+    '  echo "R431_C_MXWRAP: FAIL (wrap=${MXWRAP:-NA} wfail=${MXWFAIL:-NA} rtfail=${MXRTF:-NA} -- '
+    'the wrap seat died or a capture raised; read $D/mx_census.txt + $D/serveC_afterbat.log)"; '
+    'GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${MXAI:-1}" = "0" ] && [ "${MXAM:-1}" = "0" ]; then\n'
+    '  echo "R431_C_MXARM_OK (armed tier stores idx=0 mam=0 -- THE ABSENT-CLASS LAW: gemma4-31b has '
+    'NO idx/mamba tier, the connector classes never instantiate, zero armed tier stores is the '
+    'CORRECT dense form; the P1 window terms RECORDED '
+    '[stores=${MXP1S:-NA} armed=${MXP1A:-NA} idx=${MXP1I:-NA} mam=${MXP1M:-NA}])"\n'
+    'else\n'
+    '  echo "R431_C_MXARM: FAIL (armed idx=${MXAI:-NA} mam=${MXAM:-NA} -- a PHANTOM TIER STORE on a '
+    'dense gemma boot: the idx/mamba connector classes must never transfer on this model [the same '
+    'defect class the MXREC gate names]; read the [r428mx] lines in $D/mx_census.txt + the engine '
+    'log)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${MXLL:-1}" = "0" ] && [ "${MXMISS:-1}" = "0" ]; then\n'
+    '  echo "R431_C_MXLOAD_OK (tier loads=0 miss=0, the loaded windows '
+    '[lw=${MXLW:-NA} empty=${MXL0:-NA}] RECORDED never gated -- THE ABSENT-CLASS '
+    'LAW: zero idx/mamba transfers on a dense model; a window file with '
+    'zero tier lines is the STRUCTURAL gemma form, never a defect)"\n'
+    'else\n'
+    '  echo "R431_C_MXLOAD: FAIL (tier loads=${MXLL:-NA} miss=${MXMISS:-NA} -- a PHANTOM TIER LOAD '
+    'on a dense gemma boot; read the mx_census lines in $D/mx_census.txt)"; '
+    'GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${MXPOSKI:-1}" = "0" ] && [ "${MXPOSMI:-1}" = "0" ]; then\n'
+    '  echo "R431_C_MXPOS_OK (posk_idx=0 posm_idx=0 -- THE ABSENT-CLASS LAW: the idx-tier position '
+    'terms read zero on a dense model [no idx hits exist to carry positions]; the mam tier\'s '
+    'position term is RECORDED below, never gated)"\n'
+    'else\n'
+    '  echo "R431_C_MXPOS: FAIL (posk_idx=${MXPOSKI:-NA} posm_idx=${MXPOSMI:-NA} -- a nonzero idx '
+    'position term on a dense gemma boot = a PHANTOM TIER transfer; read the mx_census lines in '
+    '$D/mx_census.txt)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'echo "R431_C_MXPOSMAM (RECORDED, never a gate -- all terms read zero on the dense boot by the '
+    'same absent-class law: mam loads pos=1 ${MXPOSKM:-NA} pos=0 ${MXPOSMM:-NA} posunk ${MXPOSUKM:-NA} '
+    'over the loaded windows; mam stores start=0 ${MXS0:-NA} start>0 ${MXS1:-NA} whole-log)"\n'
+    'if [ "${MXP2L:-1}" = "0" ]; then\n'
+    '  echo "R431_C_MXP1_OK (P2 tier loads=0 -- THE ABSENT-CLASS LAW: the first external load moves '
+    'zero idx/mamba objects on a dense model; the attention-tier round trip is the r424 rt '
+    'registry\'s own [rt_hit/rt_miss in the verdict]; the later-passes term RECORDED '
+    'p1n=${MXP1N:-NA})"\n'
+    'else\n'
+    '  echo "R431_C_MXP1: FAIL (P2 tier loads=${MXP2L:-NA} armed=${MXP2P:-NA} -- a phantom-tier '
+    'first-load on a dense gemma boot; read the mx_census P2 line in $D/mx_census.txt)"; '
+    'GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${MXNL:-1}" = "0" ]; then\n'
+    '  echo "R431_C_MXNAT_OK (zero mx loads over every native window -- the connector-level witness '
+    'of the native mode: no external object reached the engine on a native pass)"\n'
+    'else\n'
+    '  echo "R431_C_MXNAT: FAIL (native windows carried ${MXNL} mx loads -- a native pass loaded an '
+    'external object: read the mx_census lines in $D/mx_census.txt)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${MXIHP:-1}" = "0" ] && [ "${MXIZH:-1}" = "0" ] && [ "${MXMHP:-1}" = "0" ] '
+    '&& [ "${MXMZH:-1}" = "0" ]; then\n'
+    '  echo "R431_C_MXVAC_OK (idx_hit=0 idx_zhit=0 mam_hit=0 mam_zhit=0 -- THE ABSENT-CLASS LAW: all '
+    'four tier-identity terms zero on a dense model [no tier objects, no tier digests -- the '
+    'vacuity question is MOOT at an absent tier; the attention-tier non-vacuity is the fm nz '
+    'law\'s own gate])"\n'
+    'else\n'
+    '  echo "R431_C_MXVAC: FAIL (idx_hit=${MXIHP:-NA} idx_zhit=${MXIZH:-NA} mam_hit=${MXMHP:-NA} '
+    'mam_zhit=${MXMZH:-NA} -- a nonzero tier-identity term = a PHANTOM TIER transfer on a dense '
+    'gemma boot; read $D/mx_census.txt)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'if [ "${MXMIS:-0}" = "0" ]; then\n'
+    '  echo "R431_C_MXWINDOWS_OK (every expected window present)"\n'
+    'else\n'
+    '  echo "R431_C_MXWINDOWS: FAIL (${MXMIS} window files missing -- a census over absent windows '
+    'is vacuous; read $D/mx_census.txt)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+    'MXV="loaded_win_${MXLW:-NA}_empty_${MXL0:-NA}_loads_${MXLL:-NA}_miss_${MXMISS:-NA}_posk_${MXPOSK:-NA}'
+    '_posm_${MXPOSM:-NA}_posunk_${MXPOSU:-NA}_p1n_${MXP1N:-NA}_nat_${MXNL:-NA}_armed_idx_${MXAI:-NA}'
+    '_armed_mam_${MXAM:-NA}_p2_${MXP2L:-NA}_${MXP2P:-NA}_p1win_${MXP1S:-NA}_${MXP1A:-NA}_${MXP1I:-NA}'
+    '_${MXP1M:-NA}_wrap_${MXWRAP:-NA}_poski_${MXPOSKI:-NA}_posmi_${MXPOSMI:-NA}_poskm_${MXPOSKM:-NA}'
+    '_posmm_${MXPOSMM:-NA}_pfx_${MXPFX:-NA}_nopfx_${MXNOPFX:-NA}_stray_${MXSTRAY:-NA}_mam_s0_${MXS0:-NA}'
+    '_mam_s1_${MXS1:-NA}"\n'
+    'echo "R431_MX_END $(date -u +%Y-%m-%dT%H:%M:%SZ) $MXV"\n'
+)
+
+# ---- THE KVTAG CAPS GATE, THE GEMMA RE-TELL (the one kvtag gate whose
+# r430 form pins tier seats: cap1 = the armed pass-1 stores' idx-tier
+# gather + digest, cap4 = the mamba seed writes -- BOTH idx/mam-tier
+# capture seats, ABSENT on the dense model, asserted ZERO [a nonzero =
+# a phantom tier capture, the absent-class law]. cap2 = the armed
+# store copy at batched_put, cap3 = the read-back at batched_get --
+# STORAGE-LEVEL seats, they fire on gemma's attention objects and stay
+# >=1. judged>=1 + rt=1 + bad3=0 + ranks>=2 carry unchanged [the byte
+# round trip EXACT PER OBJECT, both TP ranks]. Every other kvtag gate
+# in the family -- FORM / WRAP / ADAPTER / TRUE / KEYS / OPS / HITS --
+# is storage-level and carries verbatim) ----
+CAPS_GATE_GEMMA = (
+    'if [ "${TGC1:-1}" = "0" ] && [ "${TGC2:-0}" -ge 1 ] && [ "${TGC3:-0}" -ge 1 ] '
+    '&& [ "${TGC4:-1}" = "0" ] && [ "${TGCF:-1}" = "0" ] && [ "${TGJ:-0}" -ge 1 ] '
+    '&& [ "${TGRT:-1}" = "1" ] && [ "${TGBAD3:-1}" = "0" ] && [ "${TGRANKS:-0}" -ge 2 ]; then\n'
+    '  echo "R431_TAG_CAPS_OK (cap1=0 cap2=${TGC2} cap3=${TGC3} cap4=0 capfail=0 '
+    'judged=${TGJ} rt=1 bad3=0 ranks=${TGRANKS} -- THE CAP LADDER LIVE AT THE STORAGE '
+    'SEATS: cap2/cap3 fired [the armed pass-1 stores\' copy + the gets\' readback '
+    'judged against the armed registry -- STORAGE-LEVEL, they fire on the dense '
+    'model\'s attention objects], the byte round trip EXACT PER OBJECT [rt=1 on '
+    'every judged get: bad3=0 -- the D18 mask CLOSED, one good rank can no longer '
+    'hide a broken one], BOTH TP ranks read back [ranks>=2, capranks names who]; '
+    'cap1/cap4 are the idx/mamba TIER capture seats -- ZERO by the absent-class law '
+    '[a dense gemma boot instantiates neither tier; a nonzero term would be a '
+    'PHANTOM TIER capture, the same defect class the MXREC gate names])"\n'
+    'else\n'
+    '  echo "R431_TAG_CAPS: FAIL (cap1=${TGC1:-NA} cap2=${TGC2:-NA} cap3=${TGC3:-NA} '
+    'cap4=${TGC4:-NA} capfail=${TGCF:-NA} judged=${TGJ:-NA} rt=${TGRT:-NA} '
+    'bad3=${TGBAD3:-NA} ranks=${TGRANKS:-NA} -- a STORAGE cap term 0 = that capture '
+    'seat never fired [cap2 needs the armed pass-1 window: the /root/rt_p1.on '
+    'flag; cap3 the gets]; cap1/cap4 nonzero = a PHANTOM TIER capture on a dense '
+    'boot; judged=0 = no get of an armed-stored object; rt!=1 = THE BYTE ROUND '
+    'TRIP BROKEN [the corruption the whole ladder exists to catch]; bad3>0 = a '
+    'judged get whose OWN readback failed [the D18 mask class]; ranks<2 = a TP '
+    'rank absent from the judged readback [capranks names who did]; capfail>0 = a '
+    'capture raised)"; GATE_FAIL=$((GATE_FAIL+1))\n'
+    'fi\n'
+)
+
