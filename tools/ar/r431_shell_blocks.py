@@ -142,7 +142,19 @@ this module authors:
                     [fmreg] announce and the primary-view census laws
                     hold byte-exact. One [r431side] coerced line per
                     geometry: the fix's own live proof, counted by the
-                    R431_C_SIDE gate. THE SEAT LAW (the launch-5
+                    R431_C_SIDE gate -- WHICH RIDES THE POST-FIRST-STORE
+                    SEAT, inside BOOTINV_PERPOOL (the launch-6 RE-SITE
+                    LAW: the gate's first seat was post-HEALTH,
+                    pre-first-transfer, and launch 6 reded it
+                    timing-vacuously -- coerced=0 at health+34s while
+                    the container held coerced=4 + zero r418 refusals
+                    within three minutes, THE FIX WORKING -- because the
+                    coerce lines fire at the FIRST TRANSFERS, which
+                    happen at the first stores, never at health; the
+                    r430 BOOTINV re-site precedent applied, so a FAIL
+                    at the new seat means the fix is truly dead or an
+                    unclassed form, never a timing artifact). THE SEAT
+                    LAW (the launch-5
                     conviction, told here because the wrap is the
                     seat's own vehicle): the base overlay's exec-time
                     probe install binds the BASE _fm_wrap OBJECT onto
@@ -442,39 +454,16 @@ SIXENG_CENSUS = (
     'the engine log -- the FIRST-WATCHED-SEAT red, the leg\'s own design)"\n'
     '  GATE_FAIL=$((GATE_FAIL+1))\n'
     'fi\n'
-    '# THE CALLER-COHERENT REGISTRY (the launch-4 LOAD-PATH root cause: the\n'
-    '# SHARED-POOL REGISTRY COLLISION -- the ten pool buffers are SHARED by\n'
-    '# all six attention groups, two geometries over the same physical pages,\n'
-    '# and the r418 registry keys by data_ptr ALONE, a last-writer-wins table\n'
-    '# across competing geometries; the r431 wrap-scope re-publish holds the\n'
-    '# CALLING engine\'s own views at its own ptrs for the whole call. The\n'
-    '# [r431side] line is the fix\'s own once-per-geometry live proof; the\n'
-    '# [r431seat] line is the WRAP-SEAT re-bind\'s own proof -- the launch-5\n'
-    '# seat law: the base overlay\'s exec-time install binds the BASE wrap\n'
-    '# onto the instance seat BEFORE the r431 tail execs, so the rebind\n'
-    '# alone never reached the connector\'s call)\n'
-    'R431_SIDE_C=$(gcount "\\[r431side\\] coerced")\n'
-    'R431_SIDE_TOT=$(gcount "\\[r431side\\]")\n'
-    'if [ "${R431_SIDE_C:-0}" -ge 1 ] && [ "${R431_SIDE_TOT:-0}" = "${R431_SIDE_C:-0}" ]; then\n'
-    '  echo "R431_C_SIDE_OK (the caller-coherent re-publish fired live x$R431_SIDE_C -- the shared-pool '
-    'registry collision repaired at the transfer wrap seat: every transfer finds the CALLING engine\'s '
-    'own geometry at its own ptrs [the '
-    'launch-4 conviction: the 124 g5 refusals, the consistency-law drops, ZERO complete KV, the whole zero-load family '
-    '-- CHURNLOAD / CHUNKLOAD / EXTHR / TAG_OPS / TAG_CAPS / RTMISS / FM3 -- red on ONE defect])"\n'
-    'else\n'
-    '  echo "R431_C_SIDE: FAIL (coerced=${R431_SIDE_C:-0} total=${R431_SIDE_TOT:-0} -- the re-publish never fired '
-    '[the side table empty: a publish never reached the r431 wrapper -- read the [fmwrap] + [fmreg] seats] or the '
-    'WRAP never reached the live call seat [the launch-5 seat law: the base overlay\'s own exec-time install binds '
-    'the BASE wrap onto the instance seat -- read the [r431seat] lines; their absence means the deferred path '
-    'failed too] or an unclassed [r431side] form printed [read the [r431side] lines in the engine log])"\n'
-    '  GATE_FAIL=$((GATE_FAIL+1))\n'
-    'fi\n'
 )
 
 # ---- THE PER-LAYER-PAGE BOOT-INV CENSUS + THE [fmcap1] ZERO-ROW CENSUS
 # ----
 # Spliced INSIDE the churn cell at the post-first-store seat (replacing
-# the r430 single-row BOOT-INV triad). THE REGISTRY LAW (the launch-4
+# the r430 single-row BOOT-INV triad). THE RE-SITE LAW (launch 6): this
+# block ALSO carries the R431_C_SIDE gate, moved here from its first
+# post-HEALTH seat -- the [r431side] coerce proof lines fire at the
+# FIRST TRANSFERS (the first stores), never at health, so a pre-transfer
+# gate reds timing-vacuously. THE REGISTRY LAW (the launch-4
 # publish-seat root-cause, the complete-leg evidence): the fmreg
 # registry is a PRIMARY-VIEW instrument -- it publishes ONCE PER RANK,
 # at the connector's own VLLM_Detector.discover seat (the r429
@@ -733,6 +722,42 @@ BOOTINV_PERPOOL = (
     '  echo "bootinv_census perpool_cls=${BOOTPL_CLS:-UNREAD} pages=${BOOTPL_PAGES:-NA}'
     ' fmcap1_tot=$FMCAP1_TOT fmcap1_skip=$FMCAP1_SKIP fmcap1_empty=$FMCAP1_EMPTY '
     'fmcap1_bad=$FMCAP1_BAD seat=post-first-store" | tee -a "$D/markers.txt" >/dev/null\n'
+    '  # THE CALLER-COHERENT REGISTRY (the launch-4 LOAD-PATH root cause: the\n'
+    '  # SHARED-POOL REGISTRY COLLISION -- the ten pool buffers are SHARED by\n'
+    '  # all six attention groups, two geometries over the same physical pages,\n'
+    '  # and the r418 registry keys by data_ptr ALONE, a last-writer-wins table\n'
+    '  # across competing geometries; the r431 wrap-scope re-publish holds the\n'
+    '  # CALLING engine\'s own views at its own ptrs for the whole call. The\n'
+    '  # [r431side] line is the fix\'s own once-per-geometry live proof; the\n'
+    '  # [r431seat] line is the WRAP-SEAT re-bind\'s own proof -- the launch-5\n'
+    '  # seat law: the base overlay\'s exec-time install binds the BASE wrap\n'
+    '  # onto the instance seat BEFORE the r431 tail execs, so the rebind\n'
+    '  # alone never reached the connector\'s call)\n'
+    '  # THE RE-SITE LAW (the launch-6 conviction): the gate\'s first\n'
+    '  # seat was post-HEALTH, PRE-first-transfer -- launch 6 proved the\n'
+    '  # fix LIVE (coerced=4 + zero r418 refusals within three minutes\n'
+    '  # of health) while the gate at health+34s reded coerced=0\n'
+    '  # timing-vacuously: the coerce lines fire at the FIRST TRANSFERS,\n'
+    '  # which happen at the first stores, never at health -- the r430\n'
+    '  # BOOTINV re-site precedent applied: the gate rides THIS block,\n'
+    '  # at the post-first-store seat, where the first transfers have\n'
+    '  # already coerced)\n'
+    '  R431_SIDE_C=$(gcount "\\[r431side\\] coerced")\n'
+    '  R431_SIDE_TOT=$(gcount "\\[r431side\\]")\n'
+    '  if [ "${R431_SIDE_C:-0}" -ge 1 ] && [ "${R431_SIDE_TOT:-0}" = "${R431_SIDE_C:-0}" ]; then\n'
+    '    echo "R431_C_SIDE_OK (the caller-coherent re-publish fired live x$R431_SIDE_C -- the shared-pool '
+    'registry collision repaired at the transfer wrap seat: every transfer finds the CALLING engine\'s '
+    'own geometry at its own ptrs [the '
+    'launch-4 conviction: the 124 g5 refusals, the consistency-law drops, ZERO complete KV, the whole zero-load family '
+    '-- CHURNLOAD / CHUNKLOAD / EXTHR / TAG_OPS / TAG_CAPS / RTMISS / FM3 -- red on ONE defect])"\n'
+    '  else\n'
+    '    echo "R431_C_SIDE: FAIL (coerced=${R431_SIDE_C:-0} total=${R431_SIDE_TOT:-0} -- the re-publish never fired '
+    '[the side table empty: a publish never reached the r431 wrapper -- read the [fmwrap] + [fmreg] seats] or the '
+    'WRAP never reached the live call seat [the launch-5 seat law: the base overlay\'s own exec-time install binds '
+    'the BASE wrap onto the instance seat -- read the [r431seat] lines; their absence means the deferred path '
+    'failed too] or an unclassed [r431side] form printed [read the [r431side] lines in the engine log])"\n'
+    '    GATE_FAIL=$((GATE_FAIL+1))\n'
+    '  fi\n'
 )
 
 # ---- THE GEMMA CHUNK BLOCKS (the structural first-leg form) ----

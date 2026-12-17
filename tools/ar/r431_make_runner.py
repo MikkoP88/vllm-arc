@@ -286,6 +286,15 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     # the overlay's own bytes (the two-pass law, one pin per corpus)
     ("the shared-pool registry collision repaired at the transfer wrap seat", 1),
     ("THE CALLER-COHERENT REGISTRY (the launch-4 LOAD-PATH root cause", 1),
+    # the launch-6 RE-SITE rows (the reader-timing fix: the C_SIDE gate
+    # now rides the post-first-store block, never the post-HEALTH seat
+    # -- the gate's own RE-SITE comment + the NEXT decomposition's
+    # clause, measured over the emitted bytes)
+    ("THE RE-SITE LAW (the launch-6 conviction)", 1),
+    ("the launch-6 RE-SITE LAW: the gate's first seat was", 1),
+    ("the gate at health+34s reded coerced=0", 1),
+    ("timing-vacuously", 2),
+    ("where the first transfers have already coerced", 1),
     # ---- the banner + the launch ----
     ("nohup setsid bash /root/build/r431_gemma_lmc_p74t.sh >", 1),
     ("r430_lmc_matrix_p74t.sh", 0), ("r431_gemma_lmc_p74t.sh", 4),
