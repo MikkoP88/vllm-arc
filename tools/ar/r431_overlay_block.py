@@ -253,11 +253,65 @@ if _R431_ARM:
                                 head_size, skip_prefix_n_tokens,
                                 block_stride_elems)
 
+    def _r431_reseat():
+        """THE WRAP-SEAT RE-BIND (the launch-5 conviction). The base
+        overlay's own probe install is an EXEC-TIME seat: its
+        _fm_install_probe (mid-file, BEFORE this tail block execs)
+        binds the BASE _fm_wrap OBJECT onto the DeviceOps INSTANCE
+        dict -- the live call seat, the [fmwrap] installed
+        seat=instance line's own binding -- so the module-global
+        rebind above never reaches the connector's call. The launch-5
+        live proof: the publish + freeze + announce rebinds all
+        worked (each rides a call-time global read inside a base
+        function -- the [fmreg] growth guard, the [fmcap1] class
+        naming), the side table populated at discover, yet [r431side]
+        never fired and the refusals continued -- the seat still held
+        the base wrap. Re-bind every live seat to THIS wrap BY
+        IDENTITY (never the _arc_fm_wrap_mark: the base wrap carries
+        it too, and the base's own mark-checked 'already' return is
+        exactly the trap); never touch _FM_UNDER (the base wrap's
+        captured underlying IS the shadow -- the chain composes:
+        connector -> _r431_fm_wrap [coerce] -> base _fm_wrap -> the
+        shadow). The deferred seats self-heal without this pass: the
+        pending _install hook and a late ensure_native both read the
+        torch_ops attr / the module global AT THEIR OWN FIRE TIME,
+        after this tail exec'd. One [r431seat] line per process per
+        re-bound seat; a silent zero is the healthy deferred/delegate
+        form; a RESEAT-FAIL line is an unclassed [r431side] form the
+        census gate reds on."""
+        n = 0
+        try:
+            import lmcache  # noqa: E402  (the base file imports it
+            # only inside functions; the arm-gated call keeps the
+            # unarmed exec byte-identical, the P0c inert law)
+            inst = getattr(lmcache, "device_ops", None)
+            if inst is not None:
+                fn = inst.__dict__.get("multi_layer_kv_transfer")
+                if (fn is not None and fn is not _fm_wrap
+                        and getattr(fn, "_arc_fm_wrap_mark", False)):
+                    inst.multi_layer_kv_transfer = _fm_wrap
+                    n += 1
+        except Exception as e:  # noqa: BLE001
+            print(f"[r431side] RESEAT-FAIL inst {e!r}", flush=True)
+        try:
+            to = sys.modules.get("lmcache.v1.platform.torch_ops")
+            if to is not None:
+                fn = getattr(to, "multi_layer_kv_transfer", None)
+                if (fn is not None and fn is not _fm_wrap
+                        and getattr(fn, "_arc_fm_wrap_mark", False)):
+                    to.multi_layer_kv_transfer = _fm_wrap
+                    n += 1
+        except Exception as e:  # noqa: BLE001
+            print(f"[r431side] RESEAT-FAIL mod {e!r}", flush=True)
+        if n:
+            print(f"[r431seat] reseat n={n} pid={_KV_PID}", flush=True)
+
     _fm_freeze = _r431_fm_freeze
     _fm_reg_announce = _r431_fm_reg_announce
     _arc_publish_pool_views = _r431_publish_views
     _fm_wrap = _r431_fm_wrap
     _r431_fm_wrap._arc_fm_wrap_mark = True
+    _r431_reseat()
     _mx_bootline(f"[r431g] six-group extension armed pid={_KV_PID}")
 '''
 

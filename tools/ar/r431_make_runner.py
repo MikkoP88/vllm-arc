@@ -278,6 +278,12 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     ('R431_SIDE_C=$(gcount "\\[r431side\\] coerced")', 1),
     ('R431_SIDE_TOT=$(gcount "\\[r431side\\]")', 1),
     ("[r431side]", 5),
+    # the launch-5 WRAP-SEAT fix rows (the seat re-bind + its proof line)
+    ("[r431seat]", 3),
+    ("the WRAP never reached the live call seat", 2),
+    ("[r431seat] reseat n=", 0),  # the [r431seat] PRINTED form lives in the
+    # overlay block, never the runner -- pinned ABSENT here, PRESENT in
+    # the overlay's own bytes (the two-pass law, one pin per corpus)
     ("the shared-pool registry collision repaired at the transfer wrap seat", 1),
     ("THE CALLER-COHERENT REGISTRY (the launch-4 LOAD-PATH root cause", 1),
     # ---- the banner + the launch ----

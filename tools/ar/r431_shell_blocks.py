@@ -142,7 +142,22 @@ this module authors:
                     [fmreg] announce and the primary-view census laws
                     hold byte-exact. One [r431side] coerced line per
                     geometry: the fix's own live proof, counted by the
-                    R431_C_SIDE gate.
+                    R431_C_SIDE gate. THE SEAT LAW (the launch-5
+                    conviction, told here because the wrap is the
+                    seat's own vehicle): the base overlay's exec-time
+                    probe install binds the BASE _fm_wrap OBJECT onto
+                    the DeviceOps INSTANCE dict BEFORE this tail
+                    block execs -- the module-global rebind alone
+                    never reaches the connector's call -- so
+                    _r431_reseat (called at arm time, right after the
+                    rebinds) re-binds every live seat to the r431
+                    wrap BY IDENTITY, never the _arc_fm_wrap_mark
+                    (the base wrap carries it too); one [r431seat]
+                    reseat line per process, a RESEAT-FAIL an
+                    unclassed [r431side] form the gate reds on; the
+                    deferred seats (the pending _install hook, a late
+                    ensure_native) self-heal through the module
+                    global read at their own fire time.
   GEMMA_NAT     the gemma serve face, byte-derived from the r288 bank's
                own leg_env.txt (the certified m8g champion chain) with
                exactly TWO deltas: ARC_LMC=0 -> ARC_LMC=1 (the LMC
@@ -433,7 +448,11 @@ SIXENG_CENSUS = (
     '# and the r418 registry keys by data_ptr ALONE, a last-writer-wins table\n'
     '# across competing geometries; the r431 wrap-scope re-publish holds the\n'
     '# CALLING engine\'s own views at its own ptrs for the whole call. The\n'
-    '# [r431side] line is the fix\'s own once-per-geometry live proof)\n'
+    '# [r431side] line is the fix\'s own once-per-geometry live proof; the\n'
+    '# [r431seat] line is the WRAP-SEAT re-bind\'s own proof -- the launch-5\n'
+    '# seat law: the base overlay\'s exec-time install binds the BASE wrap\n'
+    '# onto the instance seat BEFORE the r431 tail execs, so the rebind\n'
+    '# alone never reached the connector\'s call)\n'
     'R431_SIDE_C=$(gcount "\\[r431side\\] coerced")\n'
     'R431_SIDE_TOT=$(gcount "\\[r431side\\]")\n'
     'if [ "${R431_SIDE_C:-0}" -ge 1 ] && [ "${R431_SIDE_TOT:-0}" = "${R431_SIDE_C:-0}" ]; then\n'
@@ -444,8 +463,10 @@ SIXENG_CENSUS = (
     '-- CHURNLOAD / CHUNKLOAD / EXTHR / TAG_OPS / TAG_CAPS / RTMISS / FM3 -- red on ONE defect])"\n'
     'else\n'
     '  echo "R431_C_SIDE: FAIL (coerced=${R431_SIDE_C:-0} total=${R431_SIDE_TOT:-0} -- the re-publish never fired '
-    '[the side table empty: a publish never reached the r431 wrapper -- read the [fmwrap] + [fmreg] seats] or an '
-    'unclassed [r431side] form printed [read the [r431side] lines in the engine log])"\n'
+    '[the side table empty: a publish never reached the r431 wrapper -- read the [fmwrap] + [fmreg] seats] or the '
+    'WRAP never reached the live call seat [the launch-5 seat law: the base overlay\'s own exec-time install binds '
+    'the BASE wrap onto the instance seat -- read the [r431seat] lines; their absence means the deferred path '
+    'failed too] or an unclassed [r431side] form printed [read the [r431side] lines in the engine log])"\n'
     '  GATE_FAIL=$((GATE_FAIL+1))\n'
     'fi\n'
 )
@@ -979,15 +1000,26 @@ LMCFORCE_NEEDLE_GEMMA = "NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp8"
 # unchanged as the prefix). The LIVE cell-C bind (ARC_PD_LMCDIAG_DET)
 # and the r420/r424 proofs' --overlay operand; the tagproof keeps the
 # r429 operand [its P0c asserts the r429 overlay bytes], the mxproof
-# the r427 vehicle. THE PIN MOVED this round (the launch-4 LOAD-PATH fix:
-# 52400214 -> 2a3d156d, the CALLER-COHERENT REGISTRY seats added to the
-# block -- the side table saved at every publish + the wrap-scope
+# the r427 vehicle. THE PIN MOVED this round (the launch-5 WRAP-SEAT fix:
+# 2a3d156d -> 9eeaa3d4, the SEAT RE-BIND added to the block -- the base
+# overlay's own exec-time probe install binds the BASE _fm_wrap OBJECT
+# onto the DeviceOps INSTANCE dict BEFORE the r431 tail execs, so the
+# module-global rebind alone never reached the live call seat (the
+# launch-5 live proof: the [fmreg]/[fmcap1] rebinds worked -- each
+# rides a call-time global -- the side table populated, yet [r431side]
+# never fired and the refusals continued); _r431_reseat re-binds every
+# live seat to the r431 wrap BY IDENTITY, never the _arc_fm_wrap_mark
+# (the base wrap carries it too -- the base's own 'already' return is
+# the trap), one [r431seat] line per process, RESEAT-FAIL an unclassed
+# [r431side] form the census gate reds on -- the two-pass law: emit
+# first, pin the measured bytes, never a retype; the previous move's
+# record stands: 52400214 -> 2a3d156d, the CALLER-COHERENT REGISTRY
+# seats -- the side table saved at every publish + the wrap-scope
 # re-publish before every transfer, the shared-pool registry collision
-# repaired -- the two-pass law: emit first, pin the measured bytes,
-# never a retype; the previous move's record stands: d0e76be9 ->
-# 52400214, the announce docstring re-told to the publish-seat truth) ----
+# repaired -- and before it: d0e76be9 -> 52400214, the announce
+# docstring re-told to the publish-seat truth) ----
 GEMMA_DET_RIG = "/root/build/r431/r431_gemma_probe_det.py"
-GEMMA_DET_MD5 = "2a3d156dae1f2a35ee6d0969d040d8bf"
+GEMMA_DET_MD5 = "9eeaa3d4f2cfdba4619c255fe0676625"
 
 # ---- THE r421 SLOT-PLAN GATES, THE GEMMA RE-TELL. The D19 law applied
 # forward: the r430 needles pinned the qwen4 hybrid lane's OWN geometry
