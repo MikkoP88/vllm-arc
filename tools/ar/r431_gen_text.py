@@ -73,11 +73,17 @@ HEAD_A = """# r431_gemma_lmc_p74t.sh -- THE r431 GEMMA LMC LEG ON p74t (the r396
 #   engines, two geoms, the page-equality cross-check, layers sum 60)
 #   + THE F2G PER-HS PROBE (the image's own mx_layout deriving both
 #   slot widths live in-container) + THE PER-POOL BOOT-INV CENSUS (the
-#   r431 overlay's per-pool [fmreg] announce: one page per pool -- the
-#   once-per-process law would read only group 1; both TP ranks, every
-#   pool, strides[1] == the pool's own slot width) + THE FMCAP1
+#   r431 overlay's per-pool, GROWTH-GUARDED [fmreg] announce: the
+#   registry grows LAZILY one group per freeze seat -- a once-per-process
+#   guard would read only group 1; one burst per group, the census reads
+#   the LAST burst [bursts == the engine count, its page count == the
+#   layer sum]; both TP ranks, every pool, strides[1] == the multi-head
+#   ROW kvh x slot_bytes == 2 x strides[2]) + THE FMCAP1
 #   store-event record (the zero-row census: every store event carries
-#   zero null rows -- the gemma fold's own discriminator) + THE FM
+#   zero null rows -- the gemma fold's own discriminator; the skip
+#   population named BY CLASS: empty= the benign no-op store event,
+#   odd=/rw_nonpos the red classes, only the empty class ever passes) +
+#   THE FM
 #   PER-LINE EQUALITY CENSUS (heredoc python: every clean line's
 #   layers == views == reg == slice == frozen == its own nl, eqbad
 #   counted, the corpus cross-check vs the gcount TOTs) + the
@@ -273,16 +279,23 @@ NEXT_RED_DECOMP_NEW = (
     " cross-check broke [64x8x528 == 128x2x1056 == 270336 B, two distinct"
     " (kvh,hs) geoms, layers sum 60]; the image's own mx_layout diverged"
     " from the announce's own head sizes [read $D/f2_record.txt]]; the"
-    " R431_C_BOOTINV FAIL = the per-pool row law broke at the"
-    " post-first-store seat [a pool page's strides[1] != the pool's own"
-    " slot width [TWO widths live: 528 + 1056], a TP rank absent or"
-    " duplicated at a pool [the census's own rank terms name who], or a"
-    " pool's announce never fired -- no store reached that pool [read the"
-    " R431_A_CHURNSTORE line]; read $D/fmreg_shapes.txt + the [fmreg] lines"
+    " R431_C_BOOTINV FAIL = the growth-law census broke at the"
+    " post-first-store seat [a page row that is not the 2x-inner K/V-halves"
+    " form or not its group's own MULTI-HEAD ROW kvh x slot_bytes [4224 ="
+    " 8x528 sliding, 2112 = 2x1056 full -- never the bare per-head slot], a"
+    " rank whose burst count != the engine count [a group's lazy"
+    " registration missing or fragmented -- the registry grows ONE GROUP"
+    " per freeze seat, the launch-3 conviction], a LAST-burst page count !="
+    " the engine's own announced layer sum, or a geometry missing [both"
+    " (kvh,hs) pairs must live; the R431_A_CHURNSTORE line names the store"
+    " side]; read $D/fmreg_shapes.txt + $D/sixeng.txt + the [fmreg] lines"
     " in the engine log]; the R431_C_FMCAP1 FAIL = a store event carried a"
-    " null row [the zero-row census over the per-group store-event records"
-    " -- a PAD ROW leaked into a store; read the [fmcap1] lines in the"
-    " engine log]; the R431_C_R421WALK / R431_C_R421HOOK /"
+    " null row [the zero-row census -- a PAD ROW leaked into a store], a"
+    " TRUE odd-rows gather [odd>0: non-tiling bytes at the pool's own row"
+    " width -- read its bytes=/mod= record; the empty= skip class is the"
+    " benign no-op store event, counted + named, NEVER a red], or a capture"
+    " failure; read the [fmcap1] lines in the engine log]; the"
+    " R431_C_R421WALK / R431_C_R421HOOK /"
     " R431_C_R421QUIET FAILs = the walk's dense-gemma laws [the walk once,"
     " source=handoff, in the EngineCore; fa_gidx=0 IS the correct dense"
     " form; idx_layers=0; the hybrid/idx siblings ZERO -- a nonzero reading"

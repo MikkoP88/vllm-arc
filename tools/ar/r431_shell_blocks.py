@@ -24,17 +24,28 @@ this module authors:
                [r420/r424/r428, exact-slice assertions authored against
                the r427/r429 vehicle] stay green over the extended
                overlay byte-unchanged):
-                 1. _fm_reg_announce -> the PER-POOL form. The r430 law
-                    announced ONCE PER PROCESS (the first registry
-                    pool) -- correct for the single-geometry lanes, but
-                    the r396 assembly publishes SIX pools (one per
-                    attention group) into the ONE registry, so the
-                    once-per-process law would read only the first
-                    group's geometry. The per-pool form prints one
-                    [fmreg] g=i/n line per pool -- the six-engine
+                 1. _fm_reg_announce -> the PER-POOL, GROWTH-GUARDED
+                    form. The r430 law announced ONCE PER PROCESS (the
+                    first registry pool) -- correct for the
+                    single-geometry lanes, but the r396 assembly
+                    publishes SIX pools (one per attention group) into
+                    the ONE registry, and the registry grows LAZILY
+                    (each group's pages register at that group's own
+                    freeze seat), so a once-per-process guard reads
+                    only the FIRST group's pages -- the launch-3
+                    conviction: the first burst read reg_n=10 over six
+                    pools, the census's reg_n=60 red the INSTRUMENT's
+                    defect, not the engine's. The growth guard
+                    announces only when the registry GREW since the
+                    last announce: one burst per group's registration,
+                    the LAST burst carrying the full registry (the
+                    census reads the LAST burst; bursts == the engine
+                    count, the growth law). The per-pool form prints
+                    one [fmreg] g=i/n line per pool -- the six-engine
                     BOOT-INV triad's own record (each line carries its
                     pool's OWN shape/strides/pitch0_ratio; the from-ptr
-                    probe rides the g=1 line, the original law).
+                    probe rides the FIRST burst's g=1 line, the original
+                    first-pool law under its own once-guard).
                  2. _fm_freeze -> the CAP-1 wrapper. The plan's
                     localization design for THE GEMMA FOLD: the
                     heterogeneous-align pads per-group block sizes until
@@ -51,10 +62,22 @@ this module authors:
                     banked kvtag census counts by the exact tag, so
                     this attention-side record is a DISTINCT tag):
                     nl, rw (the row width = 2 x
-                    the bundle's size(3) -- 528 B per sliding-group
-                    token, 1056 B per full-group token at mxfp8), n
+                    the bundle's size(3) -- the LIVE launch-3 record:
+                    4224 B per sliding-group token [8 heads x 528],
+                    2112 B per full-group token [2 heads x 1056] at
+                    mxfp8 -- the multi-head ROW, the r248 triad law,
+                    never the bare per-head slot the pre-leg paper
+                    form guessed), n
                     (rows per layer), sha (the snapshot digest), zero
-                    rows. Read AFTER the original freeze returns, over
+                    rows. A SKIP names its CLASS (the launch-3
+                    conviction: the bare odd_rows label could not name
+                    which defect class a skip was): empty=1 (the freeze
+                    returned no non-empty block -- a no-op store event
+                    for this pool, no rows, no pad risk), bytes=+mod=
+                    (a TRUE odd-rows gather -- non-tiling bytes at the
+                    pool's own row width, the defect candidate to
+                    read), rw_nonpos (a degenerate width, never
+                    expected). Read AFTER the original freeze returns, over
                     CPU-side bytes only -- capture only, the worst case
                     a *-FAIL line, never a raised engine (the r429
                     block's own law). The nan term is deliberately
@@ -354,45 +377,79 @@ SIXENG_CENSUS = (
 # r430 mxfp8 line, byte-anchored): the fmreg registry holds ONE PAGE PER
 # ATTENTION LAYER -- reg_n=11 on the qwen4 lanes (the 11 full-attention
 # layers), SIXTY on gemma (60 layers across the six per-group pools) --
-# and the r431 overlay's announce prints EVERY page's own geometry in
-# ONE burst per rank. The census laws:
+# and the r431 overlay's GROWTH-GUARDED announce prints one burst per
+# group's registration (the registry grows lazily: each group's pages
+# register at that group's own freeze seat -- the launch-3 conviction:
+# a once-per-process guard snapshots only group 1's ten pages; the
+# growth guard's LAST burst carries the full registry, and the census
+# reads the LAST burst). The census laws:
 #   (1) the STRUCTURAL K/V-halves form strides[1] == 2 x strides[2]
 #       (held on EVERY banked lane form -- the r430 mxfp8 announce
-#       (7096320, 528, 264, 1), the r429 fp8 (6893568, 512, 256, 1));
-#   (2) the DERIVED per-head-slot law: every strides[1] == the
-#       slot_bytes of its OWN group's head size (the banked law: every
-#       [fmreg] strides[1] == the QSA record's slot_bytes; the set
-#       derives live from the F2G record at the announced head sizes --
-#       NEVER a pinned geometry, the D19 law);
-#   (3) the PAGE-COUNT cross-check: the burst's reg_n == the engine's
-#       own announced layer sum (the adapter's announce and the
-#       overlay's registry read are TWO instruments -- one number);
+#       (7096320, 528, 264, 1), the r429 fp8 (6893568, 512, 256, 1);
+#       the LIVE gemma pages: (270336, 4224, 2112, 1) sliding /
+#       (270336, 2112, 1056, 1) full -- the law holds at BOTH geoms);
+#   (2) the DERIVED ROW law (the launch-3 conviction, the r248 triad
+#       law at the census): the registered page is the MULTI-HEAD view
+#       -- every strides[1] == kvh x the slot_bytes of its OWN group's
+#       head size (the LIVE rows: 8x528=4224 sliding, 2x1056=2112 full
+#       -- the view ROW == the metadata row, NEVER the bare per-head
+#       slot the pre-leg authoring guessed; the set derives live from
+#       the F2G record x the announced engine geoms -- NEVER a pinned
+#       geometry, the D19 law);
+#   (3) the PAGE-COUNT cross-check: the LAST burst's reg_n == the
+#       engine's own announced layer sum (the adapter's announce and
+#       the overlay's registry read are TWO instruments -- one number);
 #   (4) the TWO-GEOMETRIES law: the distinct observed rows == the
-#       distinct announced head sizes (the 10 hd-512 pages MUST
+#       distinct announced (kvh x slot) rows (the 10 hd-512 pages MUST
 #       announce too);
-#   (5) exactly ONE burst per rank (the said-guard), Worker_TP-prefixed
-#       engine processes only (the scheduler-role announce is a known
-#       extra, skipped).
+#   (5) THE GROWTH LAW: bursts == the engine count (one burst per
+#       group's lazy registration, the overlay's growth guard; the
+#       launch-3 once-guard read one -- the census reads the LAST),
+#       Worker_TP-prefixed engine processes only (the scheduler-role
+#       announce is a known extra, skipped).
 # THE [fmcap1] CENSUS gates the GEMMA FOLD itself: pad rows are
 # zero-filled, so a store carrying them is named at the store seat
-# (zero_rows > 0 = the pad-fold defect CAUGHT; every line must also be
-# non-vacuous n > 0 and unskipped; the exact multiset gate is the leg-2
-# upgrade over the banked first-leg census).
+# (zero_rows > 0 = the pad-fold defect CAUGHT; every good line must
+# also be non-vacuous n > 0; the SKIP lines name their class -- the
+# TRUE odd-rows class [bytes=+mod=, non-tiling gather bytes at the
+# pool's own row width] stays a red, the empty=1 no-op store class
+# counted + named, never a red [the launch-3 evidence: 58 skips all
+# at the full group's rw=2112 while the SAME pool carried 16 clean
+# n=1024 records -- and the record could not name which class it
+# was, the instrument defect fixed in the overlay this round]; the
+# GATE reds on BAD = skip - empty [the odd-rows class + rw_nonpos +
+# ANY unclassed form -- a bare-form skip of the old overlay reds too,
+# the census never partially blind over the skip population] and
+# requires NGOOD >= 1 [TOT - skip - fail, the existence-only green
+# gate law]; the exact multiset gate is the leg-2 upgrade over the
+# banked first-leg census).
 BOOTINV_PERPOOL = (
     '  # THE PER-LAYER-PAGE BOOT-INV CENSUS (the r431 overlay\'s per-page\n'
-    '  # [fmreg] announce: the registry holds ONE PAGE PER ATTENTION LAYER\n'
-    '  # -- reg_n=11 on the banked qwen4 lanes (the 11 full-attention\n'
-    '  # layers), SIXTY on gemma (60 layers across the six pools) -- and the\n'
-    '  # announce prints every page\'s own geometry in ONE burst per rank.\n'
-    '  # The r248 triage law re-told for the six-pool assembly: every\n'
-    '  # page\'s row must carry the structural K/V-halves form + be its\n'
-    '  # group\'s OWN derived per-head slot -- NEVER a pinned geometry, the\n'
-    '  # D19 law; the page count must equal the engine\'s own announced layer\n'
-    '  # sum [two instruments, one number]; both geometries must appear)\n'
+    '  # GROWTH-GUARDED [fmreg] announce: the registry holds ONE PAGE PER\n'
+    '  # ATTENTION LAYER -- reg_n=11 on the banked qwen4 lanes (the 11\n'
+    '  # full-attention layers), SIXTY on gemma (60 layers across the six\n'
+    '  # pools) -- and grows LAZILY, one group\'s pages per group\'s own\n'
+    '  # freeze seat, so the announce bursts once per registration and\n'
+    '  # the LAST burst prints every page\'s own geometry (the census\n'
+    '  # reads the LAST burst; the launch-3 once-guard read only group\n'
+    '  # 1\'s ten pages -- the conviction this round fixes). The r248\n'
+    '  # triage law re-told for the six-pool assembly: every page\'s row\n'
+    '  # must carry the structural K/V-halves form + be its group\'s OWN\n'
+    '  # derived MULTI-HEAD row (kvh x the per-head slot: 8x528=4224\n'
+    '  # sliding, 2x1056=2112 full -- the view ROW == the metadata row,\n'
+    '  # never the bare per-head slot) -- NEVER a pinned geometry, the\n'
+    '  # D19 law; the LAST burst\'s page count must equal the engine\'s\n'
+    '  # own announced layer sum [two instruments, one number]; bursts\n'
+    '  # must equal the engine count [the growth law]; both geometries\n'
+    '  # must appear)\n'
     '  docker exec $CNAME sh -c "grep -E \'\\[fmreg\\] g=[0-9]+/[0-9]+ reg_n=\' /root/serve_full.log" '
     '> "$D/fmreg_shapes.txt" 2>/dev/null || true\n'
     '  FMCAP1_TOT=$(gcount "\\[fmcap1\\] ")\n'
     '  FMCAP1_SKIP=$(gcount "\\[fmcap1\\] SKIP ")\n'
+    '  FMCAP1_EMPTY=$(gcount "\\[fmcap1\\] SKIP .*empty=1")\n'
+    '  FMCAP1_ODD=$(gcount "\\[fmcap1\\] SKIP .*bytes=")\n'
+    '  FMCAP1_BAD=$(( ${FMCAP1_SKIP:-0} - ${FMCAP1_EMPTY:-0} ))\n'
+    '  FMCAP1_NGOOD=$(( ${FMCAP1_TOT:-0} - ${FMCAP1_SKIP:-0} - ${FMCAP1_FAIL:-0} ))\n'
     '  FMCAP1_ZR=$(gcount "\\[fmcap1\\] .*zero_rows=[1-9][0-9]*")\n'
     '  FMCAP1_VAC=$(gcount "\\[fmcap1\\] nl=[0-9]* rw=[0-9]* n=0 ")\n'
     '  FMCAP1_FAIL=$(gcount "\\[fmcap1\\] CAP-FAIL")\n'
@@ -429,7 +486,13 @@ BOOTINV_PERPOOL = (
     'eng = eng_by_rank.get("0") or (sorted(eng_by_rank.values())[0]\n'
     '                               if eng_by_rank else [])\n'
     'exp_layers = sum(e[2] for e in eng)\n'
-    'exp_rw = {slot[e[1]] for e in eng if e[1] in slot}\n'
+    '# THE ROW LAW (the launch-3 conviction, the r248 triad law at the\n'
+    '# census): the registered page is the MULTI-HEAD view -- strides[1]\n'
+    '# is the VIEW ROW == kvh x the per-head slot (4224 = 8x528 sliding /\n'
+    '# 2112 = 2x1056 full -- LIVE), NOT the bare per-head slot the\n'
+    '# pre-leg authoring guessed; derived live from the F2G record x\n'
+    '# the announced engine geoms, never a pinned number (the D19 law)\n'
+    'exp_rw = {e[0] * slot[e[1]] for e in eng if e[1] in slot}\n'
     'ranks = {}\n'
     'for ln in fm.splitlines():\n'
     '    m = re.search(r"\\(Worker_TP(\\d+) pid=", ln)\n'
@@ -439,46 +502,52 @@ BOOTINV_PERPOOL = (
     '    g = re.search(r"\\[fmreg\\] g=(\\d+)/(\\d+) reg_n=(\\d+)", ln)\n'
     '    if not g:\n'
     '        continue\n'
-    '    d = ranks.setdefault(rk, {"bursts": 0, "reg_n": None, "bad": [], "rws": []})\n'
+    '    d = ranks.setdefault(rk, {"bursts": []})\n'
     '    if g.group(1) == "1":\n'
-    '        d["bursts"] += 1\n'
-    '    d["reg_n"] = int(g.group(3))\n'
+    '        d["bursts"].append({"reg_n": None, "bad": [], "rws": []})\n'
+    '    if not d["bursts"]:\n'
+    '        continue\n'
+    '    b = d["bursts"][-1]\n'
+    '    b["reg_n"] = int(g.group(3))\n'
     '    st = re.search(r"strides=\\(([0-9, ]+)\\)", ln)\n'
     '    if not st:\n'
-    '        d["bad"].append("no-strides")\n'
+    '        b["bad"].append("no-strides")\n'
     '        continue\n'
     '    s = [int(x) for x in st.group(1).split(",")]\n'
     '    if len(s) < 3:\n'
-    '        d["bad"].append("short-strides")\n'
+    '        b["bad"].append("short-strides")\n'
     '        continue\n'
-    '    d["rws"].append(s[1])\n'
+    '    b["rws"].append(s[1])\n'
     '    if s[1] != 2 * s[2]:\n'
-    '        d["bad"].append("rw!=2*inner:%d,%d" % (s[1], s[2]))\n'
+    '        b["bad"].append("rw!=2*inner:%d,%d" % (s[1], s[2]))\n'
     'ok = tot = 0\n'
     'why = []\n'
     'for rk in sorted(ranks):\n'
     '    d = ranks[rk]\n'
     '    tot += 1\n'
-    '    if d["bursts"] != 1:\n'
-    '        why.append("%s:bursts=%d" % (rk, d["bursts"]))\n'
+    '    nb = len(d["bursts"])\n'
+    '    if nb != len(eng):\n'
+    '        why.append("%s:bursts=%d!=eng=%d" % (rk, nb, len(eng)))\n'
     '        continue\n'
-    '    if d["reg_n"] != exp_layers:\n'
-    '        why.append("%s:reg_n=%d!=layers_sum=%d" % (rk, d["reg_n"], exp_layers))\n'
+    '    b = d["bursts"][-1]\n'
+    '    if b["reg_n"] != exp_layers:\n'
+    '        why.append("%s:reg_n=%d!=layers_sum=%d" % (rk, b["reg_n"], exp_layers))\n'
     '        continue\n'
-    '    if d["bad"]:\n'
-    '        why.append("%s:%s" % (rk, ",".join(d["bad"][:2])))\n'
+    '    if b["bad"]:\n'
+    '        why.append("%s:%s" % (rk, ",".join(b["bad"][:2])))\n'
     '        continue\n'
-    '    bad_rw = sorted({v for v in d["rws"] if v not in exp_rw})\n'
+    '    bad_rw = sorted({v for v in b["rws"] if v not in exp_rw})\n'
     '    if bad_rw:\n'
     '        why.append("%s:rw-not-derived:%s" % (rk, bad_rw[:3]))\n'
     '        continue\n'
-    '    if len(set(d["rws"])) != len(exp_rw):\n'
-    '        why.append("%s:distinct-rws=%d!=%d" % (rk, len(set(d["rws"])), len(exp_rw)))\n'
+    '    if len(set(b["rws"])) != len(exp_rw):\n'
+    '        why.append("%s:distinct-rws=%d!=%d" % (rk, len(set(b["rws"])), len(exp_rw)))\n'
     '        continue\n'
     '    ok += 1\n'
     'if ok == tot == 2 and len(ranks) == 2:\n'
+    '    _lb = ranks["0"]["bursts"][-1]["rws"]\n'
     '    print("bootinv_perpool class=EXACT ranks=%d pages=%d rws=%s exp=%s layers_sum=%d" % (\n'
-    '        len(ranks), len(ranks["0"]["rws"]), sorted(set(ranks["0"]["rws"])),\n'
+    '        len(ranks), len(_lb), sorted(set(_lb)),\n'
     '        sorted(exp_rw), exp_layers))\n'
     'else:\n'
     '    print("bootinv_perpool class=DRIFT ranks=%d ok=%d why=%s exp=%s layers_sum=%s" % (\n'
@@ -491,36 +560,52 @@ BOOTINV_PERPOOL = (
     '  if [ "${BOOTPL_CLS:-UNREAD}" = "EXACT" ]; then\n'
     '    echo "R431_C_BOOTINV_OK (the per-page row law held at the post-first-store seat: '
     '[$BOOTPL] -- every registered page\'s strides[1] == 2 x strides[2] [the K/V-halves law, held on '
-    'every banked lane form] and equals the slot_bytes of its OWN group\'s head size [the banked '
-    'per-head-slot law, derived live from the image\'s own mx_layout]; the page count == the engine\'s '
-    'own announced layer sum [two instruments, one number]; both geometries present; one announce burst '
-    'per rank)"\n'
+    'every banked lane form AND both live gemma geoms] and equals the MULTI-HEAD ROW kvh x '
+    'slot_bytes of its OWN group\'s head size [the r248 triad law: view row == metadata row -- '
+    '4224 = 8x528 sliding, 2112 = 2x1056 full; derived live from the image\'s own mx_layout x the '
+    'announced engine geoms]; the LAST burst\'s page count == the engine\'s own announced layer sum '
+    '[two instruments, one number]; bursts == the engine count [the growth law: the registry '
+    'registers lazily, one group per freeze seat -- the launch-3 once-guard conviction fixed]; '
+    'both geometries present)"\n'
     '  else\n'
     '    echo "R431_C_BOOTINV: FAIL ([$BOOTPL] -- read $D/fmreg_shapes.txt + $D/sixeng.txt + '
-    '$D/f2_record.txt; a page row that is not the 2x-inner form, is not its group\'s derived slot, a rank '
-    'missing or duplicating its burst, a page-count != layer-sum divergence, or a missing geometry = the '
-    'per-page row divergence, the seat this census exists to name)"\n'
+    '$D/f2_record.txt; a page row that is not the 2x-inner form, is not its group\'s derived '
+    'multi-head row, a rank whose burst count != the engine count [a group\'s lazy registration '
+    'missing or fragmented], a LAST-burst page-count != layer-sum divergence, or a missing '
+    'geometry = the per-page row divergence, the seat this census exists to name)"\n'
     '    GATE_FAIL=$((GATE_FAIL+1))\n'
     '  fi\n'
-    '  echo "fmcap1_census tot=$FMCAP1_TOT skip=$FMCAP1_SKIP zero_rows_hit=$FMCAP1_ZR '
+    '  echo "fmcap1_census tot=$FMCAP1_TOT skip=$FMCAP1_SKIP empty=$FMCAP1_EMPTY '
+    'odd=$FMCAP1_ODD bad=$FMCAP1_BAD ngood=$FMCAP1_NGOOD zero_rows_hit=$FMCAP1_ZR '
     'vacuous=$FMCAP1_VAC fail=$FMCAP1_FAIL" | tee -a "$D/markers.txt" >/dev/null\n'
-    '  if [ "${FMCAP1_TOT:-0}" -ge 1 ] && [ "${FMCAP1_SKIP:-1}" = "0" ] && [ "${FMCAP1_ZR:-1}" = "0" ] '
-    '&& [ "${FMCAP1_VAC:-1}" = "0" ] && [ "${FMCAP1_FAIL:-1}" = "0" ]; then\n'
-    '    echo "R431_C_FMCAP1_OK (the GEMMA FOLD gate: x$FMCAP1_TOT per-group store-event records, every '
-    'one zero_rows=0 [NO PAD ROW leaked into a store -- the heterogeneous-align fold\'s own '
-    'discriminator; pad rows are zero-filled, a store that gathered an unwritten slot is caught HERE at '
-    'the store seat], every one non-vacuous n>0, zero skip/capture failures)"\n'
+    '  if [ "${FMCAP1_TOT:-0}" -ge 1 ] && [ "${FMCAP1_NGOOD:-0}" -ge 1 ] && [ "${FMCAP1_BAD:-1}" = "0" ] '
+    '&& [ "${FMCAP1_ZR:-1}" = "0" ] && [ "${FMCAP1_VAC:-1}" = "0" ] && [ "${FMCAP1_FAIL:-1}" = "0" ]; then\n'
+    '    echo "R431_C_FMCAP1_OK (the GEMMA FOLD gate: x$FMCAP1_TOT per-group store-event records '
+    '(x$FMCAP1_NGOOD good), every good one zero_rows=0 [NO PAD ROW leaked into a store -- the '
+    'heterogeneous-align fold\'s own discriminator; pad rows are zero-filled, a store that gathered an '
+    'unwritten slot is caught HERE at the store seat], every good one non-vacuous n>0, zero capture '
+    'failures; the skip population named BY CLASS [the launch-3 conviction: the bare odd_rows label '
+    'could not name WHICH class a skip was -- the live record: 58 skips all rw=2112 over the same '
+    'full-attention pool that stored cleanly 16 times]: empty=$FMCAP1_EMPTY no-op store events [the '
+    'freeze returned no non-empty block -- benign, counted, NEVER a red], bad=$FMCAP1_BAD the red '
+    'class count [odd_rows gathers + rw_nonpos + any unclassed form -- pinned 0: every skip must be '
+    'the named empty class])"\n'
     '  else\n'
-    '    echo "R431_C_FMCAP1: FAIL (tot=$FMCAP1_TOT skip=$FMCAP1_SKIP zero_rows_hit=$FMCAP1_ZR '
+    '    echo "R431_C_FMCAP1: FAIL (tot=$FMCAP1_TOT skip=$FMCAP1_SKIP empty=$FMCAP1_EMPTY '
+    'odd=$FMCAP1_ODD bad=$FMCAP1_BAD ngood=$FMCAP1_NGOOD zero_rows_hit=$FMCAP1_ZR '
     'vacuous=$FMCAP1_VAC fail=$FMCAP1_FAIL -- a store event carried ZERO rows [the align\'s padding '
-    'leaked into the store -- the fold defect CAUGHT at the store seat], an odd-row skip, or a capture '
-    'failure; read the [fmcap1] lines in the engine log)"\n'
+    'leaked into the store -- the fold defect CAUGHT at the store seat], a skip outside the named '
+    'empty class [odd=$FMCAP1_ODD true odd-rows gathers, rw_nonpos, or an unclassed form -- read its '
+    'bytes=/mod= record], zero good records [ngood=0: every store event skipped -- the '
+    'existence-only green gate law], a vacuous record, or a capture failure; read the [fmcap1] lines '
+    'in the engine log)"\n'
     '    GATE_FAIL=$((GATE_FAIL+1))\n'
     '  fi\n'
     '  BOOTPL_CLS=$(printf \'%s\\n\' "$BOOTPL" | sed -n \'s/^bootinv_perpool class=\\([A-Z]*\\).*/\\1/p\' | head -1)\n'
     '  BOOTPL_PAGES=$(printf \'%s\\n\' "$BOOTPL" | sed -n \'s/.*pages=\\([0-9]*\\).*/\\1/p\' | head -1)\n'
     '  echo "bootinv_census perpool_cls=${BOOTPL_CLS:-UNREAD} pages=${BOOTPL_PAGES:-NA}'
-    ' fmcap1_tot=$FMCAP1_TOT seat=post-first-store" | tee -a "$D/markers.txt" >/dev/null\n'
+    ' fmcap1_tot=$FMCAP1_TOT fmcap1_skip=$FMCAP1_SKIP fmcap1_empty=$FMCAP1_EMPTY '
+    'fmcap1_bad=$FMCAP1_BAD seat=post-first-store" | tee -a "$D/markers.txt" >/dev/null\n'
 )
 
 # ---- THE GEMMA CHUNK BLOCKS (the structural first-leg form) ----
@@ -774,15 +859,22 @@ LMCFORCE_NEEDLE_GEMMA = "NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp8"
 
 # ---- the r431 gemma extension overlay (the r429 kvtag overlay's own
 # bytes + ONE blank line + the appended r431 block [tools/ar/
-# r431_overlays/r431_gemma_probe_det.py -- the per-pool [fmreg] g=i/n
-# announce + the [fmcap1] per-store-event zero-row record]; INERT unless
+# r431_overlays/r431_gemma_probe_det.py -- the per-pool GROWTH-GUARDED
+# [fmreg] g=i/n announce (one burst per group's lazy registration, the
+# launch-3 fix: a once-per-process guard read only group 1's ten pages)
+# + the [fmcap1] per-store-event zero-row record with the CLASS-NAMING
+# SKIP form (empty=1 the benign no-op store / bytes=+mod= the true
+# odd-rows gather / rw_nonpos -- the launch-3 fix: the bare odd_rows
+# label could not name which class a skip was)]; INERT unless
 # VLLM_ARC_R431_GEMMA=1: the direct-prefix law holds, the r429 bytes
 # unchanged as the prefix). The LIVE cell-C bind (ARC_PD_LMCDIAG_DET)
 # and the r420/r424 proofs' --overlay operand; the tagproof keeps the
 # r429 operand [its P0c asserts the r429 overlay bytes], the mxproof
-# the r427 vehicle ----
+# the r427 vehicle. THE PIN MOVED this round (the launch-3 instrument
+# fix: a3c5f459 -> d0e76be9, the two-pass law -- emit first, pin the
+# measured bytes, never a retype) ----
 GEMMA_DET_RIG = "/root/build/r431/r431_gemma_probe_det.py"
-GEMMA_DET_MD5 = "a3c5f45916a5868157d2a67c842742ca"
+GEMMA_DET_MD5 = "d0e76be917a1ac53e2b013c882a7a63e"
 
 # ---- THE r421 SLOT-PLAN GATES, THE GEMMA RE-TELL. The D19 law applied
 # forward: the r430 needles pinned the qwen4 hybrid lane's OWN geometry

@@ -43,30 +43,39 @@ if _R431_ARM:
     # .numpy() is a tensor method there -- the arm-gated import keeps the
     # unarmed exec byte-identical, the P0c inert law)
     _R431_FREEZE_UNDER = _fm_freeze
-    _R431_SAID = False
+    _R431_LASTN = -1
+    _R431_TFP_SAID = False
 
     def _r431_fm_reg_announce(layer_shape, dtype, device):
-        """Per-POOL (was per-process): every registered pool announces
-        its own geometry once. The r396 assembly publishes SIX pools
-        (one per attention group) into the one registry; the
-        once-per-process law would read only the first group. Every
-        line keeps the original [fmreg] terms (shape= strides=
+        """Per-POOL, GROWTH-GUARDED (the launch-3 conviction, the
+        r431 fix round): the registry grows LAZILY -- each group's pages
+        register at that group's own freeze seat, so a once-per-process
+        guard snapshots only the FIRST group's pages (the launch-3
+        first burst read reg_n=10 over six pools; the census's
+        reg_n=60 red was the INSTRUMENT, not the engine). The guard is
+        GROWTH: announce only when the registry grew since the last
+        announce -- one burst per group's registration, and the LAST
+        burst carries the full registry (the census reads the LAST
+        burst; its burst count == the engine count, the growth law).
+        Every line keeps the original [fmreg] terms (shape= strides=
         pitch0_ratio=) so every form-tolerant reader of the old form
         passes; the g=i/n term rides ahead. The from-ptr probe rides
-        the g=1 line (the original first-pool law)."""
-        global _R431_SAID
-        if _R431_SAID:
-            return
-        _R431_SAID = True
+        the FIRST burst's g=1 line (the original first-pool law, its
+        own once-guard)."""
+        global _R431_LASTN, _R431_TFP_SAID
         try:
             reg = getattr(lmcache_native, _FM_REG_ATTR, None) or {}
+            total = len(reg)
+            if total == _R431_LASTN:
+                return
+            _R431_LASTN = total
             pools = [(int(k), v) for k, v in reg.items()]
-            total = len(pools)
             for gi, (ptr, page) in enumerate(pools):
                 shp = tuple(page.shape)
                 pitch = shp[1] * 2 * shp[3]
                 extra = ""
-                if gi == 0:
+                if gi == 0 and not _R431_TFP_SAID:
+                    _R431_TFP_SAID = True
                     tfp = None
                     if _FM_TFP is not None:
                         try:
@@ -119,8 +128,27 @@ if _R431_ARM:
                     print(f"[fmcap1] nl={len(frozen)} rw={rw} n={n} "
                           f"sha={h} zero_rows={zr}", flush=True)
                 else:
-                    print(f"[fmcap1] SKIP nl={len(frozen)} "
-                          f"rw={rw} odd_rows", flush=True)
+                    # THE CLASS-NAMING RECORD (the launch-3 conviction:
+                    # the bare odd_rows label could not name WHICH
+                    # defect class a skip was -- the instrument defect
+                    # fixed here). Three classes, each its own form:
+                    # empty=1 (the freeze returned no non-empty block --
+                    # a no-op store event for this pool, no rows, no
+                    # pad risk); bytes=+mod= (a TRUE odd-rows gather --
+                    # non-tiling bytes at the pool's own row width, the
+                    # defect candidate to read); rw_nonpos (a degenerate
+                    # width, never expected)
+                    if not good:
+                        print(f"[fmcap1] SKIP nl={len(frozen)} "
+                              f"rw={rw} empty=1", flush=True)
+                    elif rw <= 0:
+                        print(f"[fmcap1] SKIP nl={len(frozen)} "
+                              f"rw={rw} rw_nonpos", flush=True)
+                    else:
+                        print(f"[fmcap1] SKIP nl={len(frozen)} "
+                              f"rw={rw} bytes={len(good[0])} "
+                              f"mod={len(good[0]) % rw} odd_rows",
+                              flush=True)
         except Exception as e:  # noqa: BLE001
             print(f"[fmcap1] CAP-FAIL {e!r}", flush=True)
         return frozen

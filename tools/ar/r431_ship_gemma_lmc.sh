@@ -164,8 +164,8 @@ TAGPROOF_MD5=5f51503170439cb8aea0a65d21ea63a9
 ADAPTER=vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
 ADAPTER_MD5=3f16604588d11a3286b13baedf225c1f
 GEMMAOVERLAY=tools/ar/r431_overlays/r431_gemma_probe_det.py
-GEMMAOVERLAY_MD5=a3c5f45916a5868157d2a67c842742ca
-RUNNER_MD5=cdf35601f788f78039881056b9ab9397  # the computed EMITTED runner md5 (never typed)
+GEMMAOVERLAY_MD5=d0e76be917a1ac53e2b013c882a7a63e
+RUNNER_MD5=040fa76800e20a4da3e17b03b61890c9  # the computed EMITTED runner md5 (never typed)
 SERVE_MD5=f7215412cee1576cc0ecf7f37c57b305   # the rig-side r431 build pin
 SERVE_BAK_MD5=24017a9544c43d3b0397e3003bfcdbd3  # the rig-side r429 backup (.r429bak)
 
