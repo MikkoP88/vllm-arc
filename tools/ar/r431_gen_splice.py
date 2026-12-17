@@ -22,8 +22,9 @@ split _init_lmcache_engine's MX branch already builds the metadata for
 a7b3bbf6... -> ADAPTER_MD5_R431 (the re-pin idiom: SCOPED + RESTORED
 over the frozen r429 derivations, never a silent pin swap), every
 carried seat that names the live-bind artifact re-tells "the r429-
-patched adapter" -> "the r431-patched adapter" (6 body seats + the
-HEAD_A vehicle seat + the ship banner), and the wrong paper geometry
+patched adapter" -> "the r431-patched adapter" (5 "the "-form body
+seats + the 1 split-across-lines bare body seat + the HEAD_A vehicle
+seat + the ship banner), and the wrong paper geometry
 re-tells at every seat.
 
 THE ORDER OF EDITS (every seat asserts its anchor count on the live body --
@@ -55,8 +56,11 @@ a drifted anchor kills the emit, never a silent splice):
       R428_MXPROOF_OK x3 survive BY CONSTRUCTION (disjoint from the
       pattern) + the census (R430_==0, R429_==15, R428_==3) + the
       r430_hypotheses -> r431_hypotheses rep_n x2.
-  (4a) THE ADAPTER RE-TELLS (the launch-2 fix round): the six carried
-      "the r429-patched adapter" seats -> "the r431-patched adapter";
+  (4a) THE ADAPTER RE-TELLS (the launch-2 fix round): the five carried
+      "the r429-patched adapter" seats -> "the r431-patched adapter" +
+      the ONE bare continuation seat (the source's MXPROOF comment
+      breaks mid-phrase: "...over the" then "# r429-patched adapter's
+      two connector" -- the plain replace never sees it, its own _rep1);
       the staging label + the staging prose; the ADAPTER_PATCH_MD5 pin
       moves to the r431 bytes (CONST_RE-asserted post-swap).
   (5) the post-swap seats (R431_-prefixed by construction): the BEGIN
@@ -639,18 +643,30 @@ def derive():
     # the r429 name to the r431 name (the bytes moved: the r429 patch +
     # THE r431 multi-head LBNHC view branch), the staging prose extends,
     # and the ADAPTER_PATCH_MD5 pin moves to the r431 bytes. The carried
-    # source holds the phrase at SIX body seats (the source's own seventh
-    # seat rides its head comment, which dies with the r430 head at the
-    # body slice); HEAD_A's authored vehicle seat (gt31) carries the
-    # seventh occurrence into the final runner.
+    # body holds the "the "-prefixed phrase at FIVE seats; the SIXTH body
+    # seat is the SPLIT-ACROSS-LINES form (the source's MXPROOF comment
+    # breaks mid-phrase: the prior line ends "...over the" and the seat
+    # line reads "# r429-patched adapter's two connector" -- the plain
+    # replace never sees "the r429-patched adapter" there, so the bare
+    # seat gets its own _rep1; the first --measure caught exactly this
+    # class); the source's own seventh seat rides its head comment,
+    # which dies with the r430 head at the body slice; HEAD_A's authored
+    # vehicle seat (gt31) carries the sixth "the "-form occurrence into
+    # the final runner.
     _adap_n = body.count("the r429-patched adapter")
-    if _adap_n != 6:
+    if _adap_n != 5:
         prev._fail("the adapter phrase re-tell",
-                   "the carried body holds the phrase {}x (want 6)".format(_adap_n))
+                   "the carried body holds the phrase {}x (want 5)".format(_adap_n))
     body = body.replace("the r429-patched adapter", "the r431-patched adapter")
     if body.count("the r429-patched adapter") or \
             body.count("the r431-patched adapter") != _adap_n:
         prev._fail("the adapter phrase re-tell", "the swap lost or duplicated a seat")
+    body = _rep1(body, "# r429-patched adapter's two connector",
+                 "# r431-patched adapter's two connector",
+                 "the adapter phrase re-tell (the bare continuation seat)")
+    if body.count("r429-patched adapter"):
+        prev._fail("the adapter phrase re-tell",
+                   "a stale r429-patched adapter form survives the swaps")
     body = _rep1(body,
                  "ADAPTER_PATCH=$R/r429/vllm_v1_adapter.py  # THE r429-PATCHED ADAPTER",
                  "ADAPTER_PATCH=$R/r429/vllm_v1_adapter.py  # THE r431-PATCHED ADAPTER",
@@ -671,7 +687,7 @@ def derive():
                    "post-swap ADAPTER_PATCH_MD5={!r} != the r431 pin (two readers, "
                    "one pin: the ship's check_md5 seat + this row)".format(
                        _adap_consts.get("ADAPTER_PATCH_MD5")))
-    report.append("R431_ADAPTER_RETELL_OK carried_phrase={} pin={}".format(
+    report.append("R431_ADAPTER_RETELL_OK carried_phrase={} bare_seat=1 pin={}".format(
         _adap_n, ADAPTER_MD5_R431))
 
     # ================= (5) the post-swap seats =================

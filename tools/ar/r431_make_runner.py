@@ -165,6 +165,13 @@ RUNNER_DROP = frozenset(set(mr30.RUNNER_DROP) | {
     # the r430's own pins are this leg's BACKUP pin now)
     "SERVE_MD5=24017a9544c43d3b0397e3003bfcdbd3",
     "SERVE_BAK_MD5=c02fa7a2ea0b999eb6c74b3316e53ecc",
+    # THE ADAPTER PIN row retired by name (mr29's composed
+    # "ADAPTER_PATCH_MD5=" + gs.ADAPTER_MD5 census row -- the frozen
+    # r429 pin baked at import, carried mr29 -> mr30 -> here; the
+    # adapter bytes MOVED this round, so the carried expect=1 reads 0
+    # over the new bytes -- restated in the r431 rows below with the
+    # stale pin pinned 0 and the r431 pin measured)
+    "ADAPTER_PATCH_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e",
     # THE BOOT-INV TRIAD region re-told (the per-pool census replaces the
     # fmreg_census reader entirely)
     "fmreg_census",
@@ -242,10 +249,17 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     ("lane=gemma4-31b_${KVD}_528_1056_270336", 2),
     ("lane=gemma4-31b_${KVD}_528_1056_135168", 0),
     # ---- THE ADAPTER RE-TELLS (the launch-2 fix round): every seat that
-    # names the live-bind artifact says r431-patched (the 6 carried body
-    # seats + HEAD_A's authored vehicle seat); the pin row moves to the
-    # r431 bytes; the report line lives in the maker, never the runner ----
-    ("the r431-patched adapter", 7), ("the r429-patched adapter", 0),
+    # names the live-bind artifact says r431-patched (the 5 "the "-form
+    # body seats + the 1 split-across-lines bare body seat [the source's
+    # MXPROOF comment breaks mid-phrase: "...over the" then "# r429-patched
+    # adapter's two connector" -- gs31 swaps it with its own _rep1] +
+    # HEAD_A's authored vehicle seat); the pin row moves to the r431
+    # bytes (the carried mr29 composed row retired by name in
+    # RUNNER_DROP); the report line lives in the maker, never the runner ----
+    ("the r431-patched adapter", 6), ("the r429-patched adapter", 0),
+    ("r431-patched adapter's two connector", 1),
+    ("r429-patched adapter's two connector", 0),
+    ("r431-patched adapter", 7), ("r429-patched adapter", 0),
     ("THE r431-PATCHED ADAPTER", 1), ("THE r429-PATCHED ADAPTER", 0),
     ("ADAPTER_PATCH_MD5=" + gs.ADAPTER_MD5_R431, 1),
     ("ADAPTER_PATCH_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e", 0),

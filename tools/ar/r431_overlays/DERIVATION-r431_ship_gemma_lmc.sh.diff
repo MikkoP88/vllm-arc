@@ -43,7 +43,7 @@
  #   - THE KVTAG LADDER's offline CPU proof (r429_tagproof.py: the same
  #     transient recipe, docker run --rm --network none, NO engine boot,
  #     NO GPU; the adapter funnel extracted verbatim, the identity-
-@@ -72,46 +89,46 @@
+@@ -72,46 +89,47 @@
  #     + the zero-row + THE ARMED-WINDOW arms; it prints ITS OWN
  #     R424_RTPROOF_OK marker, which the runner greps by that name; a
  #     FAIL = REFUSAL, no live leg on an unreadable registry)
@@ -64,7 +64,8 @@
 +#     face: gemma4-31b, the m8g champion lane FIXED at kv=mxfp8 native +
 +#     dtype float16 + ARC_SPEC=0 [MTP structurally absent]; the r396
 +#     per-group assembly's FIRST LIVE TEST [six LMC engines, the page
-+#     equality 16x16x528 == 32x4x1056 == 135168 B]; the per-page BOOT-INV
++#     equality 64x8x528 == 128x2x1056 == 270336 B -- the LIVE per-rank
++#     announce, corrected by the launch-2 conviction]; the per-page BOOT-INV
 +#     census; the MTPVACUITY + dense-walk absent-class gates; the
 +#     stale-container law, FOUR offline proof preflights + the GDM gemma
 +#     overlay gate] -- ONE verdict, the legdir WHOLE)
@@ -117,7 +118,7 @@
  #   responder is not this leg's own live EngineCore] -- ends the leg
  #   BEFORE the verdict line; the leg log's last line is the trap's
  #   W14_RESTORE rc=; fix the chain, re-leg)
-@@ -123,12 +140,13 @@
+@@ -123,12 +141,13 @@
  DST427=/root/build/r427
  DST428=/root/build/r428
  DST429=/root/build/r429
@@ -133,23 +134,25 @@
  OVERLAY_MD5=7efb846eb1563d9e356d0db29e038f2d
  R416_MD5=eb7a54157215e5c90bc9b72cd5237bbe
  PROOF_MD5=c79136a8be650be7059fea1a45be73da
-@@ -144,21 +162,23 @@
+@@ -143,22 +162,24 @@
+ TAGPROOF=tools/ar/r429_tagproof.py
  TAGPROOF_MD5=5f51503170439cb8aea0a65d21ea63a9
  ADAPTER=vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
- ADAPTER_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e
+-ADAPTER_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e
 -RUNNER_MD5=3e9db35a66023a88e216f193f4e0b0b9
 -SERVE_MD5=24017a9544c43d3b0397e3003bfcdbd3   # the rig-side r429 build pin
 -SERVE_BAK_MD5=c02fa7a2ea0b999eb6c74b3316e53ecc  # the rig-side r386 backup
 -
 -echo "== r430 lmc-matrix ship (the r429 chain's own vehicles byte-identical [the r429 overlay + the r429-patched adapter + the r427 vehicle + the r416 control + the FOUR offline proofs] + the r430 runner [the r429 derivation + THE LANE AXIS: the qwen4 MX packed lanes at ARC_LMC=1 -- ONE lane per launch, the fp8_e4m3 lane r429's own banked GREEN])"
 -# the eleven shipped/plumbed files TRACKED-COMMITTED-CLEAN: ls-files
++ADAPTER_MD5=3f16604588d11a3286b13baedf225c1f
 +GEMMAOVERLAY=tools/ar/r431_overlays/r431_gemma_probe_det.py
 +GEMMAOVERLAY_MD5=a3c5f45916a5868157d2a67c842742ca
-+RUNNER_MD5=2cd51992d4804c7122aec309c41b2ec0  # the computed EMITTED runner md5 (never typed)
++RUNNER_MD5=cdf35601f788f78039881056b9ab9397  # the computed EMITTED runner md5 (never typed)
 +SERVE_MD5=f7215412cee1576cc0ecf7f37c57b305   # the rig-side r431 build pin
 +SERVE_BAK_MD5=24017a9544c43d3b0397e3003bfcdbd3  # the rig-side r429 backup (.r429bak)
 +
-+echo "== r431 gemma-lmc ship (the r429 chain's own vehicles byte-identical [the r429 overlay + the r429-patched adapter + the r427 vehicle + the r416 control + the FOUR offline proofs] + the r431 runner [the r430 derivation carried VERBATIM + THE GEMMA FACE: gemma4-31b the m8g champion lane FIXED at kv=mxfp8 native + ARC_LMC=1 + ARC_SPEC=0, the r396 per-group assembly's FIRST LIVE TEST -- six LMC engines, the page equality 16x16x528 == 32x4x1056 == 135168 B, MTP structurally absent -- no spec decoding this leg] + THE r431 GEMMA EXTENSION OVERLAY shipped to /root/build/r431/)"
++echo "== r431 gemma-lmc ship (the r429 chain's own vehicles byte-identical [the r429 overlay + the r431-patched adapter + the r427 vehicle + the r416 control + the FOUR offline proofs] + the r431 runner [the r430 derivation carried VERBATIM + THE GEMMA FACE: gemma4-31b the m8g champion lane FIXED at kv=mxfp8 native + ARC_LMC=1 + ARC_SPEC=0, the r396 per-group assembly's FIRST LIVE TEST -- six LMC engines, the page equality 64x8x528 == 128x2x1056 == 270336 B (the LIVE per-rank announce, the launch-2 conviction), MTP structurally absent -- no spec decoding this leg] + THE r431 GEMMA EXTENSION OVERLAY shipped to /root/build/r431/)"
 +# the twelve shipped/plumbed files TRACKED-COMMITTED-CLEAN: ls-files
  # first (git diff --quiet is vacuous for an untracked path -- the
  # existence-only gate class), then HEAD (a staged-but-uncommitted tool
@@ -167,7 +170,7 @@
  done
  # the local md5s == the pinned constants (a HEAD that drifted from the
  # pin -- e.g. a regenerated runner without the ship update -- refuses)
-@@ -166,8 +186,8 @@
+@@ -166,8 +187,8 @@
    local got
    got=$(md5sum "$REPO/$1" | cut -d' ' -f1)
    [ "$got" = "$2" ] \
@@ -178,7 +181,7 @@
  }
  check_md5 "$OVERLAY" "$OVERLAY_MD5" "the rt probe overlay"
  check_md5 "$R416" "$R416_MD5" "the r416 control"
-@@ -178,43 +198,44 @@
+@@ -178,43 +199,44 @@
  check_md5 "$TAGOVERLAY" "$TAGOVERLAY_MD5" "the r429 probe overlay"
  check_md5 "$TAGPROOF" "$TAGPROOF_MD5" "the tag proof"
  check_md5 "$ADAPTER" "$ADAPTER_MD5" "the patched adapter"
@@ -236,7 +239,7 @@
  scp -q "$REPO/$OVERLAY" "$RIG:$DST/r424_rt_probe_det.py"
  scp -q "$REPO/$R416" "$RIG:$DST/r416_probe_det.py"
  scp -q "$REPO/$PROOF" "$RIG:$DST/r420_probeproof_p74s.py"
-@@ -223,41 +244,45 @@
+@@ -223,41 +245,45 @@
  scp -q "$REPO/$MXPROOF" "$RIG:$DST428/r428_mxproof.py"
  scp -q "$REPO/$TAGOVERLAY" "$RIG:$DST429/r429_kvtag_probe_det.py"
  scp -q "$REPO/$TAGPROOF" "$RIG:$DST429/r429_tagproof.py"

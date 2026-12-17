@@ -96,7 +96,8 @@
 #     face: gemma4-31b, the m8g champion lane FIXED at kv=mxfp8 native +
 #     dtype float16 + ARC_SPEC=0 [MTP structurally absent]; the r396
 #     per-group assembly's FIRST LIVE TEST [six LMC engines, the page
-#     equality 16x16x528 == 32x4x1056 == 135168 B]; the per-page BOOT-INV
+#     equality 64x8x528 == 128x2x1056 == 270336 B -- the LIVE per-rank
+#     announce, corrected by the launch-2 conviction]; the per-page BOOT-INV
 #     census; the MTPVACUITY + dense-walk absent-class gates; the
 #     stale-container law, FOUR offline proof preflights + the GDM gemma
 #     overlay gate] -- ONE verdict, the legdir WHOLE)
@@ -161,14 +162,14 @@ TAGOVERLAY_MD5=ea6156c4711f17c478417c97af0a713e
 TAGPROOF=tools/ar/r429_tagproof.py
 TAGPROOF_MD5=5f51503170439cb8aea0a65d21ea63a9
 ADAPTER=vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
-ADAPTER_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e
+ADAPTER_MD5=3f16604588d11a3286b13baedf225c1f
 GEMMAOVERLAY=tools/ar/r431_overlays/r431_gemma_probe_det.py
 GEMMAOVERLAY_MD5=a3c5f45916a5868157d2a67c842742ca
-RUNNER_MD5=2cd51992d4804c7122aec309c41b2ec0  # the computed EMITTED runner md5 (never typed)
+RUNNER_MD5=cdf35601f788f78039881056b9ab9397  # the computed EMITTED runner md5 (never typed)
 SERVE_MD5=f7215412cee1576cc0ecf7f37c57b305   # the rig-side r431 build pin
 SERVE_BAK_MD5=24017a9544c43d3b0397e3003bfcdbd3  # the rig-side r429 backup (.r429bak)
 
-echo "== r431 gemma-lmc ship (the r429 chain's own vehicles byte-identical [the r429 overlay + the r429-patched adapter + the r427 vehicle + the r416 control + the FOUR offline proofs] + the r431 runner [the r430 derivation carried VERBATIM + THE GEMMA FACE: gemma4-31b the m8g champion lane FIXED at kv=mxfp8 native + ARC_LMC=1 + ARC_SPEC=0, the r396 per-group assembly's FIRST LIVE TEST -- six LMC engines, the page equality 16x16x528 == 32x4x1056 == 135168 B, MTP structurally absent -- no spec decoding this leg] + THE r431 GEMMA EXTENSION OVERLAY shipped to /root/build/r431/)"
+echo "== r431 gemma-lmc ship (the r429 chain's own vehicles byte-identical [the r429 overlay + the r431-patched adapter + the r427 vehicle + the r416 control + the FOUR offline proofs] + the r431 runner [the r430 derivation carried VERBATIM + THE GEMMA FACE: gemma4-31b the m8g champion lane FIXED at kv=mxfp8 native + ARC_LMC=1 + ARC_SPEC=0, the r396 per-group assembly's FIRST LIVE TEST -- six LMC engines, the page equality 64x8x528 == 128x2x1056 == 270336 B (the LIVE per-rank announce, the launch-2 conviction), MTP structurally absent -- no spec decoding this leg] + THE r431 GEMMA EXTENSION OVERLAY shipped to /root/build/r431/)"
 # the twelve shipped/plumbed files TRACKED-COMMITTED-CLEAN: ls-files
 # first (git diff --quiet is vacuous for an untracked path -- the
 # existence-only gate class), then HEAD (a staged-but-uncommitted tool
