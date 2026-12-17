@@ -164,7 +164,7 @@ ADAPTER=vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
 ADAPTER_MD5=a7b3bbf6ac5d6f5270550bdc09dd444e
 GEMMAOVERLAY=tools/ar/r431_overlays/r431_gemma_probe_det.py
 GEMMAOVERLAY_MD5=a3c5f45916a5868157d2a67c842742ca
-RUNNER_MD5=db9ce99024e55a703faf9714a254b47b  # the computed EMITTED runner md5 (never typed)
+RUNNER_MD5=2cd51992d4804c7122aec309c41b2ec0  # the computed EMITTED runner md5 (never typed)
 SERVE_MD5=f7215412cee1576cc0ecf7f37c57b305   # the rig-side r431 build pin
 SERVE_BAK_MD5=24017a9544c43d3b0397e3003bfcdbd3  # the rig-side r429 backup (.r429bak)
 

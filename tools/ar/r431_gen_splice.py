@@ -188,15 +188,24 @@ GEMMA_LANE_BLOCK = (
     "D=" + LEGDIR_BASE.replace("/root/build", "$R") + "\n"
 )
 
-# the MTPN block: the r430 derivation CARRIES, the ==1 gate retires -> the
-# gemma ABSENT gate (MTP structurally absent on the staged config)
-MTPN_NEW = (
-    "MTPN=$(python3 -c 'import json\n"
-    "c = json.load(open(\"'\"\"$MODELM\"'\"'/config.json\"))\n"
-    "t = c.get(\"text_config\") or c\n"
-    "m = t.get(\"mtp\") or {}\n"
-    "v = t.get(\"mtp_num_hidden_layers\", m.get(\"num_hidden_layers\", \"ABSENT\"))\n"
-    "print(v)' 2>&1 | tail -1)\n"
+# the MTPN block: the derivation CARRIED BYTE-DERIVED from the r430's own
+# seat bytes (the never-retype law, proven LIVE at the first rig launch:
+# the retyped derivation line carried an extra '-pair around $MODELM, so
+# python read the config path WITH the apostrophes
+# [/models/gemma4-31b'/config.json], the derivation died FileNotFoundError,
+# MTPN != ABSENT -> R431_MTPCFG_REFUSED -> exit 1 15s into the launch, no
+# engine boot -- the derivation is now sliced from the pinned r430 source,
+# only the gate is authored); the ==1 gate retires -> the gemma ABSENT gate
+# (MTP structurally absent on the staged config)
+_r430src = prev.read_src(SRC_REL, SRC_MD5)
+_mtpn_h = "MTPN=$(python3 -c 'import json\n"
+_mtpn_t = "print(v)' 2>&1 | tail -1)\n"
+if _r430src.count(_mtpn_h) != 1:
+    raise SystemExit("MTPN_NEW: the derivation head must occur exactly once in the r430 source")
+if _r430src.count(_mtpn_t) != 1:
+    raise SystemExit("MTPN_NEW: the derivation tail must occur exactly once in the r430 source")
+MTPN_DERIVED = _r430src[_r430src.index(_mtpn_h): _r430src.index(_mtpn_t) + len(_mtpn_t)]
+MTPN_NEW = MTPN_DERIVED + (
     "[ \"$MTPN\" = \"ABSENT\" ] \\\n"
     "  || { echo \"R430_MTPCFG_REFUSED (the mtp key derivation='$MTPN' != ABSENT -- gemma4-31b ships NO mtp config"
     " [the MTP structurally absent law; ARC_SPEC=0]: anything else is the wrong model staged or a face drift)\"; exit"

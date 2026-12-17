@@ -2998,7 +2998,7 @@ esac
   || { echo "R431_NLAYERS_REFUSED (num_hidden_layers='$NL' != 60)"; exit 1; }
 echo "R431_NLAYERS_OK (text_config.num_hidden_layers=$NL, host python3)"
 MTPN=$(python3 -c 'import json
-c = json.load(open("'""$MODELM"'"'/config.json"))
+c = json.load(open("'"$MODELM"'/config.json"))
 t = c.get("text_config") or c
 m = t.get("mtp") or {}
 v = t.get("mtp_num_hidden_layers", m.get("num_hidden_layers", "ABSENT"))

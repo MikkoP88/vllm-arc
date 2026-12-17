@@ -196,6 +196,12 @@ RUNNER_CENSUS = carried(mr30.RUNNER_CENSUS, RUNNER_DROP) + (
     ("MODELM=/models/gemma4-31b", 1), ("SERVED=gemma4-31b", 1),
     ("[ \"$NL\" = \"60\" ]", 1), ("num_hidden_layers='$NL' != 60", 1),
     ("R431_MTPCFG_VACUOUS_OK", 1), ("R431_MTPCFG_REFUSED", 1),
+    # the never-retype law pinned live: all three config derivations
+    # (NLAYERS + MTPN + the register-census expectation) carry the r430
+    # quoting form; the retyped extra '-pair (the launch-1 abort class:
+    # python read /models/gemma4-31b'/config.json) is pinned ABSENT
+    ("c = json.load(open(\"'\"$MODELM\"'/config.json\"))", 3),
+    ("c = json.load(open(\"'\"\"$MODELM\"'\"'/config.json\"))", 0),
     ("R431_TEMPLATE_OK", 1), ("R431_TEMPLATE_REFUSED", 1),
     ("R431_GEMMAOVERLAY_OK", 1), ("R431_GEMMAOVERLAY: FAIL", 1),
     ("GEMMA_DET_MD5=" + sb.GEMMA_DET_MD5, 1),
