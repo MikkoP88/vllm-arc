@@ -1,0 +1,20 @@
+lmcache_lines=7
+gate_on_lines=3
+interop_live_lines=0
+mx_backend_lines=0
+native_lines=0
+tracebacks=0
+refusal_lines=0
+wref_lines=0
+reseat_lines=3
+walk_source_lines=1
+(EngineCore pid=467) INFO 12-18 17:31:42 [kv_cache_utils.py:2395] XPU KV cache size: 56,128 tokens, Maximum concurrency for 40,960 tokens per request: 1.37x
+(EngineCore pid=467) [32;20m[2026-12-18 17:42:16,305] LMCache INFO:[0m LMCache scheduler walk source=scheduler-config (fa_gidx=0 fa_gidxs=[0, 1, 2, 3, 4, 5] idx_layers=0) [3m(vllm_v1_adapter.py:2562:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+kvtag_boot_live wrap_installed=3 wrap_full=3 wrap_deferred_or_absent=3 wrap_probe_fail=0 seedwrap_installed=2 role_sched=1 role_worker=2 sig_none=0 compose_err=0 distinct_sigs=1 lines=12
+sixeng_hs_set=256 512 (the distinct head sizes from the engine's own announce lines)
+f2_base BYTES_FP8_KV=256 D_DEFAULT=128
+f2_nofp8 slot_bytes_fp8_branch=absent
+f2g hs=256 slot_bytes=512
+f2g hs=512 slot_bytes=1024
+sixeng_census class=EXACT ranks=2 ok=2 prim_bs=64 prim_kvh=8 prim_hs=256 page=262144 layers=10 layers_sum=60 geoms=[(2, 512), (8, 256)] orphan_prefix=2
+kernel_fault_lines=0

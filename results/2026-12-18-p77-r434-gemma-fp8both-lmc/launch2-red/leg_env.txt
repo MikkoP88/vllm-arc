@@ -1,0 +1,3 @@
+leg=r434 image=vllm-arc:v0.30.0-b70-cert32 served=gemma4-31b cell=gemma-fp8both-x-lmc
+env=[ARC_MODEL=/models/gemma4-31b ARC_SERVED=gemma4-31b ARC_QUANT=fp8 ARC_FP8=0 ARC_GMU=0.8 ARC_GRAPH=1 ARC_SPEC=0 ARC_LMC=1 ARC_RPC_TIMEOUT=1200 ARC_MAXLEN=40960 ARC_TEMPLATE=/root/build/chat_template_gemma4.jinja ARC_RPARSER= ARC_TPARSER=] (the g0 leg_env VERBATIM + the ONE flip ARC_LMC=1; NO ARC_KVDTYPE -- serve default fp8_e4m3)
+binds=[ARC_PD_LMCDIAG_DET=/root/build/r434/r431_gemma_probe_det.py ARC_PD_LMCDIAG_AD=/root/build/r434/vllm_v1_adapter.py ARC_PD_LMCDIAG_XFER=/root/build/r434/lmc_twohs_transfer.py VLLM_ARC_R431_GEMMA=1 VLLM_ARC_R429_LADDER=1] (the r431-committed fix bytes, their first on-rig live validation at the fp8 posture)

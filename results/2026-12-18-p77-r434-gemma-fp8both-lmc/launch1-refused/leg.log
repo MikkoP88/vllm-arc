@@ -1,0 +1,42 @@
+R434_BEGIN 2026-12-18T16:12:38Z image=vllm-arc:v0.30.0-b70-cert32 fork_sha=39302ee15879b9b2a3c9ab860a22277f82cb751f bank=/root/build/p77_r434_gemma_fp8both_lmc served=gemma4-31b (the gemma fp8-both x LMC validation leg -- ONE boot validates BOTH gemma cells, the r432 census's leg #2)
+R434_PREFLIGHT_OK (serve script e824a9eeb3f47fa9d76baefbf0a0e72d, p139 da39fb155d4bf691911a5697e3094aa5, det 9eeaa3d4f2cfdba4619c255fe0676625, adapter 3f16604588d11a3286b13baedf225c1f, xfer 6c4dd9f4372b895a8bfa7811b3ab9619, template present, image vllm-arc:v0.30.0-b70-cert32 @ 39302ee15879b9b2a3c9ab860a22277f82cb751f)
+R434_KITPROOF: FAIL (the bound set did not import ARMED on cert32 own venv -- never boot on it; the proof output: /opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+[32;20m[2026-12-18 16:12:42,097] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+[32;20m[2026-12-18 16:12:48,421] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,446] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,446] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,449] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,450] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,452] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,460] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,461] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,467] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,475] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,477] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,478] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,479] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,480] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,484] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,486] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,487] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,502] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-18 16:12:48,504] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+INFO 12-18 16:12:48 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-18 16:12:48 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-18 16:12:48 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-18 16:12:48 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-18 16:12:51 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-18 16:12:51 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+KITPROOF FAIL ImportError("cannot import name 'CudaIPCWrapper' from 'lmcache.v1.multiprocess.custom_types' (/opt/venv/lib/python3.12/site-packages/lmcache/v1/multiprocess/custom_types.py)"))
+W14_ALREADY_HEALTHY 2026-12-18T16:12:55Z (nothing to do)
+W14_RESTORE rc=0 2026-12-18T16:12:55Z log=/root/build/logs/w14_restore_r434.log
+W14_FINAL rc=0 GEN_OK 2026-12-18T16:12:55Z

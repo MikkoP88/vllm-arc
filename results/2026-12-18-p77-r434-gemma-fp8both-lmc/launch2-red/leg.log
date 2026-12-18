@@ -1,0 +1,83 @@
+R434_BEGIN 2026-12-18T16:24:27Z image=vllm-arc:v0.30.0-b70-cert32 fork_sha=39302ee15879b9b2a3c9ab860a22277f82cb751f bank=/root/build/p77_r434_gemma_fp8both_lmc served=gemma4-31b (the gemma fp8-both x LMC validation leg -- ONE boot validates BOTH gemma cells, the r432 census's leg #2)
+R434_PREFLIGHT_OK (serve script e824a9eeb3f47fa9d76baefbf0a0e72d, p139 da39fb155d4bf691911a5697e3094aa5, det 9eeaa3d4f2cfdba4619c255fe0676625, adapter 3f16604588d11a3286b13baedf225c1f, xfer 6c4dd9f4372b895a8bfa7811b3ab9619, template present, image vllm-arc:v0.30.0-b70-cert32 @ 39302ee15879b9b2a3c9ab860a22277f82cb751f)
+R434_KITPROOF_OK (the three-file bind set imports ARMED on cert32's own venv under the serve-context import surface -- the src-override finder installed first: det + adapter + xfer, no GPU, no engine)
+R434_W14_STOPPED 16:24:57Z (verified: no radiance-test process, host port 8000 unbound)
+=== [r434] boot 16:24:57 (the g0 posture + ARC_LMC=1 + the r431 vehicle binds) ===
+R434_BOOT_OK (health-200) 16:37:58Z
+R434_IDENTITY_OK (the responder on host port 8000 is arc-r434's own live EngineCore at the identity gemma4-31b)
+lmcache_lines=7
+gate_on_lines=3
+interop_live_lines=0
+mx_backend_lines=0
+native_lines=0
+tracebacks=0
+refusal_lines=0
+wref_lines=0
+reseat_lines=3
+walk_source_lines=1
+(EngineCore pid=465) INFO 12-18 16:27:37 [kv_cache_utils.py:2395] XPU KV cache size: 56,128 tokens, Maximum concurrency for 40,960 tokens per request: 1.37x
+R434_RESEAT_OK reseat_lines=3 (the wrap-seat fix live: 3 processes re-bound the connector's live call seat -- the launch-5 defect repaired, the launch-6 shape at the fp8 posture)
+kvtag_boot_live wrap_installed=3 wrap_full=3 wrap_deferred_or_absent=3 wrap_probe_fail=0 seedwrap_installed=2 role_sched=1 role_worker=2 sig_none=0 compose_err=0 distinct_sigs=1 lines=12
+R434_TAG_BOOT_OK (the overlay's [kvwrap] installed seat + the adapter's [kvtag] role line in BOTH roles, ONE sig over the role lines, zero PROBE-FAIL / sig=none / compose_error -- the arm env VLLM_ARC_R429_LADDER=1 + the DET + AD binds LIVE on cert32; the boot lines banked at /root/build/p77_r434_gemma_fp8both_lmc/kvtag_boot_lines.txt)
+R434_SIXENG: FAIL (sixeng_census class=DRIFT ranks=2 ok=1 why=0:groups=6 engines=5 -- read /root/build/p77_r434_gemma_fp8both_lmc/sixeng.txt + /root/build/p77_r434_gemma_fp8both_lmc/f2_record.txt; the r396 assembly's structural laws: six groups, equal layers, two geoms, page-equal)
+R434_MXREC_OK (zero QSA construction records -- THE ABSENT-CLASS LAW held)
+(Worker_TP1 pid=710) [32;20m[2026-12-18 16:27:38,693] LMCache INFO:[0m use mla: False, kv shape: (10, 2, 1024, 8, 256), num_mtp_layers: 0 [3m(vllm_v1_adapter.py:1161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=709) [32;20m[2026-12-18 16:27:38,706] LMCache INFO:[0m use mla: False, kv shape: (10, 2, 1024, 8, 256), num_mtp_layers: 0 [3m(vllm_v1_adapter.py:1161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+[32;20m[2026-12-18 16:27:39,235] LMCache INFO:[0m use mla: False, kv shape: (10, 2, 1024, 8, 256), num_mtp_layers: 0 [3m(vllm_v1_adapter.py:1161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=709) [32;20m[2026-12-18 16:27:39,253] LMCache INFO:[0m use mla: False, kv shape: (10, 2, 1024, 8, 256), num_mtp_layers: 0 [3m(vllm_v1_adapter.py:1161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP1 pid=710) [32;20m[2026-12-18 16:27:39,769] LMCache INFO:[0m use mla: False, kv shape: (10, 2, 1024, 8, 256), num_mtp_layers: 0 [3m(vllm_v1_adapter.py:1161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=709) [32;20m[2026-12-18 16:27:39,794] LMCache INFO:[0m use mla: False, kv shape: (10, 2, 1024, 8, 256), num_mtp_layers: 0 [3m(vllm_v1_adapter.py:1161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP1 pid=710) [32;20m[2026-12-18 16:27:40,314] LMCache INFO:[0m use mla: False, kv shape: (10, 2, 1024, 8, 256), num_mtp_layers: 0 [3m(vllm_v1_adapter.py:1161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=709) [32;20m[2026-12-18 16:27:40,351] LMCache INFO:[0m use mla: False, kv shape: (10, 2, 1024, 8, 256), num_mtp_layers: 0 [3m(vllm_v1_adapter.py:1161:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+R434_KVSHAPE_OK (n=12 lines, every one num_mtp_layers: 0 -- the gemma two-geometry form at fp8_e4m3, banked for the next legs' pins)
+PROMPT_OK 268 '\nWhat is the capital of Germany? Answer with just the city name.\nWhat is the capital of Italy? Answer with just the city name.\nWhat is the capital of Spain? Ans' LP_N 64 LP_NAN 0
+PROMPT_OK 184 ' The Fibonacci sequence is defined as follows: F(0) = 0, F(1) = 1, and F(n) = F(n-1) + F(n-2) for n > 1.\n\nWrite a Python function that returns the n-th Fibonacc' LP_N 64 LP_NAN 0
+PROMPT_OK 319 '\n\nName three chemical elements that are liquids at room temperature.\n\nName three chemical elements that are solids at room temperature.\n\nWhat is the chemical sy' LP_N 64 LP_NAN 0
+P1_PARIS: FAIL /root/build/p77_r434_gemma_fp8both_lmc
+solo conc1 rep2 wall=9.0s ctok=256 tps=28.5
+solo conc1 rep3 wall=9.0s ctok=256 tps=28.5
+agg8 conc8 rep1 wall=10.5s ctok=2048 tps=194.3
+agg8 conc8 rep2 wall=10.7s ctok=2048 tps=192.0
+agg8 conc8 rep3 wall=10.5s ctok=2048 tps=194.4
+DECODE_BATTERY_DONE
+R434_G2_CLEAN_FACE_OK n_ok=1
+t1=50.893560 t2=2.577077 retrieve_before=12 retrieve_after=12
+R434_G3_REHIT_AA_OK_QUIETLOG (texts equal + wall 2.577077s < 50% of 50.893560s = functional hit)
+G4 cell r434_n1 run1 n_ok=1 OK
+G4 cell r434_n1 run2 n_ok=1 OK
+G4 cell r434_n2 run3 n_ok=2 OK
+G4 cell r434_n4 run4 n_ok=4 OK
+R434_G4_DEATH_SEQUENCE_CLEAN (no wedge, no device-lost, no watchdog)
+R434_G5_CLEAN_TRANSFERS_OK (zero tracebacks, zero LMCache ERROR lines)
+store_lines=384
+retrieve_lines=12
+kvop_store_lines=384
+kvop_retrieve_lines=0
+kvhit_lines=1218
+fm3_lines=0
+coerced_lines=4
+r431side_total=4
+refusal_lines_post=0
+wref_lines_post=0
+lmc_error_lines=0
+gate_on_lines_post=3
+interop_live_lines_post=0
+tracebacks_post=0
+mx_backend_lines_post=0
+R434_KVOP_RETRIEVE: FAIL (zero [kvop] op=retrieve lines -- the engine-level retrieve path never fired)
+R434_FM3: FAIL (zero [fm3] load-transfer lines -- the transfer path never loaded a row)
+R434_C_SIDE_OK (the caller-coherent re-publish fired live x4 at the post-first-store seat -- the shared-pool registry collision repaired at the transfer wrap seat: every transfer finds the CALLING engine's own geometry at its own ptrs)
+KERNEL_HEALTH[r434]: OK fault_lines=0 (dmesg since uptime 1135692s)
+=== [r434] faces complete 2026-12-18T17:00:17Z -- the EXIT trap restores W14 ===
+R434_GEMMA_FP8BOTH_LMC_VERDICT RED GATE_FAIL=4 (read the R434_* FAIL lines above + /root/build/p77_r434_gemma_fp8both_lmc/markers.txt + /root/build/p77_r434_gemma_fp8both_lmc/posture.txt + /root/build/p77_r434_gemma_fp8both_lmc/serve.log) 2026-12-18T17:00:17Z
+W14_ATTEMPT 1 2026-12-18T17:00:17Z
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_GPU_MEM_BEFORE_BOOT dev0=43MiB dev1=43MiB
+W14_ENGINE_SETTLE 2026-12-18T17:04:18Z attempt=1 since_restart=241s (no boot inside 240s of the restart -- the r425 bcs-reset class)
+W14_SERVE_LAUNCHED 2026-12-18T17:04:18Z log=/root/build/logs/w14_restore_20261218_170017/w14_serve_only.out
+W14_HEALTH_OK 2026-12-18T17:09:12Z
+W14_KERNEL_EVENTS n=0 (xe engine resets / coredumps / wedged lines new during this restore; 0 is clean)
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261218_170017
+W14_RESTORE rc=0 2026-12-18T17:09:18Z log=/root/build/logs/w14_restore_r434.log
+W14_FINAL rc=0 GEN_OK 2026-12-18T17:09:18Z
