@@ -249,7 +249,21 @@ echo "R434_PREFLIGHT_OK (serve script $SS_MD5, p139 $P139_MD5, det $GEMMA_DET_MD
 # cert32-vs-p74t delta is real (the image census banked the r300-era
 # installed kit under the binds), so the bind set proves ITSELF on the
 # target image's venv BEFORE any GPU spend -- a REFUSAL here aborts
-# before the W14 stop) ----
+# before the W14 stop. THE SRC-OVERRIDE PRECONDITION (proven live on
+# cert32, the first r434 launch's KITPROOF refusal): the adapter's
+# import chain crosses vllm's VENDORED lmcache_integration package
+# (the :55 utils import), whose stock __init__ hard-imports
+# multi_process_adapter -> CudaIPCWrapper -- a name that exists only
+# in lmcache MAIN; cert32's lmcache 0.5.6 renamed it DeviceIPCWrapper,
+# so the bare import is IMPOSSIBLE there. Every green serve boot
+# survives because the arc platform installs the _SrcOverrideFinder
+# meta-path hook (lmcache_hma_connector._install_src_overrides -- the
+# platform patch table platform.py:117 calls it via _install), which
+# execs the kit's own lmcint source in place of the vendored modules
+# (the kit __init__ DROPS the multi_process import). The proof installs
+# the SAME finder FIRST -- the serve-context import surface -- then
+# imports the three bound files: without it the proof refuses a set
+# the serve would have imported green, with it the proof is faithful) ----
 KPROOF=$(docker run --rm --network none \
   -v "$R/r434/r431_gemma_probe_det.py":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py:ro \
   -v "$R/r434/vllm_v1_adapter.py":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:ro \
@@ -258,6 +272,11 @@ KPROOF=$(docker run --rm --network none \
   --entrypoint /bin/bash "$IMG" -c '/opt/venv/bin/python - << "KPYEOF"
 import importlib
 try:
+    from vllm_gaudi.xpu.patches.lmcache_hma_connector import (
+        _install_src_overrides,
+    )
+    _install_src_overrides()
+    print("KITPROOF src_overrides_installed")
     d = importlib.import_module(
         "vllm_gaudi.xpu.patches.lmcint.lmc_kvfmt_detector")
     print("KITPROOF det_import ok arm_r431=%s arm_r429=%s" % (
@@ -272,6 +291,8 @@ try:
 except Exception as e:
     print("KITPROOF FAIL %r" % (e,))
 KPYEOF' 2>&1) || KPROOF=""
+echo "$KPROOF" | grep -q "KITPROOF src_overrides_installed" \
+  || { echo "R434_KITPROOF: FAIL (the arc src-override finder did not install on cert32 own venv -- the serve-context import surface is absent, never boot on a set the proof cannot even load; the proof output: $KPROOF)"; exit 1; }
 echo "$KPROOF" | grep -q "KITPROOF det_import ok arm_r431=True arm_r429=True" \
   || { echo "R434_KITPROOF: FAIL (the bound set did not import ARMED on cert32 own venv -- never boot on it; the proof output: $KPROOF)"; exit 1; }
 echo "$KPROOF" | grep -q "KITPROOF adapter_import ok impl=True" \
@@ -279,7 +300,7 @@ echo "$KPROOF" | grep -q "KITPROOF adapter_import ok impl=True" \
 echo "$KPROOF" | grep -q "KITPROOF xfer_import ok install=True" \
   || { echo "R434_KITPROOF: FAIL (the r418 shadow did not import on cert32 own venv -- $KPROOF)"; exit 1; }
 echo "$KPROOF" | grep "KITPROOF" > "$D/kitproof.txt" 2>/dev/null || true
-echo "R434_KITPROOF_OK (the three-file bind set imports ARMED on cert32's own venv: det + adapter + xfer, no GPU, no engine)"
+echo "R434_KITPROOF_OK (the three-file bind set imports ARMED on cert32's own venv under the serve-context import surface -- the src-override finder installed first: det + adapter + xfer, no GPU, no engine)"
 
 # ---- W14 stop (owns host port 8000; stopped, never killed) ----
 # VERIFIED r427 (the attempt-1 record): a stop whose host lines a

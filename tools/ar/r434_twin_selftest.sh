@@ -29,6 +29,8 @@
 #   N3   the aa pass-2 text drifts     -> G3_FAIL_TEXT_DRIFT
 #   N4   no gate=on posture lines      -> the boot + POST censuses red
 #   N5   the KITPROOF docker-run refuses -> the kit gate HARD-STOPS (rc=1, never booted)
+#   N5b  the imports pass but the src-override finder marker is absent -> the FINDER
+#        gate reds (the first r434 launch's real refusal class)
 #   N6   host port 8000 still bound    -> the W14 stop HARD-STOPS (rc=1)
 #   N7   the wrong responder identity  -> the identity gate HARD-STOPS
 #   N8   the fix-channel absent (no reseat / no [r431side] / no [kvtag] / no walk
@@ -126,7 +128,15 @@ case "$cmd" in
       *KPYEOF*)
         if [ -f "$STATE/kitproof_fail" ]; then
           echo "KITPROOF FAIL ImportError('twin-injected: the bound set did not import on cert32')"
+        elif [ -f "$STATE/kitproof_no_finder" ]; then
+          # the imports pass but the src-override finder marker is ABSENT
+          # (the serve-context import surface never installed) -- the FIRST
+          # grep reds: the finder gate is not vacuous
+          echo "KITPROOF det_import ok arm_r431=True arm_r429=True"
+          echo "KITPROOF adapter_import ok impl=True"
+          echo "KITPROOF xfer_import ok install=True"
         else
+          echo "KITPROOF src_overrides_installed"
           echo "KITPROOF det_import ok arm_r431=True arm_r429=True"
           echo "KITPROOF adapter_import ok impl=True"
           echo "KITPROOF xfer_import ok install=True"
@@ -467,6 +477,15 @@ rm -rf "$SB/state" "$LEGDIR"; mkdir -p "$SB/state"; touch "$SB/state/kitproof_fa
 run_leg N5
 ARM=N5
 check "R434_KITPROOF: FAIL" "$ARM kitproof red"
+check "W14_FINAL rc=0 GEN_OK" "$ARM trap still restores W14"
+if grep -q "R434_BOOT_OK" "$SB/out.txt"; then no "$ARM never booted (gate must stop the leg)"; else ok "$ARM never booted"; fi
+[ "$(cat "$SB/rc.txt")" = "1" ] && ok "$ARM rc=1 (the hard stop)" || no "$ARM rc=$(cat "$SB/rc.txt")"
+
+echo "== r434 twin: N5b (the imports pass but the src-override finder marker is absent -- the FINDER gate reds: the first launch's REAL refusal class, the vendored __init__ hard-importing the lmcache-main name on 0.5.6)"
+rm -rf "$SB/state" "$LEGDIR"; mkdir -p "$SB/state"; touch "$SB/state/kitproof_no_finder"
+run_leg N5b
+ARM=N5b
+check "R434_KITPROOF: FAIL (the arc src-override finder did not install" "$ARM finder-gate red (the non-vacuity proof for the new gate)"
 check "W14_FINAL rc=0 GEN_OK" "$ARM trap still restores W14"
 if grep -q "R434_BOOT_OK" "$SB/out.txt"; then no "$ARM never booted (gate must stop the leg)"; else ok "$ARM never booted"; fi
 [ "$(cat "$SB/rc.txt")" = "1" ] && ok "$ARM rc=1 (the hard stop)" || no "$ARM rc=$(cat "$SB/rc.txt")"
