@@ -231,6 +231,13 @@ set -euo pipefail
 #                  shared pool, replays alternate — torch 2.13 same-exec
 #                  replay blocks on the prior launch); 0 = stock
 #                  single-buffer replay, the A/B control)
+#   VLLM_ARC_R429_LADDER / VLLM_ARC_LMC_KVTAG / VLLM_ARC_R431_GEMMA
+#                  passed into the serve env when set (r434: the lmcint
+#                  diag arming channel — the container-layer kit overlays
+#                  bound by the ARC_PD_LMCDIAG_* file knobs stay INERT
+#                  unless their switch is set; unset = the stock kit
+#                  posture byte-identical. The r431 gemma leg ran the
+#                  rig-delta build for this channel; r434 commits it)
 ARC_IMAGE=${ARC_IMAGE:-vllm-arc:v0.30.0-b70}
 ARC_NAME=${ARC_NAME:-arc-test}
 ARC_GRAPH=${ARC_GRAPH:-0}
@@ -497,6 +504,7 @@ if [ "$HAVE_IMG_ID" != "$WANT_IMG_ID" ] || [ "$HAVE_MODEL_SRC" != "$ARC_MODEL" ]
     ${ARC_PD_GATE:+-v "$ARC_PD_GATE":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmc_mx_boot_gate.py:ro} \
     ${ARC_PD_LMCDIAG_DET:+-v "$ARC_PD_LMCDIAG_DET":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py:ro} \
     ${ARC_PD_LMCDIAG_AD:+-v "$ARC_PD_LMCDIAG_AD":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py:ro} \
+    ${ARC_PD_LMCDIAG_XFER:+-v "$ARC_PD_LMCDIAG_XFER":/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py:ro} \
     ${ARC_MXKV_WHEEL_DIR:+-v "$ARC_MXKV_WHEEL_DIR":/wheels:ro} \
     $CT_MOUNT \
     -v /root/build/neo_cache:/root/.neo_cache \
@@ -821,6 +829,9 @@ ${ARC_MXFP4_MODE:+export ARC_MXFP4_MODE=${ARC_MXFP4_MODE};}
 ${ARC_MXFP8_MODE:+export ARC_MXFP8_MODE=${ARC_MXFP8_MODE};}
 ${ARC_SKINNY_M:+export ARC_SKINNY_M=${ARC_SKINNY_M};}
 ${VLLM_ARC_LMC_MX_GATE:+export VLLM_ARC_LMC_MX_GATE=${VLLM_ARC_LMC_MX_GATE};}
+${VLLM_ARC_R429_LADDER:+export VLLM_ARC_R429_LADDER=${VLLM_ARC_R429_LADDER};}
+${VLLM_ARC_LMC_KVTAG:+export VLLM_ARC_LMC_KVTAG=${VLLM_ARC_LMC_KVTAG};}
+${VLLM_ARC_R431_GEMMA:+export VLLM_ARC_R431_GEMMA=${VLLM_ARC_R431_GEMMA};}
 ${VLLM_ARC_GRAPH_EXEC_DB:+export VLLM_ARC_GRAPH_EXEC_DB=${VLLM_ARC_GRAPH_EXEC_DB};}
 ${ARC_MXKV_VERIFY_DECODER:+export ARC_MXKV_VERIFY_DECODER=${ARC_MXKV_VERIFY_DECODER};}
 ${ARC_MXKV_NATIVE:+export ARC_MXKV_NATIVE=${ARC_MXKV_NATIVE};}
