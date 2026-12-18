@@ -1,0 +1,10 @@
+# gemma x LMC -- the r431 leg ran the m8g lane (kv mxfp8), NOT the fp8
+# posture; PARKED at launch-6 with the fixes committed (f08a9e53) and
+# their on-rig validation deferred. The gemma fp8-both x LMC cells have
+# never run; the committed r431 machinery is load-bearing for them
+# (the shared-pool geometry is KV-dtype-independent).
+# source: C:\Projects\vllm-arc\results\2026-12-18-p77-r431-gemma-lmc-parked/VERDICT.md (the lane + park + base + launch-6 proof)
+**Lane `gemma4-31b_mxfp8_528_1056_270336` — PARKED at launch 6's honest RED,
+`f08a9e53` (6e062bec — the resumption base).
+- **THE WRAP-SEAT FIX LIVE** — `[r431seat] reseat n=1` at pids 483, 727,
+  hs=1056 n=10` and `[r431side] coerced bs=64 hs=2112 n=10`: the

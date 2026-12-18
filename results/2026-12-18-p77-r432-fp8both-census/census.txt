@@ -1,0 +1,31 @@
+# THE FP8-BOTH CELL CENSUS (r432, 2026-12-18 -- byte-derived)
+#
+# model    cell                       state       the banked evidence
+#
+# qwen3.8  weights-fp8 x LMC          GREEN       the r301 lmc lane: quant fp8 + LMC ON (gate=interop-live at kv mxfp4, the P-H4 form) + the warm/cold retrieval face green (t1 6.21 s -> t2 1.88 s, retrieve 4->4) + the battery green -- evidence/qwen38-lmc-lane.txt
+# qwen3.8  kv-fp8 x LMC                NEEDS LEG   the r301 ctrl + fpc legs prove the BOOT posture (ARC_LMC_MX_POSTURE gate=on kv_dtype=fp8_e4m3, connector initialized, lmcache_lines=7, tracebacks=0, battery green) but the LOAD-PATH validation face never ran at fp8_e4m3: the ctrl bank holds no aa_times retrieval face and its battery corpus carries no face line; the lmc lane's own face ran at kv mxfp4 -- evidence/qwen38-ctrl-fp8kv-bootposture.txt
+# qwen4    weights-fp8 x LMC          GREEN       r429: the fp8 checkpoint + ARC_LMC=1, the first full LMC leg on the lane -- stores 970 / lookups 182 / retrieves 126 / hits 140, the cap ladder judged=1 rt=1 (the stored digest == the retrieved bytes), the battery HELD-NONINF -- evidence/qwen4-r429-fp8both-cells.txt
+# qwen4    kv-fp8 x LMC                GREEN       the SAME r429 leg: kv_cache_dtype=fp8_e4m3 EXPLICIT in the serve args + the whole load-path family green AT fp8_e4m3 -- one posture validates both cells (the weights cell and the KV cell ride one boot); the plan's 'needs its validation leg' phrasing is RESOLVED BY THE CENSUS: r429 IS the leg -- evidence/qwen4-r429-fp8both-cells.txt
+# gemma    weights-fp8 LANE           EXISTS      the r301 g0 control leg IS the posture: online --quantization fp8 over the BASE /models/gemma4-31b + battery GREEN; every gemma lane runs online-fp8 weights (m8g/m4g/mkg differ only in KV dtype) -- evidence/gemma-g0-fp8both-lanes.txt
+# gemma    kv-fp8 LANE                 EXISTS      the same g0 leg: kv_cache_dtype=fp8_e4m3 (the certified default); the MX lanes are the different-KV siblings; the fp8-KV lane seat is byte-proven in the g0 args + green in the leg row -- evidence/gemma-g0-fp8both-lanes.txt
+# gemma    weights-fp8 x LMC           NEEDS LEG   never run: the r431 leg ran the m8g lane (kv mxfp8) and PARKED at launch-6 (the fixes committed f08a9e53, their on-rig validation deferred); the g0 fp8 posture has never booted with the LMC load-path family -- evidence/r431-m8g-park-carried.txt
+# gemma    kv-fp8 x LMC                NEEDS LEG   the same SINGLE leg covers both gemma x LMC cells (the g0 posture + ARC_LMC=1, one boot validates both -- the r429 one-posture precedent); the committed r431 machinery (the caller-coherent registry + the reseat) is LOAD-BEARING: gemma's shared-pool two-geometry KV layout is KV-dtype-independent -- evidence/r431-m8g-park-carried.txt
+#
+# THE REMAINING LEGS (the current queue after this census):
+#   1. r433 -- the qwen3.8 kv-fp8 x LMC validation leg: the cert32 image,
+#      the lmc lane's own battery (the warm/cold retrieval face + the
+#      lmcache-lines posture census + the disc/battery faces) at
+#      ARC_KVDTYPE=fp8_e4m3 + ARC_LMC=1. Expected green: fp8 is not an
+#      MX lane (no ARC_LMC_MX_REFUSED class), and the ctrl/fpc legs
+#      already prove the boot posture at this exact combination.
+#   2. r434 -- the gemma fp8-both x LMC leg: the g0 posture (ARC_MODEL=
+#      /models/gemma4-31b, online-fp8 weights + kv fp8_e4m3, the gemma
+#      skin) + ARC_LMC=1 + the r431-committed overlay shipped (the
+#      caller-coherent registry + the reseat + the census-fix runner),
+#      the load-path family + the warm/cold face. This leg doubles as
+#      the r431 fix bytes' FIRST on-rig live validation -- the fp8-both
+#      queue pulls the P8.5 resumption class forward onto the fp8 lane.
+#   3. The P7.9 enumeration amendment: the law-11 cert-cut set names the
+#      fp8-both seats per model (qwen3.8 kv-fp8-lmc joins lmc; gemma's
+#      g0-class fp8-both lane + the new x LMC cells; qwen4's two cells
+#      already green in its lane's validation set).
