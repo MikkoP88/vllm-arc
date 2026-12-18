@@ -1,0 +1,55 @@
+R433_BEGIN 2026-12-18T11:58:29Z image=vllm-arc:v0.30.0-b70-cert32 fork_sha=39302ee15879b9b2a3c9ab860a22277f82cb751f bank=/root/build/p77_r433_kvfp8_lmc served=qwen3.8-27b-fp8 (the qwen3.8 kv-fp8 x LMC validation leg -- the fp8-both matrix cell the r432 census named)
+R433_PREFLIGHT_OK (serve script e344f6fa95a20a626416155eab87a0bf, p139 da39fb155d4bf691911a5697e3094aa5, image vllm-arc:v0.30.0-b70-cert32 @ 39302ee15879b9b2a3c9ab860a22277f82cb751f)
+R433_W14_STOPPED 11:58:41Z (verified: no radiance-test process, host port 8000 unbound)
+=== [r433] boot 11:58:41 (the ctrl posture: fp8 KV + LMC default-ON) ===
+R433_BOOT_OK (health-200) 12:09:21Z
+R433_IDENTITY_OK (the responder on host port 8000 is arc-r433's own live EngineCore at the identity qwen3.8-27b-fp8)
+lmcache_lines=7
+gate_on_lines=3
+interop_live_lines=0
+mx_backend_lines=0
+native_lines=0
+tracebacks=0
+(EngineCore pid=812) INFO 12-18 12:01:37 [kv_cache_utils.py:2395] XPU KV cache size: 398,363 tokens, Maximum concurrency for 262,144 tokens per request: 1.52x
+(Worker_TP1 pid=1198) [32;20m[2026-12-18 12:01:37,608] LMCache INFO:[0m use mla: False, kv shape: (17, 2, 832, 2, 256), num_mtp_layers: 1 [3m(vllm_v1_adapter.py:792:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+R433_KVSHAPE_OK (the ctrl-proven standard geometry at fp8_e4m3)
+PROMPT_OK 7 '\n\nParis' LP_N 3 LP_NAN 0
+PROMPT_OK 209 '\n\n<think>\nThe user wants a Python function that computes the n-th Fibonacci number using an iterative approach (not recursion).\n\nLet me think about the Fibonacc' LP_N 64 LP_NAN 0
+PROMPT_OK 236 '\n\n1. **Identify the criterion** – an element must be in the gaseous state at typical room temperature (about 20 °C / 68 °F). \n2. **Recall the periodic table** –' LP_N 64 LP_NAN 0
+solo conc1 rep2 wall=3.7s ctok=256 tps=68.7
+solo conc1 rep3 wall=4.2s ctok=256 tps=60.6
+agg8 conc8 rep1 wall=6.9s ctok=2048 tps=296.1
+agg8 conc8 rep2 wall=6.7s ctok=2048 tps=305.1
+agg8 conc8 rep3 wall=6.9s ctok=2048 tps=295.8
+DECODE_BATTERY_DONE
+R433_G2_CLEAN_FACE_OK n_ok=1
+t1=7.034608 t2=1.639261 retrieve_before=4 retrieve_after=4
+R433_G3_REHIT_AA_OK_QUIETLOG (texts equal + wall 1.639261s < 50% of 7.034608s = functional hit)
+G4 cell r433_n1 run1 n_ok=1 OK
+G4 cell r433_n1 run2 n_ok=1 OK
+G4 cell r433_n2 run3 n_ok=2 OK
+G4 cell r433_n4 run4 n_ok=4 OK
+R433_G4_DEATH_SEQUENCE_CLEAN (no wedge, no device-lost, no watchdog)
+R433_G5_CLEAN_TRANSFERS_OK (zero tracebacks, zero LMCache ERROR lines)
+store_lines=196
+retrieve_lines=4
+lmc_error_lines=0
+gate_on_lines_post=3
+interop_live_lines_post=0
+tracebacks_post=0
+mx_backend_lines_post=0
+KERNEL_HEALTH[r433]: OK fault_lines=0 (dmesg since uptime 1119733s)
+=== [r433] faces complete 2026-12-18T12:14:25Z -- the EXIT trap restores W14 ===
+R433_KVFP8_LMC_VERDICT GREEN GATE_FAIL=0 lmcache=lmcache_lines=7 gate_on_post=gate_on_lines_post=3 stores=store_lines=196 retrieves=retrieve_lines=4 t1=7.034608 t2=1.639261 retrieve_before=4 retrieve_after=4 kvshape=17_2_832_2_256 2026-12-18T12:14:25Z
+R433_NEXT: the W14 CLEAN restore (the EXIT trap), then the bank tarball + md5 both sides in SEPARATE ssh calls, then r434 (the gemma fp8-both x LMC leg)
+W14_ATTEMPT 1 2026-12-18T12:14:25Z
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_GPU_MEM_BEFORE_BOOT dev0=43MiB dev1=43MiB
+W14_ENGINE_SETTLE 2026-12-18T12:18:26Z attempt=1 since_restart=241s (no boot inside 240s of the restart -- the r425 bcs-reset class)
+W14_SERVE_LAUNCHED 2026-12-18T12:18:26Z log=/root/build/logs/w14_restore_20261218_121425/w14_serve_only.out
+W14_HEALTH_OK 2026-12-18T12:22:49Z
+W14_KERNEL_EVENTS n=0 (xe engine resets / coredumps / wedged lines new during this restore; 0 is clean)
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261218_121425
+W14_RESTORE rc=0 2026-12-18T12:22:56Z log=/root/build/logs/w14_restore_r433.log
+W14_FINAL rc=0 GEN_OK 2026-12-18T12:22:56Z
