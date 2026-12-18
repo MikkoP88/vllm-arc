@@ -11,10 +11,14 @@
 # census-faithful stub rig -- stub docker (every call form the runner
 # makes: the exec flag forms -d/-e/-i, the KITPROOF docker-run, the sh -c
 # sixeng extraction, the f2g-probe python - form, the p139 forms), stub
-# curl (health/models/metrics/completions, the aa face's -o/-w/-d@
-# forms, the store/retrieve + [kvop]/[kvhit]/[fm3]/[r431side] appends at
-# the aa events -- the RE-SITE class: the transfer-family lines fire at
-# the first transfers, never at health), stub ss, stub dmesg, stub
+# curl (health/models/metrics/completions/CHAT -- the r301 gemma
+# chat-skin endpoint, the launch-2 P1_PARIS fix -- the aa face's
+# -o/-w/-d@ forms, the store/retrieve + [kvop] op=store|lookup/
+# [kvhit]/[fm2]/[r431side] appends at the aa events -- the RE-SITE
+# class: the LANE-TRUE fp8 family fires at the first transfers, never
+# at health, and never op=retrieve [the explicit-API probe family] or
+# [fm3] [the MX-lane H2D family], both launch-2-proven zero on this
+# lane, banked in the census, never gated), stub ss, stub dmesg, stub
 # sleep (fast polls), a python3 shim, and a stub `bash` that dispatches
 # ONLY the serve-script call onto the stub serve script (everything else
 # passes through to /usr/bin/bash verbatim -- the runner's own bytes run
@@ -25,6 +29,8 @@
 # FAIL on its defect class, never pass vacuously):
 #   POS  the certified gemma posture -> GREEN GATE_FAIL=0, all faces
 #   N1   the sixeng announce holds no extra-engine lines -> the sixeng census DRIFTs
+#   N11  ONE extra-engine line loses its Worker_TP prefix (the launch-2 rig race)
+#        -> the census distributes the orphan: EXACT orphan_prefix=1, leg GREEN
 #   N2   a traceback in the serve log  -> the boot + G5 censuses red
 #   N3   the aa pass-2 text drifts     -> G3_FAIL_TEXT_DRIFT
 #   N4   no gate=on posture lines      -> the boot + POST censuses red
@@ -34,10 +40,15 @@
 #   N6   host port 8000 still bound    -> the W14 stop HARD-STOPS (rc=1)
 #   N7   the wrong responder identity  -> the identity gate HARD-STOPS
 #   N8   the fix-channel absent (no reseat / no [r431side] / no [kvtag] / no walk
-#        source / no kvop-kvhit-fm3) -> every fix-byte gate reds, leg completes RED
+#        source / no kvop-lookup-kvhit / no fmwrap-fm2) -> every fix-byte gate
+#        reds (the re-sited LOADPATH + SHADOW included), leg completes RED
 #   N9   an LMC NOTE on a non-MX boot  -> R434_LMC_NOTE reds
 #   N10  the engine dies logging a traceback (never alive, never healthy)
 #        -> the boot loop's dead-engine early exit (rc=1, boot=FAIL, no face)
+#   N12  the shadow family absent ALONE (no [fmwrap] boot lines, no [fm2]
+#        transfers) -> R434_SHADOW reds while the load family stays green
+#   N13  the chat answers EMPTY -> the gemma shape-mode gate reds (the r301
+#        law: EMPTY = a lane defect; the Paris gate NEVER fires in gemma mode)
 set -uo pipefail
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 SB=$REPO/.scratch/r434twin
@@ -203,11 +214,15 @@ EOF
 
 cat > "$SB/bin/curl" << 'EOF'
 #!/usr/bin/bash
-# the twin's stub curl -- health/models/metrics/completions; the aa face
-# appends the store (pass 1) / retrieve (pass 2) lines + the
-# transfer-family lines ([kvop]/[kvhit]/[fm3]/[r431side] -- the RE-SITE
-# class: they fire at the first transfers, never at health), with the
-# banked t1/t2 times.
+# the twin's stub curl -- health/models/metrics/completions/chat; the aa
+# face appends the store (pass 1) / retrieve (pass 2) lines + the
+# transfer-family lines ([kvop] op=store|lookup/[kvhit]/[fm2]/
+# [r431side] -- the RE-SITE class: they fire at the first transfers,
+# never at health, and the family is the LANE-TRUE fp8 set: op=lookup +
+# [kvhit] the loads, [fm2] the shadow-side store transfers -- never
+# op=retrieve (the explicit-API probe family) or [fm3] (the MX-lane H2D
+# family), both launch-2-proven zero on this lane), with the banked
+# t1/t2 times.
 SB=${TWIN_SB:?}
 STATE=$SB/state
 url=""; out=""; data=""; wfmt=""
@@ -239,6 +254,18 @@ case "$url" in
     fi
     exit 0 ;;
   */metrics) echo "# the twin metrics blob"; exit 0 ;;
+  # the gemma chat-skin battery (the r301 chat endpoint form -- the
+  # launch-2 P1_PARIS fix): answers with message.content + the
+  # logprobs.content dicts; the empty_answers state (N13) returns EMPTY
+  # content -- the gemma shape-mode gate must red (EMPTY = a lane
+  # defect, the r164 think-spam law: content quality never gated)
+  */v1/chat/completions)
+    if [ -f "$STATE/empty_answers" ]; then
+      echo '{"choices": [{"message": {"role": "assistant", "content": ""}, "logprobs": {"content": [{"logprob": -0.05}]}}]}'
+    else
+      echo '{"choices": [{"message": {"role": "assistant", "content": "Paris<end_of_turn>"}, "logprobs": {"content": [{"logprob": -0.05}, {"logprob": -0.11}]}}]}'
+    fi
+    exit 0 ;;
   */v1/completions)
     case "$data" in
       @*)
@@ -251,12 +278,15 @@ case "$url" in
             printf '[kvop] op=store chunk=0 engine=g0\n[kvop] op=store chunk=1 engine=g0\n' >> "$STATE/serve_full.log"
             printf '[r431side] coerced bs=64 hs=256 n=1\n[r431side] coerced bs=128 hs=512 n=1\n' >> "$STATE/serve_full.log"
           fi
+          if [ ! -f "$STATE/no_fixchannel" ] && [ ! -f "$STATE/no_shadow" ]; then
+            printf '[fm2] D2H row=0 tokens=1600\n[fm2] D2H row=1 tokens=1600\n' >> "$STATE/serve_full.log"
+          fi
         else
           t=1.882537
           printf 'retrieve chunk=0 tokens=1600 (restored)\nretrieve chunk=1 tokens=1600 (restored)\n' >> "$STATE/serve_full.log"
           if [ ! -f "$STATE/no_fixchannel" ]; then
-            printf '[kvop] op=retrieve chunk=0 engine=g0\n[kvop] op=retrieve chunk=1 engine=g0\n' >> "$STATE/serve_full.log"
-            printf '[kvhit] hits=1 lookup=1\n[fm3] load row=0 tokens=1600\n' >> "$STATE/serve_full.log"
+            printf '[kvop] op=lookup chunk=0 engine=g0\n[kvop] op=lookup chunk=1 engine=g0\n' >> "$STATE/serve_full.log"
+            printf '[kvhit] hits=1 lookup=1\n' >> "$STATE/serve_full.log"
           fi
           if [ -f "$STATE/aa_drift" ]; then
             printf '{"choices": [{"text": "a drifted second-pass generation"}]}' > "$out"
@@ -268,7 +298,6 @@ case "$url" in
         [ -n "$wfmt" ] && printf '%s' "$t"
         exit 0 ;;
       *warmup*) echo '{"choices": [{"text": "ok"}]}'; exit 0 ;;
-      *capital*) echo '{"choices": [{"text": "Paris", "logprobs": {"token_logprobs": [-0.05, -0.11]}}]}'; exit 0 ;;
       *) echo '{"choices": [{"text": "hydrogen, nitrogen and oxygen are gases at room temperature", "logprobs": {"token_logprobs": [-0.2, -0.3]}}]}'; exit 0 ;;
     esac ;;
 esac
@@ -328,16 +357,26 @@ echo "ARC_SERVE_SKIN family=gemma tmpl=${R:-/root/build}/chat_template_gemma4.ji
   # 64x8xhs256 + 1 full 128x2xhs512, 10 layers each -- at fp8 the slots
   # are 512/1024, page 262144 both) for BOTH TP ranks
   for rk in 0 1; do
-    echo "(Worker_TP$rk pid=1$rk) INFO lmc LMCache multi-group attention: 6 groups, primary g=0 bs=64 kvh=8 hs=256 dtype=float16 (10 layers), extras=[1, 2, 3, 4, 5]"
+    echo "(Worker_TP$rk pid=1$rk) INFO lmc LMCache multi-group attention: 6 groups, primary g=0 bs=64 kvh=8 hs=256 dtype=torch.uint8 (10 layers), extras=[(1, 64), (2, 64), (3, 64), (4, 64), (5, 128)]"
     if [ ! -f "$STATE/sixeng_drift" ]; then
       for g in 1 2 3 4; do
-        echo "(Worker_TP$rk pid=1$rk) INFO lmc LMCache attn extra engine built: g=$g bs=64 kvh=8 hs=256 dtype=float16 (10 layers)"
+        if [ "$rk" = "0" ] && [ "$g" = "1" ] && [ -f "$STATE/orphan_prefix" ]; then
+          # the vLLM logger prefix race PROVEN LIVE on the launch-2 rig
+          # boot (16:27:39,794): TP0's g=1 extra line printed with NO
+          # (Worker_TP0 pid=) tag -- the census distributes the orphan
+          echo "INFO lmc LMCache attn extra engine built: g=$g bs=64 kvh=8 hs=256 dtype=torch.uint8 (10 layers)"
+        else
+          echo "(Worker_TP$rk pid=1$rk) INFO lmc LMCache attn extra engine built: g=$g bs=64 kvh=8 hs=256 dtype=torch.uint8 (10 layers)"
+        fi
       done
-      echo "(Worker_TP$rk pid=1$rk) INFO lmc LMCache attn extra engine built: g=5 bs=128 kvh=2 hs=512 dtype=float16 (10 layers)"
+      echo "(Worker_TP$rk pid=1$rk) INFO lmc LMCache attn extra engine built: g=5 bs=128 kvh=2 hs=512 dtype=torch.uint8 (10 layers)"
     fi
   done
   # the kvtag boot family + the reseat lines + the walk-source line
-  # (suppressed whole under no_fixchannel)
+  # (suppressed whole under no_fixchannel); the [fmwrap] installed lines
+  # (the shadow bound once per process -- launch-2 banked 3: the
+  # EngineCore + both workers) additionally suppressed under no_shadow
+  # (N12: the R434_SHADOW gate's isolated non-vacuity arm)
   if [ ! -f "$STATE/no_fixchannel" ]; then
     echo "[kvwrap] installed keys=4 ops=2 sm=1 conn=4/4 deferred=0 pid=100"
     echo "[kvseedwrap] deferred seed-absent pid=100"
@@ -348,6 +387,11 @@ echo "ARC_SERVE_SKIN family=gemma tmpl=${R:-/root/build}/chat_template_gemma4.ji
     echo "[r431seat] reseat n=1 pid=200"
     echo "[r431seat] reseat n=1 pid=201"
     echo "INFO lmc LMCache scheduler walk source=handoff (fa_g_idx=5 fa_g_idxs=[5] idx_layers=50)"
+    if [ ! -f "$STATE/no_shadow" ]; then
+      echo "[fmwrap] installed seat=instance shadow=True over=_arc_multi_layer_kv_transfer pid=100"
+      echo "[fmwrap] installed seat=instance shadow=True over=_arc_multi_layer_kv_transfer pid=200"
+      echo "[fmwrap] installed seat=instance shadow=True over=_arc_multi_layer_kv_transfer pid=201"
+    fi
   fi
   # the six kv-shape lines (two geometries, three engines each, every
   # one num_mtp_layers: 0 -- MTP structurally absent on gemma)
@@ -405,19 +449,23 @@ check "R434_TAG_BOOT_OK" "$ARM kvtag boot gate"
 check "walk_source_lines=1" "$ARM walk-source census"
 check "R434_SIXENG_OK" "$ARM sixeng census"
 check "sixeng_census class=EXACT ranks=2 ok=2" "$ARM sixeng EXACT form"
+check "orphan_prefix=0" "$ARM clean census (no prefix loss)"
 check "R434_MXREC_OK" "$ARM mxrec absent-class"
 check "R434_KVSHAPE_OK" "$ARM kvshape census (n=6, all num_mtp_layers: 0)"
 check "R434_G2_CLEAN_FACE_OK n_ok=1" "$ARM G2 p139 clean face"
-check "t1=6.213852 t2=1.882537 retrieve_before=0 retrieve_after=4" "$ARM G3 aa times"
-check "R434_G3_REHIT_AA_OK retrieve_delta=4" "$ARM G3 re-hit A/A"
+check "t1=6.213852 t2=1.882537 retrieve_before=0 retrieve_after=2" "$ARM G3 aa times (the pure Retrieved-INFO count -- the re-sited stub's op=lookup appends no longer pollute the etriev census)"
+check "R434_G3_REHIT_AA_OK retrieve_delta=2" "$ARM G3 re-hit A/A"
 check "R434_G4_DEATH_SEQUENCE_CLEAN" "$ARM G4 death sequence"
 check "R434_G5_CLEAN_TRANSFERS_OK" "$ARM G5 clean transfers"
 check "R434_C_SIDE_OK" "$ARM C_SIDE (the caller-coherent re-publish)"
 check "KERNEL_HEALTH\[r434\]: OK" "$ARM kernel health"
 check "R434_GEMMA_FP8BOTH_LMC_VERDICT GREEN GATE_FAIL=0" "$ARM GREEN verdict"
 # the verdict's census fields are BARE values (mkv) -- never the r433 doubled
-# key form (lmcache=lmcache_lines=7); every census value asserted at once
-check "lmcache=7 reseat=3 coerced=2 stores=2 retrieves=4 kvhit=1 fm3=1 refusals=0 gate_on_post=3" "$ARM bare-value verdict fields (the mkv de-doubling)"
+# key form (lmcache=lmcache_lines=7); every census value asserted at once,
+# the lane-true family order (lookup/kvhit the loads, fmwrap/fm2 the
+# shadow, fm3=0 the BANKED lane-class zero -- the MX-lane H2D family,
+# launch-2-proven absent at fp8, censused but never gated)
+check "lmcache=7 reseat=3 coerced=2 stores=2 retrieves=2 lookup=2 kvhit=1 fmwrap=3 fm2=2 fm3=0 refusals=0 gate_on_post=3" "$ARM bare-value verdict fields (the mkv de-doubling)"
 check "W14_FINAL rc=0 GEN_OK" "$ARM exit-trap W14 restore"
 NP=$(grep -c "PROMPT_OK" "$SB/out.txt" 2>/dev/null || echo 0)
 [ "$NP" = "3" ] && ok "$ARM text battery 3/3 PROMPT_OK" || no "$ARM text battery ($NP/3)"
@@ -427,12 +475,16 @@ for f in aa_times.txt posture.txt markers.txt sixeng.txt f2_record.txt kvtag_boo
 done
 grep -q "store_lines=2" "$LEGDIR/posture.txt" 2>/dev/null \
   && ok "$ARM posture store_lines=2 (the aa pass-1 stores)" || no "$ARM posture store_lines"
-grep -q "kvop_retrieve_lines=2" "$LEGDIR/posture.txt" 2>/dev/null \
-  && ok "$ARM posture kvop_retrieve_lines=2" || no "$ARM posture kvop_retrieve"
+grep -q "kvop_lookup_lines=2" "$LEGDIR/posture.txt" 2>/dev/null \
+  && ok "$ARM posture kvop_lookup_lines=2 (the lane-true load family)" || no "$ARM posture kvop_lookup"
 grep -q "kvhit_lines=1" "$LEGDIR/posture.txt" 2>/dev/null \
   && ok "$ARM posture kvhit_lines=1" || no "$ARM posture kvhit"
-grep -q "fm3_lines=1" "$LEGDIR/posture.txt" 2>/dev/null \
-  && ok "$ARM posture fm3_lines=1" || no "$ARM posture fm3"
+grep -q "fmwrap_lines=3" "$LEGDIR/posture.txt" 2>/dev/null \
+  && ok "$ARM posture fmwrap_lines=3 (the shadow bound per process)" || no "$ARM posture fmwrap"
+grep -q "fm2_lines=2" "$LEGDIR/posture.txt" 2>/dev/null \
+  && ok "$ARM posture fm2_lines=2 (the store transfers through the shadow)" || no "$ARM posture fm2"
+grep -q "fm3_lines=0" "$LEGDIR/posture.txt" 2>/dev/null \
+  && ok "$ARM posture fm3_lines=0 (the MX-lane family BANKED absent)" || no "$ARM posture fm3 lane-zero"
 grep -q "coerced_lines=2" "$LEGDIR/posture.txt" 2>/dev/null \
   && ok "$ARM posture coerced_lines=2 (one per geometry)" || no "$ARM posture coerced"
 grep -q "r431side_total=2" "$LEGDIR/posture.txt" 2>/dev/null \
@@ -448,6 +500,15 @@ run_leg N1
 ARM=N1
 check "R434_SIXENG: FAIL" "$ARM sixeng DRIFT red"
 check "R434_GEMMA_FP8BOTH_LMC_VERDICT RED" "$ARM RED verdict"
+
+echo "== r434 twin: N11 (ONE extra-engine line loses its Worker_TP prefix -- the vLLM logger prefix race PROVEN LIVE on the launch-2 rig boot: the census distributes the orphan and stays EXACT orphan_prefix=1, the leg GREEN -- a truly-absent line, N1, still drifts)"
+rm -rf "$SB/state" "$LEGDIR"; mkdir -p "$SB/state"; touch "$SB/state/orphan_prefix"
+run_leg N11
+ARM=N11
+check "sixeng_census class=EXACT ranks=2 ok=2" "$ARM census EXACT under prefix loss"
+check "orphan_prefix=1" "$ARM orphan credited + annotated"
+check "R434_SIXENG_OK" "$ARM sixeng gate green under prefix loss"
+check "R434_GEMMA_FP8BOTH_LMC_VERDICT GREEN GATE_FAIL=0" "$ARM GREEN verdict (the race never reds a complete family)"
 
 echo "== r434 twin: N2 (a traceback in the serve log -- the censuses red)"
 rm -rf "$SB/state" "$LEGDIR"; mkdir -p "$SB/state"; touch "$SB/state/traceback"
@@ -515,9 +576,9 @@ ARM=N8
 check "R434_RESEAT: FAIL" "$ARM reseat red"
 check "R434_TAG_BOOT: FAIL" "$ARM kvtag boot red"
 check "R434_WALK_SOURCE: FAIL" "$ARM walk-source red"
-check "R434_KVOP_RETRIEVE: FAIL" "$ARM kvop retrieve red"
+check "R434_LOADPATH: FAIL (zero \[kvop\] op=lookup lines" "$ARM loadpath red (the re-sited gate)"
 check "R434_KVHIT: FAIL" "$ARM kvhit red"
-check "R434_FM3: FAIL" "$ARM fm3 red"
+check "R434_SHADOW: FAIL (fmwrap=" "$ARM shadow red (the re-sited gate)"
 check "R434_C_SIDE: FAIL" "$ARM C_SIDE red"
 check "R434_GEMMA_FP8BOTH_LMC_VERDICT RED" "$ARM RED verdict (leg completes)"
 
@@ -539,6 +600,25 @@ check "W14_FINAL rc=0 GEN_OK" "$ARM exit-trap W14 restore still fires"
 [ "$(cat "$SB/rc.txt")" = "1" ] && ok "$ARM rc=1" || no "$ARM rc=$(cat "$SB/rc.txt")"
 [ "$(grep -c 'PROMPT_OK' "$SB/out.txt" 2>/dev/null || true)" = "0" ] \
   && ok "$ARM no text battery past the boot stop" || no "$ARM text battery ran past the boot stop"
+
+echo "== r434 twin: N12 (the shadow family absent -- the [fmwrap] boot lines + the [fm2] transfer lines suppressed ALONE: the re-sited R434_SHADOW gate reds while the load family stays green -- the gate's isolated non-vacuity)"
+rm -rf "$SB/state" "$LEGDIR"; mkdir -p "$SB/state"; touch "$SB/state/no_shadow"
+run_leg N12
+ARM=N12
+check "R434_SHADOW: FAIL (fmwrap=" "$ARM shadow red (the bind census gate)"
+check "R434_SHADOW: FAIL (zero \[fm2\]" "$ARM shadow red (the transfer census gate)"
+grep -q "R434_LOADPATH: FAIL" "$SB/out.txt" \
+  && no "$ARM load family must stay green (the no_shadow arm isolates the shadow gate)" \
+  || ok "$ARM load family still green (lookup + kvhit fired)"
+check "R434_GEMMA_FP8BOTH_LMC_VERDICT RED" "$ARM RED verdict (leg completes)"
+
+echo "== r434 twin: N13 (the chat answers EMPTY -- the gemma shape-mode gate reds: the r301 law, EMPTY = a lane defect while think-spam content never gates)"
+rm -rf "$SB/state" "$LEGDIR"; mkdir -p "$SB/state"; touch "$SB/state/empty_answers"
+run_leg N13
+ARM=N13
+check "TEXT_BATTERY: FAIL (empty answers: 0/3)" "$ARM gemma shape gate red"
+check "R434_GEMMA_FP8BOTH_LMC_VERDICT RED" "$ARM RED verdict"
+if grep -q "P1_PARIS" "$SB/out.txt"; then no "$ARM the Paris gate must never fire in gemma mode (the r164 law)"; else ok "$ARM no Paris gate in gemma mode (content quality never gated)"; fi
 
 echo "R434_TWIN verdict: PASS=$PASS FAIL=$FAIL"
 [ "$FAIL" = "0" ] && echo "R434_TWIN_OK" || { echo "R434_TWIN_FAIL"; exit 1; }

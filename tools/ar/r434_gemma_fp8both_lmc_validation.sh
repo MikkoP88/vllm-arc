@@ -180,32 +180,73 @@ boot_wait() {
   [ "$ok" = "1" ]
 }
 
-text_battery() {  # $1 = bank dir $2 = served model -- the r301
-  # completions/abs branch byte-exact: the 3-prompt temp-0 battery
-  # (p1 MUST contain Paris), every request riding logprobs, the nan + the
-  # vacuity gates.
-  local CD=$1 mdl=$2
+text_battery() {  # $1 = leg dir $2 = served model $3 = endpoint
+  # (completions|chat) -- the r301 dual-endpoint battery BYTE-EXACT, the
+  # launch-2 P1_PARIS root cause fixed: gemma is chat-only at the probe
+  # layer -- the raw /v1/completions endpoint has document-continuation
+  # semantics there (m8g run: prompt-echo + further questions,
+  # dtype-INDEPENDENT -- an endpoint artifact, not KV corruption; the
+  # launch-2 probe answers were exactly the quiz-list echo class), so
+  # gemma legs use the chat endpoint with the message content identical.
+  # $4 = mode (abs|gemma, default abs): gemma's baseline degenerates into
+  # think-spam even on NATIVE fp8 KV (r164 g0 disposition 2026-11-12 --
+  # the native control fails P1_PARIS), so gemma mode gates response
+  # SHAPE only (3x PROMPT_OK with non-empty text, no traceback); content
+  # quality is the comparative gemma_compare verdict.
+  # r271 (r268c law): every request rides logprobs (chat: logprobs=true
+  # + top_logprobs=1; completions: logprobs=1 -- the p266 matrix probe's
+  # validated forms) and the battery gates LP_NAN == 0 + LP_N >= 1 per
+  # prompt. The gemma corruption class read WRONG KV addresses: the
+  # engine surfaced nan logprobs -> the API 400s the request (the
+  # "400-nan" class, http_err in every r268b RED cell). Without logprobs
+  # a silently-wrong-read generation can still be shape-clean, so a
+  # shape-only battery is vacuous against exactly this class.
+  local CD=$1 mdl=$2 EP=${3:-completions} MODE=${4:-abs}
   : > "$CD/probe.out"
   for q in "What is the capital of France? Answer with just the city name." \
            "Write a Python function that returns the n-th Fibonacci number using iteration." \
            "Name three chemical elements that are gases at room temperature."; do
-    curl -s -m 180 http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' \
-      -d "{\"model\":\"$mdl\",\"prompt\":\"$q\",\"max_tokens\":64,\"temperature\":0,\"logprobs\":1}" \
-      | python3 -c 'import json,math,sys
+    if [ "$EP" = chat ]; then
+      curl -s -m 180 http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' \
+        -d "{\"model\":\"$mdl\",\"messages\":[{\"role\":\"user\",\"content\":\"$q\"}],\"max_tokens\":64,\"temperature\":0,\"logprobs\":true,\"top_logprobs\":1}" \
+        | python3 -c 'import json,math,sys
+r=json.load(sys.stdin); c=r["choices"][0]; m=c.get("message",{})
+t=m.get("content") or m.get("reasoning_content") or m.get("reasoning") or ""
+lp=(c.get("logprobs") or {}); vals=[d.get("logprob") for d in (lp.get("content") or [])]
+n=sum(1 for v in vals if isinstance(v,float) and math.isnan(v))
+print("PROMPT_OK", len(t), repr(t[:160]), "LP_N", len(vals), "LP_NAN", n)' >> "$CD/probe.out" 2>&1
+    else
+      curl -s -m 180 http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' \
+        -d "{\"model\":\"$mdl\",\"prompt\":\"$q\",\"max_tokens\":64,\"temperature\":0,\"logprobs\":1}" \
+        | python3 -c 'import json,math,sys
 r=json.load(sys.stdin); c=r["choices"][0]; t=c.get("text") or ""
 lp=(c.get("logprobs") or {}); vals=[x for x in (lp.get("token_logprobs") or []) if x is not None]
 n=sum(1 for v in vals if isinstance(v,float) and math.isnan(v))
 print("PROMPT_OK", len(t), repr(t[:160]), "LP_N", len(vals), "LP_NAN", n)' >> "$CD/probe.out" 2>&1
+    fi
   done
   cat "$CD/probe.out"
   grep -q "PROMPT_OK" "$CD/probe.out" || { echo "TEXT_BATTERY: FAIL (no PROMPT_OK) $CD"; GATE_FAIL=$((GATE_FAIL+1)); return; }
   [ "$(grep -c PROMPT_OK "$CD/probe.out" || true)" = "3" ] || { echo "TEXT_BATTERY: FAIL (missing answers) $CD"; GATE_FAIL=$((GATE_FAIL+1)); }
+  # logprob gates: nan anywhere = the corruption class; LP_N 0 = the
+  # engine refused/omitted the logprobs fields (vacuous check)
   local LPNAN LPN0
   LPNAN=$(grep -cE "LP_NAN [1-9]" "$CD/probe.out" || true)
   LPN0=$(grep -cE "LP_N 0 " "$CD/probe.out" || true)
-  [ "${LPNAN:-0}" = "0" ] || { echo "LP_NAN: FAIL ($LPNAN prompts with nan logprobs) $CD"; GATE_FAIL=$((GATE_FAIL+1)); }
+  [ "${LPNAN:-0}" = "0" ] || { echo "LP_NAN: FAIL ($LPNAN prompts with nan logprobs -- the r268c corruption class) $CD"; GATE_FAIL=$((GATE_FAIL+1)); }
   [ "${LPN0:-0}" = "0" ] || { echo "LP_NAN: FAIL ($LPN0 prompts returned no logprobs -- vacuous logprob gate) $CD"; GATE_FAIL=$((GATE_FAIL+1)); }
-  grep -q "Paris" "$CD/probe.out" || { echo "P1_PARIS: FAIL $CD"; GATE_FAIL=$((GATE_FAIL+1)); }
+  if [ "$MODE" = abs ]; then
+    grep -q "Paris" "$CD/probe.out" || { echo "P1_PARIS: FAIL $CD"; GATE_FAIL=$((GATE_FAIL+1)); }
+  else
+    # gemma shape gate: non-empty text on every answer (baseline
+    # think-spam still emits reasoning; EMPTY = a lane defect)
+    local nonempty
+    nonempty=$(grep -cE "^PROMPT_OK [1-9]" "$CD/probe.out" || true)
+    [ "$nonempty" = "3" ] || { echo "TEXT_BATTERY: FAIL (empty answers: ${nonempty:-0}/3) $CD"; GATE_FAIL=$((GATE_FAIL+1)); }
+  fi
+  # shape errors surface as python tracebacks inside probe.out (2>&1)
+  grep -q "Traceback" "$CD/probe.out" && { echo "TEXT_BATTERY: FAIL (traceback) $CD"; GATE_FAIL=$((GATE_FAIL+1)); }
+  sha256sum "$CD/probe.out" > "$CD/probe.sha256"
 }
 
 GATE_K0=$(kmark)
@@ -473,6 +514,7 @@ for hs in hss:
 PYEOF
   grep -E "^f2" "$D/f2_record.txt" | tee -a "$D/markers.txt" >/dev/null
   SIXENG=$(python3 - "$D/sixeng.txt" "$D/f2_record.txt" <<'PYEOF'
+import itertools
 import re
 import sys
 try:
@@ -487,15 +529,23 @@ def rank(ln):
     m = re.search(r"\(Worker_TP(\d+) pid=", ln)
     return m.group(1) if m else "?"
 ranks = {}
+orphans = []  # extra-engine lines that lost their Worker_TP prefix (the
+# vLLM logger prefix race, the bare-line-vs-live-prefix law class): the
+# ENGINE WAS BUILT -- the line exists, only the process tag was lost.
+# Proven live on the r434 launch-2 boot: TP0's g=1 extra line printed
+# unprefixed at 16:27:39,794 while every neighbor kept its prefix. The
+# census DISTRIBUTES orphans (below) instead of dropping them. Announces
+# stay per-rank strict: a rank whose ANNOUNCE lost its prefix has no
+# prim and reds no-multi-group-line -- never credited from the pool.
 for ln in six.splitlines():
     rk = rank(ln)
-    if rk == "?":
-        continue  # the scheduler-role announce (no Worker_TP prefix):
-        # a KNOWN extra; the census reads the ENGINE processes only
     m = re.search(r"LMCache multi-group attention: (\d+) groups, primary g=(\d+) "
                   r"bs=(\d+) kvh=(\d+) hs=(\d+) dtype=(\S+) \((\d+) layers\)", ln)
     if m:
-        ranks.setdefault(rk, {"n": 0, "prim": None, "ex": [], "why": []})
+        if rk == "?":
+            continue  # the scheduler-role announce (no Worker_TP prefix):
+            # a KNOWN extra; the census reads the ENGINE processes only
+        ranks.setdefault(rk, {"n": 0, "prim": None, "ex": []})
         g = ranks[rk]
         g["n"] = int(m.group(1))
         g["prim"] = tuple(int(m.group(i)) for i in (2, 3, 4, 5, 7)) + (m.group(6),)
@@ -503,53 +553,78 @@ for ln in six.splitlines():
     m = re.search(r"LMCache attn extra engine built: g=(\d+) bs=(\d+) kvh=(\d+) "
                   r"hs=(\d+) dtype=(\S+) \((\d+) layers\)", ln)
     if m:
-        ranks.setdefault(rk, {"n": 0, "prim": None, "ex": [], "why": []})
-        ranks[rk]["ex"].append(tuple(int(m.group(i)) for i in (1, 2, 3, 4, 6)) + (m.group(5),))
-ok = tot = 0
-for rk in sorted(ranks):
-    g = ranks[rk]
-    tot += 1
-    eng = ([g["prim"]] if g["prim"] else []) + g["ex"]
+        tup = tuple(int(m.group(i)) for i in (1, 2, 3, 4, 6)) + (m.group(5),)
+        if rk == "?":
+            orphans.append(tup)
+        else:
+            ranks.setdefault(rk, {"n": 0, "prim": None, "ex": []})
+            ranks[rk]["ex"].append(tup)
+
+def verdict(g, extra):
+    # the r431 structural laws UNCHANGED -- n==6, six engines, equal
+    # layers, two geoms, page equality at the F2G-derived slots -- judged
+    # over the rank's own prefixed engines + its share of the orphan pool
     if g["prim"] is None:
-        g["why"].append("no-multi-group-line")
-        continue
+        return None, "no-multi-group-line"
+    eng = [g["prim"]] + list(g["ex"]) + list(extra)
     if g["n"] != 6 or len(eng) != 6:
-        g["why"].append("groups=%d engines=%d" % (g["n"], len(eng)))
-        continue
+        return None, "groups=%d engines=%d" % (g["n"], len(eng))
     layers = {e[4] for e in eng}
-    geoms = {(e[2], e[3]) for e in eng}
     if len(layers) != 1:
-        g["why"].append("unequal-layers=%s" % sorted(layers))
-        continue
+        return None, "unequal-layers=%s" % sorted(layers)
+    geoms = {(e[2], e[3]) for e in eng}
     if len(geoms) != 2:
-        g["why"].append("distinct-geoms=%d" % len(geoms))
-        continue
+        return None, "distinct-geoms=%d" % len(geoms)
     pages = set()
     for e in eng:
         if e[3] not in slot:
-            g["why"].append("hs-%d-not-in-f2g" % e[3])
-            pages = set()
-            break
+            return None, "hs-%d-not-in-f2g" % e[3]
         pages.add(e[1] * e[2] * slot[e[3]])
-    if not pages or len(pages) != 1:
-        if not g["why"]:
-            g["why"].append("pages=%s" % sorted(pages))
-        continue
-    ok += 1
-nrk = len(ranks)
-if ok == tot == 2 and nrk == 2:
+    if len(pages) != 1:
+        return None, "pages=%s" % sorted(pages)
+    return eng, None
+
+rk_list = sorted(ranks)
+# THE ORPHAN DISTRIBUTION (prefix-loss tolerance, NEVER vacuity): EXACT
+# iff SOME assignment of the orphans to the ranks passes EVERY law in
+# EVERY rank. A truly-missing engine has NO line anywhere -- no
+# assignment fills it, the census stays DRIFT (the N1 arm); a spurious
+# extra overflows its rank's engine count under every assignment; a
+# wrong-geometry orphan fails the geoms/pages laws wherever it lands.
+# >12 orphans = a logging catastrophe that must red, never distribute.
+why0 = {}
+for rk in rk_list:
+    w = verdict(ranks[rk], [])[1]
+    if w is not None:
+        why0[rk] = [w]
+ok0 = len(rk_list) - len(why0)
+exact = None
+if len(orphans) > 12:
+    why0 = {rk: ["orphan-flood=%d" % len(orphans)] for rk in rk_list}
+else:
+    for assign in itertools.product(rk_list, repeat=len(orphans)):
+        parts = {rk: [] for rk in rk_list}
+        for o, a in zip(orphans, assign):
+            parts[a].append(o)
+        v = {rk: verdict(ranks[rk], parts[rk]) for rk in rk_list}
+        if all(x[0] is not None for x in v.values()):
+            exact = {rk: v[rk][0] for rk in rk_list}
+            break
+nrk = len(rk_list)
+if exact is not None and nrk == 2:
     prim = ranks["0"]["prim"]
-    eng0 = ([prim] if prim else []) + ranks["0"]["ex"]
+    eng0 = exact["0"]
     print("sixeng_census class=EXACT ranks=%d ok=%d prim_bs=%d prim_kvh=%d "
-          "prim_hs=%d page=%d layers=%d layers_sum=%d geoms=%s" % (
-              nrk, ok, prim[1], prim[2], prim[3],
+          "prim_hs=%d page=%d layers=%d layers_sum=%d geoms=%s "
+          "orphan_prefix=%d" % (
+              nrk, nrk, prim[1], prim[2], prim[3],
               sorted({e[1] * e[2] * slot[e[3]] for e in eng0})[0],
               prim[4], sum(e[4] for e in eng0),
-              sorted({(e[2], e[3]) for e in eng0})))
+              sorted({(e[2], e[3]) for e in eng0}), len(orphans)))
 else:
     print("sixeng_census class=DRIFT ranks=%d ok=%d why=%s" % (
-        nrk, ok, ";".join("%s:%s" % (rk, ",".join(ranks[rk]["why"]))
-                          for rk in sorted(ranks) if ranks[rk]["why"]) or "-"))
+        nrk, ok0, ";".join("%s:%s" % (rk, ",".join(why0[rk]))
+                           for rk in rk_list if rk in why0) or "-"))
 PYEOF
 )
   printf '%s\n' "$SIXENG" | tee -a "$D/markers.txt" >/dev/null
@@ -557,7 +632,7 @@ PYEOF
   if [ "${SIX_CLS:-UNREAD}" = "EXACT" ]; then
     echo "R434_SIXENG_OK ($SIXENG -- the r396 per-group assembly PROVEN LIVE at fp8_e4m3: six engines per rank, equal per-group layer counts, TWO distinct (kvh,hs) geometries, PAGE EQUALITY across all six groups at the F2G-derived fp8 slots [K+V at 1 B/elem, the image's own BYTES_FP8_KV law])"
   else
-    echo "R434_SIXENG: FAIL ($SIXENG -- read $D/sixeng.txt + $D/f2_record.txt; the r396 assembly's structural laws: six groups, equal layers, two geoms, page-equal)"
+    echo "R434_SIXENG: FAIL ($SIXENG -- read $D/sixeng.txt + $D/f2_record.txt; the r396 assembly's structural laws: six groups, equal layers, two geoms, page-equal; a line that lost its Worker_TP prefix is an ORPHAN the census distributes across ranks before judging -- a drift here means a line is truly ABSENT, never merely unprefixed)"
     GATE_FAIL=$((GATE_FAIL+1))
   fi
 fi
@@ -597,7 +672,7 @@ fi
 curl -s -m 120 http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' \
   -d "{\"model\":\"$SERVED\",\"prompt\":\"warmup\",\"max_tokens\":16,\"temperature\":0}" > /dev/null
 sleep 3
-text_battery "$D" "$SERVED"
+text_battery "$D" "$SERVED" chat gemma
 python3 $R/r113_battery.py decode "$SERVED" > "$D/battery.txt" 2>&1 || echo "BATTERY_NONZERO_EXIT r434"
 tail -6 "$D/battery.txt"
 grep -q "DECODE_BATTERY_DONE" "$D/battery.txt" \
@@ -712,6 +787,10 @@ fi
 # at the FIRST TRANSFERS, never at health, so the [r431side] census
 # rides THIS seat, never the boot census) + posture.txt ----
 docker cp $CNAME:/root/serve_full.log "$D/serve.log" >/dev/null 2>&1 || echo "serve.log MISSING r434"
+# mkv: a banked marker's BARE value (line-anchored, so store_lines never
+# matches inside kvop_store_lines) -- the r433 verdict form doubled the key
+# (lmcache=lmcache_lines=7); the banked r434 line reads lmcache=7
+mkv() { grep -o "^$1=[0-9]*" "$2" 2>/dev/null | head -1 | cut -d= -f2; }
 TB=$(gcount "Traceback (most recent call last)")
 LE=$(gcount "LMCache ERROR")
 if [ "${TB:-0}" = "0" ] && [ "${LE:-0}" = "0" ]; then
@@ -724,8 +803,11 @@ fi
   echo "store_lines=$(gcount 'Stored')"
   echo "retrieve_lines=$(gcount 'etriev')"
   echo "kvop_store_lines=$(gcount '\[kvop\] op=store')"
+  echo "kvop_lookup_lines=$(gcount '\[kvop\] op=lookup')"
   echo "kvop_retrieve_lines=$(gcount '\[kvop\] op=retrieve')"
   echo "kvhit_lines=$(gcount '\[kvhit\]')"
+  echo "fmwrap_lines=$(gcount '\[fmwrap\] installed')"
+  echo "fm2_lines=$(gcount '\[fm2\]')"
   echo "fm3_lines=$(gcount '\[fm3\]')"
   echo "coerced_lines=$(gcount '\[r431side\] coerced')"
   echo "r431side_total=$(gcount '\[r431side\]')"
@@ -738,19 +820,33 @@ fi
   echo "mx_backend_lines_post=$(gcount 'Using MX KV attention backend')"
 } > "$D/posture.txt"
 cat "$D/posture.txt"
-# THE POST CENSUS LAWS: the stores + the load-path family fired, the
-# caller-coherent re-publish FIRED (coerced >= 1 and every [r431side]
-# line a coerced-class line -- an unclassed form is a RESEAT-FAIL), the
-# refusals stayed zero through the suite, the posture HELD (gate=on at
-# BOTH workers), and the interop-live form (mxfp4-only) NEVER fired.
+# THE POST CENSUS LAWS (launch-2's re-site round -- every gate now rides
+# the family the fp8 SERVING lane actually fires, proven by the
+# launch-2 log: [kvop] op=lookup x1218 + [kvhit] x1218 + 12 Retrieved
+# INFO lines + G3 byte-equal = the LOAD path live at every level the
+# fp8 lane rides; [fmwrap] installed x3 + [fm2] D2H x2928 = the shadow
+# BOUND in every process with the two-geometry STORE transfers verified
+# through it. THE LANE-CLASS LAWS: [kvop] op=retrieve fires only on
+# EXPLICIT LMCacheEngine.retrieve API calls (the r429 ops-ladder probe
+# family -- launch-2 banked 0 on the serving path, r429's 126 came from
+# the ladder's own python probe); [fm3] is the MX-lane H2D load-transfer
+# family (launch-6 proved it at m8g -- at fp8_e4m3 the loads ride the
+# connector path while the stores ride the shadow; both censuses stay
+# BANKED as the observed lane facts, never gated) -- the coerced >= 1
+# law (every [r431side] line a coerced-class line -- an unclassed form
+# is a RESEAT-FAIL), refusals zero, the posture HELD, interop-live NEVER
 grep -q "store_lines=[1-9][0-9]*" "$D/posture.txt" 2>/dev/null \
   || { echo "R434_STORES: FAIL (zero Stored lines -- the LMC store path never fired; the G3 face stores chunks)"; GATE_FAIL=$((GATE_FAIL+1)); }
-grep -q "kvop_retrieve_lines=[1-9][0-9]*" "$D/posture.txt" 2>/dev/null \
-  || { echo "R434_KVOP_RETRIEVE: FAIL (zero [kvop] op=retrieve lines -- the engine-level retrieve path never fired)"; GATE_FAIL=$((GATE_FAIL+1)); }
+grep -q "kvop_lookup_lines=[1-9][0-9]*" "$D/posture.txt" 2>/dev/null \
+  || { echo "R434_LOADPATH: FAIL (zero [kvop] op=lookup lines -- the engine-level lookup path never fired; the fp8 serving lane proves its loads by the lookup family, never by [kvop] op=retrieve [the explicit-API family])"; GATE_FAIL=$((GATE_FAIL+1)); }
+grep -q "retrieve_lines=[1-9][0-9]*" "$D/posture.txt" 2>/dev/null \
+  || { echo "R434_LOADPATH: FAIL (zero retrieve INFO lines -- the connector-level retrieve never fired)"; GATE_FAIL=$((GATE_FAIL+1)); }
 grep -q "kvhit_lines=[1-9][0-9]*" "$D/posture.txt" 2>/dev/null \
   || { echo "R434_KVHIT: FAIL (zero [kvhit] lines -- the lookup path never fired or never hit)"; GATE_FAIL=$((GATE_FAIL+1)); }
-grep -q "fm3_lines=[1-9][0-9]*" "$D/posture.txt" 2>/dev/null \
-  || { echo "R434_FM3: FAIL (zero [fm3] load-transfer lines -- the transfer path never loaded a row)"; GATE_FAIL=$((GATE_FAIL+1)); }
+grep -q "fmwrap_lines=[3-9]" "$D/posture.txt" 2>/dev/null \
+  || { echo "R434_SHADOW: FAIL (fmwrap=$(mkv fmwrap_lines "$D/posture.txt") installed lines -- the shadow bind never wrapped every process; launch-2 banked 3 [fmwrap] installed seat=instance shadow=True lines, one per process)"; GATE_FAIL=$((GATE_FAIL+1)); }
+grep -q "fm2_lines=[1-9][0-9]*" "$D/posture.txt" 2>/dev/null \
+  || { echo "R434_SHADOW: FAIL (zero [fm2] D2H transfer lines -- the two-geometry store transfers never verified through the shadow; launch-2 banked 2928)"; GATE_FAIL=$((GATE_FAIL+1)); }
 COERCED=$(grep -o 'coerced_lines=[0-9]*' "$D/posture.txt" | head -1 | cut -d= -f2)
 SIDE_TOT=$(grep -o 'r431side_total=[0-9]*' "$D/posture.txt" | head -1 | cut -d= -f2)
 if [ "${COERCED:-0}" -ge 1 ] && [ "${SIDE_TOT:-0}" = "${COERCED:-0}" ]; then
@@ -779,12 +875,8 @@ verify_removed || { GATE_FAIL=$((GATE_FAIL+1)); echo "R434_TEARDOWN: FAIL (stale
 sleep 22
 khealth "$D" "$GATE_K0" r434
 echo "=== [r434] faces complete $(date -u +%Y-%m-%dT%H:%M:%SZ) -- the EXIT trap restores W14 ==="
-# mkv: a banked marker's BARE value (line-anchored, so store_lines never
-# matches inside kvop_store_lines) -- the r433 verdict form doubled the key
-# (lmcache=lmcache_lines=7); the banked r434 line reads lmcache=7
-mkv() { grep -o "^$1=[0-9]*" "$2" 2>/dev/null | head -1 | cut -d= -f2; }
 if [ "$GATE_FAIL" = "0" ]; then
-  echo "R434_GEMMA_FP8BOTH_LMC_VERDICT GREEN GATE_FAIL=0 lmcache=$(mkv lmcache_lines "$D/markers.txt") reseat=$(mkv reseat_lines "$D/markers.txt") coerced=$(mkv coerced_lines "$D/posture.txt") stores=$(mkv store_lines "$D/posture.txt") retrieves=$(mkv retrieve_lines "$D/posture.txt") kvhit=$(mkv kvhit_lines "$D/posture.txt") fm3=$(mkv fm3_lines "$D/posture.txt") refusals=$(mkv refusal_lines_post "$D/posture.txt") gate_on_post=$(mkv gate_on_lines_post "$D/posture.txt") sixeng=$(printf '%s\n' "$SIXENG" | head -1 | cut -c1-60) $(cat "$D/aa_times.txt") $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "R434_GEMMA_FP8BOTH_LMC_VERDICT GREEN GATE_FAIL=0 lmcache=$(mkv lmcache_lines "$D/markers.txt") reseat=$(mkv reseat_lines "$D/markers.txt") coerced=$(mkv coerced_lines "$D/posture.txt") stores=$(mkv store_lines "$D/posture.txt") retrieves=$(mkv retrieve_lines "$D/posture.txt") lookup=$(mkv kvop_lookup_lines "$D/posture.txt") kvhit=$(mkv kvhit_lines "$D/posture.txt") fmwrap=$(mkv fmwrap_lines "$D/posture.txt") fm2=$(mkv fm2_lines "$D/posture.txt") fm3=$(mkv fm3_lines "$D/posture.txt") refusals=$(mkv refusal_lines_post "$D/posture.txt") gate_on_post=$(mkv gate_on_lines_post "$D/posture.txt") sixeng=$(printf '%s\n' "$SIXENG" | head -1 | cut -c1-60) $(cat "$D/aa_times.txt") $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "R434_NEXT: the W14 CLEAN restore (the EXIT trap), then the bank tarball + md5 both sides in SEPARATE ssh calls, then the P7.9 law-11 enumeration amendment naming the fp8-both seats per model"
 else
   echo "R434_GEMMA_FP8BOTH_LMC_VERDICT RED GATE_FAIL=$GATE_FAIL (read the R434_* FAIL lines above + $D/markers.txt + $D/posture.txt + $D/serve.log) $(date -u +%Y-%m-%dT%H:%M:%SZ)"
