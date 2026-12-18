@@ -25,6 +25,12 @@
 #               =greedy is the OPT-OUT historical posture (pre-P6.17
 #               certified bytes). Any other value = default posture.
 #               Evidence: results/2026-11-03-p617a-probcert/ (+p616 lineage).
+#   ARC_SPEC_INDEX_SHARE  r383 (P7.7 qwen4 recipe): 1 appends
+#               index_share_for_mtp_iteration:true to the spec config
+#               (recipes.vllm.ai/Qwen/Qwen4-35B-A3B; the r382 survey
+#               bank). Default UNSET = the r372 byte form (the
+#               default-identical law; the knob composes ONLY inside
+#               the ARC_SPEC!=0 branch -- inert at ARC_SPEC=0).
 #   ARC_LMC     0 no LMCache | 1 D-champion kv-transfer config (P3; default —
 #               the certified posture: LMCacheConnectorV1 + the 10-var
 #               LMCACHE_* chain, keep as a set). P6.47 exception: on ALL
@@ -238,6 +244,16 @@ set -euo pipefail
 #                  unless their switch is set; unset = the stock kit
 #                  posture byte-identical. The r431 gemma leg ran the
 #                  rig-delta build for this channel; r434 commits it)
+#   VLLM_ARC_R435_EVICT passed into the serve env when set (r435: the arm
+#                  of the CPU-LRU eviction + lookup-decision overlay block,
+#                  the same diag channel class as the three above; unset =
+#                  the block INERT)
+#   IEXP_W13B     passed into the serve env when set (r435: the fused
+#                  multi-step draft-decode switch the qwen4 draft_quant kit
+#                  reads at its import; until r435 it lived only in the
+#                  rig-side delta builds' PASS_FORM, so the committed
+#                  channel could not arm the measured MTP posture;
+#                  unset = the kit default)
 ARC_IMAGE=${ARC_IMAGE:-vllm-arc:v0.30.0-b70}
 ARC_NAME=${ARC_NAME:-arc-test}
 ARC_GRAPH=${ARC_GRAPH:-0}
@@ -781,9 +797,18 @@ SPEC_METHOD_FLAG=",\"draft_sample_method\":\"probabilistic\""
 if [ "$ARC_SPEC_METHOD" = "greedy" ]; then
   SPEC_METHOD_FLAG=""
 fi
+# r383 (P7.7): the recipe index-share knob. Default-identical: UNSET
+# (or any value other than 1) leaves the spec config at the r372 byte
+# form; ARC_SPEC_INDEX_SHARE=1 appends the qwen4 recipe field (the
+# r382 survey: the wheel has it at speculative.py:430, the staged
+# checkpoint config does NOT -- a real CLI override, never native).
+SPEC_INDEX_FLAG=""
+if [ "${ARC_SPEC_INDEX_SHARE:-}" = "1" ]; then
+  SPEC_INDEX_FLAG=",\"index_share_for_mtp_iteration\":true"
+fi
 SPEC_FLAG=""
 if [ "$ARC_SPEC" != 0 ]; then
-  SPEC_FLAG="--speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":$ARC_SPEC$SPEC_METHOD_FLAG}'"
+  SPEC_FLAG="--speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":$ARC_SPEC$SPEC_METHOD_FLAG$SPEC_INDEX_FLAG}'"
 fi
 
 # LMCache (P3, certified posture): the D-champion kv-transfer config — exact
@@ -832,6 +857,8 @@ ${VLLM_ARC_LMC_MX_GATE:+export VLLM_ARC_LMC_MX_GATE=${VLLM_ARC_LMC_MX_GATE};}
 ${VLLM_ARC_R429_LADDER:+export VLLM_ARC_R429_LADDER=${VLLM_ARC_R429_LADDER};}
 ${VLLM_ARC_LMC_KVTAG:+export VLLM_ARC_LMC_KVTAG=${VLLM_ARC_LMC_KVTAG};}
 ${VLLM_ARC_R431_GEMMA:+export VLLM_ARC_R431_GEMMA=${VLLM_ARC_R431_GEMMA};}
+${VLLM_ARC_R435_EVICT:+export VLLM_ARC_R435_EVICT=${VLLM_ARC_R435_EVICT};}
+${IEXP_W13B:+export IEXP_W13B=${IEXP_W13B};}
 ${VLLM_ARC_GRAPH_EXEC_DB:+export VLLM_ARC_GRAPH_EXEC_DB=${VLLM_ARC_GRAPH_EXEC_DB};}
 ${ARC_MXKV_VERIFY_DECODER:+export ARC_MXKV_VERIFY_DECODER=${ARC_MXKV_VERIFY_DECODER};}
 ${ARC_MXKV_NATIVE:+export ARC_MXKV_NATIVE=${ARC_MXKV_NATIVE};}
