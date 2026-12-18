@@ -65,7 +65,12 @@
 #   IDENT          the wrong responder identity -> the identity hard stop
 #   BOOTDEAD       the engine never alive -> boot FAIL + identity FAIL,
 #                  rc=1, W14 restored
-#   BUSY           a live runner pid -> rc=2 (the one-runner law)
+#   BUSY           a REAL live foreign pid (a spawned sleeper) -> rc=2
+#                  (the one-runner law; the SELF-skip exercised in every
+#                  leg -- the stub always lists the caller's own pid)
+#   BUSY_GHOST     a DEAD candidate pid (the rig's launch-race class:
+#                  a $( ) fork that raced its own listing) -> the ghost
+#                  SKIPPED, the leg proceeds to the port hard stop
 #   STALE          a prior leg's file in the leg dir -> rc=2
 #   IB_NOARMED     2 armed lines -> the census IFAIL
 #   IB_NOADAPT     no adapter=2 line -> the census IFAIL + engine_pid=0
@@ -115,8 +120,8 @@ for pair in "$SS 8c538bc534cf94d038a8f337dd16205c serve_script" \
 done
 # the runner == the emitted bytes (a regen drift refuses the twin)
 GOTR=$(md5sum "$RUNNER" | cut -d' ' -f1)
-[ "$GOTR" = "066d6c8a9032210870018f0864a66492" ] && { echo "  ok   runner md5 == the emitted bytes"; PASS=$((PASS+1)); } \
-  || { echo "  FAIL runner md5 $GOTR != 066d6c8a9032210870018f0864a66492 (regen + re-emit)"; FAIL=$((FAIL+1)); }
+[ "$GOTR" = "9e2f69fcd0bc5f462a3e107d661ac236" ] && { echo "  ok   runner md5 == the emitted bytes"; PASS=$((PASS+1)); } \
+  || { echo "  FAIL runner md5 $GOTR != 9e2f69fcd0bc5f462a3e107d661ac236 (regen + re-emit)"; FAIL=$((FAIL+1)); }
 # every heredoc tag digit-free + every heredoc body python-compilable
 PYR=$(python - "$RUNNER" <<'TWEOF'
 import re, sys
@@ -448,7 +453,19 @@ exit 0
 STUB
 cat > "$SB/bin/pgrep" <<'STUB'
 #!/usr/bin/bash
-[ -f "${TWIN_SB:?}/state/busy" ] && echo 999999
+# faithful to the real `pgrep -f 'r4[0-9][0-9]_[a-z0-9_]*\.sh'`: the
+# CALLER's own pid is ALWAYS listed (the runner's own cmdline matches the
+# pattern -- every leg exercises the one-runner law's SELF-skip), plus
+# the busy-state candidates
+out="$PPID"
+if [ -f "${TWIN_SB:?}/state/busy" ]; then
+  # a REAL live foreign runner: a sleeper whose cmdline (sleep ...) never
+  # carries the SELF name -- the honest busy-refusal shape, never a ghost
+  /usr/bin/nohup /usr/bin/sleep 600 >/dev/null 2>&1 &
+  out="$out $!"
+fi
+[ -f "$TWIN_SB/state/busy_ghost" ] && out="$out 999999"
+echo "$out"
 exit 0
 STUB
 cat > "$SB/bin/sleep" <<'STUB'
@@ -740,7 +757,14 @@ no "HOT_CHAIN_CLOSE OK" "BOOTDEAD no hot chain"
 echo "== ARM BUSY (the one-runner law)"
 run_leg BUSY busy
 ok "R435_BUSY (another runner is live" "BUSY the refusal"
+ok "\[.*600" "BUSY a REAL live foreign pid (the sleeper), never a ghost"
 rc 2 "BUSY rc=2"
+
+echo "== ARM BUSY_GHOST (the launch-race regression: the rig's dead-candidate pid is never a live runner)"
+run_leg BUSY_GHOST busy_ghost port_bound
+no "R435_BUSY" "BUSY_GHOST no self-refusal (the ghost candidate skipped)"
+ok "R435_W14_STOP: FAIL (host port 8000" "BUSY_GHOST the leg proceeded to the port hard stop"
+rc 1 "BUSY_GHOST rc=1 (the port refusal, never the busy refusal)"
 
 echo "== ARM STALE (the stale leg dir law)"
 run_leg STALE stale_legdir

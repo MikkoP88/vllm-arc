@@ -114,7 +114,11 @@ SELF=${0##*/}
 BUSY=""
 for p in $(pgrep -f 'r4[0-9][0-9]_[a-z0-9_]*\.sh' 2>/dev/null); do
   cl=$(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null)
-  case "$cl" in *"$SELF"*) continue ;; esac
+  # the empty-cmdline candidate is a DEAD/TRANSIENT pid (a $( ) fork that
+  # raced its own listing -- the launch-race class seen live on the rig;
+  # an unreaped zombie reads empty too) -- never a LIVE foreign runner;
+  # a live runner's cmdline is always readable + carries its script name
+  case "$cl" in ""|"*$SELF"*) continue ;; esac
   BUSY="$BUSY$p[$cl] "
 done
 [ -z "$BUSY" ] \
