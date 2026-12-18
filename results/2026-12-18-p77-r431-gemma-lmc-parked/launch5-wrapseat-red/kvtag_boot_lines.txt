@@ -1,0 +1,12 @@
+(Worker_TP1 pid=728) [kvwrap] deferred lmcache=absent conn=0/4 pid=728
+(Worker_TP0 pid=727) [kvwrap] deferred lmcache=absent conn=0/4 pid=727
+(Worker_TP1 pid=728) [kvseedwrap] installed seats=2 at=vllm.v1.worker.mamba_utils,vllm_gaudi.xpu.patches.mamba_lmcache_glue deferred=0 pid=728
+(Worker_TP0 pid=727) [kvseedwrap] installed seats=2 at=vllm.v1.worker.mamba_utils,vllm_gaudi.xpu.patches.mamba_lmcache_glue deferred=0 pid=727
+(Worker_TP1 pid=728) [32;20m[2026-12-17 13:19:31,546] LMCache INFO:[0m [kvtag] role=worker sig=v1,kv-mxfp8,dt-float16,attn-L10G6Tuint8,idx-,mam- walk=scheduler-config cache_dtype=mxfp8 model_dtype=float16 attn_groups=6 idx_layers=0 mamba=0 [3m(vllm_v1_adapter.py:2586:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=727) [32;20m[2026-12-17 13:19:31,551] LMCache INFO:[0m [kvtag] role=worker sig=v1,kv-mxfp8,dt-float16,attn-L10G6Tuint8,idx-,mam- walk=scheduler-config cache_dtype=mxfp8 model_dtype=float16 attn_groups=6 idx_layers=0 mamba=0 [3m(vllm_v1_adapter.py:2586:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP1 pid=728) [kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=1 pid=728
+(Worker_TP0 pid=727) [kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=1 pid=727
+(EngineCore pid=483) [kvwrap] deferred lmcache=absent conn=0/4 pid=483
+(EngineCore pid=483) [kvseedwrap] deferred seed-absent pid=483
+(EngineCore pid=483) [32;20m[2026-12-17 13:21:15,671] LMCache INFO:[0m [kvtag] role=scheduler sig=v1,kv-mxfp8,dt-float16,attn-L10G6Tuint8,idx-,mam- walk=handoff cache_dtype=mxfp8 model_dtype=float16 attn_groups=6 idx_layers=0 mamba=0 [3m(vllm_v1_adapter.py:2586:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(EngineCore pid=483) [kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=1 pid=483

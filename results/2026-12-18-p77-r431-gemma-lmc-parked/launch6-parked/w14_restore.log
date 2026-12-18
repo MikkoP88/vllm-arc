@@ -1,0 +1,9 @@
+W14_ATTEMPT 1 2026-12-17T19:32:15Z
+W14_STALE_BATON_DIRS_REMOVED=0
+W14_GPU_MEM_BEFORE_BOOT dev0=43MiB dev1=43MiB
+W14_ENGINE_SETTLE 2026-12-17T19:36:17Z attempt=1 since_restart=241s (no boot inside 240s of the restart -- the r425 bcs-reset class)
+W14_SERVE_LAUNCHED 2026-12-17T19:36:17Z log=/root/build/logs/w14_restore_20261217_193215/w14_serve_only.out
+W14_HEALTH_OK 2026-12-17T19:40:39Z
+W14_KERNEL_EVENTS n=0 (xe engine resets / coredumps / wedged lines new during this restore; 0 is clean)
+W14_GEN_OK text=" Helsinki, which is also the country's" finish=length
+W14_FINAL rc=0 evidence=/root/build/logs/w14_restore_20261217_193215

@@ -1,0 +1,7 @@
+NOTE: ARC_LMC=1 forced on ARC_KVDTYPE=mxfp8 — legal + byte-exact since the r249 interop (P-H4 posture-aware gate); r176 store tax on cold faces, r249 re-hit win 6.18->1.89 s on warm
+ARC_CONTAINER_FRESH image=vllm-arc:v0.30.0-b70-p74t id=654c35512c20 model=/models/gemma4-31b ple=none (recreated from none)
+16b6183b2d2a1ebeaa8ad4c5073f9e14ce178145aae96738ed6bb2bfc8302450
+ARC_SERVE_LAUNCHED image=vllm-arc:v0.30.0-b70-p74t name=arc-p74t model=/models/gemma4-31b served=gemma4-31b quant=fp8 qcfg= graph=1 spec=0 gmu=0.8 maxlen=65536 mnbt=8192 seqs=64 fp8=0 xgc=0 tmpl=/root/build/chat_template_gemma4.jinja rp= tp= port=8000 03:16:52
+ARC_SERVE_KNOBS dtype=float16 kvdtype=mxfp8 attn_fa2=1 03:16:52
+ARC_SERVE_SKIN family=gemma tmpl=/root/build/chat_template_gemma4.jinja rp=<none> tp=<none> 03:16:52
+ARC_SERVE_P7 textonly=0 compile=default topk=default plecache=default idxdtype=default 03:16:52
