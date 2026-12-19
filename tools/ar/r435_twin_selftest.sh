@@ -53,7 +53,7 @@
 #   XT_METRICS     the meter external all 0.0% but the /metrics
 #                  counters non-zero -> GREEN via the OR side
 #   KIT_FAIL       the KITPROOF INERT arm prints FAIL -> hard stop rc=1,
-#                  never booted, W14 restored
+#                  never booted, the preflight-clean exit (no restore)
 #   KIT_LEAK       an [r435 line in the INERT arm -> the ARM-law leak
 #                  hard stop
 #   KIT_WEAK       the ARMED arm lacks the terminal poll line -> hard
@@ -66,12 +66,15 @@
 #   BOOTDEAD       the engine never alive -> boot FAIL + identity FAIL,
 #                  rc=1, W14 restored
 #   BUSY           a REAL live foreign pid (a spawned sleeper) -> rc=2
-#                  (the one-runner law; the SELF-skip exercised in every
-#                  leg -- the stub always lists the caller's own pid)
+#                  (the one-runner law; EVERY leg lists BOTH caller
+#                  classes -- the dead $( ) fork [ghost] + a LIVE
+#                  SELF-NAMED pid -- so a case-arm regression reds
+#                  every leg: the launch-2 class, unmaskable)
 #   BUSY_GHOST     a DEAD candidate pid (the rig's launch-race class:
 #                  a $( ) fork that raced its own listing) -> the ghost
 #                  SKIPPED, the leg proceeds to the port hard stop
-#   STALE          a prior leg's file in the leg dir -> rc=2
+#   STALE          a prior leg's file in the leg dir -> rc=2, the clean
+#                  exit
 #   IB_NOARMED     2 armed lines -> the census IFAIL
 #   IB_NOADAPT     no adapter=2 line -> the census IFAIL + engine_pid=0
 #   IB_TIMEOUT     a timeout=1 seated line -> malformed IFAIL
@@ -84,6 +87,13 @@
 #   CHAINDEAD      the engine dies at the last /metrics read -> the leg
 #                  still GREEN, the trap restores W14 (no HOT_CHAIN)
 #
+# THE TRAP-RESTORE OWNERSHIP LAW (the launch-2 fix, pinned both ways):
+# every PRE-STOP refusal (BUSY/STALE/KIT_*) exits CLEAN -- R435_EXIT_
+# CLEAN, no W14_FINAL, the rig stands as the shipper left it; every
+# POST-STOP stop (PORT/IDENT/BOOTDEAD/PARIS/CHAINDEAD + the lane-red
+# arms) fires the W14_FINAL restore -- the leg owns the restore only
+# past its own docker stop.
+
 # Run GREEN TWICE (the stability law): two consecutive full runs, byte-
 # comparable verdict lines. Exit 0 only on a fully green battery.
 set -uo pipefail
@@ -120,8 +130,8 @@ for pair in "$SS 8c538bc534cf94d038a8f337dd16205c serve_script" \
 done
 # the runner == the emitted bytes (a regen drift refuses the twin)
 GOTR=$(md5sum "$RUNNER" | cut -d' ' -f1)
-[ "$GOTR" = "9e2f69fcd0bc5f462a3e107d661ac236" ] && { echo "  ok   runner md5 == the emitted bytes"; PASS=$((PASS+1)); } \
-  || { echo "  FAIL runner md5 $GOTR != 9e2f69fcd0bc5f462a3e107d661ac236 (regen + re-emit)"; FAIL=$((FAIL+1)); }
+[ "$GOTR" = "6f470e3f77587860dbe11b5688dc4630" ] && { echo "  ok   runner md5 == the emitted bytes"; PASS=$((PASS+1)); } \
+  || { echo "  FAIL runner md5 $GOTR != 6f470e3f77587860dbe11b5688dc4630 (regen + re-emit)"; FAIL=$((FAIL+1)); }
 # every heredoc tag digit-free + every heredoc body python-compilable
 PYR=$(python - "$RUNNER" <<'TWEOF'
 import re, sys
@@ -451,13 +461,25 @@ cat > "$SB/bin/ss" <<'STUB'
 [ -f "${TWIN_SB:?}/state/port_bound" ] && echo "LISTEN 0 0 0.0.0.0:8000 0.0.0.0:*"
 exit 0
 STUB
+# the LIVE SELF-NAMED stand-in (launch 2's refused class): a spawned bash
+# whose cmdline carries the runner basename and stays readable at loop
+# time -- EVERY leg now exercises BOTH of the one-runner law's skip
+# classes (the dead $( ) fork [ghost] + the live self-named pid); a
+# case-arm regression (the quoted-glob alternation) reds EVERY leg with
+# R435_BUSY -- the blind spot that let launch 2 reach the rig is closed.
+# printf, never a heredoc: the static gate's heredoc census pins 7
+printf '%s\n' '#!/usr/bin/bash' '/usr/bin/sleep 600' \
+  > "$SB/r435_evict_exthr_instrument.sh.fake"
 cat > "$SB/bin/pgrep" <<'STUB'
 #!/usr/bin/bash
-# faithful to the real `pgrep -f 'r4[0-9][0-9]_[a-z0-9_]*\.sh'`: the
-# CALLER's own pid is ALWAYS listed (the runner's own cmdline matches the
-# pattern -- every leg exercises the one-runner law's SELF-skip), plus
-# the busy-state candidates
+# faithful to the real `pgrep -f 'r4[0-9][0-9]_[a-z0-9_]*\.sh'` on the
+# rig: BOTH of the caller's own classes are ALWAYS listed -- the dead
+# $( ) fork (cmdline EMPTY at loop time: the GHOST class, launch 1) and
+# a LIVE SELF-NAMED pid (cmdline readable, carries the runner basename:
+# the class launch 2 refused) -- plus the busy-state candidates
 out="$PPID"
+/usr/bin/nohup /usr/bin/bash "${TWIN_SB:?}/r435_evict_exthr_instrument.sh.fake" >/dev/null 2>&1 &
+out="$out $!"
 if [ -f "${TWIN_SB:?}/state/busy" ]; then
   # a REAL live foreign runner: a sleeper whose cmdline (sleep ...) never
   # carries the SELF name -- the honest busy-refusal shape, never a ghost
@@ -527,6 +549,7 @@ run_leg() {  # $1 = arm name; the rest = the state files to inject
 # ============================== POS ==============================
 echo "== ARM POS (the full GREEN leg, the hot-chain close kept)"
 run_leg POS
+no "R435_BUSY" "POS no self-refusal (BOTH caller classes skipped every leg: the dead $( ) fork ghost + the LIVE self-named pid)"
 rc 0 "POS rc=0"
 ok "R435_PREFLIGHT_OK (serve=8c538bc534cf94d038a8f337dd16205c overlay=021012ac01353174ae13f87e192fb713 adapter=3f16604588d11a3286b13baedf225c1f shadow=6c4dd9f4372b895a8bfa7811b3ab9619-in-image" "POS preflight pins"
 ok "R435_KITPROOF_OK (both arms green" "POS kitproof both arms"
@@ -710,26 +733,30 @@ run_leg KIT_FAIL kitproof_fail
 ok "R435_KITPROOF_INERT_FAIL" "KIT_FAIL the refusal"
 no "R435_W14_STOPPED" "KIT_FAIL never reached the W14 stop"
 no "R435_BOOT_OK" "KIT_FAIL never booted"
-ok "W14_FINAL rc=0 GEN_OK" "KIT_FAIL the trap restored W14"
+ok "R435_EXIT_CLEAN" "KIT_FAIL the preflight-clean exit (the KITPROOF refusal never touched W14)"
+no "W14_FINAL rc=0 GEN_OK" "KIT_FAIL no needless W14 restore"
 rc 1 "KIT_FAIL rc=1"
 
 echo "== ARM KIT_LEAK (an armed line without the arm env)"
 run_leg KIT_LEAK kitproof_inert_leak
 ok "R435_KITPROOF_INERT_LEAK" "KIT_LEAK the ARM-law leak hard stop"
 no "R435_BOOT_OK" "KIT_LEAK never booted"
-ok "W14_FINAL rc=0 GEN_OK" "KIT_LEAK W14 restored"
+ok "R435_EXIT_CLEAN" "KIT_LEAK the preflight-clean exit (W14 never touched)"
+no "W14_FINAL rc=0 GEN_OK" "KIT_LEAK no needless W14 restore"
 rc 1 "KIT_LEAK rc=1"
 
 echo "== ARM KIT_WEAK (the armed arm without the terminal poll line)"
 run_leg KIT_WEAK kitproof_armed_weak
 ok "R435_KITPROOF_ARMED_WEAK" "KIT_WEAK the hard stop"
-ok "W14_FINAL rc=0 GEN_OK" "KIT_WEAK W14 restored"
+ok "R435_EXIT_CLEAN" "KIT_WEAK the preflight-clean exit (W14 never touched)"
+no "W14_FINAL rc=0 GEN_OK" "KIT_WEAK no needless W14 restore"
 rc 1 "KIT_WEAK rc=1"
 
 echo "== ARM KIT_SEATS (the armed arm without the match/alloc seats)"
 run_leg KIT_SEATS kitproof_armed_seats
 ok "R435_KITPROOF_ARMED_SEATS" "KIT_SEATS the hard stop"
-ok "W14_FINAL rc=0 GEN_OK" "KIT_SEATS W14 restored"
+ok "R435_EXIT_CLEAN" "KIT_SEATS the preflight-clean exit (W14 never touched)"
+no "W14_FINAL rc=0 GEN_OK" "KIT_SEATS no needless W14 restore"
 rc 1 "KIT_SEATS rc=1"
 
 echo "== ARM PORT (an unknown listener on host 8000)"
@@ -758,17 +785,23 @@ echo "== ARM BUSY (the one-runner law)"
 run_leg BUSY busy
 ok "R435_BUSY (another runner is live" "BUSY the refusal"
 ok "\[.*600" "BUSY a REAL live foreign pid (the sleeper), never a ghost"
+no "instrument.sh.fake" "BUSY lists no SELF-named candidate (live + readable + self-named -> SKIPPED, the launch-2 class)"
+ok "R435_EXIT_CLEAN" "BUSY the preflight-clean exit (W14 never touched)"
+no "W14_FINAL rc=0 GEN_OK" "BUSY no needless W14 restore"
 rc 2 "BUSY rc=2"
 
 echo "== ARM BUSY_GHOST (the launch-race regression: the rig's dead-candidate pid is never a live runner)"
 run_leg BUSY_GHOST busy_ghost port_bound
 no "R435_BUSY" "BUSY_GHOST no self-refusal (the ghost candidate skipped)"
 ok "R435_W14_STOP: FAIL (host port 8000" "BUSY_GHOST the leg proceeded to the port hard stop"
+ok "W14_FINAL rc=0 GEN_OK" "BUSY_GHOST the post-stop restore fires (the ownership law: past its own stop the leg owns the restore)"
 rc 1 "BUSY_GHOST rc=1 (the port refusal, never the busy refusal)"
 
 echo "== ARM STALE (the stale leg dir law)"
 run_leg STALE stale_legdir
 ok "R435_STALE_LEGDIR (the leg dir" "STALE the refusal"
+ok "R435_EXIT_CLEAN" "STALE the preflight-clean exit (W14 never touched)"
+no "W14_FINAL rc=0 GEN_OK" "STALE no needless W14 restore"
 rc 2 "STALE rc=2"
 
 echo "== ARM IB_NOARMED (2 armed lines)"

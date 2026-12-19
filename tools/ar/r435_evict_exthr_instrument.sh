@@ -103,6 +103,35 @@ R435_MIX1_SEV=NONE
 R435_CHAIN=0
 mkdir -p "$D"
 
+# ---- THE EXIT TRAP, ARMED FROM THE START (the launch-2 lesson) ----
+# every exit prints its W14 disposition -- never silence: a preflight
+# refusal prints R435_EXIT_CLEAN (W14 never touched, no restore owed),
+# the green keep prints HOT_CHAIN_CLOSE, any exit past the leg's own
+# docker stop restores W14. Launch 2's refusal exited BEFORE the trap
+# was armed (the trap sat down in the function-definition block, armed
+# at line ~206 vs the one-runner law at ~113) -- the refusal printed
+# NOTHING, and the silence was misread as a mid-flight restore (none
+# ran: no restore log existed, W14 stayed up from the prior leg's
+# GEN_OK). Armed here, before the first law. w14_restore/hotchain_ok
+# stay defined below -- the preflight path calls neither (R435_CHAIN=0
+# and R435_W14_TOUCHED unset until the leg's own stop).
+on_exit() {
+  local rc=$?
+  if [ "${R435_CHAIN:-0}" = "1" ] && hotchain_ok; then
+    echo "HOT_CHAIN_CLOSE OK $(date -u +%Y-%m-%dT%H:%M:%SZ) (exit rc=$rc) -- $CNAME left SERVING: health-200 + the identity $SERVED + ONE REAL GENERATION (Paris); W14 NOT restored (the owner's hot-chain ruling); the next leg's preflight removes this chain head"
+    return 0
+  fi
+  if [ "${R435_W14_TOUCHED:-0}" != "1" ]; then
+    # a PRE-STOP refusal (stale leg dir / one-runner / md5 census /
+    # KITPROOF): the leg died BEFORE the W14 stop -- W14 was never
+    # touched, no restore is owed
+    echo "R435_EXIT_CLEAN (rc=$rc -- a preflight refusal: W14 never touched, no restore owed; the rig stands as the shipper left it)"
+    return 0
+  fi
+  w14_restore
+}
+trap on_exit EXIT
+
 # ---- THE STALE-LEGDIR LAW (the launch redirect's OPEN leg.log lives in
 # $D -- everything else is a prior leg's residue and refuses) ----
 STALE=$(ls -A "$D" 2>/dev/null | grep -v '^leg\.log$' | head -6 | tr '\n' ' ')
@@ -117,8 +146,13 @@ for p in $(pgrep -f 'r4[0-9][0-9]_[a-z0-9_]*\.sh' 2>/dev/null); do
   # the empty-cmdline candidate is a DEAD/TRANSIENT pid (a $( ) fork that
   # raced its own listing -- the launch-race class seen live on the rig;
   # an unreaped zombie reads empty too) -- never a LIVE foreign runner;
-  # a live runner's cmdline is always readable + carries its script name
-  case "$cl" in ""|"*$SELF"*) continue ;; esac
+  # a live runner's cmdline is always readable + carries its script name.
+  # TWO SEPARATE TESTS, never a case alternation: in `""|"*$SELF"*` the
+  # leading glob lands INSIDE the quotes (a literal asterisk) -- the
+  # self-match arm silently dead on BOTH bashes (launch 2: the runner's
+  # own live pid refused by its own law)
+  [ -z "$cl" ] && continue
+  case "$cl" in *"$SELF"*) continue ;; esac
   BUSY="$BUSY$p[$cl] "
 done
 [ -z "$BUSY" ] \
@@ -182,15 +216,6 @@ hotchain_ok() {  # the close-time liveness proof: health-200 + the identity
     2>/dev/null | grep -q "Paris"
 }
 
-on_exit() {
-  local rc=$?
-  if [ "${R435_CHAIN:-0}" = "1" ] && hotchain_ok; then
-    echo "HOT_CHAIN_CLOSE OK $(date -u +%Y-%m-%dT%H:%M:%SZ) (exit rc=$rc) -- $CNAME left SERVING: health-200 + the identity $SERVED + ONE REAL GENERATION (Paris); W14 NOT restored (the owner's hot-chain ruling); the next leg's preflight removes this chain head"
-    return 0
-  fi
-  w14_restore
-}
-trap on_exit EXIT
 gcount() {
   local c
   c=$(docker exec $CNAME grep -c "$1" /root/serve_full.log 2>/dev/null)
@@ -1461,6 +1486,11 @@ fi
 # engine. The stop is a GATE: the leg STOPS unless radiance-test is
 # gone AND host port 8000 has no listener (the EXIT trap restores W14).
 docker stop radiance-test >/dev/null 2>&1
+R435_W14_TOUCHED=1  # the trap's restore gate: past the STOP the leg OWNS
+                    # the W14 restore; every earlier refusal leaves the
+                    # rig untouched and must NOT restore (launch 2: the
+                    # trap fired a full 5-min W14 reboot on a clean
+                    # preflight refusal that never touched it)
 if docker ps --format '{{.Names}}' | grep -qx radiance-test; then
   echo "R435_W14_STOP: FAIL (radiance-test still running after docker stop -- never boot the arc server beside the port owner; the leg STOPS HERE, the trap restores W14)"; exit 1
 fi
