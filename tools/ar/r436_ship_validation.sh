@@ -56,7 +56,7 @@ SS_MD5=8c538bc534cf94d038a8f337dd16205c
 DET_MD5=d66d4d7db4a8b3852cc96baab90d58be
 AD_MD5=3f16604588d11a3286b13baedf225c1f
 
-echo "== r435 ship (the eviction+lookup instrument + exthr erratum leg)"
+echo "== r436 ship (the dense qwen3.8 churn-cell load proof leg)"
 # the four shipped files + this shipper itself: TRACKED-COMMITTED-CLEAN
 for f in "$RUNNER" "$SS" "$DET" "$AD" tools/ar/r436_ship_validation.sh; do
   [ -f "$REPO/$f" ] || { echo "R436_SHIP_NO_FILE $f"; exit 1; }
