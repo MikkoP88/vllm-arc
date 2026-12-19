@@ -22,7 +22,9 @@
 # kvdtype=fp8_e4m3, family=qwen) + the DENSE ENGINE CENSUS (the 4-engine
 # topology: vllm-instance + vllm-instance-mamba per worker, the hybrid
 # attn-17/mamba-48 line, the kv_shape=(17, 2, 832, 2, 256) metadata x2,
-# the r43kvfmt/r43xfer transfer markers, the XPU pool 398,363) + the full
+# the XPU pool 398,363; the first-use r43kvfmt/r43xfer transfer markers
+# are emitted by the stub curl LAZILY on the first generation -- never at
+# boot, the launch-1 lesson) + the full
 # instrument census block (the [r435wrap]/[r435pool]/[r435occ] families,
 # the kvtag + r421 lines, the meter lines); the stub curl appends the
 # load events (the DENSE no-indexer form: idx=0 extras=0, attn>0) / store
@@ -61,6 +63,9 @@
 #                  GATE red
 #   TOPO_DRIFT     the kv metadata absent -> the dense topology census
 #                  R436_TOPOLOGY red (the drift from the r433 bank)
+#   XFER_ABSENT    the first-use transfer markers never materialize ->
+#                  R436_TOPOLOGY_TRANSFER red post-battery (the boot read
+#                  is 0 by design in every leg -- the split census)
 #   RING           a scratch/ring line MATERIALIZES -> R436_ZERORING
 #                  red (the r404 section-H law violated live)
 #   LOADEQ_IDX     a load event with idx!=0 -> the dense equality gate
@@ -166,8 +171,8 @@ for pair in "$SS 8c538bc534cf94d038a8f337dd16205c serve_script" \
 done
 # the runner == the emitted bytes (a regen drift refuses the twin)
 GOTR=$(md5sum "$RUNNER" | cut -d' ' -f1)
-[ "$GOTR" = "6080d63d54c464788d8ab09fc0383584" ] && { echo "  ok   runner md5 == the emitted bytes"; PASS=$((PASS+1)); } \
-  || { echo "  FAIL runner md5 $GOTR != 6080d63d54c464788d8ab09fc0383584 (regen + re-emit)"; FAIL=$((FAIL+1)); }
+[ "$GOTR" = "ffe8384ca5661253e0a87944620cbc6f" ] && { echo "  ok   runner md5 == the emitted bytes"; PASS=$((PASS+1)); } \
+  || { echo "  FAIL runner md5 $GOTR != ffe8384ca5661253e0a87944620cbc6f (regen + re-emit)"; FAIL=$((FAIL+1)); }
 # every heredoc tag digit-free + every heredoc body python-compilable
 PYR=$(python - "$RUNNER" <<'TWEOF'
 import re, sys
@@ -368,6 +373,21 @@ meter_append() {
   if [ -f "$STATE/exthr_metrics" ]; then EXT=0.0; else EXT=1.5; fi
   echo "Avg prompt throughput: 1234.5 tok/s, Avg generation throughput: 56.7 tok/s, Running: 1 reqs, Prefix cache hit rate: 0.0%, External prefix cache hit rate: $EXT%" >> "$STATE/serve_full.log"
 }
+# the FIRST-USE transfer markers (the r436 launch-1 lesson): the installed
+# r418 shadow prints [r43kvfmt]/[r43xfer] when the FIRST request's KV format
+# is detected -- 8 s AFTER health-200 in the live leg, NEVER at boot -- so
+# they are emitted here, lazily, on the first body-bearing call; the
+# boot-time census reads 0 exactly as launch 1 did, the post-battery census
+# (the complete log) reads them.  xfer_absent = the defect state.
+if [ -n "$data" ] && [ ! -f "$STATE/xfer_lazy_done" ]; then
+  if [ ! -f "$STATE/xfer_absent" ]; then
+    echo "(Worker_TP1 pid=1144) [r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=503 BS=832 TWO=2 HS=512 strided=False form=dim2)" >> "$STATE/serve_full.log"
+    echo "(Worker_TP0 pid=1038) [r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=503 BS=832 TWO=2 HS=512 strided=False form=dim2)" >> "$STATE/serve_full.log"
+    echo "(Worker_TP1 pid=1144) [r43xfer] TWO_HS interleaved branch live: NB=503 BS=832 L=17 H=512 nslots=832 dir=D2H" >> "$STATE/serve_full.log"
+    echo "(Worker_TP0 pid=1038) [r43xfer] TWO_HS interleaved branch live: NB=503 BS=832 L=17 H=512 nslots=832 dir=D2H" >> "$STATE/serve_full.log"
+  fi
+  touch "$STATE/xfer_lazy_done"
+fi
 case "$url" in
   */health)
     n=0
@@ -543,15 +563,17 @@ echo "ARC_SERVE_SKIN family=qwen tmpl=__qwen_default__ rp=<none> tp=<none>"
   if [ -f "$STATE/topo_drift" ]; then
     echo "LMCache hybrid mode: attn layers=17 mamba layers=48 (fa_gidx=3 fa_gidxs=[3] mamba_gidxs=[0, 1, 2] page_bytes=851968 tpp=832)"
     echo "LMCache hybrid mode: attn layers=17 mamba layers=48 (fa_gidx=3 fa_gidxs=[3] mamba_gidxs=[0, 1, 2] page_bytes=851968 tpp=832)"
+    echo "LMCache hybrid mode: attn layers=17 mamba layers=48 (fa_gidx=3 fa_gidxs=[3] mamba_gidxs=[0, 1, 2] page_bytes=851968 tpp=832)"
+    echo "Hybrid model: forcing lmcache chunk_size 1024 -> 832 (mamba tokens_per_page)"
     echo "Hybrid model: forcing lmcache chunk_size 1024 -> 832 (mamba tokens_per_page)"
     echo "Hybrid model: forcing lmcache chunk_size 1024 -> 832 (mamba tokens_per_page)"
     echo "Creating LMCacheEngine instance vllm-instance (cache_engine.py:2175:lmcache.v1.cache_engine)"
     echo "Creating LMCacheEngine instance vllm-instance-mamba (cache_engine.py:2175:lmcache.v1.cache_engine)"
-    echo "[r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=503 BS=832 TWO=2 HS=512)"
-    echo "[r43xfer] TWO_HS interleaved branch live: NB=503 BS=832 L=17 H=512 nslots=832 dir=D2H"
   else
     echo "LMCache hybrid mode: attn layers=17 mamba layers=48 (fa_gidx=3 fa_gidxs=[3] mamba_gidxs=[0, 1, 2] page_bytes=851968 tpp=832)"
     echo "LMCache hybrid mode: attn layers=17 mamba layers=48 (fa_gidx=3 fa_gidxs=[3] mamba_gidxs=[0, 1, 2] page_bytes=851968 tpp=832)"
+    echo "LMCache hybrid mode: attn layers=17 mamba layers=48 (fa_gidx=3 fa_gidxs=[3] mamba_gidxs=[0, 1, 2] page_bytes=851968 tpp=832)"
+    echo "Hybrid model: forcing lmcache chunk_size 1024 -> 832 (mamba tokens_per_page)"
     echo "Hybrid model: forcing lmcache chunk_size 1024 -> 832 (mamba tokens_per_page)"
     echo "Hybrid model: forcing lmcache chunk_size 1024 -> 832 (mamba tokens_per_page)"
     echo "Hybrid register_kv_caches: 17 attn tensors (engine expects 17 layers)"
@@ -561,10 +583,6 @@ echo "ARC_SERVE_SKIN family=qwen tmpl=__qwen_default__ rp=<none> tp=<none>"
     echo "Creating LMCacheEngine instance vllm-instance (cache_engine.py:2175:lmcache.v1.cache_engine)"
     echo "Creating LMCacheEngine instance vllm-instance-mamba (cache_engine.py:2175:lmcache.v1.cache_engine)"
     echo "Creating LMCacheEngine instance vllm-instance-mamba (cache_engine.py:2175:lmcache.v1.cache_engine)"
-    echo "[r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=503 BS=832 TWO=2 HS=512)"
-    echo "[r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=503 BS=832 TWO=2 HS=512)"
-    echo "[r43xfer] TWO_HS interleaved branch live: NB=503 BS=832 L=17 H=512 nslots=832 dir=D2H"
-    echo "[r43xfer] TWO_HS interleaved branch live: NB=503 BS=832 L=17 H=512 nslots=832 dir=D2H"
   fi
   echo "XPU KV cache size: 398,363 tokens, Maximum concurrency for 262,144 tokens per request: 1.52x"
 } >> "$STATE/serve_full.log"
@@ -705,7 +723,9 @@ ok "R436_IBOOT_OK (the instrument live in 3 seated processes" "POS iboot ok"
 ok "r421_boot_census walk_handoff=1 wrap=1 hook_ok=1 hook_failed=0 hybrid_prefix=0" "POS r421 boot census"
 ok "R436_TOPOLOGY_OK (the dense engine topology EXACTLY as the r433 bank" "POS the dense topology census"
 ok "R436_ZERORING_OK (THE ZERO-RING EXPECTATION HELD LIVE" "POS the zero-ring expectation (the r404 section-H law)"
-ok "dense_topology_live hybrid=2 force832=2 kvshape=2 chunk832=2 eng_total=4 eng_attn=2 eng_mamba=2 eng_idx=0 ring_lines=0 xfer=2 kvfmt=2" "POS the dense topology numbers"
+ok "dense_topology_live hybrid=3 force832=3 kvshape=2 chunk832=2 eng_total=4 eng_attn=2 eng_mamba=2 eng_idx=0 ring_lines=0 xfer=0 kvfmt=0" "POS the dense topology numbers (the BOOT read of the first-use transfer markers is 0 -- the launch-1 lesson: first-use lines, never boot lines)"
+ok "dense_transfer_post xfer=2 kvfmt=2 boot_xfer=0 boot_kvfmt=0" "POS the POST-BATTERY transfer census (the complete log carries both families from both workers)"
+ok "R436_TOPOLOGY_TRANSFER_OK (the D2H transfer branch live" "POS the transfer-marker gate green post-battery (the split census)"
 ok "kvtag_boot_live wrap_installed=1 wrap_full=1 wrap_deferred_or_absent=0 wrap_probe_fail=0 seedwrap_installed=1 role_sched=1 role_worker=2 sig_none=0 compose_err=0 distinct_sigs=1" "POS kvtag boot census"
 ok "R436_TAG_BOOT_OK (the overlay's \[kvwrap\] installed seat" "POS kvtag boot gate"
 ok "pool_c=398363 tokens" "POS the pool read"
@@ -750,7 +770,7 @@ for f in boot.txt markers.txt probe.out probe.sha256 phase_marks.txt churn_cum.t
          churn_pass1.out churn_pass2.out mix1_pass.out mix2_pass.out \
          r436_iboot_census.txt r436_match_lines.txt r436_evict_lines.txt \
          meter_lines.txt metrics_close.txt metrics_FINAL.txt image_kit_census.txt \
-         kitproof_inert.txt kitproof_armed.txt kvtag_boot_lines.txt r421_boot_lines.txt dense_topology.txt \
+         kitproof_inert.txt kitproof_armed.txt kvtag_boot_lines.txt r421_boot_lines.txt dense_topology.txt dense_transfer_post.txt \
          load_event_lines.txt load_event_all.txt kv_pool_cellC.txt ram_before.txt \
          oom_scan.txt kernel_faults.txt serve_final.log r436_kitproof.py churn/churn_probe.json \
          churn/mix1_probe.json; do
@@ -778,13 +798,20 @@ ok "R436_DENSE_LOAD_VERDICT RED GATE_FAIL=1 I_FAIL=0" "ARGXS RED"
 
 echo "== ARM TOPO_DRIFT (the kv metadata absent: the topology drifts from the r433 bank)"
 run_leg TOPO_DRIFT topo_drift
-ok "R436_TOPOLOGY: FAIL (hybrid=2 force832=2 kvshape=0" "TOPO_DRIFT the topology gate red"
+ok "R436_TOPOLOGY: FAIL (hybrid=3 force832=3 kvshape=0" "TOPO_DRIFT the topology gate red"
 ok "R436_DENSE_LOAD_VERDICT RED GATE_FAIL=1 I_FAIL=0" "TOPO_DRIFT RED"
 
 echo "== ARM RING (a scratch/ring line MATERIALIZES on the dense lane)"
 run_leg RING ring_line
 ok "R436_ZERORING: FAIL (ring_lines=1 eng_idx=0" "RING the zero-ring gate red (the r404 section-H law violated live)"
 ok "R436_DENSE_LOAD_VERDICT RED GATE_FAIL=1 I_FAIL=0" "RING RED"
+
+echo "== ARM XFER_ABSENT (the first-use transfer markers never materialize: the D2H branch is not live)"
+run_leg XFER_ABSENT xfer_absent
+rc 0 "XFER_ABSENT rc=0 (a counting gate -- the leg continues)"
+ok "R436_TOPOLOGY_TRANSFER: FAIL (xfer=0 kvfmt=0" "XFER_ABSENT the post-battery transfer gate red (the boot read is 0 by design in EVERY leg)"
+ok "R436_TOPOLOGY_OK (the dense engine topology EXACTLY" "XFER_ABSENT the boot-time topology gate stays GREEN (the split census: first-use lines never redden the boot gate)"
+ok "R436_DENSE_LOAD_VERDICT RED GATE_FAIL=1 I_FAIL=0" "XFER_ABSENT RED (the transfer gate alone)"
 
 echo "== ARM LOADEQ_IDX (a load event with a non-zero idx: the index-tier leak)"
 run_leg LOADEQ_IDX loadeq_idx

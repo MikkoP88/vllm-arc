@@ -12,7 +12,8 @@
 # identity HARD STOP + the r421/KBT kvtag census, the ARGS spec gates, the
 # closures) is the r435 runner's own proven bytes, needle-edited ONLY at
 # the declared sites (the posture env, the boot gates, the ARGS form, the
-# dense topology + zero-ring census, the LOADEQ dense form, the mix
+# dense topology + zero-ring census, the post-battery transfer-marker
+# census (the launch-1 first-use lesson), the LOADEQ dense form, the mix
 # tolerance, the ARC quiesce), every removal proven by the derivation
 # diff; the embedded KITPROOF span byte-frozen (its md5 pin survives).
 #
@@ -1588,7 +1589,7 @@ if ss -ltn 2>/dev/null | grep -qE ':8000[[:space:]]'; then
 fi
 echo "R436_W14_STOPPED $(date -u +%H:%M:%SZ) (verified: no radiance-test process, host port 8000 unbound)"
 KM=$(kmark)
-echo "R436_BEGIN $(date -u +%Y-%m-%dT%H:%M:%SZ) image=$IMG model=$MODELM ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1 kv=fp8_e4m3-default LMC=default-ON arm=VLLM_ARC_R435_EVICT=1+VLLM_ARC_R429_LADDER=1 bank=$D (THE DENSE qwen3.8 CHURN-CELL LOAD PROOF -- THE ZERO-RING EXPECTATION: the r394i-authored churn machinery on the DENSE lane over the r435 instrument vehicle, the r433 ctrl posture VERBATIM [ARC_MODEL=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1, kv fp8_e4m3 by serve default, LMC default-ON, NO qwen4-lane knobs]; the deliverables = THE DENSE LOAD PROOF [the load FIRES on the dense lane: pass-2 load events with attn>0, idx=0 extras=0 -- the storable tiers alone] + THE ZERO-RING EXPECTATION [zero scratch/ring materialization + zero qsa_idx engines -- the r404 section-H scratch-ring law live] + THE DENSE TOPOLOGY CENSUS [kv_shape=(17,2,832,2,256), attn layers=17 mamba layers=48, the r43xfer/r43kvfmt transfer markers] + the carried closures [the MIX1 attribution + the eviction census + the EXTHR field]; the honest expected shape: the MIX1 class-B structural miss RE-FIRES [the dense hybrid-GDN model carries the SAME mamba capture rule -- MIX1 5760 tokens precedes the first boundary snapshot] and the p2-SALAD consumer class stays KNOWN-OPEN, so the lane RED over a GREEN instrument is this leg EXPECTED shape, every OTHER gate green)"
+echo "R436_BEGIN $(date -u +%Y-%m-%dT%H:%M:%SZ) image=$IMG model=$MODELM ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1 kv=fp8_e4m3-default LMC=default-ON arm=VLLM_ARC_R435_EVICT=1+VLLM_ARC_R429_LADDER=1 bank=$D (THE DENSE qwen3.8 CHURN-CELL LOAD PROOF -- THE ZERO-RING EXPECTATION: the r394i-authored churn machinery on the DENSE lane over the r435 instrument vehicle, the r433 ctrl posture VERBATIM [ARC_MODEL=qwen3.8-27b-fp8 ARC_GRAPH=1 ARC_SPEC=3 ARC_FP8=1, kv fp8_e4m3 by serve default, LMC default-ON, NO qwen4-lane knobs]; the deliverables = THE DENSE LOAD PROOF [the load FIRES on the dense lane: pass-2 load events with attn>0, idx=0 extras=0 -- the storable tiers alone] + THE ZERO-RING EXPECTATION [zero scratch/ring materialization + zero qsa_idx engines -- the r404 section-H scratch-ring law live] + THE DENSE TOPOLOGY CENSUS [kv_shape=(17,2,832,2,256), attn layers=17 mamba layers=48, the r43xfer/r43kvfmt transfer markers -- first-use lines, censused POST-BATTERY] + the carried closures [the MIX1 attribution + the eviction census + the EXTHR field]; the honest expected shape: the MIX1 class-B structural miss RE-FIRES [the dense hybrid-GDN model carries the SAME mamba capture rule -- MIX1 5760 tokens precedes the first boundary snapshot] and the p2-SALAD consumer class stays KNOWN-OPEN, so the lane RED over a GREEN instrument is this leg EXPECTED shape, every OTHER gate green)"
 free -g > "$D/ram_before.txt" 2>/dev/null || true
 docker rm -f $CNAME >/dev/null 2>&1 || true
 env ARC_IMAGE=$IMG ARC_NAME=$CNAME \
@@ -1666,13 +1667,17 @@ ENG_A=$(grep -c "Creating LMCacheEngine instance vllm-instance " "$D/dense_topol
 ENG_M=$(grep -c "Creating LMCacheEngine instance vllm-instance-mamba" "$D/dense_topology.txt" || true)
 ENG_I=$(grep "Creating LMCacheEngine instance" "$D/dense_topology.txt" 2>/dev/null | grep -c "qsa_idx" || true)
 RING=$(grep -cE "CircularBufferSpec|is_scratch_spec|prefix_cacheable|participates_in_prefix_caching" "$D/dense_topology.txt" || true)
+# the two transfer-marker families below are FIRST-USE lines (the installed
+# r418 shadow prints them when the FIRST request's KV format is detected,
+# ~8 s AFTER health-200) -- this boot read is INFORMATIONAL (expected 0);
+# the POST-BATTERY census R436_TOPOLOGY_TRANSFER owns the gate
 XFER_M=$(grep -c "r43xfer] TWO_HS interleaved branch live: NB=503 BS=832 L=17 H=512 nslots=832 dir=D2H" "$D/dense_topology.txt" || true)
-KVFMT=$(grep -c "r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=503 BS=832 TWO=2 HS=512)" "$D/dense_topology.txt" || true)
+KVFMT=$(grep -c "r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=503 BS=832 TWO=2 HS=512" "$D/dense_topology.txt" || true)
 echo "dense_topology_live hybrid=$HYB force832=$HYBC kvshape=$KVS chunk832=$CHS eng_total=$ENG_T eng_attn=$ENG_A eng_mamba=$ENG_M eng_idx=$ENG_I ring_lines=$RING xfer=$XFER_M kvfmt=$KVFMT" | tee -a "$D/markers.txt"
-if [ "${HYB:-0}" -ge 2 ] && [ "${HYBC:-0}" -ge 2 ] && [ "${KVS:-0}" -ge 2 ] && [ "${ENG_T:-9}" = "4" ] && [ "${ENG_A:-9}" = "2" ] && [ "${ENG_M:-9}" = "2" ] && [ "${XFER_M:-0}" -ge 1 ] && [ "${KVFMT:-0}" -ge 1 ]; then
-  echo "R436_TOPOLOGY_OK (the dense engine topology EXACTLY as the r433 bank: vllm-instance + vllm-instance-mamba per worker [eng_total=4], the kv metadata kv_shape=(17, 2, 832, 2, 256) chunk 832 per worker, the hybrid census attn layers=17 mamba layers=48 tpp=832, the D2H transfer branch live [r43xfer] + the interleaved pool format [r43kvfmt])"
+if [ "${HYB:-0}" -ge 2 ] && [ "${HYBC:-0}" -ge 2 ] && [ "${KVS:-0}" -ge 2 ] && [ "${ENG_T:-9}" = "4" ] && [ "${ENG_A:-9}" = "2" ] && [ "${ENG_M:-9}" = "2" ]; then
+  echo "R436_TOPOLOGY_OK (the dense engine topology EXACTLY as the r433 bank: vllm-instance + vllm-instance-mamba per worker [eng_total=4], the kv metadata kv_shape=(17, 2, 832, 2, 256) chunk 832 per worker, the hybrid census attn layers=17 mamba layers=48 tpp=832 [EngineCore + both workers]; the first-use transfer markers [r43xfer]/[r43kvfmt] are gated by the POST-BATTERY census R436_TOPOLOGY_TRANSFER -- emitted at the first request, never at boot)"
 else
-  echo "R436_TOPOLOGY: FAIL (hybrid=$HYB force832=$HYBC kvshape=$KVS eng_total=$ENG_T eng_attn=$ENG_A eng_mamba=$ENG_M xfer=$XFER_M kvfmt=$KVFMT -- the dense topology drifted from the r433-banked forms: read $D/dense_topology.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+  echo "R436_TOPOLOGY: FAIL (hybrid=$HYB force832=$HYBC kvshape=$KVS eng_total=$ENG_T eng_attn=$ENG_A eng_mamba=$ENG_M -- the dense BOOT-TIME topology drifted from the r433-banked forms: read $D/dense_topology.txt)"; GATE_FAIL=$((GATE_FAIL+1))
 fi
 if [ "${RING:-1}" = "0" ] && [ "${ENG_I:-1}" = "0" ]; then
   echo "R436_ZERORING_OK (THE ZERO-RING EXPECTATION HELD LIVE: zero scratch/ring materialization lines [ring_lines=0 -- CircularBufferSpec / is_scratch_spec / prefix_cacheable / participates_in_prefix_caching all absent from the engine log] AND zero qsa_idx engine lines [eng_idx=0] -- the r404 section-H scratch-ring law: the QSA compressor ring covers no tokens, never stores, never retrieves; the dense load path is served by the storable tiers ALONE, the 17-layer attn group + the mamba tier)"
@@ -1756,6 +1761,18 @@ TBC=$(grep -c "Traceback (most recent call last)" "$D/serve_final.log" 2>/dev/nu
 TBC=$(echo "${TBC:-0}" | head -1)
 [ "$TBC" = "0" ] \
   || { echo "R436_TRACEBACK: FAIL ($TBC in the serve log -- the instrument window)"; GATE_FAIL=$((GATE_FAIL+1)); }
+# ---- THE POST-BATTERY TRANSFER-MARKER CENSUS (first-use lines: emitted at
+# the first request's KV format detection, never at boot -- read from the
+# COMPLETE serve log after the battery; the boot read is informational)
+XFER_P=$(grep -c "r43xfer] TWO_HS interleaved branch live: NB=503 BS=832 L=17 H=512 nslots=832 dir=D2H" "$D/serve_final.log" || true)
+KVFMT_P=$(grep -c "r43kvfmt] arc interleaved attn pool -> NL_X_NB_BS_NH_TWO_HS (NB=503 BS=832 TWO=2 HS=512" "$D/serve_final.log" || true)
+grep -nE "r43xfer|r43kvfmt" "$D/serve_final.log" > "$D/dense_transfer_post.txt" 2>/dev/null || true
+echo "dense_transfer_post xfer=$XFER_P kvfmt=$KVFMT_P boot_xfer=${XFER_M:-NA} boot_kvfmt=${KVFMT:-NA} (the post-battery read of the first-use transfer markers from the complete serve log; the boot read is informational)" | tee -a "$D/markers.txt"
+if [ "${XFER_P:-0}" -ge 1 ] && [ "${KVFMT_P:-0}" -ge 1 ]; then
+  echo "R436_TOPOLOGY_TRANSFER_OK (the D2H transfer branch live [r43xfer] + the interleaved pool format [r43kvfmt] in the COMPLETE log -- first-use lines, read after the battery [the launch-1 boot-census lesson]; boot read xfer=${XFER_M:-NA} kvfmt=${KVFMT:-NA})"
+else
+  echo "R436_TOPOLOGY_TRANSFER: FAIL (xfer=$XFER_P kvfmt=$KVFMT_P -- the transfer/format markers never materialized through the whole battery: the installed r418 shadow's D2H branch is NOT live on this boot; read $D/dense_transfer_post.txt)"; GATE_FAIL=$((GATE_FAIL+1))
+fi
 r436_phasemark FINAL
 r436_evict_closure
 r436_exthr
