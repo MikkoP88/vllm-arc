@@ -1,0 +1,12 @@
+(Worker_TP0 pid=962) [kvwrap] deferred lmcache=absent conn=0/4 pid=962
+(Worker_TP1 pid=1068) [kvwrap] deferred lmcache=absent conn=0/4 pid=1068
+(Worker_TP1 pid=1068) [kvseedwrap] installed seats=2 at=vllm.v1.worker.mamba_utils,vllm_gaudi.xpu.patches.mamba_lmcache_glue deferred=0 pid=1068
+(Worker_TP0 pid=962) [kvseedwrap] installed seats=2 at=vllm.v1.worker.mamba_utils,vllm_gaudi.xpu.patches.mamba_lmcache_glue deferred=0 pid=962
+(Worker_TP1 pid=1068) [32;20m[2026-12-19 02:03:33,309] LMCache INFO:[0m [kvtag] role=worker sig=v1,kv-fp8_e4m3,dt-bfloat16,attn-L11G1Tuint8,idx-L11Tfloat8_e4m3fn,mam-Dbfloat16+float16MalignP589824x1152 walk=scheduler-config cache_dtype=fp8_e4m3 model_dtype=bfloat16 attn_groups=1 idx_layers=11 mamba=1 [3m(vllm_v1_adapter.py:2586:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP0 pid=962) [32;20m[2026-12-19 02:03:33,311] LMCache INFO:[0m [kvtag] role=worker sig=v1,kv-fp8_e4m3,dt-bfloat16,attn-L11G1Tuint8,idx-L11Tfloat8_e4m3fn,mam-Dbfloat16+float16MalignP589824x1152 walk=scheduler-config cache_dtype=fp8_e4m3 model_dtype=bfloat16 attn_groups=1 idx_layers=11 mamba=1 [3m(vllm_v1_adapter.py:2586:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(Worker_TP1 pid=1068) [kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=1 pid=1068
+(Worker_TP0 pid=962) [kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=1 pid=962
+(EngineCore pid=718) [kvwrap] deferred lmcache=absent conn=0/4 pid=718
+(EngineCore pid=718) [kvseedwrap] deferred seed-absent pid=718
+(EngineCore pid=718) [32;20m[2026-12-19 02:14:04,452] LMCache INFO:[0m [kvtag] role=scheduler sig=v1,kv-fp8_e4m3,dt-bfloat16,attn-L11G1Tuint8,idx-L11Tfloat8_e4m3fn,mam-Dbfloat16+float16MalignP589824x1152 walk=handoff cache_dtype=fp8_e4m3 model_dtype=bfloat16 attn_groups=1 idx_layers=11 mamba=1 [3m(vllm_v1_adapter.py:2586:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+(EngineCore pid=718) [kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=1 pid=718

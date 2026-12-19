@@ -1,0 +1,109 @@
+/root/build/r435/r435_evict_exthr_instrument.sh: line 145: /proc/3280552/cmdline: No such file or directory
+R435_PREFLIGHT_OK (serve=8c538bc534cf94d038a8f337dd16205c overlay=021012ac01353174ae13f87e192fb713 adapter=3f16604588d11a3286b13baedf225c1f shadow=6c4dd9f4372b895a8bfa7811b3ab9619-in-image image=vllm-arc:v0.30.0-b70-p74t @ p74t_fork_sha=fad813dae7e9aa82b0123c46dc614f4a6b6a99f3)
+R435_KITPROOF_OK (both arms green over the FINAL overlay bytes: INERT [arm_r435=False, zero r435-family lines] + ARMED [arm_r435=True rebind=1, seats=6 adapter=2 deferred=1, the adapter match/alloc seats]; banked kitproof_inert.txt + kitproof_armed.txt)
+R435_CHAIN_HEAD_REMOVED (arc-p72 Exited (137) 6 weeks ago arc-r71a Exited (137) 6 weeks ago )- a prior hot-chain head; removed for a FRESH boot)
+R435_W14_STOPPED 00:28:42Z (verified: no radiance-test process, host port 8000 unbound)
+R435_BEGIN 2026-12-19T00:28:42Z image=vllm-arc:v0.30.0-b70-p74t model=/models/qwen4-35b-a3b-fp8+ARC_SPEC=3+ARC_SPEC_INDEX_SHARE=1+IEXP_W13B=1+ARC_GRAPH=1+ARC_LMC=1 kv=fp8_e4m3 idx=fp8 arm=VLLM_ARC_R435_EVICT=1+VLLM_ARC_R429_LADDER=1 bank=/root/build/p77_r435_evict_exthr (THE r435 CPU-POOL EVICTION+LOOKUP INSTRUMENT LEG: the r394i cell-C posture VERBATIM + the instrument overlay over the detector bind + the committed patched adapter over the adapter bind; the deliverables = THE MIX1 ATTRIBUTION [the r394i-authored mixed arm's FIRST live run -- the 0-loads class resolved from the instrument's own lines] + THE CPU-POOL EVICTION CLOSURE [the fill curve x the eviction lines] + THE EXTHR WINDOW-ACCOUNTING ERRATUM [the external field read directly; the r394h/r394i -v 0.0% gate artifact]; the honest expected shape: the churn-cell p2-SALAD score gate RE-FIRES the KNOWN-OPEN consumer class [the instrument adds capture never behavior -- the class cannot move here], every OTHER gate green)
+R435_BOOT_OK (health-200 -- the instrument overlay + the patched adapter mounted: the two binds over the installed kit paths, the image bytes untouched) 00:42:57Z
+R435_IDENTITY_OK (the responder on host port 8000 is arc-r435's own live EngineCore at the identity qwen4-35b-a3b-fp8)
+spec_args_echo_fields=4/4
+R435_ARGS_SPEC_OK (the api_utils non-default args echo carries the composed CLI JSON: method mtp + num_speculative_tokens 3 + draft_sample_method probabilistic + index_share_for_mtp_iteration True -- THE KNOB'S BOOT PROOF; the SpeculativeConfig repr is hardcoded to 3 fields at :1952-1966, this echo is where the field is visible)
+R435_ECHO_SPEC_OK (the EngineCore echo: speculative_config=SpeculativeConfig(method='mtp', ...) x1 + num_spec_tokens=3 x3 -- the config object the engine constructed)
+R435_IBOOT_CENSUS boot=3 armed=3 installed=3 seated=3 timeout=0 pids=1069,719,963 adapters=3 pools=0 pool_bad=0 occ=0 note_fail=0 probe_fail=0
+R435_IBOOT_FIELD ib_armed=3 ib_installed=3 ib_seated=3 ib_timeout=0 ib_pools=0 ib_occ=0 ib_note_fail=0 ib_probe_fail=0 ib_adapter=3 ib_engine_pid=1069
+R435_IBOOT_ROLE pid=1069 prefix_role=Worker_TP1:1069 seats=6 adapter=2 deferred=1 timeout=0
+R435_IBOOT_ROLE pid=963 prefix_role=Worker_TP0:963 seats=6 adapter=2 deferred=1 timeout=0
+R435_IBOOT_ROLE pid=719 prefix_role=EngineCore:719 seats=6 adapter=2 deferred=1 timeout=0
+R435_IBOOT_ENGINE_PID 1069
+R435_IBOOT_IFAIL 2 (no_pool_budget (no [r435pool] row with be=LocalCPUBackend + a numeric budget); no_occ_samples (zero [r435occ] lines))
+r421_boot_census walk_handoff=1 wrap=4 hook_ok=4 hook_failed=0 hybrid_prefix=0 lines=42
+kvtag_boot_live wrap_installed=3 wrap_full=3 wrap_deferred_or_absent=3 wrap_probe_fail=0 seedwrap_installed=2 role_sched=1 role_worker=2 sig_none=0 compose_err=0 distinct_sigs=1 lines=12
+R435_TAG_BOOT_OK (the overlay's [kvwrap] installed seat + the adapter's [kvtag] role line in BOTH roles in the ENGINE's log at the healthy boot, ONE sig over the role lines, zero PROBE-FAIL / sig=none / compose_error -- the arm env VLLM_ARC_R429_LADDER=1 + BOTH binds live: ARC_PD_LMCDIAG_DET the overlay, ARC_PD_LMCDIAG_AD the adapter patch; the boot lines banked at /root/build/p77_r435_evict_exthr/kvtag_boot_lines.txt)
+pool_c=316888 tokens (the probe boot's own pool read)
+churn_target=pool*5/4=396110 tokens (the LRU eviction margin, cell C's own read)
+PROMPT_OK 262 "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national ins" LP_N 52 LP_NAN 0
+PROMPT_FULL "\n\nParis is the capital and most populous city of France. It serves as the country's primary political, cultural, and economic center, housing major national institutions such as the French government and the Élysée Palace. Therefore, the correct answer is Paris."
+PROMPT_OK 225 ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, ' LP_N 64 LP_NAN 0
+PROMPT_FULL ' The Fibonacci sequence is defined such that the first two numbers are 1 and 1, and each subsequent number is the sum of the two preceding ones (e.g., 1, 1, 2, 3, 5, 8, ...).\n\nTo generate the n-th Fibonacci number iteratively'
+PROMPT_OK 287 '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by havin' LP_N 64 LP_NAN 0
+PROMPT_FULL '\n\nThree elements that exist as gases at room temperature are helium (He), neon (Ne), and argon (Ar). These are all noble gases, which are characterized by having a complete valence electron shell, making them highly unreactive and monatomic in their gaseous state. Other examples of gase'
+R435_CHURN_BEGIN (target=396110 tokens vs pool=316888 -- the LRU eviction arithmetic; corpus=110 prompts)
+CHURN1_OK prompt_tokens 14931 completion_tokens 379 LP_N 379 LP_NAN 0
+CHURN1_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nEach line appears to be:\n- A NATO phonetic alphabet word (e.g., "juliet", "india", "hotel")\n- Followed by a hyphen\n- Then a number (e.g., "0", "1", "2")\n- Then another hyphen\n- Then another number (e.g., "429", "213", "5900")\n\nSo each entry is: `word-index-value`\n\nFor example:\n- `juliet-0-429` → index 0, value 429\n- `india-1-213` → index 1, value 213\n- ...\n- `mike-1399-3347` → index 1399, value 3347\n\nThe indices start at 0 and go up to 1399.\n\nLet’s verify:\n- First item: `juliet-0-429` → index 0\n- Last item: `mike-1399-3347` → index 1399\n\nSo the indices run from 0 to 1399 inclusive.\n\nTo find the total number of items:\n- Number of items = last index - first index + 1\n- = 1399 - 0 + 1 = 1400\n\n✅ All indices from 0 to 1399 are present (no gaps mentioned), so we assume it\'s a complete sequence.\n\nTherefore, the total item count is **1400**.\n\nAnswer: **1400**'
+churn_pass1_store_lines=30 (expect >= 1: the probe's prefix chunks stored to the CPU tier)
+R435_A_CHURNSTORE_OK (the STORE events fired x30 -- the lag-path capture + the mamba -> idx -> attn flush replay through the repaired walk)
+CHURN i=23 prompt_tokens=14930 cum=357838 dt=20s
+CHURN i=24 prompt_tokens=14912 cum=372750 dt=19s
+CHURN i=25 prompt_tokens=14883 cum=387633 dt=20s
+CHURN i=26 prompt_tokens=14933 cum=402566 dt=19s
+churn_total_tokens=402566 (target 396110; the GPU pool 316888 -- the probe's blocks are LRU-evicted once cum exceeds the pool)
+load_events_pre_pass2=0 (must be 0 -- the instrument's vacuity control)
+R435_A_LOADVACUITY_OK (ZERO load events through the whole native phase -- the instrument is not vacuous; it fires ONLY when the external path actually serves)
+CHURN2_OK prompt_tokens 14931 completion_tokens 435 LP_N 435 LP_NAN 0
+CHURN2_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nFor example: `juliet-0-429`, `india-1-213`, etc.\n\nEach line represents one item. The task is to **count the total number of items** in the manifest.\n\n### Step 1: Understand the structure\n\nEach entry follows the pattern:\n- A NATO phonetic alphabet word (e.g., "juliet", "india")\n- A hyphen\n- A number (index)\n- Another hyphen\n- Another number (value)\n\nExample: `juliet-0-429` → this is one item.\n\nThe indices go from 0 to 1399, as seen in the last few entries:\n- `mike-1399-3347`\n\nSo the indices run from 0 to 1399 inclusive.\n\n### Step 2: Count the number of items\n\nIf the indices start at 0 and end at 1399, then the total number of items is:\n\n$$\n1399 - 0 + 1 = 1400\n$$\n\nThis is because:\n- Index 0 is the first item\n- Index 1399 is the last item\n- Total count = last index - first index + 1\n\n### Step 3: Verify with sample\n\nLet’s check a small part:\n- `juliet-0-429` → index 0\n- `india-1-213` → index 1\n- ...\n- `mike-1399-3347` → index 1399\n\nYes, the sequence is continuous from 0 to 1399.\n\nNo gaps or duplicates are indicated in the data — it\'s a sequential list.\n\n### ✅ Final Answer:\n\n**1400**\n\n--- \n\n✅ **Answer: 1400**'
+7181:(Worker_TP1 pid=1069) [32;20m[2026-12-19 00:53:37,490] LMCache INFO:[0m LMCache load event: req=cmpl-b9f88a03583d20e5-0-87355abd attn=12672 idx=12672 extras=0 tokens [3m(vllm_v1_adapter.py:4203:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+7193:(Worker_TP0 pid=963) [32;20m[2026-12-19 00:53:37,506] LMCache INFO:[0m LMCache load event: req=cmpl-b9f88a03583d20e5-0-87355abd attn=12672 idx=12672 extras=0 tokens [3m(vllm_v1_adapter.py:4203:vllm.distributed.kv_transfer.kv_connector.v1.lmcache_integration.vllm_v1_adapter)[0m
+load_events_after_pass2=2 (expect >= 1 -- the retrieval must fire AND the workers survive it)
+R435_A_CHURNLOAD_OK (THE LOAD FIRED x2 -- the churn cell's non-vacuity proof: the probe served from the LMC store AND the workers SURVIVED the load -- the r394e death site passed, the seventh defect closed live; the r388b vacuity era CLOSED)
+R435_A_LOADEQ_OK (every fired load event carries idx == attn -- the lockstep store/retrieve invariant held)
+churn_identity: byte-diverged (BANKED never gated -- the twice-confirmed not-bit-exact law; native='CHURN1_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nEach line appears to be:\n- A NATO phonetic alphabet word (e.g., "juliet", "india", "hotel")\n- Followed by a hyphen\n- Then a number (e.g., "0", "1", "2")\n- Then another hyphen\n- Then another number (e.g., "429", "213", "5900")\n\nSo each entry is: `word-index-value`\n\nFor example:\n- `juliet-0-429` → index 0, value 429\n- `india-1-213` → index 1, value 213\n- ...\n- `mike-1399-3347` → index 1399, value 3347\n\nThe indices start at 0 and go up to 1399.\n\nLet’s verify:\n- First item: `juliet-0-429` → index 0\n- Last item: `mike-1399-3347` → index 1399\n\nSo the indices run from 0 to 1399 inclusive.\n\nTo find the total number of items:\n- Number of items = last index - first index + 1\n- = 1399 - 0 + 1 = 1400\n\n✅ All indices from 0 to 1399 are present (no gaps mentioned), so we assume it\'s a complete sequence.\n\nTherefore, the total item count is **1400**.\n\nAnswer: **1400**'' lmc='CHURN2_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nFor example: `juliet-0-429`, `india-1-213`, etc.\n\nEach line represents one item. The task is to **count the total number of items** in the manifest.\n\n### Step 1: Understand the structure\n\nEach entry follows the pattern:\n- A NATO phonetic alphabet word (e.g., "juliet", "india")\n- A hyphen\n- A number (index)\n- Another hyphen\n- Another number (value)\n\nExample: `juliet-0-429` → this is one item.\n\nThe indices go from 0 to 1399, as seen in the last few entries:\n- `mike-1399-3347`\n\nSo the indices run from 0 to 1399 inclusive.\n\n### Step 2: Count the number of items\n\nIf the indices start at 0 and end at 1399, then the total number of items is:\n\n$$\n1399 - 0 + 1 = 1400\n$$\n\nThis is because:\n- Index 0 is the first item\n- Index 1399 is the last item\n- Total count = last index - first index + 1\n\n### Step 3: Verify with sample\n\nLet’s check a small part:\n- `juliet-0-429` → index 0\n- `india-1-213` → index 1\n- ...\n- `mike-1399-3347` → index 1399\n\nYes, the sequence is continuous from 0 to 1399.\n\nNo gaps or duplicates are indicated in the data — it\'s a sequential list.\n\n### ✅ Final Answer:\n\n**1400**\n\n--- \n\n✅ **Answer: 1400**'')
+churn_completion_tokens: native=379 lmc=435 (BANKED -- lengths may differ natively; the 512-cap term is the contract's third leg)
+churn_known_answer_1400: native=1 lmc=1 (BANKED secondary evidence, never gated -- the r409b greedy-divergence law: the load-faithful proof is answer-IDENTITY, not the literal)
+R435_A_CHURNSCORE_OK (the CALIBRATED identity contract held: both records coherent by the script-class bands + answer-identity + no salad run-to-cap -- the loaded attn+idx+mamba rows preserved the ANSWER through the external path; the calibration line banked in markers.txt; the KNOWN ANSWER figures banked as secondary evidence)
+6310:(APIServer pid=13) INFO 12-19 00:52:47 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 11.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+6520:(APIServer pid=13) INFO 12-19 00:52:57 [loggers.py:315] Engine 000: Avg prompt throughput: 1491.0 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+6522:(APIServer pid=13) INFO 12-19 00:53:07 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 11.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+6739:(APIServer pid=13) INFO 12-19 00:53:17 [loggers.py:315] Engine 000: Avg prompt throughput: 1488.3 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+6741:(APIServer pid=13) INFO 12-19 00:53:27 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 11.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+7195:(APIServer pid=13) INFO 12-19 00:53:37 [loggers.py:315] Engine 000: Avg prompt throughput: 1493.2 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, XPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+7384:(APIServer pid=13) INFO 12-19 00:53:47 [loggers.py:315] Engine 000: Avg prompt throughput: 225.9 tokens/s, Avg generation throughput: 9.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.3%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 2.9%
+7388:(APIServer pid=13) INFO 12-19 00:53:57 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, XPU KV cache usage: 10.3%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 2.9%
+R435_MIX_BEGIN (mix_base_loads=2 target=396110 tokens -- evicts the probe's pass-2-loaded GPU blocks; corpus2=110 fresh-seed prompts; the probe's CPU chunks LRU-fresh from pass 2's pinned lookup)
+MIXCHURN i=23 prompt_tokens=14909 cum=357845 dt=20s
+MIXCHURN i=24 prompt_tokens=14913 cum=372758 dt=19s
+MIXCHURN i=25 prompt_tokens=14881 cum=387639 dt=19s
+MIXCHURN i=26 prompt_tokens=14925 cum=402564 dt=20s
+mix_churn_total_tokens=402564 (target 396110 -- everything GPU-resident from pass 2 evicted)
+MIX1_OK prompt_tokens 6176 completion_tokens 64 LP_N 64 LP_NAN 0
+MIX1_FULL ' india-600-9822 india-601-9522 india-602-7222 india-603-7222 india-604-7222 india-605-7222 india-60'
+mix1_load_events=0 (expect >= 1: the prefix's external load -- the shallow layer)
+R435_MIX1LOAD_OPEN (0 loads for MIX1 in the carried count -- the attribution block below resolves the class from the instrument's own [r435match]/[r435alloc]/load-event lines)
+R435_MIX1_ATTR req=cmpl-b361ea561094301e-0-941b08a7 ntok=6176 local=0 attn=5760 mam=0 ret=0 ext=0 loads=0 loads_inwin=0 window=in pid=719 pid_role=not-the-engine-pid(719) carried=0 class=B
+R435_MIX1_CLASS B: the attention hit (attn=5760) was clamped to a ZERO joint depth by the mamba boundary walk (mam=0) -- the m-walk missed the mamba suffix | evidence: evict_cand_total=0 evict_real_total=0 mwalk_in_window=10 loads_inwin=0
+R435_MIX1_SEVERITY GATE
+R435_EVICT_CENSUS pools=0 occ=0 budget=- cand=0 cand_got=0 store=0 load=0 force=0 real=0 fill_max=none fill_first_event=none pressure=0 probe_fail=0
+R435_EVICT_FIELD evict_pools=0 evict_occ=0 evict_cand=0 evict_cand_got=0 evict_store=0 evict_load=0 evict_force=0 evict_real=0 evict_fill_max_permille=-1 evict_fill_first_permille=-1 evict_pressure=0 evict_probe_fail=0
+R435_EVICT_FILL TEXT_END logline=940 fill=none samples=0
+R435_EVICT_FILL PASS1_END logline=1186 fill=none samples=0
+R435_EVICT_FILL CHURN_END logline=6909 fill=none samples=0
+R435_EVICT_FILL PASS2_END logline=7394 fill=none samples=0
+R435_EVICT_FILL MIXCHURN_END logline=13138 fill=none samples=0
+R435_EVICT_FILL MIX1_END logline=13279 fill=none samples=0
+R435_EVICT_FILL FINAL logline=13281 fill=none samples=0
+R435_EVICT_VERDICT NO-DATA: no [r435pool]/[r435occ]/[r435evict] lines in the serve log -- the instrument never fired (read the NOTE-FAIL/PROBE-FAIL lines + $D/r435_iboot_census.txt)
+R435_EVICT_IFAIL 1
+R435_EXT_CENSUS meter_lines=116 ext_nz=56 ext_max=2.9 dropped_class=56 meq=849501.0 meh=12672.0
+R435_EXT_FIELD ext_meter=116 ext_nz=56 ext_max_permille=2900 ext_dropped_class=56 ext_meq=849501 ext_meh=12672
+R435_EXT_PHASE CHURNCELL_END queries=440761.0 hits=12672.0
+R435_EXT_PHASE CHURN_BEGIN queries=23264.0 hits=0.0
+R435_EXT_PHASE CHURN_END queries=425830.0 hits=0.0
+R435_EXT_PHASE FINAL queries=849501.0 hits=12672.0
+R435_EXT_PHASE MIX1_BEGIN queries=843325.0 hits=12672.0
+R435_EXT_PHASE MIX1_END queries=849501.0 hits=12672.0
+R435_EXT_PHASE MIXCELL_END queries=849501.0 hits=12672.0
+R435_EXT_PHASE MIXCHURN_BEGIN queries=440761.0 hits=12672.0
+R435_EXT_PHASE MIXCHURN_END queries=843325.0 hits=12672.0
+R435_EXT_PHASE PASS1_BEGIN queries=8333.0 hits=0.0
+R435_EXT_PHASE PASS1_END queries=23264.0 hits=0.0
+R435_EXT_PHASE PASS2_BEGIN queries=425830.0 hits=0.0
+R435_EXT_PHASE PASS2_END queries=440761.0 hits=12672.0
+R435_EXT_PHASE TEXT_END queries=8333.0 hits=0.0
+R435_EXTHR_ERRATUM (the r394h/r394i 'cell A external all-0.0%' claim was a GATE ARTIFACT: their gate grepped 'External prefix cache hit rate' then dropped every line matching 'rate: 0.0%' -- the NATIVE field on the SAME line -- so every meter line whose native prefix-cache rate read 0.0% was dropped EVEN WHEN the external field on that line was non-zero [the r394h serveA bank: 59/123 meter lines carried a non-zero external field (up to 2.8%) while their native field read 0.0% -- every one dropped by their gate]; the CachingMetrics deque behind the meter evicts a per-observe() entry only when aggregated_requests > 1000 -- a 1000-REQUEST window, time-INDEPENDENT, so fewer requests than that read CUMULATIVE, never a window; this leg's own shape: meter_lines=116, external-non-zero=56, max=2.9%, dropped-by-their-gate=56, /metrics queries=849501.0 hits=12672.0 -- the frozen banks stay frozen [never edited]; THIS bank carries the erratum)
+R435_EXT_GATE GREEN
+R435_EXT_GATE_OK (the external field read non-zero live -- the load-side gates NON-VACUOUS; the r394i gate artifact corrected: the EXTERNAL field value + the /metrics counters, never the -v 0.0% form)
+RAM: oom_lines=0
+R435_RAM_OK (zero oom/kill lines at/after the leg mark)
+KERNEL_HEALTH[r435]: OK fault_lines=0 (dmesg since uptime 1164746s)
+R435_INSTRUMENT_VERDICT RED I_FAIL=2 armed=3 installed=3 engine_pid=1069 seated=3 pools=0 occ=0 match_lines=62 evict_cand=0 evict_real=0 fill_max=NA exthr_nz=56 exthr_max=2900 mix1_class=B -- read /root/build/p77_r435_evict_exthr/markers.txt [the iboot census] + /root/build/p77_r435_evict_exthr/r435_match_lines.txt + /root/build/p77_r435_evict_exthr/r435_evict_lines.txt
+R435_EVICT_EXTHR_VERDICT RED GATE_FAIL=1 I_FAIL=2 loads2=2 mix1_class=B evict_cand=0 evict_real=0 fill_max=NA exthr_nz=56 exthr_max=2900 meter=116 dropped_class=56 pool_c=316888 churn_target=396110 2026-12-19T01:03:06Z -- the honest decomposition: the churn-cell p2-SALAD score gate is the KNOWN-OPEN consumer class on this lane [the instrument adds capture never behavior -- the class cannot move here; a RED over a GREEN instrument is this leg's expected shape]; the MIX1 GATE classes [N/A/B/D] are the lane contract; the instrument I_FAIL classes are the boot census / the attribution blindness / the closure verdicts [SILENT, REKEY-LATENT, PHANTOM, NO-DATA] -- read /root/build/p77_r435_evict_exthr/markers.txt + /root/build/p77_r435_evict_exthr/r435_match_lines.txt + /root/build/p77_r435_evict_exthr/r435_evict_lines.txt + /root/build/p77_r435_evict_exthr/meter_lines.txt + /root/build/p77_r435_evict_exthr/boot.txt
+HOT_CHAIN_CLOSE OK 2026-12-19T01:03:07Z (exit rc=0) -- arc-r435 left SERVING: health-200 + the identity qwen4-35b-a3b-fp8 + ONE REAL GENERATION (Paris); W14 NOT restored (the owner's hot-chain ruling); the next leg's preflight removes this chain head

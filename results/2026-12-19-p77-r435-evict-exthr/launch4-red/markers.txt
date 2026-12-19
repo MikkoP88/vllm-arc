@@ -1,0 +1,58 @@
+spec_args_echo_fields=4/4
+R435_IBOOT_CENSUS boot=3 armed=3 installed=3 seated=3 timeout=0 pids=1068,718,962 adapters=3 pools=2 pool_bad=0 occ=290 note_fail=0 probe_fail=0
+R435_IBOOT_FIELD ib_armed=3 ib_installed=3 ib_seated=3 ib_timeout=0 ib_pools=2 ib_occ=290 ib_note_fail=0 ib_probe_fail=0 ib_adapter=3 ib_engine_pid=1068
+R435_IBOOT_ROLE pid=1068 prefix_role=Worker_TP1:1068 seats=6 adapter=2 deferred=1 timeout=0
+R435_IBOOT_ROLE pid=962 prefix_role=Worker_TP0:962 seats=6 adapter=2 deferred=1 timeout=0
+R435_IBOOT_ROLE pid=718 prefix_role=EngineCore:718 seats=6 adapter=2 deferred=1 timeout=0
+R435_IBOOT_ENGINE_PID 1068
+R435_IBOOT_OK (the instrument live in 3 seated processes; the adapter group at pid 1068; 2 pool rows, 290 occ samples; 0 unseated timeout lines banked)
+R435_IBOOT_IFAIL 0
+r421_boot_census walk_handoff=1 wrap=4 hook_ok=4 hook_failed=0 hybrid_prefix=0 lines=42
+kvtag_boot_live wrap_installed=3 wrap_full=3 wrap_deferred_or_absent=3 wrap_probe_fail=0 seedwrap_installed=2 role_sched=1 role_worker=2 sig_none=0 compose_err=0 distinct_sigs=1 lines=12
+pool_c=316888 tokens (the probe boot's own pool read)
+churn_target=pool*5/4=396110 tokens (the LRU eviction margin, cell C's own read)
+churn_pass1_store_lines=32 (expect >= 1: the probe's prefix chunks stored to the CPU tier)
+churn_total_tokens=402566 (target 396110; the GPU pool 316888 -- the probe's blocks are LRU-evicted once cum exceeds the pool)
+load_events_pre_pass2=0 (must be 0 -- the instrument's vacuity control)
+load_events_after_pass2=2 (expect >= 1 -- the retrieval must fire AND the workers survive it)
+churn_identity: byte-diverged (BANKED never gated -- the twice-confirmed not-bit-exact law; native='CHURN1_FULL "\nThe total item count is 1400. This is determined by observing that the manifest lists items with indices from 0 to 1399, inclusive, which gives a total of 1400 items. The final line 'END OF MANIFEST.' confirms the end of the list. The count is derived from the sequential numbering of the items, starting at 0 and ending at 1399, which is a standard way to count a list of items. The total is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer is 1400. The total item count is 1400. The answer"' lmc='CHURN2_FULL '\n\nWe are given a long list of items in the format:\n\n```\nword-number-number\n```\n\nFor example: `juliet-0-429`, `india-1-213`, etc.\n\nEach line represents one item. The task is to **count the total number of items** in the manifest.\n\n### Step 1: Understand the structure\n\nEach entry follows the pattern:\n- A NATO phonetic alphabet word (e.g., "juliet", "india")\n- A hyphen\n- A number (index)\n- Another hyphen\n- Another number (value)\n\nExample: `juliet-0-429` → this is one item.\n\nThe indices go from 0 to 1399, as seen in the last few lines:\n- `mike-1399-3347`\n- Then `END OF MANIFEST.`\n\nSo the indices run from 0 to 1399 inclusive.\n\n### Step 2: Count the number of items\n\nIf the first index is 0 and the last is 1399, then the total number of items is:\n\n$$\n1399 - 0 + 1 = 1400\n$$\n\nThis is because we include both endpoints.\n\n### Step 3: Verify with sample\n\nLet’s check a small range:\n- From `juliet-0-429` to `mike-1399-3347`\n- That’s 1400 entries (0 through 1399)\n\nNo duplicates or missing indices are indicated — the sequence appears continuous.\n\n### ✅ Final Answer:\n\n**1400**\n\n--- \n\n✅ **Answer: 1400**'')
+churn_completion_tokens: native=512 lmc=384 (BANKED -- lengths may differ natively; the 512-cap term is the contract's third leg)
+churn_known_answer_1400: native=1 lmc=1 (BANKED secondary evidence, never gated -- the r409b greedy-divergence law: the load-faithful proof is answer-IDENTITY, not the literal)
+churn_class: p1 nonascii=0 distinct=0 trans=0 class=coherent answer=1400 | p2 nonascii=6 distinct=1 trans=0 class=coherent answer=1400 | p2_ct=384 | contract=HELD
+R435_MIX_BEGIN (mix_base_loads=2 target=396110 tokens -- evicts the probe's pass-2-loaded GPU blocks; corpus2=110 fresh-seed prompts; the probe's CPU chunks LRU-fresh from pass 2's pinned lookup)
+mix_churn_total_tokens=402564 (target 396110 -- everything GPU-resident from pass 2 evicted)
+mix1_load_events=0 (expect >= 1: the prefix's external load -- the shallow layer)
+R435_MIX1_ATTR req=cmpl-b7490d59dc850e04-0-9971976d ntok=6176 local=0 attn=5760 mam=0 ret=0 ext=0 loads=0 loads_inwin=0 window=in pid=718 pid_role=not-the-engine-pid(718) carried=0 class=B
+R435_MIX1_CLASS B: the attention hit (attn=5760) was clamped to a ZERO joint depth by the mamba boundary walk (mam=0) -- the m-walk missed the mamba suffix | evidence: evict_cand_total=0 evict_real_total=0 mwalk_in_window=10 loads_inwin=0
+R435_MIX1_SEVERITY GATE
+R435_EVICT_CENSUS pools=2 occ=1061 budget=1068:attn/LocalCPUBackend:2647,962:attn/LocalCPUBackend:2647 cand=0 cand_got=0 store=0 load=0 force=0 real=0 fill_max=0.253 fill_first_event=none pressure=0 probe_fail=0
+R435_EVICT_FIELD evict_pools=2 evict_occ=1061 evict_cand=0 evict_cand_got=0 evict_store=0 evict_load=0 evict_force=0 evict_real=0 evict_fill_max_permille=253 evict_fill_first_permille=-1 evict_pressure=0 evict_probe_fail=0
+R435_EVICT_FILL TEXT_END logline=1250 fill=0.003 samples=291
+R435_EVICT_FILL PASS1_END logline=1534 fill=0.008 samples=319
+R435_EVICT_FILL CHURN_END logline=7632 fill=0.125 samples=683
+R435_EVICT_FILL PASS2_END logline=8124 fill=0.130 samples=701
+R435_EVICT_FILL MIXCHURN_END logline=14233 fill=0.248 samples=1049
+R435_EVICT_FILL MIX1_END logline=14380 fill=0.253 samples=1057
+R435_EVICT_FILL FINAL logline=14386 fill=0.253 samples=1061
+R435_EVICT_VERDICT REFUTED: the CPU-LRU class REFUTED LIVE: 1061 fill samples over 2 budget rows [1068:attn/LocalCPUBackend:2647,962:attn/LocalCPUBackend:2647], max fill 0.253 (< 0.98 -- the pool NEVER filled) and ZERO eviction candidates ever asked -- the r394i '0 loads for MIX1' was never CPU pressure
+R435_EVICT_IFAIL 0
+R435_EXT_CENSUS meter_lines=116 ext_nz=56 ext_max=2.9 dropped_class=56 meq=849501.0 meh=12672.0
+R435_EXT_FIELD ext_meter=116 ext_nz=56 ext_max_permille=2900 ext_dropped_class=56 ext_meq=849501 ext_meh=12672
+R435_EXT_PHASE CHURNCELL_END queries=440761.0 hits=12672.0
+R435_EXT_PHASE CHURN_BEGIN queries=23264.0 hits=0.0
+R435_EXT_PHASE CHURN_END queries=425830.0 hits=0.0
+R435_EXT_PHASE FINAL queries=849501.0 hits=12672.0
+R435_EXT_PHASE MIX1_BEGIN queries=843325.0 hits=12672.0
+R435_EXT_PHASE MIX1_END queries=849501.0 hits=12672.0
+R435_EXT_PHASE MIXCELL_END queries=849501.0 hits=12672.0
+R435_EXT_PHASE MIXCHURN_BEGIN queries=440761.0 hits=12672.0
+R435_EXT_PHASE MIXCHURN_END queries=843325.0 hits=12672.0
+R435_EXT_PHASE PASS1_BEGIN queries=8333.0 hits=0.0
+R435_EXT_PHASE PASS1_END queries=23264.0 hits=0.0
+R435_EXT_PHASE PASS2_BEGIN queries=425830.0 hits=0.0
+R435_EXT_PHASE PASS2_END queries=440761.0 hits=12672.0
+R435_EXT_PHASE TEXT_END queries=8333.0 hits=0.0
+R435_EXTHR_ERRATUM (the r394h/r394i 'cell A external all-0.0%' claim was a GATE ARTIFACT: their gate grepped 'External prefix cache hit rate' then dropped every line matching 'rate: 0.0%' -- the NATIVE field on the SAME line -- so every meter line whose native prefix-cache rate read 0.0% was dropped EVEN WHEN the external field on that line was non-zero [the r394h serveA bank: 59/123 meter lines carried a non-zero external field (up to 2.8%) while their native field read 0.0% -- every one dropped by their gate]; the CachingMetrics deque behind the meter evicts a per-observe() entry only when aggregated_requests > 1000 -- a 1000-REQUEST window, time-INDEPENDENT, so fewer requests than that read CUMULATIVE, never a window; this leg's own shape: meter_lines=116, external-non-zero=56, max=2.9%, dropped-by-their-gate=56, /metrics queries=849501.0 hits=12672.0 -- the frozen banks stay frozen [never edited]; THIS bank carries the erratum)
+R435_EXT_GATE GREEN
+oom_lines=0
+kernel_fault_lines=0

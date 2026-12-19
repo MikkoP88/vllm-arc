@@ -1,0 +1,68 @@
+KITPROOF src_overrides_installed
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:278: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:117.)
+  count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+[32;20m[2026-12-19 02:00:11,829] LMCache INFO:[0m torch_dev=StubCPUDevice(device_type=cpu), torch_device_type=cpu [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+[32;20m[2026-12-19 02:00:18,089] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,114] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,115] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,118] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,119] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,121] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,128] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,129] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,136] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,143] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,146] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,147] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,148] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,149] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,153] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,155] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,156] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,170] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 02:00:18,173] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+INFO 12-19 02:00:18 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-19 02:00:18 [__init__.py:54] - arc -> vllm_gaudi.xpu:register
+INFO 12-19 02:00:18 [__init__.py:54] - hpu -> vllm_gaudi:register
+INFO 12-19 02:00:18 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+/opt/venv/lib/python3.12/site-packages/torch/xpu/__init__.py:251: UserWarning: Can't initialize Level Zero Sysman
+  return _enum_zes_device_infos(visible_mask)
+INFO 12-19 02:00:20 [importing.py:74] Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton to prevent runtime errors.
+INFO 12-19 02:00:20 [importing.py:98] Triton not installed or not compatible; certain GPU-related functions will not be available.
+[utils@lmcint] src-override OK (pid=7)
+[vllm_v1_adapter@lmcint] src-override OK (pid=7)
+[lmcache_integration@lmcint] src-override OK (pid=7)
+[fmwrap] installed seat=module shadow=False over=multi_layer_kv_transfer
+[mxwrap] installed methods=4 seats=QSAIdxPageConnector:2,MambaPageConnector:2 deferred=0 pid=7
+[kvwrap] installed keys=1 ops=3 sm=3 conn=4/4 deferred=0 pid=7
+[kvseedwrap] deferred seed-absent pid=7
+[r435wrap] boot seats=6 adapter=2 waiting=0 pid=7
+[r435] eviction+lookup instrument armed pid=7
+KITPROOF det_import ok arm_r435=True arm_r429=True rebind=1
+KITPROOF adapter_import ok impl=True xfer_install=True
+[32;20m[2026-12-19 02:00:23,632] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:22:lmcache.v1.storage_backend.cache_policy.lru)[0m
+KITPROOF r429_lmcache_seats (1, 3, 3)
+[r435match] req=proof-req ntok=6176 local=0 attn=5760 mam=5760 ret=5760 t=1797645623633 pid=7
+KITPROOF match_form ok ret=5760 lookup_left=0
+[32;20m[2026-12-19 02:00:23,633] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:22:lmcache.v1.storage_backend.cache_policy.lru)[0m
+[r435evict] cand i=0 eng=? n_cache=0 want=1 got=0 front= ev= t=1797645623633 pid=7
+[r435evict] store i=0 eng=? h=123456789 lid=0 t=1797645623633 pid=7
+KITPROOF evict_forms ok got=[]
+KITPROOF rekey layer_type=LayerCacheEngineKey eq=0 in_chunk_dict=0 hash_eq=0
+[r435pool] eng=r435proof tier=attn be=LocalCPUBackend policy=LRUCachePolicy use_hot=1 cpu_gb=4 chunk_tok=256 layerwise=0 chunk_bytes=4096 budget=1024 alloc=SimpleNamespace size=1024 hot=0 pid=7
+[r435occ] t=1797645627132 attn/LocalCPUBackend=0 pid=7
+[r435wrap] installed seats=6 adapter=2 deferred=1 pid=7
+[r435occ] t=1797645630132 attn/LocalCPUBackend=0 pid=7
+KITPROOF adapter_identity same_module=0 v1_is_impl=0 impl_mro=LMCacheConnectorV1Impl,object
+KITPROOF seats cand=1 fevict=1 remove=1 sm_contains=1 eng_lookup=1 eng_store=1 adapter_match=1 adapter_alloc=1
+KITPROOF sig adapter_match (self, request: "'Request'", num_computed_tokens: 'int') -> 'int | None'
+KITPROOF sig adapter_alloc (self, request: "'Request'", num_external_tokens: 'int', blocks: "'KVCacheBlocks | None'" = None)
+KITPROOF sig eng_lookup (self, *a, **kw)
+KITPROOF sig eng_store (self, *a, **kw)
+KITPROOF census_thread alive=1 engine_core_in_sys_modules=0 proc=MainProcess

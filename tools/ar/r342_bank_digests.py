@@ -654,6 +654,7 @@ results/2026-12-18-p77-r431-gemma-lmc-parked|919597e25567cec47f2d183fbc97b0e0c83
 results/2026-12-18-p77-r432-fp8both-census|dd9625364cce62063fb42903a1dffee667faf9649333cad4782e8726a44eb10b|1
 results/2026-12-18-p77-r433-kvfp8-lmc|0a97f26144753bee1fff5b67642d9b3d4716397ddc7f6c7bb6901130a0d5e6cf|1
 results/2026-12-18-p77-r434-gemma-fp8both-lmc|21d64192aa23aa82897b3766543cd5cba6bf00ef3f7c9b97b251806979d48b98|1
+results/2026-12-19-p77-r435-evict-exthr|3a72d6a36469f9f78efb26729f85c7e385a532f1de2fab163a1783428c619808|1
 """
 
 PRE_CONVENTION = """
@@ -1379,6 +1380,7 @@ results/REDACTION-2026-12-16-p77-r430-mxk8v4-releg.md|c6a9b425129559802043449e45
 results/REDACTION-2026-12-18-p77-r431-gemma-lmc-parked.md|82ee725ee8402156814b5f604eab53976de9fd8ff9636735da5fa0b376aeaf6d
 results/REDACTION-2026-12-18-p77-r433-kvfp8-lmc.md|0c4ebd63465f5079f7167a211cd01b20d1695d5054ef059780e31d529261b1ed
 results/REDACTION-2026-12-18-p77-r434-gemma-fp8both-lmc.md|c6d5a553240c92bc26828cb979d97fe3514ffc9933394dccf45908da32d5d430
+results/REDACTION-2026-12-19-p77-r435-evict-exthr.md|44d010fe7c5259688fba2efd2964cf6f4d268831886d472def0e11162ab5a3e3
 """
 
 # r350: the unpinned pre-convention non-VERDICT working dirs (the C
