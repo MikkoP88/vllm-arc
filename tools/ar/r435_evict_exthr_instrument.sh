@@ -15,16 +15,28 @@
 # THE PINNED SET (md5-gated in the preflight): the committed serve build
 # 8c538bc5 (the ARC_SPEC_INDEX_SHARE restoration -- the recipe's
 # index_share_for_mtp_iteration:true, the posture every banked cell C ran
-# live on the delta lineage), the r435 instrument overlay 021012ac (the
+# live on the delta lineage), the r435 instrument overlay d66d4d7d (the
 # r431 gemma detector 9eeaa3d4 + the eviction/lookup block; bound over the
 # detector path), the committed patched adapter 3f166045 (bound over the
 # adapter path), p74t's INSTALLED r418 shadow 6c4dd9f4 (NO XFER bind this
 # leg -- censused in-image; the r429 wrap rides it), the embedded KITPROOF
-# 4d896875 (proved on-image, both arms, over the final overlay bytes).
+# d351c9d3 (proved on-image, both arms, over the final overlay bytes; its
+# ARMED arm proves THE CENSUS THREAD: alive=1 + the r435proof pool row +
+# its occ sample -- the launch-3 class, see THE CENSUS PLACEMENT LAW).
 #
 # THE ARM LAW: the overlay is inert unless VLLM_ARC_R435_EVICT=1 (the serve
 # build's r434-round passthrough); VLLM_ARC_R429_LADDER=1 arms the r429
 # wrap below it (the [kvwrap] kvtag seat -- the KBT boot census).
+#
+# THE CENSUS PLACEMENT LAW (the launch-3 lesson, 2026-12-19): the pool
+# census + fill sampler start in EVERY armed process (both workers hold an
+# engine + a CPU backend; the EngineCore holds only the adapter seats and
+# records NOT-CENSUSED) -- never behind an import-test role guess: the
+# first cut's "vllm.v1.engine.core" test was false in every live process
+# (the platform's r421 exec-hook imports it first) and the pool/occ
+# families were SILENT for the whole leg while every other family ran.
+# The closure keys every budget per (pid, tier, backend): two pools never
+# share a denominator.
 #
 # THE THREE CLOSURE BLOCKS (the leg's deliverables):
 #   (1) THE MIX1 ATTRIBUTION -- the r394i open "0 loads for MIX1" class
@@ -87,10 +99,10 @@ OVERLAY_DET=$R/r435/r435_evict_probe_det.py
 ADAPTER_PATCH=$R/r435/vllm_v1_adapter.py
 KP=/opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint
 SERVE_MD5=8c538bc534cf94d038a8f337dd16205c
-DET_MD5=021012ac01353174ae13f87e192fb713
+DET_MD5=d66d4d7db4a8b3852cc96baab90d58be
 ADAPTER_MD5=3f16604588d11a3286b13baedf225c1f
 XFER_MD5=6c4dd9f4372b895a8bfa7811b3ab9619
-KITPROOF_MD5=4d896875d3352078e6bf993ef7d19eb5
+KITPROOF_MD5=d351c9d3ba21e7b3f1aee10b5eed04bb
 PIN=p74t_fork_sha=fad813dae7e9aa82b0123c46dc614f4a6b6a99f3
 CHURN_CORPUS_N=110    # unique churn prompts (~8k tokens each)
 CHURN_TARGET=400000    # raised to pool*5/4 once this boot's pool is read
@@ -142,7 +154,12 @@ STALE=$(ls -A "$D" 2>/dev/null | grep -v '^leg\.log$' | head -6 | tr '\n' ' ')
 SELF=${0##*/}
 BUSY=""
 for p in $(pgrep -f 'r4[0-9][0-9]_[a-z0-9_]*\.sh' 2>/dev/null); do
-  cl=$(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null)
+  # stderr FIRST, then the input redirect: the ghost pid's file is gone
+  # by read time, and bash processes redirects left to right -- the
+  # trailing form printed the open failure to leg.log (launch 3, its
+  # line 1) before 2>/dev/null took effect; proven both ways on MSYS
+  # 5.2.37 + the rig's 5.2.21 (same cl="" rc=1, the noise gone)
+  cl=$(tr '\0' ' ' 2>/dev/null < /proc/$p/cmdline)
   # the empty-cmdline candidate is a DEAD/TRANSIENT pid (a $( ) fork that
   # raced its own listing -- the launch-race class seen live on the rig;
   # an unreaped zombie reads empty too) -- never a LIVE foreign runner;
@@ -441,19 +458,31 @@ def fields(s):
     return dict(re.findall(r"(\w+)=(\S+)", s))
 def num(x):
     return int(x) if re.fullmatch(r"-?\d+", x or "") else None
-pools = [fields(s) for _, s in lines if "[r435pool]" in s and "PROBE-FAIL" not in s and "NOT-CENSUSED" not in s]
+# THE PER-POOL BUDGET LAW (the launch-3 lesson): the census runs in EVERY
+# armed process -- both workers hold an engine + a CPU backend -- so a
+# budget is keyed by (pid, tier, backend) and every occ sample is divided
+# by ITS OWN process's budget. The first cut keyed (tier, backend) alone
+# with a cross-row minimum: a second pool with a different budget would
+# have had its fill computed against the other pool's denominator.
+def pid_of(s):
+    m = re.search(r"\bpid=(\d+)", s)
+    return m.group(1) if m else "-"
+pools = [dict(fields(s), _pid=pid_of(s)) for _, s in lines
+         if "[r435pool]" in s and "PROBE-FAIL" not in s
+         and "NOT-CENSUSED" not in s]
 budget = {}
 for d in pools:
-    tb = (d.get("tier", "?"), d.get("be", "?"))
+    tb = (d["_pid"], d.get("tier", "?"), d.get("be", "?"))
     b = num(d.get("budget", ""))
     if b is not None and b > 0 and (tb not in budget or b < budget[tb]):
         budget[tb] = b
 occ = [(n, s) for n, s in lines if "[r435occ]" in s and "PROBE-FAIL" not in s]
 ratios = []
 for n, s in occ:
+    p = pid_of(s)
     best = None
     for tier, be, cnt in re.findall(r"(\w+)/(\w+)=(\d+)", s):
-        b = budget.get((tier, be))
+        b = budget.get((p, tier, be))
         if b:
             r = int(cnt) / b
             if best is None or r > best:
@@ -479,7 +508,7 @@ if first_ev is not None:
     fill_first = pre[-1] if pre else None
 pressure = sum(1 for _, s in lines if "under pressure" in s)
 probe_fail = sum(1 for _, s in lines if "PROBE-FAIL" in s)
-bmap = ",".join("%s/%s:%d" % (t, be, v) for (t, be), v in sorted(budget.items()))
+bmap = ",".join("%s:%s/%s:%d" % (p, t, be, v) for (p, t, be), v in sorted(budget.items()))
 if not pools and not occ and evict_cand == 0:
     verdict, ifail = "NO-DATA", 1
     why = "no [r435pool]/[r435occ]/[r435evict] lines in the serve log -- the instrument never fired (read the NOTE-FAIL/PROBE-FAIL lines + $D/r435_iboot_census.txt)"
@@ -534,8 +563,15 @@ R435_EVICT_IFAIL 1"
 # CUMULATIVE) ----
 r435_exthr() {
   docker exec $CNAME grep -n "External prefix cache hit rate" /root/serve_full.log > "$D/meter_lines.txt" 2>/dev/null || true
-  curl -s -m 10 http://127.0.0.1:8000/metrics > "$D/metrics_final.txt" 2>/dev/null || true
-  R435_EXT_ATTR=$(python3 - "$D/meter_lines.txt" "$D/phase_marks.txt" "$D/metrics_final.txt" "$D" <<'RXEOF'
+  # THE CASE-COLLISION LAW (the launch-3 staging lesson): this read was
+  # metrics_final.txt -- the phase mark's metrics_FINAL.txt
+  # (r435_phasemark FINAL) with ONLY its case differing.  The rig's ext4
+  # holds both; the scp'd staging tree (NTFS) collapsed them into ONE
+  # file and the staged bank lost a /metrics snapshot.  The close read is
+  # metrics_close.txt; the twin's static gate proves every leg-dir write
+  # target case-unique.
+  curl -s -m 10 http://127.0.0.1:8000/metrics > "$D/metrics_close.txt" 2>/dev/null || true
+  R435_EXT_ATTR=$(python3 - "$D/meter_lines.txt" "$D/phase_marks.txt" "$D/metrics_close.txt" "$D" <<'RXEOF'
 import os, re, sys
 def rd(p):
     try:
@@ -1278,6 +1314,7 @@ import importlib
 import inspect
 import os
 import sys
+import threading
 import types
 
 ARM = os.environ.get("VLLM_ARC_R435_EVICT") == "1"
@@ -1336,6 +1373,41 @@ try:
     import lmcache.v1.storage_backend.cache_policy.lru as lru
     import lmcache.v1.storage_backend.local_cpu_backend as lcb
     import lmcache.v1.storage_backend.storage_manager as smm
+
+    # THE CENSUS STAND-IN (the launch-3 class, proven HERE GPU-less): the
+    # pool census + fill sampler never started live -- a role guess
+    # encoded as an import test ("vllm.v1.engine.core" not in
+    # sys.modules) that the platform's r421 exec-hook made false in every
+    # process. The thread now starts in every armed process; this stand-in
+    # is the shape _r435_rows() reads (LMCacheEngineBuilder._instances ->
+    # storage_manager.storage_backends -> backend.cache_policy) -- the
+    # census thread must find it, print its [r435pool] row with the
+    # budget below, and the sampler must print [r435occ] within the 7-s
+    # wait (the real backends arrive only with a worker's engine build)
+    class Cfg:
+        max_local_cpu_size = 4
+        chunk_size = 256
+
+    class Back:
+        cache_policy = build(lru.LRUCachePolicy, {})
+        use_hot = True
+        config = Cfg()
+        layerwise = False
+        memory_allocator = types.SimpleNamespace(size=1024)
+        hot_cache = {}
+
+        def get_full_chunk_size_bytes(self):
+            return 4096
+
+        def calculate_chunk_budget(self):
+            return 1024
+
+    ce.LMCacheEngineBuilder._instances["vllm-instance-r435proof"] = (
+        types.SimpleNamespace(
+            storage_manager=types.SimpleNamespace(
+                storage_backends={"LocalCPUBackend": Back()}),
+            gpu_connector=None))
+
     # the r429 seats by hand (offline the poll has no engine build to wait
     # for): the engine seats must land ONLY over these
     print("KITPROOF r429_lmcache_seats %r" % (d._kv_install_lmcache(),))
@@ -1426,6 +1498,18 @@ try:
         o = orig(marks[name], marks[name].__name__)
         print("KITPROOF sig %s %s" % (name, inspect.signature(o)
                                       if o is not None else "NOT-FOUND"))
+    # THE CENSUS THREAD START (the launch-3 regression pin): the thread
+    # must be ALIVE past the 7-s wait (it found the stand-in and is in its
+    # sampler loop; a dead thread = a raised census = the silent family).
+    # engine_core_in_sys_modules is a RECORDED FACT, never a gate: under
+    # the retired import-test condition THIS proof context decided whether
+    # the thread started here while the live rig decided otherwise.
+    census_n = sum(1 for t in threading.enumerate() if t.name == "r435c")
+    print("KITPROOF census_thread alive=%d engine_core_in_sys_modules=%d "
+          "proc=%s" % (
+              census_n,
+              int("vllm.v1.engine.core" in sys.modules),
+              __import__("multiprocessing").current_process().name))
 except Exception as e:  # noqa: BLE001
     print("KITPROOF FAIL %r" % (e,))
 sys.stdout.flush()
@@ -1467,7 +1551,19 @@ grep -q "installed seats=6 adapter=2 deferred=1" "$D/kitproof_armed.txt" \
   || { echo "R435_KITPROOF_ARMED_WEAK (no terminal poll line seats=6 adapter=2 -- read $D/kitproof_armed.txt)"; exit 1; }
 grep -q "adapter_match=1 adapter_alloc=1" "$D/kitproof_armed.txt" \
   || { echo "R435_KITPROOF_ARMED_SEATS (the adapter match/alloc seats missing -- read $D/kitproof_armed.txt)"; exit 1; }
-echo "R435_KITPROOF_OK (both arms green over the FINAL overlay bytes: INERT [arm_r435=False, zero r435-family lines] + ARMED [arm_r435=True rebind=1, seats=6 adapter=2 deferred=1, the adapter match/alloc seats]; banked kitproof_inert.txt + kitproof_armed.txt)"
+# THE CENSUS-THREAD PROOF (the launch-3 regression pin -- the pool/occ
+# families were SILENT for a whole live leg while every other family ran:
+# the census thread never started behind a dead import-test role guess.
+# Proven here, GPU-less, before any boot: the thread ALIVE past the wait +
+# the [r435pool] row over the stand-in backend with its exact budget +
+# at least one [r435occ] sample -- the emission path end-to-end)
+grep -q "KITPROOF census_thread alive=1 " "$D/kitproof_armed.txt" \
+  || { echo "R435_KITPROOF_ARMED_NOCENSUS (the census thread is not alive past the wait -- read $D/kitproof_armed.txt)"; exit 1; }
+grep -q "\[r435pool\] eng=r435proof tier=attn be=LocalCPUBackend .*policy=LRUCachePolicy .*budget=1024 .*hot=0 pid=" "$D/kitproof_armed.txt" \
+  || { echo "R435_KITPROOF_ARMED_NOPOOLROW (no [r435pool] row over the stand-in backend -- the census never found a policy-bearing backend; read $D/kitproof_armed.txt)"; exit 1; }
+grep -q "\[r435occ\] t=.*attn/LocalCPUBackend=0 pid=" "$D/kitproof_armed.txt" \
+  || { echo "R435_KITPROOF_ARMED_NOOCC (no [r435occ] sample over the stand-in backend -- the fill sampler never ticked; read $D/kitproof_armed.txt)"; exit 1; }
+echo "R435_KITPROOF_OK (both arms green over the FINAL overlay bytes: INERT [arm_r435=False, zero r435-family lines] + ARMED [arm_r435=True rebind=1, seats=6 adapter=2 deferred=1, the adapter match/alloc seats, THE CENSUS THREAD alive=1 + the r435proof pool row budget=1024 + its occ sample]; banked kitproof_inert.txt + kitproof_armed.txt)"
 
 # ---- THE HOT-CHAIN HEAD REMOVAL (the owner's hot-chain law: a prior
 # leg may leave an arc container parked SERVING with W14 down; this

@@ -70,6 +70,24 @@ race drops prefixes, never the line).
 
 The module-global rebinding of _kv_note_key happens ONLY under the arm
 (the unarmed exec never reaches it -- the P0c inert law).
+
+THE CENSUS THREAD PLACEMENT (the launch-3 lesson, 2026-12-19): the pool
+census + fill sampler start in EVERY armed process -- never behind an
+import-test role guess. The first cut reused the r429 block's own
+identification (`"vllm.v1.engine.core" not in sys.modules`, "the worker
+graph never imports it") and that test was FALSE in every live process:
+the platform's r421 exec-hook table (vllm_gaudi/xpu/platform.py) imports
+vllm.v1.engine.core before this body runs, so the thread never started
+and the pool/occ families were silent for the whole leg (pools=0/occ=0 in
+the boot census) while the store/look families ran from both workers and
+the match/alloc seats from the EngineCore. Each process now reports its
+own backends with pid=; a process holding none records NOT-CENSUSED after
+its wait (an honest per-process fact -- the EngineCore itself). The
+runner's closure keys the chunk budget per (pid, tier, backend), so two
+worker pools are never divided by one another's budget. The KITPROOF's
+armed arm proves the START + the emission offline: a stand-in instance
+with a policy-bearing backend must yield the [r435pool] row and at least
+one [r435occ] sample before the proof exits.
 """
 
 import hashlib
@@ -374,7 +392,8 @@ if _R435_ARM:
         return rows
 
     def _r435_census():
-        # the pool census: waits for the engines (the worker processes)
+        # the pool census: waits for a policy-bearing backend in THIS
+        # process (any process may hold an engine -- never a role guess)
         deadline = time.monotonic() + 600.0
         while time.monotonic() < deadline:
             try:
@@ -533,11 +552,21 @@ if _R435_ARM:
                      f"waiting={int(waiting)} pid={_KV_PID}")
         threading.Thread(target=_r435_poll, name="r435w",
                          daemon=True).start()
-        # the census + sampler only where the engines live (the r429
-        # block's own EngineCore identification)
-        if "vllm.v1.engine.core" not in sys.modules:
-            threading.Thread(target=_r435_census, name="r435c",
-                             daemon=True).start()
+        # the census + sampler in EVERY armed process, each row carrying
+        # its own pid= -- NEVER a role guess (the launch-3 lesson): this
+        # ran under the r429 block's own identification, `"vllm.v1.engine.
+        # core" not in sys.modules` ("the worker graph never imports
+        # it"), and on the live rig that test was FALSE in every process
+        # -- the platform's r421 exec-hook table imports vllm.v1.engine.
+        # core before this body runs -- so the thread NEVER started and
+        # the pool/occ families were silent for the whole leg while the
+        # store/look families ran from BOTH workers (one engine + CPU
+        # backend each) and the adapter match/alloc seats ran from the
+        # EngineCore. A process without a policy-bearing backend records
+        # NOT-CENSUSED after its wait: an honest per-process fact, never
+        # a failure.
+        threading.Thread(target=_r435_census, name="r435c",
+                         daemon=True).start()
 
     _r435_boot()
     _mx_bootline(f"[r435] eviction+lookup instrument armed pid={_KV_PID}")

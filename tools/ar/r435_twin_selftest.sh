@@ -7,7 +7,8 @@
 # PART 1 -- static gates: the runner + the shipper parse-clean + CR-free;
 # the shipper's md5 pins == the committed repo bytes; the runner md5 ==
 # the emitted bytes (a regen drift refuses); every heredoc tag digit-free
-# and every heredoc body python-compilable.
+# and every heredoc body python-compilable; every leg-dir write target
+# case-unique (the NTFS staging collapse -- the launch-3 lesson).
 #
 # PART 2 -- the stub twin: a sandbox ($SB) with stub bash/docker/curl/ss/
 # pgrep/sleep/dmesg/free/python3 + stub_serve.sh (the census block) +
@@ -48,6 +49,9 @@
 #   EV_SILENT      occ at full fill, zero candidates -> I_FAIL red
 #   EV_PHANTOM     a store event at 0.27 fill -> PHANTOM -> I_FAIL red
 #   EV_REKEY       a cand line with got=0 -> REKEY-LATENT -> I_FAIL red
+#   EV_TWOPID      two worker pools with DIFFERENT budgets -> the per-pid
+#                  budget law (fill_max 0.900 REFUTED; the first cut's
+#                  cross-pool minimum read 1.800 SILENT) -> GREEN
 #   XT_ZERO        no external anywhere (meter + counters) -> the EXT
 #                  gate red (the vacuity law)
 #   XT_METRICS     the meter external all 0.0% but the /metrics
@@ -60,6 +64,14 @@
 #                  stop
 #   KIT_SEATS      the ARMED arm lacks the adapter match/alloc seats ->
 #                  hard stop
+#   KIT_NOCENSUS   the ARMED arm without a live census thread (THE
+#                  LAUNCH-3 CLASS: the pool/occ families were silent for a
+#                  whole live leg behind a dead import-test role guess) ->
+#                  hard stop, never booted
+#   KIT_NOPOOLROW  the thread alive but no [r435pool] row over the
+#                  stand-in backend -> hard stop, never booted
+#   KIT_NOOCC      the pool row printed but no [r435occ] sample -> hard
+#                  stop, never booted
 #   PORT           a listener on host 8000 -> the W14 stop gate hard
 #                  stop, never booted
 #   IDENT          the wrong responder identity -> the identity hard stop
@@ -121,7 +133,7 @@ CRN=$(tr -cd '\r' < "$RUNNER" | wc -c); CRS=$(tr -cd '\r' < "$SHIPPER" | wc -c)
   || { echo "  FAIL CR bytes runner=$CRN shipper=$CRS"; FAIL=$((FAIL+1)); }
 # the shipper's pinned md5s == the committed repo bytes
 for pair in "$SS 8c538bc534cf94d038a8f337dd16205c serve_script" \
-            "$DET 021012ac01353174ae13f87e192fb713 r435_evict_overlay" \
+            "$DET d66d4d7db4a8b3852cc96baab90d58be r435_evict_overlay" \
             "$AD 3f16604588d11a3286b13baedf225c1f patched_adapter"; do
   set -- $pair
   got=$(md5sum "$1" | cut -d' ' -f1)
@@ -130,8 +142,8 @@ for pair in "$SS 8c538bc534cf94d038a8f337dd16205c serve_script" \
 done
 # the runner == the emitted bytes (a regen drift refuses the twin)
 GOTR=$(md5sum "$RUNNER" | cut -d' ' -f1)
-[ "$GOTR" = "6f470e3f77587860dbe11b5688dc4630" ] && { echo "  ok   runner md5 == the emitted bytes"; PASS=$((PASS+1)); } \
-  || { echo "  FAIL runner md5 $GOTR != 6f470e3f77587860dbe11b5688dc4630 (regen + re-emit)"; FAIL=$((FAIL+1)); }
+[ "$GOTR" = "61c99f8ae7ab252bfa74ab215c4fe6f9" ] && { echo "  ok   runner md5 == the emitted bytes"; PASS=$((PASS+1)); } \
+  || { echo "  FAIL runner md5 $GOTR != 61c99f8ae7ab252bfa74ab215c4fe6f9 (regen + re-emit)"; FAIL=$((FAIL+1)); }
 # every heredoc tag digit-free + every heredoc body python-compilable
 PYR=$(python - "$RUNNER" <<'TWEOF'
 import re, sys
@@ -147,6 +159,31 @@ TWEOF
 echo "$PYR" | grep -q "PYCOMPILE_OK heredocs=7" \
   && { echo "  ok   $PYR"; PASS=$((PASS+1)); } \
   || { echo "  FAIL heredoc compile: $PYR"; FAIL=$((FAIL+1)); }
+# THE CASE-COLLISION LAW (the launch-3 staging lesson): two leg-dir
+# write targets differing ONLY by case (the phase mark's metrics_FINAL.txt
+# x the close read's metrics_final.txt) collapse into ONE file on the
+# NTFS staging tree -- the staged bank lost a /metrics snapshot.  Every
+# literal write target + every phase expansion must be case-unique.
+# Proven both ways before it entered: the launch-3 runner bytes fail it
+# on exactly that pair.
+CQR=$(python - "$RUNNER" <<'TWEOF'
+import re, sys
+src = open(sys.argv[1], encoding="utf-8", newline="").read()
+names = set(re.findall(r'>>?\s*"\$D/([^"$]+)"', src))
+for arg in re.findall(r"r435_phasemark (\w+)", src):
+    names.add("metrics_%s.txt" % arg)
+low, bad = {}, []
+for n in sorted(names):
+    if n.lower() in low and low[n.lower()] != n:
+        bad.append((low[n.lower()], n))
+    low[n.lower()] = n
+assert not bad, "case-colliding leg-dir write targets: %r" % (bad,)
+print("CASEUNIQ_OK targets=%d" % len(names))
+TWEOF
+) || CQR=""
+echo "$CQR" | grep -q "CASEUNIQ_OK" \
+  && { echo "  ok   $CQR (every leg-dir write target case-unique)"; PASS=$((PASS+1)); } \
+  || { echo "  FAIL case-collision gate: $CQR"; FAIL=$((FAIL+1)); }
 
 echo "== r435 twin: the sandbox stub rig ($SB)"
 rm -rf "$SB"
@@ -227,17 +264,29 @@ case "$cmd" in
                 echo "[r435wrap] installed seats=6 adapter=2 deferred=1 pid=100"
               }; exit 0
             fi
-            cat <<'KPE'
-KITPROOF src_overrides_installed
-KITPROOF det_import ok arm_r435=True arm_r429=True rebind=1
-KITPROOF r429_lmcache_seats (1, 3, 3)
-KITPROOF match_form ok ret=5760 lookup_left=0
-KITPROOF evict_forms ok got=[]
-KITPROOF rekey layer_type=LayerCacheEngineKey eq=0 in_chunk_dict=0 hash_eq=0
-KITPROOF adapter_identity same_module=0 v1_is_impl=0 impl_mro=LMCacheConnectorV1Impl,object
-KITPROOF seats cand=1 fevict=1 remove=1 sm_contains=1 eng_lookup=1 eng_store=1 adapter_match=1 adapter_alloc=1
-[r435wrap] installed seats=6 adapter=2 deferred=1 pid=100
-KPE
+            # the ARMED arm's faithful output: the three census-proof lines
+            # are the overlay's own census thread over the KITPROOF stand-in
+            # (the pool row + the occ sample, then the python-enumerated
+            # census_thread line); a DEAD thread prints none of the three
+            # (kit_nocensus), a live thread that found no backend prints no
+            # row (kit_nopoolrow), a sampler that never ticked prints no occ
+            # (kit_noocc) -- each defect state suppresses exactly its class
+            if [ -f "$STATE/kit_nocensus" ] || [ -f "$STATE/kit_nopoolrow" ]; then NOPR=1; fi
+            if [ -f "$STATE/kit_nocensus" ] || [ -f "$STATE/kit_noocc" ]; then NOOC=1; fi
+            {
+              echo "KITPROOF src_overrides_installed"
+              echo "KITPROOF det_import ok arm_r435=True arm_r429=True rebind=1"
+              echo "KITPROOF r429_lmcache_seats (1, 3, 3)"
+              echo "KITPROOF match_form ok ret=5760 lookup_left=0"
+              echo "KITPROOF evict_forms ok got=[]"
+              echo "KITPROOF rekey layer_type=LayerCacheEngineKey eq=0 in_chunk_dict=0 hash_eq=0"
+              [ -n "${NOPR:-}" ] || echo "[r435pool] eng=r435proof tier=attn be=LocalCPUBackend policy=LRUCachePolicy use_hot=1 cpu_gb=4 chunk_tok=256 layerwise=0 chunk_bytes=4096 budget=1024 alloc=SimpleNamespace size=1024 hot=0 pid=100"
+              [ -n "${NOOC:-}" ] || echo "[r435occ] t=100 attn/LocalCPUBackend=0 pid=100"
+              echo "[r435wrap] installed seats=6 adapter=2 deferred=1 pid=100"
+              echo "KITPROOF adapter_identity same_module=0 v1_is_impl=0 impl_mro=LMCacheConnectorV1Impl,object"
+              echo "KITPROOF seats cand=1 fevict=1 remove=1 sm_contains=1 eng_lookup=1 eng_store=1 adapter_match=1 adapter_alloc=1"
+              [ -f "$STATE/kit_nocensus" ] || echo "KITPROOF census_thread alive=1 engine_core_in_sys_modules=1 proc=MainProcess"
+            }
             exit 0 ;;
           *)
             if [ -f "$STATE/kitproof_fail" ]; then
@@ -263,7 +312,7 @@ KPE
       *IMAGE_MANIFEST*) echo "p74t_fork_sha=fad813dae7e9aa82b0123c46dc614f4a6b6a99f3"; exit 0 ;;
       *md5sum*)
         echo "6c4dd9f4372b895a8bfa7811b3ab9619  /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/lmc_twohs_transfer.py"
-        echo "021012ac01353174ae13f87e192fb713  /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py"
+        echo "d66d4d7db4a8b3852cc96baab90d58be  /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/lmc_kvfmt_detector.py"
         echo "3f16604588d11a3286b13baedf225c1f  /opt/venv/lib/python3.12/site-packages/vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py"
         exit 0 ;;
       *) exit 0 ;;
@@ -430,6 +479,15 @@ echo "ARC_SERVE_SKIN family=qwen4 tmpl=<native> rp=<none> tp=<none>"
     echo "(Worker_TP1 pid=201) [r435wrap] installed seats=6 adapter=0 deferred=1 pid=201"
   fi
   [ -f "$STATE/probe_fail" ] && echo "[r435pool] PROBE-FAIL eng=g0 tier=Local pid=200"
+  if [ -f "$STATE/evict_twopid" ]; then
+    # TWO worker pools with DIFFERENT budgets (the per-pid budget law): the
+    # large pool at 0.90 of ITS budget, the small one at 0.40 -- the first
+    # cut's cross-pool minimum read the large pool's fill as 1.800 (SILENT)
+    echo "[r435pool] eng=g0 tier=Local be=LocalCPUBackend policy=LRUCachePolicy use_hot=1 cpu_gb=15 chunk_tok=256 layerwise=0 chunk_bytes=1024 budget=100000 alloc=27000 size=27000 hot=90000 pid=200"
+    echo "[r435pool] eng=g1 tier=Local be=LocalCPUBackend policy=LRUCachePolicy use_hot=1 cpu_gb=15 chunk_tok=256 layerwise=0 chunk_bytes=1024 budget=50000 alloc=27000 size=27000 hot=20000 pid=201"
+    echo "[r435occ] t=1000 Local/LocalCPUBackend=90000 pid=200"
+    echo "[r435occ] t=2000 Local/LocalCPUBackend=20000 pid=201"
+  else
   if [ ! -f "$STATE/no_pool" ]; then
     echo "[r435pool] eng=g0 tier=Local be=LocalCPUBackend policy=LRUCachePolicy use_hot=1 cpu_gb=15 chunk_tok=256 layerwise=0 chunk_bytes=1024 budget=100000 alloc=27000 size=27000 hot=14000 pid=200"
     echo "[r435pool] eng=g1 tier=Local be=LocalCPUBackend policy=LRUCachePolicy use_hot=1 cpu_gb=15 chunk_tok=256 layerwise=0 chunk_bytes=1024 budget=100000 alloc=27000 size=27000 hot=14000 pid=201"
@@ -441,6 +499,7 @@ echo "ARC_SERVE_SKIN family=qwen4 tmpl=<native> rp=<none> tp=<none>"
     echo "[r435occ] t=2000 Local/LocalCPUBackend=$OCC pid=201"
     echo "[r435occ] t=3000 Local/LocalCPUBackend=$OCC pid=200"
     echo "[r435occ] t=4000 Local/LocalCPUBackend=$OCC pid=201"
+  fi
   fi
   [ -f "$STATE/evict_rekey" ] && echo "[r435evict] cand i=0 eng=g0 n_cache=2 want=1 got=0 front=0,1 ev= t=1 pid=200"
   [ -f "$STATE/evict_phantom" ] && echo "[r435evict] store i=0 eng=g0 h=0 lid=0 t=1 pid=200"
@@ -551,8 +610,9 @@ echo "== ARM POS (the full GREEN leg, the hot-chain close kept)"
 run_leg POS
 no "R435_BUSY" "POS no self-refusal (BOTH caller classes skipped every leg: the dead $( ) fork ghost + the LIVE self-named pid)"
 rc 0 "POS rc=0"
-ok "R435_PREFLIGHT_OK (serve=8c538bc534cf94d038a8f337dd16205c overlay=021012ac01353174ae13f87e192fb713 adapter=3f16604588d11a3286b13baedf225c1f shadow=6c4dd9f4372b895a8bfa7811b3ab9619-in-image" "POS preflight pins"
+ok "R435_PREFLIGHT_OK (serve=8c538bc534cf94d038a8f337dd16205c overlay=d66d4d7db4a8b3852cc96baab90d58be adapter=3f16604588d11a3286b13baedf225c1f shadow=6c4dd9f4372b895a8bfa7811b3ab9619-in-image" "POS preflight pins"
 ok "R435_KITPROOF_OK (both arms green" "POS kitproof both arms"
+ok "THE CENSUS THREAD alive=1 + the r435proof pool row budget=1024 + its occ sample" "POS the census-thread proof (the launch-3 class, pinned at the kitproof layer)"
 ok "R435_W14_STOPPED" "POS W14 stop gate"
 no "R435_CHAIN_HEAD_REMOVED" "POS no parked head"
 ok "R435_BOOT_OK (health-200" "POS boot"
@@ -597,7 +657,7 @@ no "R435_MIX1LOAD_OPEN" "POS no open class"
 no "R435_TRACEBACK: FAIL" "POS no traceback"
 ok "R435_MIX1_CLASS L:" "POS the post-hoc attribution class L"
 ok "R435_MIX1_SEVERITY NONE" "POS the class severity"
-ok "R435_EVICT_CENSUS pools=2 occ=4 budget=Local/LocalCPUBackend:100000 cand=0 cand_got=0 store=0 load=0 force=0 real=0 fill_max=0.270 fill_first_event=none pressure=0 probe_fail=0" "POS the eviction census"
+ok "R435_EVICT_CENSUS pools=2 occ=4 budget=200:Local/LocalCPUBackend:100000,201:Local/LocalCPUBackend:100000 cand=0 cand_got=0 store=0 load=0 force=0 real=0 fill_max=0.270 fill_first_event=none pressure=0 probe_fail=0" "POS the eviction census"
 ok "R435_EVICT_FIELD evict_pools=2 evict_occ=4 evict_cand=0 evict_cand_got=0 evict_store=0 evict_load=0 evict_force=0 evict_real=0 evict_fill_max_permille=270 evict_fill_first_permille=-1 evict_pressure=0 evict_probe_fail=0" "POS the eviction field"
 ok "R435_EVICT_VERDICT REFUTED: the CPU-LRU class REFUTED LIVE: 4 fill samples over 2 budget rows" "POS REFUTED at the ~27% fill"
 ok "R435_EVICT_IFAIL 0" "POS the eviction ifail 0"
@@ -616,7 +676,7 @@ no "W14_FINAL" "POS NO W14 restore (the chain head left serving)"
 for f in boot.txt markers.txt probe.out probe.sha256 phase_marks.txt churn_cum.txt \
          churn_pass1.out churn_pass2.out mix1_pass.out mix2_pass.out \
          r435_iboot_census.txt r435_match_lines.txt r435_evict_lines.txt \
-         meter_lines.txt metrics_final.txt metrics_FINAL.txt image_kit_census.txt \
+         meter_lines.txt metrics_close.txt metrics_FINAL.txt image_kit_census.txt \
          kitproof_inert.txt kitproof_armed.txt kvtag_boot_lines.txt r421_boot_lines.txt \
          load_event_lines.txt load_event_all.txt kv_pool_cellC.txt ram_before.txt \
          oom_scan.txt kernel_faults.txt serve_final.log r435_kitproof.py churn/churn_probe.json \
@@ -701,7 +761,7 @@ ok "R435_EVICT_EXTHR_VERDICT RED GATE_FAIL=1 I_FAIL=1" "MIX1_U RED via BOTH coun
 
 echo "== ARM EV_SILENT (full fill, zero candidates)"
 run_leg EV_SILENT evict_silent
-ok "R435_EVICT_CENSUS pools=2 occ=4 budget=Local/LocalCPUBackend:100000 cand=0" "EV_SILENT cand=0"
+ok "R435_EVICT_CENSUS pools=2 occ=4 budget=200:Local/LocalCPUBackend:100000,201:Local/LocalCPUBackend:100000 cand=0" "EV_SILENT cand=0"
 ok "fill_max=1.000" "EV_SILENT the fill at 1.0"
 ok "R435_EVICT_VERDICT SILENT" "EV_SILENT the closure verdict"
 ok "R435_EVICT_EXTHR_VERDICT RED GATE_FAIL=0 I_FAIL=1" "EV_SILENT the instrument red, the lane green"
@@ -715,6 +775,13 @@ echo "== ARM EV_REKEY (a candidate that freed nothing)"
 run_leg EV_REKEY evict_rekey
 ok "R435_EVICT_VERDICT REKEY-LATENT" "EV_REKEY the closure verdict (the split_layers latent)"
 ok "R435_EVICT_EXTHR_VERDICT RED GATE_FAIL=0 I_FAIL=1" "EV_REKEY the instrument red"
+
+echo "== ARM EV_TWOPID (two worker pools with DIFFERENT budgets: the per-pid budget law)"
+run_leg EV_TWOPID evict_twopid
+ok "R435_EVICT_CENSUS pools=2 occ=2 budget=200:Local/LocalCPUBackend:100000,201:Local/LocalCPUBackend:50000 cand=0 cand_got=0 store=0 load=0 force=0 real=0 fill_max=0.900" "EV_TWOPID the per-pid fill (0.900 -- never the cross-pool 1.800)"
+ok "R435_EVICT_VERDICT REFUTED" "EV_TWOPID REFUTED (the first cut's cross-pool minimum read this very shape SILENT)"
+ok "R435_EVICT_IFAIL 0" "EV_TWOPID the ifail 0"
+ok "R435_EVICT_EXTHR_VERDICT GREEN GATE_FAIL=0 I_FAIL=0" "EV_TWOPID GREEN (a second pool is a fact, never a red)"
 
 echo "== ARM XT_ZERO (no external anywhere)"
 run_leg XT_ZERO exthr_zero
@@ -758,6 +825,30 @@ ok "R435_KITPROOF_ARMED_SEATS" "KIT_SEATS the hard stop"
 ok "R435_EXIT_CLEAN" "KIT_SEATS the preflight-clean exit (W14 never touched)"
 no "W14_FINAL rc=0 GEN_OK" "KIT_SEATS no needless W14 restore"
 rc 1 "KIT_SEATS rc=1"
+
+echo "== ARM KIT_NOCENSUS (the census thread dead -- THE LAUNCH-3 CLASS: the pool/occ families silent for a whole live leg)"
+run_leg KIT_NOCENSUS kit_nocensus
+ok "R435_KITPROOF_ARMED_NOCENSUS" "KIT_NOCENSUS the hard stop (the thread not alive past the wait)"
+no "R435_BOOT_OK" "KIT_NOCENSUS never booted (the GPU never touched behind a silent census)"
+ok "R435_EXIT_CLEAN" "KIT_NOCENSUS the preflight-clean exit (W14 never touched)"
+no "W14_FINAL rc=0 GEN_OK" "KIT_NOCENSUS no needless W14 restore"
+rc 1 "KIT_NOCENSUS rc=1"
+
+echo "== ARM KIT_NOPOOLROW (the thread alive, no policy-bearing backend found)"
+run_leg KIT_NOPOOLROW kit_nopoolrow
+ok "R435_KITPROOF_ARMED_NOPOOLROW" "KIT_NOPOOLROW the hard stop (no [r435pool] row over the stand-in backend)"
+no "R435_BOOT_OK" "KIT_NOPOOLROW never booted"
+ok "R435_EXIT_CLEAN" "KIT_NOPOOLROW the preflight-clean exit (W14 never touched)"
+no "W14_FINAL rc=0 GEN_OK" "KIT_NOPOOLROW no needless W14 restore"
+rc 1 "KIT_NOPOOLROW rc=1"
+
+echo "== ARM KIT_NOOCC (the pool row printed, the fill sampler never ticked)"
+run_leg KIT_NOOCC kit_noocc
+ok "R435_KITPROOF_ARMED_NOOCC" "KIT_NOOCC the hard stop (no [r435occ] sample)"
+no "R435_BOOT_OK" "KIT_NOOCC never booted"
+ok "R435_EXIT_CLEAN" "KIT_NOOCC the preflight-clean exit (W14 never touched)"
+no "W14_FINAL rc=0 GEN_OK" "KIT_NOOCC no needless W14 restore"
+rc 1 "KIT_NOOCC rc=1"
 
 echo "== ARM PORT (an unknown listener on host 8000)"
 run_leg PORT port_bound

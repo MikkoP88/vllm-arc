@@ -13,7 +13,7 @@
 # The serve build is the CURRENT committed bytes 8c538bc5 -- the
 # ARC_SPEC_INDEX_SHARE restoration (the recipe posture every banked cell C
 # ran live) + the r434-round diag channel (the VLLM_ARC_R435_EVICT +
-# IEXP_W13B passthroughs).  The overlay is the emitted vehicle 021012ac
+# IEXP_W13B passthroughs).  The overlay is the emitted vehicle d66d4d7d
 # (the r431 gemma detector 9eeaa3d4 + the eviction/lookup block); the
 # adapter is the committed patched adapter 3f166045.
 #
@@ -50,7 +50,7 @@ SS=tools/serve_arc_b70.sh
 DET=tools/ar/r435_overlays/r435_evict_probe_det.py
 AD=vllm_gaudi/xpu/patches/lmcint/vllm_v1_adapter.py
 SS_MD5=8c538bc534cf94d038a8f337dd16205c
-DET_MD5=021012ac01353174ae13f87e192fb713
+DET_MD5=d66d4d7db4a8b3852cc96baab90d58be
 AD_MD5=3f16604588d11a3286b13baedf225c1f
 
 echo "== r435 ship (the eviction+lookup instrument + exthr erratum leg)"
@@ -110,7 +110,7 @@ MF=$(docker run --rm --entrypoint /bin/bash "$IMG" -c \
   "grep -o 'p74t_fork_sha=[0-9a-f]*' /etc/vllm-arc/IMAGE_MANIFEST | head -1" 2>/dev/null) || MF=""
 chk manifest "$SHA" "$MF"
 chk serve_script 8c538bc534cf94d038a8f337dd16205c "$(m5 $R/serve_arc_b70.sh)"
-chk r435_evict_overlay 021012ac01353174ae13f87e192fb713 "$(m5 $R/r435/r435_evict_probe_det.py)"
+chk r435_evict_overlay d66d4d7db4a8b3852cc96baab90d58be "$(m5 $R/r435/r435_evict_probe_det.py)"
 chk patched_adapter 3f16604588d11a3286b13baedf225c1f "$(m5 $R/r435/vllm_v1_adapter.py)"
 if [ -f $R/r262_w14_restore.sh ]; then echo "R435_DEP_OK probe_file $R/r262_w14_restore.sh $(m5 $R/r262_w14_restore.sh)"
 else echo "R435_DEP_FAIL probe_file $R/r262_w14_restore.sh missing"; fail=1; fi
